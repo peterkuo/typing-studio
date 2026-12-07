@@ -162,6 +162,10 @@
         <span class="text-[10px]">▾</span> <span data-i18n="hoverHint">滑鼠上移開啟設定</span>
       </span>
       <span class="opacity-25">|</span>
+      <button id="hud-lang-btn" type="button" class="font-bold text-sky-600 hover:underline flex items-center gap-1">
+        <span id="hud-lang-label">🇹🇼 注音 · 繁中</span><span class="text-[10px] opacity-65">▾</span>
+      </button>
+      <span class="opacity-25">|</span>
       <button id="hud-user-btn" type="button" class="font-bold text-sky-600 hover:underline flex items-center gap-1">
         <span>👤</span><span id="hud-user-name">預設使用者</span>
       </button>
@@ -577,6 +581,16 @@
   <!-- ==================== 15 秒 F / J 盲打新手互動引導彈窗 ==================== -->
   <div id="onboarding-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface-card rounded-2xl max-w-lg w-full p-6 flex flex-col gap-5 shadow-2xl border border-sky-500/25">
+      <div class="flex flex-wrap items-center justify-center gap-2 pb-2 border-b border-slate-400/15">
+        <select id="ob-keyboard-select" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/35 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <option value="zhuyin" data-i18n="kbZhuyin">🇹🇼 注音打字 (大千)</option>
+          <option value="en_qwerty" data-i18n="kbEnQwerty">🔤 英文打字 (QWERTY)</option>
+        </select>
+        <select id="ob-uilang-select" class="text-xs px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <option value="zh-TW">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+        </select>
+      </div>
       <div class="flex flex-col gap-1.5 text-center">
         <h2 data-i18n="obTitle" class="text-lg sm:text-xl font-black tracking-tight">👋 歡迎來到盲打第一課（15 秒上手）</h2>
         <p data-i18n="obSubtitle" class="text-xs sm:text-sm font-medium opacity-75">從第一天起，試著「眼睛看螢幕、不低頭看鍵盤」：</p>

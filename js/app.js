@@ -333,6 +333,18 @@ function normalizeUserData(parsed) {
   };
 }
 
+function detectInitialLocaleOptions() {
+  const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+  const hasLang = (code) => typeof I18N !== 'undefined' && Boolean(I18N[code]);
+  if (navLang.startsWith('ja') && hasLang('ja')) {
+    return { uiLang: 'ja', keyboardLayout: 'ja_romaji' };
+  }
+  if (navLang.startsWith('zh-tw') || navLang.startsWith('zh-hk') || navLang.startsWith('zh-hant')) {
+    return { uiLang: 'zh-TW', keyboardLayout: 'zhuyin' };
+  }
+  return { uiLang: 'en', keyboardLayout: 'en_qwerty' };
+}
+
 function loadProfilesStore() {
   try {
     const raw = localStorage.getItem(PROFILES_STORAGE_KEY);
@@ -364,6 +376,11 @@ function loadProfilesStore() {
       } catch {
         // 忽略損壞舊資料
       }
+    } else {
+      // 全新使用者：依瀏覽器語系自動選擇最合適的介面語言與練習鍵盤
+      const detected = detectInitialLocaleOptions();
+      migratedData.options.uiLang = detected.uiLang;
+      migratedData.options.keyboardLayout = detected.keyboardLayout;
     }
     const defaultId = 'user_default';
     return {
@@ -2071,13 +2088,29 @@ function applyUiLanguage() {
 
   const kbSel1 = document.getElementById('drawer-keyboard-select');
   const kbSel2 = document.getElementById('opt-keyboard-select');
+  const kbSel3 = document.getElementById('ob-keyboard-select');
   const uiSel1 = document.getElementById('drawer-uilang-select');
   const uiSel2 = document.getElementById('opt-uilang-select');
+  const uiSel3 = document.getElementById('ob-uilang-select');
   const layout = getActiveLayout();
   if (kbSel1) kbSel1.value = layout;
   if (kbSel2) kbSel2.value = layout;
+  if (kbSel3) kbSel3.value = layout;
   if (uiSel1) uiSel1.value = lang;
   if (uiSel2) uiSel2.value = lang;
+  if (uiSel3) uiSel3.value = lang;
+
+  const hudLangLabel = document.getElementById('hud-lang-label');
+  if (hudLangLabel) {
+    const kbShort = layout === 'zhuyin' ? '🇹🇼 注音'
+      : layout === 'ja_romaji' ? '🇯🇵 ローマ字'
+      : '🔤 QWERTY';
+    const uiShort = lang === 'zh-TW' ? '繁中'
+      : lang === 'ja' ? '日本語'
+      : 'EN';
+    hudLangLabel.textContent = `${kbShort} · ${uiShort}`;
+  }
+  updateOnboardingUI();
 
   const btnPin = document.getElementById('btn-pin-drawer');
   if (btnPin) btnPin.textContent = state.drawerPinned ? t('pinActive') : t('pinIdle');
@@ -2727,6 +2760,23 @@ function init() {
   onboardingModal?.addEventListener('click', (e) => {
     if (e.target === onboardingModal) closeOnboarding(true);
   });
+  document.getElementById('ob-keyboard-select')?.addEventListener('change', (e) => {
+    switchKeyboardLayout(e.target.value);
+    updateOnboardingUI();
+    e.target.blur();
+  });
+  document.getElementById('ob-uilang-select')?.addEventListener('change', (e) => {
+    state.options.uiLang = e.target.value;
+    persistData();
+    applyUiLanguage();
+    e.target.blur();
+  });
+  document.getElementById('hud-lang-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setDrawerOpen(true);
+    const kbSel = document.getElementById('drawer-keyboard-select');
+    if (kbSel) kbSel.focus();
+  });
 
   // 重置進度確認
   const resetBox = document.getElementById('reset-confirm-box');
@@ -2754,6 +2804,21 @@ function init() {
   });
 
   window.addEventListener('keydown', handleKeyDown);
+
+  // 支援網址參數直連特定語系與鍵盤（例如 ?lang=ja&kb=ja_romaji 或 ?lang=en&kb=zhuyin）
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qLang = params.get('lang');
+    const qKb = params.get('kb');
+    if (qLang && typeof I18N !== 'undefined' && I18N[qLang]) {
+      state.options.uiLang = qLang;
+    }
+    if (qKb && typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[qKb]) {
+      state.options.keyboardLayout = qKb;
+    }
+  } catch {
+    // 忽略不合法 URL 參數
+  }
 
   state.currentLesson = Math.min(getLessonsForLayout(getActiveLayout()).length, getUnlockedLessonForActiveLayout());
   syncOptionsUI();

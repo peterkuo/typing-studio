@@ -512,6 +512,10 @@ body.projector-mode .word-zhuyin-sub {
         <span class="text-[10px]">▾</span> <span data-i18n="hoverHint">滑鼠上移開啟設定</span>
       </span>
       <span class="opacity-25">|</span>
+      <button id="hud-lang-btn" type="button" class="font-bold text-sky-600 hover:underline flex items-center gap-1">
+        <span id="hud-lang-label">🇹🇼 注音 · 繁中</span><span class="text-[10px] opacity-65">▾</span>
+      </button>
+      <span class="opacity-25">|</span>
       <button id="hud-user-btn" type="button" class="font-bold text-sky-600 hover:underline flex items-center gap-1">
         <span>👤</span><span id="hud-user-name">預設使用者</span>
       </button>
@@ -927,6 +931,16 @@ body.projector-mode .word-zhuyin-sub {
   <!-- ==================== 15 秒 F / J 盲打新手互動引導彈窗 ==================== -->
   <div id="onboarding-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface-card rounded-2xl max-w-lg w-full p-6 flex flex-col gap-5 shadow-2xl border border-sky-500/25">
+      <div class="flex flex-wrap items-center justify-center gap-2 pb-2 border-b border-slate-400/15">
+        <select id="ob-keyboard-select" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/35 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <option value="zhuyin" data-i18n="kbZhuyin">🇹🇼 注音打字 (大千)</option>
+          <option value="en_qwerty" data-i18n="kbEnQwerty">🔤 英文打字 (QWERTY)</option>
+        </select>
+        <select id="ob-uilang-select" class="text-xs px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <option value="zh-TW">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+        </select>
+      </div>
       <div class="flex flex-col gap-1.5 text-center">
         <h2 data-i18n="obTitle" class="text-lg sm:text-xl font-black tracking-tight">👋 歡迎來到盲打第一課（15 秒上手）</h2>
         <p data-i18n="obSubtitle" class="text-xs sm:text-sm font-medium opacity-75">從第一天起，試著「眼睛看螢幕、不低頭看鍵盤」：</p>
@@ -20911,6 +20925,18 @@ function normalizeUserData(parsed) {
   };
 }
 
+function detectInitialLocaleOptions() {
+  const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+  const hasLang = (code) => typeof I18N !== 'undefined' && Boolean(I18N[code]);
+  if (navLang.startsWith('ja') && hasLang('ja')) {
+    return { uiLang: 'ja', keyboardLayout: 'ja_romaji' };
+  }
+  if (navLang.startsWith('zh-tw') || navLang.startsWith('zh-hk') || navLang.startsWith('zh-hant')) {
+    return { uiLang: 'zh-TW', keyboardLayout: 'zhuyin' };
+  }
+  return { uiLang: 'en', keyboardLayout: 'en_qwerty' };
+}
+
 function loadProfilesStore() {
   try {
     const raw = localStorage.getItem(PROFILES_STORAGE_KEY);
@@ -20942,6 +20968,11 @@ function loadProfilesStore() {
       } catch {
         // 忽略損壞舊資料
       }
+    } else {
+      // 全新使用者：依瀏覽器語系自動選擇最合適的介面語言與練習鍵盤
+      const detected = detectInitialLocaleOptions();
+      migratedData.options.uiLang = detected.uiLang;
+      migratedData.options.keyboardLayout = detected.keyboardLayout;
     }
     const defaultId = 'user_default';
     return {
@@ -22649,13 +22680,29 @@ function applyUiLanguage() {
 
   const kbSel1 = document.getElementById('drawer-keyboard-select');
   const kbSel2 = document.getElementById('opt-keyboard-select');
+  const kbSel3 = document.getElementById('ob-keyboard-select');
   const uiSel1 = document.getElementById('drawer-uilang-select');
   const uiSel2 = document.getElementById('opt-uilang-select');
+  const uiSel3 = document.getElementById('ob-uilang-select');
   const layout = getActiveLayout();
   if (kbSel1) kbSel1.value = layout;
   if (kbSel2) kbSel2.value = layout;
+  if (kbSel3) kbSel3.value = layout;
   if (uiSel1) uiSel1.value = lang;
   if (uiSel2) uiSel2.value = lang;
+  if (uiSel3) uiSel3.value = lang;
+
+  const hudLangLabel = document.getElementById('hud-lang-label');
+  if (hudLangLabel) {
+    const kbShort = layout === 'zhuyin' ? '🇹🇼 注音'
+      : layout === 'ja_romaji' ? '🇯🇵 ローマ字'
+      : '🔤 QWERTY';
+    const uiShort = lang === 'zh-TW' ? '繁中'
+      : lang === 'ja' ? '日本語'
+      : 'EN';
+    hudLangLabel.textContent = `${kbShort} · ${uiShort}`;
+  }
+  updateOnboardingUI();
 
   const btnPin = document.getElementById('btn-pin-drawer');
   if (btnPin) btnPin.textContent = state.drawerPinned ? t('pinActive') : t('pinIdle');
@@ -23305,6 +23352,23 @@ function init() {
   onboardingModal?.addEventListener('click', (e) => {
     if (e.target === onboardingModal) closeOnboarding(true);
   });
+  document.getElementById('ob-keyboard-select')?.addEventListener('change', (e) => {
+    switchKeyboardLayout(e.target.value);
+    updateOnboardingUI();
+    e.target.blur();
+  });
+  document.getElementById('ob-uilang-select')?.addEventListener('change', (e) => {
+    state.options.uiLang = e.target.value;
+    persistData();
+    applyUiLanguage();
+    e.target.blur();
+  });
+  document.getElementById('hud-lang-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setDrawerOpen(true);
+    const kbSel = document.getElementById('drawer-keyboard-select');
+    if (kbSel) kbSel.focus();
+  });
 
   // 重置進度確認
   const resetBox = document.getElementById('reset-confirm-box');
@@ -23332,6 +23396,21 @@ function init() {
   });
 
   window.addEventListener('keydown', handleKeyDown);
+
+  // 支援網址參數直連特定語系與鍵盤（例如 ?lang=ja&kb=ja_romaji 或 ?lang=en&kb=zhuyin）
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qLang = params.get('lang');
+    const qKb = params.get('kb');
+    if (qLang && typeof I18N !== 'undefined' && I18N[qLang]) {
+      state.options.uiLang = qLang;
+    }
+    if (qKb && typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[qKb]) {
+      state.options.keyboardLayout = qKb;
+    }
+  } catch {
+    // 忽略不合法 URL 參數
+  }
 
   state.currentLesson = Math.min(getLessonsForLayout(getActiveLayout()).length, getUnlockedLessonForActiveLayout());
   syncOptionsUI();

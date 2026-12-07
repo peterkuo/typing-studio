@@ -194,3 +194,110 @@ GLOBAL_PACKS.push({
     fingers: { lp: 'Левый мизинец', lr: 'Левый безымянный', lm: 'Левый средний', li: 'Левый указательный', ri: 'Правый указательный', rm: 'Правый средний', rr: 'Правый безымянный', rp: 'Правый мизинец', thumb: 'Большие пальцы', lthumb: 'Левый большой', rthumb: 'Правый большой' }
   }
 });
+
+// ==================== 15. 🇸🇦 阿拉伯語 (Arabic 101 + RTL 介面支援) ====================
+const AR_KEY_MAP = {
+  KeyQ: 'ض', KeyW: 'ص', KeyE: 'ث', KeyR: 'ق', KeyT: 'ف', KeyY: 'غ', KeyU: 'ع', KeyI: 'ه', KeyO: 'خ', KeyP: 'ح',
+  KeyA: 'ش', KeyS: 'س', KeyD: 'ي', KeyF: 'ب', KeyG: 'ل', KeyH: 'ا', KeyJ: 'ت', KeyK: 'ن', KeyL: 'م', Semicolon: 'ك',
+  KeyZ: 'ئ', KeyX: 'ء', KeyC: 'ؤ', KeyV: 'ر', KeyB: 'ل', KeyN: 'ى', KeyM: 'ة', Comma: 'و', Period: 'ز', Slash: 'ظ'
+};
+
+GLOBAL_PACKS.push({
+  layoutId: 'ar_101',
+  uiLang: 'ar',
+  langPrefix: 'ar',
+  flag: '🇸🇦',
+  nativeName: 'العربية',
+  shortUi: 'AR',
+  kbNative: 'العربية (101)',
+  kbShort: '🇸🇦 العربية',
+  ttsLang: 'ar-SA',
+  mode: 'direct',
+  nonLatinKeycaps: true,
+  rtl: true,
+  keyOverrides: AR_KEY_MAP,
+  charToCode: (ch) => {
+    const map = { 'أ': 'KeyH', 'إ': 'KeyH', 'آ': 'KeyH' };
+    if (map[ch]) return map[ch];
+    for (const [code, label] of Object.entries(AR_KEY_MAP)) {
+      if (label === ch) return code;
+    }
+    return null;
+  },
+  lessons: [
+    { id: 1, title: '第 1 課：基準排指法 (شسيب تنمك)', titleEn: 'Lesson 1: Home Row (شسيب تنمك)', titleLocal: 'الدرس 1: الصف الأساسي (ش س ي ب / ت ن م ك)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
+    { id: 2, title: '第 2 課：中段與上排食指 (لا قف غع)', titleEn: 'Lesson 2: Center & Top Index (ل ا ق ف غ ع)', titleLocal: 'الدرس 2: الوسط والصف العلوي (ل ا ق ف غ ع)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
+    { id: 3, title: '第 3 課：上排左右翼 (ضصث هخح)', titleEn: 'Lesson 3: Top Row Outer (ض ص ث ه خ ح)', titleLocal: 'الدرس 3: أطراف الصف العلوي (ض ص ث ه خ ح)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
+    { id: 4, title: '第 4 課：下排左半與中段 (ئءؤرى)', titleEn: 'Lesson 4: Bottom Left (ئ ء ؤ ر ى)', titleLocal: 'الدرس 4: الصف السفلي يسار (ئ ء ؤ ر ى)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyN'] },
+    { id: 5, title: '第 5 課：下排右半 (ة و ز ظ)', titleEn: 'Lesson 5: Bottom Right (ة و ز ظ)', titleLocal: 'الدرس 5: الصف السفلي يمين (ة و ز ظ)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
+    { id: 6, title: '第 6 課：阿拉伯字母綜合複習', titleEn: 'Lesson 6: All Arabic Letters Review', titleLocal: 'الدرس 6: مراجعة جميع الحروف', newKeys: [] },
+    { id: 7, title: '第 7 課：數字排左半 (1–5)', titleEn: 'Lesson 7: Numbers Left (1–5)', titleLocal: 'الدرس 7: الأرقام يسار (1–5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
+    { id: 8, title: '第 8 課：數字排右半 (6–0)', titleEn: 'Lesson 8: Numbers Right (6–0)', titleLocal: 'الدرس 8: الأرقام يمين (6–0)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
+    { id: 9, title: '第 9 課：全鍵位綜合挑戰', titleEn: 'Lesson 9: All Keys Challenge', titleLocal: 'الدرس 9: التحدي الشامل', newKeys: [] }
+  ],
+  decks: [
+    {
+      id: 'ar_basic',
+      label: '🇸🇦 كلمات أساسية (للمبتدئين)',
+      words: [
+        ['مرحبا', 980, 'hello'], ['شكرا', 975, 'thank you'], ['بيت', 965, 'house'], ['ماء', 960, 'water'],
+        ['شمس', 950, 'sun'], ['قمر', 945, 'moon'], ['بحر', 945, 'sea'], ['نجم', 930, 'star'],
+        ['زهرة', 925, 'flower'], ['شجرة', 925, 'tree'], ['خبز', 940, 'bread'], ['حليب', 930, 'milk'],
+        ['تفاحة', 930, 'apple'], ['شاي', 945, 'tea'], ['قهوة', 945, 'coffee'], ['ملح', 910, 'salt'],
+        ['نور', 935, 'light'], ['صوت', 925, 'voice'], ['حياة', 955, 'life'], ['يد', 945, 'hand'],
+        ['عين', 935, 'eye'], ['قلب', 950, 'heart'], ['صديق', 960, 'friend'], ['عائلة', 955, 'family'],
+        ['أم', 955, 'mother'], ['أب', 950, 'father'], ['طفل', 950, 'child'], ['قطة', 940, 'cat'],
+        ['كلب', 935, 'dog'], ['سمك', 925, 'fish'], ['طير', 920, 'bird'], ['أحمر', 925, 'red'],
+        ['أزرق', 930, 'blue'], ['أخضر', 925, 'green'], ['أبيض', 920, 'white'], ['أسود', 920, 'black'],
+        ['يوم', 965, 'day'], ['ليل', 945, 'night'], ['صباح', 955, 'morning'], ['مساء', 945, 'evening'],
+        ['وقت', 960, 'time'], ['سنة', 955, 'year'], ['شهر', 940, 'month'], ['أسبوع', 945, 'week'],
+        ['كتاب', 955, 'book'], ['قلم', 940, 'pen'], ['باب', 935, 'door'], ['نافذة', 925, 'window'],
+        ['جيد', 950, 'good'], ['كبير', 945, 'big'], ['صغير', 940, 'small'], ['جديد', 945, 'new']
+      ]
+    },
+    {
+      id: 'ar_daily',
+      label: '🏫 المدرسة والحياة اليومية',
+      words: [
+        ['مدرسة', 965, 'school'], ['معلم', 955, 'teacher'], ['طالب', 955, 'student'], ['صف', 945, 'class'],
+        ['درس', 955, 'lesson'], ['واجب', 940, 'homework'], ['امتحان', 935, 'exam'], ['مكتبة', 930, 'library'],
+        ['دفتر', 935, 'notebook'], ['حقيبة', 930, 'bag'], ['علم', 945, 'science'], ['تاريخ', 935, 'history'],
+        ['فن', 930, 'art'], ['موسيقى', 935, 'music'], ['رياضة', 935, 'sport'], ['لغة', 950, 'language'],
+        ['كلمة', 950, 'word'], ['حرف', 940, 'letter'], ['شاشة', 940, 'screen'], ['حاسوب', 945, 'computer'],
+        ['رسالة', 935, 'message'], ['مدينة', 955, 'city'], ['شارع', 945, 'street'], ['حديقة', 935, 'park'],
+        ['سوق', 930, 'market'], ['قطار', 935, 'train'], ['سيارة', 940, 'car'], ['سفر', 945, 'travel'],
+        ['عمل', 955, 'work'], ['فريق', 935, 'team'], ['صحة', 945, 'health'], ['مستقبل', 940, 'future'],
+        ['أمل', 935, 'hope'], ['هدف', 935, 'goal'], ['نجاح', 945, 'success'], ['ابتسامة', 935, 'smile'],
+        ['سؤال', 945, 'question'], ['جواب', 940, 'answer'], ['قراءة', 950, 'reading'], ['كتابة', 950, 'writing']
+      ]
+    }
+  ],
+  i18n: {
+    docTitle: 'Typing Studio — تعلم الطباعة باللمس مجاناً وبلا إعلانات (100% بدون إنترنت)',
+    appTitle: 'Typing Studio',
+    navLessons: 'الدروس', navWords: 'الكلمات', navReports: 'التقارير', navOptions: 'الإعدادات',
+    hoverHint: 'مرّر الفأرة للأعلى لفتح الإعدادات',
+    speedLabel: 'السرعة', speedUnit: 'حرف/د', accuracyLabel: 'الدقة', progressLabel: 'التقدم',
+    unlockedPrefix: 'مفتوحة', fullscreenEnter: '⛶ ملء الشاشة', fullscreenExit: '✕ خروج',
+    pinIdle: '📌 تثبيت', pinActive: '📌 مثبّت', lessonLabel: 'الدرس:', deckLabel: 'المفردات:',
+    customImportBtn: '＋ استيراد قائمة', toggleHands: 'دليل اليدين', toggleZhEn: 'ترجمة EN',
+    toggleSound: 'الصوت', soundVoice: 'نطق (TTS)', soundPiano: 'بيانو', soundClick: 'نقرة',
+    toggleProjector: 'خط كبير', toggleGamification: 'وضع التحفيز', newLineBtn: 'سطر جديد',
+    footerHintEn: '💡 انظر إلى الشاشة وضع أصابعك على الصف الأساسي (ش س ي ب / ت ن م ك)',
+    nextKeyPrefix: 'المفتاح التالي: ', useFingerPrefix: '← استخدم "', useFingerSuffix: '"',
+    lessonHudPrefix: 'الدرس ', lessonHudSuffix: '', groupPrefix: 'مجموعة ', groupSuffix: '',
+    weakHud: 'المفاتيح الصعبة', reportsHud: 'التقارير', optionsHud: 'الإعدادات',
+    repTotalKeys: 'إجمالي الضغطات', repAvgSpeed: 'متوسط السرعة', repAvgAcc: 'متوسط الدقة',
+    repHeatTitle: '🗺️ خريطة إتقان 41 مفتاحاً', repHeatDesc: 'شاهد بنظرة واحدة المفاتيح المتقنة (أخضر) والتي تحتاج تدريباً (أحمر).',
+    repHeatMastered: 'متقنة {n} / 41', repHeatLegNone: 'جديد', repHeatLegGood: 'متقن (≥95%)',
+    repHeatLegMid: 'قيد التطور', repHeatLegWeak: 'يحتاج تدريباً',
+    repWeakBtn: '🎯 تدريب المفاتيح الصعبة', optTitle: 'الإعدادات', optKbLabel: 'لوحة المفاتيح للتدريب',
+    optUiLangLabel: 'لغة الواجهة', optThemeTitle: 'ألوان مريحة للعين وعالية التباين',
+    obTitle: '👋 خطوتك الأولى في الطباعة باللمس (15 ثانية)', obSubtitle: 'من اليوم الأول، انظر إلى الشاشة دون النظر إلى لوحة المفاتيح:',
+    obStepText: 'تحسّس بسبابتيك النتوء الصغير على مفتاحي ب (F) و ت (J) واضغط كل منهما مرة واحدة!',
+    obLeftHint: 'السبابة اليسرى', obRightHint: 'السبابة اليمنى', obWaiting: 'اضغط مفتاحي ب (F) و ت (J)',
+    obDone: '🎉 رائع! ضع بقية الأصابع بجانبهما (ش س ي ب / ت ن م ك) ولنبدأ!', obSkip: 'تخطي',
+    defaultUserName: 'ضيف',
+    fingers: { lp: 'خنصر يسار', lr: 'بنصر يسار', lm: 'وسطى يسار', li: 'سبابة يسار', ri: 'سبابة يمين', rm: 'وسطى يمين', rr: 'بنصر يمين', rp: 'خنصر يمين', thumb: 'الإبهام', lthumb: 'إبهام يسار', rthumb: 'إبهام يمين' }
+  }
+});

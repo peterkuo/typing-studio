@@ -2859,6 +2859,8 @@ function syncDynamicLanguageAndKeyboardSelects() {
 function applyUiLanguage() {
   const lang = state.options.uiLang || 'zh-TW';
   document.documentElement.lang = lang;
+  const uiPack = (typeof getGlobalPackByUiLang === 'function') ? getGlobalPackByUiLang(lang) : null;
+  document.documentElement.dir = (uiPack && uiPack.rtl) ? 'rtl' : 'ltr';
 
   applyStaticI18nDOM();
   syncDynamicLanguageAndKeyboardSelects();

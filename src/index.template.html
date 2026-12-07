@@ -268,6 +268,16 @@
 
     <!-- ==================== 學習報告視圖 (Reports) ==================== -->
     <section id="view-reports" class="hidden flex-1 flex-col gap-4 min-h-0 subview-scroll pb-4">
+      <div class="surface-card rounded-2xl px-5 py-3.5 shrink-0 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div data-i18n="repExportTitle" class="font-bold text-sm sm:text-base">📸 一鍵產出學習成績單圖片（交作業／分享專用）</div>
+          <div data-i18n="repExportDesc" class="text-xs opacity-65">自動包含姓名、日期時間、41 鍵熱圖與防篡改驗證碼，100% 離線產生高畫質 PNG。</div>
+        </div>
+        <button id="btn-export-report-card" data-i18n="repExportBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0 cursor-pointer">
+          📸 匯出成績單圖片 (.png)
+        </button>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 shrink-0">
         <div class="surface-card rounded-2xl p-5">
           <div data-i18n="repTotalKeys" class="text-xs font-bold opacity-65">累計總擊鍵數</div>

@@ -718,6 +718,16 @@ body.projector-mode .word-zhuyin-sub {
 
     <!-- ==================== 學習報告視圖 (Reports) ==================== -->
     <section id="view-reports" class="hidden flex-1 flex-col gap-4 min-h-0 subview-scroll pb-4">
+      <div class="surface-card rounded-2xl px-5 py-3.5 shrink-0 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div data-i18n="repExportTitle" class="font-bold text-sm sm:text-base">📸 一鍵產出學習成績單圖片（交作業／分享專用）</div>
+          <div data-i18n="repExportDesc" class="text-xs opacity-65">自動包含姓名、日期時間、41 鍵熱圖與防篡改驗證碼，100% 離線產生高畫質 PNG。</div>
+        </div>
+        <button id="btn-export-report-card" data-i18n="repExportBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0 cursor-pointer">
+          📸 匯出成績單圖片 (.png)
+        </button>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 shrink-0">
         <div class="surface-card rounded-2xl p-5">
           <div data-i18n="repTotalKeys" class="text-xs font-bold opacity-65">累計總擊鍵數</div>
@@ -1309,6 +1319,11 @@ const I18N = {
     repTotalKeys: '累計總擊鍵數',
     repAvgSpeed: '歷史平均速度',
     repAvgAcc: '歷史平均準確率',
+    repExportTitle: '📸 一鍵產出學習成績單圖片（交作業／分享專用）',
+    repExportDesc: '自動包含姓名、日期時間、41 鍵熱圖與防篡改驗證碼，100% 離線產生高畫質 PNG。',
+    repExportBtn: '📸 匯出成績單圖片 (.png)',
+    repExportDone: '📸 已下載學習成績單圖片（含日期與驗證碼）！',
+    repCardTitle: '盲打學習成績單',
     repHeatTitle: '🗺️ 41 鍵盲打熟練度熱圖',
     repHeatDesc: '一眼看懂每顆按鍵的熟練程度（滑鼠移至或點擊按鍵可查看詳細準確率）。',
     repHeatMastered: '已熟練 {n} / 41 鍵',
@@ -1590,6 +1605,11 @@ const I18N = {
     repTotalKeys: 'Total Keystrokes',
     repAvgSpeed: 'Average Speed',
     repAvgAcc: 'Average Accuracy',
+    repExportTitle: '📸 Export Shareable Progress Card (Homework & Sharing)',
+    repExportDesc: 'Generates an offline high-res PNG with name, timestamp, 41-key heatmap & verification code.',
+    repExportBtn: '📸 Export Report Card (.png)',
+    repExportDone: '📸 Progress report card downloaded (.png)!',
+    repCardTitle: 'Touch Typing Progress Certificate',
     repHeatTitle: '🗺️ 41-Key Mastery Heatmap',
     repHeatDesc: 'See your per-key accuracy at a glance (hover or click any key for exact stats).',
     repHeatMastered: 'Mastered {n} / 41 keys',
@@ -1873,6 +1893,11 @@ const I18N = {
     repTotalKeys: '累計タイプ数',
     repAvgSpeed: '平均速度',
     repAvgAcc: '平均正確率',
+    repExportTitle: '📸 学習レポート画像を書き出す（提出・シェア用）',
+    repExportDesc: '名前・日時・41キーヒートマップ・確認コード入りの高画質PNGをオフライン生成します。',
+    repExportBtn: '📸 成績カード保存 (.png)',
+    repExportDone: '📸 学習レポート画像をダウンロードしました！',
+    repCardTitle: 'タッチタイピング学習レポート',
     repHeatTitle: '🗺️ 41キー習熟度ヒートマップ',
     repHeatDesc: '緑・黄・赤で苦手なキーが一目で分かります（キーにカーソルを合わせると詳細を表示）。',
     repHeatMastered: 'マスター {n} / 41 キー',
@@ -2151,6 +2176,11 @@ const I18N = {
     repTotalKeys: '누적 타수',
     repAvgSpeed: '평균 속도',
     repAvgAcc: '평균 정확도',
+    repExportTitle: '📸 학습 성적표 이미지 저장 (과제 제출·공유용)',
+    repExportDesc: '이름, 날짜/시간, 41키 히트맵, 검증 코드가 포함된 고화질 PNG를 오프라인 생성합니다.',
+    repExportBtn: '📸 성적표 이미지 저장 (.png)',
+    repExportDone: '📸 학습 성적표 이미지를 저장했습니다!',
+    repCardTitle: '타자 연습 학습 성적표',
     repHeatTitle: '🗺️ 41키 숙련도 히트맵',
     repHeatDesc: '초록·노랑·빨강으로 각 키의 숙련도를 한눈에 확인하세요.',
     repHeatMastered: '숙달 {n} / 41 키',
@@ -2429,6 +2459,11 @@ const I18N = {
     repTotalKeys: 'Pulsaciones totales',
     repAvgSpeed: 'Velocidad media',
     repAvgAcc: 'Precisión media',
+    repExportTitle: '📸 Exportar tarjeta de progreso (Tareas y compartir)',
+    repExportDesc: 'Genera un PNG offline con nombre, fecha, mapa de calor de 41 teclas y código de verificación.',
+    repExportBtn: '📸 Descargar tarjeta (.png)',
+    repExportDone: '📸 ¡Tarjeta de progreso descargada (.png)!',
+    repCardTitle: 'Certificado de Mecanografía',
     repHeatTitle: '🗺️ Mapa de calor de dominio (41 teclas)',
     repHeatDesc: 'Visualiza de un vistazo qué teclas dominas (verde) y cuáles necesitas practicar (rojo).',
     repHeatMastered: 'Dominadas {n} / 41 teclas',
@@ -25439,6 +25474,258 @@ function renderMasteryHeatmap() {
   }
 }
 
+function computeReportVerifyCode(name, keys, speed, acc, mastered, dateStr) {
+  const payload = `${name}|${keys}|${speed}|${acc}|${mastered}|${dateStr}|TS2026`;
+  let h = 2166136261;
+  for (let i = 0; i < payload.length; i++) {
+    h ^= payload.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'VER-' + ((h >>> 0) % 0xFFFFFF).toString(16).toUpperCase().padStart(6, '0');
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+
+function exportReportCardPNG() {
+  const W = 1200;
+  const H = 740;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const dark = isDarkTheme();
+  const bgPage = dark ? '#0f172a' : '#f5f4ef';
+  const bgCard = dark ? '#162033' : '#ffffff';
+  const bgSub = dark ? '#1e293b' : '#f8fafc';
+  const fgMain = dark ? '#f1f5f9' : '#0f172a';
+  const fgMuted = dark ? '#94a3b8' : '#64748b';
+  const borderCol = dark ? 'rgba(148,163,184,0.22)' : 'rgba(15,23,42,0.12)';
+  const fontStack = '"Noto Sans TC", "Segoe UI", system-ui, -apple-system, sans-serif';
+
+  // Background
+  ctx.fillStyle = bgPage;
+  ctx.fillRect(0, 0, W, H);
+
+  // Main Card
+  drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 28);
+  ctx.fillStyle = bgCard;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = borderCol;
+  ctx.stroke();
+
+  // Top Accent Bar
+  ctx.save();
+  drawRoundedRect(ctx, 28, 28, W - 56, 12, 6);
+  const grad = ctx.createLinearGradient(28, 28, W - 28, 28);
+  grad.addColorStop(0, '#0284c7');
+  grad.addColorStop(0.5, '#10b981');
+  grad.addColorStop(1, '#f59e0b');
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.restore();
+
+  // Compute Stats
+  const activeProf = getActiveProfile();
+  const userName = getDisplayProfileName(activeProf);
+  const layout = getActiveLayout();
+  const kbMeta = KEYBOARD_LAYOUTS.find(k => k.id === layout) || { flag: '⌨️', nativeLabel: layout };
+  const totalKeys = saved.totalKeystrokes || 0;
+  const avgSpeed = saved.history.length > 0
+    ? Math.round(saved.history.reduce((s, h) => s + h.speed, 0) / saved.history.length)
+    : 0;
+  const avgAcc = saved.history.length > 0
+    ? Math.round(saved.history.reduce((s, h) => s + h.accuracy, 0) / saved.history.length)
+    : 100;
+
+  const stats = saved.keyStats || {};
+  const weaks = saved.weakKeys || {};
+  let masteredCount = 0;
+  KEY_ROWS.flat().forEach(k => {
+    const ks = stats[k.code] || {};
+    const hits = Number(ks.hits) || 0;
+    const errs = Math.max(Number(ks.errs) || 0, Number(weaks[k.code]) || 0);
+    const tot = hits + errs;
+    if (tot > 0 && Math.round((hits / tot) * 100) >= 95 && hits >= 5) masteredCount++;
+  });
+
+  const now = new Date();
+  const pad2 = n => String(n).padStart(2, '0');
+  const dateStr = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+  const timeStr = `${dateStr} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+  const verifyCode = computeReportVerifyCode(userName, totalKeys, avgSpeed, avgAcc, masteredCount, dateStr);
+
+  // Header Left
+  ctx.fillStyle = '#0284c7';
+  ctx.font = `900 32px ${fontStack}`;
+  ctx.fillText('Typing Studio', 68, 96);
+  ctx.fillStyle = fgMuted;
+  ctx.font = `700 18px ${fontStack}`;
+  ctx.fillText(t('repCardTitle'), 68, 126);
+
+  // Header Right (Student + Keyboard + Timestamp)
+  ctx.textAlign = 'right';
+  ctx.fillStyle = fgMain;
+  ctx.font = `800 22px ${fontStack}`;
+  ctx.fillText(`${userName}  ·  ${kbMeta.nativeLabel}`, W - 68, 94);
+  ctx.fillStyle = fgMuted;
+  ctx.font = `600 15px ${fontStack}`;
+  ctx.fillText(timeStr, W - 68, 122);
+  ctx.textAlign = 'left';
+
+  // 4 KPI Cards
+  const kpis = [
+    { label: t('repTotalKeys'), val: totalKeys.toLocaleString(), color: fgMain },
+    { label: t('repAvgSpeed'), val: `${avgSpeed} ${t('speedUnit')}`, color: '#0284c7' },
+    { label: t('repAvgAcc'), val: `${avgAcc}%`, color: '#10b981' },
+    { label: t('repHeatTitle').replace(/^🗺️\s*/, ''), val: `${masteredCount} / 41`, color: '#f59e0b' }
+  ];
+  const kpiGap = 18;
+  const kpiW = (W - 136 - kpiGap * 3) / 4;
+  kpis.forEach((item, idx) => {
+    const x = 68 + idx * (kpiW + kpiGap);
+    const y = 152;
+    drawRoundedRect(ctx, x, y, kpiW, 92, 16);
+    ctx.fillStyle = bgSub;
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = borderCol;
+    ctx.stroke();
+
+    ctx.fillStyle = fgMuted;
+    ctx.font = `700 14px ${fontStack}`;
+    ctx.fillText(item.label.slice(0, 24), x + 20, y + 30);
+    ctx.fillStyle = item.color;
+    ctx.font = `900 30px ${fontStack}`;
+    ctx.fillText(item.val, x + 20, y + 72);
+  });
+
+  // 41-Key Heatmap Container
+  const hmX = 68;
+  const hmY = 266;
+  const hmW = W - 136;
+  const hmH = 368;
+  drawRoundedRect(ctx, hmX, hmY, hmW, hmH, 18);
+  ctx.fillStyle = bgSub;
+  ctx.fill();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = borderCol;
+  ctx.stroke();
+
+  // Heatmap Legend
+  const legItems = [
+    { col: dark ? '#334155' : '#cbd5e1', txt: t('repHeatLegNone') },
+    { col: '#10b981', txt: t('repHeatLegGood') },
+    { col: '#f59e0b', txt: t('repHeatLegMid') },
+    { col: '#f43f5e', txt: t('repHeatLegWeak') }
+  ];
+  let lx = hmX + 24;
+  ctx.font = `700 13px ${fontStack}`;
+  legItems.forEach(lg => {
+    drawRoundedRect(ctx, lx, hmY + 18, 14, 14, 4);
+    ctx.fillStyle = lg.col;
+    ctx.fill();
+    ctx.fillStyle = fgMuted;
+    ctx.fillText(lg.txt, lx + 20, hmY + 30);
+    lx += ctx.measureText(lg.txt).width + 44;
+  });
+
+  // Draw 41 Keys
+  const keyW = 68;
+  const keyH = 52;
+  const kGap = 8;
+  const rowIndent = [0, 26, 44, 68, 0];
+  KEY_ROWS.forEach((row, rIdx) => {
+    const isSpaceRow = row.length === 1 && row[0].wide;
+    const rowWidth = isSpaceRow ? 340 : (row.length * (keyW + kGap) - kGap);
+    const baseStartX = hmX + (hmW - (11 * (keyW + kGap) - kGap)) / 2;
+    const startX = isSpaceRow ? (hmX + (hmW - rowWidth) / 2) : (baseStartX + rowIndent[rIdx]);
+    const y = hmY + 50 + rIdx * (keyH + 10);
+
+    row.forEach((k, cIdx) => {
+      const w = k.wide ? 340 : keyW;
+      const x = isSpaceRow ? startX : (startX + cIdx * (keyW + kGap));
+
+      const ks = stats[k.code] || {};
+      const hits = Number(ks.hits) || 0;
+      const errs = Math.max(Number(ks.errs) || 0, Number(weaks[k.code]) || 0);
+      const tot = hits + errs;
+      const acc = tot > 0 ? Math.round((hits / tot) * 100) : null;
+
+      let fill = dark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.16)';
+      let stroke = dark ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.38)';
+      let txtCol = fgMuted;
+
+      if (acc !== null) {
+        if (acc >= 95 && hits >= 5) {
+          fill = dark ? 'rgba(16,185,129,0.28)' : 'rgba(16,185,129,0.22)';
+          stroke = '#10b981';
+          txtCol = dark ? '#6ee7b7' : '#047857';
+        } else if (acc >= 85) {
+          fill = dark ? 'rgba(245,158,11,0.28)' : 'rgba(251,191,36,0.25)';
+          stroke = '#f59e0b';
+          txtCol = dark ? '#fcd34d' : '#b45309';
+        } else {
+          fill = dark ? 'rgba(244,63,94,0.28)' : 'rgba(244,63,94,0.22)';
+          stroke = '#f43f5e';
+          txtCol = dark ? '#fda4af' : '#be123c';
+        }
+      }
+
+      drawRoundedRect(ctx, x, y, w, keyH, 10);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = txtCol;
+      if (k.wide) {
+        ctx.font = `800 15px ${fontStack}`;
+        ctx.fillText(acc !== null ? `SPACE · ${acc}%` : 'SPACE', x + w / 2, y + 32);
+      } else {
+        const sym = getKeyPrimarySymbol(k.code, layout);
+        ctx.font = `800 17px ${fontStack}`;
+        ctx.fillText(sym, x + w / 2, y + 25);
+        ctx.font = `700 11px monospace`;
+        ctx.fillText(acc !== null ? `${acc}%` : '—', x + w / 2, y + 43);
+      }
+      ctx.textAlign = 'left';
+    });
+  });
+
+  // Footer (Viral Brand Watermark + Verification Code)
+  ctx.fillStyle = fgMuted;
+  ctx.font = `600 15px ${fontStack}`;
+  ctx.fillText('Learn Touch Typing & Languages Together · Free & 100% Offline · peterkuo.github.io/typing-studio', 68, H - 56);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#0284c7';
+  ctx.font = `800 15px monospace`;
+  ctx.fillText(`CODE: ${verifyCode}`, W - 68, H - 56);
+  ctx.textAlign = 'left';
+
+  // Trigger Download
+  const safeName = userName.replace(/[^\w\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3-]+/g, '_').slice(0, 18) || 'student';
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = `TypingStudio_${safeName}_${dateStr}.png`;
+  a.click();
+  showBanner(t('repExportDone'));
+}
+
 function renderReports() {
   document.getElementById('rep-total-keys').textContent = saved.totalKeystrokes.toLocaleString();
   renderMasteryHeatmap();
@@ -27164,7 +27451,12 @@ function init() {
     document.getElementById('completion-banner').classList.add('hidden');
   });
 
-  // 弱點特訓
+  // 弱點特訓與成績單圖片匯出
+  document.getElementById('btn-export-report-card')?.addEventListener('click', (e) => {
+    exportReportCardPNG();
+    e.target.blur();
+  });
+
   document.getElementById('btn-start-weak-drill').addEventListener('click', () => {
     const topWeak = Object.entries(saved.weakKeys)
       .filter(([code, cnt]) => cnt > 0 && CODE_TO_KEY[code] && code !== 'Space')

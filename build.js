@@ -11,7 +11,7 @@ const twCss = fs.readFileSync(path.join(root, 'css/tailwind.min.css'), 'utf8');
 const customCss = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8')
   .replace(/@import\s+url\([^)]+\);\s*/g, ''); // 移除外部 Google Fonts 連線，離線零等待
 
-const jsFiles = ['js/i18n.js', 'js/keyboard.js', 'js/corpus.js', 'js/corpus_en.js', 'js/corpus_ja.js', 'js/corpus_ko.js', 'js/corpus_es.js', 'js/corpus_global_1.js', 'js/app.js'];
+const jsFiles = ['js/i18n.js', 'js/keyboard.js', 'js/corpus.js', 'js/corpus_en.js', 'js/corpus_ja.js', 'js/corpus_ko.js', 'js/corpus_es.js', 'js/corpus_global_1.js', 'js/corpus_global_2.js', 'js/app.js'];
 const combinedJs = jsFiles
   .map(f => `/* === ${f} === */\n` + fs.readFileSync(path.join(root, f), 'utf8'))
   .join('\n\n')

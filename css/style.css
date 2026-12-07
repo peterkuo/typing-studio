@@ -1,0 +1,326 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --bg-page: #f5f4ef;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f8fafc;
+  --bg-drawer: rgba(255, 255, 255, 0.94);
+  --bg-handle: rgba(255, 255, 255, 0.86);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-done: #94a3b8;
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+  --key-shadow: 0 3px 0 rgba(15, 23, 42, 0.14);
+  --prompt-card-bg: #ffffff;
+  --prompt-word-bg: rgba(15, 23, 42, 0.03);
+  --prompt-word-active: rgba(250, 204, 21, 0.16);
+  --prompt-word-border: rgba(15, 23, 42, 0.10);
+  --palm-fill: rgba(148, 163, 184, 0.13);
+  --palm-stroke: rgba(100, 116, 139, 0.45);
+  --finger-fill: rgba(255, 255, 255, 0.24);
+  --finger-stroke: rgba(100, 116, 139, 0.50);
+  --tip-dot-fill: rgba(100, 116, 139, 0.55);
+}
+
+html.theme-sage {
+  --bg-page: #e9f1eb;
+  --bg-surface: #f7fbf8;
+  --bg-surface-alt: #eef6f0;
+  --bg-drawer: rgba(244, 250, 246, 0.95);
+  --bg-handle: rgba(247, 251, 248, 0.90);
+  --border-subtle: rgba(20, 62, 42, 0.11);
+  --border-strong: rgba(20, 62, 42, 0.20);
+  --text-main: #1d3328;
+  --text-muted: #527060;
+  --text-done: #8fa99b;
+  --shadow-card: 0 4px 20px rgba(20, 62, 42, 0.06);
+  --key-shadow: 0 3px 0 rgba(20, 62, 42, 0.14);
+  --prompt-card-bg: #f7fbf8;
+  --prompt-word-bg: rgba(20, 62, 42, 0.035);
+  --prompt-word-active: rgba(250, 204, 21, 0.18);
+  --prompt-word-border: rgba(20, 62, 42, 0.12);
+  --palm-fill: rgba(82, 112, 96, 0.12);
+  --palm-stroke: rgba(66, 98, 81, 0.45);
+  --finger-fill: rgba(255, 255, 255, 0.26);
+  --finger-stroke: rgba(66, 98, 81, 0.50);
+  --tip-dot-fill: rgba(66, 98, 81, 0.55);
+}
+
+html.theme-sakura {
+  --bg-page: #faf1f4;
+  --bg-surface: #fffcfd;
+  --bg-surface-alt: #f8ecf0;
+  --bg-drawer: rgba(255, 250, 252, 0.95);
+  --bg-handle: rgba(255, 252, 253, 0.90);
+  --border-subtle: rgba(120, 48, 76, 0.10);
+  --border-strong: rgba(120, 48, 76, 0.19);
+  --text-main: #35212b;
+  --text-muted: #7c5c6b;
+  --text-done: #b39aa6;
+  --shadow-card: 0 4px 20px rgba(120, 48, 76, 0.06);
+  --key-shadow: 0 3px 0 rgba(120, 48, 76, 0.13);
+  --prompt-card-bg: #fffcfd;
+  --prompt-word-bg: rgba(120, 48, 76, 0.03);
+  --prompt-word-active: rgba(250, 204, 21, 0.18);
+  --prompt-word-border: rgba(120, 48, 76, 0.11);
+  --palm-fill: rgba(124, 92, 107, 0.12);
+  --palm-stroke: rgba(124, 92, 107, 0.44);
+  --finger-fill: rgba(255, 255, 255, 0.28);
+  --finger-stroke: rgba(124, 92, 107, 0.48);
+  --tip-dot-fill: rgba(124, 92, 107, 0.55);
+}
+
+html.theme-dark {
+  --bg-page: #0f172a;
+  --bg-surface: #162033;
+  --bg-surface-alt: #1e293b;
+  --bg-drawer: rgba(15, 23, 42, 0.95);
+  --bg-handle: rgba(30, 41, 59, 0.88);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.26);
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-done: #475569;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.28);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.40);
+  --prompt-card-bg: #1e293b;
+  --prompt-word-bg: rgba(255, 255, 255, 0.04);
+  --prompt-word-active: rgba(250, 204, 21, 0.15);
+  --prompt-word-border: rgba(148, 163, 184, 0.18);
+  --palm-fill: rgba(148, 163, 184, 0.10);
+  --palm-stroke: rgba(148, 163, 184, 0.42);
+  --finger-fill: rgba(255, 255, 255, 0.06);
+  --finger-stroke: rgba(148, 163, 184, 0.45);
+  --tip-dot-fill: rgba(148, 163, 184, 0.55);
+}
+
+html.theme-forest {
+  --bg-page: #0d1915;
+  --bg-surface: #142620;
+  --bg-surface-alt: #1a3129;
+  --bg-drawer: rgba(13, 25, 21, 0.95);
+  --bg-handle: rgba(20, 38, 32, 0.90);
+  --border-subtle: rgba(134, 205, 174, 0.16);
+  --border-strong: rgba(134, 205, 174, 0.28);
+  --text-main: #dceee5;
+  --text-muted: #8cb2a0;
+  --text-done: #466658;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.32);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.44);
+  --prompt-card-bg: #182d26;
+  --prompt-word-bg: rgba(255, 255, 255, 0.04);
+  --prompt-word-active: rgba(250, 204, 21, 0.15);
+  --prompt-word-border: rgba(134, 205, 174, 0.18);
+  --palm-fill: rgba(140, 178, 160, 0.10);
+  --palm-stroke: rgba(140, 178, 160, 0.42);
+  --finger-fill: rgba(255, 255, 255, 0.06);
+  --finger-stroke: rgba(140, 178, 160, 0.46);
+  --tip-dot-fill: rgba(140, 178, 160, 0.55);
+}
+
+html.theme-warmdark {
+  --bg-page: #1a1614;
+  --bg-surface: #251f1c;
+  --bg-surface-alt: #2f2723;
+  --bg-drawer: rgba(26, 22, 20, 0.95);
+  --bg-handle: rgba(37, 31, 28, 0.90);
+  --border-subtle: rgba(214, 194, 178, 0.16);
+  --border-strong: rgba(214, 194, 178, 0.26);
+  --text-main: #efe6de;
+  --text-muted: #b5a396;
+  --text-done: #66584f;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.34);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  --prompt-card-bg: #2a231f;
+  --prompt-word-bg: rgba(255, 255, 255, 0.04);
+  --prompt-word-active: rgba(250, 204, 21, 0.16);
+  --prompt-word-border: rgba(214, 194, 178, 0.18);
+  --palm-fill: rgba(181, 163, 150, 0.10);
+  --palm-stroke: rgba(181, 163, 150, 0.42);
+  --finger-fill: rgba(255, 255, 255, 0.06);
+  --finger-stroke: rgba(181, 163, 150, 0.46);
+  --tip-dot-fill: rgba(181, 163, 150, 0.55);
+}
+
+/* 讓深色主題下的下拉選單選項維持高對比可讀 */
+select option {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  user-select: none;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.font-mono-zh {
+  font-family: "JetBrains Mono", "Microsoft JhengHei", "Noto Sans TC", monospace;
+}
+
+/* 通用表面卡片 */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+/* 頂部自動收縮抽屜 (Overlay，絕不推動下方排版) */
+#top-drawer {
+  background-color: var(--bg-drawer);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transform: translateY(-102%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+#top-drawer.drawer-open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 頂部收縮狀態的極簡提示膠囊 */
+#drawer-handle {
+  background-color: var(--bg-handle);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#top-drawer.drawer-open ~ #top-hover-zone #drawer-handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 嚴格固定高度題目框：無論內容多寡絕不撐開高度 */
+#typing-display-box {
+  height: clamp(128px, 22vh, 176px);
+  flex: none;
+  background-color: var(--prompt-card-bg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+/* 錯誤震動動畫 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.animate-shake {
+  animation: shake 0.22s ease-in-out;
+}
+
+/* 鍵盤按鍵 */
+.key-cap {
+  transition: transform 0.08s ease, background-color 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  box-shadow: var(--key-shadow);
+  width: clamp(44px, 5.4vw, 68px);
+  height: clamp(44px, 7.6vh, 66px);
+}
+
+.key-cap.key-space {
+  width: clamp(240px, 31vw, 390px);
+  height: clamp(40px, 6.6vh, 58px);
+}
+
+.key-cap.active-target {
+  background-color: #facc15 !important;
+  color: #0f172a !important;
+  border-color: #ca8a04 !important;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.55), 0 4px 0 #ca8a04 !important;
+  transform: translateY(-2px) scale(1.05);
+  z-index: 15;
+}
+
+.key-cap.wrong-flash {
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  border-color: #b91c1c !important;
+  transform: translateY(1px);
+}
+
+.key-cap.pressed-ok {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.18) !important;
+}
+
+/* 基準鍵 F / J 定位點 */
+.home-bump::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background-color: currentColor;
+  opacity: 0.48;
+}
+
+/* 浮動半透明雙手與動態指引線動畫 */
+@keyframes dash-flow {
+  to { stroke-dashoffset: -24; }
+}
+.guide-curve-anim {
+  stroke-dasharray: 7 5;
+  animation: dash-flow 0.65s linear infinite;
+}
+
+@keyframes tip-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.42); opacity: 0.72; }
+}
+.fingertip-active {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tip-pulse 1s ease-in-out infinite;
+}
+
+.finger-shape {
+  transition: fill 0.14s ease, stroke 0.14s ease, stroke-width 0.14s ease;
+}
+
+/* 教學大字模式（不改變題目框固定高度，靠單行等比縮放維持排版） */
+body.projector-mode .key-zh {
+  font-size: 1.5rem !important;
+}
+body.projector-mode .prompt-lesson-char {
+  font-size: 2.85rem !important;
+}
+body.projector-mode .word-char-main {
+  font-size: 2.35rem !important;
+}
+body.projector-mode .word-zhuyin-sub {
+  font-size: 1.35rem !important;
+}
+
+/* 報告與設定頁面：可捲動但外層保持 100vh */
+.subview-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}

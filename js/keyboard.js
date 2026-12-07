@@ -1,0 +1,482 @@
+/**
+ * ============================================================
+ * 大千注音鍵盤 (41 鍵)、漸進式 9 課定義、基準鍵對齊浮動雙手與動態指法連線
+ * ============================================================
+ */
+
+const KEY_ROWS = [
+  // Row 1: 數字排
+  [
+    { code: 'Digit1', zh: 'ㄅ', en: '1', finger: '左手小指', zone: 'lp' },
+    { code: 'Digit2', zh: 'ㄉ', en: '2', finger: '左手無名指', zone: 'lr' },
+    { code: 'Digit3', zh: 'ˇ', en: '3', finger: '左手中指', zone: 'lm' },
+    { code: 'Digit4', zh: 'ˋ', en: '4', finger: '左手食指', zone: 'li' },
+    { code: 'Digit5', zh: 'ㄓ', en: '5', finger: '左手食指', zone: 'li' },
+    { code: 'Digit6', zh: 'ˊ', en: '6', finger: '右手食指', zone: 'ri' },
+    { code: 'Digit7', zh: '˙', en: '7', finger: '右手食指', zone: 'ri' },
+    { code: 'Digit8', zh: 'ㄚ', en: '8', finger: '右手中指', zone: 'rm' },
+    { code: 'Digit9', zh: 'ㄞ', en: '9', finger: '右手無名指', zone: 'rr' },
+    { code: 'Digit0', zh: 'ㄢ', en: '0', finger: '右手小指', zone: 'rp' },
+    { code: 'Minus',  zh: 'ㄦ', en: '-', finger: '右手小指', zone: 'rp' }
+  ],
+  // Row 2: 上排
+  [
+    { code: 'KeyQ', zh: 'ㄆ', en: 'Q', finger: '左手小指', zone: 'lp' },
+    { code: 'KeyW', zh: 'ㄊ', en: 'W', finger: '左手無名指', zone: 'lr' },
+    { code: 'KeyE', zh: 'ㄍ', en: 'E', finger: '左手中指', zone: 'lm' },
+    { code: 'KeyR', zh: 'ㄐ', en: 'R', finger: '左手食指', zone: 'li' },
+    { code: 'KeyT', zh: 'ㄔ', en: 'T', finger: '左手食指', zone: 'li' },
+    { code: 'KeyY', zh: 'ㄗ', en: 'Y', finger: '右手食指', zone: 'ri' },
+    { code: 'KeyU', zh: 'ㄧ', en: 'U', finger: '右手食指', zone: 'ri' },
+    { code: 'KeyI', zh: 'ㄛ', en: 'I', finger: '右手中指', zone: 'rm' },
+    { code: 'KeyO', zh: 'ㄟ', en: 'O', finger: '右手無名指', zone: 'rr' },
+    { code: 'KeyP', zh: 'ㄣ', en: 'P', finger: '右手小指', zone: 'rp' }
+  ],
+  // Row 3: 基準排
+  [
+    { code: 'KeyA', zh: 'ㄇ', en: 'A', finger: '左手小指', zone: 'lp' },
+    { code: 'KeyS', zh: 'ㄋ', en: 'S', finger: '左手無名指', zone: 'lr' },
+    { code: 'KeyD', zh: 'ㄎ', en: 'D', finger: '左手中指', zone: 'lm' },
+    { code: 'KeyF', zh: 'ㄑ', en: 'F', finger: '左手食指', zone: 'li', home: true },
+    { code: 'KeyG', zh: 'ㄕ', en: 'G', finger: '左手食指', zone: 'li' },
+    { code: 'KeyH', zh: 'ㄘ', en: 'H', finger: '右手食指', zone: 'ri' },
+    { code: 'KeyJ', zh: 'ㄨ', en: 'J', finger: '右手食指', zone: 'ri', home: true },
+    { code: 'KeyK', zh: 'ㄜ', en: 'K', finger: '右手中指', zone: 'rm' },
+    { code: 'KeyL', zh: 'ㄠ', en: 'L', finger: '右手無名指', zone: 'rr' },
+    { code: 'Semicolon', zh: 'ㄤ', en: ';', finger: '右手小指', zone: 'rp' }
+  ],
+  // Row 4: 下排
+  [
+    { code: 'KeyZ', zh: 'ㄈ', en: 'Z', finger: '左手小指', zone: 'lp' },
+    { code: 'KeyX', zh: 'ㄌ', en: 'X', finger: '左手無名指', zone: 'lr' },
+    { code: 'KeyC', zh: 'ㄏ', en: 'C', finger: '左手中指', zone: 'lm' },
+    { code: 'KeyV', zh: 'ㄒ', en: 'V', finger: '左手食指', zone: 'li' },
+    { code: 'KeyB', zh: 'ㄖ', en: 'B', finger: '左手食指', zone: 'li' },
+    { code: 'KeyN', zh: 'ㄙ', en: 'N', finger: '右手食指', zone: 'ri' },
+    { code: 'KeyM', zh: 'ㄩ', en: 'M', finger: '右手食指', zone: 'ri' },
+    { code: 'Comma', zh: 'ㄝ', en: ',', finger: '右手中指', zone: 'rm' },
+    { code: 'Period', zh: 'ㄡ', en: '.', finger: '右手無名指', zone: 'rr' },
+    { code: 'Slash', zh: 'ㄥ', en: '/', finger: '右手小指', zone: 'rp' }
+  ],
+  // Row 5: 空白鍵
+  [
+    { code: 'Space', zh: '␣', en: 'SPACE', label: 'SPACE (一聲 / 空格)', finger: '大拇指', zone: 'thumb', wide: true }
+  ]
+];
+
+const CODE_TO_KEY = {};
+const ZH_TO_CODE = {};
+const EN_CHAR_TO_CODE = {};
+KEY_ROWS.flat().forEach(k => {
+  CODE_TO_KEY[k.code] = k;
+  ZH_TO_CODE[k.zh] = k.code;
+  if (k.code === 'Space') {
+    EN_CHAR_TO_CODE[' '] = 'Space';
+  } else {
+    EN_CHAR_TO_CODE[k.en.toLowerCase()] = k.code;
+  }
+});
+ZH_TO_CODE[' '] = 'Space';
+
+// 低疲勞柔和配色（支援柔和米白淺色與靜謐深藍護眼主題）
+const ZONE_PALETTES = {
+  light: {
+    lp:    { bg: '#fef3c7', border: 'rgba(245, 158, 11, 0.36)', text: '#334155' },
+    lr:    { bg: '#dbeafe', border: 'rgba(59, 130, 246, 0.34)', text: '#334155' },
+    lm:    { bg: '#ccfbf1', border: 'rgba(20, 184, 166, 0.34)', text: '#334155' },
+    li:    { bg: '#dcfce7', border: 'rgba(34, 197, 94, 0.34)',  text: '#334155' },
+    ri:    { bg: '#ffe4e6', border: 'rgba(244, 63, 94, 0.32)',  text: '#334155' },
+    rm:    { bg: '#ccfbf1', border: 'rgba(20, 184, 166, 0.34)', text: '#334155' },
+    rr:    { bg: '#dbeafe', border: 'rgba(59, 130, 246, 0.34)', text: '#334155' },
+    rp:    { bg: '#f3e8ff', border: 'rgba(168, 85, 247, 0.34)', text: '#334155' },
+    thumb:  { bg: '#e2e8f0', border: 'rgba(148, 163, 184, 0.45)', text: '#475569' },
+    lthumb: { bg: '#e2e8f0', border: 'rgba(148, 163, 184, 0.45)', text: '#475569' },
+    rthumb: { bg: '#e2e8f0', border: 'rgba(148, 163, 184, 0.45)', text: '#475569' },
+    locked: { bg: '#cbd5e1', border: 'rgba(148, 163, 184, 0.40)', text: '#94a3b8' }
+  },
+  dark: {
+    lp:    { bg: '#3f331d', border: 'rgba(234, 179, 8, 0.35)',  text: '#fef08a' },
+    lr:    { bg: '#1e324a', border: 'rgba(96, 165, 250, 0.35)', text: '#bfdbfe' },
+    lm:    { bg: '#173838', border: 'rgba(45, 212, 191, 0.35)', text: '#99f6e4' },
+    li:    { bg: '#193b29', border: 'rgba(74, 222, 128, 0.35)', text: '#bbf7d0' },
+    ri:    { bg: '#42212b', border: 'rgba(251, 113, 133, 0.36)', text: '#fecdd3' },
+    rm:    { bg: '#173838', border: 'rgba(45, 212, 191, 0.35)', text: '#99f6e4' },
+    rr:    { bg: '#1e324a', border: 'rgba(96, 165, 250, 0.35)', text: '#bfdbfe' },
+    rp:    { bg: '#312344', border: 'rgba(192, 132, 252, 0.35)', text: '#e9d5ff' },
+    thumb:  { bg: '#263244', border: 'rgba(100, 116, 139, 0.45)', text: '#cbd5e1' },
+    lthumb: { bg: '#263244', border: 'rgba(100, 116, 139, 0.45)', text: '#cbd5e1' },
+    rthumb: { bg: '#263244', border: 'rgba(100, 116, 139, 0.45)', text: '#cbd5e1' },
+    locked: { bg: '#1e293b', border: 'rgba(71, 85, 105, 0.45)',  text: '#475569' }
+  }
+};
+
+const ZONE_ACCENT = {
+  lp:     { stroke: '#d97706', fill: 'rgba(245, 158, 11, 0.34)', pillBg: 'rgba(217, 119, 6, 0.14)', pillText: '#b45309', darkText: '#fcd34d' },
+  lr:     { stroke: '#2563eb', fill: 'rgba(59, 130, 246, 0.32)', pillBg: 'rgba(37, 99, 235, 0.14)', pillText: '#1d4ed8', darkText: '#93c5fd' },
+  lm:     { stroke: '#0d9488', fill: 'rgba(20, 184, 166, 0.32)', pillBg: 'rgba(13, 148, 136, 0.14)', pillText: '#0f766e', darkText: '#5eead4' },
+  li:     { stroke: '#16a34a', fill: 'rgba(34, 197, 94, 0.32)',  pillBg: 'rgba(22, 163, 74, 0.14)', pillText: '#15803d', darkText: '#86efac' },
+  ri:     { stroke: '#e11d48', fill: 'rgba(244, 63, 94, 0.30)',  pillBg: 'rgba(225, 29, 72, 0.13)', pillText: '#be123c', darkText: '#fda4af' },
+  rm:     { stroke: '#0d9488', fill: 'rgba(20, 184, 166, 0.32)', pillBg: 'rgba(13, 148, 136, 0.14)', pillText: '#0f766e', darkText: '#5eead4' },
+  rr:     { stroke: '#2563eb', fill: 'rgba(59, 130, 246, 0.32)', pillBg: 'rgba(37, 99, 235, 0.14)', pillText: '#1d4ed8', darkText: '#93c5fd' },
+  rp:     { stroke: '#9333ea', fill: 'rgba(168, 85, 247, 0.32)', pillBg: 'rgba(147, 51, 234, 0.14)', pillText: '#7e22ce', darkText: '#d8b4fe' },
+  thumb:  { stroke: '#ea580c', fill: 'rgba(249, 115, 22, 0.32)', pillBg: 'rgba(234, 88, 12, 0.14)', pillText: '#c2410c', darkText: '#fdba74' },
+  lthumb: { stroke: '#ea580c', fill: 'rgba(249, 115, 22, 0.32)', pillBg: 'rgba(234, 88, 12, 0.14)', pillText: '#c2410c', darkText: '#fdba74' },
+  rthumb: { stroke: '#ea580c', fill: 'rgba(249, 115, 22, 0.32)', pillBg: 'rgba(234, 88, 12, 0.14)', pillText: '#c2410c', darkText: '#fdba74' }
+};
+
+const ZONE_LABELS = {
+  lp: '左手小指',
+  lr: '左手無名指',
+  lm: '左手中指',
+  li: '左手食指',
+  ri: '右手食指',
+  rm: '右手中指',
+  rr: '右手無名指',
+  rp: '右手小指',
+  thumb: '大拇指',
+  lthumb: '左手大拇指',
+  rthumb: '右手大拇指'
+};
+
+// 常用差異鍵位分組（逐鍵快速微調，不強迫整包套用）
+const FINGER_QUICK_GROUPS = {
+  common: [
+    { code: 'KeyC',   label: 'ㄏ (C)',     choices: [{ zone: 'lm', text: '左手中指（標準）' }, { zone: 'li', text: '左手食指' }] },
+    { code: 'Digit6', label: 'ˊ (6)',     choices: [{ zone: 'ri', text: '右手食指（標準）' }, { zone: 'li', text: '左手食指' }] },
+    { code: 'KeyB',   label: 'ㄖ (B)',     choices: [{ zone: 'li', text: '左手食指（標準）' }, { zone: 'ri', text: '右手食指' }] },
+    { code: 'Space',  label: '一聲 (SPACE)', choices: [{ zone: 'thumb', text: '雙手大拇指（標準）' }, { zone: 'rthumb', text: '固定右手大拇指' }, { zone: 'lthumb', text: '固定左手大拇指' }] },
+    { code: 'KeyZ',   label: 'ㄈ (Z)',     choices: [{ zone: 'lp', text: '左手小指（標準）' }, { zone: 'lr', text: '左手無名指' }] },
+    { code: 'KeyX',   label: 'ㄌ (X)',     choices: [{ zone: 'lr', text: '左手無名指（標準）' }, { zone: 'lm', text: '左手中指' }] },
+    { code: 'Digit1', label: 'ㄅ (1)',     choices: [{ zone: 'lp', text: '左手小指（標準）' }, { zone: 'lr', text: '左手無名指' }] },
+    { code: 'Digit0', label: 'ㄢ (0)',     choices: [{ zone: 'rp', text: '右手小指（標準）' }, { zone: 'rr', text: '右手無名指' }] },
+    { code: 'Minus',  label: 'ㄦ (-)',     choices: [{ zone: 'rp', text: '右手小指（標準）' }, { zone: 'rr', text: '右手無名指' }] }
+  ],
+  largeHand: [
+    { code: 'Digit4', label: 'ˋ (4)',     choices: [{ zone: 'li', text: '左手食指（標準）' }, { zone: 'lm', text: '左手中指' }] },
+    { code: 'Digit3', label: 'ˇ (3)',     choices: [{ zone: 'lm', text: '左手中指（標準）' }, { zone: 'lr', text: '左手無名指' }] },
+    { code: 'Digit7', label: '˙ (7)',     choices: [{ zone: 'ri', text: '右手食指（標準）' }, { zone: 'rm', text: '右手中指' }] },
+    { code: 'Digit9', label: 'ㄞ (9)',     choices: [{ zone: 'rr', text: '右手無名指（標準）' }, { zone: 'rm', text: '右手中指' }] },
+    { code: 'KeyQ',   label: 'ㄆ (Q)',     choices: [{ zone: 'lp', text: '左手小指（標準）' }, { zone: 'lr', text: '左手無名指' }] },
+    { code: 'KeyP',   label: 'ㄣ (P)',     choices: [{ zone: 'rp', text: '右手小指（標準）' }, { zone: 'rr', text: '右手無名指' }] },
+    { code: 'Slash',  label: 'ㄥ (/)',     choices: [{ zone: 'rp', text: '右手小指（標準）' }, { zone: 'rr', text: '右手無名指' }] },
+    { code: 'KeyN',   label: 'ㄙ (N)',     choices: [{ zone: 'ri', text: '右手食指（標準）' }, { zone: 'li', text: '左手食指' }] }
+  ]
+};
+
+const ALL_FINGER_CHOICES = [
+  'lp', 'lr', 'lm', 'li', 'lthumb', 'rthumb', 'ri', 'rm', 'rr', 'rp'
+];
+
+function getEffectiveKeyInfo(code, fingerOverrides) {
+  const base = CODE_TO_KEY[code];
+  if (!base) return null;
+  const overrideZone = fingerOverrides && fingerOverrides[code];
+  if (!overrideZone || !ZONE_LABELS[overrideZone]) return base;
+  return {
+    ...base,
+    zone: overrideZone,
+    finger: ZONE_LABELS[overrideZone]
+  };
+}
+
+const LESSONS_BY_LAYOUT = {
+  zhuyin: [
+    { id: 1, titleKey: 'zh_l1', title: '第 1 課：基準排指法 (ㄇㄋㄎㄑ ㄨㄜㄠㄤ)', titleEn: 'Lesson 1: Home Row (ㄇㄋㄎㄑ ㄨㄜㄠㄤ)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
+    { id: 2, titleKey: 'zh_l2', title: '第 2 課：中段與上排食指 (ㄕㄘ ㄐㄔㄗㄧ)', titleEn: 'Lesson 2: Center & Top Index (ㄕㄘ ㄐㄔㄗㄧ)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
+    { id: 3, titleKey: 'zh_l3', title: '第 3 課：上排左右翼 (ㄆㄊㄍ ㄛㄟㄣ)', titleEn: 'Lesson 3: Top Row Outer (ㄆㄊㄍ ㄛㄟㄣ)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
+    { id: 4, titleKey: 'zh_l4', title: '第 4 課：下排左半與中段 (ㄈㄌㄏㄒㄖㄙ)', titleEn: 'Lesson 4: Bottom Left & Center (ㄈㄌㄏㄒㄖㄙ)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN'] },
+    { id: 5, titleKey: 'zh_l5', title: '第 5 課：下排右半 (ㄩㄝㄡㄥ)', titleEn: 'Lesson 5: Bottom Right (ㄩㄝㄡㄥ)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
+    { id: 6, titleKey: 'zh_l6', title: '第 6 課：數字排聲韻母一 (ㄅㄉㄓㄚ)', titleEn: 'Lesson 6: Number Row I (ㄅㄉㄓㄚ)', newKeys: ['Digit1', 'Digit2', 'Digit5', 'Digit8'] },
+    { id: 7, titleKey: 'zh_l7', title: '第 7 課：數字排聲韻母二 (ㄞㄢㄦ)', titleEn: 'Lesson 7: Number Row II (ㄞㄢㄦ)', newKeys: ['Digit9', 'Digit0', 'Minus'] },
+    { id: 8, titleKey: 'zh_l8', title: '第 8 課：四聲與輕聲調鍵 (ˇˋˊ˙)', titleEn: 'Lesson 8: Tone Keys (ˇˋˊ˙)', newKeys: ['Digit3', 'Digit4', 'Digit6', 'Digit7'] },
+    { id: 9, titleKey: 'zh_l9', title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', newKeys: [] }
+  ],
+  en_qwerty: [
+    { id: 1, titleKey: 'en_l1', title: '第 1 課：基準排指法 (A S D F J K L ;)', titleEn: 'Lesson 1: Home Row (A S D F J K L ;)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
+    { id: 2, titleKey: 'en_l2', title: '第 2 課：中段與上排食指 (G H R T Y U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Y U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
+    { id: 3, titleKey: 'en_l3', title: '第 3 課：上排左右翼 (Q W E I O P)', titleEn: 'Lesson 3: Top Row Outer (Q W E I O P)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
+    { id: 4, titleKey: 'en_l4', title: '第 4 課：下排左半與中段 (Z X C V B N)', titleEn: 'Lesson 4: Bottom Left & Center (Z X C V B N)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN'] },
+    { id: 5, titleKey: 'en_l5', title: '第 5 課：下排右半與標點 (M , . /)', titleEn: 'Lesson 5: Bottom Right (M , . /)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
+    { id: 6, titleKey: 'en_l6', title: '第 6 課：26 英文字母綜合複習', titleEn: 'Lesson 6: All 26 Letters Review', newKeys: [] },
+    { id: 7, titleKey: 'en_l7', title: '第 7 課：數字排左半 (1 2 3 4 5)', titleEn: 'Lesson 7: Number Row Left (1 2 3 4 5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
+    { id: 8, titleKey: 'en_l8', title: '第 8 課：數字排右半 (6 7 8 9 0 -)', titleEn: 'Lesson 8: Number Row Right (6 7 8 9 0 -)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
+    { id: 9, titleKey: 'en_l9', title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', newKeys: [] }
+  ]
+};
+
+function getLessonsForLayout(layoutId) {
+  return LESSONS_BY_LAYOUT[layoutId] || LESSONS_BY_LAYOUT.zhuyin;
+}
+
+function getUnlockedKeysForLesson(lessonId, layoutId = 'zhuyin') {
+  const list = getLessonsForLayout(layoutId);
+  const keys = [];
+  for (const lesson of list) {
+    if (lesson.id <= lessonId) {
+      keys.push(...lesson.newKeys);
+    }
+  }
+  return keys;
+}
+
+function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
+  const k = CODE_TO_KEY[code];
+  if (!k) return '';
+  if (k.code === 'Space') return '␣';
+  return layoutId === 'en_qwerty' ? k.en : k.zh;
+}
+
+function buildKeyboardDOM(layoutId = 'zhuyin') {
+  const container = document.getElementById('virtual-keyboard');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', 'pl-14 sm:pl-16', 'justify-center'];
+  const isEn = layoutId === 'en_qwerty';
+
+  KEY_ROWS.forEach((row, rIdx) => {
+    const rowEl = document.createElement('div');
+    rowEl.className = `flex items-center gap-1.5 sm:gap-2 ${rowOffsets[rIdx]}`;
+
+    row.forEach(k => {
+      const keyEl = document.createElement('div');
+      keyEl.id = `key-${k.code}`;
+      keyEl.dataset.code = k.code;
+
+      if (k.wide) {
+        keyEl.className = 'key-cap key-space relative rounded-xl border flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide select-none';
+        keyEl.innerHTML = `<span>${isEn ? 'SPACE' : k.label}</span>`;
+      } else if (isEn) {
+        keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
+        keyEl.innerHTML = `
+          <span class="key-zh text-lg sm:text-2xl font-mono font-bold leading-none">${k.en}</span>
+        `;
+      } else {
+        keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
+        keyEl.innerHTML = `
+          <span class="key-zh text-lg sm:text-xl font-bold leading-none">${k.zh}</span>
+          <span class="key-en text-[10px] sm:text-xs font-mono opacity-65 mt-0.5 leading-none">${k.en}</span>
+        `;
+      }
+      rowEl.appendChild(keyEl);
+    });
+
+    container.appendChild(rowEl);
+  });
+}
+
+function getKeyCenterInWrapper(code) {
+  const wrapper = document.getElementById('keyboard-hands-wrapper');
+  const el = document.getElementById(`key-${code}`);
+  if (!wrapper || !el) return null;
+  const wR = wrapper.getBoundingClientRect();
+  const kR = el.getBoundingClientRect();
+  if (!wR.width || !kR.width) return null;
+  return {
+    x: kR.left + kR.width / 2 - wR.left,
+    y: kR.top + kR.height / 2 - wR.top,
+    w: kR.width,
+    h: kR.height
+  };
+}
+
+function makeFingerCapsulePath(tx, ty, bx, by, rTip, rBase) {
+  const dx = bx - tx;
+  const dy = by - ty;
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len;
+  const ny = dx / len;
+
+  return `M ${(bx + nx * rBase).toFixed(1)} ${(by + ny * rBase).toFixed(1)} ` +
+         `L ${(tx + nx * rTip).toFixed(1)} ${(ty + ny * rTip).toFixed(1)} ` +
+         `A ${rTip.toFixed(1)} ${rTip.toFixed(1)} 0 1 1 ${(tx - nx * rTip).toFixed(1)} ${(ty - ny * rTip).toFixed(1)} ` +
+         `L ${(bx - nx * rBase).toFixed(1)} ${(by - ny * rBase).toFixed(1)} Z`;
+}
+
+/**
+ * 依實體基準鍵 (A S D F / J K L ; / Space) DOM 座標動態繪製浮動半透明雙手，
+ * 確保平常 10 根手指頭精準停駐在正確休息鍵位上，不因視窗縮放而偏移。
+ */
+function buildFloatingHandsSVG() {
+  const svg = document.getElementById('floating-hands-svg');
+  if (!svg) return;
+
+  const kA = getKeyCenterInWrapper('KeyA');
+  const kS = getKeyCenterInWrapper('KeyS');
+  const kD = getKeyCenterInWrapper('KeyD');
+  const kF = getKeyCenterInWrapper('KeyF');
+  const kJ = getKeyCenterInWrapper('KeyJ');
+  const kK = getKeyCenterInWrapper('KeyK');
+  const kL = getKeyCenterInWrapper('KeyL');
+  const kSemi = getKeyCenterInWrapper('Semicolon');
+  const kSp = getKeyCenterInWrapper('Space');
+
+  if (!kA || !kS || !kD || !kF || !kJ || !kK || !kL || !kSemi || !kSp) return;
+
+  const fingerR = Math.max(9.5, Math.min(14.5, kA.w * 0.22));
+  const baseR = fingerR * 1.12;
+  const knuckleY = kA.y + kA.h * 1.24;
+  const palmBotY = kSp.y + kSp.h * 0.68;
+
+  const leftFingers = [
+    { id: 'lp', tx: kA.x, ty: kA.y, bx: kA.x + 12, by: knuckleY + 8 },
+    { id: 'lr', tx: kS.x, ty: kS.y, bx: kS.x + 7,  by: knuckleY },
+    { id: 'lm', tx: kD.x, ty: kD.y, bx: kD.x - 1,  by: knuckleY - 2 },
+    { id: 'li', tx: kF.x, ty: kF.y, bx: kF.x - 12, by: knuckleY + 5 },
+    { id: 'lthumb', tx: kSp.x - kSp.w * 0.20, ty: kSp.y + 1, bx: kF.x - 18, by: knuckleY + 34, rT: fingerR * 1.04, rB: baseR * 1.08 }
+  ];
+
+  const rightFingers = [
+    { id: 'rthumb', tx: kSp.x + kSp.w * 0.20, ty: kSp.y + 1, bx: kJ.x + 18, by: knuckleY + 34, rT: fingerR * 1.04, rB: baseR * 1.08 },
+    { id: 'ri', tx: kJ.x, ty: kJ.y, bx: kJ.x + 12, by: knuckleY + 5 },
+    { id: 'rm', tx: kK.x, ty: kK.y, bx: kK.x + 1,  by: knuckleY - 2 },
+    { id: 'rr', tx: kL.x, ty: kL.y, bx: kL.x - 7,  by: knuckleY },
+    { id: 'rp', tx: kSemi.x, ty: kSemi.y, bx: kSemi.x - 12, by: knuckleY + 8 }
+  ];
+
+  const lPalmD = `M ${(kA.x + 2).toFixed(1)} ${(knuckleY + 6).toFixed(1)} ` +
+                 `Q ${(kD.x - 10).toFixed(1)} ${(knuckleY - 8).toFixed(1)} ${(kF.x - 3).toFixed(1)} ${(knuckleY + 3).toFixed(1)} ` +
+                 `L ${(kF.x + 8).toFixed(1)} ${(knuckleY + 34).toFixed(1)} ` +
+                 `Q ${(kD.x + 10).toFixed(1)} ${(palmBotY + 12).toFixed(1)} ${(kS.x + 10).toFixed(1)} ${(palmBotY + 10).toFixed(1)} ` +
+                 `Q ${(kA.x - 5).toFixed(1)} ${(palmBotY - 2).toFixed(1)} ${(kA.x + 2).toFixed(1)} ${(knuckleY + 6).toFixed(1)} Z`;
+
+  const rPalmD = `M ${(kSemi.x - 2).toFixed(1)} ${(knuckleY + 6).toFixed(1)} ` +
+                 `Q ${(kK.x + 10).toFixed(1)} ${(knuckleY - 8).toFixed(1)} ${(kJ.x + 3).toFixed(1)} ${(knuckleY + 3).toFixed(1)} ` +
+                 `L ${(kJ.x - 8).toFixed(1)} ${(knuckleY + 34).toFixed(1)} ` +
+                 `Q ${(kK.x - 10).toFixed(1)} ${(palmBotY + 12).toFixed(1)} ${(kL.x - 10).toFixed(1)} ${(palmBotY + 10).toFixed(1)} ` +
+                 `Q ${(kSemi.x + 5).toFixed(1)} ${(palmBotY - 2).toFixed(1)} ${(kSemi.x - 2).toFixed(1)} ${(knuckleY + 6).toFixed(1)} Z`;
+
+  const renderHand = (palmD, fingers) => {
+    const fHtml = fingers.map(f => {
+      const d = makeFingerCapsulePath(f.tx, f.ty, f.bx, f.by, f.rT || fingerR, f.rB || baseR);
+      return `
+        <g data-finger="${f.id}">
+          <path class="finger-shape" d="${d}" stroke-width="1.9" stroke-linejoin="round" />
+          <circle class="fingertip-dot" data-tip="${f.id}" cx="${f.tx.toFixed(1)}" cy="${f.ty.toFixed(1)}" r="4.2" stroke="#ffffff" stroke-width="1.4" />
+        </g>`;
+    }).join('');
+    return `<g opacity="0.92"><path class="palm-shape" d="${palmD}" stroke-width="1.8" stroke-linejoin="round" />${fHtml}</g>`;
+  };
+
+  svg.innerHTML = renderHand(lPalmD, leftFingers) + renderHand(rPalmD, rightFingers);
+}
+
+function updateHandAndGuideLine(targetCode, showHands, fingerOverrides) {
+  const handsSvg = document.getElementById('floating-hands-svg');
+  const overlaySvg = document.getElementById('guide-overlay-svg');
+  const curveEl = document.getElementById('guide-curve');
+  const startDot = document.getElementById('guide-start-dot');
+  const arrowPath = document.getElementById('guide-arrow-path');
+  const homeRing = document.getElementById('guide-home-ring');
+
+  if (!handsSvg || !overlaySvg) return;
+
+  handsSvg.classList.toggle('hidden', !showHands);
+  overlaySvg.classList.toggle('hidden', !showHands);
+
+  if (!showHands) return;
+
+  if (!handsSvg.querySelector('g[data-finger]')) {
+    buildFloatingHandsSVG();
+  }
+
+  const cs = getComputedStyle(document.documentElement);
+  const palmFill = cs.getPropertyValue('--palm-fill').trim();
+  const palmStroke = cs.getPropertyValue('--palm-stroke').trim();
+  const fingerFill = cs.getPropertyValue('--finger-fill').trim();
+  const fingerStroke = cs.getPropertyValue('--finger-stroke').trim();
+  const tipFill = cs.getPropertyValue('--tip-dot-fill').trim();
+
+  handsSvg.querySelectorAll('.palm-shape').forEach(p => {
+    p.setAttribute('fill', palmFill);
+    p.setAttribute('stroke', palmStroke);
+  });
+
+  handsSvg.querySelectorAll('g[data-finger]').forEach(g => {
+    const shape = g.querySelector('.finger-shape');
+    const dot = g.querySelector('.fingertip-dot');
+    if (shape) {
+      shape.setAttribute('fill', fingerFill);
+      shape.setAttribute('stroke', fingerStroke);
+      shape.setAttribute('stroke-width', '1.9');
+    }
+    if (dot) {
+      dot.setAttribute('fill', tipFill);
+      dot.setAttribute('stroke', '#ffffff');
+      dot.classList.remove('fingertip-active');
+    }
+  });
+
+  const keyInfo = getEffectiveKeyInfo(targetCode, fingerOverrides);
+  if (!keyInfo) {
+    curveEl.classList.add('opacity-0');
+    startDot.classList.add('opacity-0');
+    homeRing.classList.add('opacity-0');
+    return;
+  }
+
+  const zone = keyInfo.zone;
+  const accent = ZONE_ACCENT[zone] || ZONE_ACCENT.lp;
+
+  const activeFingers = zone === 'thumb'
+    ? ['lthumb', 'rthumb']
+    : [zone];
+  const primaryFinger = zone === 'thumb' ? 'rthumb' : zone;
+
+  activeFingers.forEach(fId => {
+    const g = handsSvg.querySelector(`g[data-finger="${fId}"]`);
+    if (!g) return;
+    const shape = g.querySelector('.finger-shape');
+    const dot = g.querySelector('.fingertip-dot');
+    if (shape) {
+      shape.setAttribute('fill', accent.fill);
+      shape.setAttribute('stroke', accent.stroke);
+      shape.setAttribute('stroke-width', '2.8');
+    }
+    if (dot) {
+      dot.setAttribute('fill', accent.stroke);
+      dot.setAttribute('stroke', '#ffffff');
+      dot.classList.add('fingertip-active');
+    }
+  });
+
+  const wrapper = document.getElementById('keyboard-hands-wrapper');
+  const tipEl = handsSvg.querySelector(`circle[data-tip="${primaryFinger}"]`);
+  const keyEl = document.getElementById(`key-${targetCode}`);
+  if (!wrapper || !tipEl || !keyEl) return;
+
+  const wRect = wrapper.getBoundingClientRect();
+  const tRect = tipEl.getBoundingClientRect();
+  const kRect = keyEl.getBoundingClientRect();
+  if (!wRect.width || !tRect.width || !kRect.width) return;
+
+  const x1 = tRect.left + tRect.width / 2 - wRect.left;
+  const y1 = tRect.top + tRect.height / 2 - wRect.top;
+  const x2 = kRect.left + kRect.width / 2 - wRect.left;
+  const y2 = kRect.top + kRect.height / 2 - wRect.top;
+  const dist = Math.hypot(x2 - x1, y2 - y1);
+
+  if (dist < 22) {
+    // 目標鍵就在該休息手指正下方：顯示聚焦光環
+    curveEl.classList.add('opacity-0');
+    startDot.classList.add('opacity-0');
+    homeRing.setAttribute('cx', x2.toFixed(1));
+    homeRing.setAttribute('cy', y2.toFixed(1));
+    homeRing.setAttribute('stroke', accent.stroke);
+    homeRing.classList.remove('opacity-0');
+  } else {
+    homeRing.classList.add('opacity-0');
+    const midX = (x1 + x2) / 2;
+    const midY = (y1 + y2) / 2 - Math.min(28, dist * 0.22);
+
+    curveEl.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+    curveEl.setAttribute('stroke', accent.stroke);
+    arrowPath.setAttribute('fill', accent.stroke);
+    curveEl.classList.remove('opacity-0');
+
+    startDot.setAttribute('cx', x1.toFixed(1));
+    startDot.setAttribute('cy', y1.toFixed(1));
+    startDot.setAttribute('fill', accent.stroke);
+    startDot.classList.remove('opacity-0');
+  }
+}

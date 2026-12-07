@@ -1,0 +1,2256 @@
+/**
+ * ============================================================
+ * 核心打字引擎、頂部自動收縮浮層、固定高度單行縮放、統計與設定
+ * ============================================================
+ */
+
+// ==================== 1. Web Audio 音效合成（含防裝置休眠保活） ====================
+let audioCtx = null;
+let keepAliveNode = null;
+
+function ensureAudioContext() {
+  try {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      audioCtx = new Ctx({ latencyHint: 'interactive' });
+    }
+    return audioCtx;
+  } catch {
+    return null;
+  }
+}
+
+// 維持極微弱不可聞訊號 (-100dB)，避免 Windows / 藍牙 / HDMI 喇叭休眠吞掉短音效
+function startAudioKeepAlive(ctx) {
+  if (keepAliveNode || !ctx || !state.options.sound) return;
+  try {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = 20;
+    gain.gain.value = 0.00001;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    keepAliveNode = { osc, gain };
+  } catch {
+    // 忽略
+  }
+}
+
+function stopAudioKeepAlive() {
+  if (!keepAliveNode) return;
+  try {
+    keepAliveNode.osc.stop();
+    keepAliveNode.osc.disconnect();
+    keepAliveNode.gain.disconnect();
+  } catch {
+    // 忽略
+  }
+  keepAliveNode = null;
+}
+
+// 注音鍵位 → 台灣國語語音朗讀對照表
+const KEY_SPEECH_MAP = {
+  Digit1: '波', KeyQ: '坡', KeyA: '摸', KeyZ: '佛',
+  Digit2: '得', KeyW: '特', KeyS: '訥', KeyX: '勒',
+  KeyE: '哥', KeyD: '科', KeyC: '喝',
+  KeyR: '基', KeyF: '欺', KeyV: '希',
+  Digit5: '知', KeyT: '吃', KeyG: '詩', KeyB: '日',
+  KeyY: '資', KeyH: '雌', KeyN: '思',
+  KeyU: '衣', KeyJ: '烏', KeyM: '迂',
+  Digit8: '啊', KeyI: '喔', KeyK: '鵝', Comma: '耶',
+  Digit9: '哀', KeyO: '欸', KeyL: '熬', Period: '歐',
+  Digit0: '安', KeyP: '恩', Semicolon: '昂', Slash: 'ㄥ',
+  Minus: '兒',
+  Digit6: '二聲', Digit3: '三聲', Digit4: '四聲', Digit7: '輕聲',
+  Space: '一聲'
+};
+
+// 41 鍵琴鍵五聲音階頻率表 (由左至右、由下至上漸高，打字和諧悅耳)
+const PIANO_SCALE_HZ = [
+  261.63, 293.66, 329.63, 392.00, 440.00,
+  523.25, 587.33, 659.25, 783.99, 880.00, 1046.50
+];
+
+function getKeyPitchHz(code) {
+  for (let r = 0; r < KEY_ROWS.length; r++) {
+    const idx = KEY_ROWS[r].findIndex(k => k.code === code);
+    if (idx !== -1) {
+      if (code === 'Space') return 329.63;
+      const baseHz = PIANO_SCALE_HZ[idx % PIANO_SCALE_HZ.length];
+      // 上排略高、下排略低，形成自然音高層次
+      const rowFactor = r === 0 ? 1.12 : r === 1 ? 1.06 : r === 2 ? 1.0 : 0.94;
+      return baseHz * rowFactor;
+    }
+  }
+  return 660;
+}
+
+let cachedTwVoice = null;
+let cachedEnVoice = null;
+
+function getVoiceForLang(lang) {
+  if (!('speechSynthesis' in window)) return null;
+  const isEn = lang.toLowerCase().startsWith('en');
+  if (isEn && cachedEnVoice) return cachedEnVoice;
+  if (!isEn && cachedTwVoice) return cachedTwVoice;
+
+  const voices = window.speechSynthesis.getVoices();
+  if (isEn) {
+    cachedEnVoice = voices.find(v => v.lang && v.lang.toLowerCase() === 'en-us')
+      || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'))
+      || null;
+    return cachedEnVoice;
+  }
+  cachedTwVoice = voices.find(v => v.lang && v.lang.toLowerCase() === 'zh-tw')
+    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'))
+    || null;
+  return cachedTwVoice;
+}
+
+function speakText(text, lang = 'zh-TW', rate = 1.25) {
+  if (!text || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang;
+    const voice = getVoiceForLang(lang);
+    if (voice) utter.voice = voice;
+    utter.rate = rate;
+    utter.pitch = 1.02;
+    utter.volume = 1.0;
+    window.speechSynthesis.speak(utter);
+  } catch {
+    // 忽略語音 API 例外
+  }
+}
+
+const EN_KEY_SPEECH_MAP = {
+  Space: 'space',
+  Semicolon: 'semicolon',
+  Comma: 'comma',
+  Period: 'period',
+  Slash: 'slash',
+  Minus: 'dash'
+};
+
+function triggerToneNow(ctx, isCorrect, keyCode) {
+  startAudioKeepAlive(ctx);
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const now = ctx.currentTime + 0.005;
+
+  if (isCorrect) {
+    const mode = state.options.soundMode || 'zhuyin';
+    if (mode === 'piano') {
+      // 柔和電鋼琴音階（每顆鍵專屬音高）
+      const hz = getKeyPitchHz(keyCode);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(hz, now);
+
+      const osc2 = ctx.createOscillator();
+      const gain2 = ctx.createGain();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(hz * 2, now);
+      gain2.gain.setValueAtTime(0.001, now);
+      gain2.gain.linearRampToValueAtTime(0.09, now + 0.008);
+      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc2.connect(gain2);
+      gain2.connect(ctx.destination);
+      osc2.start(now);
+      osc2.stop(now + 0.17);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.32, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    } else {
+      // 清脆敲擊回饋音 (110ms)
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(920, now);
+      osc.frequency.exponentialRampToValueAtTime(580, now + 0.09);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.35, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    }
+  } else {
+    // 明確低沉的錯誤提示音 (190ms)
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.exponentialRampToValueAtTime(120, now + 0.17);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.28, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.185);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.195);
+  }
+}
+
+function playTone(isCorrect, force = false, keyCode = null, completedWord = null) {
+  if (!force && !state.options.sound) return;
+
+  const mode = state.options.soundMode || 'zhuyin';
+  const layout = getActiveLayout();
+  if (isCorrect && mode === 'zhuyin') {
+    // 詞彙實戰模式：不發單鍵語音，僅在完成整個詞／單字時朗讀
+    if (state.tab === 'words' && !force) {
+      if (completedWord) {
+        speakText(completedWord, layout === 'en_qwerty' ? 'en-US' : 'zh-TW', 1.05);
+      }
+      return;
+    }
+
+    if (layout === 'en_qwerty') {
+      if (completedWord) {
+        speakText(completedWord, 'en-US', 1.05);
+        return;
+      }
+      // 英文的 Space 不發音
+      if (keyCode === 'Space') return;
+      const kInfo = keyCode ? CODE_TO_KEY[keyCode] : null;
+      const spokenEn = keyCode && EN_KEY_SPEECH_MAP[keyCode]
+        ? EN_KEY_SPEECH_MAP[keyCode]
+        : (kInfo ? kInfo.en.toLowerCase() : 'a');
+      speakText(spokenEn, 'en-US', 1.3);
+      return;
+    } else {
+      if (completedWord) {
+        speakText(completedWord, 'zh-TW', 1.05);
+        return;
+      }
+      const spoken = keyCode ? KEY_SPEECH_MAP[keyCode] : '波';
+      if (spoken) {
+        speakText(spoken, 'zh-TW', 1.35);
+        return;
+      }
+    }
+  }
+
+  // 英文模式在任何音效下，Space 皆不發音
+  if (isCorrect && layout === 'en_qwerty' && keyCode === 'Space') return;
+
+  const ctx = ensureAudioContext();
+  if (!ctx) return;
+
+  try {
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(() => triggerToneNow(ctx, isCorrect, keyCode)).catch(() => {});
+    } else {
+      triggerToneNow(ctx, isCorrect, keyCode);
+    }
+  } catch {
+    // 忽略音效權限限制
+  }
+}
+
+// ==================== 2. 多帳號狀態與 localStorage 儲存 ====================
+const LEGACY_STORAGE_KEY = 'zhuyin_typing_junior_v6_data';
+const PROFILES_STORAGE_KEY = 'zhuyin_typing_junior_v6_profiles';
+
+const defaultSavedData = {
+  unlockedLesson: 1,
+  unlockedLessonByLayout: {
+    zhuyin: 1,
+    en_qwerty: 1
+  },
+  totalKeystrokes: 0,
+  weakKeys: {},
+  history: [],
+  options: {
+    keyboardLayout: 'zhuyin', // 'zhuyin' | 'en_qwerty'
+    uiLang: 'zh-TW',          // 'zh-TW' | 'en'
+    sound: true,
+    soundMode: 'zhuyin', // 'zhuyin' | 'piano' | 'click'
+    enLegends: true,
+    showZhEn: false,
+    showEnZh: true,
+    zhDeckId: 'tbcl_3000',
+    enDeckId: 'tw_junior',
+    showHands: true,
+    strictMode: true,
+    unlockAll: false,
+    projector: false,
+    theme: 'light', // 'light' | 'sage' | 'sakura' | 'dark' | 'forest' | 'warmdark'
+    fingerOverrides: {} // { KeyC: 'li', Digit6: 'li', ... }
+  }
+};
+
+function normalizeUserData(parsed) {
+  if (!parsed || typeof parsed !== 'object') return structuredClone(defaultSavedData);
+  const legacyUnlocked = Math.max(1, Number(parsed.unlockedLesson) || 1);
+  return {
+    ...structuredClone(defaultSavedData),
+    ...parsed,
+    unlockedLessonByLayout: {
+      zhuyin: legacyUnlocked,
+      en_qwerty: 1,
+      ...(parsed.unlockedLessonByLayout || {})
+    },
+    weakKeys: { ...(parsed.weakKeys || {}) },
+    history: Array.isArray(parsed.history) ? parsed.history : [],
+    options: {
+      ...defaultSavedData.options,
+      ...(parsed.options || {}),
+      fingerOverrides: {
+        ...((parsed.options && parsed.options.fingerOverrides) || {})
+      }
+    }
+  };
+}
+
+function loadProfilesStore() {
+  try {
+    const raw = localStorage.getItem(PROFILES_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.profiles && Object.keys(parsed.profiles).length > 0) {
+        const profiles = {};
+        for (const [id, prof] of Object.entries(parsed.profiles)) {
+          profiles[id] = {
+            id,
+            name: String(prof.name || '使用者').slice(0, 20),
+            createdAt: prof.createdAt || new Date().toISOString(),
+            data: normalizeUserData(prof.data)
+          };
+        }
+        const activeId = profiles[parsed.activeProfileId]
+          ? parsed.activeProfileId
+          : Object.keys(profiles)[0];
+        return { activeProfileId: activeId, profiles };
+      }
+    }
+
+    // 自動無痛遷移舊版單人進度至第一個帳號
+    let migratedData = structuredClone(defaultSavedData);
+    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacyRaw) {
+      try {
+        migratedData = normalizeUserData(JSON.parse(legacyRaw));
+      } catch {
+        // 忽略損壞舊資料
+      }
+    }
+    const defaultId = 'user_default';
+    return {
+      activeProfileId: defaultId,
+      profiles: {
+        [defaultId]: {
+          id: defaultId,
+          name: '預設使用者',
+          createdAt: new Date().toISOString(),
+          data: migratedData
+        }
+      }
+    };
+  } catch {
+    const defaultId = 'user_default';
+    return {
+      activeProfileId: defaultId,
+      profiles: {
+        [defaultId]: {
+          id: defaultId,
+          name: '預設使用者',
+          createdAt: new Date().toISOString(),
+          data: structuredClone(defaultSavedData)
+        }
+      }
+    };
+  }
+}
+
+const profilesStore = loadProfilesStore();
+let saved = profilesStore.profiles[profilesStore.activeProfileId].data;
+
+const state = {
+  tab: 'lessons', // 'lessons' | 'words' | 'reports' | 'options'
+  currentLesson: 1,
+  currentDrill: 1,
+  weakDrillMode: false,
+  weakDrillKeys: [],
+
+  // 詞彙實戰（預設依詞頻機率抽選）
+  wordFreqMode: 'zipf',
+  wordRankRange: 'all',
+  recentWords: [],
+
+  // 當前題目
+  wordItems: [],
+  flatTargets: [],
+  cursor: 0,
+
+  // 本回合統計
+  startTime: null,
+  typedCount: 0,
+  errorCount: 0,
+
+  // 頂部抽屜狀態
+  drawerPinned: false,
+  drawerCloseTimer: null,
+  bannerTimer: null,
+  selectedMiniKeyCode: null,
+
+  options: saved.options
+};
+
+function getActiveLayout() {
+  return (state.options && state.options.keyboardLayout) || 'zhuyin';
+}
+
+function getUnlockedLessonForActiveLayout() {
+  const layout = getActiveLayout();
+  if (!saved.unlockedLessonByLayout) {
+    saved.unlockedLessonByLayout = { zhuyin: saved.unlockedLesson || 1, en_qwerty: 1 };
+  }
+  return Math.max(1, saved.unlockedLessonByLayout[layout] || 1);
+}
+
+function setUnlockedLessonForActiveLayout(lessonId) {
+  const layout = getActiveLayout();
+  if (!saved.unlockedLessonByLayout) {
+    saved.unlockedLessonByLayout = { zhuyin: saved.unlockedLesson || 1, en_qwerty: 1 };
+  }
+  if (lessonId > (saved.unlockedLessonByLayout[layout] || 1)) {
+    saved.unlockedLessonByLayout[layout] = lessonId;
+  }
+  if (layout === 'zhuyin') {
+    saved.unlockedLesson = saved.unlockedLessonByLayout.zhuyin;
+  }
+}
+
+function getActiveProfile() {
+  return profilesStore.profiles[profilesStore.activeProfileId];
+}
+
+function persistData() {
+  try {
+    saved.options = state.options;
+    const prof = getActiveProfile();
+    if (prof) prof.data = saved;
+    localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profilesStore));
+  } catch (e) {
+    console.error('Failed to save progress:', e);
+  }
+}
+
+// ==================== 3. 題目生成器 ====================
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function resetRoundStats() {
+  state.cursor = 0;
+  state.startTime = null;
+  state.typedCount = 0;
+  state.errorCount = 0;
+}
+
+function generateLessonDrill() {
+  const layout = getActiveLayout();
+  const lessonsList = getLessonsForLayout(layout);
+  const lesson = lessonsList.find(l => l.id === state.currentLesson) || lessonsList[0];
+  const allUnlocked = getUnlockedKeysForLesson(state.currentLesson, layout);
+  let primaryPool = lesson.newKeys.length > 0 ? lesson.newKeys : allUnlocked;
+  let secondaryPool = allUnlocked.filter(k => !primaryPool.includes(k));
+
+  if (state.weakDrillMode && state.weakDrillKeys.length > 0) {
+    primaryPool = state.weakDrillKeys;
+    secondaryPool = allUnlocked;
+  }
+
+  const nonSpacePrimary = primaryPool.filter(k => k !== 'Space');
+  const nonSpaceSecondary = secondaryPool.filter(k => k !== 'Space');
+  const fallbackPool = nonSpacePrimary.length ? nonSpacePrimary : allUnlocked.filter(k => k !== 'Space');
+
+  const groups = 6;
+  const targets = [];
+
+  for (let g = 0; g < groups; g++) {
+    const len = 3 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < len; i++) {
+      const code = (nonSpaceSecondary.length > 0 && Math.random() > 0.7)
+        ? pickRandom(nonSpaceSecondary)
+        : pickRandom(fallbackPool);
+      const disp = layout === 'en_qwerty'
+        ? CODE_TO_KEY[code].en.toLowerCase()
+        : CODE_TO_KEY[code].zh;
+      targets.push({ code, displayZh: disp });
+    }
+    if (g < groups - 1) {
+      targets.push({ code: 'Space', displayZh: ' ' });
+    }
+  }
+
+  state.flatTargets = targets;
+  resetRoundStats();
+  renderPrompt();
+  updateUI();
+}
+
+function getFilteredWordPool() {
+  const sourcePool = getActiveLayout() === 'en_qwerty' ? activeEnWordPool : activeWordPool;
+  let pool = sourcePool;
+  if (state.wordRankRange === '500') {
+    pool = sourcePool.slice(0, 500);
+  } else if (state.wordRankRange === '1500') {
+    pool = sourcePool.slice(0, 1500);
+  } else if (state.wordRankRange === 'tail') {
+    pool = sourcePool.length > 1000 ? sourcePool.slice(1000) : sourcePool;
+  }
+  return pool.length > 0 ? pool : sourcePool;
+}
+
+function generateWordsDrill() {
+  const layout = getActiveLayout();
+  const basePool = getFilteredWordPool();
+
+  const recentSet = new Set(state.recentWords);
+  let candidatePool = basePool.filter(item => !recentSet.has(item.word));
+  if (candidatePool.length < 15) {
+    candidatePool = [...basePool];
+  }
+
+  const box = document.getElementById('typing-display-box');
+  const availWidth = (box && box.clientWidth > 200) ? (box.clientWidth - 72) : 820;
+  const isProjector = state.options.projector;
+
+  if (layout === 'en_qwerty') {
+    // 英文單字實戰：依真實語料頻率機率抽選，單字之間以空白鍵分隔
+    const charW = isProjector ? 32 : 23;
+    const wordOverhead = isProjector ? 34 : 26;
+    const gapW = 14;
+    const maxWords = isProjector ? 4 : 6;
+    const maxTotalChars = isProjector ? 22 : 34;
+
+    const chosen = [];
+    let totalChars = 0;
+    let usedWidth = 0;
+    let attempts = 0;
+
+    while (candidatePool.length > 0 && chosen.length < maxWords && totalChars < maxTotalChars && attempts < 80) {
+      attempts++;
+      const idx = sampleWeightedIndex(candidatePool, state.wordFreqMode);
+      const picked = candidatePool.splice(idx, 1)[0];
+      if (!picked || !picked.word) continue;
+
+      const cLen = picked.word.length;
+      const estW = cLen * charW + wordOverhead + (chosen.length > 0 ? gapW : 0);
+      if (chosen.length > 0 && (totalChars + cLen > maxTotalChars || usedWidth + estW > availWidth)) {
+        continue;
+      }
+      chosen.push({ word: picked.word, rank: picked.rank, freq: picked.explicitFreq, zh: picked.zh || '' });
+      totalChars += cLen;
+      usedWidth += estW;
+    }
+
+    if (chosen.length === 0) {
+      chosen.push({ word: 'hello', rank: 1, freq: 1000 }, { word: 'world', rank: 2, freq: 900 });
+    }
+
+    state.recentWords.push(...chosen.map(c => c.word));
+    if (state.recentWords.length > 60) state.recentWords = state.recentWords.slice(-60);
+
+    const targets = [];
+    const wordItems = chosen.map((item, wIdx) => {
+      const letters = Array.from(item.word).map((ch, cIdx) => {
+        const code = EN_CHAR_TO_CODE[ch.toLowerCase()];
+        const targetIndex = targets.length;
+        if (code) {
+          targets.push({ code, displayZh: ch, wordIdx: wIdx, charIdx: cIdx, isEnWord: true });
+        }
+        return { ch, targetIndex };
+      });
+      // 單字之間加入空白鍵目標（最後一個詞不加）
+      let spaceTargetIndex = null;
+      if (wIdx < chosen.length - 1) {
+        spaceTargetIndex = targets.length;
+        targets.push({ code: 'Space', displayZh: ' ', wordIdx: wIdx, charIdx: letters.length, isWordSpace: true });
+      }
+      return { word: item.word, rank: item.rank, freq: item.freq, zh: item.zh || '', letters, spaceTargetIndex, isEn: true };
+    });
+
+    state.wordItems = wordItems;
+    state.flatTargets = targets;
+    resetRoundStats();
+    renderPrompt();
+    updateUI();
+    return;
+  }
+
+  // 注音詞彙實戰
+  const charW = isProjector ? 78 : 56;
+  const wordOverhead = isProjector ? 36 : 26;
+  const gapW = 14;
+  const maxChars = isProjector ? 8 : 11;
+  const minTwoCharW = 2 * charW + wordOverhead + gapW;
+
+  const chosen = [];
+  let totalChars = 0;
+  let usedWidth = 0;
+  let attempts = 0;
+
+  while (candidatePool.length > 0 && totalChars < maxChars && chosen.length < 5 && attempts < 80) {
+    if (chosen.length > 0 && (availWidth - usedWidth) < minTwoCharW) break;
+    attempts++;
+
+    const idx = sampleWeightedIndex(candidatePool, state.wordFreqMode);
+    const pickedMeta = candidatePool.splice(idx, 1)[0];
+    const converted = wordToZhuyinItem(pickedMeta.word);
+    if (!converted) continue;
+
+    const cLen = converted.chars.length;
+    const estW = cLen * charW + wordOverhead + (chosen.length > 0 ? gapW : 0);
+
+    if (chosen.length > 0 && (totalChars + cLen > maxChars || usedWidth + estW > availWidth)) {
+      continue;
+    }
+    chosen.push({ ...converted, rank: pickedMeta.rank, freq: pickedMeta.explicitFreq, en: pickedMeta.en || '' });
+    totalChars += cLen;
+    usedWidth += estW;
+  }
+
+  if (chosen.length === 0) {
+    for (let i = 0; i < 4; i++) {
+      const fb = pickRandom(FALLBACK_WORD_DICT);
+      chosen.push({ ...fb, rank: i + 1 });
+    }
+  }
+
+  state.recentWords.push(...chosen.map(c => c.word));
+  if (state.recentWords.length > 60) {
+    state.recentWords = state.recentWords.slice(-60);
+  }
+
+  const targets = [];
+  const wordItems = chosen.map((item, wIdx) => {
+    const chars = item.chars.map((ch, cIdx) => {
+      const codes = [];
+      for (const sym of ch.z) {
+        const code = ZH_TO_CODE[sym];
+        if (code) {
+          codes.push({ code, sym: sym === ' ' ? '␣' : sym, targetIndex: targets.length });
+          targets.push({
+            code,
+            displayZh: sym === ' ' ? '␣' : sym,
+            wordIdx: wIdx,
+            charIdx: cIdx
+          });
+        }
+      }
+      return { c: ch.c, codes };
+    });
+    return { word: item.word, rank: item.rank, freq: item.freq, en: item.en || '', chars };
+  });
+
+  state.wordItems = wordItems;
+  state.flatTargets = targets;
+  resetRoundStats();
+  renderPrompt();
+  updateUI();
+}
+
+// ==================== 4. 固定高度單行雙向等比縮放（水平與垂直皆永不裁切、永不撐開題目框） ====================
+function fitPromptToSingleLine() {
+  const box = document.getElementById('typing-display-box');
+  if (!box) return;
+  const targetEl = state.tab === 'lessons'
+    ? document.getElementById('prompt-lessons')
+    : state.tab === 'words'
+      ? document.getElementById('prompt-words')
+      : null;
+  if (!targetEl) return;
+
+  targetEl.style.transform = '';
+  const maxW = box.clientWidth - 40;
+  const instEl = document.getElementById('finger-instruction');
+  const instH = (instEl && !instEl.classList.contains('hidden')) ? (instEl.offsetHeight + 12) : 0;
+  const maxH = box.clientHeight - 20 - instH;
+
+  const contentW = targetEl.scrollWidth;
+  const contentH = targetEl.scrollHeight;
+
+  const scaleX = (maxW > 0 && contentW > maxW) ? (maxW / contentW) : 1;
+  const scaleY = (maxH > 0 && contentH > maxH) ? (maxH / contentH) : 1;
+  const scale = Math.max(0.48, Math.min(scaleX, scaleY));
+
+  if (scale < 0.999) {
+    targetEl.style.transform = `scale(${scale.toFixed(3)})`;
+  }
+}
+
+// ==================== 5. 畫面渲染 ====================
+function renderPrompt() {
+  const lessonsEl = document.getElementById('prompt-lessons');
+  const wordsEl = document.getElementById('prompt-words');
+
+  if (state.tab === 'lessons') {
+    lessonsEl.classList.remove('hidden');
+    wordsEl.classList.add('hidden');
+    wordsEl.classList.remove('flex');
+
+    lessonsEl.innerHTML = state.flatTargets.map((t, idx) => {
+      const isSpace = t.code === 'Space';
+      const charText = isSpace ? '&nbsp;' : t.displayZh;
+      let cls = 'prompt-lesson-char inline-block text-3xl sm:text-4xl font-bold px-1.5 py-0.5 rounded-lg transition-colors ';
+      if (idx < state.cursor) {
+        cls += 'opacity-30';
+      } else if (idx === state.cursor) {
+        cls += 'bg-[#facc15] text-[#0f172a] shadow-sm';
+      } else {
+        cls += '';
+      }
+      return `<span id="pt-${idx}" class="${cls}">${charText}</span>`;
+    }).join('');
+
+    requestAnimationFrame(fitPromptToSingleLine);
+  } else if (state.tab === 'words') {
+    lessonsEl.classList.add('hidden');
+    wordsEl.classList.remove('hidden');
+    wordsEl.classList.add('flex');
+
+    const currentTarget = state.flatTargets[state.cursor];
+
+    if (getActiveLayout() === 'en_qwerty') {
+      wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
+        const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
+        const lettersHtml = wItem.letters.map(lt => {
+          let cls = 'inline-block px-0.5 rounded font-mono-zh ';
+          if (lt.targetIndex < state.cursor) {
+            cls += 'opacity-30';
+          } else if (lt.targetIndex === state.cursor) {
+            cls += 'bg-[#facc15] text-[#0f172a] font-bold shadow-sm';
+          } else {
+            cls += '';
+          }
+          return `<span id="pt-${lt.targetIndex}" class="${cls}">${lt.ch}</span>`;
+        }).join('');
+
+        const spaceHtml = wItem.spaceTargetIndex !== null
+          ? `<span id="pt-${wItem.spaceTargetIndex}" class="inline-block ml-1.5 px-1 rounded text-sm font-mono ${wItem.spaceTargetIndex < state.cursor ? 'opacity-25' : wItem.spaceTargetIndex === state.cursor ? 'bg-[#facc15] text-[#0f172a] font-bold' : 'opacity-35'}">␣</span>`
+          : '';
+
+        const freqTip = wItem.freq
+          ? `英文真實詞頻排名 #${wItem.rank}（出現 ${Math.round(wItem.freq).toLocaleString()} 次）${wItem.zh ? ' · ' + wItem.zh : ''}`
+          : `Rank #${wItem.rank}`;
+
+        const zhSubHtml = (state.options.showEnZh && wItem.zh)
+          ? `<div class="word-zhuyin-sub text-base sm:text-lg font-semibold opacity-85 mt-1 leading-tight tracking-wide">${escapeHtml(wItem.zh)}</div>`
+          : '';
+
+        return `
+          <div class="flex items-center">
+            <div title="${freqTip}" class="relative shrink-0 flex flex-col items-center px-3 pt-2 pb-1.5 rounded-xl border"
+                 style="background:${isActiveWord ? 'var(--prompt-word-active)' : 'var(--prompt-word-bg)'}; border-color:var(--prompt-word-border);">
+              <span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
+                    style="background:var(--prompt-card-bg); border-color:var(--prompt-word-border);">#${wItem.rank}</span>
+              <div class="word-char-main text-2xl sm:text-3xl font-bold tracking-wide flex items-center leading-tight">${lettersHtml}</div>
+              ${zhSubHtml}
+            </div>
+            ${spaceHtml}
+          </div>
+        `;
+      }).join('');
+
+      requestAnimationFrame(fitPromptToSingleLine);
+      return;
+    }
+
+    wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
+      const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
+      const charsHtml = wItem.chars.map((ch, cIdx) => {
+        const isCurrentChar = isActiveWord && currentTarget.charIdx === cIdx;
+        const allDone = ch.codes.every(c => c.targetIndex < state.cursor);
+
+        const charCls = allDone
+          ? 'opacity-30'
+          : isCurrentChar
+            ? 'text-amber-500'
+            : '';
+
+        const zhHtml = ch.codes.map(c => {
+          let subCls = 'inline-block px-0.5 rounded ';
+          if (c.targetIndex < state.cursor) {
+            subCls += 'text-emerald-500 opacity-75';
+          } else if (c.targetIndex === state.cursor) {
+            subCls += 'bg-[#facc15] text-[#0f172a] font-bold';
+          } else {
+            subCls += 'opacity-60';
+          }
+          return `<span id="pt-${c.targetIndex}" class="${subCls}">${c.sym}</span>`;
+        }).join('');
+
+        return `
+          <div class="flex flex-col items-center px-1.5 py-0.5 rounded-lg ${isCurrentChar ? 'ring-1 ring-amber-400/70' : ''}">
+            <div class="word-char-main text-2xl sm:text-3xl font-bold leading-tight ${charCls}">${ch.c}</div>
+            <div class="word-zhuyin-sub text-xs sm:text-sm font-mono-zh mt-0.5 tracking-tight flex items-center gap-0.5">${zhHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      const freqTip = wItem.freq
+        ? `TBCL 實測詞頻排名 #${wItem.rank}（語料出現 ${Math.round(wItem.freq).toLocaleString()} 次）${wItem.en ? ' · ' + wItem.en : ''}`
+        : `詞頻排名 #${wItem.rank}`;
+      const enSubHtml = (state.options.showZhEn && wItem.en)
+        ? `<div class="word-zhuyin-sub text-base sm:text-lg font-semibold opacity-85 mt-1 leading-tight tracking-normal">${escapeHtml(wItem.en)}</div>`
+        : '';
+      return `
+        <div title="${freqTip}" class="relative shrink-0 flex flex-col items-center px-2.5 pt-2 pb-1.5 rounded-xl border"
+             style="background:${isActiveWord ? 'var(--prompt-word-active)' : 'var(--prompt-word-bg)'}; border-color:var(--prompt-word-border);">
+          <span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
+                style="background:var(--prompt-card-bg); border-color:var(--prompt-word-border);">#${wItem.rank}</span>
+          <div class="flex items-center gap-0.5">${charsHtml}</div>
+          ${enSubHtml}
+        </div>
+      `;
+    }).join('');
+
+    requestAnimationFrame(fitPromptToSingleLine);
+  }
+}
+
+function updateKeyboardVisuals() {
+  const layout = getActiveLayout();
+  const palette = ZONE_PALETTES[isDarkTheme() ? 'dark' : 'light'];
+
+  const unlockedSet = new Set(
+    (state.tab === 'words' || state.options.unlockAll)
+      ? KEY_ROWS.flat().map(k => k.code)
+      : getUnlockedKeysForLesson(state.currentLesson, layout)
+  );
+  unlockedSet.add('Space');
+
+  const targetCode = state.flatTargets[state.cursor]?.code;
+
+  KEY_ROWS.flat().forEach(k => {
+    const el = document.getElementById(`key-${k.code}`);
+    if (!el) return;
+
+    const eff = getEffectiveKeyInfo(k.code, state.options.fingerOverrides);
+    el.classList.remove('active-target');
+    const isUnlocked = unlockedSet.has(k.code);
+    const style = isUnlocked ? palette[eff.zone] : palette.locked;
+
+    el.style.backgroundColor = style.bg;
+    el.style.borderColor = style.border;
+    el.style.color = style.text;
+
+    if (k.code === targetCode) {
+      el.classList.add('active-target');
+    }
+
+    const enSpan = el.querySelector('.key-en');
+    if (enSpan) {
+      enSpan.style.visibility = state.options.enLegends ? 'visible' : 'hidden';
+    }
+    if (k.code === 'Space') {
+      const spSpan = el.querySelector('span');
+      if (spSpan) {
+        if (layout === 'en_qwerty') {
+          spSpan.textContent = 'SPACE';
+        } else {
+          spSpan.textContent = state.options.enLegends ? k.label : '一聲 / 空格';
+        }
+      }
+    }
+  });
+
+  const showHands = state.options.showHands && (state.tab === 'lessons' || state.tab === 'words');
+  requestAnimationFrame(() => updateHandAndGuideLine(targetCode, showHands, state.options.fingerOverrides));
+}
+
+function updateUI() {
+  const layout = getActiveLayout();
+  const isEnLayout = layout === 'en_qwerty';
+  const lessonsList = getLessonsForLayout(layout);
+
+  let kpm = 0;
+  if (state.startTime && state.typedCount > 0) {
+    const mins = Math.max((Date.now() - state.startTime) / 60000, 0.01);
+    kpm = Math.round(state.typedCount / mins);
+  }
+  const totalAttempts = state.typedCount + state.errorCount;
+  const acc = totalAttempts > 0 ? Math.round((state.typedCount / totalAttempts) * 100) : 100;
+
+  document.getElementById('stat-speed').textContent = kpm;
+  document.getElementById('stat-accuracy').textContent = acc;
+
+  const hudBadge = document.getElementById('hud-mode-badge');
+  const drillVal = document.getElementById('stat-drill');
+  const lessonControls = document.getElementById('lesson-controls');
+  const wordControls = document.getElementById('word-controls');
+  const drawerPracticeControls = document.getElementById('drawer-practice-controls');
+
+  const isPractice = state.tab === 'lessons' || state.tab === 'words';
+  drawerPracticeControls.classList.toggle('hidden', !isPractice);
+
+  const kbPrefix = isEnLayout ? 'EN · ' : '';
+  if (state.tab === 'lessons') {
+    hudBadge.textContent = state.weakDrillMode
+      ? `${kbPrefix}${t('weakHud')}`
+      : `${kbPrefix}${t('lessonHudPrefix')}${state.currentLesson}${t('lessonHudSuffix')}`;
+    drillVal.textContent = `${state.currentDrill} / 5`;
+    lessonControls.classList.remove('hidden');
+    wordControls.classList.add('hidden');
+  } else if (state.tab === 'words') {
+    hudBadge.textContent = isEnLayout ? t('wordsHudEn') : t('wordsHudZh');
+    drillVal.textContent = `${t('groupPrefix')}${state.currentDrill}${t('groupSuffix')}`;
+    lessonControls.classList.add('hidden');
+    wordControls.classList.remove('hidden');
+
+    const filteredLen = getFilteredWordPool().length;
+    const totalLen = (isEnLayout ? activeEnWordPool : activeWordPool).length;
+    const zhDeckSel = document.getElementById('zh-deck-select');
+    if (zhDeckSel) {
+      zhDeckSel.classList.toggle('hidden', isEnLayout);
+      zhDeckSel.value = state.options.zhDeckId || 'tbcl_3000';
+    }
+    const enDeckSel = document.getElementById('en-deck-select');
+    if (enDeckSel) {
+      enDeckSel.classList.toggle('hidden', !isEnLayout);
+      enDeckSel.value = state.options.enDeckId || 'tw_junior';
+    }
+    document.getElementById('word-pool-count').textContent =
+      `目前詞庫：${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} 詞`;
+  } else {
+    hudBadge.textContent = state.tab === 'reports' ? t('reportsHud') : t('optionsHud');
+  }
+
+  const unlockedCount = state.options.unlockAll
+    ? 41
+    : getUnlockedKeysForLesson(Math.max(getUnlockedLessonForActiveLayout(), state.currentLesson), layout).length;
+  document.getElementById('drawer-unlocked').textContent = unlockedCount;
+
+  const lesson = lessonsList.find(l => l.id === state.currentLesson) || lessonsList[0];
+  document.getElementById('lesson-select').value = String(state.currentLesson);
+  document.getElementById('weak-drill-badge').classList.toggle('hidden', !state.weakDrillMode);
+
+  const newKeysInfo = document.getElementById('lesson-new-keys-info');
+  if (state.weakDrillMode) {
+    newKeysInfo.textContent = `${t('weakKeysPrefix')}${state.weakDrillKeys.map(c => getKeyPrimarySymbol(c, layout)).join(' ')}`;
+  } else if (lesson.newKeys.length > 0) {
+    newKeysInfo.textContent = `${t('newKeysPrefix')}${lesson.newKeys.map(c => getKeyPrimarySymbol(c, layout)).join(' ')}`;
+  } else {
+    newKeysInfo.textContent = isEnLayout ? t('allKeysReviewEn') : t('allKeysReviewZh');
+  }
+
+  const target = state.flatTargets[state.cursor];
+  const instEl = document.getElementById('finger-instruction');
+  if (instEl) {
+    // 有開啟浮動手形時直接以視覺指法引導，隱藏多餘文字提示；關閉浮動手形時才顯示文字提示
+    const showTextHint = !state.options.showHands;
+    instEl.classList.toggle('hidden', !showTextHint);
+    if (showTextHint && target && CODE_TO_KEY[target.code]) {
+      const k = getEffectiveKeyInfo(target.code, state.options.fingerOverrides);
+      let keyLabel;
+      if (k.code === 'Space') {
+        keyLabel = isEnLayout
+          ? t('spaceLabelEn')
+          : (state.options.enLegends ? t('spaceLabelZhFull') : t('spaceLabelZhPure'));
+      } else if (isEnLayout) {
+        keyLabel = k.en;
+      } else {
+        keyLabel = state.options.enLegends ? `${k.zh} (${k.en})` : k.zh;
+      }
+      const accent = ZONE_ACCENT[k.zone] || ZONE_ACCENT.lp;
+      const isDark = isDarkTheme();
+      instEl.style.backgroundColor = accent.pillBg;
+      instEl.style.color = isDark ? accent.darkText : accent.pillText;
+      instEl.textContent = `${t('nextKeyPrefix')}[${keyLabel}] ${t('useFingerPrefix')}${getFingerNameLocalized(k.zone)}${t('useFingerSuffix')}`;
+    }
+  }
+
+  // 在英文鍵盤模式隱藏「英文鍵位 / 英文釋義」，改顯示「中文釋義」；在注音模式相反
+  const wrapEn = document.getElementById('wrap-toggle-en-legends');
+  if (wrapEn) wrapEn.classList.toggle('hidden', isEnLayout);
+  const wrapZhEn = document.getElementById('wrap-toggle-zh-en');
+  if (wrapZhEn) wrapZhEn.classList.toggle('hidden', isEnLayout);
+  const wrapEnZh = document.getElementById('wrap-toggle-en-zh');
+  if (wrapEnZh) wrapEnZh.classList.toggle('hidden', !isEnLayout);
+
+  const footerHint = document.getElementById('footer-hint');
+  if (footerHint) footerHint.textContent = isEnLayout ? t('footerHintEn') : t('footerHintZh');
+
+  updateKeyboardVisuals();
+}
+
+function renderReports() {
+  document.getElementById('rep-total-keys').textContent = saved.totalKeystrokes.toLocaleString();
+
+  if (saved.history.length > 0) {
+    const avgSpeed = Math.round(saved.history.reduce((s, h) => s + h.speed, 0) / saved.history.length);
+    const avgAcc = Math.round(saved.history.reduce((s, h) => s + h.accuracy, 0) / saved.history.length);
+    document.getElementById('rep-avg-speed').textContent = avgSpeed;
+    document.getElementById('rep-avg-acc').textContent = avgAcc;
+  } else {
+    document.getElementById('rep-avg-speed').textContent = '0';
+    document.getElementById('rep-avg-acc').textContent = '100';
+  }
+
+  const weakEntries = Object.entries(saved.weakKeys)
+    .filter(([code, count]) => count > 0 && CODE_TO_KEY[code])
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8);
+
+  const chartEl = document.getElementById('weak-keys-chart');
+  const btnWeak = document.getElementById('btn-start-weak-drill');
+
+  if (weakEntries.length === 0) {
+    chartEl.innerHTML = '<div class="text-sm opacity-55 py-4 text-center">尚無按錯紀錄，開始練習後系統會自動分析弱點按鍵。</div>';
+    btnWeak.disabled = true;
+  } else {
+    btnWeak.disabled = false;
+    const maxErr = weakEntries[0][1];
+    chartEl.innerHTML = weakEntries.map(([code, count]) => {
+      const k = CODE_TO_KEY[code];
+      const pct = Math.max(8, Math.round((count / maxErr) * 100));
+      return `
+        <div class="flex items-center gap-3 text-sm">
+          <div class="w-20 font-bold shrink-0">${k.zh}${state.options.enLegends ? ` <span class="text-xs font-mono opacity-60">(${k.en})</span>` : ''}</div>
+          <div class="flex-1 bg-slate-400/20 rounded-full h-3.5 overflow-hidden">
+            <div class="bg-rose-500 h-full rounded-full transition-all" style="width: ${pct}%"></div>
+          </div>
+          <div class="w-16 text-right text-xs font-bold text-rose-500 tabular-nums">${count} 次</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const tbody = document.getElementById('session-history-body');
+  if (saved.history.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center opacity-55">尚無練習紀錄</td></tr>';
+  } else {
+    tbody.innerHTML = saved.history.slice(0, 15).map(h => `
+      <tr class="hover:bg-slate-400/10">
+        <td class="px-4 py-2.5 opacity-70 text-xs">${h.time}</td>
+        <td class="px-4 py-2.5 font-medium">${h.label}</td>
+        <td class="px-4 py-2.5 font-bold text-sky-600 tabular-nums">${h.speed}</td>
+        <td class="px-4 py-2.5 font-bold text-emerald-600 tabular-nums">${h.accuracy}%</td>
+        <td class="px-4 py-2.5 opacity-80 tabular-nums">${h.keys}</td>
+      </tr>
+    `).join('');
+  }
+}
+
+// ==================== 6. 實體鍵位監聽 (IME 免疫) ====================
+function handleKeyDown(e) {
+  if (state.tab !== 'lessons' && state.tab !== 'words') return;
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+  // 若匯入或帳號彈窗開啟，或在輸入文字框內，放行正常打字
+  const importModal = document.getElementById('import-modal');
+  const accountModal = document.getElementById('account-modal');
+  if ((importModal && !importModal.classList.contains('hidden'))
+      || (accountModal && !accountModal.classList.contains('hidden'))) return;
+
+  const activeTag = document.activeElement ? document.activeElement.tagName : '';
+  if (activeTag === 'TEXTAREA' || activeTag === 'INPUT') return;
+  if (activeTag === 'SELECT') document.activeElement.blur();
+
+  if (CODE_TO_KEY[e.code]) {
+    e.preventDefault();
+  } else {
+    return;
+  }
+
+  // 開始打字時自動收起未釘選的頂部設定浮層，最大化專注區域
+  if (!state.drawerPinned) {
+    setDrawerOpen(false);
+  }
+
+  const target = state.flatTargets[state.cursor];
+  if (!target) return;
+
+  if (!state.startTime) state.startTime = Date.now();
+
+  const pressedEl = document.getElementById(`key-${e.code}`);
+
+  if (e.code === target.code) {
+    // 若在詞彙實戰模式剛好拼完某個詞的最後一鍵，朗讀整個詞彙（中文或英文單字）
+    let completedWord = null;
+    if (state.tab === 'words' && target.wordIdx !== undefined && !target.isWordSpace) {
+      const nextTarget = state.flatTargets[state.cursor + 1];
+      if (!nextTarget || nextTarget.wordIdx !== target.wordIdx || nextTarget.isWordSpace) {
+        completedWord = state.wordItems[target.wordIdx]?.word || null;
+      }
+    }
+    playTone(true, false, e.code, completedWord);
+    state.typedCount++;
+    saved.totalKeystrokes++;
+    state.cursor++;
+
+    if (pressedEl) {
+      pressedEl.classList.add('pressed-ok');
+      setTimeout(() => pressedEl.classList.remove('pressed-ok'), 90);
+    }
+
+    if (state.cursor >= state.flatTargets.length) {
+      onDrillComplete();
+    } else {
+      renderPrompt();
+      updateUI();
+    }
+  } else {
+    playTone(false);
+    state.errorCount++;
+    saved.weakKeys[target.code] = (saved.weakKeys[target.code] || 0) + 1;
+
+    if (pressedEl) {
+      pressedEl.classList.add('wrong-flash');
+      setTimeout(() => pressedEl.classList.remove('wrong-flash'), 180);
+    }
+    const curSpan = document.getElementById(`pt-${state.cursor}`);
+    if (curSpan) {
+      curSpan.classList.add('bg-red-500', 'text-white');
+      setTimeout(() => curSpan.classList.remove('bg-red-500', 'text-white'), 180);
+    }
+    const box = document.getElementById('typing-display-box');
+    box.classList.remove('animate-shake');
+    void box.offsetWidth;
+    box.classList.add('animate-shake');
+
+    if (!state.options.strictMode) {
+      state.cursor++;
+      if (state.cursor >= state.flatTargets.length) {
+        onDrillComplete();
+        return;
+      }
+      renderPrompt();
+    }
+    updateUI();
+  }
+}
+
+function onDrillComplete() {
+  const layout = getActiveLayout();
+  const lessonsList = getLessonsForLayout(layout);
+  const mins = Math.max((Date.now() - (state.startTime || Date.now())) / 60000, 0.01);
+  const speed = Math.round(state.typedCount / mins);
+  const total = state.typedCount + state.errorCount;
+  const accuracy = total > 0 ? Math.round((state.typedCount / total) * 100) : 100;
+
+  const kbTag = layout === 'en_qwerty' ? '[英打] ' : '[注音] ';
+  const label = state.tab === 'words'
+    ? `${kbTag}詞彙實戰 (${state.wordFreqMode === 'zipf' ? '詞頻機率' : state.wordFreqMode === 'uniform' ? '均等亂數' : '進階加強'})`
+    : state.weakDrillMode
+      ? `${kbTag}弱點按鍵特訓`
+      : `${kbTag}${(lessonsList.find(l => l.id === state.currentLesson) || lessonsList[0]).title}`;
+
+  const nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  saved.history.unshift({ time: nowStr, label, speed, accuracy, keys: state.typedCount });
+  if (saved.history.length > 50) saved.history.pop();
+
+  if (state.tab === 'lessons') {
+    if (state.currentDrill >= 5) {
+      state.currentDrill = 1;
+      if (!state.weakDrillMode && state.currentLesson < lessonsList.length) {
+        state.currentLesson++;
+        setUnlockedLessonForActiveLayout(state.currentLesson);
+        showBanner(`恭喜完成本課！已進入「${lessonsList[state.currentLesson - 1].title}」`);
+      } else {
+        showBanner(`完成 5 回合練習！速度 ${speed} 鍵/分，準確率 ${accuracy}%`);
+      }
+    } else {
+      state.currentDrill++;
+    }
+    persistData();
+    generateLessonDrill();
+  } else {
+    state.currentDrill++;
+    persistData();
+    generateWordsDrill();
+  }
+}
+
+function showBanner(msg) {
+  const banner = document.getElementById('completion-banner');
+  document.getElementById('completion-message').textContent = msg;
+  banner.classList.remove('hidden');
+  clearTimeout(state.bannerTimer);
+  state.bannerTimer = setTimeout(() => banner.classList.add('hidden'), 5000);
+}
+
+// ==================== 7. 頂部自動收縮抽屜、主題與全螢幕控制 ====================
+function setDrawerOpen(open) {
+  const drawer = document.getElementById('top-drawer');
+  if (!drawer) return;
+  clearTimeout(state.drawerCloseTimer);
+  drawer.classList.toggle('drawer-open', open);
+}
+
+function scheduleDrawerClose() {
+  if (state.drawerPinned) return;
+  const activeTag = document.activeElement ? document.activeElement.tagName : '';
+  if (activeTag === 'SELECT') return;
+  clearTimeout(state.drawerCloseTimer);
+  state.drawerCloseTimer = setTimeout(() => {
+    setDrawerOpen(false);
+  }, 240);
+}
+
+const THEMES = [
+  { id: 'light',    name: '柔和米白',   icon: '☀', isDark: false, bg: '#f5f4ef', card: '#ffffff', fg: '#1e293b' },
+  { id: 'sage',     name: '護眼豆沙綠', icon: '🌿', isDark: false, bg: '#e9f1eb', card: '#f7fbf8', fg: '#1d3328' },
+  { id: 'sakura',   name: '柔霧櫻粉',   icon: '🌸', isDark: false, bg: '#faf1f4', card: '#fffcfd', fg: '#35212b' },
+  { id: 'dark',     name: '靜謐深藍',   icon: '☾', isDark: true,  bg: '#0f172a', card: '#162033', fg: '#e2e8f0' },
+  { id: 'forest',   name: '深夜松林',   icon: '🌲', isDark: true,  bg: '#0d1915', card: '#142620', fg: '#dceee5' },
+  { id: 'warmdark', name: '暖夜咖啡',   icon: '☕', isDark: true,  bg: '#1a1614', card: '#251f1c', fg: '#efe6de' }
+];
+
+function isDarkTheme() {
+  const t = THEMES.find(item => item.id === state.options.theme);
+  return t ? t.isDark : false;
+}
+
+function buildThemeSwatchesUI() {
+  const grid = document.getElementById('theme-swatches-grid');
+  if (!grid) return;
+
+  grid.innerHTML = THEMES.map(t => `
+    <button type="button" data-theme-id="${t.id}"
+            class="theme-swatch-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition cursor-pointer">
+      <span class="w-7 h-7 rounded-lg border border-slate-400/30 flex items-center justify-center text-sm shrink-0 shadow-inner"
+            style="background:${t.bg}; color:${t.fg};">${t.icon}</span>
+      <div class="min-w-0">
+        <div class="text-xs font-bold truncate">${t.name}</div>
+        <div class="text-[10px] opacity-65">${t.isDark ? '深色護眼' : '柔和淺色'}</div>
+      </div>
+    </button>
+  `).join('');
+
+  grid.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      state.options.theme = btn.dataset.themeId;
+      persistData();
+      applyTheme();
+      e.target.blur();
+    });
+  });
+}
+
+function applyTheme() {
+  const currentId = THEMES.some(t => t.id === state.options.theme) ? state.options.theme : 'light';
+  const htmlEl = document.documentElement;
+  THEMES.forEach(t => {
+    if (t.id !== 'light') htmlEl.classList.remove(`theme-${t.id}`);
+  });
+  if (currentId !== 'light') {
+    htmlEl.classList.add(`theme-${currentId}`);
+  }
+
+  const sel = document.getElementById('drawer-theme-select');
+  if (sel) sel.value = currentId;
+
+  document.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+    const active = btn.dataset.themeId === currentId;
+    btn.classList.toggle('border-sky-500', active);
+    btn.classList.toggle('ring-2', active);
+    btn.classList.toggle('ring-sky-500/40', active);
+    btn.classList.toggle('border-slate-400/25', !active);
+  });
+
+  syncFingerPrefsUI();
+  updateUI();
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+  }
+}
+
+function syncFullscreenButton() {
+  const btn = document.getElementById('btn-fullscreen');
+  if (!btn) return;
+  btn.textContent = document.fullscreenElement ? '✕ 退出全螢幕' : '⛶ 全螢幕';
+  requestAnimationFrame(() => {
+    buildFloatingHandsSVG();
+    fitPromptToSingleLine();
+    updateUI();
+  });
+}
+
+function switchTab(tabName) {
+  state.tab = tabName;
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const active = btn.dataset.tab === tabName;
+    btn.className = active
+      ? 'nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white'
+      : 'nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100';
+  });
+
+  const vPractice = document.getElementById('view-practice');
+  const vReports = document.getElementById('view-reports');
+  const vOptions = document.getElementById('view-options');
+
+  const isPractice = tabName === 'lessons' || tabName === 'words';
+  vPractice.classList.toggle('hidden', !isPractice);
+  vReports.classList.toggle('hidden', tabName !== 'reports');
+  vReports.classList.toggle('flex', tabName === 'reports');
+  vOptions.classList.toggle('hidden', tabName !== 'options');
+  vOptions.classList.toggle('flex', tabName === 'options');
+
+  if (tabName === 'lessons') {
+    state.currentDrill = 1;
+    generateLessonDrill();
+    requestAnimationFrame(() => {
+      buildFloatingHandsSVG();
+      updateUI();
+    });
+  } else if (tabName === 'words') {
+    state.currentDrill = 1;
+    generateWordsDrill();
+    requestAnimationFrame(() => {
+      buildFloatingHandsSVG();
+      updateUI();
+    });
+  } else if (tabName === 'reports') {
+    renderReports();
+    updateUI();
+  } else {
+    updateUI();
+  }
+}
+
+function syncOptionsUI() {
+  document.getElementById('toggle-sound').checked = state.options.sound;
+  document.getElementById('opt-sound').checked = state.options.sound;
+  const sMode = state.options.soundMode || 'zhuyin';
+  const tModeEl = document.getElementById('toggle-sound-mode');
+  const oModeEl = document.getElementById('opt-sound-mode');
+  if (tModeEl) tModeEl.value = sMode;
+  if (oModeEl) oModeEl.value = sMode;
+
+  document.getElementById('toggle-en-legends').checked = state.options.enLegends;
+  document.getElementById('opt-en-legends').checked = state.options.enLegends;
+
+  const tZhEn = document.getElementById('toggle-zh-en');
+  const oZhEn = document.getElementById('opt-zh-en');
+  if (tZhEn) tZhEn.checked = !!state.options.showZhEn;
+  if (oZhEn) oZhEn.checked = !!state.options.showZhEn;
+
+  const tEnZh = document.getElementById('toggle-en-zh');
+  const oEnZh = document.getElementById('opt-en-zh');
+  if (tEnZh) tEnZh.checked = state.options.showEnZh !== false;
+  if (oEnZh) oEnZh.checked = state.options.showEnZh !== false;
+
+  document.getElementById('toggle-hands').checked = state.options.showHands;
+  document.getElementById('opt-hands').checked = state.options.showHands;
+
+  document.getElementById('opt-strict').checked = state.options.strictMode;
+  document.getElementById('opt-unlock-all').checked = state.options.unlockAll;
+
+  document.getElementById('toggle-projector').checked = state.options.projector;
+  document.body.classList.toggle('projector-mode', state.options.projector);
+
+  syncFingerPrefsUI();
+}
+
+function setKeyFingerPreference(code, chosenZone) {
+  if (!CODE_TO_KEY[code]) return;
+  if (chosenZone === CODE_TO_KEY[code].zone) {
+    delete state.options.fingerOverrides[code];
+  } else {
+    state.options.fingerOverrides[code] = chosenZone;
+  }
+  persistData();
+  syncFingerPrefsUI();
+  updateUI();
+}
+
+function syncFingerPrefsUI() {
+  const allQuick = [...FINGER_QUICK_GROUPS.common, ...FINGER_QUICK_GROUPS.largeHand];
+  allQuick.forEach(item => {
+    const sel = document.getElementById(`fp-${item.code}`);
+    if (!sel) return;
+    const eff = getEffectiveKeyInfo(item.code, state.options.fingerOverrides);
+    // 若使用者從迷你鍵盤選了非快速清單內的第 3 種手指，動態顯示該選項
+    let extraOpt = sel.querySelector('option[data-extra="1"]');
+    const inPresetChoices = item.choices.some(c => c.zone === eff.zone);
+    if (!inPresetChoices) {
+      if (!extraOpt) {
+        extraOpt = document.createElement('option');
+        extraOpt.dataset.extra = '1';
+        sel.appendChild(extraOpt);
+      }
+      extraOpt.value = eff.zone;
+      extraOpt.textContent = `${eff.finger}（自訂）`;
+    } else if (extraOpt) {
+      extraOpt.remove();
+    }
+    sel.value = eff.zone;
+  });
+
+  // 更新迷你鍵盤配色、已自訂標記與自訂數量
+  const palette = ZONE_PALETTES[isDarkTheme() ? 'dark' : 'light'];
+  const customCodes = Object.keys(state.options.fingerOverrides || {});
+  const countEl = document.getElementById('mini-kb-custom-count');
+  if (countEl) {
+    countEl.textContent = customCodes.length > 0
+      ? `目前已自訂 ${customCodes.length} 鍵`
+      : '目前皆為標準教科書指法';
+  }
+
+  KEY_ROWS.flat().forEach(k => {
+    const btn = document.getElementById(`mini-key-${k.code}`);
+    if (!btn) return;
+    const eff = getEffectiveKeyInfo(k.code, state.options.fingerOverrides);
+    const st = palette[eff.zone] || palette.lp;
+    const isCustom = !!state.options.fingerOverrides[k.code];
+    const isSelected = state.selectedMiniKeyCode === k.code;
+
+    btn.style.backgroundColor = st.bg;
+    btn.style.borderColor = isSelected ? '#0284c7' : st.border;
+    btn.style.color = st.text;
+    btn.style.boxShadow = isSelected ? '0 0 0 2px #0284c7' : 'none';
+
+    const dot = btn.querySelector('.mini-custom-dot');
+    if (dot) dot.classList.toggle('hidden', !isCustom);
+    const enEl = btn.querySelector('.mini-key-en');
+    if (enEl) enEl.style.display = state.options.enLegends ? '' : 'none';
+    if (k.code === 'Space') {
+      const spEl = btn.querySelector('.mini-space-label');
+      if (spEl) spEl.textContent = state.options.enLegends ? 'SPACE' : '空白鍵';
+    }
+  });
+
+  renderMiniKeyPicker();
+}
+
+function renderMiniKeyPicker() {
+  const labelEl = document.getElementById('mini-kb-selected-label');
+  const btnsEl = document.getElementById('mini-kb-finger-btns');
+  const resetBtn = document.getElementById('btn-mini-reset-key');
+  if (!labelEl || !btnsEl || !resetBtn) return;
+
+  const code = state.selectedMiniKeyCode;
+  if (!code || !CODE_TO_KEY[code]) {
+    labelEl.textContent = '請點擊上方迷你鍵盤中的任意一個按鍵，即可指定手指';
+    btnsEl.classList.add('hidden');
+    btnsEl.classList.remove('flex');
+    resetBtn.classList.add('hidden');
+    return;
+  }
+
+  const base = CODE_TO_KEY[code];
+  const eff = getEffectiveKeyInfo(code, state.options.fingerOverrides);
+  const keyTitle = code === 'Space' ? '一聲 / 空白鍵 (SPACE)' : `${base.zh} (${base.en})`;
+  const isCustom = eff.zone !== base.zone;
+
+  labelEl.innerHTML = `目前選取：<span class="text-sky-600">${keyTitle}</span>　→　目前指法：<span>${eff.finger}</span>${isCustom ? ' <span class="text-amber-600">（已自訂）</span>' : ' <span class="opacity-60">（標準）</span>'}`;
+  resetBtn.classList.toggle('hidden', !isCustom);
+
+  const zones = code === 'Space'
+    ? ['thumb', 'lthumb', 'rthumb']
+    : ALL_FINGER_CHOICES;
+
+  btnsEl.classList.remove('hidden');
+  btnsEl.classList.add('flex');
+  btnsEl.innerHTML = zones.map(z => {
+    const active = eff.zone === z;
+    const isStd = base.zone === z;
+    const acc = ZONE_ACCENT[z] || ZONE_ACCENT.lp;
+    const cls = active
+      ? 'px-2.5 py-1 rounded-lg font-bold text-white shadow-sm transition'
+      : 'px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition';
+    const style = active ? `background:${acc.stroke};` : '';
+    return `<button type="button" data-pick-zone="${z}" class="${cls}" style="${style}">${ZONE_LABELS[z]}${isStd ? ' (標準)' : ''}</button>`;
+  }).join('');
+
+  btnsEl.querySelectorAll('button[data-pick-zone]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      setKeyFingerPreference(code, btn.dataset.pickZone);
+      e.target.blur();
+    });
+  });
+}
+
+function buildFingerPrefsUI() {
+  const renderQuickGroup = (containerId, items) => {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = items.map(item => `
+      <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-400/20 text-xs">
+        <span class="font-bold font-mono-zh shrink-0">${item.label}</span>
+        <select id="fp-${item.code}" data-code="${item.code}" class="finger-pref-select text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+          ${item.choices.map(c => `<option value="${c.zone}">${c.text}</option>`).join('')}
+        </select>
+      </label>
+    `).join('');
+
+    el.querySelectorAll('.finger-pref-select').forEach(sel => {
+      sel.addEventListener('change', (e) => {
+        setKeyFingerPreference(e.target.dataset.code, e.target.value);
+        e.target.blur();
+      });
+    });
+  };
+
+  renderQuickGroup('finger-prefs-common', FINGER_QUICK_GROUPS.common);
+  renderQuickGroup('finger-prefs-large', FINGER_QUICK_GROUPS.largeHand);
+
+  // 建立 41 鍵互動迷你鍵盤
+  const miniKb = document.getElementById('mini-keyboard');
+  if (miniKb) {
+    const offsets = ['pl-0', 'pl-4', 'pl-6', 'pl-9', 'justify-center'];
+    miniKb.innerHTML = '';
+    KEY_ROWS.forEach((row, rIdx) => {
+      const rEl = document.createElement('div');
+      rEl.className = `flex items-center gap-1 ${offsets[rIdx]}`;
+      row.forEach(k => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `mini-key-${k.code}`;
+        btn.title = k.wide ? 'SPACE (點擊自訂指法)' : `${k.zh} (${k.en}) — 點擊自訂指法`;
+        btn.className = k.wide
+          ? 'relative h-7 w-44 rounded-md border text-[11px] font-bold flex items-center justify-center transition cursor-pointer'
+          : 'relative h-8 w-9 rounded-md border flex flex-col items-center justify-center leading-none transition cursor-pointer';
+        btn.innerHTML = k.wide
+          ? `<span class="mini-space-label">SPACE</span><span class="mini-custom-dot hidden absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-amber-500"></span>`
+          : `<span class="text-xs font-bold">${k.zh}</span><span class="mini-key-en text-[9px] font-mono opacity-60">${k.en}</span><span class="mini-custom-dot hidden absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500"></span>`;
+        btn.addEventListener('click', (e) => {
+          state.selectedMiniKeyCode = k.code;
+          syncFingerPrefsUI();
+          e.target.blur();
+        });
+        rEl.appendChild(btn);
+      });
+      miniKb.appendChild(rEl);
+    });
+  }
+
+  document.getElementById('btn-mini-reset-key')?.addEventListener('click', (e) => {
+    if (state.selectedMiniKeyCode) {
+      setKeyFingerPreference(state.selectedMiniKeyCode, CODE_TO_KEY[state.selectedMiniKeyCode].zone);
+    }
+    e.target.blur();
+  });
+
+  document.getElementById('btn-preset-standard')?.addEventListener('click', (e) => {
+    state.options.fingerOverrides = {};
+    persistData();
+    syncFingerPrefsUI();
+    updateUI();
+    e.target.blur();
+  });
+}
+
+function populateLessonSelect() {
+  const select = document.getElementById('lesson-select');
+  if (!select) return;
+  const layout = getActiveLayout();
+  const isEnUi = state.options.uiLang === 'en';
+  const list = getLessonsForLayout(layout);
+  select.innerHTML = list
+    .map(l => `<option value="${l.id}">${isEnUi && l.titleEn ? l.titleEn : l.title}</option>`)
+    .join('');
+  select.value = String(state.currentLesson);
+}
+
+function applyUiLanguage() {
+  const lang = state.options.uiLang || 'zh-TW';
+  document.documentElement.lang = lang;
+
+  const setTxt = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+
+  setTxt('app-brand-title', t('appTitle'));
+  setTxt('lbl-unlocked-prefix', t('unlockedPrefix'));
+  setTxt('lbl-toggle-en-legends', t('toggleEnLegends'));
+  setTxt('lbl-toggle-zh-en', t('toggleZhEn'));
+  setTxt('lbl-toggle-en-zh', t('toggleEnZh'));
+  setTxt('lbl-toggle-sound', t('toggleSound'));
+  setTxt('btn-new-line', t('newLineBtn'));
+
+  const navLabels = {
+    lessons: t('navLessons'),
+    words: t('navWords'),
+    reports: t('navReports'),
+    options: t('navOptions')
+  };
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    if (navLabels[btn.dataset.tab]) btn.textContent = navLabels[btn.dataset.tab];
+  });
+
+  const kbSel1 = document.getElementById('drawer-keyboard-select');
+  const kbSel2 = document.getElementById('opt-keyboard-select');
+  const uiSel1 = document.getElementById('drawer-uilang-select');
+  const uiSel2 = document.getElementById('opt-uilang-select');
+  const layout = getActiveLayout();
+  if (kbSel1) kbSel1.value = layout;
+  if (kbSel2) kbSel2.value = layout;
+  if (uiSel1) uiSel1.value = lang;
+  if (uiSel2) uiSel2.value = lang;
+
+  populateLessonSelect();
+  syncFullscreenButton();
+  updateUI();
+}
+
+function switchKeyboardLayout(layoutId) {
+  if (layoutId !== 'zhuyin' && layoutId !== 'en_qwerty') return;
+  state.options.keyboardLayout = layoutId;
+  state.weakDrillMode = false;
+  state.recentWords = [];
+  state.currentDrill = 1;
+  state.currentLesson = Math.min(
+    getLessonsForLayout(layoutId).length,
+    getUnlockedLessonForActiveLayout()
+  );
+
+  persistData();
+  buildKeyboardDOM(layoutId);
+  syncOptionsUI();
+  applyUiLanguage();
+
+  if (state.tab === 'lessons') generateLessonDrill();
+  else if (state.tab === 'words') generateWordsDrill();
+  else if (state.tab === 'reports') renderReports();
+
+  requestAnimationFrame(() => {
+    buildFloatingHandsSVG();
+    fitPromptToSingleLine();
+    updateUI();
+  });
+}
+
+function applyCustomImport(mode) {
+  const text = document.getElementById('custom-import-text').value.trim();
+  const statusEl = document.getElementById('custom-import-status');
+  const isEn = getActiveLayout() === 'en_qwerty';
+  if (!text) {
+    statusEl.textContent = '請先貼上詞彙或選擇檔案。';
+    return;
+  }
+
+  const imported = isEn ? buildEnWordPoolFromRaw(text) : buildWordPoolFromRaw(text, true);
+  if (imported.length === 0) {
+    statusEl.textContent = isEn
+      ? '未偵測到有效的 2 字母以上英文單字。'
+      : '未偵測到有效的 2 字以上中文詞彙。';
+    return;
+  }
+
+  if (mode === 'replace') {
+    if (isEn) activeEnWordPool = imported;
+    else activeWordPool = imported;
+    statusEl.textContent = `已切換為自訂詞庫，共 ${imported.length.toLocaleString()} 詞！`;
+  } else {
+    const targetPool = isEn ? activeEnWordPool : activeWordPool;
+    const seen = new Set(targetPool.map(w => w.word));
+    let added = 0;
+    for (const item of imported) {
+      if (!seen.has(item.word)) {
+        seen.add(item.word);
+        targetPool.push({
+          word: item.word,
+          rank: targetPool.length + 1,
+          explicitFreq: item.explicitFreq
+        });
+        added++;
+      }
+    }
+    statusEl.textContent = `已加入 ${added.toLocaleString()} 個新詞（總計 ${targetPool.length.toLocaleString()} 詞）！`;
+  }
+
+  state.recentWords = [];
+  state.currentDrill = 1;
+  document.getElementById('custom-import-text').blur();
+  generateWordsDrill();
+}
+
+// ==================== 7.5 本機多帳號管理 UI 與匯出/匯入 ====================
+function syncAccountUI() {
+  const active = getActiveProfile();
+  if (!active) return;
+
+  const dName = document.getElementById('drawer-user-name');
+  const hName = document.getElementById('hud-user-name');
+  if (dName) dName.textContent = active.name;
+  if (hName) hName.textContent = active.name;
+
+  const listEl = document.getElementById('account-list');
+  if (!listEl) return;
+
+  const allProfiles = Object.values(profilesStore.profiles);
+  listEl.innerHTML = allProfiles.map(prof => {
+    const isActive = prof.id === profilesStore.activeProfileId;
+    const unlockedCnt = prof.data.options.unlockAll
+      ? 41
+      : getUnlockedKeysForLesson(prof.data.unlockedLesson || 1).length;
+    const customFingerCnt = Object.keys(prof.data.options.fingerOverrides || {}).length;
+    const canDelete = allProfiles.length > 1;
+
+    return `
+      <div class="rounded-xl p-3 border flex flex-wrap items-center justify-between gap-2 transition ${isActive ? 'border-sky-500 bg-sky-500/10' : 'border-slate-400/20 hover:border-sky-500/60'}">
+        <button type="button" data-switch-id="${prof.id}" class="flex-1 text-left flex items-center gap-2.5 min-w-[180px] cursor-pointer">
+          <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-black shrink-0 ${isActive ? 'bg-sky-600 text-white' : 'bg-slate-400/20'}">
+            ${escapeHtml(prof.name.slice(0, 1))}
+          </span>
+          <div class="min-w-0">
+            <div class="font-bold text-sm flex items-center gap-1.5 truncate">
+              <span>${escapeHtml(prof.name)}</span>
+              ${isActive ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-600 text-white">目前登入</span>' : ''}
+            </div>
+            <div class="text-[11px] opacity-65">
+              已解鎖 ${unlockedCnt}/41 鍵 · 累計 ${(prof.data.totalKeystrokes || 0).toLocaleString()} 鍵${customFingerCnt > 0 ? ` · 自訂 ${customFingerCnt} 指法` : ''}
+            </div>
+          </div>
+        </button>
+        <div class="flex items-center gap-1.5 text-[11px] shrink-0">
+          <button type="button" data-rename-id="${prof.id}" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">改名</button>
+          ${canDelete ? `<button type="button" data-delete-id="${prof.id}" class="px-2 py-1 rounded-lg border border-rose-500/30 text-rose-600 hover:bg-rose-500/10 font-medium transition">刪除</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('button[data-switch-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchProfile(btn.dataset.switchId);
+      document.getElementById('account-modal')?.classList.add('hidden');
+    });
+  });
+
+  listEl.querySelectorAll('button[data-rename-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.renameId;
+      const prof = profilesStore.profiles[id];
+      if (!prof) return;
+      const input = document.getElementById('input-new-account');
+      if (!input) return;
+      const newName = input.value.trim();
+      const statusEl = document.getElementById('account-status-msg');
+      if (!newName) {
+        input.value = prof.name;
+        input.focus();
+        input.select();
+        if (statusEl) statusEl.textContent = `請在上方輸入框修改「${prof.name}」的新名稱後，再點一次「改名」。`;
+        return;
+      }
+      prof.name = newName.slice(0, 20);
+      input.value = '';
+      persistData();
+      syncAccountUI();
+      if (statusEl) statusEl.textContent = `已更名為「${prof.name}」！`;
+    });
+  });
+
+  listEl.querySelectorAll('button[data-delete-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.deleteId;
+      const prof = profilesStore.profiles[id];
+      if (!prof || Object.keys(profilesStore.profiles).length <= 1) return;
+      if (btn.dataset.confirming !== '1') {
+        btn.dataset.confirming = '1';
+        btn.textContent = '確定刪除？';
+        btn.classList.add('bg-rose-600', 'text-white');
+        return;
+      }
+      delete profilesStore.profiles[id];
+      if (profilesStore.activeProfileId === id) {
+        const nextId = Object.keys(profilesStore.profiles)[0];
+        switchProfile(nextId);
+      } else {
+        persistData();
+        syncAccountUI();
+      }
+      const statusEl = document.getElementById('account-status-msg');
+      if (statusEl) statusEl.textContent = `已刪除帳號「${prof.name}」。`;
+    });
+  });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function switchProfile(profileId) {
+  const prof = profilesStore.profiles[profileId];
+  if (!prof) return;
+
+  profilesStore.activeProfileId = profileId;
+  saved = prof.data;
+  state.options = saved.options;
+  const layout = getActiveLayout();
+  state.currentLesson = Math.min(getLessonsForLayout(layout).length, getUnlockedLessonForActiveLayout());
+  state.currentDrill = 1;
+  state.weakDrillMode = false;
+  state.recentWords = [];
+  state.selectedMiniKeyCode = null;
+
+  persistData();
+  selectZhDeck(state.options.zhDeckId || 'tbcl_3000');
+  selectEnDeck(state.options.enDeckId || 'tw_junior');
+  buildKeyboardDOM(layout);
+  syncOptionsUI();
+  applyTheme();
+  applyUiLanguage();
+  syncAccountUI();
+
+  if (state.tab === 'lessons') generateLessonDrill();
+  else if (state.tab === 'words') generateWordsDrill();
+  else if (state.tab === 'reports') renderReports();
+
+  requestAnimationFrame(() => {
+    buildFloatingHandsSVG();
+    fitPromptToSingleLine();
+    updateUI();
+  });
+
+  showBanner(`已切換至「${prof.name}」（已解鎖第 ${getUnlockedLessonForActiveLayout()} 課）`);
+}
+
+function createProfile(rawName) {
+  const name = String(rawName || '').trim().slice(0, 20);
+  const statusEl = document.getElementById('account-status-msg');
+  if (!name) {
+    if (statusEl) statusEl.textContent = '請輸入帳號名稱。';
+    return;
+  }
+  const id = 'user_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+  profilesStore.profiles[id] = {
+    id,
+    name,
+    createdAt: new Date().toISOString(),
+    data: structuredClone(defaultSavedData)
+  };
+  switchProfile(id);
+  document.getElementById('input-new-account').value = '';
+  document.getElementById('account-modal')?.classList.add('hidden');
+}
+
+function exportCurrentProfile() {
+  const prof = getActiveProfile();
+  if (!prof) return;
+  const payload = {
+    app: 'zhuyin-typing-junior',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    profile: prof
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `打字進度_${prof.name}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  const statusEl = document.getElementById('account-status-msg');
+  if (statusEl) statusEl.textContent = `已匯出「${prof.name}」的進度與指法備份檔！`;
+}
+
+function importProfileFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const statusEl = document.getElementById('account-status-msg');
+    try {
+      const parsed = JSON.parse(String(ev.target.result || ''));
+      const incoming = parsed.profile || parsed;
+      const name = String(incoming.name || file.name.replace(/\.json$/i, '')).slice(0, 20);
+      const data = normalizeUserData(incoming.data || incoming);
+      const id = 'user_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      profilesStore.profiles[id] = {
+        id,
+        name,
+        createdAt: incoming.createdAt || new Date().toISOString(),
+        data
+      };
+      switchProfile(id);
+      if (statusEl) statusEl.textContent = `已成功匯入並登入「${name}」！`;
+    } catch {
+      if (statusEl) statusEl.textContent = '匯入失敗：請確認檔案為正確的 .json 備份檔。';
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+// ==================== 8. 初始化與事件綁定 ====================
+function init() {
+  initWordCorpus(state.options.zhDeckId || 'tbcl_3000');
+  initEnWordCorpus(state.options.enDeckId || 'tw_junior');
+  buildKeyboardDOM(getActiveLayout());
+  buildThemeSwatchesUI();
+  buildFingerPrefsUI();
+
+  // 填入 5 套台灣學生中文詞庫選單
+  const zhDeckSel = document.getElementById('zh-deck-select');
+  if (zhDeckSel && typeof ZH_DECKS_META !== 'undefined') {
+    zhDeckSel.innerHTML = ZH_DECKS_META
+      .map(d => `<option value="${d.id}">${d.label}</option>`)
+      .join('');
+    zhDeckSel.value = state.options.zhDeckId || 'tbcl_3000';
+    zhDeckSel.addEventListener('change', (e) => {
+      state.options.zhDeckId = e.target.value;
+      selectZhDeck(state.options.zhDeckId);
+      state.recentWords = [];
+      state.currentDrill = 1;
+      persistData();
+      e.target.blur();
+      generateWordsDrill();
+    });
+  }
+
+  // 填入 5 套台灣常用英文詞庫選單
+  const enDeckSel = document.getElementById('en-deck-select');
+  if (enDeckSel && typeof EN_DECKS_META !== 'undefined') {
+    enDeckSel.innerHTML = EN_DECKS_META
+      .map(d => `<option value="${d.id}">${d.label}</option>`)
+      .join('');
+    enDeckSel.value = state.options.enDeckId || 'tw_junior';
+    enDeckSel.addEventListener('change', (e) => {
+      state.options.enDeckId = e.target.value;
+      selectEnDeck(state.options.enDeckId);
+      state.recentWords = [];
+      state.currentDrill = 1;
+      persistData();
+      e.target.blur();
+      generateWordsDrill();
+    });
+  }
+
+  const select = document.getElementById('lesson-select');
+  populateLessonSelect();
+
+  // 練習鍵盤切換 & 介面語言切換（彼此獨立）
+  const bindLayoutSelect = (id) => {
+    document.getElementById(id)?.addEventListener('change', (e) => {
+      switchKeyboardLayout(e.target.value);
+      e.target.blur();
+    });
+  };
+  bindLayoutSelect('drawer-keyboard-select');
+  bindLayoutSelect('opt-keyboard-select');
+
+  const bindUiLangSelect = (id) => {
+    document.getElementById(id)?.addEventListener('change', (e) => {
+      state.options.uiLang = e.target.value;
+      persistData();
+      applyUiLanguage();
+      e.target.blur();
+    });
+  };
+  bindUiLangSelect('drawer-uilang-select');
+  bindUiLangSelect('opt-uilang-select');
+
+  // 頂部自動收縮抽屜互動
+  const hoverZone = document.getElementById('top-hover-zone');
+  const drawer = document.getElementById('top-drawer');
+  const handle = document.getElementById('drawer-handle');
+  const btnPin = document.getElementById('btn-pin-drawer');
+
+  hoverZone.addEventListener('mouseenter', () => setDrawerOpen(true));
+  handle.addEventListener('click', () => setDrawerOpen(true));
+  drawer.addEventListener('mouseenter', () => clearTimeout(state.drawerCloseTimer));
+  drawer.addEventListener('mouseleave', scheduleDrawerClose);
+
+  btnPin.addEventListener('click', (e) => {
+    state.drawerPinned = !state.drawerPinned;
+    btnPin.textContent = state.drawerPinned ? '📌 已釘選' : '📌 釘選';
+    btnPin.classList.toggle('bg-sky-600', state.drawerPinned);
+    btnPin.classList.toggle('text-white', state.drawerPinned);
+    btnPin.classList.toggle('border-sky-600', state.drawerPinned);
+    e.target.blur();
+  });
+
+  // 帳號管理彈窗
+  const accountModal = document.getElementById('account-modal');
+  const openAccountModal = (e) => {
+    if (e) e.stopPropagation();
+    document.getElementById('account-status-msg').textContent = '';
+    syncAccountUI();
+    accountModal.classList.remove('hidden');
+    if (e && e.target) e.target.blur();
+  };
+  document.getElementById('btn-open-account')?.addEventListener('click', openAccountModal);
+  document.getElementById('hud-user-btn')?.addEventListener('click', openAccountModal);
+  document.getElementById('btn-close-account')?.addEventListener('click', () => {
+    accountModal.classList.add('hidden');
+  });
+  accountModal?.addEventListener('click', (e) => {
+    if (e.target === accountModal) accountModal.classList.add('hidden');
+  });
+
+  document.getElementById('btn-create-account')?.addEventListener('click', () => {
+    createProfile(document.getElementById('input-new-account').value);
+  });
+  document.getElementById('input-new-account')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      createProfile(e.target.value);
+    }
+  });
+  document.getElementById('btn-export-profile')?.addEventListener('click', exportCurrentProfile);
+  document.getElementById('input-import-profile')?.addEventListener('change', (e) => {
+    importProfileFile(e.target.files?.[0]);
+    e.target.value = '';
+  });
+
+  // 主題與全螢幕
+  document.getElementById('drawer-theme-select')?.addEventListener('change', (e) => {
+    state.options.theme = e.target.value;
+    persistData();
+    applyTheme();
+    e.target.blur();
+  });
+  document.getElementById('btn-fullscreen').addEventListener('click', (e) => {
+    toggleFullscreen();
+    e.target.blur();
+  });
+  document.addEventListener('fullscreenchange', syncFullscreenButton);
+
+  // 分頁導覽
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      switchTab(btn.dataset.tab);
+      e.target.blur();
+    });
+  });
+
+  // 課程切換
+  select.addEventListener('change', (e) => {
+    state.weakDrillMode = false;
+    state.currentLesson = Number(e.target.value);
+    state.currentDrill = 1;
+    e.target.blur();
+    generateLessonDrill();
+  });
+
+  document.getElementById('btn-prev-lesson').addEventListener('click', (e) => {
+    state.weakDrillMode = false;
+    state.currentLesson = Math.max(1, state.currentLesson - 1);
+    state.currentDrill = 1;
+    e.target.blur();
+    generateLessonDrill();
+  });
+
+  document.getElementById('btn-next-lesson').addEventListener('click', (e) => {
+    state.weakDrillMode = false;
+    state.currentLesson = Math.min(getLessonsForLayout(getActiveLayout()).length, state.currentLesson + 1);
+    state.currentDrill = 1;
+    e.target.blur();
+    generateLessonDrill();
+  });
+
+  // 詞彙實戰參數
+  document.getElementById('word-freq-mode').addEventListener('change', (e) => {
+    state.wordFreqMode = e.target.value;
+    state.recentWords = [];
+    state.currentDrill = 1;
+    e.target.blur();
+    generateWordsDrill();
+  });
+
+  document.getElementById('word-rank-range').addEventListener('change', (e) => {
+    state.wordRankRange = e.target.value;
+    state.recentWords = [];
+    state.currentDrill = 1;
+    e.target.blur();
+    generateWordsDrill();
+  });
+
+  // 自訂詞庫彈窗
+  const importModal = document.getElementById('import-modal');
+  document.getElementById('btn-open-import').addEventListener('click', (e) => {
+    importModal.classList.remove('hidden');
+    e.target.blur();
+  });
+  document.getElementById('btn-close-import').addEventListener('click', () => {
+    importModal.classList.add('hidden');
+  });
+  importModal.addEventListener('click', (e) => {
+    if (e.target === importModal) importModal.classList.add('hidden');
+  });
+
+  document.getElementById('custom-import-file').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      document.getElementById('custom-import-text').value = String(ev.target.result || '');
+      document.getElementById('custom-import-status').textContent = `已載入：${file.name}`;
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+
+  document.getElementById('btn-import-merge').addEventListener('click', () => applyCustomImport('merge'));
+  document.getElementById('btn-import-replace').addEventListener('click', () => applyCustomImport('replace'));
+  document.getElementById('btn-import-reset').addEventListener('click', () => {
+    if (getActiveLayout() === 'en_qwerty') {
+      activeEnWordPool = [...defaultEnWordPool];
+      document.getElementById('custom-import-status').textContent = `已恢復內建英文高頻 ${defaultEnWordPool.length.toLocaleString()} 單字庫。`;
+    } else {
+      activeWordPool = [...defaultWordPool];
+      document.getElementById('custom-import-status').textContent = `已恢復內建 TBCL 台灣高頻 ${defaultWordPool.length.toLocaleString()} 詞庫。`;
+    }
+    state.recentWords = [];
+    state.currentDrill = 1;
+    generateWordsDrill();
+  });
+
+  // 換一行與關閉橫幅
+  document.getElementById('btn-new-line').addEventListener('click', (e) => {
+    e.target.blur();
+    if (state.tab === 'lessons') generateLessonDrill();
+    else if (state.tab === 'words') generateWordsDrill();
+  });
+
+  document.getElementById('btn-dismiss-banner').addEventListener('click', () => {
+    document.getElementById('completion-banner').classList.add('hidden');
+  });
+
+  // 弱點特訓
+  document.getElementById('btn-start-weak-drill').addEventListener('click', () => {
+    const topWeak = Object.entries(saved.weakKeys)
+      .filter(([code, cnt]) => cnt > 0 && CODE_TO_KEY[code] && code !== 'Space')
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([code]) => code);
+    if (topWeak.length === 0) return;
+
+    state.weakDrillMode = true;
+    state.weakDrillKeys = topWeak;
+    switchTab('lessons');
+  });
+
+  // 選項同步
+  const bindToggle = (id, key, onChange) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', (e) => {
+      state.options[key] = e.target.checked;
+      syncOptionsUI();
+      persistData();
+      if (onChange) onChange();
+      e.target.blur();
+    });
+  };
+
+  const onSoundToggle = () => {
+    if (state.options.sound) {
+      playTone(true, false, 'KeyA');
+    } else {
+      stopAudioKeepAlive();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+  };
+  bindToggle('toggle-sound', 'sound', onSoundToggle);
+  bindToggle('opt-sound', 'sound', onSoundToggle);
+
+  const bindSoundMode = (id) => {
+    document.getElementById(id)?.addEventListener('change', (e) => {
+      state.options.soundMode = e.target.value;
+      syncOptionsUI();
+      persistData();
+      if (state.options.sound) playTone(true, false, 'Digit1');
+      e.target.blur();
+    });
+  };
+  bindSoundMode('toggle-sound-mode');
+  bindSoundMode('opt-sound-mode');
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      cachedTwVoice = null;
+      cachedEnVoice = null;
+      getVoiceForLang('zh-TW');
+      getVoiceForLang('en-US');
+    };
+    getVoiceForLang('zh-TW');
+    getVoiceForLang('en-US');
+  }
+
+  document.getElementById('btn-test-sound')?.addEventListener('click', (e) => {
+    playTone(true, true, 'Digit1');
+    setTimeout(() => playTone(false, true), 520);
+    e.target.blur();
+  });
+
+  // 首次點擊或按鍵時預先喚醒 AudioContext 並啟動保活，避免首次按鍵無聲
+  const unlockAudioOnce = () => {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(() => startAudioKeepAlive(ctx)).catch(() => {});
+    } else {
+      startAudioKeepAlive(ctx);
+    }
+  };
+  window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
+  bindToggle('toggle-en-legends', 'enLegends', updateUI);
+  bindToggle('opt-en-legends', 'enLegends', updateUI);
+  bindToggle('toggle-zh-en', 'showZhEn', () => { renderPrompt(); updateUI(); });
+  bindToggle('opt-zh-en', 'showZhEn', () => { renderPrompt(); updateUI(); });
+  bindToggle('toggle-en-zh', 'showEnZh', () => { renderPrompt(); updateUI(); });
+  bindToggle('opt-en-zh', 'showEnZh', () => { renderPrompt(); updateUI(); });
+  bindToggle('toggle-hands', 'showHands', updateUI);
+  bindToggle('opt-hands', 'showHands', updateUI);
+  bindToggle('opt-strict', 'strictMode');
+  bindToggle('opt-unlock-all', 'unlockAll', updateUI);
+  bindToggle('toggle-projector', 'projector', () => {
+    requestAnimationFrame(() => {
+      buildFloatingHandsSVG();
+      fitPromptToSingleLine();
+      updateUI();
+    });
+  });
+
+  // 重置進度確認
+  const resetBox = document.getElementById('reset-confirm-box');
+  document.getElementById('btn-reset-request').addEventListener('click', () => resetBox.classList.remove('hidden'));
+  document.getElementById('btn-reset-cancel').addEventListener('click', () => resetBox.classList.add('hidden'));
+  document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+    Object.assign(saved, structuredClone(defaultSavedData));
+    state.options = saved.options;
+    state.currentLesson = 1;
+    state.currentDrill = 1;
+    state.weakDrillMode = false;
+    persistData();
+    syncOptionsUI();
+    syncAccountUI();
+    applyTheme();
+    resetBox.classList.add('hidden');
+    switchTab('lessons');
+  });
+
+  // 視窗縮放時重新對齊浮動雙手與單行縮放
+  window.addEventListener('resize', () => {
+    buildFloatingHandsSVG();
+    fitPromptToSingleLine();
+    updateUI();
+  });
+
+  window.addEventListener('keydown', handleKeyDown);
+
+  state.currentLesson = Math.min(getLessonsForLayout(getActiveLayout()).length, getUnlockedLessonForActiveLayout());
+  syncOptionsUI();
+  syncAccountUI();
+  applyTheme();
+  applyUiLanguage();
+  generateLessonDrill();
+  requestAnimationFrame(() => {
+    buildFloatingHandsSVG();
+    updateUI();
+  });
+}
+
+window.addEventListener('DOMContentLoaded', init);

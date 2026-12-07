@@ -130,6 +130,10 @@
             <input type="checkbox" id="toggle-projector" class="w-3.5 h-3.5 accent-sky-600 cursor-pointer">
             <span data-i18n="toggleProjector">大字體</span>
           </label>
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="toggle-gamification" class="w-3.5 h-3.5 accent-amber-500 cursor-pointer">
+            <span data-i18n="toggleGamification">遊戲激勵</span>
+          </label>
           <button id="btn-new-line" data-i18n="newLineBtn" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition active:scale-95">
             換一行
           </button>
@@ -154,8 +158,15 @@
       <span><span data-i18n="speedLabel">速度</span> <b id="stat-speed" class="text-sky-600 tabular-nums">0</b> <span data-i18n="speedUnit">鍵/分</span></span>
       <span><span data-i18n="accuracyLabel">準確率</span> <b id="stat-accuracy" class="text-emerald-600 tabular-nums">100</b>%</span>
       <span><span data-i18n="progressLabel">進度</span> <b id="stat-drill" class="text-amber-600 tabular-nums">1 / 5</b></span>
+      <span id="hud-gamify-pill" class="hidden items-center gap-1.5 pl-2 border-l border-slate-400/30 font-bold text-amber-600">
+        <span id="hud-level-text">Lv.1</span>
+        <span id="hud-streak-text" class="text-rose-500"></span>
+      </span>
     </div>
   </div>
+
+  <!-- 過關彩帶 Canvas (pointer-events-none，絕不影響打字) -->
+  <canvas id="confetti-canvas" class="hidden fixed inset-0 z-50 pointer-events-none w-full h-full"></canvas>
 
   <!-- 浮動完成提示 (不佔用版面高度，不推動排版) -->
   <div id="completion-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-md bg-emerald-600 text-white rounded-xl px-4 py-3 shadow-xl flex items-center justify-between gap-3">
@@ -174,6 +185,10 @@
 
       <!-- 固定高度題目區 (絕不隨內容撐開，單行雙向等比縮放) -->
       <div id="typing-display-box" class="rounded-2xl px-6 flex flex-col items-center justify-center gap-2.5 relative">
+        <!-- 連擊浮動角標（僅開啟遊戲化激勵且連擊 >= 5 時顯示，不佔版面高度） -->
+        <div id="combo-badge" class="hidden absolute top-2.5 right-3.5 z-20 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black bg-amber-500/15 text-amber-600 border border-amber-500/35 tabular-nums pointer-events-none">
+          🔥 0 Combo
+        </div>
         <div id="prompt-lessons" class="font-mono-zh whitespace-nowrap origin-center flex items-center justify-center gap-1.5 transition-transform"></div>
         <div id="prompt-words" class="hidden whitespace-nowrap origin-center items-center justify-center gap-3 transition-transform"></div>
         <div id="finger-instruction" class="text-sm sm:text-base font-bold px-4 py-1 rounded-full shrink-0 transition-colors"></div>
@@ -216,6 +231,24 @@
           <div data-i18n="repAvgAcc" class="text-xs font-bold opacity-65">歷史平均準確率</div>
           <div class="text-3xl font-black text-emerald-600 mt-1 tabular-nums"><span id="rep-avg-acc">100</span>%</div>
         </div>
+      </div>
+
+      <!-- 遊戲化等級與成就徽章牆 (僅開啟遊戲化激勵時顯示) -->
+      <div id="reports-gamification-card" class="hidden surface-card rounded-2xl p-5 shrink-0 flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 data-i18n="gamifyCardTitle" class="text-lg font-bold">🏆 學習等級與成就徽章</h2>
+            <div id="rep-gamify-level-line" class="text-xs opacity-75 mt-0.5"></div>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-bold">
+            <span id="rep-gamify-streak" class="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-600 border border-rose-500/25"></span>
+            <span id="rep-gamify-combo" class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 border border-amber-500/25"></span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-400/20 overflow-hidden">
+          <div id="rep-gamify-xp-bar" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-amber-500 transition-all" style="width:0%"></div>
+        </div>
+        <div id="rep-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
       </div>
 
       <div class="surface-card rounded-2xl p-5 shrink-0">
@@ -344,6 +377,14 @@
             <div data-i18n="optUnlockAllDesc" class="text-xs opacity-65">開啟後可直接標記全部 41 個按鍵為已解鎖狀態。</div>
           </div>
           <input type="checkbox" id="opt-unlock-all" class="w-5 h-5 accent-sky-600 cursor-pointer">
+        </label>
+
+        <label class="flex items-center justify-between gap-4 cursor-pointer">
+          <div>
+            <div data-i18n="optGamifyTitle" class="font-bold">遊戲化激勵模式 (連擊 / 星等 / 等級 / 徽章)</div>
+            <div data-i18n="optGamifyDesc" class="text-xs opacity-65">開啟後提供連擊數、課程 1～3 星評分、過關彩帶、等級稱號與成就徽章；關閉則維持極簡護眼介面。</div>
+          </div>
+          <input type="checkbox" id="opt-gamification" class="w-5 h-5 accent-amber-500 cursor-pointer">
         </label>
 
         <!-- 個人慣用指法設定 (三層：一鍵標準 / 常見順手與大手逐鍵微調 / 迷你鍵盤任意自訂) -->

@@ -267,6 +267,14 @@ const defaultSavedData = {
   totalKeystrokes: 0,
   weakKeys: {},
   history: [],
+  gamificationData: {
+    xp: 0,
+    bestCombo: 0,
+    lessonStars: { zhuyin: {}, en_qwerty: {} },
+    streakDays: 0,
+    lastPracticeDate: null,
+    badges: []
+  },
   options: {
     keyboardLayout: 'zhuyin', // 'zhuyin' | 'en_qwerty'
     uiLang: 'zh-TW',          // 'zh-TW' | 'en'
@@ -281,6 +289,7 @@ const defaultSavedData = {
     strictMode: true,
     unlockAll: false,
     projector: false,
+    gamification: false, // 預設關閉，可於設定或頂部快捷列開啟
     theme: 'light', // 'light' | 'sage' | 'sakura' | 'dark' | 'forest' | 'warmdark'
     fingerOverrides: {} // { KeyC: 'li', Digit6: 'li', ... }
   }
@@ -289,6 +298,7 @@ const defaultSavedData = {
 function normalizeUserData(parsed) {
   if (!parsed || typeof parsed !== 'object') return structuredClone(defaultSavedData);
   const legacyUnlocked = Math.max(1, Number(parsed.unlockedLesson) || 1);
+  const gRaw = parsed.gamificationData || {};
   return {
     ...structuredClone(defaultSavedData),
     ...parsed,
@@ -296,6 +306,17 @@ function normalizeUserData(parsed) {
       zhuyin: legacyUnlocked,
       en_qwerty: 1,
       ...(parsed.unlockedLessonByLayout || {})
+    },
+    gamificationData: {
+      xp: Number(gRaw.xp) || 0,
+      bestCombo: Number(gRaw.bestCombo) || 0,
+      lessonStars: {
+        zhuyin: { ...((gRaw.lessonStars && gRaw.lessonStars.zhuyin) || {}) },
+        en_qwerty: { ...((gRaw.lessonStars && gRaw.lessonStars.en_qwerty) || {}) }
+      },
+      streakDays: Number(gRaw.streakDays) || 0,
+      lastPracticeDate: gRaw.lastPracticeDate || null,
+      badges: Array.isArray(gRaw.badges) ? [...gRaw.badges] : []
     },
     weakKeys: { ...(parsed.weakKeys || {}) },
     history: Array.isArray(parsed.history) ? parsed.history : [],
@@ -393,6 +414,7 @@ const state = {
   startTime: null,
   typedCount: 0,
   errorCount: 0,
+  combo: 0,
 
   // 頂部抽屜狀態
   drawerPinned: false,
@@ -441,6 +463,149 @@ function persistData() {
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
+}
+
+const GAMIFY_BADGE_IDS = [
+  'first_perfect', 'combo_30', 'keys_500', 'streak_3', 'first_3star', 'keys_2000'
+];
+
+function getGamifyData() {
+  if (!saved.gamificationData) {
+    saved.gamificationData = structuredClone(defaultSavedData.gamificationData);
+  }
+  return saved.gamificationData;
+}
+
+function getGamifyLevelInfo(xp) {
+  // 溫和成長曲線：每級所需 XP 漸增（Lv.1 ~ Lv.10）
+  const thresholds = [0, 120, 300, 550, 900, 1350, 1900, 2600, 3500, 4600];
+  let level = 1;
+  for (let i = 0; i < thresholds.length; i++) {
+    if (xp >= thresholds[i]) level = i + 1;
+  }
+  const curBase = thresholds[level - 1] || 0;
+  const nextBase = thresholds[level] || (curBase + 1200);
+  const pct = level >= thresholds.length
+    ? 100
+    : Math.min(100, Math.round(((xp - curBase) / Math.max(1, nextBase - curBase)) * 100));
+  const titles = t('gamifyTitles');
+  const title = Array.isArray(titles) ? (titles[level - 1] || titles[titles.length - 1]) : `Lv.${level}`;
+  return { level, title, pct, remaining: Math.max(0, nextBase - xp), isMax: level >= thresholds.length };
+}
+
+function updateDailyStreak() {
+  const g = getGamifyData();
+  const today = new Date().toISOString().slice(0, 10);
+  if (g.lastPracticeDate === today) return;
+  if (g.lastPracticeDate) {
+    const prev = new Date(g.lastPracticeDate + 'T00:00:00Z');
+    const cur = new Date(today + 'T00:00:00Z');
+    const diffDays = Math.round((cur - prev) / 86400000);
+    g.streakDays = diffDays === 1 ? (g.streakDays || 0) + 1 : 1;
+  } else {
+    g.streakDays = 1;
+  }
+  g.lastPracticeDate = today;
+}
+
+function checkAndAwardBadges(accuracy, starsEarned) {
+  const g = getGamifyData();
+  const newlyUnlocked = [];
+  const grant = (id) => {
+    if (!g.badges.includes(id)) {
+      g.badges.push(id);
+      newlyUnlocked.push(id);
+    }
+  };
+  if (accuracy === 100 && state.typedCount >= 10) grant('first_perfect');
+  if (g.bestCombo >= 30) grant('combo_30');
+  if (saved.totalKeystrokes >= 500) grant('keys_500');
+  if (saved.totalKeystrokes >= 2000) grant('keys_2000');
+  if (g.streakDays >= 3) grant('streak_3');
+  if (starsEarned >= 3) grant('first_3star');
+  return newlyUnlocked;
+}
+
+function updateGamificationHUD() {
+  const enabled = !!state.options.gamification;
+  const comboEl = document.getElementById('combo-badge');
+  if (comboEl) {
+    const showCombo = enabled && state.combo >= 5 && (state.tab === 'lessons' || state.tab === 'words');
+    comboEl.classList.toggle('hidden', !showCombo);
+    if (showCombo) {
+      comboEl.textContent = `🔥 ${state.combo} Combo`;
+    }
+  }
+
+  const hudPill = document.getElementById('hud-gamify-pill');
+  if (hudPill) {
+    hudPill.classList.toggle('hidden', !enabled);
+    hudPill.classList.toggle('inline-flex', enabled);
+    if (enabled) {
+      const g = getGamifyData();
+      const lv = getGamifyLevelInfo(g.xp);
+      const lvEl = document.getElementById('hud-level-text');
+      const stEl = document.getElementById('hud-streak-text');
+      if (lvEl) lvEl.textContent = `⭐ Lv.${lv.level}`;
+      if (stEl) stEl.textContent = g.streakDays > 0 ? `🔥${g.streakDays}` : '';
+    }
+  }
+}
+
+function fireConfetti() {
+  if (!state.options.gamification) return;
+  const canvas = document.getElementById('confetti-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  canvas.classList.remove('hidden');
+
+  const colors = ['#facc15', '#38bdf8', '#4ade80', '#fb7185', '#c084fc', '#fb923c'];
+  const particles = Array.from({ length: 48 }, () => ({
+    x: canvas.width * (0.25 + Math.random() * 0.5),
+    y: canvas.height * 0.18 + Math.random() * 40,
+    vx: (Math.random() - 0.5) * 9,
+    vy: -3 - Math.random() * 5,
+    size: 5 + Math.random() * 5,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.25,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    life: 1
+  }));
+
+  let frame = 0;
+  const tick = () => {
+    frame++;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.24;
+      p.rot += p.vrot;
+      p.life -= 0.016;
+      if (p.life > 0) {
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+      }
+    }
+    if (alive && frame < 85) {
+      requestAnimationFrame(tick);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.classList.add('hidden');
+    }
+  };
+  requestAnimationFrame(tick);
 }
 
 // ==================== 3. 題目生成器 ====================
@@ -980,11 +1145,43 @@ function updateUI() {
   const footerHint = document.getElementById('footer-hint');
   if (footerHint) footerHint.textContent = isEnLayout ? t('footerHintEn') : t('footerHintZh');
 
+  updateGamificationHUD();
   updateKeyboardVisuals();
 }
 
 function renderReports() {
   document.getElementById('rep-total-keys').textContent = saved.totalKeystrokes.toLocaleString();
+
+  // 遊戲化等級與徽章卡片（僅在開啟遊戲化激勵時顯示）
+  const gCard = document.getElementById('reports-gamification-card');
+  if (gCard) {
+    const enabled = !!state.options.gamification;
+    gCard.classList.toggle('hidden', !enabled);
+    gCard.classList.toggle('flex', enabled);
+    if (enabled) {
+      const g = getGamifyData();
+      const lv = getGamifyLevelInfo(g.xp);
+      document.getElementById('rep-gamify-level-line').textContent =
+        `Lv.${lv.level} ${lv.title} · ${g.xp.toLocaleString()} XP` +
+        (lv.isMax ? '' : ` (${t('gamifyNextLv').replace('{n}', lv.remaining.toLocaleString())})`);
+      document.getElementById('rep-gamify-streak').textContent = `🔥 ${g.streakDays || 0} ${t('gamifyStreakUnit')}`;
+      document.getElementById('rep-gamify-combo').textContent = `⚡ ${t('gamifyBestCombo')} ${g.bestCombo || 0}`;
+      document.getElementById('rep-gamify-xp-bar').style.width = `${lv.pct}%`;
+
+      const grid = document.getElementById('rep-badges-grid');
+      if (grid) {
+        grid.innerHTML = GAMIFY_BADGE_IDS.map(id => {
+          const unlocked = g.badges.includes(id);
+          return `
+            <div class="rounded-xl p-2.5 border text-xs flex flex-col gap-0.5 transition ${unlocked ? 'border-amber-500/45 bg-amber-500/10' : 'border-slate-400/20 opacity-45 grayscale'}">
+              <div class="font-bold">${t('badge_' + id)}</div>
+              <div class="text-[11px] opacity-75">${t('badge_' + id + '_desc')}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+  }
 
   if (saved.history.length > 0) {
     const avgSpeed = Math.round(saved.history.reduce((s, h) => s + h.speed, 0) / saved.history.length);
@@ -1088,6 +1285,20 @@ function handleKeyDown(e) {
     saved.totalKeystrokes++;
     state.cursor++;
 
+    // 遊戲化數據累積（連擊、XP、打卡）
+    state.combo++;
+    const gData = getGamifyData();
+    gData.xp += 1;
+    if (state.combo > gData.bestCombo) gData.bestCombo = state.combo;
+    if (state.options.gamification && state.combo > 0 && state.combo % 10 === 0) {
+      const cEl = document.getElementById('combo-badge');
+      if (cEl) {
+        cEl.classList.remove('animate-combo-pop');
+        void cEl.offsetWidth;
+        cEl.classList.add('animate-combo-pop');
+      }
+    }
+
     if (pressedEl) {
       pressedEl.classList.add('pressed-ok');
       setTimeout(() => pressedEl.classList.remove('pressed-ok'), 90);
@@ -1102,6 +1313,7 @@ function handleKeyDown(e) {
   } else {
     playTone(false);
     state.errorCount++;
+    state.combo = 0;
     saved.weakKeys[target.code] = (saved.weakKeys[target.code] || 0) + 1;
 
     if (pressedEl) {
@@ -1149,23 +1361,52 @@ function onDrillComplete() {
   saved.history.unshift({ time: nowStr, label, speed, accuracy, keys: state.typedCount });
   if (saved.history.length > 50) saved.history.pop();
 
+  // 更新每日打卡與 XP 獎勵
+  updateDailyStreak();
+  const gData = getGamifyData();
+  const prevLv = getGamifyLevelInfo(gData.xp).level;
+  gData.xp += Math.round(accuracy / 10);
+  let starsEarned = 0;
+
   if (state.tab === 'lessons') {
     if (state.currentDrill >= 5) {
       state.currentDrill = 1;
+      starsEarned = accuracy >= 95 ? 3 : accuracy >= 85 ? 2 : 1;
+      if (!state.weakDrillMode) {
+        if (!gData.lessonStars[layout]) gData.lessonStars[layout] = {};
+        const prevStars = gData.lessonStars[layout][state.currentLesson] || 0;
+        if (starsEarned > prevStars) gData.lessonStars[layout][state.currentLesson] = starsEarned;
+      }
+      const newBadges = checkAndAwardBadges(accuracy, starsEarned);
+      const starStr = state.options.gamification ? ` ${'⭐'.repeat(starsEarned)}` : '';
+      const badgeStr = (state.options.gamification && newBadges.length > 0)
+        ? ` · ${t('badge_' + newBadges[0])}`
+        : '';
+
       if (!state.weakDrillMode && state.currentLesson < lessonsList.length) {
         state.currentLesson++;
         setUnlockedLessonForActiveLayout(state.currentLesson);
-        showBanner(`恭喜完成本課！已進入「${lessonsList[state.currentLesson - 1].title}」`);
+        showBanner(`恭喜完成本課！${starStr}${badgeStr} 已進入「${lessonsList[state.currentLesson - 1].title}」`);
       } else {
-        showBanner(`完成 5 回合練習！速度 ${speed} 鍵/分，準確率 ${accuracy}%`);
+        showBanner(`完成 5 回合練習！${starStr}${badgeStr}（${speed} ${t('speedUnit')} · ${accuracy}%）`);
       }
+      fireConfetti();
+      populateLessonSelect();
     } else {
       state.currentDrill++;
+      const newBadges = checkAndAwardBadges(accuracy, 0);
+      if (state.options.gamification && (newBadges.length > 0 || getGamifyLevelInfo(gData.xp).level > prevLv)) {
+        fireConfetti();
+      }
     }
     persistData();
     generateLessonDrill();
   } else {
     state.currentDrill++;
+    const newBadges = checkAndAwardBadges(accuracy, 0);
+    if (state.options.gamification && (newBadges.length > 0 || getGamifyLevelInfo(gData.xp).level > prevLv)) {
+      fireConfetti();
+    }
     persistData();
     generateWordsDrill();
   }
@@ -1357,6 +1598,11 @@ function syncOptionsUI() {
 
   document.getElementById('toggle-projector').checked = state.options.projector;
   document.body.classList.toggle('projector-mode', state.options.projector);
+
+  const tGam = document.getElementById('toggle-gamification');
+  const oGam = document.getElementById('opt-gamification');
+  if (tGam) tGam.checked = !!state.options.gamification;
+  if (oGam) oGam.checked = !!state.options.gamification;
 
   syncFingerPrefsUI();
 }
@@ -1564,8 +1810,13 @@ function populateLessonSelect() {
   const layout = getActiveLayout();
   const isEnUi = state.options.uiLang === 'en';
   const list = getLessonsForLayout(layout);
+  const gStars = (state.options.gamification && getGamifyData().lessonStars?.[layout]) || {};
   select.innerHTML = list
-    .map(l => `<option value="${l.id}">${isEnUi && l.titleEn ? l.titleEn : l.title}</option>`)
+    .map(l => {
+      const stars = gStars[l.id] ? `${'⭐'.repeat(gStars[l.id])} ` : '';
+      const title = isEnUi && l.titleEn ? l.titleEn : l.title;
+      return `<option value="${l.id}">${stars}${title}</option>`;
+    })
     .join('');
   select.value = String(state.currentLesson);
 }
@@ -2232,6 +2483,13 @@ function init() {
       updateUI();
     });
   });
+  const onGamifyToggle = () => {
+    populateLessonSelect();
+    if (state.tab === 'reports') renderReports();
+    updateUI();
+  };
+  bindToggle('toggle-gamification', 'gamification', onGamifyToggle);
+  bindToggle('opt-gamification', 'gamification', onGamifyToggle);
 
   // 重置進度確認
   const resetBox = document.getElementById('reset-confirm-box');

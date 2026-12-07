@@ -1637,7 +1637,7 @@ function applyCustomImport(mode) {
     return;
   }
 
-  const imported = isEn ? buildEnWordPoolFromRaw(text) : buildWordPoolFromRaw(text, true);
+  const imported = isEn ? buildEnWordPoolFromRaw(text, true) : buildWordPoolFromRaw(text, true);
   if (imported.length === 0) {
     statusEl.textContent = isEn
       ? '未偵測到有效的 2 字母以上英文單字。'
@@ -1659,7 +1659,9 @@ function applyCustomImport(mode) {
         targetPool.push({
           word: item.word,
           rank: targetPool.length + 1,
-          explicitFreq: item.explicitFreq
+          explicitFreq: item.explicitFreq,
+          zh: item.zh || '',
+          en: item.en || ''
         });
         added++;
       }

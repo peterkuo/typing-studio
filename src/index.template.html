@@ -487,10 +487,13 @@
         <h3 class="font-bold text-base">匯入自訂詞頻表 / 貼上課文</h3>
         <button id="btn-close-import" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/20 text-sm font-bold">✕</button>
       </div>
-      <div class="text-xs opacity-75">
-        支援貼上任意中文課文、空白/換行分隔詞彙，或 <code class="px-1 rounded bg-slate-400/15">詞彙,詞頻</code>（CSV/TSV）檔案，系統會自動計算詞頻機率並轉換為台灣注音。
+      <div class="text-xs opacity-75 leading-relaxed">
+        支援多種格式（逗號、Tab 或空白分隔皆可）：<br>
+        ・<b>附底部翻譯（免詞頻）</b>：<code class="px-1 rounded bg-slate-400/15">apple,蘋果</code> 或 <code class="px-1 rounded bg-slate-400/15">圖書館,library</code><br>
+        ・<b>附詞頻與翻譯</b>：<code class="px-1 rounded bg-slate-400/15">apple,500,蘋果</code> 或 <code class="px-1 rounded bg-slate-400/15">圖書館,500,library</code><br>
+        ・<b>直接貼課文或單字表</b>：沒填詞頻時，系統會自動依出現次數計算權重（每詞一次即均等抽題），並自動嘗試補上內建雙語釋義。
       </div>
-      <textarea id="custom-import-text" rows="5" placeholder="例如：&#10;圖書館,9500&#10;自然科學,8200&#10;或直接貼上一段國文課文..." class="w-full text-xs p-3 rounded-xl border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono-zh"></textarea>
+      <textarea id="custom-import-text" rows="5" placeholder="例如（英文）：&#10;apple,蘋果&#10;library,500,圖書館&#10;&#10;例如（中文）：&#10;圖書館,library&#10;自然科學,500,science" class="w-full text-xs p-3 rounded-xl border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono-zh"></textarea>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <label class="text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-400/30 hover:border-sky-500 cursor-pointer transition">

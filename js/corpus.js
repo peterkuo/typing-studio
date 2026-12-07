@@ -7715,66 +7715,118 @@ let activeZhDeckId = 'tbcl_3000';
 let activeWordPool = [];
 let defaultWordPool = [];
 
+const BUILTIN_ZH_EN_CACHE = {};
+
+function ensureZhEnCache() {
+  if (Object.keys(BUILTIN_ZH_EN_CACHE).length > 0) return;
+  for (const raw of Object.values(ZH_DECKS_RAW)) {
+    for (const line of raw.split(/\r?\n/)) {
+      const m = line.trim().match(/^([\u4e00-\u9fff]{2,8}),\d+(?:\.\d+)?,([^,]+),(.+)$/);
+      if (m) {
+        if (!BUILTIN_ZHUYIN_MAP[m[1]]) BUILTIN_ZHUYIN_MAP[m[1]] = m[2];
+        if (!BUILTIN_ZH_EN_CACHE[m[1]]) BUILTIN_ZH_EN_CACHE[m[1]] = m[3].trim();
+      }
+    }
+  }
+}
+
 function buildWordPoolFromRaw(rawText, isCustom = false) {
-  const seen = new Set();
+  if (isCustom) ensureZhEnCache();
+
   const items = [];
   const lines = rawText.split(/\r?\n/);
 
   let hasExplicitFreq = false;
-  const parsedPairs = [];
+  const wordStats = new Map();
+  let orderCounter = 0;
+
+  const recordWord = (word, explicitFreq, zh, en) => {
+    if (zh) BUILTIN_ZHUYIN_MAP[word] = zh;
+    const existing = wordStats.get(word);
+    if (existing) {
+      existing.freqSum += 1;
+      if (explicitFreq !== null && (existing.explicitFreq === null || explicitFreq > existing.explicitFreq)) {
+        existing.explicitFreq = explicitFreq;
+      }
+      if (en && !existing.en) existing.en = en;
+    } else {
+      wordStats.set(word, {
+        word,
+        freqSum: 1,
+        explicitFreq,
+        en: en || (isCustom ? (BUILTIN_ZH_EN_CACHE[word] || '') : ''),
+        order: orderCounter++
+      });
+    }
+  };
 
   for (const line of lines) {
     const trimmed = line.trim();
     if (!trimmed) continue;
 
-    const fullMatch = trimmed.match(/^([\u4e00-\u9fff]{2,8}),(\d+(?:\.\d+)?),([^,]+)(?:,(.*))?$/);
-    if (fullMatch) {
+    // 1. 內建 4 欄格式：詞彙,詞頻,注音(,英文釋義)
+    if (!isCustom) {
+      const fullMatch = trimmed.match(/^([\u4e00-\u9fff]{2,8}),(\d+(?:\.\d+)?),([^,]+)(?:,(.*))?$/);
+      if (fullMatch) {
+        hasExplicitFreq = true;
+        recordWord(fullMatch[1], parseFloat(fullMatch[2]), fullMatch[3], (fullMatch[4] || '').trim());
+        continue;
+      }
+    }
+
+    // 2. 自訂 3 欄格式：詞彙,詞頻,英文釋義
+    const threeColEn = trimmed.match(/^([\u4e00-\u9fff]{2,8})[,\t]+(\d+(?:\.\d+)?)[,\t]+([a-zA-Z].*)$/);
+    if (threeColEn) {
       hasExplicitFreq = true;
-      parsedPairs.push({
-        word: fullMatch[1],
-        freq: parseFloat(fullMatch[2]),
-        zh: fullMatch[3],
-        en: (fullMatch[4] || '').trim()
-      });
+      recordWord(threeColEn[1], parseFloat(threeColEn[2]), null, threeColEn[3].trim());
       continue;
     }
 
+    // 3. 自訂 2 欄格式（有詞頻）：詞彙,詞頻
     const csvMatch = trimmed.match(/^([\u4e00-\u9fff]{2,8})[,\t\s]+(\d+(?:\.\d+)?)$/);
     if (csvMatch) {
       hasExplicitFreq = true;
-      parsedPairs.push({ word: csvMatch[1], freq: parseFloat(csvMatch[2]), zh: null });
+      recordWord(csvMatch[1], parseFloat(csvMatch[2]), null, '');
       continue;
     }
 
+    // 4. 自訂 2 欄格式（無詞頻，直接附英文釋義）：詞彙,english  或  詞彙 english
+    const glossMatch = trimmed.match(/^([\u4e00-\u9fff]{2,8})(?:[,\t]+|\s+)([a-zA-Z].*)$/);
+    if (glossMatch) {
+      recordWord(glossMatch[1], null, null, glossMatch[2].trim());
+      continue;
+    }
+
+    // 5. 純中文文章或空白分隔詞彙（自動統計出現次數作為詞頻）
     const tokens = trimmed.match(/[\u4e00-\u9fff]{2,8}/g);
     if (tokens) {
       for (const tok of tokens) {
         if (tok.length > 6 && isCustom) {
           for (let i = 0; i < tok.length - 1; i += 2) {
             const seg = tok.slice(i, Math.min(i + 2, tok.length));
-            if (seg.length >= 2) parsedPairs.push({ word: seg, freq: null, zh: null });
+            if (seg.length >= 2) recordWord(seg, null, null, '');
           }
         } else {
-          parsedPairs.push({ word: tok, freq: null, zh: null });
+          recordWord(tok, null, null, '');
         }
       }
     }
   }
 
+  const list = Array.from(wordStats.values());
   if (hasExplicitFreq) {
-    parsedPairs.sort((a, b) => (b.freq || 0) - (a.freq || 0));
+    list.sort((a, b) => (b.explicitFreq || b.freqSum) - (a.explicitFreq || a.freqSum));
+  } else {
+    list.sort((a, b) => (b.freqSum - a.freqSum) || (a.order - b.order));
   }
 
   let rank = 1;
-  for (const p of parsedPairs) {
-    if (seen.has(p.word)) continue;
-    seen.add(p.word);
-    if (p.zh) BUILTIN_ZHUYIN_MAP[p.word] = p.zh;
+  for (const entry of list) {
     items.push({
-      word: p.word,
+      word: entry.word,
       rank,
-      explicitFreq: p.freq,
-      en: p.en || ''
+      explicitFreq: entry.explicitFreq !== null ? entry.explicitFreq : entry.freqSum,
+      en: entry.en || ''
     });
     rank++;
   }

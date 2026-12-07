@@ -183,7 +183,8 @@ const KEYBOARD_LAYOUTS = [
   { id: 'zhuyin',    flag: '🇹🇼', nativeLabel: '注音 (大千)', short: '🇹🇼 注音' },
   { id: 'en_qwerty', flag: '🔤', nativeLabel: 'QWERTY',      short: '🔤 QWERTY' },
   { id: 'ja_romaji', flag: '🇯🇵', nativeLabel: 'ローマ字',     short: '🇯🇵 ローマ字' },
-  { id: 'ko_2set',   flag: '🇰🇷', nativeLabel: '한글 두벌식',  short: '🇰🇷 한글' }
+  { id: 'ko_2set',   flag: '🇰🇷', nativeLabel: '한글 두벌식',  short: '🇰🇷 한글' },
+  { id: 'es_qwerty', flag: '🇪🇸', nativeLabel: 'Español (Ñ)', short: '🇪🇸 Español' }
 ];
 
 const LESSONS_BY_LAYOUT = {
@@ -230,11 +231,22 @@ const LESSONS_BY_LAYOUT = {
     { id: 7, titleKey: 'ko_l7', title: '第 7 課：韓文 26 字母綜合複習', titleEn: 'Lesson 7: All 26 Hangul Keys Review', titleJa: '第7課：ハングル26キー総復習', titleKo: '7단계: 한글 26자 종합 연습', newKeys: [] },
     { id: 8, titleKey: 'ko_l8', title: '第 8 課：數字排 (1 2 3 4 5 6 7 8 9 0)', titleEn: 'Lesson 8: Number Row (1–0)', titleJa: '第8課：数字キー (1–0)', titleKo: '8단계: 숫자 자리 (1–0)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'] },
     { id: 9, titleKey: 'ko_l9', title: '第 9 課：全鍵位綜合挑戰', titleEn: 'Lesson 9: All Keys Challenge', titleJa: '第9課：全キー総合チャレンジ', titleKo: '9단계: 전체 자리 종합 도전', newKeys: [] }
+  ],
+  es_qwerty: [
+    { id: 1, titleKey: 'es_l1', title: '第 1 課：基準排指法 (A S D F J K L Ñ)', titleEn: 'Lesson 1: Home Row (A S D F J K L Ñ)', titleJa: '第1課：ホームポジション (A S D F J K L Ñ)', titleKo: '1단계: 기본 자리 (A S D F J K L Ñ)', titleEs: 'Lección 1: Fila guía (A S D F J K L Ñ)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
+    { id: 2, titleKey: 'es_l2', title: '第 2 課：中段與上排食指 (G H R T Y U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Y U)', titleJa: '第2課：中央と上段人差し指 (G H R T Y U)', titleKo: '2단계: 중앙과 윗줄 검지 (G H R T Y U)', titleEs: 'Lección 2: Centro e índice superior (G H R T Y U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
+    { id: 3, titleKey: 'es_l3', title: '第 3 課：上排左右翼 (Q W E I O P)', titleEn: 'Lesson 3: Top Row Outer (Q W E I O P)', titleJa: '第3課：上段左右 (Q W E I O P)', titleKo: '3단계: 윗줄 양쪽 (Q W E I O P)', titleEs: 'Lección 3: Fila superior (Q W E I O P)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
+    { id: 4, titleKey: 'es_l4', title: '第 4 課：下排左半與中段 (Z X C V B N)', titleEn: 'Lesson 4: Bottom Left & Center (Z X C V B N)', titleJa: '第4課：下段左と中央 (Z X C V B N)', titleKo: '4단계: 아랫줄 왼쪽 (Z X C V B N)', titleEs: 'Lección 4: Fila inferior izquierda (Z X C V B N)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN'] },
+    { id: 5, titleKey: 'es_l5', title: '第 5 課：下排右半與標點 (M , . /)', titleEn: 'Lesson 5: Bottom Right (M , . /)', titleJa: '第5課：下段右 (M , . /)', titleKo: '5단계: 아랫줄 오른쪽 (M , . /)', titleEs: 'Lección 5: Fila inferior derecha (M , . /)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
+    { id: 6, titleKey: 'es_l6', title: '第 6 課：西語 27 字母綜合複習 (A–Z + Ñ)', titleEn: 'Lesson 6: All 27 Letters (A–Z + Ñ)', titleJa: '第6課：スペイン語27文字総復習', titleKo: '6단계: 스페인어 27자 종합 복습', titleEs: 'Lección 6: Repaso de las 27 letras (A–Z + Ñ)', newKeys: [] },
+    { id: 7, titleKey: 'es_l7', title: '第 7 課：數字排左半 (1 2 3 4 5)', titleEn: 'Lesson 7: Number Row Left (1–5)', titleJa: '第7課：数字キー左 (1–5)', titleKo: '7단계: 숫자 왼쪽 (1–5)', titleEs: 'Lección 7: Números izquierda (1 2 3 4 5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
+    { id: 8, titleKey: 'es_l8', title: '第 8 課：數字排右半 (6 7 8 9 0 -)', titleEn: 'Lesson 8: Number Row Right (6–0)', titleJa: '第8課：数字キー右 (6–0)', titleKo: '8단계: 숫자 오른쪽 (6–0)', titleEs: 'Lección 8: Números derecha (6 7 8 9 0 -)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
+    { id: 9, titleKey: 'es_l9', title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', titleJa: '第9課：全41キー総合チャレンジ', titleKo: '9단계: 전체 41키 종합 도전', titleEs: 'Lección 9: Desafío total (41 teclas)', newKeys: [] }
   ]
 };
 
 function isLatinLayout(layoutId) {
-  return layoutId === 'en_qwerty' || layoutId === 'ja_romaji';
+  return layoutId === 'en_qwerty' || layoutId === 'ja_romaji' || layoutId === 'es_qwerty';
 }
 
 function getLessonsForLayout(layoutId) {
@@ -256,6 +268,7 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   const k = CODE_TO_KEY[code];
   if (!k) return '';
   if (k.code === 'Space') return '␣';
+  if (layoutId === 'es_qwerty' && code === 'Semicolon') return 'Ñ';
   if (layoutId === 'ko_2set' && typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[code]) {
     return KO_CODE_TO_JAMO[code];
   }
@@ -297,11 +310,12 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
         }
       } else if (isLatin) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
+        const labelChar = (layoutId === 'es_qwerty' && k.code === 'Semicolon') ? 'Ñ' : k.en;
         const subHint = isJa && k.code === 'Minus'
           ? '<span class="text-[10px] sm:text-xs font-bold opacity-65 mt-0.5 leading-none">ー</span>'
           : '';
         keyEl.innerHTML = `
-          <span class="key-zh text-lg sm:text-2xl font-mono font-bold leading-none">${k.en}</span>${subHint}
+          <span class="key-zh text-lg sm:text-2xl font-mono font-bold leading-none">${labelChar}</span>${subHint}
         `;
       } else {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;

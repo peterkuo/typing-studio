@@ -389,6 +389,7 @@ body.projector-mode .word-zhuyin-sub {
             <option value="en_qwerty" data-i18n="kbEnQwerty">🔤 英文打字 (QWERTY)</option>
             <option value="ja_romaji" data-i18n="kbJaRomaji">🇯🇵 日文打字 (羅馬字)</option>
             <option value="ko_2set" data-i18n="kbKo2Set">🇰🇷 韓文打字 (2-Set)</option>
+            <option value="es_qwerty" data-i18n="kbEsQwerty">🇪🇸 西班牙語 (Ñ)</option>
           </select>
           <nav class="flex items-center gap-1" id="main-nav">
             <button data-tab="lessons" data-i18n="navLessons" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white">課程練習</button>
@@ -412,6 +413,7 @@ body.projector-mode .word-zhuyin-sub {
             <option value="en">🌐 English</option>
             <option value="ja">🌐 日本語</option>
             <option value="ko">🌐 한국어</option>
+            <option value="es">🌐 Español</option>
           </select>
           <select id="drawer-theme-select" class="px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
             <option value="light" data-i18n="theme_light">☀ 柔和米白</option>
@@ -450,6 +452,7 @@ body.projector-mode .word-zhuyin-sub {
           <select id="en-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="ja-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="ko-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="es-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="ja-romaji-style-select" class="hidden text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
             <option value="hepburn" data-i18n="romajiStyleHepburn">赫本式 (shi/chi/tsu)</option>
             <option value="kunrei" data-i18n="romajiStyleKunrei">訓令式 (si/ti/tu)</option>
@@ -726,6 +729,7 @@ body.projector-mode .word-zhuyin-sub {
               <option value="en_qwerty" data-i18n="kbEnQwertyFull">🔤 英文打字 (QWERTY 鍵盤)</option>
               <option value="ja_romaji" data-i18n="kbJaRomajiFull">🇯🇵 日文打字 (羅馬字輸入)</option>
               <option value="ko_2set" data-i18n="kbKo2SetFull">🇰🇷 韓文打字 (2-Set 두벌식)</option>
+              <option value="es_qwerty" data-i18n="kbEsQwertyFull">🇪🇸 西班牙語鍵盤 (ES-QWERTY)</option>
             </select>
           </label>
           <label class="flex flex-col gap-1.5 text-xs">
@@ -735,6 +739,7 @@ body.projector-mode .word-zhuyin-sub {
               <option value="en">🌐 English Interface</option>
               <option value="ja">🌐 日本語インターフェース</option>
               <option value="ko">🌐 한국어 인터페이스</option>
+              <option value="es">🌐 Interfaz en Español</option>
             </select>
           </label>
         </div>
@@ -1029,7 +1034,8 @@ const UI_LANGUAGES = [
   { id: 'zh-TW', flag: '🇹🇼', label: '繁體中文', short: '繁中' },
   { id: 'en',    flag: '🇺🇸', label: 'English',  short: 'EN' },
   { id: 'ja',    flag: '🇯🇵', label: '日本語',    short: '日本語' },
-  { id: 'ko',    flag: '🇰🇷', label: '한국어',    short: '한국어' }
+  { id: 'ko',    flag: '🇰🇷', label: '한국어',    short: '한국어' },
+  { id: 'es',    flag: '🇪🇸', label: 'Español',  short: 'ES' }
 ];
 
 const I18N = {
@@ -1040,10 +1046,12 @@ const I18N = {
     kbEnQwerty: '🔤 英文打字 (QWERTY)',
     kbJaRomaji: '🇯🇵 日文打字 (羅馬字)',
     kbKo2Set: '🇰🇷 韓文打字 (2-Set)',
+    kbEsQwerty: '🇪🇸 西班牙語 (Ñ)',
     kbZhuyinFull: '🇹🇼 注音打字 (大千鍵盤)',
     kbEnQwertyFull: '🔤 英文打字 (QWERTY 鍵盤)',
     kbJaRomajiFull: '🇯🇵 日文打字 (羅馬字輸入)',
     kbKo2SetFull: '🇰🇷 韓文打字 (2-Set 두벌식)',
+    kbEsQwertyFull: '🇪🇸 西班牙語鍵盤 (ES-QWERTY)',
     navLessons: '課程練習',
     navWords: '詞彙實戰',
     navReports: '學習報告',
@@ -1101,6 +1109,7 @@ const I18N = {
     wordsHudEn: '英文單字',
     wordsHudJa: '日文單字',
     wordsHudKo: '韓文單字',
+    wordsHudEs: '西語單字',
     groupPrefix: '第 ',
     groupSuffix: ' 組',
     weakHud: '弱點特訓',
@@ -1135,6 +1144,8 @@ const I18N = {
     jaDeck_ja_daily_core: '🗾 日常・學校高頻核心語彙',
     koDeck_ko_basic: '🇰🇷 基礎韓文單字 (國小入門)',
     koDeck_ko_daily: '🏫 日常・學校核心韓語',
+    esDeck_es_basic: '🇪🇸 西班牙語入門基礎詞彙',
+    esDeck_es_daily: '🏫 西班牙語日常・學校核心詞',
     romajiStyleHepburn: '赫本式 (shi/chi/tsu)',
     romajiStyleKunrei: '訓令式 (si/ti/tu)',
 
@@ -1242,6 +1253,7 @@ const I18N = {
     histTagEn: '[英打] ',
     histTagJa: '[日打] ',
     histTagKo: '[韓打] ',
+    histTagEs: '[西打] ',
     histWords: '詞彙實戰',
     histWeak: '弱點按鍵特訓',
     accMsgEnterName: '請輸入帳號名稱。',
@@ -1300,10 +1312,12 @@ const I18N = {
     kbEnQwerty: '🔤 English (QWERTY)',
     kbJaRomaji: '🇯🇵 Japanese (Romaji)',
     kbKo2Set: '🇰🇷 Korean (2-Set)',
+    kbEsQwerty: '🇪🇸 Spanish (Ñ)',
     kbZhuyinFull: '🇹🇼 Zhuyin (Daqian Keyboard)',
     kbEnQwertyFull: '🔤 English (QWERTY Keyboard)',
     kbJaRomajiFull: '🇯🇵 Japanese (Romaji Input)',
     kbKo2SetFull: '🇰🇷 Korean (2-Set Hangul)',
+    kbEsQwertyFull: '🇪🇸 Spanish Keyboard (ES-QWERTY)',
     navLessons: 'Lessons',
     navWords: 'Words',
     navReports: 'Reports',
@@ -1361,6 +1375,7 @@ const I18N = {
     wordsHudEn: 'English Words',
     wordsHudJa: 'Japanese Words',
     wordsHudKo: 'Korean Words',
+    wordsHudEs: 'Spanish Words',
     groupPrefix: 'Set ',
     groupSuffix: '',
     weakHud: 'Weak Drill',
@@ -1395,6 +1410,8 @@ const I18N = {
     jaDeck_ja_daily_core: '🗾 Daily & School Core Japanese',
     koDeck_ko_basic: '🇰🇷 Basic Hangul Words (Beginner)',
     koDeck_ko_daily: '🏫 Daily & School Core Korean',
+    esDeck_es_basic: '🇪🇸 Basic Spanish Words (Beginner)',
+    esDeck_es_daily: '🏫 Daily & School Core Spanish',
     romajiStyleHepburn: 'Hepburn (shi/chi/tsu)',
     romajiStyleKunrei: 'Kunrei-shiki (si/ti/tu)',
 
@@ -1502,6 +1519,7 @@ const I18N = {
     histTagEn: '[EN] ',
     histTagJa: '[JA] ',
     histTagKo: '[KO] ',
+    histTagEs: '[ES] ',
     histWords: 'Words',
     histWeak: 'Weak Keys Drill',
     accMsgEnterName: 'Please enter an account name.',
@@ -1560,10 +1578,12 @@ const I18N = {
     kbEnQwerty: '🔤 英語 (QWERTY)',
     kbJaRomaji: '🇯🇵 日本語 (ローマ字)',
     kbKo2Set: '🇰🇷 韓国語 (2-Set)',
+    kbEsQwerty: '🇪🇸 スペイン語 (Ñ)',
     kbZhuyinFull: '🇹🇼 台湾注音キーボード (大千)',
     kbEnQwertyFull: '🔤 英語キーボード (QWERTY)',
     kbJaRomajiFull: '🇯🇵 日本語ローマ字入力',
     kbKo2SetFull: '🇰🇷 韓国語キーボード (2-Set)',
+    kbEsQwertyFull: '🇪🇸 スペイン語キーボード (Ñ)',
     navLessons: 'レッスン',
     navWords: '単語練習',
     navReports: '学習レポート',
@@ -1626,6 +1646,7 @@ const I18N = {
     wordsHudEn: '英単語',
     wordsHudJa: '日本語単語',
     wordsHudKo: '韓国語単語',
+    wordsHudEs: 'スペイン語単語',
     groupPrefix: 'セット ',
     groupSuffix: '',
     weakHud: '苦手特訓',
@@ -1658,6 +1679,8 @@ const I18N = {
     jaDeck_ja_daily_core: '🗾 日常・学校の基本単語',
     koDeck_ko_basic: '🇰🇷 ハングル基礎単語',
     koDeck_ko_daily: '🏫 日常・学校の韓国語',
+    esDeck_es_basic: '🇪🇸 スペイン語基礎単語',
+    esDeck_es_daily: '🏫 日常・学校のスペイン語',
     romajiStyleHepburn: 'ヘボン式 (shi/chi/tsu)',
     romajiStyleKunrei: '訓令式 (si/ti/tu)',
 
@@ -1761,6 +1784,7 @@ const I18N = {
     histTagEn: '[英語] ',
     histTagJa: '[日本語] ',
     histTagKo: '[韓国語] ',
+    histTagEs: '[スペイン語] ',
     histWords: '単語練習',
     histWeak: '苦手キー特訓',
     accMsgEnterName: 'ユーザー名を入力してください。',
@@ -1817,10 +1841,12 @@ const I18N = {
     kbEnQwerty: '🔤 영어 (QWERTY)',
     kbJaRomaji: '🇯🇵 일본어 (로마자)',
     kbKo2Set: '🇰🇷 한글 (두벌식)',
+    kbEsQwerty: '🇪🇸 스페인어 (Ñ)',
     kbZhuyinFull: '🇹🇼 대만 주음 키보드 (다첸)',
     kbEnQwertyFull: '🔤 영어 키보드 (QWERTY)',
     kbJaRomajiFull: '🇯🇵 일본어 로마자 입력',
     kbKo2SetFull: '🇰🇷 한글 키보드 (두벌식)',
+    kbEsQwertyFull: '🇪🇸 스페인어 키보드 (ES-QWERTY)',
     navLessons: '자리 연습',
     navWords: '낱말 연습',
     navReports: '학습 리포트',
@@ -1883,6 +1909,7 @@ const I18N = {
     wordsHudEn: '영어 낱말',
     wordsHudJa: '일본어 낱말',
     wordsHudKo: '한글 낱말',
+    wordsHudEs: '스페인어 낱말',
     groupPrefix: '세트 ',
     groupSuffix: '',
     weakHud: '취약 키 특훈',
@@ -1915,6 +1942,8 @@ const I18N = {
     jaDeck_ja_daily_core: '🗾 일상·학교 일본어',
     koDeck_ko_basic: '🇰🇷 기초 한글 단어 (초등 입문)',
     koDeck_ko_daily: '🏫 일상·학교 필수 단어',
+    esDeck_es_basic: '🇪🇸 스페인어 기초 단어',
+    esDeck_es_daily: '🏫 일상·학교 스페인어',
     romajiStyleHepburn: '헵번식 (shi/chi/tsu)',
     romajiStyleKunrei: '훈령식 (si/ti/tu)',
 
@@ -2018,6 +2047,7 @@ const I18N = {
     histTagEn: '[영어] ',
     histTagJa: '[일본어] ',
     histTagKo: '[한글] ',
+    histTagEs: '[스페인어] ',
     histWords: '낱말 연습',
     histWeak: '취약 키 특훈',
     accMsgEnterName: '계정 이름을 입력하세요.',
@@ -2064,6 +2094,269 @@ const I18N = {
       lp: '왼손 새끼', lr: '왼손 약지', lm: '왼손 중지', li: '왼손 검지',
       ri: '오른손 검지', rm: '오른손 중지', rr: '오른손 약지', rp: '오른손 새끼',
       thumb: '양손 엄지', lthumb: '왼손 엄지', rthumb: '오른손 엄지'
+    }
+  },
+
+  'es': {
+    docTitle: 'Typing Studio — Mecanografía gratis, sin anuncios y 100% sin conexión',
+    appTitle: 'Typing Studio',
+    kbZhuyin: '🇹🇼 Zhuyin (Taiwán)',
+    kbEnQwerty: '🔤 Inglés (QWERTY)',
+    kbJaRomaji: '🇯🇵 Japonés (Romaji)',
+    kbKo2Set: '🇰🇷 Coreano (2-Set)',
+    kbEsQwerty: '🇪🇸 Español (Ñ)',
+    kbZhuyinFull: '🇹🇼 Teclado Zhuyin (Taiwán)',
+    kbEnQwertyFull: '🔤 Teclado Inglés (QWERTY)',
+    kbJaRomajiFull: '🇯🇵 Japonés (Romaji)',
+    kbKo2SetFull: '🇰🇷 Teclado Coreano (2-Set)',
+    kbEsQwertyFull: '🇪🇸 Teclado Español (ES-QWERTY)',
+    navLessons: 'Lecciones',
+    navWords: 'Palabras',
+    navReports: 'Informes',
+    navOptions: 'Ajustes',
+    hoverHint: 'Pasa el cursor arriba para ajustes',
+    speedLabel: 'Velocidad',
+    speedUnit: 'PPM',
+    accuracyLabel: 'Precisión',
+    progressLabel: 'Progreso',
+    unlockedPrefix: 'Desbloqueadas',
+    fullscreenEnter: '⛶ Pantalla completa',
+    fullscreenExit: '✕ Salir de pantalla completa',
+    pinIdle: '📌 Fijar',
+    pinActive: '📌 Fijado',
+    lessonLabel: 'Lección:',
+    deckLabel: 'Vocabulario:',
+    freqZipf: '📊 Por frecuencia real (recomendado)',
+    freqUniform: '🎲 Aleatorio uniforme',
+    freqRare: 'Refuerzo de vocabulario avanzado',
+    freqModeLabel: 'Selección:',
+    weakBadge: 'Práctica de teclas difíciles',
+    rangeAll: 'Todo el vocabulario',
+    range500: '500 palabras básicas',
+    range1500: '1.500 palabras frecuentes',
+    rangeTail: 'Vocabulario avanzado',
+    customImportBtn: '＋ Importar lista',
+    toggleHands: 'Guía de manos',
+    toggleEnLegends: 'Letras guía',
+    toggleZhEn: 'Traducción EN',
+    toggleEnZh: 'Mostrar traducción',
+    toggleSound: 'Sonido',
+    soundVoice: 'Voz (TTS)',
+    soundPiano: 'Escala de piano',
+    soundClick: 'Clic de tecla',
+    soundVoiceFull: 'Voz (pronuncia cada palabra al completarla)',
+    soundPianoFull: 'Escala de piano (nota musical por tecla)',
+    soundClickFull: 'Clic mecánico suave',
+    toggleProjector: 'Texto grande',
+    toggleGamification: 'Modo motivación',
+    newLineBtn: 'Nueva línea',
+    nextKeyLabel: 'Siguiente tecla:',
+    fingerGuideLabel: 'Dedo:',
+    weakModeLabel: '🎯 Entrenamiento de teclas difíciles',
+    weakModeBtn: '← Volver a lecciones',
+    footerHintZh: '💡 Detecta teclas físicas directamente para practicar sin interferencias del sistema',
+    footerHintEn: '💡 Mantén la vista en la pantalla y los dedos en la fila guía (A S D F / J K L Ñ)',
+    nextKeyPrefix: 'Siguiente tecla: ',
+    useFingerPrefix: '→ Usa "',
+    useFingerSuffix: '"',
+    spaceLabelZhFull: 'ESPACIO (SPACE)',
+    spaceLabelZhPure: 'Espacio',
+    spaceLabelEn: 'ESPACIO',
+    newKeysPrefix: 'Teclas nuevas: ',
+    weakKeysPrefix: 'Teclas a reforzar: ',
+    allKeysReviewZh: 'Repaso general de 41 teclas',
+    allKeysReviewEn: 'Repaso mixto',
+    lessonHudPrefix: 'Lección ',
+    lessonHudSuffix: '',
+    wordsHudZh: 'Palabras Zhuyin',
+    wordsHudEn: 'Palabras Inglés',
+    wordsHudJa: 'Palabras Japonés',
+    wordsHudKo: 'Palabras Coreano',
+    wordsHudEs: 'Palabras Español',
+    groupPrefix: 'Serie ',
+    groupSuffix: '',
+    weakHud: 'Teclas difíciles',
+    reportsHud: 'Informes',
+    optionsHud: 'Ajustes',
+    poolCountPrefix: 'Palabras: ',
+    poolCountUnit: '',
+    bannerDismiss: 'Entendido',
+
+    theme_light: '☀ Marfil suave',
+    theme_sage: '🌿 Verde salvia',
+    theme_sakura: '🌸 Rosa sakura',
+    theme_dark: '☾ Azul noche',
+    theme_forest: '🌲 Bosque nocturno',
+    theme_warmdark: '☕ Café cálido',
+    themeSubLight: 'Claro',
+    themeSubDark: 'Oscuro',
+
+    zhDeck_tbcl_3000: '📚 Chino Taiwán 3.000 palabras',
+    zhDeck_tbcl_basic: '🌱 Chino básico',
+    zhDeck_tbcl_adv: '✍️ Chino avanzado',
+    zhDeck_tw_idioms: '🏮 Modismos de 4 caracteres',
+    zhDeck_tw_life: '🧋 Vida y comida en Taiwán',
+    enDeck_tw_junior: '🎒 Inglés básico escolar',
+    enDeck_tw_gsat: '🎓 Inglés intermedio',
+    enDeck_tw_adv: '🏆 Inglés avanzado 6.000',
+    enDeck_exam_global: '💼 Exámenes internacionales (TOEIC/IELTS)',
+    enDeck_daily_3000: '🗣️ Inglés cotidiano 3.000',
+    jaDeck_ja_kana_basic: '🇯🇵 Japonés básico (Kana)',
+    jaDeck_ja_daily_core: '🗾 Japonés cotidiano y escolar',
+    koDeck_ko_basic: '🇰🇷 Coreano básico (Hangul)',
+    koDeck_ko_daily: '🏫 Coreano cotidiano y escolar',
+    esDeck_es_basic: '🇪🇸 Palabras Básicas (Principiantes)',
+    esDeck_es_daily: '🏫 Vida Diaria y Escuela',
+    romajiStyleHepburn: 'Hepburn (shi/chi/tsu)',
+    romajiStyleKunrei: 'Kunrei-shiki (si/ti/tu)',
+
+    repTotalKeys: 'Pulsaciones totales',
+    repAvgSpeed: 'Velocidad media',
+    repAvgAcc: 'Precisión media',
+    repHeatTitle: '🗺️ Mapa de calor de dominio (41 teclas)',
+    repHeatDesc: 'Visualiza de un vistazo qué teclas dominas (verde) y cuáles necesitas practicar (rojo).',
+    repHeatMastered: 'Dominadas {n} / 41 teclas',
+    repHeatLegNone: 'Sin practicar',
+    repHeatLegGood: 'Dominada (≥95%)',
+    repHeatLegMid: 'En progreso (85–94%)',
+    repHeatLegWeak: 'Reforzar (<85%)',
+    repHeatHint: 'Pasa el cursor o haz clic en cualquier tecla para ver sus aciertos y errores.',
+    repHeatDetail: '{key} — Precisión {acc}% ({hits} aciertos / {errs} errores)',
+    repHeatDetailNone: '{key} — Aún no practicada',
+    repWeakTitle: 'Teclas con más errores',
+    repWeakDesc: 'Registra automáticamente tus teclas difíciles para practicarlas con un clic.',
+    repWeakBtn: '🎯 Practicar teclas difíciles',
+    repWeakEmpty: 'Sin errores aún. Empieza a practicar para analizar tus teclas.',
+    repTimesUnit: 'errores',
+    repHistoryTitle: 'Historial reciente',
+    repColTime: 'Hora',
+    repColMode: 'Modo / Lección',
+    repColSpeed: 'Velocidad (PPM)',
+    repColAcc: 'Precisión',
+    repColKeys: 'Teclas',
+    repHistoryEmpty: 'Aún no hay sesiones registradas',
+
+    optTitle: 'Ajustes (Options)',
+    optKbLabel: 'Teclado de práctica',
+    optUiLangLabel: 'Idioma de la interfaz (independiente del teclado)',
+    optThemeTitle: 'Tema de color para cuidar la vista',
+    optThemeDesc: 'Elige una paleta cómoda para sesiones largas.',
+    optSoundTitle: 'Sonido',
+    optSoundDesc: 'Elige entre lectura por voz, escala de piano o clic mecánico.',
+    optSoundTest: '🔊 Probar',
+    optEnLegendsTitle: 'Mostrar letras guía',
+    optEnLegendsDesc: 'Desactívalo para practicar mecanografía completamente a ciegas.',
+    optZhEnTitle: 'Mostrar traducción al inglés',
+    optZhEnDesc: 'Muestra el significado breve debajo de cada palabra.',
+    optEnZhTitle: 'Mostrar traducción',
+    optEnZhDesc: 'Muestra el significado breve debajo de cada palabra en inglés.',
+    optHandsTitle: 'Mostrar manos translúcidas y guía de dedos',
+    optHandsDesc: 'Manos semitransparentes sobre la fila guía con flechas hacia la siguiente tecla.',
+    optStrictTitle: 'Modo estricto (no avanzar con error)',
+    optStrictDesc: 'Debes pulsar la tecla correcta antes de continuar.',
+    optUnlockAllTitle: 'Desbloquear todas las lecciones',
+    optUnlockAllDesc: 'Permite practicar las 41 teclas desde el principio.',
+    optGamifyTitle: 'Modo motivación (Combos / Estrellas / Nivel / Insignias)',
+    optGamifyDesc: 'Actívalo para ver combos y estrellas; desactívalo para una vista minimalista.',
+    optFingerTitle: 'Personalizar dedos por tecla',
+    optFingerDesc: 'Parte del estándar y ajusta teclas según el tamaño de tu mano.',
+    optFingerResetAll: '↺ Restaurar estándar',
+    optFingerCommon: 'Ajustes frecuentes',
+    optFingerLarge: 'Ajustes para manos grandes',
+    optFingerMiniTitle: 'Personalizar cualquier tecla (haz clic abajo)',
+    optFingerMiniAllStd: 'Todas las teclas usan el estándar',
+    optFingerMiniCustomCnt: '{n} teclas personalizadas',
+    optFingerMiniPrompt: 'Haz clic en una tecla arriba para asignarle un dedo',
+    optFingerMiniResetKey: 'Restaurar esta tecla',
+    optFingerStdTag: ' (estándar)',
+    optFingerCustomTag: ' (personalizado)',
+    optFingerCurrent: 'Seleccionada: ',
+    optFingerAssign: 'Dedo actual: ',
+    optResetTitle: 'Restablecer progreso',
+    optResetDesc: 'Borra el historial, teclas difíciles y progreso del perfil actual.',
+    optResetBtn: 'Restablecer',
+    optResetConfirmText: '¿Seguro que deseas borrar todo el progreso de este perfil? No se puede deshacer.',
+    optResetCancel: 'Cancelar',
+    optResetConfirmBtn: 'Borrar todo',
+    optReplayGuideTitle: 'Ver de nuevo la guía de 15 s (F / J)',
+    optReplayGuideDesc: 'Repasa cómo ubicar las marcas táctiles de F y J sin mirar el teclado.',
+    optReplayGuideBtn: '👋 Ver guía',
+
+    obTitle: '👋 Tu primer paso en mecanografía (15 s)',
+    obSubtitle: 'Desde hoy, mira la pantalla y no mires el teclado:',
+    obStepText: 'Con los dedos índices izquierdo y derecho, siente las pequeñas marcas táctiles en las teclas F y J, ¡y púlsalas una vez cada una!',
+    obLeftHint: 'Índice izquierdo',
+    obRightHint: 'Índice derecho',
+    obWaiting: 'Pulsa F y J en tu teclado',
+    obDone: '🎉 ¡Perfecto! Coloca el resto de dedos al lado (A S D F / J K L Ñ) y empecemos.',
+    obSkip: 'Omitir guía',
+
+    accTitle: 'Perfiles locales',
+    accSubtitle: 'Cada estudiante guarda su progreso, mapa de calor y dedos por separado.',
+    accPlaceholder: 'Nombre del perfil (ej. 5ºA Sofía)',
+    accCreateBtn: '＋ Crear y entrar',
+    accListTitle: 'Perfiles en este equipo (clic para cambiar)',
+    accActiveBadge: 'Activo',
+    accRenameBtn: 'Renombrar',
+    accDeleteBtn: 'Eliminar',
+    accDeleteConfirm: '¿Confirmar?',
+    accExportBtn: '⬇ Exportar copia (.json)',
+    accImportBtn: '⬆ Importar copia',
+    defaultUserName: 'Invitado',
+    bannerLessonNext: '¡Lección completada!{extra} Siguiente: "{title}"',
+    bannerDrillDone: '¡5 series completadas!{extra} ({speed} {unit} · {acc}%)',
+    bannerSwitchedProfile: 'Perfil cambiado a "{name}" (Lección {lesson} desbloqueada)',
+    histTagZh: '[Zhuyin] ',
+    histTagEn: '[EN] ',
+    histTagJa: '[JA] ',
+    histTagKo: '[KO] ',
+    histTagEs: '[ES] ',
+    histWords: 'Palabras',
+    histWeak: 'Teclas difíciles',
+    accMsgEnterName: 'Escribe un nombre de perfil.',
+    accMsgRenameHint: 'Edita el nuevo nombre para "{name}" arriba y pulsa Renombrar otra vez.',
+    accMsgRenamed: '¡Renombrado a "{name}"!',
+    accMsgDeleted: 'Perfil "{name}" eliminado.',
+    accMsgExported: '¡Copia de seguridad de "{name}" exportada!',
+    accMsgImported: '¡Perfil "{name}" importado y activo!',
+    accMsgImportFail: 'Error al importar: selecciona un archivo .json válido.',
+    impMsgEmpty: 'Pega palabras o selecciona un archivo primero.',
+    impMsgNoValid: 'No se detectaron palabras válidas.',
+    impMsgReplaced: '¡Lista personalizada activa ({n} palabras)!',
+    impMsgMerged: '¡{added} palabras nuevas añadidas (total {total})!',
+    impMsgLoadedFile: 'Cargado: {name}',
+    impMsgRestored: 'Vocabulario predeterminado restaurado ({n} palabras).',
+
+    impTitle: 'Importar lista de palabras personalizada',
+    impHelpHtml: 'Acepta coma, tabulación o espacio:<br>・<b>Palabra + traducción</b>: <code class="px-1 rounded bg-slate-400/15">montaña,mountain</code><br>・<b>Lista simple</b>: pega tus palabras una por línea.',
+    impPlaceholder: 'Ejemplo (Español):\nmañana,morning\nescuela,school',
+    impChooseFile: '📂 Elegir .txt / .csv',
+    impMergeBtn: 'Añadir a la lista',
+    impReplaceBtn: 'Practicar solo esto',
+    impResetBtn: 'Restaurar lista',
+
+    gamifyCardTitle: '🏆 Nivel e insignias',
+    gamifyStreakUnit: 'días seguidos',
+    gamifyBestCombo: 'Mejor racha',
+    gamifyNextLv: 'Faltan {n} XP para el siguiente nivel',
+    gamifyTitles: ['Principiante', 'Aprendiz', 'As de fila guía', 'Constante', 'Estrella a ciegas', 'Fluido', 'Maestro del ritmo', 'Veloz', 'Maestro del teclado', 'Leyenda'],
+    badge_first_perfect: '💯 Impecable',
+    badge_first_perfect_desc: '100% de precisión en una serie',
+    badge_combo_30: '🔥 Racha 30',
+    badge_combo_30_desc: '30 teclas seguidas sin error',
+    badge_keys_500: '⚡ Constancia',
+    badge_keys_500_desc: '500 pulsaciones acumuladas',
+    badge_streak_3: '📅 3 días seguidos',
+    badge_streak_3_desc: 'Practicar 3 días consecutivos',
+    badge_first_3star: '⭐ 3 estrellas',
+    badge_first_3star_desc: 'Lograr 3 estrellas en una lección',
+    badge_keys_2000: '🏆 Experto',
+    badge_keys_2000_desc: '2.000 pulsaciones acumuladas',
+
+    fingers: {
+      lp: 'Meñique izq.', lr: 'Anular izq.', lm: 'Medio izq.', li: 'Índice izq.',
+      ri: 'Índice der.', rm: 'Medio der.', rr: 'Anular der.', rp: 'Meñique der.',
+      thumb: 'Pulgares', lthumb: 'Pulgar izq.', rthumb: 'Pulgar der.'
     }
   }
 };
@@ -2283,7 +2576,8 @@ const KEYBOARD_LAYOUTS = [
   { id: 'zhuyin',    flag: '🇹🇼', nativeLabel: '注音 (大千)', short: '🇹🇼 注音' },
   { id: 'en_qwerty', flag: '🔤', nativeLabel: 'QWERTY',      short: '🔤 QWERTY' },
   { id: 'ja_romaji', flag: '🇯🇵', nativeLabel: 'ローマ字',     short: '🇯🇵 ローマ字' },
-  { id: 'ko_2set',   flag: '🇰🇷', nativeLabel: '한글 두벌식',  short: '🇰🇷 한글' }
+  { id: 'ko_2set',   flag: '🇰🇷', nativeLabel: '한글 두벌식',  short: '🇰🇷 한글' },
+  { id: 'es_qwerty', flag: '🇪🇸', nativeLabel: 'Español (Ñ)', short: '🇪🇸 Español' }
 ];
 
 const LESSONS_BY_LAYOUT = {
@@ -2330,11 +2624,22 @@ const LESSONS_BY_LAYOUT = {
     { id: 7, titleKey: 'ko_l7', title: '第 7 課：韓文 26 字母綜合複習', titleEn: 'Lesson 7: All 26 Hangul Keys Review', titleJa: '第7課：ハングル26キー総復習', titleKo: '7단계: 한글 26자 종합 연습', newKeys: [] },
     { id: 8, titleKey: 'ko_l8', title: '第 8 課：數字排 (1 2 3 4 5 6 7 8 9 0)', titleEn: 'Lesson 8: Number Row (1–0)', titleJa: '第8課：数字キー (1–0)', titleKo: '8단계: 숫자 자리 (1–0)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'] },
     { id: 9, titleKey: 'ko_l9', title: '第 9 課：全鍵位綜合挑戰', titleEn: 'Lesson 9: All Keys Challenge', titleJa: '第9課：全キー総合チャレンジ', titleKo: '9단계: 전체 자리 종합 도전', newKeys: [] }
+  ],
+  es_qwerty: [
+    { id: 1, titleKey: 'es_l1', title: '第 1 課：基準排指法 (A S D F J K L Ñ)', titleEn: 'Lesson 1: Home Row (A S D F J K L Ñ)', titleJa: '第1課：ホームポジション (A S D F J K L Ñ)', titleKo: '1단계: 기본 자리 (A S D F J K L Ñ)', titleEs: 'Lección 1: Fila guía (A S D F J K L Ñ)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
+    { id: 2, titleKey: 'es_l2', title: '第 2 課：中段與上排食指 (G H R T Y U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Y U)', titleJa: '第2課：中央と上段人差し指 (G H R T Y U)', titleKo: '2단계: 중앙과 윗줄 검지 (G H R T Y U)', titleEs: 'Lección 2: Centro e índice superior (G H R T Y U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
+    { id: 3, titleKey: 'es_l3', title: '第 3 課：上排左右翼 (Q W E I O P)', titleEn: 'Lesson 3: Top Row Outer (Q W E I O P)', titleJa: '第3課：上段左右 (Q W E I O P)', titleKo: '3단계: 윗줄 양쪽 (Q W E I O P)', titleEs: 'Lección 3: Fila superior (Q W E I O P)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
+    { id: 4, titleKey: 'es_l4', title: '第 4 課：下排左半與中段 (Z X C V B N)', titleEn: 'Lesson 4: Bottom Left & Center (Z X C V B N)', titleJa: '第4課：下段左と中央 (Z X C V B N)', titleKo: '4단계: 아랫줄 왼쪽 (Z X C V B N)', titleEs: 'Lección 4: Fila inferior izquierda (Z X C V B N)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN'] },
+    { id: 5, titleKey: 'es_l5', title: '第 5 課：下排右半與標點 (M , . /)', titleEn: 'Lesson 5: Bottom Right (M , . /)', titleJa: '第5課：下段右 (M , . /)', titleKo: '5단계: 아랫줄 오른쪽 (M , . /)', titleEs: 'Lección 5: Fila inferior derecha (M , . /)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
+    { id: 6, titleKey: 'es_l6', title: '第 6 課：西語 27 字母綜合複習 (A–Z + Ñ)', titleEn: 'Lesson 6: All 27 Letters (A–Z + Ñ)', titleJa: '第6課：スペイン語27文字総復習', titleKo: '6단계: 스페인어 27자 종합 복습', titleEs: 'Lección 6: Repaso de las 27 letras (A–Z + Ñ)', newKeys: [] },
+    { id: 7, titleKey: 'es_l7', title: '第 7 課：數字排左半 (1 2 3 4 5)', titleEn: 'Lesson 7: Number Row Left (1–5)', titleJa: '第7課：数字キー左 (1–5)', titleKo: '7단계: 숫자 왼쪽 (1–5)', titleEs: 'Lección 7: Números izquierda (1 2 3 4 5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
+    { id: 8, titleKey: 'es_l8', title: '第 8 課：數字排右半 (6 7 8 9 0 -)', titleEn: 'Lesson 8: Number Row Right (6–0)', titleJa: '第8課：数字キー右 (6–0)', titleKo: '8단계: 숫자 오른쪽 (6–0)', titleEs: 'Lección 8: Números derecha (6 7 8 9 0 -)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
+    { id: 9, titleKey: 'es_l9', title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', titleJa: '第9課：全41キー総合チャレンジ', titleKo: '9단계: 전체 41키 종합 도전', titleEs: 'Lección 9: Desafío total (41 teclas)', newKeys: [] }
   ]
 };
 
 function isLatinLayout(layoutId) {
-  return layoutId === 'en_qwerty' || layoutId === 'ja_romaji';
+  return layoutId === 'en_qwerty' || layoutId === 'ja_romaji' || layoutId === 'es_qwerty';
 }
 
 function getLessonsForLayout(layoutId) {
@@ -2356,6 +2661,7 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   const k = CODE_TO_KEY[code];
   if (!k) return '';
   if (k.code === 'Space') return '␣';
+  if (layoutId === 'es_qwerty' && code === 'Semicolon') return 'Ñ';
   if (layoutId === 'ko_2set' && typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[code]) {
     return KO_CODE_TO_JAMO[code];
   }
@@ -2397,11 +2703,12 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
         }
       } else if (isLatin) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
+        const labelChar = (layoutId === 'es_qwerty' && k.code === 'Semicolon') ? 'Ñ' : k.en;
         const subHint = isJa && k.code === 'Minus'
           ? '<span class="text-[10px] sm:text-xs font-bold opacity-65 mt-0.5 leading-none">ー</span>'
           : '';
         keyEl.innerHTML = `
-          <span class="key-zh text-lg sm:text-2xl font-mono font-bold leading-none">${k.en}</span>${subHint}
+          <span class="key-zh text-lg sm:text-2xl font-mono font-bold leading-none">${labelChar}</span>${subHint}
         `;
       } else {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
@@ -21702,6 +22009,150 @@ function parseCustomKoText(rawText) {
 }
 
 
+/* === js/corpus_es.js === */
+/**
+ * ============================================================
+ * 西班牙語 (ES-QWERTY 含 Ñ) 入門與日常基礎詞庫
+ * 100% 原創整理基本詞彙，零版權風險；專注入門盲打（免死鍵重音，含 Ñ 基準鍵）
+ * ============================================================
+ */
+
+const ES_DECKS_META = [
+  { id: 'es_basic', label: '🇪🇸 Palabras Básicas（入門基礎）' },
+  { id: 'es_daily', label: '🏫 Vida Diaria y Escuela（日常・學校）' }
+];
+
+function esCharToCode(ch) {
+  const low = String(ch || '').toLowerCase();
+  if (low === 'ñ') return 'Semicolon';
+  const base = low.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return EN_CHAR_TO_CODE[base] || null;
+}
+
+const ES_RAW_DECKS = {
+  es_basic: [
+    ['hola', 980, 'hello'], ['gracias', 975, 'thank you'], ['casa', 965, 'house'], ['agua', 960, 'water'],
+    ['sol', 950, 'sun'], ['luna', 940, 'moon'], ['mar', 935, 'sea'], ['flor', 925, 'flower'],
+    ['pan', 930, 'bread'], ['sal', 900, 'salt'], ['luz', 915, 'light'], ['voz', 905, 'voice'],
+    ['paz', 910, 'peace'], ['mes', 915, 'month'], ['vida', 955, 'life'], ['mano', 945, 'hand'],
+    ['ojo', 925, 'eye'], ['boca', 915, 'mouth'], ['pelo', 905, 'hair'], ['cara', 920, 'face'],
+    ['niño', 960, 'boy / child'], ['niña', 955, 'girl'], ['año', 970, 'year'], ['mañana', 965, 'morning / tomorrow'],
+    ['sueño', 940, 'dream / sleep'], ['español', 960, 'Spanish'], ['pequeño', 935, 'small'], ['otoño', 920, 'autumn'],
+    ['montaña', 930, 'mountain'], ['señor', 940, 'sir / Mr.'], ['señora', 935, 'Mrs. / lady'], ['baño', 915, 'bathroom'],
+    ['uña', 875, 'nail'], ['piña', 895, 'pineapple'], ['leña', 870, 'firewood'], ['compañero', 910, 'classmate / partner'],
+    ['amigo', 960, 'friend'], ['amiga', 950, 'friend (f.)'], ['familia', 955, 'family'], ['madre', 945, 'mother'],
+    ['padre', 945, 'father'], ['hermano', 930, 'brother'], ['hermana', 925, 'sister'], ['abuelo', 900, 'grandfather'],
+    ['perro', 940, 'dog'], ['gato', 945, 'cat'], ['gato', 940, 'cat'], ['ave', 890, 'bird'],
+    ['pez', 895, 'fish'], ['oso', 885, 'bear'], ['toro', 880, 'bull'], ['vaca', 890, 'cow'],
+    ['caballo', 905, 'horse'], ['conejo', 890, 'rabbit'], ['tigre', 885, 'tiger'], ['león', 895, 'lion'],
+    ['rojo', 925, 'red'], ['azul', 930, 'blue'], ['verde', 925, 'green'], ['blanco', 920, 'white'],
+    ['negro', 920, 'black'], ['amarillo', 910, 'yellow'], ['rosa', 900, 'pink'], ['gris', 890, 'gray'],
+    ['uno', 950, 'one'], ['dos', 945, 'two'], ['tres', 940, 'three'], ['cuatro', 930, 'four'],
+    ['cinco', 930, 'five'], ['seis', 920, 'six'], ['siete', 920, 'seven'], ['ocho', 915, 'eight'],
+    ['nueve', 910, 'nine'], ['diez', 925, 'ten'], ['cien', 900, 'hundred'], ['mil', 895, 'thousand'],
+    ['hoy', 965, 'today'], ['ayer', 940, 'yesterday'], ['ahora', 960, 'now'], ['siempre', 950, 'always'],
+    ['nunca', 930, 'never'], ['aquí', 950, 'here'], ['todo', 955, 'everything'], ['nada', 940, 'nothing'],
+    ['bueno', 950, 'good'], ['grande', 945, 'big'], ['nuevo', 940, 'new'], ['viejo', 915, 'old'],
+    ['feliz', 945, 'happy'], ['triste', 910, 'sad'], ['fuerte', 920, 'strong'], ['suave', 895, 'soft'],
+    ['calor', 920, 'heat'], ['frio', 915, 'cold'], ['lluvia', 920, 'rain'], ['viento', 915, 'wind'],
+    ['nube', 905, 'cloud'], ['nieve', 910, 'snow'], ['cielo', 935, 'sky'], ['tierra', 935, 'earth'],
+    ['mesa', 930, 'table'], ['silla', 920, 'chair'], ['puerta', 930, 'door'], ['ventana', 920, 'window'],
+    ['cama', 920, 'bed'], ['libro', 945, 'book'], ['papel', 925, 'paper'], ['reloj', 910, 'clock / watch'],
+    ['manzana', 925, 'apple'], ['naranja', 915, 'orange'], ['uva', 890, 'grape'], ['leche', 925, 'milk'],
+    ['queso', 915, 'cheese'], ['huevo', 915, 'egg'], ['arroz', 920, 'rice'], ['sopa', 905, 'soup']
+  ],
+  es_daily: [
+    ['escuela', 965, 'school'], ['maestro', 940, 'teacher'], ['maestra', 940, 'teacher (f.)'], ['profesor', 945, 'professor / teacher'],
+    ['alumno', 930, 'student'], ['estudiante', 945, 'student'], ['clase', 950, 'class'], ['tarea', 935, 'homework'],
+    ['examen', 920, 'exam'], ['biblioteca', 925, 'library'], ['cuaderno', 920, 'notebook'], ['mochila', 925, 'backpack'],
+    ['pizarra', 895, 'board'], ['ciencia', 925, 'science'], ['historia', 930, 'history'], ['arte', 920, 'art'],
+    ['deporte', 925, 'sport'], ['idioma', 920, 'language'], ['palabra', 940, 'word'], ['letra', 930, 'letter'],
+    ['teclado', 955, 'keyboard'], ['pantalla', 940, 'screen'], ['raton', 910, 'mouse'], ['computadora', 930, 'computer'],
+    ['ordenador', 925, 'computer'], ['internet', 935, 'internet'], ['correo', 920, 'mail'], ['mensaje', 930, 'message'],
+    ['tiempo', 965, 'time / weather'], ['semana', 945, 'week'], ['primavera', 915, 'spring'], ['verano', 930, 'summer'],
+    ['invierno', 925, 'winter'], ['ciudad', 950, 'city'], ['pueblo', 930, 'town'], ['calle', 945, 'street'],
+    ['parque', 935, 'park'], ['plaza', 920, 'square'], ['puente', 910, 'bridge'], ['mercado', 925, 'market'],
+    ['tienda', 935, 'shop'], ['hospital', 930, 'hospital'], ['banco', 920, 'bank'], ['hotel', 925, 'hotel'],
+    ['tren', 930, 'train'], ['metro', 925, 'subway'], ['coche', 935, 'car'], ['carro', 930, 'car'],
+    ['bicicleta', 920, 'bicycle'], ['barco', 910, 'boat'], ['aeropuerto', 915, 'airport'], ['viaje', 945, 'trip / travel'],
+    ['comida', 950, 'food'], ['desayuno', 925, 'breakfast'], ['almuerzo', 920, 'lunch'], ['cena', 925, 'dinner'],
+    ['cocina', 930, 'kitchen / cooking'], ['restaurante', 925, 'restaurant'], ['fruta', 925, 'fruit'], ['verdura', 910, 'vegetable'],
+    ['trabajo', 955, 'work'], ['oficina', 920, 'office'], ['equipo', 935, 'team'], ['proyecto', 930, 'project'],
+    ['salud', 940, 'health'], ['seguridad', 920, 'safety'], ['futuro', 940, 'future'], ['esperanza', 920, 'hope'],
+    ['esfuerzo', 925, 'effort'], ['meta', 925, 'goal'], ['logro', 910, 'achievement'], ['sonrisa', 935, 'smile'],
+    ['alegria', 925, 'joy'], ['corazon', 940, 'heart'], ['mente', 930, 'mind'], ['idea', 945, 'idea'],
+    ['pregunta', 940, 'question'], ['respuesta', 935, 'answer'], ['ejemplo', 935, 'example'], ['camino', 940, 'path / way'],
+    ['comer', 950, 'to eat'], ['beber', 935, 'to drink'], ['ver', 960, 'to see'], ['mirar', 945, 'to look'],
+    ['hablar', 955, 'to speak'], ['escuchar', 940, 'to listen'], ['leer', 950, 'to read'], ['escribir', 950, 'to write'],
+    ['aprender', 955, 'to learn'], ['estudiar', 950, 'to study'], ['practicar', 945, 'to practice'], ['jugar', 945, 'to play'],
+    ['caminar', 935, 'to walk'], ['correr', 935, 'to run'], ['viajar', 940, 'to travel'], ['pensar', 945, 'to think'],
+    ['sentir', 940, 'to feel'], ['vivir', 950, 'to live'], ['ayudar', 940, 'to help'], ['enseñar', 935, 'to teach'],
+    ['soñar', 930, 'to dream'], ['diseñar', 920, 'to design'], ['acompañar', 915, 'to accompany'], ['extrañar', 920, 'to miss']
+  ]
+};
+
+function buildEsDeckPool(deckId) {
+  const raw = ES_RAW_DECKS[deckId] || ES_RAW_DECKS.es_basic;
+  const seen = new Set();
+  const out = [];
+  raw.forEach(([word, freq, gloss]) => {
+    if (seen.has(word)) return;
+    seen.add(word);
+    const codes = [];
+    for (const ch of Array.from(word)) {
+      const c = esCharToCode(ch);
+      if (!c) return;
+      codes.push(c);
+    }
+    if (codes.length > 0) {
+      out.push({ word, codes, freq, rank: out.length + 1, gloss: gloss || '' });
+    }
+  });
+  return out;
+}
+
+let currentEsDeckId = 'es_basic';
+let defaultEsWordPool = buildEsDeckPool(currentEsDeckId);
+let activeEsWordPool = [...defaultEsWordPool];
+
+function selectEsDeck(deckId) {
+  currentEsDeckId = ES_RAW_DECKS[deckId] ? deckId : 'es_basic';
+  defaultEsWordPool = buildEsDeckPool(currentEsDeckId);
+  activeEsWordPool = [...defaultEsWordPool];
+  return activeEsWordPool;
+}
+
+function parseCustomEsText(rawText) {
+  const lines = String(rawText || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const items = [];
+  for (const line of lines) {
+    const parts = line.split(/[,\t]+/).map(s => s.trim()).filter(Boolean);
+    const word = parts[0];
+    if (!word) continue;
+    let freq = 100;
+    let gloss = '';
+    if (parts.length >= 3 && /^\d+$/.test(parts[1])) {
+      freq = Math.max(1, Number(parts[1]));
+      gloss = parts.slice(2).join(', ');
+    } else if (parts.length >= 2) {
+      if (/^\d+$/.test(parts[1])) freq = Math.max(1, Number(parts[1]));
+      else gloss = parts.slice(1).join(', ');
+    }
+    const codes = [];
+    let valid = true;
+    for (const ch of Array.from(word)) {
+      const c = esCharToCode(ch);
+      if (!c) { valid = false; break; }
+      codes.push(c);
+    }
+    if (valid && codes.length > 0) {
+      items.push({ word, codes, freq, rank: items.length + 1, gloss });
+    }
+  }
+  return items;
+}
+
+
 /* === js/app.js === */
 /**
  * ============================================================
@@ -21796,6 +22247,7 @@ let cachedTwVoice = null;
 let cachedEnVoice = null;
 let cachedJaVoice = null;
 let cachedKoVoice = null;
+let cachedEsVoice = null;
 
 function getVoiceForLang(lang) {
   if (!('speechSynthesis' in window)) return null;
@@ -21803,10 +22255,12 @@ function getVoiceForLang(lang) {
   const isEn = low.startsWith('en');
   const isJa = low.startsWith('ja');
   const isKo = low.startsWith('ko');
+  const isEs = low.startsWith('es');
   if (isEn && cachedEnVoice) return cachedEnVoice;
   if (isJa && cachedJaVoice) return cachedJaVoice;
   if (isKo && cachedKoVoice) return cachedKoVoice;
-  if (!isEn && !isJa && !isKo && cachedTwVoice) return cachedTwVoice;
+  if (isEs && cachedEsVoice) return cachedEsVoice;
+  if (!isEn && !isJa && !isKo && !isEs && cachedTwVoice) return cachedTwVoice;
 
   const voices = window.speechSynthesis.getVoices();
   if (isEn) {
@@ -21826,6 +22280,12 @@ function getVoiceForLang(lang) {
       || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ko'))
       || null;
     return cachedKoVoice;
+  }
+  if (isEs) {
+    cachedEsVoice = voices.find(v => v.lang && v.lang.toLowerCase() === 'es-es')
+      || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'))
+      || null;
+    return cachedEsVoice;
   }
   cachedTwVoice = voices.find(v => v.lang && v.lang.toLowerCase() === 'zh-tw')
     || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'))
@@ -21934,6 +22394,7 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
         const ttsLang = layout === 'en_qwerty' ? 'en-US'
           : layout === 'ja_romaji' ? 'ja-JP'
           : layout === 'ko_2set' ? 'ko-KR'
+          : layout === 'es_qwerty' ? 'es-ES'
           : 'zh-TW';
         speakText(completedWord, ttsLang, 1.05);
       }
@@ -21953,7 +22414,8 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
       }
     } else if (isLatin) {
       if (completedWord) {
-        speakText(completedWord, layout === 'ja_romaji' ? 'ja-JP' : 'en-US', 1.05);
+        const ttsLang = layout === 'ja_romaji' ? 'ja-JP' : layout === 'es_qwerty' ? 'es-ES' : 'en-US';
+        speakText(completedWord, ttsLang, 1.05);
         return;
       }
       // 英文／日文羅馬字的 Space 不發音
@@ -22004,7 +22466,8 @@ const defaultSavedData = {
     zhuyin: 1,
     en_qwerty: 1,
     ja_romaji: 1,
-    ko_2set: 1
+    ko_2set: 1,
+    es_qwerty: 1
   },
   totalKeystrokes: 0,
   weakKeys: {},
@@ -22013,14 +22476,14 @@ const defaultSavedData = {
   gamificationData: {
     xp: 0,
     bestCombo: 0,
-    lessonStars: { zhuyin: {}, en_qwerty: {}, ja_romaji: {}, ko_2set: {} },
+    lessonStars: { zhuyin: {}, en_qwerty: {}, ja_romaji: {}, ko_2set: {}, es_qwerty: {} },
     streakDays: 0,
     lastPracticeDate: null,
     badges: []
   },
   options: {
-    keyboardLayout: 'zhuyin', // 'zhuyin' | 'en_qwerty' | 'ja_romaji' | 'ko_2set'
-    uiLang: 'zh-TW',          // 'zh-TW' | 'en' | 'ja' | 'ko'
+    keyboardLayout: 'zhuyin', // 'zhuyin' | 'en_qwerty' | 'ja_romaji' | 'ko_2set' | 'es_qwerty'
+    uiLang: 'zh-TW',          // 'zh-TW' | 'en' | 'ja' | 'ko' | 'es'
     sound: true,
     soundMode: 'zhuyin', // 'zhuyin' | 'piano' | 'click'
     enLegends: true,
@@ -22031,6 +22494,7 @@ const defaultSavedData = {
     jaDeckId: 'ja_kana_basic',
     jaRomajiStyle: 'hepburn', // 'hepburn' | 'kunrei'
     koDeckId: 'ko_basic',
+    esDeckId: 'es_basic',
     showHands: true,
     strictMode: true,
     unlockAll: false,
@@ -22054,6 +22518,7 @@ function normalizeUserData(parsed) {
       en_qwerty: 1,
       ja_romaji: 1,
       ko_2set: 1,
+      es_qwerty: 1,
       ...(parsed.unlockedLessonByLayout || {})
     },
     gamificationData: {
@@ -22063,7 +22528,8 @@ function normalizeUserData(parsed) {
         zhuyin: { ...((gRaw.lessonStars && gRaw.lessonStars.zhuyin) || {}) },
         en_qwerty: { ...((gRaw.lessonStars && gRaw.lessonStars.en_qwerty) || {}) },
         ja_romaji: { ...((gRaw.lessonStars && gRaw.lessonStars.ja_romaji) || {}) },
-        ko_2set: { ...((gRaw.lessonStars && gRaw.lessonStars.ko_2set) || {}) }
+        ko_2set: { ...((gRaw.lessonStars && gRaw.lessonStars.ko_2set) || {}) },
+        es_qwerty: { ...((gRaw.lessonStars && gRaw.lessonStars.es_qwerty) || {}) }
       },
       streakDays: Number(gRaw.streakDays) || 0,
       lastPracticeDate: gRaw.lastPracticeDate || null,
@@ -22090,6 +22556,9 @@ function detectInitialLocaleOptions() {
   }
   if (navLang.startsWith('ko') && hasLang('ko')) {
     return { uiLang: 'ko', keyboardLayout: 'ko_2set' };
+  }
+  if (navLang.startsWith('es') && hasLang('es')) {
+    return { uiLang: 'es', keyboardLayout: 'es_qwerty' };
   }
   if (navLang.startsWith('zh-tw') || navLang.startsWith('zh-hk') || navLang.startsWith('zh-hant')) {
     return { uiLang: 'zh-TW', keyboardLayout: 'zhuyin' };
@@ -22420,9 +22889,11 @@ function generateLessonDrill() {
         : pickRandom(fallbackPool);
       const disp = layout === 'ko_2set'
         ? getKeyPrimarySymbol(code, 'ko_2set')
-        : isLatinLayout(layout)
-          ? CODE_TO_KEY[code].en.toLowerCase()
-          : CODE_TO_KEY[code].zh;
+        : layout === 'es_qwerty' && code === 'Semicolon'
+          ? 'ñ'
+          : isLatinLayout(layout)
+            ? CODE_TO_KEY[code].en.toLowerCase()
+            : CODE_TO_KEY[code].zh;
       targets.push({ code, displayZh: disp });
     }
     if (g < groups - 1) {
@@ -22444,7 +22915,9 @@ function getFilteredWordPool() {
       ? activeJaWordPool
       : layout === 'ko_2set'
         ? activeKoWordPool
-        : activeWordPool;
+        : layout === 'es_qwerty'
+          ? activeEsWordPool
+          : activeWordPool;
   let pool = sourcePool;
   if (state.wordRankRange === '500') {
     pool = sourcePool.slice(0, 500);
@@ -22599,8 +23072,9 @@ function generateWordsDrill() {
     return;
   }
 
-  if (layout === 'en_qwerty') {
-    // 英文單字實戰：依真實語料頻率機率抽選，單字之間以空白鍵分隔
+  if (layout === 'en_qwerty' || layout === 'es_qwerty') {
+    const isEs = layout === 'es_qwerty';
+    // 英文／西語單字實戰：依真實語料頻率機率抽選，單字之間以空白鍵分隔
     const charW = isProjector ? 32 : 23;
     const wordOverhead = isProjector ? 34 : 26;
     const gapW = 14;
@@ -22623,13 +23097,13 @@ function generateWordsDrill() {
       if (chosen.length > 0 && (totalChars + cLen > maxTotalChars || usedWidth + estW > availWidth)) {
         continue;
       }
-      chosen.push({ word: picked.word, rank: picked.rank, freq: picked.explicitFreq, zh: picked.zh || '' });
+      chosen.push({ word: picked.word, rank: picked.rank, freq: picked.explicitFreq || picked.freq, zh: isEs ? (picked.gloss || '') : (picked.zh || '') });
       totalChars += cLen;
       usedWidth += estW;
     }
 
     if (chosen.length === 0) {
-      chosen.push({ word: 'hello', rank: 1, freq: 1000 }, { word: 'world', rank: 2, freq: 900 });
+      chosen.push(isEs ? { word: 'hola', rank: 1, freq: 980, zh: 'hello' } : { word: 'hello', rank: 1, freq: 1000 });
     }
 
     state.recentWords.push(...chosen.map(c => c.word));
@@ -22638,7 +23112,7 @@ function generateWordsDrill() {
     const targets = [];
     const wordItems = chosen.map((item, wIdx) => {
       const letters = Array.from(item.word).map((ch, cIdx) => {
-        const code = EN_CHAR_TO_CODE[ch.toLowerCase()];
+        const code = isEs ? esCharToCode(ch) : EN_CHAR_TO_CODE[ch.toLowerCase()];
         const targetIndex = targets.length;
         if (code) {
           targets.push({ code, displayZh: ch, wordIdx: wIdx, charIdx: cIdx, isEnWord: true });
@@ -22839,7 +23313,7 @@ function renderPrompt() {
       return;
     }
 
-    if (getActiveLayout() === 'en_qwerty') {
+    if (getActiveLayout() === 'en_qwerty' || getActiveLayout() === 'es_qwerty') {
       wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
         const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
         const lettersHtml = wItem.letters.map(lt => {
@@ -22862,7 +23336,8 @@ function renderPrompt() {
           ? `英文真實詞頻排名 #${wItem.rank}（出現 ${Math.round(wItem.freq).toLocaleString()} 次）${wItem.zh ? ' · ' + wItem.zh : ''}`
           : `Rank #${wItem.rank}`;
 
-        const zhSubHtml = (state.options.showEnZh && wItem.zh)
+        const showGloss = getActiveLayout() === 'es_qwerty' ? state.options.showZhEn : state.options.showEnZh;
+        const zhSubHtml = (showGloss && wItem.zh)
           ? `<div class="word-zhuyin-sub text-base sm:text-lg font-semibold opacity-85 mt-1 leading-tight tracking-wide">${escapeHtml(wItem.zh)}</div>`
           : '';
 
@@ -23014,8 +23489,9 @@ function updateUI() {
 
   const isJaLayout = layout === 'ja_romaji';
   const isKoLayout = layout === 'ko_2set';
+  const isEsLayout = layout === 'es_qwerty';
   const isLatin = isLatinLayout(layout);
-  const kbPrefix = isEnLayout ? 'EN · ' : isJaLayout ? 'JA · ' : isKoLayout ? 'KO · ' : '';
+  const kbPrefix = isEnLayout ? 'EN · ' : isJaLayout ? 'JA · ' : isKoLayout ? 'KO · ' : isEsLayout ? 'ES · ' : '';
   if (state.tab === 'lessons') {
     hudBadge.textContent = state.weakDrillMode
       ? `${kbPrefix}${t('weakHud')}`
@@ -23024,13 +23500,13 @@ function updateUI() {
     lessonControls.classList.remove('hidden');
     wordControls.classList.add('hidden');
   } else if (state.tab === 'words') {
-    hudBadge.textContent = isEnLayout ? t('wordsHudEn') : isJaLayout ? t('wordsHudJa') : isKoLayout ? t('wordsHudKo') : t('wordsHudZh');
+    hudBadge.textContent = isEnLayout ? t('wordsHudEn') : isJaLayout ? t('wordsHudJa') : isKoLayout ? t('wordsHudKo') : isEsLayout ? t('wordsHudEs') : t('wordsHudZh');
     drillVal.textContent = `${t('groupPrefix')}${state.currentDrill}${t('groupSuffix')}`;
     lessonControls.classList.add('hidden');
     wordControls.classList.remove('hidden');
 
     const filteredLen = getFilteredWordPool().length;
-    const totalLen = (isEnLayout ? activeEnWordPool : isJaLayout ? activeJaWordPool : isKoLayout ? activeKoWordPool : activeWordPool).length;
+    const totalLen = (isEnLayout ? activeEnWordPool : isJaLayout ? activeJaWordPool : isKoLayout ? activeKoWordPool : isEsLayout ? activeEsWordPool : activeWordPool).length;
     const zhDeckSel = document.getElementById('zh-deck-select');
     if (zhDeckSel) {
       zhDeckSel.classList.toggle('hidden', layout !== 'zhuyin');
@@ -23055,6 +23531,11 @@ function updateUI() {
     if (koDeckSel) {
       koDeckSel.classList.toggle('hidden', !isKoLayout);
       koDeckSel.value = state.options.koDeckId || 'ko_basic';
+    }
+    const esDeckSel = document.getElementById('es-deck-select');
+    if (esDeckSel) {
+      esDeckSel.classList.toggle('hidden', !isEsLayout);
+      esDeckSel.value = state.options.esDeckId || 'es_basic';
     }
     document.getElementById('word-pool-count').textContent =
       `${t('poolCountPrefix')}${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} ${t('poolCountUnit')}`;
@@ -23201,7 +23682,8 @@ function renderMasteryHeatmap() {
         const j = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[k.code]) || k.en;
         btn.innerHTML = `<span class="text-xs font-bold">${j}</span>${accBadge}`;
       } else if (isEnLayout) {
-        btn.innerHTML = `<span class="text-xs font-black">${k.en}</span>${accBadge}`;
+        const lbl = (layout === 'es_qwerty' && k.code === 'Semicolon') ? 'Ñ' : k.en;
+        btn.innerHTML = `<span class="text-xs font-black">${lbl}</span>${accBadge}`;
       } else {
         btn.innerHTML = `<span class="text-xs font-bold">${k.zh}</span>${accBadge}`;
       }
@@ -23564,6 +24046,7 @@ function onDrillComplete() {
   const kbTag = layout === 'en_qwerty' ? t('histTagEn')
     : layout === 'ja_romaji' ? t('histTagJa')
     : layout === 'ko_2set' ? t('histTagKo')
+    : layout === 'es_qwerty' ? t('histTagEs')
     : t('histTagZh');
   const curLessonObj = lessonsList.find(l => l.id === state.currentLesson) || lessonsList[0];
   const label = state.tab === 'words'
@@ -24028,6 +24511,7 @@ function buildFingerPrefsUI() {
 
 function getLocalizedLessonTitle(l) {
   const uiLang = state.options.uiLang || 'zh-TW';
+  if (uiLang === 'es' && l.titleEs) return l.titleEs;
   if (uiLang === 'ko' && l.titleKo) return l.titleKo;
   if (uiLang === 'ja' && l.titleJa) return l.titleJa;
   if (uiLang === 'en' && l.titleEn) return l.titleEn;
@@ -24089,6 +24573,13 @@ function populateDeckSelects() {
       .map(d => `<option value="${d.id}">${t('koDeck_' + d.id)}</option>`)
       .join('');
     koDeckSel.value = state.options.koDeckId || 'ko_basic';
+  }
+  const esDeckSel = document.getElementById('es-deck-select');
+  if (esDeckSel && typeof ES_DECKS_META !== 'undefined') {
+    esDeckSel.innerHTML = ES_DECKS_META
+      .map(d => `<option value="${d.id}">${t('esDeck_' + d.id)}</option>`)
+      .join('');
+    esDeckSel.value = state.options.esDeckId || 'es_basic';
   }
 }
 
@@ -24214,6 +24705,7 @@ function applyCustomImport(mode) {
   const isEn = layout === 'en_qwerty';
   const isJa = layout === 'ja_romaji';
   const isKo = layout === 'ko_2set';
+  const isEs = layout === 'es_qwerty';
   if (!text) {
     statusEl.textContent = t('impMsgEmpty');
     return;
@@ -24225,7 +24717,9 @@ function applyCustomImport(mode) {
       ? parseCustomJaText(text, state.options.jaRomajiStyle || 'hepburn')
       : isKo
         ? parseCustomKoText(text)
-        : buildWordPoolFromRaw(text, true);
+        : isEs
+          ? parseCustomEsText(text)
+          : buildWordPoolFromRaw(text, true);
   if (imported.length === 0) {
     statusEl.textContent = t('impMsgNoValid');
     return;
@@ -24235,16 +24729,17 @@ function applyCustomImport(mode) {
     if (isEn) activeEnWordPool = imported;
     else if (isJa) activeJaWordPool = imported;
     else if (isKo) activeKoWordPool = imported;
+    else if (isEs) activeEsWordPool = imported;
     else activeWordPool = imported;
     statusEl.textContent = t('impMsgReplaced').replace('{n}', imported.length.toLocaleString());
   } else {
-    const targetPool = isEn ? activeEnWordPool : isJa ? activeJaWordPool : isKo ? activeKoWordPool : activeWordPool;
+    const targetPool = isEn ? activeEnWordPool : isJa ? activeJaWordPool : isKo ? activeKoWordPool : isEs ? activeEsWordPool : activeWordPool;
     const seen = new Set(targetPool.map(w => w.word));
     let added = 0;
     for (const item of imported) {
       if (!seen.has(item.word)) {
         seen.add(item.word);
-        targetPool.push((isJa || isKo) ? { ...item, rank: targetPool.length + 1 } : {
+        targetPool.push((isJa || isKo || isEs) ? { ...item, rank: targetPool.length + 1 } : {
           word: item.word,
           rank: targetPool.length + 1,
           explicitFreq: item.explicitFreq,
@@ -24401,6 +24896,9 @@ function switchProfile(profileId) {
   if (typeof selectKoDeck === 'function') {
     selectKoDeck(state.options.koDeckId || 'ko_basic');
   }
+  if (typeof selectEsDeck === 'function') {
+    selectEsDeck(state.options.esDeckId || 'es_basic');
+  }
   buildKeyboardDOM(layout);
   syncOptionsUI();
   applyTheme();
@@ -24500,6 +24998,9 @@ function init() {
   if (typeof selectKoDeck === 'function') {
     selectKoDeck(state.options.koDeckId || 'ko_basic');
   }
+  if (typeof selectEsDeck === 'function') {
+    selectEsDeck(state.options.esDeckId || 'es_basic');
+  }
   buildKeyboardDOM(getActiveLayout());
   buildThemeSwatchesUI();
   buildFingerPrefsUI();
@@ -24570,6 +25071,18 @@ function init() {
     koDeckSel.addEventListener('change', (e) => {
       state.options.koDeckId = e.target.value;
       selectKoDeck(state.options.koDeckId);
+      state.recentWords = [];
+      state.currentDrill = 1;
+      persistData();
+      e.target.blur();
+      generateWordsDrill();
+    });
+  }
+  const esDeckSel = document.getElementById('es-deck-select');
+  if (esDeckSel && typeof ES_DECKS_META !== 'undefined') {
+    esDeckSel.addEventListener('change', (e) => {
+      state.options.esDeckId = e.target.value;
+      selectEsDeck(state.options.esDeckId);
       state.recentWords = [];
       state.currentDrill = 1;
       persistData();
@@ -24756,6 +25269,9 @@ function init() {
     } else if (layout === 'ko_2set') {
       activeKoWordPool = [...defaultKoWordPool];
       count = defaultKoWordPool.length;
+    } else if (layout === 'es_qwerty') {
+      activeEsWordPool = [...defaultEsWordPool];
+      count = defaultEsWordPool.length;
     } else {
       activeWordPool = [...defaultWordPool];
       count = defaultWordPool.length;

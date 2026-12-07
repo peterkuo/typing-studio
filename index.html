@@ -22807,6 +22807,217 @@ GLOBAL_PACKS.push({
   }
 });
 
+// ==================== 8. 🇮🇩 印尼語 (Bahasa Indonesia QWERTY) ====================
+GLOBAL_PACKS.push({
+  layoutId: 'id_qwerty',
+  uiLang: 'id',
+  langPrefix: 'id',
+  flag: '🇮🇩',
+  nativeName: 'Bahasa Indonesia',
+  shortUi: 'ID',
+  kbNative: 'Indonesia',
+  kbShort: '🇮🇩 ID',
+  ttsLang: 'id-ID',
+  mode: 'direct',
+  keyOverrides: {},
+  lessons: [
+    { id: 1, title: '第 1 課：基準排指法 (A S D F J K L ;)', titleEn: 'Lesson 1: Home Row (A S D F J K L ;)', titleLocal: 'Pelajaran 1: Baris Utama (A S D F J K L ;)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
+    { id: 2, title: '第 2 課：中段與上排食指 (G H R T Y U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Y U)', titleLocal: 'Pelajaran 2: Tengah & Atas (G H R T Y U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
+    { id: 3, title: '第 3 課：上排左右翼 (Q W E I O P)', titleEn: 'Lesson 3: Top Row Outer (Q W E I O P)', titleLocal: 'Pelajaran 3: Baris Atas (Q W E I O P)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
+    { id: 4, title: '第 4 課：下排左半與中段 (Z X C V B N)', titleEn: 'Lesson 4: Bottom Left (Z X C V B N)', titleLocal: 'Pelajaran 4: Baris Bawah Kiri (Z X C V B N)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN'] },
+    { id: 5, title: '第 5 課：下排右半 (M , . /)', titleEn: 'Lesson 5: Bottom Right (M , . /)', titleLocal: 'Pelajaran 5: Baris Bawah Kanan (M , . /)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
+    { id: 6, title: '第 6 課：26 字母綜合複習', titleEn: 'Lesson 6: All 26 Letters Review', titleLocal: 'Pelajaran 6: Ulasan 26 Huruf', newKeys: [] },
+    { id: 7, title: '第 7 課：數字排左半 (1–5)', titleEn: 'Lesson 7: Numbers Left (1–5)', titleLocal: 'Pelajaran 7: Angka Kiri (1–5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
+    { id: 8, title: '第 8 課：數字排右半 (6–0)', titleEn: 'Lesson 8: Numbers Right (6–0)', titleLocal: 'Pelajaran 8: Angka Kanan (6–0)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
+    { id: 9, title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', titleLocal: 'Pelajaran 9: Tantangan 41 Tombol', newKeys: [] }
+  ],
+  decks: [
+    {
+      id: 'id_basic',
+      label: '🇮🇩 Kosakata Dasar (Pemula)',
+      words: [
+        ['halo', 980, 'hello'], ['terima', 960, 'receive'], ['kasih', 965, 'thanks / love'], ['rumah', 960, 'house'],
+        ['air', 955, 'water'], ['api', 920, 'fire'], ['angin', 915, 'wind'], ['tanah', 920, 'earth'],
+        ['matahari', 935, 'sun'], ['bulan', 940, 'moon / month'], ['bintang', 925, 'star'], ['langit', 930, 'sky'],
+        ['laut', 935, 'sea'], ['gunung', 930, 'mountain'], ['sungai', 920, 'river'], ['hutan', 915, 'forest'],
+        ['bunga', 925, 'flower'], ['pohon', 920, 'tree'], ['hujan', 935, 'rain'], ['awan', 910, 'cloud'],
+        ['pagi', 960, 'morning'], ['siang', 945, 'noon'], ['sore', 940, 'afternoon'], ['malam', 950, 'night'],
+        ['hari', 965, 'day'], ['minggu', 940, 'week'], ['tahun', 955, 'year'], ['waktu', 960, 'time'],
+        ['teman', 960, 'friend'], ['keluarga', 955, 'family'], ['ibu', 955, 'mother'], ['ayah', 950, 'father'],
+        ['kakak', 930, 'older sibling'], ['adik', 930, 'younger sibling'], ['anak', 950, 'child'], ['orang', 960, 'person'],
+        ['kucing', 940, 'cat'], ['anjing', 930, 'dog'], ['burung', 915, 'bird'], ['ikan', 930, 'fish'],
+        ['merah', 925, 'red'], ['biru', 925, 'blue'], ['hijau', 920, 'green'], ['putih', 925, 'white'],
+        ['hitam', 920, 'black'], ['kuning', 915, 'yellow'], ['satu', 950, 'one'], ['dua', 945, 'two'],
+        ['tiga', 940, 'three'], ['empat', 930, 'four'], ['lima', 930, 'five'], ['enam', 920, 'six'],
+        ['tujuh', 920, 'seven'], ['delapan', 915, 'eight'], ['sembilan', 910, 'nine'], ['sepuluh', 925, 'ten'],
+        ['nasi', 950, 'rice'], ['roti', 925, 'bread'], ['susu', 925, 'milk'], ['kopi', 940, 'coffee'],
+        ['teh', 935, 'tea'], ['buah', 925, 'fruit'], ['apel', 920, 'apple'], ['pisang', 920, 'banana'],
+        ['meja', 930, 'table'], ['kursi', 925, 'chair'], ['pintu', 925, 'door'], ['jendela', 915, 'window'],
+        ['buku', 950, 'book'], ['kertas', 920, 'paper'], ['pensil', 920, 'pencil'], ['tas', 925, 'bag'],
+        ['baik', 960, 'good'], ['besar', 945, 'big'], ['kecil', 940, 'small'], ['baru', 945, 'new'],
+        ['lama', 930, 'old / long'], ['senang', 945, 'happy'], ['cepat', 935, 'fast'], ['indah', 925, 'beautiful']
+      ]
+    },
+    {
+      id: 'id_daily',
+      label: '🏫 Sekolah & Kehidupan Sehari-hari',
+      words: [
+        ['sekolah', 965, 'school'], ['guru', 955, 'teacher'], ['murid', 940, 'student'], ['siswa', 945, 'student'],
+        ['kelas', 950, 'class'], ['tugas', 940, 'homework'], ['ujian', 930, 'exam'], ['perpustakaan', 915, 'library'],
+        ['belajar', 965, 'learn / study'], ['membaca', 945, 'read'], ['menulis', 945, 'write'], ['mengetik', 955, 'type'],
+        ['latihan', 955, 'practice'], ['komputer', 945, 'computer'], ['layar', 935, 'screen'], ['internet', 945, 'internet'],
+        ['pesan', 930, 'message'], ['bahasa', 945, 'language'], ['kata', 950, 'word'], ['huruf', 930, 'letter'],
+        ['matematika', 925, 'math'], ['sains', 920, 'science'], ['sejarah', 925, 'history'], ['musik', 935, 'music'],
+        ['olahraga', 930, 'sport'], ['kota', 950, 'city'], ['jalan', 950, 'street'], ['taman', 935, 'park'],
+        ['pasar', 930, 'market'], ['toko', 935, 'shop'], ['rumah', 950, 'house'], ['bank', 920, 'bank'],
+        ['kereta', 930, 'train'], ['bus', 930, 'bus'], ['mobil', 940, 'car'], ['sepeda', 925, 'bicycle'],
+        ['pesawat', 925, 'airplane'], ['perjalanan', 930, 'travel'], ['makanan', 945, 'food'], ['minuman', 930, 'drink'],
+        ['kerja', 955, 'work'], ['kantor', 930, 'office'], ['tim', 930, 'team'], ['proyek', 925, 'project'],
+        ['sehat', 940, 'healthy'], ['aman', 935, 'safe'], ['damai', 920, 'peaceful'], ['harapan', 925, 'hope'],
+        ['usaha', 930, 'effort'], ['tujuan', 930, 'goal'], ['sukses', 935, 'success'], ['senyum', 935, 'smile'],
+        ['makan', 955, 'eat'], ['minum', 945, 'drink'], ['tidur', 940, 'sleep'], ['bangun', 935, 'wake up'],
+        ['pergi', 955, 'go'], ['datang', 945, 'come'], ['pulang', 940, 'go home'], ['bantu', 940, 'help']
+      ]
+    }
+  ],
+  i18n: {
+    docTitle: 'Typing Studio — Belajar Mengetik 10 Jari Gratis & 100% Offline',
+    appTitle: 'Typing Studio',
+    navLessons: 'Pelajaran', navWords: 'Kosakata', navReports: 'Laporan', navOptions: 'Pengaturan',
+    hoverHint: 'Arahkan kursor ke atas untuk pengaturan',
+    speedLabel: 'Kecepatan', speedUnit: 'KPM', accuracyLabel: 'Akurasi', progressLabel: 'Progres',
+    unlockedPrefix: 'Terbuka', fullscreenEnter: '⛶ Layar Penuh', fullscreenExit: '✕ Keluar',
+    pinIdle: '📌 Sematkan', pinActive: '📌 Disematkan', lessonLabel: 'Pelajaran:', deckLabel: 'Daftar Kata:',
+    freqZipf: '📊 Frekuensi Asli', freqUniform: '🎲 Acak Merata', freqRare: 'Kata Lanjutan',
+    freqModeLabel: 'Mode:', weakBadge: 'Latihan Tombol Sulit',
+    customImportBtn: '＋ Impor Kata', toggleHands: 'Panduan Tangan', toggleZhEn: 'Arti EN',
+    toggleSound: 'Suara', soundVoice: 'Suara (TTS)', soundPiano: 'Piano', soundClick: 'Klik',
+    toggleProjector: 'Teks Besar', toggleGamification: 'Mode Motivasi', newLineBtn: 'Baris Baru',
+    footerHintEn: '💡 Tatap layar dan letakkan jari pada baris utama (A S D F / J K L ;)',
+    nextKeyPrefix: 'Tombol berikutnya: ', useFingerPrefix: '→ Gunakan "', useFingerSuffix: '"',
+    lessonHudPrefix: 'Pelajaran ', lessonHudSuffix: '', groupPrefix: 'Set ', groupSuffix: '',
+    weakHud: 'Tombol Sulit', reportsHud: 'Laporan', optionsHud: 'Pengaturan',
+    repTotalKeys: 'Total Ketikan', repAvgSpeed: 'Kecepatan Rata-rata', repAvgAcc: 'Akurasi Rata-rata',
+    repHeatTitle: '🗺️ Peta Kemahiran 41 Tombol', repHeatDesc: 'Lihat tombol yang sudah mahir (hijau) dan perlu dilatih (merah).',
+    repHeatMastered: 'Mahir {n} / 41 tombol', repHeatLegNone: 'Belum', repHeatLegGood: 'Mahir (≥95%)',
+    repHeatLegMid: 'Berkembang', repHeatLegWeak: 'Perlu Latihan',
+    repWeakBtn: '🎯 Latih Tombol Sulit', optTitle: 'Pengaturan', optKbLabel: 'Keyboard Latihan',
+    optUiLangLabel: 'Bahasa Tampilan', optThemeTitle: 'Tema Warna Nyaman Mata',
+    obTitle: '👋 Langkah Pertama Mengetik 10 Jari (15 Detik)', obSubtitle: 'Mulai hari ini, tatap layar tanpa melihat keyboard:',
+    obStepText: 'Gunakan jari telunjuk kiri & kanan untuk meraba tonjolan kecil di tombol F dan J, lalu tekan masing-masing sekali!',
+    obLeftHint: 'Telunjuk Kiri', obRightHint: 'Telunjuk Kanan', obWaiting: 'Tekan tombol F dan J',
+    obDone: '🎉 Hebat! Letakkan jari lain di sebelahnya (A S D F / J K L ;) dan mulai!', obSkip: 'Lewati',
+    defaultUserName: 'Tamu',
+    fingers: { lp: 'Kelingking Kiri', lr: 'Jari Manis Kiri', lm: 'Jari Tengah Kiri', li: 'Telunjuk Kiri', ri: 'Telunjuk Kanan', rm: 'Jari Tengah Kanan', rr: 'Jari Manis Kanan', rp: 'Kelingking Kanan', thumb: 'Ibu Jari', lthumb: 'Ibu Jari Kiri', rthumb: 'Ibu Jari Kanan' }
+  }
+});
+
+// ==================== 9. 🇻🇳 越南語 (Telex 拼音輸入) ====================
+GLOBAL_PACKS.push({
+  layoutId: 'vi_telex',
+  uiLang: 'vi',
+  langPrefix: 'vi',
+  flag: '🇻🇳',
+  nativeName: 'Tiếng Việt',
+  shortUi: 'VI',
+  kbNative: 'Tiếng Việt (Telex)',
+  kbShort: '🇻🇳 Telex',
+  ttsLang: 'vi-VN',
+  mode: 'phonetic',
+  keyOverrides: {},
+  lessons: [
+    { id: 1, title: '第 1 課：基準排指法 (A S D F J K L ;)', titleEn: 'Lesson 1: Home Row (A S D F J K L ;)', titleLocal: 'Bài 1: Hàng phím cơ sở (A S D F J K L ;)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
+    { id: 2, title: '第 2 課：中段與上排食指 (G H R T Y U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Y U)', titleLocal: 'Bài 2: Phím giữa & hàng trên (G H R T Y U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
+    { id: 3, title: '第 3 課：上排左右翼 (Q W E I O P)', titleEn: 'Lesson 3: Top Row Outer (Q W E I O P)', titleLocal: 'Bài 3: Hàng trên ngoài (Q W E I O P)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
+    { id: 4, title: '第 4 課：下排左半與中段 (Z X C V B N)', titleEn: 'Lesson 4: Bottom Left (Z X C V B N)', titleLocal: 'Bài 4: Hàng dưới trái (Z X C V B N)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN'] },
+    { id: 5, title: '第 5 課：下排右半 (M , . /)', titleEn: 'Lesson 5: Bottom Right (M , . /)', titleLocal: 'Bài 5: Hàng dưới phải (M , . /)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
+    { id: 6, title: '第 6 課：Telex 26 字母綜合複習', titleEn: 'Lesson 6: All 26 Telex Letters', titleLocal: 'Bài 6: Ôn tập 26 chữ cái Telex', newKeys: [] },
+    { id: 7, title: '第 7 課：數字排左半 (1–5)', titleEn: 'Lesson 7: Numbers Left (1–5)', titleLocal: 'Bài 7: Hàng số trái (1–5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
+    { id: 8, title: '第 8 課：數字排右半 (6–0)', titleEn: 'Lesson 8: Numbers Right (6–0)', titleLocal: 'Bài 8: Hàng số phải (6–0)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
+    { id: 9, title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', titleLocal: 'Bài 9: Thử thách toàn bộ 41 phím', newKeys: [] }
+  ],
+  decks: [
+    {
+      id: 'vi_basic',
+      label: '🇻🇳 Từ vựng cơ bản (Telex)',
+      words: [
+        ['chào', 'chaof', 980, 'hello'], ['cảm', 'camr', 965, 'feel / thank'], ['ơn', 'own', 965, 'gratitude'],
+        ['nhà', 'nhaf', 960, 'house'], ['nước', 'nuowcs', 960, 'water / country'], ['trời', 'trowif', 945, 'sky'],
+        ['biển', 'bieenr', 940, 'sea'], ['núi', 'nuis', 935, 'mountain'], ['sông', 'soong', 930, 'river'],
+        ['hoa', 'hoa', 940, 'flower'], ['cây', 'caay', 935, 'tree'], ['mưa', 'muwa', 935, 'rain'],
+        ['nắng', 'nawngs', 930, 'sunshine'], ['gió', 'gios', 925, 'wind'], ['mây', 'maay', 920, 'cloud'],
+        ['sáng', 'sangs', 950, 'morning'], ['trưa', 'truwa', 935, 'noon'], ['chiều', 'chieeuf', 940, 'afternoon'],
+        ['tối', 'toois', 945, 'evening'], ['ngày', 'ngayf', 965, 'day'], ['tuần', 'tuaanf', 940, 'week'],
+        ['tháng', 'thangs', 945, 'month'], ['năm', 'nawm', 955, 'year'], ['hôm', 'hoom', 950, 'today'],
+        ['mai', 'mai', 945, 'tomorrow'], ['bạn', 'banj', 965, 'friend'], ['gia', 'gia', 945, 'family'],
+        ['đình', 'ddinhf', 945, 'family'], ['mẹ', 'mej', 955, 'mother'], ['bố', 'boos', 950, 'father'],
+        ['anh', 'anh', 950, 'older brother'], ['chị', 'chij', 945, 'older sister'], ['em', 'em', 955, 'younger sibling'],
+        ['mèo', 'meof', 935, 'cat'], ['chó', 'chos', 935, 'dog'], ['cá', 'cas', 930, 'fish'],
+        ['chim', 'chim', 920, 'bird'], ['đỏ', 'ddor', 925, 'red'], ['xanh', 'xanh', 930, 'blue / green'],
+        ['trắng', 'trawngs', 925, 'white'], ['đen', 'dden', 925, 'black'], ['vàng', 'vangf', 920, 'yellow'],
+        ['một', 'mootj', 955, 'one'], ['hai', 'hai', 950, 'two'], ['ba', 'ba', 945, 'three'],
+        ['bốn', 'boons', 935, 'four'], ['sáu', 'saus', 925, 'six'], ['bảy', 'bayr', 925, 'seven'],
+        ['tám', 'tams', 920, 'eight'], ['chín', 'chins', 920, 'nine'], ['mười', 'muwowif', 930, 'ten'],
+        ['cơm', 'cowm', 950, 'rice'], ['phở', 'phowr', 945, 'pho'], ['trà', 'traf', 935, 'tea'],
+        ['sữa', 'suwax', 930, 'milk'], ['bánh', 'banhs', 935, 'cake / bread'], ['táo', 'taos', 920, 'apple'],
+        ['sách', 'sachs', 950, 'book'], ['bút', 'buts', 930, 'pen'], ['bàn', 'banf', 935, 'table'],
+        ['ghế', 'ghees', 925, 'chair'], ['cửa', 'cuwar', 930, 'door'], ['vui', 'vui', 950, 'happy'],
+        ['đẹp', 'ddepj', 945, 'beautiful'], ['tốt', 'toots', 955, 'good'], ['mới', 'mowis', 945, 'new']
+      ]
+    },
+    {
+      id: 'vi_daily',
+      label: '🏫 Trường học & Đời sống',
+      words: [
+        ['trường', 'truwowngf', 965, 'school'], ['học', 'hocj', 970, 'study'], ['thầy', 'thaayf', 950, 'teacher (m.)'],
+        ['cô', 'coo', 950, 'teacher (f.)'], ['sinh', 'sinh', 945, 'student'], ['lớp', 'lowps', 950, 'class'],
+        ['bài', 'baif', 950, 'lesson'], ['tập', 'taapj', 945, 'practice'], ['thi', 'thi', 935, 'exam'],
+        ['thư', 'thuw', 930, 'letter / library'], ['viện', 'vieenj', 930, 'institute'], ['vở', 'vowr', 930, 'notebook'],
+        ['toán', 'toans', 935, 'math'], ['văn', 'vawn', 930, 'literature'], ['khoa', 'khoa', 930, 'science'],
+        ['nhạc', 'nhacj', 935, 'music'], ['máy', 'mays', 950, 'machine / PC'], ['tính', 'tinhs', 945, 'compute'],
+        ['phím', 'phims', 945, 'key'], ['gõ', 'gox', 940, 'type'], ['chữ', 'chuwz', 945, 'letter / word'],
+        ['tiếng', 'tieengs', 955, 'language / sound'], ['việt', 'vieetj', 960, 'Vietnamese'], ['thành', 'thanhf', 945, 'city'],
+        ['phố', 'phoos', 945, 'street / city'], ['đường', 'dduwowngf', 945, 'road'], ['chợ', 'chowj', 930, 'market'],
+        ['xe', 'xe', 950, 'vehicle'], ['tàu', 'tauf', 930, 'train / ship'], ['bay', 'bay', 930, 'fly'],
+        ['đi', 'ddi', 965, 'go'], ['đến', 'ddeens', 955, 'arrive'], ['về', 'veef', 950, 'return'],
+        ['ăn', 'awn', 960, 'eat'], ['uống', 'uoongs', 950, 'drink'], ['ngủ', 'ngur', 945, 'sleep'],
+        ['đọc', 'ddocj', 950, 'read'], ['viết', 'vieets', 950, 'write'], ['nói', 'nois', 955, 'speak'],
+        ['nghe', 'nghe', 950, 'listen'], ['xem', 'xem', 955, 'watch'], ['làm', 'lamf', 960, 'do / work'],
+        ['việc', 'vieecj', 955, 'work'], ['giúp', 'giups', 945, 'help'], ['cười', 'cuwowif', 940, 'smile'],
+        ['khỏe', 'khoer', 945, 'healthy'], ['tương', 'tuwowng', 935, 'future'], ['lai', 'lai', 935, 'future']
+      ]
+    }
+  ],
+  i18n: {
+    docTitle: 'Typing Studio — Luyện gõ 10 ngón miễn phí, không quảng cáo & 100% offline',
+    appTitle: 'Typing Studio',
+    navLessons: 'Bài học', navWords: 'Từ vựng', navReports: 'Báo cáo', navOptions: 'Cài đặt',
+    hoverHint: 'Di chuột lên trên để mở cài đặt',
+    speedLabel: 'Tốc độ', speedUnit: 'KPM', accuracyLabel: 'Chính xác', progressLabel: 'Tiến độ',
+    unlockedPrefix: 'Đã mở', fullscreenEnter: '⛶ Toàn màn hình', fullscreenExit: '✕ Thoát',
+    pinIdle: '📌 Ghim', pinActive: '📌 Đã ghim', lessonLabel: 'Bài học:', deckLabel: 'Bộ từ:',
+    customImportBtn: '＋ Nhập từ', toggleHands: 'Bàn tay ảo', toggleZhEn: 'Nghĩa EN',
+    toggleSound: 'Âm thanh', soundVoice: 'Giọng đọc', soundPiano: 'Piano', soundClick: 'Gõ phím',
+    toggleProjector: 'Chữ lớn', toggleGamification: 'Chế độ thưởng', newLineBtn: 'Dòng mới',
+    footerHintEn: '💡 Nhìn màn hình và đặt ngón tay lên hàng phím cơ sở (A S D F / J K L ;)',
+    nextKeyPrefix: 'Phím tiếp theo: ', useFingerPrefix: '→ Dùng "', useFingerSuffix: '"',
+    lessonHudPrefix: 'Bài ', lessonHudSuffix: '', groupPrefix: 'Lượt ', groupSuffix: '',
+    weakHud: 'Luyện phím yếu', reportsHud: 'Báo cáo', optionsHud: 'Cài đặt',
+    repTotalKeys: 'Tổng số phím', repAvgSpeed: 'Tốc độ TB', repAvgAcc: 'Độ chính xác TB',
+    repHeatTitle: '🗺️ Bản đồ nhiệt 41 phím', repHeatDesc: 'Xem nhanh phím đã thành thạo (xanh) và phím cần luyện thêm (đỏ).',
+    repHeatMastered: 'Thành thạo {n} / 41 phím', repHeatLegNone: 'Chưa luyện', repHeatLegGood: 'Thành thạo (≥95%)',
+    repHeatLegMid: 'Đang tiến bộ', repHeatLegWeak: 'Cần luyện',
+    repWeakBtn: '🎯 Luyện phím yếu', optTitle: 'Cài đặt', optKbLabel: 'Bàn phím luyện tập',
+    optUiLangLabel: 'Ngôn ngữ giao diện', optThemeTitle: 'Màu sắc bảo vệ mắt',
+    obTitle: '👋 Bước đầu gõ 10 ngón (15 giây)', obSubtitle: 'Từ hôm nay, hãy nhìn màn hình và không nhìn bàn phím:',
+    obStepText: 'Dùng hai ngón trỏ chạm vào hai gờ nổi nhỏ trên phím F và J, sau đó nhấn mỗi phím một lần!',
+    obLeftHint: 'Ngón trỏ trái', obRightHint: 'Ngón trỏ phải', obWaiting: 'Hãy nhấn phím F và J',
+    obDone: '🎉 Tuyệt vời! Đặt các ngón còn lại bên cạnh (A S D F / J K L ;) và bắt đầu nhé!', obSkip: 'Bỏ qua',
+    defaultUserName: 'Khách',
+    fingers: { lp: 'Ngón út trái', lr: 'Áp út trái', lm: 'Ngón giữa trái', li: 'Ngón trỏ trái', ri: 'Ngón trỏ phải', rm: 'Ngón giữa phải', rr: 'Áp út phải', rp: 'Ngón út phải', thumb: 'Ngón cái', lthumb: 'Ngón cái trái', rthumb: 'Ngón cái phải' }
+  }
+});
+
 
 /* === js/app.js === */
 /**

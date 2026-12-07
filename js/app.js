@@ -2263,6 +2263,54 @@ function populateDeckSelects() {
   }
 }
 
+function renderLangKeyboardWalls() {
+  const lang = state.options.uiLang || 'zh-TW';
+  const layout = getActiveLayout();
+
+  const renderUiPills = (containerId) => {
+    const el = document.getElementById(containerId);
+    if (!el || typeof UI_LANGUAGES === 'undefined') return;
+    el.innerHTML = UI_LANGUAGES.map(item => {
+      const active = item.id === lang;
+      const cls = active
+        ? 'px-3 py-1 rounded-full text-xs font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer'
+        : 'px-3 py-1 rounded-full text-xs font-bold border border-slate-400/30 hover:border-sky-500 transition cursor-pointer';
+      return `<button type="button" data-ui-lang="${item.id}" class="${cls}">${item.flag} ${item.label}</button>`;
+    }).join('');
+    el.querySelectorAll('button[data-ui-lang]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        state.options.uiLang = btn.dataset.uiLang;
+        persistData();
+        applyUiLanguage();
+        e.target.blur();
+      });
+    });
+  };
+
+  const renderKbPills = (containerId) => {
+    const el = document.getElementById(containerId);
+    if (!el || typeof KEYBOARD_LAYOUTS === 'undefined') return;
+    el.innerHTML = KEYBOARD_LAYOUTS.map(item => {
+      const active = item.id === layout;
+      const cls = active
+        ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm transition cursor-pointer'
+        : 'px-3 py-1 rounded-full text-xs font-bold border border-slate-400/30 hover:border-emerald-500 transition cursor-pointer';
+      return `<button type="button" data-kb-layout="${item.id}" class="${cls}">${item.flag} ${item.nativeLabel}</button>`;
+    }).join('');
+    el.querySelectorAll('button[data-kb-layout]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        switchKeyboardLayout(btn.dataset.kbLayout);
+        e.target.blur();
+      });
+    });
+  };
+
+  renderUiPills('ob-uilang-pills');
+  renderKbPills('ob-keyboard-pills');
+  renderUiPills('pop-uilang-pills');
+  renderKbPills('pop-keyboard-pills');
+}
+
 function applyUiLanguage() {
   const lang = state.options.uiLang || 'zh-TW';
   document.documentElement.lang = lang;
@@ -2271,28 +2319,21 @@ function applyUiLanguage() {
 
   const kbSel1 = document.getElementById('drawer-keyboard-select');
   const kbSel2 = document.getElementById('opt-keyboard-select');
-  const kbSel3 = document.getElementById('ob-keyboard-select');
   const uiSel1 = document.getElementById('drawer-uilang-select');
   const uiSel2 = document.getElementById('opt-uilang-select');
-  const uiSel3 = document.getElementById('ob-uilang-select');
   const layout = getActiveLayout();
   if (kbSel1) kbSel1.value = layout;
   if (kbSel2) kbSel2.value = layout;
-  if (kbSel3) kbSel3.value = layout;
   if (uiSel1) uiSel1.value = lang;
   if (uiSel2) uiSel2.value = lang;
-  if (uiSel3) uiSel3.value = lang;
 
   const hudLangLabel = document.getElementById('hud-lang-label');
   if (hudLangLabel) {
-    const kbShort = layout === 'zhuyin' ? '🇹🇼 注音'
-      : layout === 'ja_romaji' ? '🇯🇵 ローマ字'
-      : '🔤 QWERTY';
-    const uiShort = lang === 'zh-TW' ? '繁中'
-      : lang === 'ja' ? '日本語'
-      : 'EN';
-    hudLangLabel.textContent = `${kbShort} · ${uiShort}`;
+    const kbMeta = (typeof KEYBOARD_LAYOUTS !== 'undefined' && KEYBOARD_LAYOUTS.find(k => k.id === layout)) || { short: layout };
+    const uiMeta = (typeof UI_LANGUAGES !== 'undefined' && UI_LANGUAGES.find(u => u.id === lang)) || { short: lang };
+    hudLangLabel.textContent = `${kbMeta.short} · ${uiMeta.short}`;
   }
+  renderLangKeyboardWalls();
   updateOnboardingUI();
 
   const btnPin = document.getElementById('btn-pin-drawer');
@@ -2996,22 +3037,21 @@ function init() {
   onboardingModal?.addEventListener('click', (e) => {
     if (e.target === onboardingModal) closeOnboarding(true);
   });
-  document.getElementById('ob-keyboard-select')?.addEventListener('change', (e) => {
-    switchKeyboardLayout(e.target.value);
-    updateOnboardingUI();
-    e.target.blur();
-  });
-  document.getElementById('ob-uilang-select')?.addEventListener('change', (e) => {
-    state.options.uiLang = e.target.value;
-    persistData();
-    applyUiLanguage();
-    e.target.blur();
-  });
+  const langPopover = document.getElementById('lang-popover');
+  const langPopoverCard = document.getElementById('lang-popover-card');
   document.getElementById('hud-lang-btn')?.addEventListener('click', (e) => {
     e.stopPropagation();
-    setDrawerOpen(true);
-    const kbSel = document.getElementById('drawer-keyboard-select');
-    if (kbSel) kbSel.focus();
+    if (langPopover) {
+      langPopover.classList.toggle('hidden');
+      if (!langPopover.classList.contains('hidden')) renderLangKeyboardWalls();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (langPopover && !langPopover.classList.contains('hidden')) {
+      if (langPopoverCard && !langPopoverCard.contains(e.target) && !e.target.closest('#hud-lang-btn')) {
+        langPopover.classList.add('hidden');
+      }
+    }
   });
 
   // 重置進度確認

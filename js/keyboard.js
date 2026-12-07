@@ -179,6 +179,12 @@ function getEffectiveKeyInfo(code, fingerOverrides) {
   };
 }
 
+const KEYBOARD_LAYOUTS = [
+  { id: 'zhuyin',    flag: '🇹🇼', nativeLabel: '注音 (大千)', short: '🇹🇼 注音' },
+  { id: 'en_qwerty', flag: '🔤', nativeLabel: 'QWERTY',      short: '🔤 QWERTY' },
+  { id: 'ja_romaji', flag: '🇯🇵', nativeLabel: 'ローマ字',     short: '🇯🇵 ローマ字' }
+];
+
 const LESSONS_BY_LAYOUT = {
   zhuyin: [
     { id: 1, titleKey: 'zh_l1', title: '第 1 課：基準排指法 (ㄇㄋㄎㄑ ㄨㄜㄠㄤ)', titleEn: 'Lesson 1: Home Row (ㄇㄋㄎㄑ ㄨㄜㄠㄤ)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },

@@ -6,9 +6,9 @@
  */
 
 const UI_LANGUAGES = [
-  { id: 'zh-TW', label: '繁體中文' },
-  { id: 'en', label: 'English' },
-  { id: 'ja', label: '日本語' }
+  { id: 'zh-TW', flag: '🇹🇼', label: '繁體中文', short: '繁中' },
+  { id: 'en',    flag: '🇺🇸', label: 'English',  short: 'EN' },
+  { id: 'ja',    flag: '🇯🇵', label: '日本語',    short: '日本語' }
 ];
 
 const I18N = {

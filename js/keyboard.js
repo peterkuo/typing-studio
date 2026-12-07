@@ -107,6 +107,49 @@ const ZONE_PALETTES = {
     lthumb: { bg: '#263244', border: 'rgba(100, 116, 139, 0.45)', text: '#cbd5e1' },
     rthumb: { bg: '#263244', border: 'rgba(100, 116, 139, 0.45)', text: '#cbd5e1' },
     locked: { bg: '#1e293b', border: 'rgba(71, 85, 105, 0.45)',  text: '#475569' }
+  },
+  hc_dark: {
+    lp:    { bg: '#111111', border: '#ffea00', text: '#ffffff' },
+    lr:    { bg: '#111111', border: '#38bdf8', text: '#ffffff' },
+    lm:    { bg: '#111111', border: '#4ade80', text: '#ffffff' },
+    li:    { bg: '#1a1a00', border: '#ffea00', text: '#ffea00' },
+    ri:    { bg: '#1f0a14', border: '#ff79c6', text: '#ffffff' },
+    rm:    { bg: '#111111', border: '#4ade80', text: '#ffffff' },
+    rr:    { bg: '#111111', border: '#38bdf8', text: '#ffffff' },
+    rp:    { bg: '#111111', border: '#c084fc', text: '#ffffff' },
+    thumb:  { bg: '#1a1a1a', border: '#ffea00', text: '#ffea00' },
+    lthumb: { bg: '#1a1a1a', border: '#ffea00', text: '#ffea00' },
+    rthumb: { bg: '#1a1a1a', border: '#ffea00', text: '#ffea00' },
+    locked: { bg: '#080808', border: '#444444', text: '#666666' }
+  },
+  hc_light: {
+    lp:    { bg: '#ffffff', border: '#000000', text: '#000000' },
+    lr:    { bg: '#f1f5f9', border: '#000000', text: '#000000' },
+    lm:    { bg: '#ffffff', border: '#000000', text: '#000000' },
+    li:    { bg: '#fef08a', border: '#000000', text: '#000000' },
+    ri:    { bg: '#dbeafe', border: '#000000', text: '#000000' },
+    rm:    { bg: '#ffffff', border: '#000000', text: '#000000' },
+    rr:    { bg: '#f1f5f9', border: '#000000', text: '#000000' },
+    rp:    { bg: '#ffffff', border: '#000000', text: '#000000' },
+    thumb:  { bg: '#e5e7eb', border: '#000000', text: '#000000' },
+    lthumb: { bg: '#e5e7eb', border: '#000000', text: '#000000' },
+    rthumb: { bg: '#e5e7eb', border: '#000000', text: '#000000' },
+    locked: { bg: '#f3f4f6', border: '#9ca3af', text: '#6b7280' }
+  },
+  colorblind: {
+    // Okabe-Ito colorblind-safe palette (distinguishable for protanopia, deuteranopia & tritanopia)
+    lp:    { bg: '#fef3c7', border: '#e69f00', text: '#0f172a' },
+    lr:    { bg: '#dbeafe', border: '#56b4e9', text: '#0f172a' },
+    lm:    { bg: '#e0e7ff', border: '#0072b2', text: '#0f172a' },
+    li:    { bg: '#fef9c3', border: '#d97706', text: '#0f172a' },
+    ri:    { bg: '#fce7f3', border: '#cc79a7', text: '#0f172a' },
+    rm:    { bg: '#e0e7ff', border: '#0072b2', text: '#0f172a' },
+    rr:    { bg: '#dbeafe', border: '#56b4e9', text: '#0f172a' },
+    rp:    { bg: '#ffedd5', border: '#d55e00', text: '#0f172a' },
+    thumb:  { bg: '#e2e8f0', border: '#475569', text: '#0f172a' },
+    lthumb: { bg: '#e2e8f0', border: '#475569', text: '#0f172a' },
+    rthumb: { bg: '#e2e8f0', border: '#475569', text: '#0f172a' },
+    locked: { bg: '#cbd5e1', border: '#94a3b8', text: '#64748b' }
   }
 };
 

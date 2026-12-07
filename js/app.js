@@ -345,7 +345,8 @@ const defaultSavedData = {
     projector: false,
     gamification: false, // 預設關閉，可於設定或頂部快捷列開啟
     onboardingDone: false, // 首次進入顯示 15 秒 F/J 盲打新手引導
-    theme: 'light', // 'light' | 'sage' | 'sakura' | 'dark' | 'forest' | 'warmdark'
+    theme: 'light', // 'light' | 'sage' | 'sakura' | 'dark' | 'forest' | 'warmdark' | 'hc_dark' | 'hc_light' | 'amber_dark' | 'colorblind' | 'custom'
+    customTheme: { bg: '#0f172a', card: '#162033', fg: '#ffea00', accent: '#facc15' },
     fingerOverrides: {} // { KeyC: 'li', Digit6: 'li', ... }
   }
 };
@@ -385,6 +386,10 @@ function normalizeUserData(parsed) {
     options: {
       ...defaultSavedData.options,
       ...(parsed.options || {}),
+      customTheme: {
+        ...defaultSavedData.options.customTheme,
+        ...((parsed.options && parsed.options.customTheme) || {})
+      },
       fingerOverrides: {
         ...((parsed.options && parsed.options.fingerOverrides) || {})
       }
@@ -1256,9 +1261,17 @@ function renderPrompt() {
   }
 }
 
+function getActiveKeyboardPalette() {
+  const th = state.options.theme;
+  if (th === 'hc_dark' && ZONE_PALETTES.hc_dark) return ZONE_PALETTES.hc_dark;
+  if (th === 'hc_light' && ZONE_PALETTES.hc_light) return ZONE_PALETTES.hc_light;
+  if (th === 'colorblind' && ZONE_PALETTES.colorblind) return ZONE_PALETTES.colorblind;
+  return ZONE_PALETTES[isDarkTheme() ? 'dark' : 'light'];
+}
+
 function updateKeyboardVisuals() {
   const layout = getActiveLayout();
-  const palette = ZONE_PALETTES[isDarkTheme() ? 'dark' : 'light'];
+  const palette = getActiveKeyboardPalette();
 
   const unlockedSet = new Set(
     (state.tab === 'words' || state.options.unlockAll)
@@ -1988,17 +2001,48 @@ function scheduleDrawerClose() {
 }
 
 const THEMES = [
-  { id: 'light',    name: '柔和米白',   icon: '☀', isDark: false, bg: '#f5f4ef', card: '#ffffff', fg: '#1e293b' },
-  { id: 'sage',     name: '護眼豆沙綠', icon: '🌿', isDark: false, bg: '#e9f1eb', card: '#f7fbf8', fg: '#1d3328' },
-  { id: 'sakura',   name: '柔霧櫻粉',   icon: '🌸', isDark: false, bg: '#faf1f4', card: '#fffcfd', fg: '#35212b' },
-  { id: 'dark',     name: '靜謐深藍',   icon: '☾', isDark: true,  bg: '#0f172a', card: '#162033', fg: '#e2e8f0' },
-  { id: 'forest',   name: '深夜松林',   icon: '🌲', isDark: true,  bg: '#0d1915', card: '#142620', fg: '#dceee5' },
-  { id: 'warmdark', name: '暖夜咖啡',   icon: '☕', isDark: true,  bg: '#1a1614', card: '#251f1c', fg: '#efe6de' }
+  { id: 'light',      name: '柔和米白',     icon: '☀',  isDark: false, access: false, bg: '#f5f4ef', card: '#ffffff', fg: '#1e293b' },
+  { id: 'sage',       name: '護眼豆沙綠',   icon: '🌿', isDark: false, access: false, bg: '#e9f1eb', card: '#f7fbf8', fg: '#1d3328' },
+  { id: 'sakura',     name: '柔霧櫻粉',     icon: '🌸', isDark: false, access: false, bg: '#faf1f4', card: '#fffcfd', fg: '#35212b' },
+  { id: 'dark',       name: '靜謐深藍',     icon: '☾',  isDark: true,  access: false, bg: '#0f172a', card: '#162033', fg: '#e2e8f0' },
+  { id: 'forest',     name: '深夜松林',     icon: '🌲', isDark: true,  access: false, bg: '#0d1915', card: '#142620', fg: '#dceee5' },
+  { id: 'warmdark',   name: '暖夜咖啡',     icon: '☕', isDark: true,  access: false, bg: '#1a1614', card: '#251f1c', fg: '#efe6de' },
+  { id: 'hc_dark',    name: '高對比黑黃',   icon: '♿', isDark: true,  access: true,  bg: '#000000', card: '#0a0a0a', fg: '#ffea00' },
+  { id: 'hc_light',   name: '高對比白黑',   icon: '♿', isDark: false, access: true,  bg: '#ffffff', card: '#ffffff', fg: '#000000' },
+  { id: 'amber_dark', name: '柔光黑琥珀',   icon: '🟡', isDark: true,  access: true,  bg: '#12100c', card: '#1b1711', fg: '#ffd166' },
+  { id: 'colorblind', name: '色覺友善',     icon: '👁️', isDark: false, access: true,  bg: '#f4f6f9', card: '#ffffff', fg: '#0f172a' }
 ];
 
+function hexToRgb(hex) {
+  const m = String(hex || '#000000').replace('#', '').match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (!m) return { r: 0, g: 0, b: 0 };
+  return { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16) };
+}
+
+function getRelativeLuminance(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const conv = (v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * conv(r) + 0.7152 * conv(g) + 0.0722 * conv(b);
+}
+
+function getContrastRatio(hex1, hex2) {
+  const l1 = getRelativeLuminance(hex1);
+  const l2 = getRelativeLuminance(hex2);
+  const hi = Math.max(l1, l2);
+  const lo = Math.min(l1, l2);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 function isDarkTheme() {
-  const t = THEMES.find(item => item.id === state.options.theme);
-  return t ? t.isDark : false;
+  if (state.options.theme === 'custom') {
+    const ct = state.options.customTheme || defaultSavedData.options.customTheme;
+    return getRelativeLuminance(ct.card || ct.bg) < 0.35;
+  }
+  const th = THEMES.find(item => item.id === state.options.theme);
+  return th ? th.isDark : false;
 }
 
 function buildThemeSwatchesUI() {
@@ -2007,6 +2051,7 @@ function buildThemeSwatchesUI() {
 
   grid.innerHTML = THEMES.map(th => {
     const label = t(`theme_${th.id}`).replace(/^[^\s]+\s+/, '');
+    const sub = th.access ? t('themeSubAccess') : (th.isDark ? t('themeSubDark') : t('themeSubLight'));
     return `
     <button type="button" data-theme-id="${th.id}"
             class="theme-swatch-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition cursor-pointer">
@@ -2014,7 +2059,7 @@ function buildThemeSwatchesUI() {
             style="background:${th.bg}; color:${th.fg};">${th.icon}</span>
       <div class="min-w-0">
         <div class="text-xs font-bold truncate">${label}</div>
-        <div class="text-[10px] opacity-65">${th.isDark ? t('themeSubDark') : t('themeSubLight')}</div>
+        <div class="text-[10px] opacity-65 truncate">${sub}</div>
       </div>
     </button>
   `;
@@ -2030,13 +2075,73 @@ function buildThemeSwatchesUI() {
   });
 }
 
+const CUSTOM_CSS_VAR_KEYS = [
+  '--bg-page', '--bg-surface', '--bg-surface-alt', '--bg-drawer', '--bg-handle',
+  '--border-subtle', '--border-strong', '--text-main', '--text-muted', '--text-done',
+  '--prompt-card-bg', '--prompt-word-bg', '--prompt-word-active', '--prompt-word-border',
+  '--palm-stroke', '--finger-stroke', '--tip-dot-fill'
+];
+
+function updateCustomThemeContrastUI() {
+  const ct = state.options.customTheme || defaultSavedData.options.customTheme;
+  const bgIn = document.getElementById('custom-color-bg');
+  const cardIn = document.getElementById('custom-color-card');
+  const fgIn = document.getElementById('custom-color-fg');
+  const accIn = document.getElementById('custom-color-accent');
+  if (bgIn) bgIn.value = ct.bg;
+  if (cardIn) cardIn.value = ct.card;
+  if (fgIn) fgIn.value = ct.fg;
+  if (accIn) accIn.value = ct.accent;
+
+  const badge = document.getElementById('custom-contrast-badge');
+  if (badge) {
+    const ratio = getContrastRatio(ct.card, ct.fg);
+    const grade = ratio >= 7 ? 'WCAG AAA ✅' : ratio >= 4.5 ? 'WCAG AA ✅' : '⚠ Low';
+    badge.textContent = t('contrastLabel').replace('{r}', ratio.toFixed(1)).replace('{grade}', grade);
+    badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full border shrink-0 ' + (
+      ratio >= 7
+        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
+        : ratio >= 4.5
+          ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40'
+          : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40'
+    );
+  }
+}
+
 function applyTheme() {
-  const currentId = THEMES.some(t => t.id === state.options.theme) ? state.options.theme : 'light';
+  const isCustom = state.options.theme === 'custom';
+  const currentId = isCustom
+    ? 'custom'
+    : (THEMES.some(th => th.id === state.options.theme) ? state.options.theme : 'light');
   const htmlEl = document.documentElement;
-  THEMES.forEach(t => {
-    if (t.id !== 'light') htmlEl.classList.remove(`theme-${t.id}`);
+  THEMES.forEach(th => {
+    if (th.id !== 'light') htmlEl.classList.remove(`theme-${th.id}`);
   });
-  if (currentId !== 'light') {
+  CUSTOM_CSS_VAR_KEYS.forEach(k => htmlEl.style.removeProperty(k));
+
+  if (currentId === 'custom') {
+    const ct = state.options.customTheme || defaultSavedData.options.customTheme;
+    const fgRgb = hexToRgb(ct.fg);
+    const accRgb = hexToRgb(ct.accent);
+    const cardRgb = hexToRgb(ct.card);
+    htmlEl.style.setProperty('--bg-page', ct.bg);
+    htmlEl.style.setProperty('--bg-surface', ct.card);
+    htmlEl.style.setProperty('--bg-surface-alt', ct.bg);
+    htmlEl.style.setProperty('--bg-drawer', `rgba(${cardRgb.r},${cardRgb.g},${cardRgb.b},0.96)`);
+    htmlEl.style.setProperty('--bg-handle', `rgba(${cardRgb.r},${cardRgb.g},${cardRgb.b},0.92)`);
+    htmlEl.style.setProperty('--border-subtle', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.22)`);
+    htmlEl.style.setProperty('--border-strong', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.45)`);
+    htmlEl.style.setProperty('--text-main', ct.fg);
+    htmlEl.style.setProperty('--text-muted', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.72)`);
+    htmlEl.style.setProperty('--text-done', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.35)`);
+    htmlEl.style.setProperty('--prompt-card-bg', ct.card);
+    htmlEl.style.setProperty('--prompt-word-bg', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.06)`);
+    htmlEl.style.setProperty('--prompt-word-active', `rgba(${accRgb.r},${accRgb.g},${accRgb.b},0.26)`);
+    htmlEl.style.setProperty('--prompt-word-border', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.26)`);
+    htmlEl.style.setProperty('--palm-stroke', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.48)`);
+    htmlEl.style.setProperty('--finger-stroke', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.52)`);
+    htmlEl.style.setProperty('--tip-dot-fill', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.65)`);
+  } else if (currentId !== 'light') {
     htmlEl.classList.add(`theme-${currentId}`);
   }
 
@@ -2051,6 +2156,7 @@ function applyTheme() {
     btn.classList.toggle('border-slate-400/25', !active);
   });
 
+  updateCustomThemeContrastUI();
   syncFingerPrefsUI();
   updateUI();
 }
@@ -2192,7 +2298,7 @@ function syncFingerPrefsUI() {
   });
 
   // 更新迷你鍵盤配色、已自訂標記與自訂數量
-  const palette = ZONE_PALETTES[isDarkTheme() ? 'dark' : 'light'];
+  const palette = getActiveKeyboardPalette();
   const customCodes = Object.keys(state.options.fingerOverrides || {});
   const countEl = document.getElementById('mini-kb-custom-count');
   if (countEl) {
@@ -3241,6 +3347,34 @@ function init() {
   bindToggle('opt-gamification', 'gamification', onGamifyToggle);
 
   // 15 秒 F/J 新手盲打引導彈窗
+  const bindCustomColor = (id, key) => {
+    document.getElementById(id)?.addEventListener('input', (e) => {
+      if (!state.options.customTheme) state.options.customTheme = { ...defaultSavedData.options.customTheme };
+      state.options.customTheme[key] = e.target.value;
+      state.options.theme = 'custom';
+      persistData();
+      applyTheme();
+    });
+  };
+  bindCustomColor('custom-color-bg', 'bg');
+  bindCustomColor('custom-color-card', 'card');
+  bindCustomColor('custom-color-fg', 'fg');
+  bindCustomColor('custom-color-accent', 'accent');
+
+  document.getElementById('btn-apply-custom-theme')?.addEventListener('click', (e) => {
+    state.options.theme = 'custom';
+    persistData();
+    applyTheme();
+    e.target.blur();
+  });
+  document.getElementById('btn-reset-custom-theme')?.addEventListener('click', (e) => {
+    state.options.customTheme = { ...defaultSavedData.options.customTheme };
+    state.options.theme = 'light';
+    persistData();
+    applyTheme();
+    e.target.blur();
+  });
+
   const onboardingModal = document.getElementById('onboarding-modal');
   document.getElementById('btn-skip-onboarding')?.addEventListener('click', () => closeOnboarding(true));
   document.getElementById('btn-replay-onboarding')?.addEventListener('click', (e) => {

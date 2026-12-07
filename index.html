@@ -179,6 +179,106 @@ html.theme-warmdark {
   --tip-dot-fill: rgba(181, 163, 150, 0.55);
 }
 
+/* ♿ 高對比黑黃 (WCAG AAA 弱視／畏光友善) */
+html.theme-hc_dark {
+  --bg-page: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-surface-alt: #141414;
+  --bg-drawer: rgba(0, 0, 0, 0.98);
+  --bg-handle: rgba(18, 18, 18, 0.96);
+  --border-subtle: rgba(255, 234, 0, 0.45);
+  --border-strong: rgba(255, 234, 0, 0.85);
+  --text-main: #ffea00;
+  --text-muted: #fff59d;
+  --text-done: #7a7020;
+  --shadow-card: 0 0 0 2px rgba(255, 234, 0, 0.45);
+  --key-shadow: 0 3px 0 rgba(255, 234, 0, 0.5);
+  --prompt-card-bg: #000000;
+  --prompt-word-bg: rgba(255, 234, 0, 0.08);
+  --prompt-word-active: rgba(255, 234, 0, 0.28);
+  --prompt-word-border: rgba(255, 234, 0, 0.65);
+  --palm-fill: rgba(255, 234, 0, 0.08);
+  --palm-stroke: rgba(255, 234, 0, 0.55);
+  --finger-fill: rgba(255, 234, 0, 0.06);
+  --finger-stroke: rgba(255, 234, 0, 0.65);
+  --tip-dot-fill: rgba(255, 234, 0, 0.85);
+}
+
+/* ♿ 高對比白黑 (WCAG AAA 強光／低視能友善) */
+html.theme-hc_light {
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f3f4f6;
+  --bg-drawer: rgba(255, 255, 255, 0.99);
+  --bg-handle: rgba(255, 255, 255, 0.98);
+  --border-subtle: rgba(0, 0, 0, 0.45);
+  --border-strong: rgba(0, 0, 0, 0.85);
+  --text-main: #000000;
+  --text-muted: #1f2937;
+  --text-done: #6b7280;
+  --shadow-card: 0 0 0 2px rgba(0, 0, 0, 0.35);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  --prompt-card-bg: #ffffff;
+  --prompt-word-bg: rgba(0, 0, 0, 0.04);
+  --prompt-word-active: rgba(250, 204, 21, 0.42);
+  --prompt-word-border: rgba(0, 0, 0, 0.55);
+  --palm-fill: rgba(0, 0, 0, 0.08);
+  --palm-stroke: rgba(0, 0, 0, 0.55);
+  --finger-fill: rgba(255, 255, 255, 0.35);
+  --finger-stroke: rgba(0, 0, 0, 0.60);
+  --tip-dot-fill: rgba(0, 0, 0, 0.75);
+}
+
+/* 🟡 柔光黑琥珀 (低藍光／畏光護眼) */
+html.theme-amber_dark {
+  --bg-page: #12100c;
+  --bg-surface: #1b1711;
+  --bg-surface-alt: #241e16;
+  --bg-drawer: rgba(18, 16, 12, 0.96);
+  --bg-handle: rgba(27, 23, 17, 0.92);
+  --border-subtle: rgba(255, 209, 102, 0.22);
+  --border-strong: rgba(255, 209, 102, 0.42);
+  --text-main: #ffd166;
+  --text-muted: #d4a84f;
+  --text-done: #6b562c;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.42);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.52);
+  --prompt-card-bg: #1e1913;
+  --prompt-word-bg: rgba(255, 209, 102, 0.06);
+  --prompt-word-active: rgba(255, 209, 102, 0.22);
+  --prompt-word-border: rgba(255, 209, 102, 0.28);
+  --palm-fill: rgba(255, 209, 102, 0.10);
+  --palm-stroke: rgba(255, 209, 102, 0.45);
+  --finger-fill: rgba(255, 209, 102, 0.06);
+  --finger-stroke: rgba(255, 209, 102, 0.50);
+  --tip-dot-fill: rgba(255, 209, 102, 0.65);
+}
+
+/* 👁️ 色覺友善 (Okabe-Ito 科學無障礙配色) */
+html.theme-colorblind {
+  --bg-page: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #eef2f6;
+  --bg-drawer: rgba(255, 255, 255, 0.96);
+  --bg-handle: rgba(255, 255, 255, 0.92);
+  --border-subtle: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.28);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-done: #94a3b8;
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.07);
+  --key-shadow: 0 3px 0 rgba(15, 23, 42, 0.18);
+  --prompt-card-bg: #ffffff;
+  --prompt-word-bg: rgba(0, 114, 178, 0.05);
+  --prompt-word-active: rgba(240, 228, 66, 0.35);
+  --prompt-word-border: rgba(0, 114, 178, 0.22);
+  --palm-fill: rgba(15, 23, 42, 0.10);
+  --palm-stroke: rgba(15, 23, 42, 0.48);
+  --finger-fill: rgba(255, 255, 255, 0.30);
+  --finger-stroke: rgba(15, 23, 42, 0.52);
+  --tip-dot-fill: rgba(15, 23, 42, 0.65);
+}
+
 /* 讓深色主題下的下拉選單選項維持高對比可讀 */
 select option {
   background-color: var(--bg-surface);
@@ -422,6 +522,11 @@ body.projector-mode .word-zhuyin-sub {
             <option value="dark" data-i18n="theme_dark">☾ 靜謐深藍</option>
             <option value="forest" data-i18n="theme_forest">🌲 深夜松林</option>
             <option value="warmdark" data-i18n="theme_warmdark">☕ 暖夜咖啡</option>
+            <option value="hc_dark" data-i18n="theme_hc_dark">♿ 高對比黑黃</option>
+            <option value="hc_light" data-i18n="theme_hc_light">♿ 高對比白黑</option>
+            <option value="amber_dark" data-i18n="theme_amber_dark">🟡 柔光黑琥珀</option>
+            <option value="colorblind" data-i18n="theme_colorblind">👁️ 色覺友善</option>
+            <option value="custom" data-i18n="theme_custom">🎨 自訂個人配色</option>
           </select>
           <button id="btn-fullscreen" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">
             ⛶ 全螢幕
@@ -751,6 +856,41 @@ body.projector-mode .word-zhuyin-sub {
             <div data-i18n="optThemeDesc" class="text-xs opacity-65">挑選長時間練習最舒服的色彩風格，將自動記在目前登入帳號中。</div>
           </div>
           <div id="theme-swatches-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+
+          <!-- 🎨 自訂個人配色調色盤（無障礙／低視能友善，即時 WCAG 對比度檢測） -->
+          <div class="rounded-xl p-3.5 border border-slate-400/25 flex flex-col gap-3 mt-1" style="background:var(--bg-surface-alt);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div data-i18n="optCustomThemeTitle" class="text-xs font-bold">🎨 自訂個人配色（專為視力需求與個人偏好設計）</div>
+                <div data-i18n="optCustomThemeDesc" class="text-[11px] opacity-65">調整任一顏色立即套用並自動儲存，系統會即時計算 WCAG 閱讀對比度。</div>
+              </div>
+              <span id="custom-contrast-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-slate-400/30 shrink-0"></span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
+                <span data-i18n="optColorBg" class="font-medium">背景色</span>
+                <input type="color" id="custom-color-bg" value="#0f172a" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+              </label>
+              <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
+                <span data-i18n="optColorCard" class="font-medium">卡片底色</span>
+                <input type="color" id="custom-color-card" value="#162033" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+              </label>
+              <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
+                <span data-i18n="optColorFg" class="font-medium">文字色</span>
+                <input type="color" id="custom-color-fg" value="#ffea00" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+              </label>
+              <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
+                <span data-i18n="optColorAccent" class="font-medium">高亮色</span>
+                <input type="color" id="custom-color-accent" value="#facc15" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" id="btn-apply-custom-theme" data-i18n="optCustomApply" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">套用自訂配色</button>
+                <button type="button" id="btn-reset-custom-theme" data-i18n="optCustomReset" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">恢復預設</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-4">
@@ -1126,8 +1266,23 @@ const I18N = {
     theme_dark: '☾ 靜謐深藍',
     theme_forest: '🌲 深夜松林',
     theme_warmdark: '☕ 暖夜咖啡',
+    theme_hc_dark: '♿ 高對比黑黃',
+    theme_hc_light: '♿ 高對比白黑',
+    theme_amber_dark: '🟡 柔光黑琥珀',
+    theme_colorblind: '👁️ 色覺友善',
+    theme_custom: '🎨 自訂個人配色',
     themeSubLight: '柔和淺色',
     themeSubDark: '深色護眼',
+    themeSubAccess: '無障礙高對比',
+    optCustomThemeTitle: '🎨 自訂個人配色（專為視力需求與個人偏好設計）',
+    optCustomThemeDesc: '調整任一顏色立即套用並自動儲存，系統會即時計算 WCAG 閱讀對比度。',
+    optColorBg: '背景色',
+    optColorCard: '卡片底色',
+    optColorFg: '文字色',
+    optColorAccent: '高亮色',
+    optCustomApply: '套用自訂配色',
+    optCustomReset: '恢復預設',
+    contrastLabel: '對比度 {r}:1 · {grade}',
 
     // 詞庫名稱
     zhDeck_tbcl_3000: '📚 國中常用高頻 3,000 詞 (TBCL Lv.1-5)',
@@ -1392,8 +1547,23 @@ const I18N = {
     theme_dark: '☾ Midnight Slate',
     theme_forest: '🌲 Deep Forest',
     theme_warmdark: '☕ Warm Espresso',
+    theme_hc_dark: '♿ High Contrast Dark',
+    theme_hc_light: '♿ High Contrast Light',
+    theme_amber_dark: '🟡 Low-Glare Amber',
+    theme_colorblind: '👁️ Colorblind-Safe',
+    theme_custom: '🎨 Custom Palette',
     themeSubLight: 'Soft Light',
     themeSubDark: 'Eye-Care Dark',
+    themeSubAccess: 'Accessible / High Contrast',
+    optCustomThemeTitle: '🎨 Custom Color Palette (For Visual Accessibility & Preference)',
+    optCustomThemeDesc: 'Pick any color to apply immediately with real-time WCAG readability contrast check.',
+    optColorBg: 'Background',
+    optColorCard: 'Card',
+    optColorFg: 'Text',
+    optColorAccent: 'Highlight',
+    optCustomApply: 'Apply Custom',
+    optCustomReset: 'Reset',
+    contrastLabel: 'Contrast {r}:1 · {grade}',
 
     // Deck names
     zhDeck_tbcl_3000: '📚 Core 3,000 Words (TBCL Lv.1-5)',
@@ -1662,8 +1832,23 @@ const I18N = {
     theme_dark: '☾ 静かなダークブルー',
     theme_forest: '🌲 深夜の森',
     theme_warmdark: '☕ ウォームカフェ',
+    theme_hc_dark: '♿ ハイコントラスト黒黄',
+    theme_hc_light: '♿ ハイコントラスト白黒',
+    theme_amber_dark: '🟡 低眩光アンバー',
+    theme_colorblind: '👁️ 色覚バリアフリー',
+    theme_custom: '🎨 カスタム配色',
     themeSubLight: 'ライト',
     themeSubDark: 'ダーク',
+    themeSubAccess: 'バリアフリー',
+    optCustomThemeTitle: '🎨 カスタム配色（視覚特性や好みに合わせて自由調整）',
+    optCustomThemeDesc: '色を選ぶと即座に反映され、WCAG コントラスト比をリアルタイム表示します。',
+    optColorBg: '背景色',
+    optColorCard: 'カード色',
+    optColorFg: '文字色',
+    optColorAccent: '強調色',
+    optCustomApply: 'カスタム適用',
+    optCustomReset: '初期値に戻す',
+    contrastLabel: 'コントラスト {r}:1 · {grade}',
 
     zhDeck_tbcl_3000: '📚 台湾華語 常用3,000語 (TBCL)',
     zhDeck_tbcl_basic: '🌱 台湾華語 基礎語彙',
@@ -1925,8 +2110,23 @@ const I18N = {
     theme_dark: '☾ 차분한 다크블루',
     theme_forest: '🌲 깊은 숲 다크',
     theme_warmdark: '☕ 따뜻한 카페 다크',
+    theme_hc_dark: '♿ 고대비 검정·노랑',
+    theme_hc_light: '♿ 고대비 흰색·검정',
+    theme_amber_dark: '🟡 저눈부심 앰버',
+    theme_colorblind: '👁️ 색각 친화 모드',
+    theme_custom: '🎨 사용자 맞춤 배색',
     themeSubLight: '라이트',
     themeSubDark: '다크',
+    themeSubAccess: '접근성 고대비',
+    optCustomThemeTitle: '🎨 사용자 맞춤 배색 (시각적 편의를 위한 자유 조절)',
+    optCustomThemeDesc: '색상을 변경하면 즉시 적용되며 WCAG 가독성 대비율을 실시간으로 확인합니다.',
+    optColorBg: '배경색',
+    optColorCard: '카드색',
+    optColorFg: '글자색',
+    optColorAccent: '강조색',
+    optCustomApply: '맞춤 배색 적용',
+    optCustomReset: '기본값',
+    contrastLabel: '대비율 {r}:1 · {grade}',
 
     zhDeck_tbcl_3000: '📚 대만 중국어 상용 3,000어',
     zhDeck_tbcl_basic: '🌱 대만 중국어 기초 어휘',
@@ -2188,8 +2388,23 @@ const I18N = {
     theme_dark: '☾ Azul noche',
     theme_forest: '🌲 Bosque nocturno',
     theme_warmdark: '☕ Café cálido',
+    theme_hc_dark: '♿ Alto contraste oscuro',
+    theme_hc_light: '♿ Alto contraste claro',
+    theme_amber_dark: '🟡 Ámbar bajo brillo',
+    theme_colorblind: '👁️ Apto daltonismo',
+    theme_custom: '🎨 Paleta personalizada',
     themeSubLight: 'Claro',
     themeSubDark: 'Oscuro',
+    themeSubAccess: 'Accesibilidad',
+    optCustomThemeTitle: '🎨 Paleta personalizada (Accesibilidad visual y gusto personal)',
+    optCustomThemeDesc: 'Ajusta cualquier color para aplicarlo al instante con verificación de contraste WCAG.',
+    optColorBg: 'Fondo',
+    optColorCard: 'Tarjeta',
+    optColorFg: 'Texto',
+    optColorAccent: 'Resaltado',
+    optCustomApply: 'Aplicar paleta',
+    optCustomReset: 'Restablecer',
+    contrastLabel: 'Contraste {r}:1 · {grade}',
 
     zhDeck_tbcl_3000: '📚 Chino Taiwán 3.000 palabras',
     zhDeck_tbcl_basic: '🌱 Chino básico',
@@ -2500,6 +2715,49 @@ const ZONE_PALETTES = {
     lthumb: { bg: '#263244', border: 'rgba(100, 116, 139, 0.45)', text: '#cbd5e1' },
     rthumb: { bg: '#263244', border: 'rgba(100, 116, 139, 0.45)', text: '#cbd5e1' },
     locked: { bg: '#1e293b', border: 'rgba(71, 85, 105, 0.45)',  text: '#475569' }
+  },
+  hc_dark: {
+    lp:    { bg: '#111111', border: '#ffea00', text: '#ffffff' },
+    lr:    { bg: '#111111', border: '#38bdf8', text: '#ffffff' },
+    lm:    { bg: '#111111', border: '#4ade80', text: '#ffffff' },
+    li:    { bg: '#1a1a00', border: '#ffea00', text: '#ffea00' },
+    ri:    { bg: '#1f0a14', border: '#ff79c6', text: '#ffffff' },
+    rm:    { bg: '#111111', border: '#4ade80', text: '#ffffff' },
+    rr:    { bg: '#111111', border: '#38bdf8', text: '#ffffff' },
+    rp:    { bg: '#111111', border: '#c084fc', text: '#ffffff' },
+    thumb:  { bg: '#1a1a1a', border: '#ffea00', text: '#ffea00' },
+    lthumb: { bg: '#1a1a1a', border: '#ffea00', text: '#ffea00' },
+    rthumb: { bg: '#1a1a1a', border: '#ffea00', text: '#ffea00' },
+    locked: { bg: '#080808', border: '#444444', text: '#666666' }
+  },
+  hc_light: {
+    lp:    { bg: '#ffffff', border: '#000000', text: '#000000' },
+    lr:    { bg: '#f1f5f9', border: '#000000', text: '#000000' },
+    lm:    { bg: '#ffffff', border: '#000000', text: '#000000' },
+    li:    { bg: '#fef08a', border: '#000000', text: '#000000' },
+    ri:    { bg: '#dbeafe', border: '#000000', text: '#000000' },
+    rm:    { bg: '#ffffff', border: '#000000', text: '#000000' },
+    rr:    { bg: '#f1f5f9', border: '#000000', text: '#000000' },
+    rp:    { bg: '#ffffff', border: '#000000', text: '#000000' },
+    thumb:  { bg: '#e5e7eb', border: '#000000', text: '#000000' },
+    lthumb: { bg: '#e5e7eb', border: '#000000', text: '#000000' },
+    rthumb: { bg: '#e5e7eb', border: '#000000', text: '#000000' },
+    locked: { bg: '#f3f4f6', border: '#9ca3af', text: '#6b7280' }
+  },
+  colorblind: {
+    // Okabe-Ito colorblind-safe palette (distinguishable for protanopia, deuteranopia & tritanopia)
+    lp:    { bg: '#fef3c7', border: '#e69f00', text: '#0f172a' },
+    lr:    { bg: '#dbeafe', border: '#56b4e9', text: '#0f172a' },
+    lm:    { bg: '#e0e7ff', border: '#0072b2', text: '#0f172a' },
+    li:    { bg: '#fef9c3', border: '#d97706', text: '#0f172a' },
+    ri:    { bg: '#fce7f3', border: '#cc79a7', text: '#0f172a' },
+    rm:    { bg: '#e0e7ff', border: '#0072b2', text: '#0f172a' },
+    rr:    { bg: '#dbeafe', border: '#56b4e9', text: '#0f172a' },
+    rp:    { bg: '#ffedd5', border: '#d55e00', text: '#0f172a' },
+    thumb:  { bg: '#e2e8f0', border: '#475569', text: '#0f172a' },
+    lthumb: { bg: '#e2e8f0', border: '#475569', text: '#0f172a' },
+    rthumb: { bg: '#e2e8f0', border: '#475569', text: '#0f172a' },
+    locked: { bg: '#cbd5e1', border: '#94a3b8', text: '#64748b' }
   }
 };
 
@@ -22501,7 +22759,8 @@ const defaultSavedData = {
     projector: false,
     gamification: false, // 預設關閉，可於設定或頂部快捷列開啟
     onboardingDone: false, // 首次進入顯示 15 秒 F/J 盲打新手引導
-    theme: 'light', // 'light' | 'sage' | 'sakura' | 'dark' | 'forest' | 'warmdark'
+    theme: 'light', // 'light' | 'sage' | 'sakura' | 'dark' | 'forest' | 'warmdark' | 'hc_dark' | 'hc_light' | 'amber_dark' | 'colorblind' | 'custom'
+    customTheme: { bg: '#0f172a', card: '#162033', fg: '#ffea00', accent: '#facc15' },
     fingerOverrides: {} // { KeyC: 'li', Digit6: 'li', ... }
   }
 };
@@ -22541,6 +22800,10 @@ function normalizeUserData(parsed) {
     options: {
       ...defaultSavedData.options,
       ...(parsed.options || {}),
+      customTheme: {
+        ...defaultSavedData.options.customTheme,
+        ...((parsed.options && parsed.options.customTheme) || {})
+      },
       fingerOverrides: {
         ...((parsed.options && parsed.options.fingerOverrides) || {})
       }
@@ -23412,9 +23675,17 @@ function renderPrompt() {
   }
 }
 
+function getActiveKeyboardPalette() {
+  const th = state.options.theme;
+  if (th === 'hc_dark' && ZONE_PALETTES.hc_dark) return ZONE_PALETTES.hc_dark;
+  if (th === 'hc_light' && ZONE_PALETTES.hc_light) return ZONE_PALETTES.hc_light;
+  if (th === 'colorblind' && ZONE_PALETTES.colorblind) return ZONE_PALETTES.colorblind;
+  return ZONE_PALETTES[isDarkTheme() ? 'dark' : 'light'];
+}
+
 function updateKeyboardVisuals() {
   const layout = getActiveLayout();
-  const palette = ZONE_PALETTES[isDarkTheme() ? 'dark' : 'light'];
+  const palette = getActiveKeyboardPalette();
 
   const unlockedSet = new Set(
     (state.tab === 'words' || state.options.unlockAll)
@@ -24144,17 +24415,48 @@ function scheduleDrawerClose() {
 }
 
 const THEMES = [
-  { id: 'light',    name: '柔和米白',   icon: '☀', isDark: false, bg: '#f5f4ef', card: '#ffffff', fg: '#1e293b' },
-  { id: 'sage',     name: '護眼豆沙綠', icon: '🌿', isDark: false, bg: '#e9f1eb', card: '#f7fbf8', fg: '#1d3328' },
-  { id: 'sakura',   name: '柔霧櫻粉',   icon: '🌸', isDark: false, bg: '#faf1f4', card: '#fffcfd', fg: '#35212b' },
-  { id: 'dark',     name: '靜謐深藍',   icon: '☾', isDark: true,  bg: '#0f172a', card: '#162033', fg: '#e2e8f0' },
-  { id: 'forest',   name: '深夜松林',   icon: '🌲', isDark: true,  bg: '#0d1915', card: '#142620', fg: '#dceee5' },
-  { id: 'warmdark', name: '暖夜咖啡',   icon: '☕', isDark: true,  bg: '#1a1614', card: '#251f1c', fg: '#efe6de' }
+  { id: 'light',      name: '柔和米白',     icon: '☀',  isDark: false, access: false, bg: '#f5f4ef', card: '#ffffff', fg: '#1e293b' },
+  { id: 'sage',       name: '護眼豆沙綠',   icon: '🌿', isDark: false, access: false, bg: '#e9f1eb', card: '#f7fbf8', fg: '#1d3328' },
+  { id: 'sakura',     name: '柔霧櫻粉',     icon: '🌸', isDark: false, access: false, bg: '#faf1f4', card: '#fffcfd', fg: '#35212b' },
+  { id: 'dark',       name: '靜謐深藍',     icon: '☾',  isDark: true,  access: false, bg: '#0f172a', card: '#162033', fg: '#e2e8f0' },
+  { id: 'forest',     name: '深夜松林',     icon: '🌲', isDark: true,  access: false, bg: '#0d1915', card: '#142620', fg: '#dceee5' },
+  { id: 'warmdark',   name: '暖夜咖啡',     icon: '☕', isDark: true,  access: false, bg: '#1a1614', card: '#251f1c', fg: '#efe6de' },
+  { id: 'hc_dark',    name: '高對比黑黃',   icon: '♿', isDark: true,  access: true,  bg: '#000000', card: '#0a0a0a', fg: '#ffea00' },
+  { id: 'hc_light',   name: '高對比白黑',   icon: '♿', isDark: false, access: true,  bg: '#ffffff', card: '#ffffff', fg: '#000000' },
+  { id: 'amber_dark', name: '柔光黑琥珀',   icon: '🟡', isDark: true,  access: true,  bg: '#12100c', card: '#1b1711', fg: '#ffd166' },
+  { id: 'colorblind', name: '色覺友善',     icon: '👁️', isDark: false, access: true,  bg: '#f4f6f9', card: '#ffffff', fg: '#0f172a' }
 ];
 
+function hexToRgb(hex) {
+  const m = String(hex || '#000000').replace('#', '').match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (!m) return { r: 0, g: 0, b: 0 };
+  return { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16) };
+}
+
+function getRelativeLuminance(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const conv = (v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * conv(r) + 0.7152 * conv(g) + 0.0722 * conv(b);
+}
+
+function getContrastRatio(hex1, hex2) {
+  const l1 = getRelativeLuminance(hex1);
+  const l2 = getRelativeLuminance(hex2);
+  const hi = Math.max(l1, l2);
+  const lo = Math.min(l1, l2);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 function isDarkTheme() {
-  const t = THEMES.find(item => item.id === state.options.theme);
-  return t ? t.isDark : false;
+  if (state.options.theme === 'custom') {
+    const ct = state.options.customTheme || defaultSavedData.options.customTheme;
+    return getRelativeLuminance(ct.card || ct.bg) < 0.35;
+  }
+  const th = THEMES.find(item => item.id === state.options.theme);
+  return th ? th.isDark : false;
 }
 
 function buildThemeSwatchesUI() {
@@ -24163,6 +24465,7 @@ function buildThemeSwatchesUI() {
 
   grid.innerHTML = THEMES.map(th => {
     const label = t(`theme_${th.id}`).replace(/^[^\s]+\s+/, '');
+    const sub = th.access ? t('themeSubAccess') : (th.isDark ? t('themeSubDark') : t('themeSubLight'));
     return `
     <button type="button" data-theme-id="${th.id}"
             class="theme-swatch-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition cursor-pointer">
@@ -24170,7 +24473,7 @@ function buildThemeSwatchesUI() {
             style="background:${th.bg}; color:${th.fg};">${th.icon}</span>
       <div class="min-w-0">
         <div class="text-xs font-bold truncate">${label}</div>
-        <div class="text-[10px] opacity-65">${th.isDark ? t('themeSubDark') : t('themeSubLight')}</div>
+        <div class="text-[10px] opacity-65 truncate">${sub}</div>
       </div>
     </button>
   `;
@@ -24186,13 +24489,73 @@ function buildThemeSwatchesUI() {
   });
 }
 
+const CUSTOM_CSS_VAR_KEYS = [
+  '--bg-page', '--bg-surface', '--bg-surface-alt', '--bg-drawer', '--bg-handle',
+  '--border-subtle', '--border-strong', '--text-main', '--text-muted', '--text-done',
+  '--prompt-card-bg', '--prompt-word-bg', '--prompt-word-active', '--prompt-word-border',
+  '--palm-stroke', '--finger-stroke', '--tip-dot-fill'
+];
+
+function updateCustomThemeContrastUI() {
+  const ct = state.options.customTheme || defaultSavedData.options.customTheme;
+  const bgIn = document.getElementById('custom-color-bg');
+  const cardIn = document.getElementById('custom-color-card');
+  const fgIn = document.getElementById('custom-color-fg');
+  const accIn = document.getElementById('custom-color-accent');
+  if (bgIn) bgIn.value = ct.bg;
+  if (cardIn) cardIn.value = ct.card;
+  if (fgIn) fgIn.value = ct.fg;
+  if (accIn) accIn.value = ct.accent;
+
+  const badge = document.getElementById('custom-contrast-badge');
+  if (badge) {
+    const ratio = getContrastRatio(ct.card, ct.fg);
+    const grade = ratio >= 7 ? 'WCAG AAA ✅' : ratio >= 4.5 ? 'WCAG AA ✅' : '⚠ Low';
+    badge.textContent = t('contrastLabel').replace('{r}', ratio.toFixed(1)).replace('{grade}', grade);
+    badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full border shrink-0 ' + (
+      ratio >= 7
+        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
+        : ratio >= 4.5
+          ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40'
+          : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40'
+    );
+  }
+}
+
 function applyTheme() {
-  const currentId = THEMES.some(t => t.id === state.options.theme) ? state.options.theme : 'light';
+  const isCustom = state.options.theme === 'custom';
+  const currentId = isCustom
+    ? 'custom'
+    : (THEMES.some(th => th.id === state.options.theme) ? state.options.theme : 'light');
   const htmlEl = document.documentElement;
-  THEMES.forEach(t => {
-    if (t.id !== 'light') htmlEl.classList.remove(`theme-${t.id}`);
+  THEMES.forEach(th => {
+    if (th.id !== 'light') htmlEl.classList.remove(`theme-${th.id}`);
   });
-  if (currentId !== 'light') {
+  CUSTOM_CSS_VAR_KEYS.forEach(k => htmlEl.style.removeProperty(k));
+
+  if (currentId === 'custom') {
+    const ct = state.options.customTheme || defaultSavedData.options.customTheme;
+    const fgRgb = hexToRgb(ct.fg);
+    const accRgb = hexToRgb(ct.accent);
+    const cardRgb = hexToRgb(ct.card);
+    htmlEl.style.setProperty('--bg-page', ct.bg);
+    htmlEl.style.setProperty('--bg-surface', ct.card);
+    htmlEl.style.setProperty('--bg-surface-alt', ct.bg);
+    htmlEl.style.setProperty('--bg-drawer', `rgba(${cardRgb.r},${cardRgb.g},${cardRgb.b},0.96)`);
+    htmlEl.style.setProperty('--bg-handle', `rgba(${cardRgb.r},${cardRgb.g},${cardRgb.b},0.92)`);
+    htmlEl.style.setProperty('--border-subtle', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.22)`);
+    htmlEl.style.setProperty('--border-strong', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.45)`);
+    htmlEl.style.setProperty('--text-main', ct.fg);
+    htmlEl.style.setProperty('--text-muted', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.72)`);
+    htmlEl.style.setProperty('--text-done', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.35)`);
+    htmlEl.style.setProperty('--prompt-card-bg', ct.card);
+    htmlEl.style.setProperty('--prompt-word-bg', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.06)`);
+    htmlEl.style.setProperty('--prompt-word-active', `rgba(${accRgb.r},${accRgb.g},${accRgb.b},0.26)`);
+    htmlEl.style.setProperty('--prompt-word-border', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.26)`);
+    htmlEl.style.setProperty('--palm-stroke', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.48)`);
+    htmlEl.style.setProperty('--finger-stroke', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.52)`);
+    htmlEl.style.setProperty('--tip-dot-fill', `rgba(${fgRgb.r},${fgRgb.g},${fgRgb.b},0.65)`);
+  } else if (currentId !== 'light') {
     htmlEl.classList.add(`theme-${currentId}`);
   }
 
@@ -24207,6 +24570,7 @@ function applyTheme() {
     btn.classList.toggle('border-slate-400/25', !active);
   });
 
+  updateCustomThemeContrastUI();
   syncFingerPrefsUI();
   updateUI();
 }
@@ -24348,7 +24712,7 @@ function syncFingerPrefsUI() {
   });
 
   // 更新迷你鍵盤配色、已自訂標記與自訂數量
-  const palette = ZONE_PALETTES[isDarkTheme() ? 'dark' : 'light'];
+  const palette = getActiveKeyboardPalette();
   const customCodes = Object.keys(state.options.fingerOverrides || {});
   const countEl = document.getElementById('mini-kb-custom-count');
   if (countEl) {
@@ -25397,6 +25761,34 @@ function init() {
   bindToggle('opt-gamification', 'gamification', onGamifyToggle);
 
   // 15 秒 F/J 新手盲打引導彈窗
+  const bindCustomColor = (id, key) => {
+    document.getElementById(id)?.addEventListener('input', (e) => {
+      if (!state.options.customTheme) state.options.customTheme = { ...defaultSavedData.options.customTheme };
+      state.options.customTheme[key] = e.target.value;
+      state.options.theme = 'custom';
+      persistData();
+      applyTheme();
+    });
+  };
+  bindCustomColor('custom-color-bg', 'bg');
+  bindCustomColor('custom-color-card', 'card');
+  bindCustomColor('custom-color-fg', 'fg');
+  bindCustomColor('custom-color-accent', 'accent');
+
+  document.getElementById('btn-apply-custom-theme')?.addEventListener('click', (e) => {
+    state.options.theme = 'custom';
+    persistData();
+    applyTheme();
+    e.target.blur();
+  });
+  document.getElementById('btn-reset-custom-theme')?.addEventListener('click', (e) => {
+    state.options.customTheme = { ...defaultSavedData.options.customTheme };
+    state.options.theme = 'light';
+    persistData();
+    applyTheme();
+    e.target.blur();
+  });
+
   const onboardingModal = document.getElementById('onboarding-modal');
   document.getElementById('btn-skip-onboarding')?.addEventListener('click', () => closeOnboarding(true));
   document.getElementById('btn-replay-onboarding')?.addEventListener('click', (e) => {

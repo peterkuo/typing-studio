@@ -144,6 +144,106 @@ html.theme-warmdark {
   --tip-dot-fill: rgba(181, 163, 150, 0.55);
 }
 
+/* ♿ 高對比黑黃 (WCAG AAA 弱視／畏光友善) */
+html.theme-hc_dark {
+  --bg-page: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-surface-alt: #141414;
+  --bg-drawer: rgba(0, 0, 0, 0.98);
+  --bg-handle: rgba(18, 18, 18, 0.96);
+  --border-subtle: rgba(255, 234, 0, 0.45);
+  --border-strong: rgba(255, 234, 0, 0.85);
+  --text-main: #ffea00;
+  --text-muted: #fff59d;
+  --text-done: #7a7020;
+  --shadow-card: 0 0 0 2px rgba(255, 234, 0, 0.45);
+  --key-shadow: 0 3px 0 rgba(255, 234, 0, 0.5);
+  --prompt-card-bg: #000000;
+  --prompt-word-bg: rgba(255, 234, 0, 0.08);
+  --prompt-word-active: rgba(255, 234, 0, 0.28);
+  --prompt-word-border: rgba(255, 234, 0, 0.65);
+  --palm-fill: rgba(255, 234, 0, 0.08);
+  --palm-stroke: rgba(255, 234, 0, 0.55);
+  --finger-fill: rgba(255, 234, 0, 0.06);
+  --finger-stroke: rgba(255, 234, 0, 0.65);
+  --tip-dot-fill: rgba(255, 234, 0, 0.85);
+}
+
+/* ♿ 高對比白黑 (WCAG AAA 強光／低視能友善) */
+html.theme-hc_light {
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f3f4f6;
+  --bg-drawer: rgba(255, 255, 255, 0.99);
+  --bg-handle: rgba(255, 255, 255, 0.98);
+  --border-subtle: rgba(0, 0, 0, 0.45);
+  --border-strong: rgba(0, 0, 0, 0.85);
+  --text-main: #000000;
+  --text-muted: #1f2937;
+  --text-done: #6b7280;
+  --shadow-card: 0 0 0 2px rgba(0, 0, 0, 0.35);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  --prompt-card-bg: #ffffff;
+  --prompt-word-bg: rgba(0, 0, 0, 0.04);
+  --prompt-word-active: rgba(250, 204, 21, 0.42);
+  --prompt-word-border: rgba(0, 0, 0, 0.55);
+  --palm-fill: rgba(0, 0, 0, 0.08);
+  --palm-stroke: rgba(0, 0, 0, 0.55);
+  --finger-fill: rgba(255, 255, 255, 0.35);
+  --finger-stroke: rgba(0, 0, 0, 0.60);
+  --tip-dot-fill: rgba(0, 0, 0, 0.75);
+}
+
+/* 🟡 柔光黑琥珀 (低藍光／畏光護眼) */
+html.theme-amber_dark {
+  --bg-page: #12100c;
+  --bg-surface: #1b1711;
+  --bg-surface-alt: #241e16;
+  --bg-drawer: rgba(18, 16, 12, 0.96);
+  --bg-handle: rgba(27, 23, 17, 0.92);
+  --border-subtle: rgba(255, 209, 102, 0.22);
+  --border-strong: rgba(255, 209, 102, 0.42);
+  --text-main: #ffd166;
+  --text-muted: #d4a84f;
+  --text-done: #6b562c;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.42);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.52);
+  --prompt-card-bg: #1e1913;
+  --prompt-word-bg: rgba(255, 209, 102, 0.06);
+  --prompt-word-active: rgba(255, 209, 102, 0.22);
+  --prompt-word-border: rgba(255, 209, 102, 0.28);
+  --palm-fill: rgba(255, 209, 102, 0.10);
+  --palm-stroke: rgba(255, 209, 102, 0.45);
+  --finger-fill: rgba(255, 209, 102, 0.06);
+  --finger-stroke: rgba(255, 209, 102, 0.50);
+  --tip-dot-fill: rgba(255, 209, 102, 0.65);
+}
+
+/* 👁️ 色覺友善 (Okabe-Ito 科學無障礙配色) */
+html.theme-colorblind {
+  --bg-page: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #eef2f6;
+  --bg-drawer: rgba(255, 255, 255, 0.96);
+  --bg-handle: rgba(255, 255, 255, 0.92);
+  --border-subtle: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.28);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-done: #94a3b8;
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.07);
+  --key-shadow: 0 3px 0 rgba(15, 23, 42, 0.18);
+  --prompt-card-bg: #ffffff;
+  --prompt-word-bg: rgba(0, 114, 178, 0.05);
+  --prompt-word-active: rgba(240, 228, 66, 0.35);
+  --prompt-word-border: rgba(0, 114, 178, 0.22);
+  --palm-fill: rgba(15, 23, 42, 0.10);
+  --palm-stroke: rgba(15, 23, 42, 0.48);
+  --finger-fill: rgba(255, 255, 255, 0.30);
+  --finger-stroke: rgba(15, 23, 42, 0.52);
+  --tip-dot-fill: rgba(15, 23, 42, 0.65);
+}
+
 /* 讓深色主題下的下拉選單選項維持高對比可讀 */
 select option {
   background-color: var(--bg-surface);

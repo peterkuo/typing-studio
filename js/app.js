@@ -266,6 +266,7 @@ const defaultSavedData = {
   },
   totalKeystrokes: 0,
   weakKeys: {},
+  keyStats: {},
   history: [],
   gamificationData: {
     xp: 0,
@@ -320,6 +321,7 @@ function normalizeUserData(parsed) {
       badges: Array.isArray(gRaw.badges) ? [...gRaw.badges] : []
     },
     weakKeys: { ...(parsed.weakKeys || {}) },
+    keyStats: { ...(parsed.keyStats || {}) },
     history: Array.isArray(parsed.history) ? parsed.history : [],
     options: {
       ...defaultSavedData.options,
@@ -1150,8 +1152,106 @@ function updateUI() {
   updateKeyboardVisuals();
 }
 
+function renderMasteryHeatmap() {
+  const kbEl = document.getElementById('heatmap-keyboard');
+  const masteredEl = document.getElementById('rep-heatmap-mastered');
+  const detailEl = document.getElementById('heatmap-key-detail');
+  if (!kbEl) return;
+
+  const isEnLayout = getActiveLayout() === 'en_qwerty';
+  const stats = saved.keyStats || {};
+  const weaks = saved.weakKeys || {};
+  const offsets = ['pl-0', 'pl-5', 'pl-7', 'pl-10', 'justify-center'];
+
+  let masteredCount = 0;
+  kbEl.innerHTML = '';
+
+  const formatKeyLabel = (k) => {
+    if (k.wide) return 'SPACE';
+    if (isEnLayout) return k.en;
+    return state.options.enLegends ? `${k.zh} (${k.en})` : k.zh;
+  };
+
+  const showDetail = (k, hits, errs, acc) => {
+    if (!detailEl) return;
+    const lbl = formatKeyLabel(k);
+    if (acc === null) {
+      detailEl.textContent = t('repHeatDetailNone').replace('{key}', lbl);
+    } else {
+      detailEl.textContent = t('repHeatDetail')
+        .replace('{key}', lbl)
+        .replace('{acc}', String(acc))
+        .replace('{hits}', String(hits))
+        .replace('{errs}', String(errs));
+    }
+  };
+
+  KEY_ROWS.forEach((row, rIdx) => {
+    const rEl = document.createElement('div');
+    rEl.className = `flex items-center gap-1.5 ${offsets[rIdx]}`;
+
+    row.forEach(k => {
+      const ks = stats[k.code] || {};
+      const hits = Number(ks.hits) || 0;
+      const errs = Math.max(Number(ks.errs) || 0, Number(weaks[k.code]) || 0);
+      const total = hits + errs;
+      const acc = total > 0 ? Math.round((hits / total) * 100) : null;
+
+      let toneCls = 'bg-slate-400/10 border-slate-400/25 opacity-60';
+      if (acc !== null) {
+        if (acc >= 95 && hits >= 5) {
+          masteredCount++;
+          toneCls = 'bg-emerald-500/25 border-emerald-500/60 text-emerald-700 dark:text-emerald-300';
+        } else if (acc >= 85) {
+          toneCls = 'bg-amber-400/25 border-amber-500/60 text-amber-700 dark:text-amber-300';
+        } else {
+          toneCls = 'bg-rose-500/25 border-rose-500/65 text-rose-700 dark:text-rose-300';
+        }
+      }
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = (k.wide
+        ? 'h-9 w-52 rounded-lg border text-xs font-bold flex items-center justify-center gap-2 transition hover:scale-105 cursor-pointer select-none '
+        : 'h-11 w-11 rounded-lg border flex flex-col items-center justify-center leading-tight transition hover:scale-105 cursor-pointer select-none ')
+        + toneCls;
+
+      const accBadge = acc !== null
+        ? `<span class="text-[9px] font-mono font-bold opacity-85">${acc}%</span>`
+        : `<span class="text-[9px] opacity-40">—</span>`;
+
+      if (k.wide) {
+        btn.innerHTML = `<span>SPACE</span>${acc !== null ? `<span class="text-[10px] font-mono opacity-85">${acc}%</span>` : ''}`;
+      } else if (isEnLayout) {
+        btn.innerHTML = `<span class="text-xs font-black">${k.en}</span>${accBadge}`;
+      } else {
+        btn.innerHTML = `<span class="text-xs font-bold">${k.zh}</span>${accBadge}`;
+      }
+
+      const lbl = formatKeyLabel(k);
+      btn.title = acc !== null
+        ? `${lbl}: ${acc}% (${hits}/${total})`
+        : `${lbl}: —`;
+
+      btn.addEventListener('mouseenter', () => showDetail(k, hits, errs, acc));
+      btn.addEventListener('click', () => showDetail(k, hits, errs, acc));
+      rEl.appendChild(btn);
+    });
+
+    kbEl.appendChild(rEl);
+  });
+
+  if (masteredEl) {
+    masteredEl.textContent = t('repHeatMastered').replace('{n}', String(masteredCount));
+  }
+  if (detailEl) {
+    detailEl.textContent = t('repHeatHint');
+  }
+}
+
 function renderReports() {
   document.getElementById('rep-total-keys').textContent = saved.totalKeystrokes.toLocaleString();
+  renderMasteryHeatmap();
 
   // 遊戲化等級與徽章卡片（僅在開啟遊戲化激勵時顯示）
   const gCard = document.getElementById('reports-gamification-card');
@@ -1402,6 +1502,9 @@ function handleKeyDown(e) {
     playTone(true, false, e.code, completedWord);
     state.typedCount++;
     saved.totalKeystrokes++;
+    if (!saved.keyStats) saved.keyStats = {};
+    if (!saved.keyStats[target.code]) saved.keyStats[target.code] = { hits: 0, errs: 0 };
+    saved.keyStats[target.code].hits += 1;
     state.cursor++;
 
     // 遊戲化數據累積（連擊、XP、打卡）
@@ -1434,6 +1537,9 @@ function handleKeyDown(e) {
     state.errorCount++;
     state.combo = 0;
     saved.weakKeys[target.code] = (saved.weakKeys[target.code] || 0) + 1;
+    if (!saved.keyStats) saved.keyStats = {};
+    if (!saved.keyStats[target.code]) saved.keyStats[target.code] = { hits: 0, errs: 0 };
+    saved.keyStats[target.code].errs += 1;
 
     if (pressedEl) {
       pressedEl.classList.add('wrong-flash');

@@ -424,7 +424,6 @@ const ZH_DECKS_RAW = {
 通常,414,ㄊㄨㄥ |ㄔㄤˊ,regular
 由於,414,ㄧㄡˊ|ㄩˊ,due to
 竟然,413,ㄐㄧㄥˋ|ㄖㄢˊ,unexpectedly
-政治,412,ㄓㄥˋ|ㄓˋ,politics
 擔心,410,ㄉㄢ |ㄒㄧㄣ ,to worry about
 科學,410,ㄎㄜ |ㄒㄩㄝˊ,science
 環保,409,ㄏㄨㄢˊ|ㄅㄠˇ,environmental protection
@@ -534,7 +533,6 @@ const ZH_DECKS_RAW = {
 表現,321,ㄅㄧㄠˇ|ㄒㄧㄢˋ,to show
 訓練,319,ㄒㄩㄣˋ|ㄌㄧㄢˋ,to train
 空氣,318,ㄎㄨㄥ |ㄑㄧˋ,air
-戰爭,318,ㄓㄢˋ|ㄓㄥ ,war
 幸福,318,ㄒㄧㄥˋ|ㄈㄨˊ,happiness
 觀念,317,ㄍㄨㄢ |ㄋㄧㄢˋ,notion
 智慧,317,ㄓˋ|ㄏㄨㄟˋ,wisdom
@@ -846,7 +844,6 @@ const ZH_DECKS_RAW = {
 弟弟,184,ㄉㄧˋ|ㄉㄧ˙,younger brother
 檢查,184,ㄐㄧㄢˇ|ㄔㄚˊ,inspection
 反對,184,ㄈㄢˇ|ㄉㄨㄟˋ,to oppose
-武器,184,ㄨˇ|ㄑㄧˋ,weapon
 春天,183,ㄔㄨㄣ |ㄊㄧㄢ ,spring
 客人,183,ㄎㄜˋ|ㄖㄣˊ,customer
 獨立,183,ㄉㄨˊ|ㄌㄧˋ,independent
@@ -1337,7 +1334,6 @@ const ZH_DECKS_RAW = {
 之所以,104,ㄓ |ㄙㄨㄛˇ|ㄧˇ,the reason why N P
 設備,103,ㄕㄜˋ|ㄅㄟˋ,equipment
 移動,103,ㄧˊ|ㄉㄨㄥˋ,to move
-暴力,103,ㄅㄠˋ|ㄌㄧˋ,violence
 居住,103,ㄐㄩ |ㄓㄨˋ,to reside
 克服,103,ㄎㄜˋ|ㄈㄨˊ,overcome
 勢力,103,ㄕˋ|ㄌㄧˋ,power
@@ -1519,7 +1515,6 @@ const ZH_DECKS_RAW = {
 購買,83,ㄍㄡˋ|ㄇㄞˇ,to purchase
 據說,83,ㄐㄩˋ|ㄕㄨㄛ ,it is said that
 平靜,83,ㄆㄧㄥˊ|ㄐㄧㄥˋ,tranquil
-自殺,83,ㄗˋ|ㄕㄚ ,to kill oneself
 重建,83,ㄔㄨㄥˊ|ㄐㄧㄢˋ,to rebuild
 地形,83,ㄉㄧˋ|ㄒㄧㄥˊ,topography
 過世,83,ㄍㄨㄛˋ|ㄕˋ,to die
@@ -1787,7 +1782,6 @@ const ZH_DECKS_RAW = {
 平原,66,ㄆㄧㄥˊ|ㄩㄢˊ,field
 手工,66,ㄕㄡˇ|ㄍㄨㄥ ,handwork
 心臟,66,ㄒㄧㄣ |ㄗㄤˋ,heart
-種族,66,ㄓㄨㄥˇ|ㄗㄨˊ,race
 走廊,66,ㄗㄡˇ|ㄌㄤˊ,corridor
 飯店,65,ㄈㄢˋ|ㄉㄧㄢˋ,hotel
 客廳,65,ㄎㄜˋ|ㄊㄧㄥ ,living room
@@ -1873,7 +1867,6 @@ const ZH_DECKS_RAW = {
 感冒,61,ㄍㄢˇ|ㄇㄠˋ,to catch cold
 開玩笑,61,ㄎㄞ |ㄨㄢˊ|ㄒㄧㄠˋ,to play a joke
 聯絡,61,ㄌㄧㄢˊ|ㄌㄨㄛˋ,to get in touch with
-犯罪,61,ㄈㄢˋ|ㄗㄨㄟˋ,to commit a crime
 反映,61,ㄈㄢˇ|ㄧㄥˋ,to mirror
 干擾,61,ㄍㄢ |ㄖㄠˇ,to disturb
 繼承,61,ㄐㄧˋ|ㄔㄥˊ,to inherit
@@ -2214,7 +2207,6 @@ const ZH_DECKS_RAW = {
 絕望,47,ㄐㄩㄝˊ|ㄨㄤˋ,to despair
 客觀,47,ㄎㄜˋ|ㄍㄨㄢ ,objective
 流傳,47,ㄌㄧㄡˊ|ㄔㄨㄢˊ,to spread
-屁股,47,ㄆㄧˋ|ㄍㄨ˙,buttocks
 捨不得,47,ㄕㄜˇ|ㄅㄨˋ|ㄉㄜ˙,to hate to do sth
 物體,47,ㄨˋ|ㄊㄧˇ,object
 向來,47,ㄒㄧㄤˋ|ㄌㄞˊ,always
@@ -2421,7 +2413,6 @@ const ZH_DECKS_RAW = {
 重心,41,ㄓㄨㄥˋ|ㄒㄧㄣ ,center of gravity
 上午,40,ㄕㄤˋ|ㄨˇ,morning
 不得了,40,ㄅㄨˋ|ㄉㄜˊ|ㄌㄧㄠˇ,extremely
-抽菸,40,ㄔㄡ |ㄧㄢ ,to smoke
 商量,40,ㄕㄤ |ㄌㄧㄤˊ,to consult
 煮飯,40,ㄓㄨˇ|ㄈㄢˋ,to cook
 喉嚨,40,ㄏㄡˊ|ㄌㄨㄥˊ,the throat
@@ -2462,7 +2453,6 @@ const ZH_DECKS_RAW = {
 行李,39,ㄒㄧㄥˊ|ㄌㄧˇ,luggage
 蚊子,39,ㄨㄣˊ|ㄗ˙,mosquito
 熱心,39,ㄖㄜˋ|ㄒㄧㄣ ,enthusiastic
-香菸,39,ㄒㄧㄤ |ㄧㄢ ,to wither
 肥胖,39,ㄈㄟˊ|ㄆㄤˋ,fat
 例外,39,ㄌㄧˋ|ㄨㄞˋ,exception
 悲觀,39,ㄅㄟ |ㄍㄨㄢ ,pessimistic
@@ -2620,7 +2610,6 @@ const ZH_DECKS_RAW = {
 搖頭,36,ㄧㄠˊ|ㄊㄡˊ,to shake one's head
 義務,36,ㄧˋ|ㄨˋ,duty
 轉動,36,ㄓㄨㄢˇ|ㄉㄨㄥˋ,to turn sth around
-啤酒,35,ㄆㄧˊ|ㄐㄧㄡˇ,beer
 宿舍,35,ㄙㄨˋ|ㄕㄜˋ,dormitory
 有空,35,ㄧㄡˇ|ㄎㄨㄥˋ,to have free time
 拍照,35,ㄆㄞ |ㄓㄠˋ,to take a photograph
@@ -2656,7 +2645,6 @@ const ZH_DECKS_RAW = {
 馬桶,35,ㄇㄚˇ|ㄊㄨㄥˇ,chamber pot
 面貌,35,ㄇㄧㄢˋ|ㄇㄠˋ,face
 其餘,35,ㄑㄧˊ|ㄩˊ,the rest
-殺害,35,ㄕㄚ |ㄏㄞˋ,to murder
 收拾,35,ㄕㄡ |ㄕˊ,to put in order
 透露,35,ㄊㄡˋ|ㄌㄨˋ,to leak out
 突出,35,ㄊㄨˊ|ㄔㄨ ,prominent
@@ -2689,7 +2677,6 @@ const ZH_DECKS_RAW = {
 描繪,34,ㄇㄧㄠˊ|ㄏㄨㄟˋ,to describe
 名單,34,ㄇㄧㄥˊ|ㄉㄢ ,list of names
 排斥,34,ㄆㄞˊ|ㄔˋ,to reject
-歧視,34,ㄑㄧˊ|ㄕˋ,discrimination
 缺陷,34,ㄑㄩㄝ |ㄒㄧㄢˋ,defect
 忍耐,34,ㄖㄣˇ|ㄋㄞˋ,to endure
 壽命,34,ㄕㄡˋ|ㄇㄧㄥˋ,life span
@@ -2947,7 +2934,6 @@ const ZH_DECKS_RAW = {
 名片,28,ㄇㄧㄥˊ|ㄆㄧㄢˋ,card
 歌詞,28,ㄍㄜ |ㄘˊ,song lyric
 寧願,28,ㄋㄧㄥˊ|ㄩㄢˋ,would rather ...
-報復,28,ㄅㄠˋ|ㄈㄨˋ,to make reprisals
 本事,28,ㄅㄣˇ|ㄕˋ,source material
 本性,28,ㄅㄣˇ|ㄒㄧㄥˋ,natural instincts
 慘重,28,ㄘㄢˇ|ㄓㄨㄥˋ,disastrous
@@ -3018,7 +3004,6 @@ const ZH_DECKS_RAW = {
 回復,27,ㄏㄨㄟˊ|ㄈㄨˋ,to reply
 見解,27,ㄐㄧㄢˋ|ㄐㄧㄝˇ,opinion
 接收,27,ㄐㄧㄝ |ㄕㄡ ,reception
-魔鬼,27,ㄇㄛˊ|ㄍㄨㄟˇ,devil
 品味,27,ㄆㄧㄣˇ|ㄨㄟˋ,to sample
 情人,27,ㄑㄧㄥˊ|ㄖㄣˊ,lover
 輕聲,27,ㄑㄧㄥ |ㄕㄥ ,quietly
@@ -3074,7 +3059,6 @@ const ZH_DECKS_RAW = {
 既有,26,ㄐㄧˋ|ㄧㄡˇ,existing
 教材,26,ㄐㄧㄠˋ|ㄘㄞˊ,teaching material
 接待,26,ㄐㄧㄝ |ㄉㄞˋ,to receive
-流血,26,ㄌㄧㄡˊ|ㄒㄧㄝˇ,to bleed
 玫瑰,26,ㄇㄟˊ|ㄍㄨㄟ ,rugosa rose
 迷信,26,ㄇㄧˊ|ㄒㄧㄣˋ,superstition
 滅亡,26,ㄇㄧㄝˋ|ㄨㄤˊ,to be destroyed
@@ -3747,7 +3731,6 @@ const ZH_DECKS_RAW = {
 罐子,36,ㄍㄨㄢˋ|ㄗ˙,jar
 學期,36,ㄒㄩㄝˊ|ㄑㄧˊ,semester
 香味,36,ㄒㄧㄤ |ㄨㄟˋ,fragrance
-啤酒,35,ㄆㄧˊ|ㄐㄧㄡˇ,beer
 宿舍,35,ㄙㄨˋ|ㄕㄜˋ,dormitory
 有空,35,ㄧㄡˇ|ㄎㄨㄥˋ,to have free time
 拍照,35,ㄆㄞ |ㄓㄠˋ,to take a photograph
@@ -4084,7 +4067,6 @@ const ZH_DECKS_RAW = {
 產業,186,ㄔㄢˇ|ㄧㄝˋ,industry
 關懷,186,ㄍㄨㄢ |ㄏㄨㄞˊ,care
 思想,186,ㄙ |ㄒㄧㄤˇ,thought
-武器,184,ㄨˇ|ㄑㄧˋ,weapon
 視野,183,ㄕˋ|ㄧㄝˇ,field of view
 消費者,181,ㄒㄧㄠ |ㄈㄟˋ|ㄓㄜˇ,consumer
 營養,181,ㄧㄥˊ|ㄧㄤˇ,nutrition
@@ -4264,7 +4246,6 @@ const ZH_DECKS_RAW = {
 立場,105,ㄌㄧˋ|ㄔㄤˊ,position
 海嘯,105,ㄏㄞˇ|ㄒㄧㄠˋ,tsunami
 之所以,104,ㄓ |ㄙㄨㄛˇ|ㄧˇ,the reason why N P
-暴力,103,ㄅㄠˋ|ㄌㄧˋ,violence
 居住,103,ㄐㄩ |ㄓㄨˋ,to reside
 克服,103,ㄎㄜˋ|ㄈㄨˊ,overcome
 勢力,103,ㄕˋ|ㄌㄧˋ,power
@@ -4470,7 +4451,6 @@ const ZH_DECKS_RAW = {
 生理,73,ㄕㄥ |ㄌㄧˇ,physiology
 士兵,73,ㄕˋ|ㄅㄧㄥ ,soldier
 層次,73,ㄘㄥˊ|ㄘˋ,layer
-墳墓,73,ㄈㄣˊ|ㄇㄨˋ,grave
 蘿蔔,73,ㄌㄨㄛˊ|ㄅㄛ˙,radish
 原理,73,ㄩㄢˊ|ㄌㄧˇ,principle
 估計,72,ㄍㄨ |ㄐㄧˋ,to estimate
@@ -4551,7 +4531,6 @@ const ZH_DECKS_RAW = {
 平原,66,ㄆㄧㄥˊ|ㄩㄢˊ,field
 手工,66,ㄕㄡˇ|ㄍㄨㄥ ,handwork
 心臟,66,ㄒㄧㄣ |ㄗㄤˋ,heart
-種族,66,ㄓㄨㄥˇ|ㄗㄨˊ,race
 走廊,66,ㄗㄡˇ|ㄌㄤˊ,corridor
 帶動,66,ㄉㄞˋ|ㄉㄨㄥˋ,to spur
 分布,66,ㄈㄣ |ㄅㄨˋ,to scatter
@@ -4576,7 +4555,6 @@ const ZH_DECKS_RAW = {
 知名,65,ㄓ |ㄇㄧㄥˊ,well-known
 促進,65,ㄘㄨˋ|ㄐㄧㄣˋ,to promote
 呼籲,65,ㄏㄨ |ㄩˋ,to call on
-監獄,65,ㄐㄧㄢ |ㄩˋ,prison
 開拓,65,ㄎㄞ |ㄊㄨㄛˋ,to break new ground
 信念,65,ㄒㄧㄣˋ|ㄋㄧㄢˋ,faith
 珊瑚,65,ㄕㄢ |ㄏㄨˊ,coral
@@ -4703,7 +4681,6 @@ const ZH_DECKS_RAW = {
 氣體,58,ㄑㄧˋ|ㄊㄧˇ,gas
 傾聽,58,ㄑㄧㄥ |ㄊㄧㄥ ,to listen attentively
 傾向,58,ㄑㄧㄥ |ㄒㄧㄤˋ,trend
-屍體,58,ㄕ |ㄊㄧˇ,dead body
 因應,58,ㄧㄣ |ㄧㄥˋ,to adapt to
 安定,57,ㄢ |ㄉㄧㄥˋ,stable
 不滿,57,ㄅㄨˋ|ㄇㄢˇ,resentful
@@ -4873,7 +4850,6 @@ const ZH_DECKS_RAW = {
 來賓,51,ㄌㄞˊ|ㄅㄧㄣ ,guest
 協調,51,ㄒㄧㄝˊ|ㄊㄧㄠˊ,to coordinate
 再生,51,ㄗㄞˋ|ㄕㄥ ,to be reborn
-炸彈,51,ㄓㄚˋ|ㄉㄢˋ,bomb
 脈動,51,ㄇㄞˋ|ㄉㄨㄥˋ,pulse
 核能,50,ㄏㄜˊ|ㄋㄥˊ,nuclear energy
 和諧,50,ㄏㄜˊ|ㄒㄧㄝˊ,harmonious
@@ -4971,7 +4947,6 @@ const ZH_DECKS_RAW = {
 絕望,47,ㄐㄩㄝˊ|ㄨㄤˋ,to despair
 客觀,47,ㄎㄜˋ|ㄍㄨㄢ ,objective
 流傳,47,ㄌㄧㄡˊ|ㄔㄨㄢˊ,to spread
-屁股,47,ㄆㄧˋ|ㄍㄨ˙,buttocks
 捨不得,47,ㄕㄜˇ|ㄅㄨˋ|ㄉㄜ˙,to hate to do sth
 物體,47,ㄨˋ|ㄊㄧˇ,object
 向來,47,ㄒㄧㄤˋ|ㄌㄞˊ,always
@@ -5300,7 +5275,6 @@ const ZH_DECKS_RAW = {
 骨骼,39,ㄍㄨˇ|ㄍㄜˊ,bones
 荷爾蒙,39,ㄏㄜˊ|ㄦˇ|ㄇㄥˊ,hormone
 局面,39,ㄐㄩˊ|ㄇㄧㄢˋ,aspect
-謀殺,39,ㄇㄡˊ|ㄕㄚ ,to murder
 擅長,39,ㄕㄢˋ|ㄔㄤˊ,to be good at
 提倡,39,ㄊㄧˊ|ㄔㄤˋ,to promote
 無力,39,ㄨˊ|ㄌㄧˋ,powerless
@@ -5483,7 +5457,6 @@ const ZH_DECKS_RAW = {
 馬桶,35,ㄇㄚˇ|ㄊㄨㄥˇ,chamber pot
 面貌,35,ㄇㄧㄢˋ|ㄇㄠˋ,face
 其餘,35,ㄑㄧˊ|ㄩˊ,the rest
-殺害,35,ㄕㄚ |ㄏㄞˋ,to murder
 收拾,35,ㄕㄡ |ㄕˊ,to put in order
 透露,35,ㄊㄡˋ|ㄌㄨˋ,to leak out
 突出,35,ㄊㄨˊ|ㄔㄨ ,prominent
@@ -5534,7 +5507,6 @@ const ZH_DECKS_RAW = {
 描繪,34,ㄇㄧㄠˊ|ㄏㄨㄟˋ,to describe
 名單,34,ㄇㄧㄥˊ|ㄉㄢ ,list of names
 排斥,34,ㄆㄞˊ|ㄔˋ,to reject
-歧視,34,ㄑㄧˊ|ㄕˋ,discrimination
 缺陷,34,ㄑㄩㄝ |ㄒㄧㄢˋ,defect
 忍耐,34,ㄖㄣˇ|ㄋㄞˋ,to endure
 壽命,34,ㄕㄡˋ|ㄇㄧㄥˋ,life span
@@ -5551,7 +5523,6 @@ const ZH_DECKS_RAW = {
 專長,34,ㄓㄨㄢ |ㄔㄤˊ,specialty
 準確,34,ㄓㄨㄣˇ|ㄑㄩㄝˋ,accurate
 字母,34,ㄗˋ|ㄇㄨˇ,letter
-地獄,34,ㄉㄧˋ|ㄩˋ,hell
 放大,34,ㄈㄤˋ|ㄉㄚˋ,to enlarge
 高原,34,ㄍㄠ |ㄩㄢˊ,plateau
 股東,34,ㄍㄨˇ|ㄉㄨㄥ ,shareholder
@@ -5713,7 +5684,6 @@ const ZH_DECKS_RAW = {
 因子,32,ㄧㄣ |ㄗˇ,factor
 預估,32,ㄩˋ|ㄍㄨ ,to estimate
 顫抖,32,ㄓㄢˋ|ㄉㄡˇ,to shudder
-政黨,32,ㄓㄥˋ|ㄉㄤˇ,political party
 征服,32,ㄓㄥ |ㄈㄨˊ,to conquer
 正義,32,ㄓㄥˋ|ㄧˋ,justice
 專案,32,ㄓㄨㄢ |ㄢˋ,project
@@ -5770,9 +5740,7 @@ const ZH_DECKS_RAW = {
 渾身,31,ㄏㄨㄣˊ|ㄕㄣ ,all over
 極其,31,ㄐㄧˊ|ㄑㄧˊ,extremely
 解放,31,ㄐㄧㄝˇ|ㄈㄤˋ,to liberate
-酒精,31,ㄐㄧㄡˇ|ㄐㄧㄥ ,alcohol
 局部,31,ㄐㄩˊ|ㄅㄨˋ,part
-奴隸,31,ㄋㄨˊ|ㄌㄧˋ,slave
 普及,31,ㄆㄨˇ|ㄐㄧˊ,to spread extensively
 探究,31,ㄊㄢˋ|ㄐㄧㄡˋ,to investigate
 通路,31,ㄊㄨㄥ |ㄌㄨˋ,thoroughfare
@@ -5850,7 +5818,6 @@ const ZH_DECKS_RAW = {
 邪惡,30,ㄒㄧㄝˊ|ㄜˋ,sinister
 心疼,30,ㄒㄧㄣ |ㄊㄥˊ,to love dearly
 醫護,30,ㄧ |ㄏㄨˋ,doctors and nurses
-愚蠢,30,ㄩˊ|ㄔㄨㄣˇ,silly
 予以,30,ㄩˇ|ㄧˇ,to give
 閣下,30,ㄍㄜˊ|ㄒㄧㄚˋ,your majesty
 海岸線,30,ㄏㄞˇ|ㄢˋ|ㄒㄧㄢˋ,coastline
@@ -5923,7 +5890,6 @@ const ZH_DECKS_RAW = {
 退伍,29,ㄊㄨㄟˋ|ㄨˇ,to be discharged from
 油脂,29,ㄧㄡˊ|ㄓ ,grease
 原生,29,ㄩㄢˊ|ㄕㄥ ,original
-報復,28,ㄅㄠˋ|ㄈㄨˋ,to make reprisals
 本事,28,ㄅㄣˇ|ㄕˋ,source material
 本性,28,ㄅㄣˇ|ㄒㄧㄥˋ,natural instincts
 慘重,28,ㄘㄢˇ|ㄓㄨㄥˋ,disastrous

@@ -138,7 +138,6 @@ life,624596,生活
 nothing,622415,無
 sir,619500,先生
 day,617674,天
-god,611924,上帝
 work,611677,工作
 their,601171,他們的
 again,590019,再一次
@@ -211,7 +210,6 @@ own,352542,自己的
 same,348167,相同的
 show,347408,顯示
 else,340756,別的
-kill,339509,殺
 found,337382,建立
 next,335573,下一個
 care,330956,小心
@@ -219,7 +217,6 @@ car,330261,汽車
 son,325997,兒子
 try,325748,嘗試
 woman,324673,女人
-dead,317589,死的
 many,314850,多數
 mind,312927,思想
 friend,308204,朋友
@@ -290,7 +287,6 @@ turn,218563,轉彎
 business,215855,生意
 case,215274,情形
 true,214773,真實的
-die,214062,死亡
 heart,213914,心
 soon,213279,不久
 each,211943,每個
@@ -312,10 +308,8 @@ person,192652,人
 part,192248,部分
 late,191989,遲的
 under,189347,在...之下
-death,189000,死亡
 minute,188958,分
 pay,188822,薪資
-crazy,188767,發狂的
 forget,188628,忘記
 everybody,188532,每個人
 kid,187858,小山羊
@@ -358,7 +352,6 @@ least,162905,最少
 hurt,161421,傷害
 wish,160204,希望
 moment,159995,片刻
-fight,159911,打架
 week,159444,星期
 husband,159394,丈夫
 rest,158976,休息
@@ -378,14 +371,11 @@ speak,150927,說
 behind,148469,在後地
 almost,148405,幾乎
 truth,148389,事實
-blood,147913,血
 able,147205,能乾的
 lady,147121,淑女
-shot,144772,發射
 reason,144399,理由
 trouble,143235,煩惱
 break,143107,休息
-war,142825,戰爭
 city,142573,城市
 walk,142055,走
 town,141835,城鎮
@@ -406,11 +396,9 @@ honey,135631,蜂蜜
 front,135341,前面
 team,134358,隊
 answer,134088,答案
-gun,133072,槍
 line,132433,列
 send,131999,發送
 news,131599,新聞
-stupid,131497,愚蠢的
 bed,131445,牀
 hurry,130182,匆忙
 full,129735,全部
@@ -418,7 +406,6 @@ save,129390,救球
 sometimes,128779,有時
 become,128716,變成
 along,128220,平行地
-hate,128153,憎恨
 food,127657,食物
 outside,127251,外面
 light,126657,光
@@ -462,7 +449,6 @@ red,106589,紅的
 past,106439,過去
 earth,106394,地球
 possible,106080,可能的
-shoot,106067,射擊
 touch,105846,觸覺
 sound,105298,聲音
 top,105282,頂部
@@ -487,7 +473,6 @@ till,97044,直到
 catch,96609,捕捉
 follow,96529,跟隨
 sense,96442,感應
-sex,96431,性別
 lie,95930,謊言
 evening,95321,傍晚
 master,95131,主人
@@ -556,7 +541,6 @@ wake,75776,叫醒
 worse,75595,更壞的事
 busy,75557,忙碌的
 mistake,74957,錯誤
-kiss,74790,吻
 court,74580,法院
 building,74492,建築物
 finish,74299,完成
@@ -583,7 +567,6 @@ train,70974,火車
 wear,70955,穿著
 clothes,70929,衣服
 hotel,70659,旅館
-attack,70583,攻擊
 round,70043,圓
 expect,69614,預期
 sing,69575,唱
@@ -614,7 +597,6 @@ lead,65756,鉛
 fair,65474,展覽會
 letter,65448,信
 sun,65448,太陽
-fool,65432,愚人
 attention,65421,注意
 club,65275,俱樂部
 simple,65090,簡單的
@@ -632,7 +614,6 @@ force,63737,力量
 short,63714,短的
 present,63307,現在
 enjoy,63294,享受
-crime,63084,犯罪
 horse,62923,馬
 ground,62860,土地
 count,62763,計算
@@ -646,7 +627,6 @@ paper,62166,紙
 key,62153,鑰匙
 boat,62148,船
 gold,61935,黃金
-bar,61927,條
 fish,61813,魚
 mark,61805,標志
 accident,61671,意外事件
@@ -658,7 +638,6 @@ deep,60938,深的
 star,60903,星
 sea,60812,海
 agree,60716,同意
-prison,60581,監獄
 major,60560,主修課
 stick,60548,棍
 offer,60444,給予
@@ -688,7 +667,6 @@ dress,58429,服裝
 scene,58017,場
 respect,57647,尊敬
 ice,57545,冰
-church,57254,教堂
 sad,57179,憂愁的
 cell,57033,單元
 share,56854,部分
@@ -728,7 +706,6 @@ apartment,52714,房間
 upset,52565,弄翻的
 green,52557,綠色
 cute,52240,可愛的
-evil,52175,邪惡
 contact,51750,聯係
 joke,51728,笑話
 cop,51701,警官
@@ -742,7 +719,6 @@ cat,51175,貓
 shop,50976,商店
 village,50792,村莊
 field,50617,領域
-wine,50522,葡萄酒
 decision,50446,決定
 south,50364,南方
 slow,50276,慢的
@@ -760,7 +736,6 @@ gift,48891,禮物
 truck,48807,卡車
 bear,48674,熊
 board,48666,木板
-beer,48641,啤酒
 magic,48484,魔術
 support,48351,支持
 partner,48247,合夥人
@@ -783,7 +758,6 @@ aunt,45834,阿姨
 river,45834,河
 patient,45828,病人
 kitchen,45812,廚房
-fat,45737,脂肪
 final,45614,期末考試
 escape,45553,逃亡
 moon,45422,月亮
@@ -806,7 +780,6 @@ further,43839,更遠的
 action,43798,行動
 price,43671,價格
 fit,43502,適宜
-smoke,43421,煙
 favor,43370,好意
 notice,43315,注意
 smile,43295,微笑
@@ -816,8 +789,6 @@ begin,43130,開始
 spot,43079,污點
 surprised,43018,感到驚訝的
 herself,42884,她自己
-enemy,42799,敵人
-battle,42785,戰役
 ourselves,42731,我們自己
 allow,42649,允許
 department,42487,部門
@@ -919,9 +890,7 @@ whoever,36535,任何人
 cook,36531,廚子
 justice,36481,正義
 hall,36354,門廳
-drug,36316,藥
 main,36292,主要部分
-knife,36197,小刀
 necessary,36124,必要的
 although,36046,雖然
 princess,36046,公主
@@ -938,7 +907,6 @@ leader,35155,領導者
 restaurant,35126,餐館
 east,35109,東方
 blind,35066,蒙蔽物
-ghost,35051,鬼
 cup,35016,杯子
 conversation,34935,會話
 nor,34821,也不
@@ -1010,7 +978,6 @@ meaning,30144,意義
 guest,30128,客人
 dry,30102,乾的
 female,29953,女性
-pray,29862,祈禱
 universe,29765,宇宙
 prepare,29762,準備
 opinion,29749,意見
@@ -1035,7 +1002,6 @@ brilliant,28972,光輝的
 tie,28920,帶子
 ours,28853,我們的
 mister,28739,先生
-ugly,28713,醜陋的
 focus,28619,焦點
 exist,28526,存在
 draw,28503,拉
@@ -1142,7 +1108,6 @@ cancer,23935,癌
 clock,23907,時鐘
 ocean,23905,海洋
 tour,23875,旅遊
-thief,23870,小偷
 boring,23737,煩人的
 plant,23599,植物
 bedroom,23542,臥室
@@ -1151,7 +1116,6 @@ silver,23523,銀
 toilet,23467,廁所
 event,23463,事件
 shape,23460,形狀
-priest,23453,祭司
 royal,23448,王室
 cheap,23430,便宜的
 downstairs,23403,樓下
@@ -1181,7 +1145,6 @@ positive,22369,肯定的
 direction,22341,方向
 meal,22145,一餐
 deliver,22124,遞送
-temple,22036,聖堂
 regular,21961,規則的
 official,21871,官員
 jacket,21863,夾克
@@ -1189,7 +1152,6 @@ switch,21862,開關
 chase,21830,追求
 role,21813,角色
 tall,21737,高的
-affair,21719,事件
 television,21718,電視
 shock,21717,震動
 pizza,21677,比薩餅
@@ -1201,7 +1163,6 @@ appear,21449,出現
 chocolate,21440,巧克力
 clever,21429,聰明的
 trap,21352,圈套
-poison,21323,毒藥
 yourselves,21282,你們自己
 yellow,21226,黃色
 soup,21202,湯
@@ -1477,7 +1438,6 @@ sheep,13127,羊
 brand,13107,商標
 degree,13103,程度
 painful,13100,痛苦的
-religion,13083,宗教
 influence,13066,影響力
 drawing,13056,圖畫
 rabbit,13027,兔子
@@ -1502,7 +1462,6 @@ generous,12622,慷慨的
 gain,12620,增益
 link,12591,環
 underground,12588,地下
-beef,12560,牛肉
 temperature,12455,溫度
 equal,12433,對手
 bug,12385,錯誤
@@ -1526,7 +1485,6 @@ average,12100,平均
 ease,12094,安樂
 forth,12049,往前
 complex,11993,綜合體
-prayer,11982,祈禱
 festival,11823,節日的
 tradition,11821,傳說
 beside,11813,在旁邊
@@ -1565,7 +1523,6 @@ photograph,10953,相片
 deaf,10924,聾的
 minor,10781,未成年人
 math,10739,數學
-terrorist,10728,恐怖分子
 angle,10724,角
 respond,10704,以...回答
 stretch,10667,伸展
@@ -1641,7 +1598,6 @@ basketball,9350,籃球
 appearance,9341,出現
 musical,9325,音樂片
 slide,9324,滑
-pork,9308,豬肉
 payment,9305,付款
 lazy,9297,懶惰的
 burden,9262,負擔
@@ -1720,7 +1676,6 @@ develop,8036,發展
 pm,8007,出納員
 drawer,7995,抽屜
 pillow,7989,枕頭
-ham,7982,火腿
 clothing,7940,衣服
 alike,7933,相似的
 relative,7928,親戚
@@ -1955,7 +1910,6 @@ relate,3622,講
 triangle,3588,三角形
 strawberry,3587,草莓
 gardener,3488,園丁
-terrorism,3468,恐怖主義
 metro,3445,捷運
 hen,3430,母雞
 cereal,3400,谷類食品
@@ -2098,12 +2052,9 @@ saleswoman,211,女售貨員
 chopstick,164,筷子
 `,
   tw_gsat: `
-hell,304275,地獄
 stuff,190629,原料
 lord,124880,統治者
 captain,124874,船長
-murder,101133,謀殺
-bet,91573,打賭
 darling,82240,親愛的
 missing,77326,不見的
 evidence,73113,根據
@@ -2122,19 +2073,13 @@ relax,59715,放鬆
 agent,58608,代理商
 mess,57542,食堂
 tough,57486,惡棍
-drunk,56919,喝醉了的
 dare,55131,挑戰
-bloody,54026,血腥的
 besides,53110,除...之外
 sake,52827,目的
 professor,52026,教授
-holy,51499,神聖的
-jail,51429,監牢
 quit,50649,離開
 laughter,50196,笑
 grab,48653,抓握
-victim,47739,受害人
-arrest,46994,逮捕
 rid,46242,免除
 owe,46153,虧欠
 arms,45390,武器
@@ -2145,17 +2090,12 @@ otherwise,43596,否則
 innocent,42962,無罪的
 guilty,42459,犯罪的
 apart,42417,成零碎
-destroy,42078,破壞
 bunch,42064,串
 witness,41753,證人
-steal,41720,剽竊
 gas,41535,氣體
-pregnant,41290,懷孕的
 lock,40462,鎖
-weapon,40033,武器
 ray,38995,光線
 client,38407,客戶
-bomb,38395,炸彈
 suspect,38365,被懷疑者
 van,38223,貨車
 awful,37405,可怕的
@@ -2165,7 +2105,6 @@ plenty,36941,充分
 faith,36815,信心
 opportunity,36711,機會
 commander,36345,司令官
-devil,36189,魔鬼
 code,35711,代碼
 apologize,35587,道歉
 tight,34972,緊的
@@ -2186,9 +2125,7 @@ coach,32471,四輪大馬車
 fantastic,32288,奇妙的
 nonsense,32097,無意義的事
 incredible,31786,難以置信的
-criminal,31574,罪犯
 fake,31355,假貨
-suicide,31261,自殺
 remain,31135,保持
 original,31108,最初的
 onto,31052,在...之上
@@ -2203,12 +2140,10 @@ aware,29598,知道的
 lab,29504,實驗室
 proof,29430,證據
 afford,29290,買得起
-dumb,29229,啞的
 bullet,28377,子彈
 lately,28340,近來
 issue,28140,發行
 process,27930,程式
-sword,27928,刀
 property,27815,財產
 gang,27722,隊
 surgery,27630,外科
@@ -2224,23 +2159,18 @@ spare,26393,剩餘
 loose,26356,發射
 remind,26171,提醒
 pal,26163,朋友
-naked,26122,裸體的
 fancy,25771,想象力
 chest,25688,胸
 journey,25518,旅程
 stomach,25500,胃
 divorce,25433,離婚
-funeral,25423,葬禮
 theory,25360,理論
 permission,24999,許可
 barely,24909,幾乎不
 regret,24846,遺憾
-lover,24842,愛人
-revenge,24565,報仇
 assistant,24449,助手
 rush,24375,匆促
 rough,24370,粗糙的東西
-murderer,24363,兇手
 professional,24205,專業人才
 genius,24032,天才
 ruin,24008,毀滅
@@ -2255,7 +2185,6 @@ fortune,23379,財富
 familiar,23348,熟悉的
 insurance,23218,保險
 political,23126,政治的
-suck,22982,吸
 site,22834,位置
 horn,22716,角
 pity,22667,遺憾
@@ -2265,11 +2194,8 @@ request,22533,請求
 location,22282,位置
 saving,22196,存款
 scary,22035,容易受驚的
-grave,21831,墓穴
 odd,21790,奇數的
-sexy,21774,有性感的
 badly,21750,嚴重地
-sexual,21499,性的
 suffer,21496,遭受
 mercy,21410,仁慈
 bang,21327,重擊
@@ -2277,7 +2203,6 @@ mystery,21181,祕密
 council,20941,會議
 appointment,20930,約會
 crack,20916,裂縫
-threat,20913,恐嚇
 physical,20898,身體的
 palace,20785,宮
 neighborhood,20746,附近
@@ -2287,14 +2212,12 @@ pure,20685,純的
 aside,20677,小聲說的話
 dawn,20598,破曉
 awake,20552,醒著的
-violence,20527,猛烈
 prime,20480,最佳部分
 talent,20450,天才
 license,20413,執照
 union,20316,聯盟
 studio,20312,工作室
 desire,20229,欲望
-rob,20228,搶奪
 miracle,20179,奇跡
 hook,20015,鉤
 protection,19995,保護
@@ -2317,7 +2240,6 @@ cast,19073,演員陣容
 junior,19055,年少者
 punch,18951,打洞器
 intelligence,18945,智力
-witch,18890,巫婆
 warn,18847,警告
 dust,18820,灰塵
 someday,18800,有一天
@@ -2333,11 +2255,9 @@ pilot,18070,飛行員
 armed,17960,有扶手的
 tower,17842,塔
 explosion,17799,爆發
-cigarette,17794,香煙
 sacrifice,17760,犧牲
 garage,17652,車庫
 ambulance,17637,救護車
-sin,17617,罪
 county,17598,縣
 campaign,17583,戰役
 vision,17563,視覺
@@ -2364,14 +2284,11 @@ attitude,17122,態度
 bull,16952,公牛
 passion,16878,激情
 empire,16875,帝國
-curse,16867,咒罵
 hire,16865,租金
 device,16734,裝置
 hug,16724,緊抱
-loser,16663,失敗者
 politics,16636,政治
 despite,16632,輕視
-alcohol,16625,酒精
 conference,16610,會議
 percent,16352,百分比
 tank,16273,槽
@@ -2385,7 +2302,6 @@ mental,16088,心智的
 flesh,16064,肉
 secure,16048,無慮的
 emotional,16018,情緒的
-robbery,15978,搶掠
 reward,15944,報酬
 commit,15921,委托
 opposite,15870,相對的
@@ -2398,7 +2314,6 @@ solid,15581,固體
 intend,15570,計畫
 district,15566,區域
 guarantee,15493,擔保
-violent,15464,暴力的
 maid,15457,少女
 disaster,15366,災禍
 revolution,15350,革命
@@ -2414,7 +2329,6 @@ behavior,14984,行為
 assure,14943,保證
 explanation,14934,解釋
 unique,14905,獨一無二的
-slave,14888,奴隸
 cruel,14872,殘酷的
 bury,14798,埋葬
 species,14775,種
@@ -2475,7 +2389,6 @@ deck,13118,甲板
 fuel,13066,燃料
 attractive,13008,吸引人的
 virus,12984,病毒
-torture,12970,拷問
 confirm,12878,證實
 scratch,12856,抓痕
 contest,12826,競賽
@@ -2489,7 +2402,6 @@ response,12684,反應
 clinic,12658,診所
 jungle,12593,叢林
 product,12560,產品
-religious,12544,宗教性的
 identify,12538,識別
 chip,12537,屑片
 routine,12497,常規
@@ -2530,20 +2442,17 @@ downtown,11608,市中心區
 pit,11599,深坑
 rotten,11586,腐爛的
 paradise,11584,天堂
-cock,11565,公雞
 fairy,11562,仙女
 comment,11561,注解
 frame,11555,框
 knight,11542,騎士
 shelter,11527,庇護所
 prevent,11504,預防
-strip,11481,長條
 monk,11475,修道士
 laundry,11458,洗衣店
 lousy,11454,污穢的
 fence,11402,圍牆
 sink,11400,藏垢的場所
-underwear,11333,內衣
 reveal,11310,露出
 intelligent,11251,聰明的
 impact,11206,衝擊
@@ -2595,7 +2504,6 @@ chop,10564,肋條肉
 engagement,10535,諾言
 scale,10519,刻度
 transport,10456,運輸
-destruction,10401,破壞
 lightning,10394,閃電
 chamber,10376,室
 romance,10374,冒險故事
@@ -2613,7 +2521,6 @@ pole,10136,波蘭人
 scientist,10126,科學家
 fighter,10121,鬥士
 blade,10100,葉片
-liquor,10090,酒
 jet,10082,噴射流
 liberty,10080,自由
 moral,10077,道德
@@ -2688,13 +2595,11 @@ foundation,9122,基礎
 labor,9117,勞動
 log,9100,記錄
 polish,9090,波蘭的
-weed,9084,雜草
 satellite,9059,人造衛星
 privacy,9058,隱私
 barn,9047,谷倉
 wisdom,9047,智慧
 budget,9026,預算
-pub,9026,酒館
 temporary,9025,暫時的
 plot,9006,小塊土地
 proposal,8992,提議
@@ -2733,7 +2638,6 @@ permit,8491,許可證
 nowadays,8488,現在
 technique,8469,技巧
 wagon,8420,四輪馬車
-bacon,8411,燻豬肉
 promotion,8402,晉級
 permanent,8395,永久的
 interfere,8394,妨礙
@@ -2743,7 +2647,6 @@ tag,8276,標籤
 ash,8244,灰
 leather,8241,皮革
 guardian,8218,看守者
-terror,8207,恐怖
 parade,8190,遊行
 halt,8189,停止
 steam,8179,蒸汽
@@ -2775,7 +2678,6 @@ drown,7935,淹死
 wreck,7920,失事
 approve,7918,贊同
 spiritual,7910,精神上的
-stab,7907,刺
 electronic,7860,電子的
 overnight,7860,前一天晚上
 republic,7860,共和國
@@ -2785,7 +2687,6 @@ lean,7849,瘦肉
 gossip,7839,閒聊
 economy,7837,經濟
 impress,7819,印象
-threaten,7814,恐嚇
 bump,7813,撞擊
 mankind,7803,人類
 vessel,7796,船
@@ -2809,7 +2710,6 @@ shave,7607,修面
 toss,7606,投擲
 acid,7597,酸
 inn,7578,旅館
-breast,7568,胸部
 react,7521,起反應
 protest,7517,抗議
 misery,7513,痛苦
@@ -2872,14 +2772,12 @@ congress,7060,國會
 faint,7053,昏厥
 recovery,7052,恢複
 volunteer,7052,志願者
-bleed,7050,流血
 forbid,7033,禁止
 neat,7027,整潔的
 observe,7024,覺察到
 conclusion,7018,結論
 designer,7017,設計者
 glorious,6982,光榮的
-hatred,6973,憎恨
 tender,6954,嫩的
 tub,6944,桶
 slight,6937,輕蔑
@@ -2960,7 +2858,6 @@ website,6268,網站
 flood,6263,洪水
 harbor,6263,港
 negotiate,6229,商議
-cocktail,6224,雞尾酒
 donkey,6222,驢子
 dizzy,6217,暈眩的
 reference,6216,參考
@@ -3038,7 +2935,6 @@ greedy,5776,貪婪的
 reservation,5770,保留
 hint,5757,暗示
 peanut,5757,花生
-gamble,5755,賭博
 bracelet,5753,手鐲
 gesture,5741,手勢
 receipt,5727,收據
@@ -3163,7 +3059,6 @@ gap,4983,縫隙
 scarf,4980,圍巾
 possess,4961,持有
 poster,4959,海報
-addict,4953,使沉溺
 cope,4952,競爭
 delightful,4950,令人愉快的
 reduce,4943,減少
@@ -3173,7 +3068,6 @@ stadium,4924,露天大型運動場
 jeep,4923,吉普車
 visible,4923,看得見的
 ignorant,4919,無知識的
-tobacco,4910,煙草
 discount,4906,折扣
 modest,4904,謙遜的
 variety,4897,多樣
@@ -3680,7 +3574,6 @@ muddy,2212,泥濘的
 mosquito,2205,蚊子
 meadow,2203,草地
 needy,2202,貧窮的
-refugee,2202,難民
 prominent,2195,卓越的
 hairdresser,2192,美發師
 paw,2186,爪
@@ -3841,7 +3734,6 @@ trader,1668,商人
 drugstore,1667,藥房
 overlook,1666,俯瞰
 cushion,1664,墊子
-immigrant,1661,移民
 controller,1655,控製器
 poll,1652,投票
 truthful,1650,說真話的
@@ -4111,9 +4003,7 @@ idiom,203,習語
 measurable,189,可測量的
 `,
   tw_adv: `
-ass,105009,驢
 weird,78317,怪異的
-idiot,62357,白癡
 lieutenant,54321,中尉
 madam,48931,女士
 awesome,43298,引起敬畏的
@@ -4125,15 +4015,12 @@ ridiculous,38121,荒謬的
 majesty,37699,最高權威
 nowhere,30470,無處
 sheriff,30458,郡治安官
-insane,26788,患精神病的
 chef,25754,廚師
 jury,22389,陪審團
 attorney,22345,代理人
 grant,22210,授予
-freak,20578,畸形人
 boom,19432,繁榮
 decent,19294,有分寸的
-champagne,18824,香檳酒
 series,18098,串聯
 destiny,18000,命運
 victor,17768,勝利者
@@ -4152,11 +4039,9 @@ senator,15992,參議員
 saint,15618,聖徒
 custody,15562,監護
 coincidence,15318,巧合
-virgin,15276,處女
 massive,14789,大而重的
 pathetic,14789,悲哀的
 bound,14619,躍
-assault,14053,攻擊
 version,13814,一種描述
 blast,13764,一陣風
 ceremony,13753,典禮
@@ -4168,7 +4053,6 @@ gross,13387,總數
 skull,13299,頭蓋骨
 therapy,13278,治療
 script,13108,手跡
-sacred,12939,神聖的
 crystal,12885,水晶
 lad,12876,青年
 confession,12702,承認
@@ -4183,7 +4067,6 @@ stake,12356,樁
 traitor,12303,叛逆者
 outfit,12301,用具
 beep,12076,短而尖的聲音
-warrior,12054,戰士
 hail,11884,冰雹
 booth,11880,亭
 behalf,11840,利益
@@ -4202,7 +4085,6 @@ shed,10791,車棚
 chaos,10764,大混亂
 session,10682,期間
 escort,10537,護送者
-corpse,10531,屍體
 worthy,10519,傑出人物
 academy,10509,學院
 sneak,10416,鬼鬼祟祟做事
@@ -4214,14 +4096,11 @@ random,10039,隨意
 trauma,10014,外傷
 core,9939,核心
 serial,9936,分期連載作品
-whiskey,9893,威士忌酒
 dressing,9887,調味品
 eternal,9873,永恆的
 fabulous,9853,傳說的
 locker,9803,抽屜
-abuse,9756,濫用
 admiral,9717,艦隊司令
-hostage,9667,人質
 warehouse,9667,倉庫
 commission,9616,委任狀
 fraud,9599,欺騙
@@ -4230,7 +4109,6 @@ deadly,9410,致命的
 throne,9410,王座
 ultimate,9313,終極
 mount,9239,乘騎用馬
-rifle,9221,來複槍
 recommend,9188,推薦
 badge,9133,徽章
 combat,9092,爭鬥
@@ -4250,7 +4128,6 @@ sober,8569,未醉的
 executive,8515,執行部門
 petty,8431,瑣碎的
 massage,8424,按摩
-casino,8413,卡西諾賭場
 conduct,8352,行為
 reverse,8324,相反
 absurd,8303,荒謬的
@@ -4269,12 +4146,10 @@ shield,7881,盾
 rehearsal,7869,預演
 scan,7861,審視
 counsel,7855,商議
-heroin,7848,海洛因
 supreme,7809,至高
 document,7799,文件
 foul,7784,污穢的
 coffin,7767,棺材
-cocaine,7765,可卡因
 oath,7758,誓約
 solo,7703,獨奏
 suite,7680,隨員
@@ -4304,7 +4179,6 @@ imperial,7073,帝王的
 villa,7056,別墅
 perspective,7030,遠景
 psychic,7022,靈魂的
-communist,6994,共產主義者
 risky,6984,危險的
 ritual,6931,儀式
 prey,6930,被掠食者
@@ -4315,7 +4189,6 @@ compliment,6859,稱贊
 worship,6858,崇拜
 residence,6855,住宅
 myth,6843,神話
-execution,6833,實行
 rod,6808,竿
 destination,6765,目的地
 bass,6760,低沉的聲音
@@ -4350,13 +4223,11 @@ mansion,6257,大廈
 auction,6255,拍賣
 bachelor,6250,單身漢
 bully,6215,欺凌弱小者
-bra,6189,奶罩
 disgrace,6167,恥辱
 exclusive,6060,排外的
 dreadful,6041,可怕的
 ego,5980,自我
 tan,5980,黃褐色
-lottery,5977,獎券
 allergic,5956,對...過敏的
 repay,5951,償還
 compromise,5944,妥協
@@ -4435,8 +4306,6 @@ gangster,5095,流氓
 briefcase,5085,公事包
 corridor,5082,走廊
 intact,5064,尚未被人碰過的
-cigar,5060,雪茄
-abortion,5040,流產
 straighten,5039,弄直
 legitimate,5036,合法的
 jade,5028,玉
@@ -4478,7 +4347,6 @@ distract,4777,轉移
 presume,4760,假定
 radical,4758,激進分子
 adore,4752,崇拜
-execute,4748,執行
 architect,4747,建築師
 haul,4731,用力拖拉
 orphanage,4730,孤兒院
@@ -4576,7 +4444,6 @@ mint,4055,薄荷
 fuse,4054,保險絲
 sensation,4023,感覺
 caution,4012,小心
-nude,4008,裸的
 obligation,4005,義務
 clearance,4001,清除
 comet,3980,彗星
@@ -4636,12 +4503,10 @@ jasmine,3652,茉莉
 injustice,3650,不公平
 fracture,3648,破碎
 agony,3642,極大的痛苦
-republican,3625,共和主義者
 utter,3611,全然的
 discharge,3607,卸下
 substitute,3607,代理
 exile,3605,放逐
-addiction,3600,入迷
 province,3593,省
 token,3580,表徵
 diagnosis,3579,診斷
@@ -4673,7 +4538,6 @@ neutral,3462,中立者
 presidential,3461,總統製的
 rental,3460,租費
 dorm,3453,宿舍
-slavery,3433,奴隸的身分
 parallel,3432,平行
 coverage,3431,覆蓋的範圍
 pyramid,3430,角錐
@@ -4903,7 +4767,6 @@ assumption,2448,假定
 freeway,2443,高速公路
 cowardly,2441,怯懦的
 tornado,2441,旋風
-socialist,2430,社會主義者
 moody,2426,心情不穩的
 harness,2423,馬具
 orderly,2421,有秩序的
@@ -5022,7 +4885,6 @@ peacock,2098,孔雀
 surge,2093,巨湧
 pedal,2086,踏板
 premature,2082,早產的
-communism,2080,共產主義
 sparrow,2077,麻雀
 performer,2076,表演者
 preview,2072,事先查看
@@ -5278,7 +5140,6 @@ navigate,1540,航行
 dissolve,1539,溶解
 exterior,1539,外部
 portfolio,1538,皮包
-racism,1537,種族主義
 turmoil,1531,騷動
 chord,1528,弦
 oblige,1528,強製
@@ -5449,7 +5310,6 @@ capability,1248,能力
 speculate,1247,深思
 stabilize,1246,使安定
 harmonica,1244,口琴
-democrat,1243,民主人士
 rivalry,1243,競爭
 intake,1241,入口
 infectious,1239,有傳染性的
@@ -5904,7 +5764,6 @@ cite,555,引用
 simultaneous,555,同時的
 amend,552,修改
 contaminate,550,弄污
-discriminate,550,區別
 legislative,548,立法機構
 notable,547,著名人士
 bulky,546,龐大的
@@ -6106,7 +5965,6 @@ fume,161,臭氣
 better,520328,較好的
 guy,435832,家夥
 best,307071,最好的
-hell,304275,地獄
 trying,303288,難受的
 actually,279595,事實上
 haven,258463,港
@@ -6120,16 +5978,13 @@ means,174311,方法
 mine,170636,礦
 making,169037,製造
 children,156181,孩子
-shot,144772,發射
 power,136611,力
 telling,136109,有效的
 parents,110206,父母
 words,98242,言語
-sex,96431,性別
 million,94514,百萬
 felt,93826,毛毯
 sign,92512,符號
-bet,91573,打賭
 fault,87420,過錯
 straight,87378,直線
 calm,85638,平穩
@@ -6148,19 +6003,15 @@ evidence,73113,根據
 forgive,71915,原諒
 definitely,71524,明確無疑地
 security,71503,安全
-attack,70583,攻擊
 seriously,68524,嚴肅地
 frank,68472,坦白的
 handle,67089,柄
 buddy,66718,好朋友
 swear,66157,發誓
 york,65880,約克郡
-crime,63084,犯罪
 charge,62746,指控
 honor,62722,榮譽
 miles,62523,英裡
-idiot,62357,白癡
-bar,61927,條
 fell,61371,擊倒
 detective,60633,偵探
 problems,60633,問題
@@ -6170,7 +6021,6 @@ agent,58608,代理商
 scene,58017,場
 standing,57866,起立
 respect,57647,尊敬
-killer,57555,殺人者
 mess,57542,食堂
 tough,57486,惡棍
 cell,57033,單元
@@ -6188,7 +6038,6 @@ cute,52240,可愛的
 professor,52026,教授
 contact,51750,聯係
 cop,51701,警官
-jail,51429,監牢
 lawyer,51332,律師
 appreciate,51258,賞識
 driving,50866,趕
@@ -6201,7 +6050,6 @@ grab,48653,抓握
 support,48351,支持
 rules,48345,規則
 colonel,48036,陸軍上校
-arrest,46994,逮捕
 shoes,46490,鞋子
 rid,46242,免除
 owe,46153,虧欠
@@ -6213,7 +6061,6 @@ mate,44782,配偶
 drinking,44770,喝
 bother,44619,煩擾
 blame,44534,過失
-drugs,44516,毒品
 type,44489,類型
 mission,44289,任務
 books,43897,書評
@@ -6224,14 +6071,12 @@ favor,43370,好意
 spot,43079,污點
 innocent,42962,無罪的
 narrator,42916,講述者
-battle,42785,戰役
 department,42487,部門
 suit,42315,套裝
 stage,42074,階段
 bunch,42064,串
 admit,41817,承認
 witness,41753,證人
-pregnant,41290,懷孕的
 favorite,41153,喜歡的事物
 places,41041,地點
 writing,41035,書寫
@@ -6240,7 +6085,6 @@ throat,40719,咽喉
 track,40578,軌跡
 engine,40282,引擎
 pressure,40065,壓
-weapon,40033,武器
 reading,39869,閱讀
 crowd,39856,羣衆
 treat,39803,宴請
@@ -6308,13 +6152,11 @@ united,31812,聯合的
 incredible,31786,難以置信的
 character,31657,個性
 teeth,31615,牙齒
-criminal,31574,罪犯
 survive,31440,比...活得長
 target,31415,目標
 fake,31355,假貨
 records,31339,記錄
 breathing,31306,呼吸
-suicide,31261,自殺
 belong,31225,屬於
 original,31108,最初的
 concerned,31047,關心的
@@ -6339,7 +6181,6 @@ aware,29598,知道的
 male,29548,男人
 proof,29430,證據
 cream,29378,乳酪
-dumb,29229,啞的
 france,29172,法國
 british,29069,英國的
 nuts,29037,狂熱的
@@ -6365,7 +6206,6 @@ alarm,27116,驚恐
 spanish,27061,西班牙人
 access,26937,通路
 screw,26824,螺旋
-insane,26788,患精神病的
 fingers,26736,梳狀剔除器
 harm,26574,傷害
 style,26569,風格
@@ -6375,7 +6215,6 @@ loose,26356,發射
 roof,26204,屋頂
 remind,26171,提醒
 pal,26163,朋友
-naked,26122,裸體的
 heading,26098,標題
 damage,26061,損害
 doors,26020,大門
@@ -6388,7 +6227,6 @@ drinks,25643,飲料
 details,25451,詳細資料
 thoughts,25436,思想
 divorce,25433,離婚
-funeral,25423,葬禮
 theory,25360,理論
 castle,25150,城堡
 exciting,25052,令人興奮的
@@ -6399,7 +6237,6 @@ subject,24820,科目
 legal,24785,法律的
 mood,24739,心情
 loss,24625,損失
-revenge,24565,報仇
 rent,24451,租金
 connection,24450,連接
 assistant,24449,助手
@@ -6412,7 +6249,6 @@ obvious,24230,明顯的
 professional,24205,專業人才
 genius,24032,天才
 ruin,24008,毀滅
-thief,23870,小偷
 bones,23635,骨骼
 bless,23587,祝福
 crash,23547,譁啦聲
@@ -6434,7 +6270,6 @@ political,23126,政治的
 player,23087,競賽者
 photos,23035,照片
 statement,22990,陳述
-suck,22982,吸
 humans,22912,人類
 bath,22866,沐浴
 site,22834,位置
@@ -6458,14 +6293,11 @@ useless,22228,無用的
 grant,22210,授予
 saving,22196,存款
 deliver,22124,遞送
-temple,22036,聖堂
 regular,21961,規則的
 official,21871,官員
 switch,21862,開關
-grave,21831,墓穴
 chase,21830,追求
 odd,21790,奇數的
-affair,21719,事件
 shock,21717,震動
 image,21669,影像
 patients,21543,病人
@@ -6475,25 +6307,19 @@ mercy,21410,仁慈
 trap,21352,圈套
 charges,21347,費用
 bang,21327,重擊
-poison,21323,毒藥
-butt,21314,粗大的一頭
 mystery,21181,祕密
 hunt,21068,狩獵
 terms,21034,條件
 council,20941,會議
 appointment,20930,約會
 crack,20916,裂縫
-threat,20913,恐嚇
 physical,20898,身體的
 source,20892,來源
 shopping,20754,買東西
 midnight,20723,午夜
 pure,20685,純的
-jerk,20633,性情古怪的人
 dawn,20598,破曉
 effect,20595,結果
-freak,20578,畸形人
-violence,20527,猛烈
 firm,20482,公司
 prime,20480,最佳部分
 touched,20462,精神不太正常的
@@ -6507,7 +6333,6 @@ media,20306,媒體
 desire,20229,欲望
 pills,20181,丸劑
 miracle,20179,奇跡
-christian,20041,基督徒
 hook,20015,鉤
 protection,19995,保護
 grateful,19921,感謝的
@@ -6546,14 +6371,12 @@ africa,18950,非洲
 intelligence,18945,智力
 convinced,18875,確信的
 announcer,18839,節目報告員
-champagne,18824,香檳酒
 dust,18820,灰塵
 presence,18788,出席
 tear,18766,淚滴
 therefore,18733,因此
 toast,18638,吐司
 notes,18614,票據
-smoking,18610,抽煙
 precious,18562,寶貴的
 material,18538,材料
 uniform,18533,製服
@@ -6587,7 +6410,6 @@ pot,17692,盆
 garage,17652,車庫
 parking,17645,停車
 ambulance,17637,救護車
-sin,17617,罪
 unusual,17603,不尋常的
 campaign,17583,戰役
 vision,17563,視覺
@@ -6621,7 +6443,6 @@ bull,16952,公牛
 gorgeous,16895,華麗的
 passion,16878,激情
 writer,16877,作家
-curse,16867,咒罵
 estate,16813,不動產
 customers,16788,客戶
 device,16734,裝置
@@ -6678,7 +6499,6 @@ attempt,15516,嘗試
 abandoned,15502,被拋棄的
 cutting,15498,切斷
 guarantee,15493,擔保
-violent,15464,暴力的
 maid,15457,少女
 bow,15423,弓
 disaster,15366,災禍
@@ -6706,7 +6526,6 @@ subtitles,14939,說明字幕
 unique,14905,獨一無二的
 billion,14895,十億
 production,14892,製造
-slave,14888,奴隸
 mask,14863,面具
 behave,14851,舉止端正
 massive,14789,大而重的
@@ -6735,7 +6554,6 @@ steady,14241,穩定的
 boots,14143,擦靴的僕役
 civil,14131,市民的
 miserable,14078,悲慘的
-assault,14053,攻擊
 argue,14042,提出理由
 trail,14033,蹤跡
 option,14026,選擇權
@@ -6792,7 +6610,6 @@ therapy,13278,治療
 throughout,13270,到處
 sauce,13249,醬油
 attend,13202,參加
-bible,13193,聖經
 practically,13180,幾乎
 cabin,13159,小屋
 financial,13153,財政的
@@ -6801,14 +6618,11 @@ scientists,13124,科學家
 deck,13118,甲板
 script,13108,手跡
 brand,13107,商標
-religion,13083,宗教
 fuel,13066,燃料
 drawing,13056,圖畫
 attractive,13008,吸引人的
 touching,12992,動人的
 virus,12984,病毒
-torture,12970,拷問
-sacred,12939,神聖的
 crystal,12885,水晶
 confirm,12878,證實
 division,12873,分
@@ -6836,7 +6650,6 @@ jungle,12593,叢林
 link,12591,環
 teams,12567,團隊
 product,12560,產品
-religious,12544,宗教性的
 identify,12538,識別
 chip,12537,屑片
 routine,12497,常規
@@ -6879,7 +6692,6 @@ interrupt,12088,中斷
 documents,12070,文檔
 anniversary,12069,周年紀念
 election,12060,選舉
-warrior,12054,戰士
 forth,12049,往前
 stones,12006,小石頭
 complex,11993,綜合體
@@ -6920,7 +6732,6 @@ frame,11555,框
 shelter,11527,庇護所
 figures,11488,圖形
 sample,11484,樣品
-strip,11481,長條
 slightly,11474,些微地
 annoying,11467,惱人的
 laundry,11458,洗衣店
@@ -7000,7 +6811,6 @@ shocked,10546,震撼的
 commercial,10539,商業的
 escort,10537,護送者
 engagement,10535,諾言
-corpse,10531,屍體
 scale,10519,刻度
 worthy,10519,傑出人物
 beats,10517,音樂節拍
@@ -7009,7 +6819,6 @@ hop,10501,單腳跳
 transport,10456,運輸
 sneak,10416,鬼鬼祟祟做事
 studies,10402,研究
-destruction,10401,破壞
 shell,10381,貝殼
 fascinating,10378,迷人的
 chamber,10376,室
@@ -7027,7 +6836,6 @@ surgeon,10278,外科醫生
 typical,10266,典型的
 dancer,10251,舞蹈演員
 remote,10235,遙遠的
-moron,10229,低能者
 sandy,10207,沙的
 strategy,10205,戰略
 album,10199,粘貼簿
@@ -7038,7 +6846,6 @@ alley,10145,小路
 pole,10136,波蘭人
 blade,10100,葉片
 diet,10092,日常飲食
-liquor,10090,酒
 liberty,10080,自由
 widow,10080,寡婦
 moral,10077,道德
@@ -7072,7 +6879,6 @@ corn,9781,玉蜀黍
 forms,9776,窗體
 propose,9771,計畫
 constantly,9765,不變地
-abuse,9756,濫用
 survival,9752,生存
 bend,9739,變彎曲
 beard,9718,胡須
@@ -7082,7 +6888,6 @@ maintain,9704,維持
 possession,9686,擁有
 profit,9672,利潤
 colleague,9669,同事
-hostage,9667,人質
 warehouse,9667,倉庫
 shore,9666,海岸
 visitors,9662,訪問者
@@ -7150,7 +6955,6 @@ mount,9239,乘騎用馬
 battery,9237,電池
 dessert,9237,餐後甜點
 motel,9233,汽車旅館
-rifle,9221,來複槍
 reception,9216,接待
 statue,9214,以雕像裝飾
 brick,9209,磚塊
@@ -7173,7 +6977,6 @@ waiter,9109,侍者
 log,9100,記錄
 combat,9092,爭鬥
 polish,9090,波蘭的
-weed,9084,雜草
 satellite,9059,人造衛星
 eagle,9058,鷹
 privacy,9058,隱私
@@ -7195,7 +6998,6 @@ recover,8972,重新獲得
 twist,8971,一扭
 leak,8964,漏洞
 item,8963,項目
-catholic,8955,天主教徒
 inner,8942,內部的
 affect,8941,影響
 patch,8938,片
@@ -7256,7 +7058,6 @@ shining,8451,光亮的
 petty,8431,瑣碎的
 wagon,8420,四輪馬車
 audition,8417,聽
-bacon,8411,燻豬肉
 click,8401,咔噠聲
 burst,8398,破裂
 permanent,8395,永久的
@@ -7277,7 +7078,6 @@ leather,8241,皮革
 conspiracy,8232,同謀
 guardian,8218,看守者
 yen,8215,日元
-terror,8207,恐怖
 tire,8199,輪胎
 parade,8190,遊行
 halt,8189,停止
@@ -7327,7 +7127,6 @@ approve,7918,贊同
 physically,7914,按自然規律
 stations,7913,車站
 spiritual,7910,精神上的
-stab,7907,刺
 arrival,7898,到達
 scandal,7894,醜聞
 shield,7881,盾
@@ -7344,7 +7143,6 @@ gossip,7839,閒聊
 economy,7837,經濟
 humble,7837,低下的
 tissue,7818,薄的織物
-threaten,7814,恐嚇
 bump,7813,撞擊
 supreme,7809,至高
 excitement,7805,刺激
@@ -7353,7 +7151,6 @@ vessel,7796,船
 foul,7784,污穢的
 stare,7782,注視
 elements,7774,原理
-cocaine,7765,可卡因
 announcement,7759,公告
 oath,7758,誓約
 deposit,7747,存款
@@ -7479,7 +7276,6 @@ candles,7055,蠟燭
 comic,7053,連環漫畫
 faint,7053,昏厥
 volunteer,7052,志願者
-bleed,7050,流血
 positions,7050,定位
 narrow,7036,狹窄部分
 forbid,7033,禁止
@@ -7495,7 +7291,6 @@ designer,7017,設計者
 blackmail,6988,勒索
 risky,6984,危險的
 glorious,6982,光榮的
-hatred,6973,憎恨
 scotch,6965,蘇格蘭人
 blank,6956,空格
 tender,6954,嫩的
@@ -7520,7 +7315,6 @@ residence,6855,住宅
 democracy,6848,民主政治
 helpless,6843,無助的
 myth,6843,神話
-execution,6833,實行
 appetite,6828,食欲
 formal,6824,正式的
 technical,6813,技術上的
@@ -7739,7 +7533,6 @@ life,624596,生活
 nothing,622415,無
 sir,619500,先生
 day,617674,天
-god,611924,上帝
 work,611677,工作
 their,601171,他們的
 again,590019,再一次
@@ -7838,7 +7631,6 @@ try,325748,嘗試
 woman,324673,女人
 went,321824,go的過去式
 hi,320316,喂
-dead,317589,死的
 many,314850,多數
 mind,312927,思想
 friend,308204,朋友
@@ -7926,7 +7718,6 @@ case,215274,情形
 wants,215149,需求
 says,215090,說
 true,214773,真實的
-die,214062,死亡
 heart,213914,心
 soon,213279,不久
 each,211943,每個
@@ -7954,10 +7745,8 @@ late,191989,遲的
 stuff,190629,原料
 exactly,189513,確切地
 under,189347,在...之下
-death,189000,死亡
 minute,188958,分
 pay,188822,薪資
-crazy,188767,發狂的
 forget,188628,忘記
 everybody,188532,每個人
 kid,187858,小山羊
@@ -8014,7 +7803,6 @@ waiting,162571,等候
 hurt,161421,傷害
 wish,160204,希望
 moment,159995,片刻
-fight,159911,打架
 week,159444,星期
 husband,159394,丈夫
 girls,159061,女孩
@@ -8041,17 +7829,14 @@ women,150803,女人
 behind,148469,在後地
 almost,148405,幾乎
 truth,148389,事實
-blood,147913,血
 able,147205,能乾的
 lady,147121,淑女
 anymore,146903,再也不
 playing,146615,遊戲
 gets,146064,政府電子貿易服
-shot,144772,發射
 reason,144399,理由
 trouble,143235,煩惱
 break,143107,休息
-war,142825,戰爭
 city,142573,城市
 walk,142055,走
 town,141835,城鎮
@@ -8084,7 +7869,6 @@ boys,132594,男孩子們
 line,132433,列
 send,131999,發送
 news,131599,新聞
-stupid,131497,愚蠢的
 bed,131445,牀
 hurry,130182,匆忙
 full,129735,全部
@@ -8093,7 +7877,6 @@ save,129390,救球
 sometimes,128779,有時
 become,128716,變成
 along,128220,平行地
-hate,128153,憎恨
 food,127657,食物
 outside,127251,外面
 light,126657,光
@@ -8151,7 +7934,6 @@ red,106589,紅的
 past,106439,過去
 earth,106394,地球
 possible,106080,可能的
-shoot,106067,射擊
 touch,105846,觸覺
 sound,105298,聲音
 top,105282,頂部
@@ -8201,8 +7983,6 @@ felt,93826,毛毯
 sign,92512,符號
 lucky,92377,幸運的
 somewhere,92265,到某處
-bet,91573,打賭
-jesus,91143,耶穌
 longer,91035,比較久
 calling,90868,職業
 worked,90771,work的過去
@@ -8292,7 +8072,6 @@ wake,75776,叫醒
 worse,75595,更壞的事
 busy,75557,忙碌的
 mistake,74957,錯誤
-kiss,74790,吻
 court,74580,法院
 building,74492,建築物
 finish,74299,完成
@@ -8332,7 +8111,6 @@ clothes,70929,衣服
 michael,70741,邁克爾
 hotel,70659,旅館
 christmas,70624,聖誕節
-attack,70583,攻擊
 round,70043,圓
 expect,69614,預期
 sing,69575,唱
@@ -8381,7 +8159,6 @@ finished,65659,完成的
 fair,65474,展覽會
 sun,65448,太陽
 letter,65448,信
-fool,65432,愚人
 attention,65421,注意
 club,65275,俱樂部
 simple,65090,簡單的
@@ -8403,7 +8180,6 @@ charlie,63672,通訊中用以代表
 present,63307,現在
 enjoy,63294,享受
 mike,63219,偷懶
-crime,63084,犯罪
 horse,62923,馬
 ground,62860,土地
 american,62835,美國人
@@ -8421,7 +8197,6 @@ key,62153,鑰匙
 boat,62148,船
 quickly,62072,很快地
 gold,61935,黃金
-bar,61927,條
 fish,61813,魚
 mark,61805,標志
 tom,61785,雄性動物
@@ -8440,7 +8215,6 @@ sea,60812,海
 agree,60716,同意
 problems,60633,問題
 detective,60633,偵探
-prison,60581,監獄
 major,60560,主修課
 stick,60548,棍
 offer,60444,給予
@@ -8468,7 +8242,6 @@ forward,59064,向前的
 angry,58748,生氣的
 park,58713,公園
 soul,58677,靈魂
-fighting,58657,戰鬥的
 peter,58654,逐漸消失
 rich,58651,富裕的
 agent,58608,代理商
@@ -8486,7 +8259,6 @@ ice,57545,冰
 mess,57542,食堂
 tough,57486,惡棍
 feels,57388,覺得
-church,57254,教堂
 sad,57179,憂愁的
 cell,57033,單元
 share,56854,部分
@@ -8551,15 +8323,12 @@ upset,52565,弄翻的
 green,52557,綠色
 liked,52485,喜歡
 cute,52240,可愛的
-evil,52175,邪惡
 professor,52026,教授
 contact,51750,聯係
 joke,51728,笑話
 cop,51701,警官
 huge,51581,極大的
-holy,51499,神聖的
 store,51492,商店
-jail,51429,監牢
 likes,51334,愛好的事物
 lawyer,51332,律師
 doubt,51287,懷疑
@@ -8582,7 +8351,6 @@ island,50107,島
 glass,50103,玻璃
 beginning,50069,開始
 cash,49976,現金
-dying,49963,垂死的
 hundred,49823,百
 whose,49808,誰的
 difference,49743,不同
@@ -8616,10 +8384,8 @@ thousand,47934,千
 gives,47900,付出
 experience,47824,經歷
 cheers,47819,乾杯
-victim,47739,受害人
 upon,47699,在...之上
 computer,47672,電腦
-christ,47650,基督
 planet,47564,行星
 promised,47559,承諾
 bus,47534,公共汽車
@@ -8628,7 +8394,6 @@ dirty,47462,骯髒的
 search,47439,搜尋
 staying,47241,剛性結合
 dreams,47210,夢想
-arrest,46994,逮捕
 holding,46938,把持
 suddenly,46833,突然
 usually,46770,通常
@@ -8646,7 +8411,6 @@ aunt,45834,阿姨
 patient,45828,病人
 kitchen,45812,廚房
 aah,45774,裝甲榴彈炮
-fat,45737,脂肪
 passed,45678,已被傳遞的
 final,45614,期末考試
 summer,45611,夏季
@@ -8694,7 +8458,6 @@ nick,43636,刻痕
 otherwise,43596,否則
 pictures,43550,電影院
 fit,43502,適宜
-smoke,43421,煙
 favor,43370,好意
 played,43357,玩耍
 notice,43315,注意
@@ -8710,8 +8473,6 @@ narrator,42916,講述者
 herself,42884,她自己
 london,42880,倫敦
 feelings,42843,感情
-enemy,42799,敵人
-battle,42785,戰役
 ourselves,42731,我們自己
 alex,42710,開放網路檔案係
 dollars,42705,美元
@@ -8729,7 +8490,6 @@ bell,42299,鈴
 west,42219,西方
 legs,42152,木頭支架
 hero,42093,英雄
-destroy,42078,破壞
 stage,42074,階段
 bunch,42064,串
 according,42026,相符的
@@ -8744,7 +8504,6 @@ names,41772,名字
 witness,41753,證人
 upstairs,41732,樓上的
 arm,41726,手臂
-steal,41720,剽竊
 jimmy,41706,鐵撬
 kick,41697,踢
 twice,41693,兩次
@@ -8755,7 +8514,6 @@ indeed,41591,的確
 gas,41535,氣體
 keeping,41371,保管
 energy,41290,精力
-pregnant,41290,懷孕的
 waste,41240,浪費
 helped,41235,幫助
 fired,41193,因禍得福
@@ -8794,7 +8552,6 @@ applause,40194,鼓掌
 however,40098,然而
 pressure,40065,壓
 fresh,40049,新鮮的
-weapon,40033,武器
 sky,39986,天空
 stole,39897,女用披肩
 study,39882,學習
@@ -8849,7 +8606,6 @@ lee,38047,背風處
 animal,38036,動物
 showed,38007,show的過去
 billy,37951,警棍
-shooting,37914,發射
 keeps,37914,罐籠座
 camp,37907,露營
 medical,37844,醫生
@@ -8899,7 +8655,6 @@ justice,36481,正義
 hall,36354,門廳
 commander,36345,司令官
 main,36292,主要部分
-knife,36197,小刀
 necessary,36124,必要的
 although,36046,雖然
 princess,36046,公主
@@ -8933,7 +8688,6 @@ restaurant,35126,餐館
 east,35109,東方
 shouting,35108,呼喊
 blind,35066,蒙蔽物
-ghost,35051,鬼
 cup,35016,杯子
 gotten,35001,get的過去分
 tight,34972,緊的
@@ -9046,7 +8800,6 @@ grandpa,31767,爺爺
 paying,31696,支付的
 character,31657,個性
 teeth,31615,牙齒
-criminal,31574,罪犯
 charles,31567,查爾斯
 chinese,31561,中文
 truly,31514,真實地
@@ -9111,7 +8864,6 @@ female,29953,女性
 release,29892,釋放
 ho,29883,嗬
 cards,29871,一副紙牌
-pray,29862,祈禱
 balls,29799,胡說八道
 destroyed,29789,被毀
 ended,29775,結束的
@@ -9143,7 +8895,6 @@ create,29323,創造
 afford,29290,買得起
 sunday,29282,星期日
 total,29264,全體的
-dumb,29229,啞的
 threw,29223,throw的過
 france,29172,法國
 birth,29167,出生
@@ -9163,7 +8914,6 @@ ours,28853,我們的
 bucks,28842,雄鹿隊
 kevin,28773,凱文
 mister,28739,先生
-ugly,28713,醜陋的
 ryan,28655,賴安
 focus,28619,焦點
 dan,28601,段
@@ -9189,7 +8939,6 @@ whenever,28151,每當
 issue,28140,發行
 thousands,27986,數千
 process,27930,程式
-sword,27928,刀
 shower,27901,陣雨
 weak,27884,不牢固的
 lonely,27863,孤單的
@@ -9250,7 +8999,6 @@ easily,26840,容易地
 discovered,26836,發現
 based,26829,立基於
 screw,26824,螺旋
-insane,26788,患精神病的
 cares,26777,中心諮詢服務
 weather,26740,天氣
 fingers,26736,梳狀剔除器
@@ -9317,7 +9065,6 @@ changes,25456,變化
 details,25451,詳細資料
 thoughts,25436,思想
 divorce,25433,離婚
-funeral,25423,葬禮
 maria,25422,瑪麗亞
 football,25398,足球
 reality,25398,實在
@@ -9355,7 +9102,6 @@ eggs,24897,雞蛋
 goin,24873,全球觀測資訊網
 regret,24846,遺憾
 lesson,24843,課
-lover,24842,愛人
 bread,24828,面包
 andy,24822,安迪
 subject,24820,科目
@@ -9371,7 +9117,6 @@ points,24659,轉軌器
 dating,24645,記日期的
 loss,24625,損失
 secretary,24623,祕書
-revenge,24565,報仇
 santa,24532,聖誕老人
 likely,24527,有可能的
 rent,24451,租金
@@ -9416,7 +9161,6 @@ ocean,23905,海洋
 dna,23889,脫氧核糖核酸
 liar,23882,說謊者
 tour,23875,旅遊
-thief,23870,小偷
 bleep,23861,嗶嗶聲
 lisa,23839,麗莎
 rights,23824,正當權利
@@ -9443,7 +9187,6 @@ results,23478,結果
 toilet,23467,廁所
 event,23463,事件
 shape,23460,形狀
-priest,23453,祭司
 royal,23448,王室
 cheap,23430,便宜的
 romantic,23427,浪漫的
@@ -9532,7 +9275,6 @@ meal,22145,一餐
 deliver,22124,遞送
 answers,22116,答案
 changing,22102,交換
-temple,22036,聖堂
 scary,22035,容易受驚的
 millions,22009,數百萬
 offered,21983,提供
@@ -9541,7 +9283,6 @@ carrying,21905,運載
 official,21871,官員
 jacket,21863,夾克
 switch,21862,開關
-grave,21831,墓穴
 chase,21830,追求
 role,21813,角色
 odd,21790,奇數的
@@ -9551,7 +9292,6 @@ closes,21761,關
 badly,21750,嚴重地
 tall,21737,高的
 confused,21737,困惑的
-affair,21719,事件
 television,21718,電視
 shock,21717,震動
 raised,21712,凸起的
@@ -9578,7 +9318,6 @@ trap,21352,圈套
 charges,21347,費用
 phil,21338,哲學
 bang,21327,重擊
-poison,21323,毒藥
 drove,21309,畜羣
 yourselves,21282,你們自己
 headed,21258,列有標題的
@@ -9604,7 +9343,6 @@ winner,20958,勝利者
 council,20941,會議
 monday,20923,星期一
 crack,20916,裂縫
-threat,20913,恐嚇
 jenny,20899,紡紗機
 physical,20898,身體的
 nation,20894,國家
@@ -9628,12 +9366,10 @@ advantage,20711,優點
 pure,20685,純的
 india,20682,印度
 aside,20677,小聲說的話
-jerk,20633,性情古怪的人
 mail,20627,郵件
 dawn,20598,破曉
 effect,20595,結果
 spell,20592,符咒
-freak,20578,畸形人
 wood,20570,木材
 screwed,20566,以螺絲擰緊的
 enemies,20563,仇敵
@@ -9641,7 +9377,6 @@ gary,20553,蓋理
 awake,20552,醒著的
 chuckling,20547,輕聲地笑
 vacation,20544,假期
-violence,20527,猛烈
 leo,20521,獅子
 modern,20496,現代人
 luke,20488,盧克
@@ -9670,7 +9405,6 @@ dies,20261,死亡
 iron,20252,鐵
 hearts,20232,心
 desire,20229,欲望
-rob,20228,搶奪
 claire,20226,克萊兒
 fred,20224,佛瑞德
 songs,20215,歌曲
@@ -9683,8 +9417,6 @@ swim,20171,遊泳
 burned,20170,burn的過去
 smells,20103,臭味
 joking,20073,戲謔的
-christian,20041,基督徒
-bleeding,20017,出血
 hook,20015,鉤
 beating,20006,打
 protection,19995,保護
@@ -9783,7 +9515,6 @@ winning,18898,勝利
 falls,18897,瀑布
 popular,18896,通俗的
 escaped,18891,避開
-witch,18890,巫婆
 convinced,18875,確信的
 warn,18847,警告
 announcer,18839,節目報告員
@@ -9901,7 +9632,6 @@ parking,17645,停車
 ambulance,17637,救護車
 staring,17630,凝視的
 chances,17624,機會
-sin,17617,罪
 gordon,17605,哥爾丹
 progress,17605,進步
 unusual,17603,不尋常的
@@ -9990,7 +9720,6 @@ morgan,16891,摩根馬
 passion,16878,激情
 writer,16877,作家
 empire,16875,帝國
-curse,16867,咒罵
 hire,16865,租金
 bastards,16864,私生子
 puts,16846,賣出選擇權
@@ -10008,7 +9737,6 @@ design,16691,設計
 movement,16686,運動
 thunder,16685,雷
 object,16680,物體
-loser,16663,失敗者
 pen,16656,鋼筆
 sobbing,16648,嗚咽
 politics,16636,政治
@@ -10086,7 +9814,6 @@ setting,16012,環境
 nothin,15992,人名
 senator,15992,參議員
 services,15982,服務
-robbery,15978,搶掠
 hates,15968,憎恨
 fed,15965,feed的過去
 reward,15944,報酬
@@ -10147,7 +9874,6 @@ guarantee,15493,擔保
 barking,15493,去皮
 gather,15484,集合
 policy,15482,政策
-violent,15464,暴力的
 maid,15457,少女
 childhood,15445,孩童時期
 wasting,15434,造成浪費的
@@ -10164,7 +9890,6 @@ terrific,15296,非常好的
 mac,15285,防水膠布
 crown,15281,王冠
 identity,15281,身份
-virgin,15276,處女
 impressive,15272,給人深刻印象的
 windows,15229,微軟公司生產的
 potential,15193,潛在性
@@ -10203,7 +9928,6 @@ chasing,14899,周鏤
 billion,14895,十億
 duke,14892,公爵
 production,14892,製造
-slave,14888,奴隸
 agents,14888,間諜
 carol,14887,頌歌
 lets,14876,地方交易係統
@@ -10307,7 +10031,6 @@ lion,14069,獅子
 joseph,14059,約瑟夫
 refused,14058,遭拒絕的
 shine,14055,光澤
-assault,14053,攻擊
 hong,14048,行
 jokes,14047,笑話
 breaks,14045,地形突變
@@ -10457,7 +10180,6 @@ betrayed,13199,對…不忠
 servant,13198,僕人
 cap,13198,蓋子
 tyler,13196,泰勒
-bible,13193,聖經
 catherine,13179,輪圈外緣裝有倒
 steel,13177,鋼
 wipe,13177,擦拭
@@ -10477,7 +10199,6 @@ brand,13107,商標
 degree,13103,程度
 painful,13100,痛苦的
 coughing,13093,咳嗽
-religion,13083,宗教
 cats,13076,高級電視研究中
 stephen,13069,斯蒂芬
 influence,13066,影響力
@@ -10495,11 +10216,9 @@ rebecca,12950,麗貝卡
 recent,12948,最近的
 barbara,12947,芭芭拉
 footsteps,12944,步距
-sacred,12939,神聖的
 removed,12931,離開的
 pretending,12910,假裝
 wasted,12909,浪費的
-jewish,12898,猶太人的
 goodnight,12889,晚安
 robot,12886,機械人
 crystal,12885,水晶
@@ -10570,9 +10289,7 @@ smiling,12580,微笑的
 mistress,12573,主婦
 teams,12567,團隊
 product,12560,產品
-beef,12560,牛肉
 whispers,12549,低聲說
-religious,12544,宗教性的
 presents,12544,出品
 identify,12538,識別
 chip,12537,屑片

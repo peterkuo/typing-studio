@@ -1743,14 +1743,15 @@ function onDrillComplete() {
   const total = state.typedCount + state.errorCount;
   const accuracy = total > 0 ? Math.round((state.typedCount / total) * 100) : 100;
 
-  const kbTag = layout === 'en_qwerty' ? '[英打] ' : '[注音] ';
+  const kbTag = layout === 'en_qwerty' ? t('histTagEn') : layout === 'ja_romaji' ? t('histTagJa') : t('histTagZh');
+  const curLessonObj = lessonsList.find(l => l.id === state.currentLesson) || lessonsList[0];
   const label = state.tab === 'words'
-    ? `${kbTag}詞彙實戰 (${state.wordFreqMode === 'zipf' ? '詞頻機率' : state.wordFreqMode === 'uniform' ? '均等亂數' : '進階加強'})`
+    ? `${kbTag}${t('histWords')}`
     : state.weakDrillMode
-      ? `${kbTag}弱點按鍵特訓`
-      : `${kbTag}${(lessonsList.find(l => l.id === state.currentLesson) || lessonsList[0]).title}`;
+      ? `${kbTag}${t('histWeak')}`
+      : `${kbTag}${getLocalizedLessonTitle(curLessonObj)}`;
 
-  const nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const nowStr = new Date().toLocaleTimeString(state.options.uiLang || 'zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   saved.history.unshift({ time: nowStr, label, speed, accuracy, keys: state.typedCount });
   if (saved.history.length > 50) saved.history.pop();
 
@@ -1779,9 +1780,16 @@ function onDrillComplete() {
       if (!state.weakDrillMode && state.currentLesson < lessonsList.length) {
         state.currentLesson++;
         setUnlockedLessonForActiveLayout(state.currentLesson);
-        showBanner(`恭喜完成本課！${starStr}${badgeStr} 已進入「${lessonsList[state.currentLesson - 1].title}」`);
+        const nextTitle = getLocalizedLessonTitle(lessonsList[state.currentLesson - 1]);
+        showBanner(t('bannerLessonNext').replace('{extra}', `${starStr}${badgeStr}`).replace('{title}', nextTitle));
       } else {
-        showBanner(`完成 5 回合練習！${starStr}${badgeStr}（${speed} ${t('speedUnit')} · ${accuracy}%）`);
+        showBanner(
+          t('bannerDrillDone')
+            .replace('{extra}', `${starStr}${badgeStr}`)
+            .replace('{speed}', String(speed))
+            .replace('{unit}', t('speedUnit'))
+            .replace('{acc}', String(accuracy))
+        );
       }
       fireConfetti();
       populateLessonSelect();
@@ -2028,7 +2036,7 @@ function syncFingerPrefsUI() {
         sel.appendChild(extraOpt);
       }
       extraOpt.value = eff.zone;
-      extraOpt.textContent = `${eff.finger}（自訂）`;
+      extraOpt.textContent = `${getFingerNameLocalized(eff.zone)}${t('optFingerCustomTag')}`;
     } else if (extraOpt) {
       extraOpt.remove();
     }
@@ -2197,22 +2205,31 @@ function buildFingerPrefsUI() {
   });
 }
 
+function getLocalizedLessonTitle(l) {
+  const uiLang = state.options.uiLang || 'zh-TW';
+  if (uiLang === 'ja' && l.titleJa) return l.titleJa;
+  if (uiLang === 'en' && l.titleEn) return l.titleEn;
+  return l.title;
+}
+
+function getDisplayProfileName(prof) {
+  if (!prof) return t('defaultUserName');
+  if (prof.id === 'user_default' && (!prof.name || prof.name === '預設使用者')) {
+    return t('defaultUserName');
+  }
+  return prof.name;
+}
+
 function populateLessonSelect() {
   const select = document.getElementById('lesson-select');
   if (!select) return;
   const layout = getActiveLayout();
-  const uiLang = state.options.uiLang || 'zh-TW';
   const list = getLessonsForLayout(layout);
   const gStars = (state.options.gamification && getGamifyData().lessonStars?.[layout]) || {};
   select.innerHTML = list
     .map(l => {
       const stars = gStars[l.id] ? `${'⭐'.repeat(gStars[l.id])} ` : '';
-      const title = uiLang === 'ja' && l.titleJa
-        ? l.titleJa
-        : uiLang === 'en' && l.titleEn
-          ? l.titleEn
-          : l.title;
-      return `<option value="${l.id}">${stars}${title}</option>`;
+      return `<option value="${l.id}">${stars}${getLocalizedLessonTitle(l)}</option>`;
     })
     .join('');
   select.value = String(state.currentLesson);
@@ -2327,7 +2344,7 @@ function applyCustomImport(mode) {
   const isEn = layout === 'en_qwerty';
   const isJa = layout === 'ja_romaji';
   if (!text) {
-    statusEl.textContent = '請先貼上詞彙或選擇檔案。';
+    statusEl.textContent = t('impMsgEmpty');
     return;
   }
 
@@ -2337,11 +2354,7 @@ function applyCustomImport(mode) {
       ? parseCustomJaText(text, state.options.jaRomajiStyle || 'hepburn')
       : buildWordPoolFromRaw(text, true);
   if (imported.length === 0) {
-    statusEl.textContent = isEn
-      ? '未偵測到有效的 2 字母以上英文單字。'
-      : isJa
-        ? '未偵測到有效的假名或羅馬字單字。'
-        : '未偵測到有效的 2 字以上中文詞彙。';
+    statusEl.textContent = t('impMsgNoValid');
     return;
   }
 
@@ -2349,7 +2362,7 @@ function applyCustomImport(mode) {
     if (isEn) activeEnWordPool = imported;
     else if (isJa) activeJaWordPool = imported;
     else activeWordPool = imported;
-    statusEl.textContent = `已切換為自訂詞庫，共 ${imported.length.toLocaleString()} 詞！`;
+    statusEl.textContent = t('impMsgReplaced').replace('{n}', imported.length.toLocaleString());
   } else {
     const targetPool = isEn ? activeEnWordPool : isJa ? activeJaWordPool : activeWordPool;
     const seen = new Set(targetPool.map(w => w.word));
@@ -2367,7 +2380,9 @@ function applyCustomImport(mode) {
         added++;
       }
     }
-    statusEl.textContent = `已加入 ${added.toLocaleString()} 個新詞（總計 ${targetPool.length.toLocaleString()} 詞）！`;
+    statusEl.textContent = t('impMsgMerged')
+      .replace('{added}', added.toLocaleString())
+      .replace('{total}', targetPool.length.toLocaleString());
   }
 
   state.recentWords = [];
@@ -2383,8 +2398,9 @@ function syncAccountUI() {
 
   const dName = document.getElementById('drawer-user-name');
   const hName = document.getElementById('hud-user-name');
-  if (dName) dName.textContent = active.name;
-  if (hName) hName.textContent = active.name;
+  const activeDisplayName = getDisplayProfileName(active);
+  if (dName) dName.textContent = activeDisplayName;
+  if (hName) hName.textContent = activeDisplayName;
 
   const listEl = document.getElementById('account-list');
   if (!listEl) return;
@@ -2392,6 +2408,7 @@ function syncAccountUI() {
   const allProfiles = Object.values(profilesStore.profiles);
   listEl.innerHTML = allProfiles.map(prof => {
     const isActive = prof.id === profilesStore.activeProfileId;
+    const displayName = getDisplayProfileName(prof);
     const unlockedCnt = prof.data.options.unlockAll
       ? 41
       : getUnlockedKeysForLesson(prof.data.unlockedLesson || 1).length;
@@ -2402,11 +2419,11 @@ function syncAccountUI() {
       <div class="rounded-xl p-3 border flex flex-wrap items-center justify-between gap-2 transition ${isActive ? 'border-sky-500 bg-sky-500/10' : 'border-slate-400/20 hover:border-sky-500/60'}">
         <button type="button" data-switch-id="${prof.id}" class="flex-1 text-left flex items-center gap-2.5 min-w-[180px] cursor-pointer">
           <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-black shrink-0 ${isActive ? 'bg-sky-600 text-white' : 'bg-slate-400/20'}">
-            ${escapeHtml(prof.name.slice(0, 1))}
+            ${escapeHtml(displayName.slice(0, 1))}
           </span>
           <div class="min-w-0">
             <div class="font-bold text-sm flex items-center gap-1.5 truncate">
-              <span>${escapeHtml(prof.name)}</span>
+              <span>${escapeHtml(displayName)}</span>
               ${isActive ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-600 text-white">${t('accActiveBadge')}</span>` : ''}
             </div>
             <div class="text-[11px] opacity-65">
@@ -2439,17 +2456,17 @@ function syncAccountUI() {
       const newName = input.value.trim();
       const statusEl = document.getElementById('account-status-msg');
       if (!newName) {
-        input.value = prof.name;
+        input.value = getDisplayProfileName(prof);
         input.focus();
         input.select();
-        if (statusEl) statusEl.textContent = `請在上方輸入框修改「${prof.name}」的新名稱後，再點一次「改名」。`;
+        if (statusEl) statusEl.textContent = t('accMsgRenameHint').replace('{name}', getDisplayProfileName(prof));
         return;
       }
       prof.name = newName.slice(0, 20);
       input.value = '';
       persistData();
       syncAccountUI();
-      if (statusEl) statusEl.textContent = `已更名為「${prof.name}」！`;
+      if (statusEl) statusEl.textContent = t('accMsgRenamed').replace('{name}', prof.name);
     });
   });
 
@@ -2460,10 +2477,11 @@ function syncAccountUI() {
       if (!prof || Object.keys(profilesStore.profiles).length <= 1) return;
       if (btn.dataset.confirming !== '1') {
         btn.dataset.confirming = '1';
-        btn.textContent = '確定刪除？';
+        btn.textContent = t('accDeleteConfirm');
         btn.classList.add('bg-rose-600', 'text-white');
         return;
       }
+      const deletedName = getDisplayProfileName(prof);
       delete profilesStore.profiles[id];
       if (profilesStore.activeProfileId === id) {
         const nextId = Object.keys(profilesStore.profiles)[0];
@@ -2473,7 +2491,7 @@ function syncAccountUI() {
         syncAccountUI();
       }
       const statusEl = document.getElementById('account-status-msg');
-      if (statusEl) statusEl.textContent = `已刪除帳號「${prof.name}」。`;
+      if (statusEl) statusEl.textContent = t('accMsgDeleted').replace('{name}', deletedName);
     });
   });
 }
@@ -2522,14 +2540,18 @@ function switchProfile(profileId) {
     updateUI();
   });
 
-  showBanner(`已切換至「${prof.name}」（已解鎖第 ${getUnlockedLessonForActiveLayout()} 課）`);
+  showBanner(
+    t('bannerSwitchedProfile')
+      .replace('{name}', getDisplayProfileName(prof))
+      .replace('{lesson}', String(getUnlockedLessonForActiveLayout()))
+  );
 }
 
 function createProfile(rawName) {
   const name = String(rawName || '').trim().slice(0, 20);
   const statusEl = document.getElementById('account-status-msg');
   if (!name) {
-    if (statusEl) statusEl.textContent = '請輸入帳號名稱。';
+    if (statusEl) statusEl.textContent = t('accMsgEnterName');
     return;
   }
   const id = 'user_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
@@ -2557,11 +2579,12 @@ function exportCurrentProfile() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `打字進度_${prof.name}.json`;
+  const displayName = getDisplayProfileName(prof);
+  a.download = `typing-studio_${displayName}.json`;
   a.click();
   URL.revokeObjectURL(url);
   const statusEl = document.getElementById('account-status-msg');
-  if (statusEl) statusEl.textContent = `已匯出「${prof.name}」的進度與指法備份檔！`;
+  if (statusEl) statusEl.textContent = t('accMsgExported').replace('{name}', displayName);
 }
 
 function importProfileFile(file) {
@@ -2582,9 +2605,9 @@ function importProfileFile(file) {
         data
       };
       switchProfile(id);
-      if (statusEl) statusEl.textContent = `已成功匯入並登入「${name}」！`;
+      if (statusEl) statusEl.textContent = t('accMsgImported').replace('{name}', name);
     } catch {
-      if (statusEl) statusEl.textContent = '匯入失敗：請確認檔案為正確的 .json 備份檔。';
+      if (statusEl) statusEl.textContent = t('accMsgImportFail');
     }
   };
   reader.readAsText(file, 'utf-8');
@@ -2822,7 +2845,7 @@ function init() {
     const reader = new FileReader();
     reader.onload = (ev) => {
       document.getElementById('custom-import-text').value = String(ev.target.result || '');
-      document.getElementById('custom-import-status').textContent = `已載入：${file.name}`;
+      document.getElementById('custom-import-status').textContent = t('impMsgLoadedFile').replace('{name}', file.name);
     };
     reader.readAsText(file, 'utf-8');
   });
@@ -2831,16 +2854,18 @@ function init() {
   document.getElementById('btn-import-replace').addEventListener('click', () => applyCustomImport('replace'));
   document.getElementById('btn-import-reset').addEventListener('click', () => {
     const layout = getActiveLayout();
+    let count = 0;
     if (layout === 'en_qwerty') {
       activeEnWordPool = [...defaultEnWordPool];
-      document.getElementById('custom-import-status').textContent = `已恢復內建英文高頻 ${defaultEnWordPool.length.toLocaleString()} 單字庫。`;
+      count = defaultEnWordPool.length;
     } else if (layout === 'ja_romaji') {
       activeJaWordPool = [...defaultJaWordPool];
-      document.getElementById('custom-import-status').textContent = `已恢復內建日語詞庫（${defaultJaWordPool.length.toLocaleString()} 語）。`;
+      count = defaultJaWordPool.length;
     } else {
       activeWordPool = [...defaultWordPool];
-      document.getElementById('custom-import-status').textContent = `已恢復內建 TBCL 台灣高頻 ${defaultWordPool.length.toLocaleString()} 詞庫。`;
+      count = defaultWordPool.length;
     }
+    document.getElementById('custom-import-status').textContent = t('impMsgRestored').replace('{n}', count.toLocaleString());
     state.recentWords = [];
     state.currentDrill = 1;
     generateWordsDrill();

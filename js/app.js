@@ -90,15 +90,18 @@ function getKeyPitchHz(code) {
 let cachedTwVoice = null;
 let cachedEnVoice = null;
 let cachedJaVoice = null;
+let cachedKoVoice = null;
 
 function getVoiceForLang(lang) {
   if (!('speechSynthesis' in window)) return null;
   const low = lang.toLowerCase();
   const isEn = low.startsWith('en');
   const isJa = low.startsWith('ja');
+  const isKo = low.startsWith('ko');
   if (isEn && cachedEnVoice) return cachedEnVoice;
   if (isJa && cachedJaVoice) return cachedJaVoice;
-  if (!isEn && !isJa && cachedTwVoice) return cachedTwVoice;
+  if (isKo && cachedKoVoice) return cachedKoVoice;
+  if (!isEn && !isJa && !isKo && cachedTwVoice) return cachedTwVoice;
 
   const voices = window.speechSynthesis.getVoices();
   if (isEn) {
@@ -112,6 +115,12 @@ function getVoiceForLang(lang) {
       || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja'))
       || null;
     return cachedJaVoice;
+  }
+  if (isKo) {
+    cachedKoVoice = voices.find(v => v.lang && v.lang.toLowerCase() === 'ko-kr')
+      || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ko'))
+      || null;
+    return cachedKoVoice;
   }
   cachedTwVoice = voices.find(v => v.lang && v.lang.toLowerCase() === 'zh-tw')
     || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'))
@@ -219,13 +228,25 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
       if (completedWord) {
         const ttsLang = layout === 'en_qwerty' ? 'en-US'
           : layout === 'ja_romaji' ? 'ja-JP'
+          : layout === 'ko_2set' ? 'ko-KR'
           : 'zh-TW';
         speakText(completedWord, ttsLang, 1.05);
       }
       return;
     }
 
-    if (isLatin) {
+    if (layout === 'ko_2set') {
+      if (completedWord) {
+        speakText(completedWord, 'ko-KR', 1.05);
+        return;
+      }
+      if (keyCode === 'Space') return;
+      const jamo = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[keyCode]) || null;
+      if (jamo) {
+        speakText(jamo, 'ko-KR', 1.3);
+        return;
+      }
+    } else if (isLatin) {
       if (completedWord) {
         speakText(completedWord, layout === 'ja_romaji' ? 'ja-JP' : 'en-US', 1.05);
         return;
@@ -251,8 +272,8 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
     }
   }
 
-  // 英文／日文羅馬字模式在任何音效下，Space 皆不發音
-  if (isCorrect && isLatin && keyCode === 'Space') return;
+  // 英文／日文羅馬字／韓文模式在任何音效下，Space 皆不發音
+  if (isCorrect && (isLatin || layout === 'ko_2set') && keyCode === 'Space') return;
 
   const ctx = ensureAudioContext();
   if (!ctx) return;
@@ -277,7 +298,8 @@ const defaultSavedData = {
   unlockedLessonByLayout: {
     zhuyin: 1,
     en_qwerty: 1,
-    ja_romaji: 1
+    ja_romaji: 1,
+    ko_2set: 1
   },
   totalKeystrokes: 0,
   weakKeys: {},
@@ -286,14 +308,14 @@ const defaultSavedData = {
   gamificationData: {
     xp: 0,
     bestCombo: 0,
-    lessonStars: { zhuyin: {}, en_qwerty: {}, ja_romaji: {} },
+    lessonStars: { zhuyin: {}, en_qwerty: {}, ja_romaji: {}, ko_2set: {} },
     streakDays: 0,
     lastPracticeDate: null,
     badges: []
   },
   options: {
-    keyboardLayout: 'zhuyin', // 'zhuyin' | 'en_qwerty' | 'ja_romaji'
-    uiLang: 'zh-TW',          // 'zh-TW' | 'en' | 'ja'
+    keyboardLayout: 'zhuyin', // 'zhuyin' | 'en_qwerty' | 'ja_romaji' | 'ko_2set'
+    uiLang: 'zh-TW',          // 'zh-TW' | 'en' | 'ja' | 'ko'
     sound: true,
     soundMode: 'zhuyin', // 'zhuyin' | 'piano' | 'click'
     enLegends: true,
@@ -303,6 +325,7 @@ const defaultSavedData = {
     enDeckId: 'tw_junior',
     jaDeckId: 'ja_kana_basic',
     jaRomajiStyle: 'hepburn', // 'hepburn' | 'kunrei'
+    koDeckId: 'ko_basic',
     showHands: true,
     strictMode: true,
     unlockAll: false,
@@ -325,6 +348,7 @@ function normalizeUserData(parsed) {
       zhuyin: legacyUnlocked,
       en_qwerty: 1,
       ja_romaji: 1,
+      ko_2set: 1,
       ...(parsed.unlockedLessonByLayout || {})
     },
     gamificationData: {
@@ -333,7 +357,8 @@ function normalizeUserData(parsed) {
       lessonStars: {
         zhuyin: { ...((gRaw.lessonStars && gRaw.lessonStars.zhuyin) || {}) },
         en_qwerty: { ...((gRaw.lessonStars && gRaw.lessonStars.en_qwerty) || {}) },
-        ja_romaji: { ...((gRaw.lessonStars && gRaw.lessonStars.ja_romaji) || {}) }
+        ja_romaji: { ...((gRaw.lessonStars && gRaw.lessonStars.ja_romaji) || {}) },
+        ko_2set: { ...((gRaw.lessonStars && gRaw.lessonStars.ko_2set) || {}) }
       },
       streakDays: Number(gRaw.streakDays) || 0,
       lastPracticeDate: gRaw.lastPracticeDate || null,
@@ -357,6 +382,9 @@ function detectInitialLocaleOptions() {
   const hasLang = (code) => typeof I18N !== 'undefined' && Boolean(I18N[code]);
   if (navLang.startsWith('ja') && hasLang('ja')) {
     return { uiLang: 'ja', keyboardLayout: 'ja_romaji' };
+  }
+  if (navLang.startsWith('ko') && hasLang('ko')) {
+    return { uiLang: 'ko', keyboardLayout: 'ko_2set' };
   }
   if (navLang.startsWith('zh-tw') || navLang.startsWith('zh-hk') || navLang.startsWith('zh-hant')) {
     return { uiLang: 'zh-TW', keyboardLayout: 'zhuyin' };
@@ -685,9 +713,11 @@ function generateLessonDrill() {
       const code = (nonSpaceSecondary.length > 0 && Math.random() > 0.7)
         ? pickRandom(nonSpaceSecondary)
         : pickRandom(fallbackPool);
-      const disp = isLatinLayout(layout)
-        ? CODE_TO_KEY[code].en.toLowerCase()
-        : CODE_TO_KEY[code].zh;
+      const disp = layout === 'ko_2set'
+        ? getKeyPrimarySymbol(code, 'ko_2set')
+        : isLatinLayout(layout)
+          ? CODE_TO_KEY[code].en.toLowerCase()
+          : CODE_TO_KEY[code].zh;
       targets.push({ code, displayZh: disp });
     }
     if (g < groups - 1) {
@@ -707,7 +737,9 @@ function getFilteredWordPool() {
     ? activeEnWordPool
     : layout === 'ja_romaji'
       ? activeJaWordPool
-      : activeWordPool;
+      : layout === 'ko_2set'
+        ? activeKoWordPool
+        : activeWordPool;
   let pool = sourcePool;
   if (state.wordRankRange === '500') {
     pool = sourcePool.slice(0, 500);
@@ -732,6 +764,64 @@ function generateWordsDrill() {
   const box = document.getElementById('typing-display-box');
   const availWidth = (box && box.clientWidth > 200) ? (box.clientWidth - 72) : 820;
   const isProjector = state.options.projector;
+
+  if (layout === 'ko_2set') {
+    // 韓文 2-Set 詞彙實戰：顯示韓文音節＋下方字母拆解鍵位＋可選英文釋義
+    const charW = isProjector ? 74 : 52;
+    const wordOverhead = isProjector ? 32 : 24;
+    const gapW = 14;
+    const maxWords = isProjector ? 4 : 5;
+    const maxTotalChars = isProjector ? 8 : 11;
+
+    const chosen = [];
+    let totalChars = 0;
+    let usedWidth = 0;
+    let attempts = 0;
+
+    while (candidatePool.length > 0 && chosen.length < maxWords && totalChars < maxTotalChars && attempts < 80) {
+      attempts++;
+      const idx = sampleWeightedIndex(candidatePool, state.wordFreqMode);
+      const picked = candidatePool.splice(idx, 1)[0];
+      if (!picked || !picked.chars) continue;
+
+      const cLen = picked.chars.length;
+      const estW = cLen * charW + wordOverhead + (chosen.length > 0 ? gapW : 0);
+      if (chosen.length > 0 && (totalChars + cLen > maxTotalChars || usedWidth + estW > availWidth)) {
+        continue;
+      }
+      chosen.push(picked);
+      totalChars += cLen;
+      usedWidth += estW;
+    }
+
+    if (chosen.length === 0) {
+      const fb = buildKoDeckPool('ko_basic').slice(0, 3);
+      chosen.push(...fb);
+    }
+
+    state.recentWords.push(...chosen.map(c => c.word));
+    if (state.recentWords.length > 60) state.recentWords = state.recentWords.slice(-60);
+
+    const targets = [];
+    const wordItems = chosen.map((item, wIdx) => {
+      const chars = item.chars.map((ch, cIdx) => {
+        const codes = ch.codes.map(ck => {
+          const targetIndex = targets.length;
+          targets.push({ code: ck.code, displayZh: ck.sym, wordIdx: wIdx, charIdx: cIdx });
+          return { sym: ck.sym, code: ck.code, targetIndex };
+        });
+        return { c: ch.c, codes };
+      });
+      return { word: item.word, rank: item.rank, freq: item.freq, en: item.gloss || '', chars };
+    });
+
+    state.wordItems = wordItems;
+    state.flatTargets = targets;
+    resetRoundStats();
+    renderPrompt();
+    updateUI();
+    return;
+  }
 
   if (layout === 'ja_romaji') {
     // 日語羅馬字詞彙實戰：顯示日語詞彙（漢字／假名）＋羅馬字逐鍵提示＋可選英文釋義
@@ -1218,8 +1308,9 @@ function updateUI() {
   drawerPracticeControls.classList.toggle('hidden', !isPractice);
 
   const isJaLayout = layout === 'ja_romaji';
+  const isKoLayout = layout === 'ko_2set';
   const isLatin = isLatinLayout(layout);
-  const kbPrefix = isEnLayout ? 'EN · ' : isJaLayout ? 'JA · ' : '';
+  const kbPrefix = isEnLayout ? 'EN · ' : isJaLayout ? 'JA · ' : isKoLayout ? 'KO · ' : '';
   if (state.tab === 'lessons') {
     hudBadge.textContent = state.weakDrillMode
       ? `${kbPrefix}${t('weakHud')}`
@@ -1228,16 +1319,16 @@ function updateUI() {
     lessonControls.classList.remove('hidden');
     wordControls.classList.add('hidden');
   } else if (state.tab === 'words') {
-    hudBadge.textContent = isEnLayout ? t('wordsHudEn') : isJaLayout ? t('wordsHudJa') : t('wordsHudZh');
+    hudBadge.textContent = isEnLayout ? t('wordsHudEn') : isJaLayout ? t('wordsHudJa') : isKoLayout ? t('wordsHudKo') : t('wordsHudZh');
     drillVal.textContent = `${t('groupPrefix')}${state.currentDrill}${t('groupSuffix')}`;
     lessonControls.classList.add('hidden');
     wordControls.classList.remove('hidden');
 
     const filteredLen = getFilteredWordPool().length;
-    const totalLen = (isEnLayout ? activeEnWordPool : isJaLayout ? activeJaWordPool : activeWordPool).length;
+    const totalLen = (isEnLayout ? activeEnWordPool : isJaLayout ? activeJaWordPool : isKoLayout ? activeKoWordPool : activeWordPool).length;
     const zhDeckSel = document.getElementById('zh-deck-select');
     if (zhDeckSel) {
-      zhDeckSel.classList.toggle('hidden', isLatin);
+      zhDeckSel.classList.toggle('hidden', layout !== 'zhuyin');
       zhDeckSel.value = state.options.zhDeckId || 'tbcl_3000';
     }
     const enDeckSel = document.getElementById('en-deck-select');
@@ -1254,6 +1345,11 @@ function updateUI() {
     if (jaStyleSel) {
       jaStyleSel.classList.toggle('hidden', !isJaLayout);
       jaStyleSel.value = state.options.jaRomajiStyle || 'hepburn';
+    }
+    const koDeckSel = document.getElementById('ko-deck-select');
+    if (koDeckSel) {
+      koDeckSel.classList.toggle('hidden', !isKoLayout);
+      koDeckSel.value = state.options.koDeckId || 'ko_basic';
     }
     document.getElementById('word-pool-count').textContent =
       `${t('poolCountPrefix')}${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} ${t('poolCountUnit')}`;
@@ -1326,7 +1422,9 @@ function renderMasteryHeatmap() {
   const detailEl = document.getElementById('heatmap-key-detail');
   if (!kbEl) return;
 
-  const isEnLayout = isLatinLayout(getActiveLayout());
+  const layout = getActiveLayout();
+  const isEnLayout = isLatinLayout(layout);
+  const isKoLayout = layout === 'ko_2set';
   const stats = saved.keyStats || {};
   const weaks = saved.weakKeys || {};
   const offsets = ['pl-0', 'pl-5', 'pl-7', 'pl-10', 'justify-center'];
@@ -1336,6 +1434,10 @@ function renderMasteryHeatmap() {
 
   const formatKeyLabel = (k) => {
     if (k.wide) return 'SPACE';
+    if (isKoLayout) {
+      const j = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[k.code]) || null;
+      return j ? (state.options.enLegends ? `${j} (${k.en})` : j) : k.en;
+    }
     if (isEnLayout) return k.en;
     return state.options.enLegends ? `${k.zh} (${k.en})` : k.zh;
   };
@@ -1390,6 +1492,9 @@ function renderMasteryHeatmap() {
 
       if (k.wide) {
         btn.innerHTML = `<span>SPACE</span>${acc !== null ? `<span class="text-[10px] font-mono opacity-85">${acc}%</span>` : ''}`;
+      } else if (isKoLayout) {
+        const j = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[k.code]) || k.en;
+        btn.innerHTML = `<span class="text-xs font-bold">${j}</span>${accBadge}`;
       } else if (isEnLayout) {
         btn.innerHTML = `<span class="text-xs font-black">${k.en}</span>${accBadge}`;
       } else {
@@ -1518,11 +1623,19 @@ const onboardingState = {
 function updateOnboardingUI() {
   const modal = document.getElementById('onboarding-modal');
   if (!modal) return;
-  const isZhuyin = getActiveLayout() === 'zhuyin';
+  const layout = getActiveLayout();
   const fSub = document.getElementById('ob-key-f-sub');
   const jSub = document.getElementById('ob-key-j-sub');
-  if (fSub) fSub.classList.toggle('hidden', !isZhuyin);
-  if (jSub) jSub.classList.toggle('hidden', !isZhuyin);
+  const subF = layout === 'zhuyin' ? 'ㄑ' : layout === 'ko_2set' ? 'ㄹ' : '';
+  const subJ = layout === 'zhuyin' ? 'ㄨ' : layout === 'ko_2set' ? 'ㅓ' : '';
+  if (fSub) {
+    fSub.textContent = subF;
+    fSub.classList.toggle('hidden', !subF);
+  }
+  if (jSub) {
+    jSub.textContent = subJ;
+    jSub.classList.toggle('hidden', !subJ);
+  }
 
   const fCard = document.getElementById('ob-key-f');
   const jCard = document.getElementById('ob-key-j');
@@ -1743,7 +1856,10 @@ function onDrillComplete() {
   const total = state.typedCount + state.errorCount;
   const accuracy = total > 0 ? Math.round((state.typedCount / total) * 100) : 100;
 
-  const kbTag = layout === 'en_qwerty' ? t('histTagEn') : layout === 'ja_romaji' ? t('histTagJa') : t('histTagZh');
+  const kbTag = layout === 'en_qwerty' ? t('histTagEn')
+    : layout === 'ja_romaji' ? t('histTagJa')
+    : layout === 'ko_2set' ? t('histTagKo')
+    : t('histTagZh');
   const curLessonObj = lessonsList.find(l => l.id === state.currentLesson) || lessonsList[0];
   const label = state.tab === 'words'
     ? `${kbTag}${t('histWords')}`
@@ -2207,6 +2323,7 @@ function buildFingerPrefsUI() {
 
 function getLocalizedLessonTitle(l) {
   const uiLang = state.options.uiLang || 'zh-TW';
+  if (uiLang === 'ko' && l.titleKo) return l.titleKo;
   if (uiLang === 'ja' && l.titleJa) return l.titleJa;
   if (uiLang === 'en' && l.titleEn) return l.titleEn;
   return l.title;
@@ -2260,6 +2377,13 @@ function populateDeckSelects() {
   const jaStyleSel = document.getElementById('ja-romaji-style-select');
   if (jaStyleSel) {
     jaStyleSel.value = state.options.jaRomajiStyle || 'hepburn';
+  }
+  const koDeckSel = document.getElementById('ko-deck-select');
+  if (koDeckSel && typeof KO_DECKS_META !== 'undefined') {
+    koDeckSel.innerHTML = KO_DECKS_META
+      .map(d => `<option value="${d.id}">${t('koDeck_' + d.id)}</option>`)
+      .join('');
+    koDeckSel.value = state.options.koDeckId || 'ko_basic';
   }
 }
 
@@ -2384,6 +2508,7 @@ function applyCustomImport(mode) {
   const layout = getActiveLayout();
   const isEn = layout === 'en_qwerty';
   const isJa = layout === 'ja_romaji';
+  const isKo = layout === 'ko_2set';
   if (!text) {
     statusEl.textContent = t('impMsgEmpty');
     return;
@@ -2393,7 +2518,9 @@ function applyCustomImport(mode) {
     ? buildEnWordPoolFromRaw(text, true)
     : isJa
       ? parseCustomJaText(text, state.options.jaRomajiStyle || 'hepburn')
-      : buildWordPoolFromRaw(text, true);
+      : isKo
+        ? parseCustomKoText(text)
+        : buildWordPoolFromRaw(text, true);
   if (imported.length === 0) {
     statusEl.textContent = t('impMsgNoValid');
     return;
@@ -2402,16 +2529,17 @@ function applyCustomImport(mode) {
   if (mode === 'replace') {
     if (isEn) activeEnWordPool = imported;
     else if (isJa) activeJaWordPool = imported;
+    else if (isKo) activeKoWordPool = imported;
     else activeWordPool = imported;
     statusEl.textContent = t('impMsgReplaced').replace('{n}', imported.length.toLocaleString());
   } else {
-    const targetPool = isEn ? activeEnWordPool : isJa ? activeJaWordPool : activeWordPool;
+    const targetPool = isEn ? activeEnWordPool : isJa ? activeJaWordPool : isKo ? activeKoWordPool : activeWordPool;
     const seen = new Set(targetPool.map(w => w.word));
     let added = 0;
     for (const item of imported) {
       if (!seen.has(item.word)) {
         seen.add(item.word);
-        targetPool.push(isJa ? { ...item, rank: targetPool.length + 1 } : {
+        targetPool.push((isJa || isKo) ? { ...item, rank: targetPool.length + 1 } : {
           word: item.word,
           rank: targetPool.length + 1,
           explicitFreq: item.explicitFreq,
@@ -2565,6 +2693,9 @@ function switchProfile(profileId) {
   if (typeof selectJaDeck === 'function') {
     selectJaDeck(state.options.jaDeckId || 'ja_kana_basic', state.options.jaRomajiStyle || 'hepburn');
   }
+  if (typeof selectKoDeck === 'function') {
+    selectKoDeck(state.options.koDeckId || 'ko_basic');
+  }
   buildKeyboardDOM(layout);
   syncOptionsUI();
   applyTheme();
@@ -2661,6 +2792,9 @@ function init() {
   if (typeof selectJaDeck === 'function') {
     selectJaDeck(state.options.jaDeckId || 'ja_kana_basic', state.options.jaRomajiStyle || 'hepburn');
   }
+  if (typeof selectKoDeck === 'function') {
+    selectKoDeck(state.options.koDeckId || 'ko_basic');
+  }
   buildKeyboardDOM(getActiveLayout());
   buildThemeSwatchesUI();
   buildFingerPrefsUI();
@@ -2719,6 +2853,18 @@ function init() {
     jaStyleSel.addEventListener('change', (e) => {
       state.options.jaRomajiStyle = e.target.value;
       selectJaDeck(state.options.jaDeckId || 'ja_kana_basic', state.options.jaRomajiStyle);
+      state.recentWords = [];
+      state.currentDrill = 1;
+      persistData();
+      e.target.blur();
+      generateWordsDrill();
+    });
+  }
+  const koDeckSel = document.getElementById('ko-deck-select');
+  if (koDeckSel && typeof KO_DECKS_META !== 'undefined') {
+    koDeckSel.addEventListener('change', (e) => {
+      state.options.koDeckId = e.target.value;
+      selectKoDeck(state.options.koDeckId);
       state.recentWords = [];
       state.currentDrill = 1;
       persistData();
@@ -2902,6 +3048,9 @@ function init() {
     } else if (layout === 'ja_romaji') {
       activeJaWordPool = [...defaultJaWordPool];
       count = defaultJaWordPool.length;
+    } else if (layout === 'ko_2set') {
+      activeKoWordPool = [...defaultKoWordPool];
+      count = defaultKoWordPool.length;
     } else {
       activeWordPool = [...defaultWordPool];
       count = defaultWordPool.length;

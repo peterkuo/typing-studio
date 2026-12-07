@@ -388,6 +388,7 @@ body.projector-mode .word-zhuyin-sub {
             <option value="zhuyin" data-i18n="kbZhuyin">🇹🇼 注音打字 (大千)</option>
             <option value="en_qwerty" data-i18n="kbEnQwerty">🔤 英文打字 (QWERTY)</option>
             <option value="ja_romaji" data-i18n="kbJaRomaji">🇯🇵 日文打字 (羅馬字)</option>
+            <option value="ko_2set" data-i18n="kbKo2Set">🇰🇷 韓文打字 (2-Set)</option>
           </select>
           <nav class="flex items-center gap-1" id="main-nav">
             <button data-tab="lessons" data-i18n="navLessons" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white">課程練習</button>
@@ -410,6 +411,7 @@ body.projector-mode .word-zhuyin-sub {
             <option value="zh-TW">🌐 繁體中文</option>
             <option value="en">🌐 English</option>
             <option value="ja">🌐 日本語</option>
+            <option value="ko">🌐 한국어</option>
           </select>
           <select id="drawer-theme-select" class="px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
             <option value="light" data-i18n="theme_light">☀ 柔和米白</option>
@@ -447,6 +449,7 @@ body.projector-mode .word-zhuyin-sub {
           <select id="zh-deck-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="en-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="ja-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="ko-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="ja-romaji-style-select" class="hidden text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
             <option value="hepburn" data-i18n="romajiStyleHepburn">赫本式 (shi/chi/tsu)</option>
             <option value="kunrei" data-i18n="romajiStyleKunrei">訓令式 (si/ti/tu)</option>
@@ -722,6 +725,7 @@ body.projector-mode .word-zhuyin-sub {
               <option value="zhuyin" data-i18n="kbZhuyinFull">🇹🇼 注音打字 (大千鍵盤)</option>
               <option value="en_qwerty" data-i18n="kbEnQwertyFull">🔤 英文打字 (QWERTY 鍵盤)</option>
               <option value="ja_romaji" data-i18n="kbJaRomajiFull">🇯🇵 日文打字 (羅馬字輸入)</option>
+              <option value="ko_2set" data-i18n="kbKo2SetFull">🇰🇷 韓文打字 (2-Set 두벌식)</option>
             </select>
           </label>
           <label class="flex flex-col gap-1.5 text-xs">
@@ -730,6 +734,7 @@ body.projector-mode .word-zhuyin-sub {
               <option value="zh-TW">🌐 繁體中文介面</option>
               <option value="en">🌐 English Interface</option>
               <option value="ja">🌐 日本語インターフェース</option>
+              <option value="ko">🌐 한국어 인터페이스</option>
             </select>
           </label>
         </div>
@@ -1023,7 +1028,8 @@ body.projector-mode .word-zhuyin-sub {
 const UI_LANGUAGES = [
   { id: 'zh-TW', flag: '🇹🇼', label: '繁體中文', short: '繁中' },
   { id: 'en',    flag: '🇺🇸', label: 'English',  short: 'EN' },
-  { id: 'ja',    flag: '🇯🇵', label: '日本語',    short: '日本語' }
+  { id: 'ja',    flag: '🇯🇵', label: '日本語',    short: '日本語' },
+  { id: 'ko',    flag: '🇰🇷', label: '한국어',    short: '한국어' }
 ];
 
 const I18N = {
@@ -1033,9 +1039,11 @@ const I18N = {
     kbZhuyin: '🇹🇼 注音打字 (大千)',
     kbEnQwerty: '🔤 英文打字 (QWERTY)',
     kbJaRomaji: '🇯🇵 日文打字 (羅馬字)',
+    kbKo2Set: '🇰🇷 韓文打字 (2-Set)',
     kbZhuyinFull: '🇹🇼 注音打字 (大千鍵盤)',
     kbEnQwertyFull: '🔤 英文打字 (QWERTY 鍵盤)',
     kbJaRomajiFull: '🇯🇵 日文打字 (羅馬字輸入)',
+    kbKo2SetFull: '🇰🇷 韓文打字 (2-Set 두벌식)',
     navLessons: '課程練習',
     navWords: '詞彙實戰',
     navReports: '學習報告',
@@ -1092,6 +1100,7 @@ const I18N = {
     wordsHudZh: '中文詞彙',
     wordsHudEn: '英文單字',
     wordsHudJa: '日文單字',
+    wordsHudKo: '韓文單字',
     groupPrefix: '第 ',
     groupSuffix: ' 組',
     weakHud: '弱點特訓',
@@ -1124,6 +1133,8 @@ const I18N = {
     enDeck_daily_3000: '🗣️ 日常口語高頻 3,000 詞 (真實語料詞頻)',
     jaDeck_ja_kana_basic: '🇯🇵 五十音・基礎單字 (國小入門)',
     jaDeck_ja_daily_core: '🗾 日常・學校高頻核心語彙',
+    koDeck_ko_basic: '🇰🇷 基礎韓文單字 (國小入門)',
+    koDeck_ko_daily: '🏫 日常・學校核心韓語',
     romajiStyleHepburn: '赫本式 (shi/chi/tsu)',
     romajiStyleKunrei: '訓令式 (si/ti/tu)',
 
@@ -1230,6 +1241,7 @@ const I18N = {
     histTagZh: '[注音] ',
     histTagEn: '[英打] ',
     histTagJa: '[日打] ',
+    histTagKo: '[韓打] ',
     histWords: '詞彙實戰',
     histWeak: '弱點按鍵特訓',
     accMsgEnterName: '請輸入帳號名稱。',
@@ -1287,9 +1299,11 @@ const I18N = {
     kbZhuyin: '🇹🇼 Zhuyin (Daqian)',
     kbEnQwerty: '🔤 English (QWERTY)',
     kbJaRomaji: '🇯🇵 Japanese (Romaji)',
+    kbKo2Set: '🇰🇷 Korean (2-Set)',
     kbZhuyinFull: '🇹🇼 Zhuyin (Daqian Keyboard)',
     kbEnQwertyFull: '🔤 English (QWERTY Keyboard)',
     kbJaRomajiFull: '🇯🇵 Japanese (Romaji Input)',
+    kbKo2SetFull: '🇰🇷 Korean (2-Set Hangul)',
     navLessons: 'Lessons',
     navWords: 'Words',
     navReports: 'Reports',
@@ -1346,6 +1360,7 @@ const I18N = {
     wordsHudZh: 'Zhuyin Words',
     wordsHudEn: 'English Words',
     wordsHudJa: 'Japanese Words',
+    wordsHudKo: 'Korean Words',
     groupPrefix: 'Set ',
     groupSuffix: '',
     weakHud: 'Weak Drill',
@@ -1378,6 +1393,8 @@ const I18N = {
     enDeck_daily_3000: '🗣️ Daily Spoken 3,000 (Real Corpus Freq)',
     jaDeck_ja_kana_basic: '🇯🇵 Basic Kana & Beginner Words',
     jaDeck_ja_daily_core: '🗾 Daily & School Core Japanese',
+    koDeck_ko_basic: '🇰🇷 Basic Hangul Words (Beginner)',
+    koDeck_ko_daily: '🏫 Daily & School Core Korean',
     romajiStyleHepburn: 'Hepburn (shi/chi/tsu)',
     romajiStyleKunrei: 'Kunrei-shiki (si/ti/tu)',
 
@@ -1484,6 +1501,7 @@ const I18N = {
     histTagZh: '[Zhuyin] ',
     histTagEn: '[EN] ',
     histTagJa: '[JA] ',
+    histTagKo: '[KO] ',
     histWords: 'Words',
     histWeak: 'Weak Keys Drill',
     accMsgEnterName: 'Please enter an account name.',
@@ -1541,9 +1559,11 @@ const I18N = {
     kbZhuyin: '🇹🇼 台湾注音 (大千)',
     kbEnQwerty: '🔤 英語 (QWERTY)',
     kbJaRomaji: '🇯🇵 日本語 (ローマ字)',
+    kbKo2Set: '🇰🇷 韓国語 (2-Set)',
     kbZhuyinFull: '🇹🇼 台湾注音キーボード (大千)',
     kbEnQwertyFull: '🔤 英語キーボード (QWERTY)',
     kbJaRomajiFull: '🇯🇵 日本語ローマ字入力',
+    kbKo2SetFull: '🇰🇷 韓国語キーボード (2-Set)',
     navLessons: 'レッスン',
     navWords: '単語練習',
     navReports: '学習レポート',
@@ -1605,6 +1625,7 @@ const I18N = {
     wordsHudZh: '台湾注音単語',
     wordsHudEn: '英単語',
     wordsHudJa: '日本語単語',
+    wordsHudKo: '韓国語単語',
     groupPrefix: 'セット ',
     groupSuffix: '',
     weakHud: '苦手特訓',
@@ -1635,6 +1656,8 @@ const I18N = {
     enDeck_daily_3000: '🗣️ 日常英会話 3,000 語',
     jaDeck_ja_kana_basic: '🇯🇵 五十音・基礎単語（小学生入門）',
     jaDeck_ja_daily_core: '🗾 日常・学校の基本単語',
+    koDeck_ko_basic: '🇰🇷 ハングル基礎単語',
+    koDeck_ko_daily: '🏫 日常・学校の韓国語',
     romajiStyleHepburn: 'ヘボン式 (shi/chi/tsu)',
     romajiStyleKunrei: '訓令式 (si/ti/tu)',
 
@@ -1737,6 +1760,7 @@ const I18N = {
     histTagZh: '[注音] ',
     histTagEn: '[英語] ',
     histTagJa: '[日本語] ',
+    histTagKo: '[韓国語] ',
     histWords: '単語練習',
     histWeak: '苦手キー特訓',
     accMsgEnterName: 'ユーザー名を入力してください。',
@@ -1783,6 +1807,263 @@ const I18N = {
       lp: '左手 小指', lr: '左手 薬指', lm: '左手 中指', li: '左手 人差し指',
       ri: '右手 人差し指', rm: '右手 中指', rr: '右手 薬指', rp: '右手 小指',
       thumb: '親指', lthumb: '左手 親指', rthumb: '右手 親指'
+    }
+  },
+
+  'ko': {
+    docTitle: 'Typing Studio — 무료·광고 없는 100% 오프라인 타자 연습 입문',
+    appTitle: 'Typing Studio',
+    kbZhuyin: '🇹🇼 대만 주음 (다첸)',
+    kbEnQwerty: '🔤 영어 (QWERTY)',
+    kbJaRomaji: '🇯🇵 일본어 (로마자)',
+    kbKo2Set: '🇰🇷 한글 (두벌식)',
+    kbZhuyinFull: '🇹🇼 대만 주음 키보드 (다첸)',
+    kbEnQwertyFull: '🔤 영어 키보드 (QWERTY)',
+    kbJaRomajiFull: '🇯🇵 일본어 로마자 입력',
+    kbKo2SetFull: '🇰🇷 한글 키보드 (두벌식)',
+    navLessons: '자리 연습',
+    navWords: '낱말 연습',
+    navReports: '학습 리포트',
+    navOptions: '설정',
+    hoverHint: '위로 마우스를 올려 설정 열기',
+    speedLabel: '타수',
+    speedUnit: '타/분',
+    accuracyLabel: '정확도',
+    progressLabel: '진행',
+    unlockedPrefix: '해제됨',
+    fullscreenEnter: '⛶ 전체 화면',
+    fullscreenExit: '✕ 전체 화면 종료',
+    pinIdle: '📌 고정',
+    pinActive: '📌 고정됨',
+    lessonLabel: '단계:',
+    deckLabel: '단어장:',
+    freqZipf: '📊 빈도순 랜덤 (추천)',
+    freqUniform: '🎲 균등 랜덤',
+    freqRare: '심화 단어 강화',
+    freqModeLabel: '출제 방식:',
+    weakBadge: '취약 키 특훈 중',
+    rangeAll: '전체 단어',
+    range500: '기초 500단어',
+    range1500: '상용 1,500단어',
+    rangeTail: '심화 어휘',
+    customImportBtn: '＋ 단어장 추가',
+    toggleHands: '손가락 가이드',
+    toggleEnLegends: '영문 각인',
+    toggleZhEn: '영어 뜻',
+    toggleEnZh: '뜻 표시',
+    toggleSound: '소리',
+    soundVoice: '음성 읽기',
+    soundPiano: '피아노 음계',
+    soundClick: '타자음',
+    soundVoiceFull: '음성 읽기 (단어 완성 시 발음)',
+    soundPianoFull: '피아노 음계 (키별 음계 재생)',
+    soundClickFull: '타자음 (경쾌한 키 클릭음)',
+    toggleProjector: '큰 글씨',
+    toggleGamification: '동기부여 모드',
+    newLineBtn: '다음 문제',
+    nextKeyLabel: '다음 키:',
+    fingerGuideLabel: '손가락:',
+    weakModeLabel: '🎯 취약 키 집중 특훈',
+    weakModeBtn: '← 일반 연습으로',
+    footerHintZh: '💡 물리 키를 직접 인식하므로 한/영 전환 없이 바로 연습할 수 있습니다',
+    footerHintEn: '💡 화면만 보며 기본 자리(ㅁㄴㅇㄹ / ㅓㅏㅣ)를 익혀보세요',
+    nextKeyPrefix: '다음 키: ',
+    useFingerPrefix: '→ "',
+    useFingerSuffix: '" 사용',
+    spaceLabelZhFull: '스페이스바 (SPACE)',
+    spaceLabelZhPure: '스페이스바',
+    spaceLabelEn: '스페이스바 (SPACE)',
+    newKeysPrefix: '새로 배우는 키: ',
+    weakKeysPrefix: '특훈 키: ',
+    allKeysReviewZh: '전체 키 종합 연습',
+    allKeysReviewEn: '종합 랜덤 연습',
+    lessonHudPrefix: '',
+    lessonHudSuffix: '단계',
+    wordsHudZh: '주음 낱말',
+    wordsHudEn: '영어 낱말',
+    wordsHudJa: '일본어 낱말',
+    wordsHudKo: '한글 낱말',
+    groupPrefix: '세트 ',
+    groupSuffix: '',
+    weakHud: '취약 키 특훈',
+    reportsHud: '학습 리포트',
+    optionsHud: '설정',
+    poolCountPrefix: '단어 수: ',
+    poolCountUnit: '개',
+    bannerDismiss: '확인',
+
+    theme_light: '☀ 부드러운 아이보리',
+    theme_sage: '🌿 눈 편한 세이지',
+    theme_sakura: '🌸 벚꽃 파스텔',
+    theme_dark: '☾ 차분한 다크블루',
+    theme_forest: '🌲 깊은 숲 다크',
+    theme_warmdark: '☕ 따뜻한 카페 다크',
+    themeSubLight: '라이트',
+    themeSubDark: '다크',
+
+    zhDeck_tbcl_3000: '📚 대만 중국어 상용 3,000어',
+    zhDeck_tbcl_basic: '🌱 대만 중국어 기초 어휘',
+    zhDeck_tbcl_adv: '✍️ 대만 중국어 심화 어휘',
+    zhDeck_tw_idioms: '🏮 대만 사자성어',
+    zhDeck_tw_life: '🧋 대만 음식·학교 일상',
+    enDeck_tw_junior: '🎒 중학 기초 영단어',
+    enDeck_tw_gsat: '🎓 고등 핵심 영단어',
+    enDeck_tw_adv: '🏆 심화 6,000 영단어',
+    enDeck_exam_global: '💼 TOEIC / TOEFL 빈출 영단어',
+    enDeck_daily_3000: '🗣️ 일상 영어 3,000단어',
+    jaDeck_ja_kana_basic: '🇯🇵 일본어 기초 단어',
+    jaDeck_ja_daily_core: '🗾 일상·학교 일본어',
+    koDeck_ko_basic: '🇰🇷 기초 한글 단어 (초등 입문)',
+    koDeck_ko_daily: '🏫 일상·학교 필수 단어',
+    romajiStyleHepburn: '헵번식 (shi/chi/tsu)',
+    romajiStyleKunrei: '훈령식 (si/ti/tu)',
+
+    repTotalKeys: '누적 타수',
+    repAvgSpeed: '평균 속도',
+    repAvgAcc: '평균 정확도',
+    repHeatTitle: '🗺️ 41키 숙련도 히트맵',
+    repHeatDesc: '초록·노랑·빨강으로 각 키의 숙련도를 한눈에 확인하세요.',
+    repHeatMastered: '숙달 {n} / 41 키',
+    repHeatLegNone: '미연습',
+    repHeatLegGood: '숙달 (≥95%)',
+    repHeatLegMid: '연습 중 (85–94%)',
+    repHeatLegWeak: '보완 필요 (<85%)',
+    repHeatHint: '위의 키에 마우스를 올리거나 클릭하면 정확한 타수 통계를 볼 수 있습니다.',
+    repHeatDetail: '{key} — 정확도 {acc}% (정답 {hits}회 / 오타 {errs}회)',
+    repHeatDetailNone: '{key} — 아직 연습하지 않은 키입니다',
+    repWeakTitle: '자주 틀리는 키 (취약 분석)',
+    repWeakDesc: '오타가 잦은 키를 자동 기록하여 원클릭 특훈을 제공합니다.',
+    repWeakBtn: '🎯 취약 키 특훈 시작',
+    repWeakEmpty: '아직 오타 기록이 없습니다. 연습을 시작하면 자동으로 분석됩니다.',
+    repTimesUnit: '회',
+    repHistoryTitle: '최근 연습 기록',
+    repColTime: '시간',
+    repColMode: '모드 / 단계',
+    repColSpeed: '속도 (타/분)',
+    repColAcc: '정확도',
+    repColKeys: '타수',
+    repHistoryEmpty: '아직 연습 기록이 없습니다',
+
+    optTitle: '설정 (Options)',
+    optKbLabel: '연습할 키보드',
+    optUiLangLabel: '화면 언어 (키보드와 독립 선택)',
+    optThemeTitle: '눈이 편안한 컬러 테마',
+    optThemeDesc: '장시간 연습에도 눈이 덜 피로한 색상을 선택하세요.',
+    optSoundTitle: '사운드 피드백',
+    optSoundDesc: '음성 읽기, 피아노 음계, 경쾌한 타자음 중 선택할 수 있습니다.',
+    optSoundTest: '🔊 테스트',
+    optEnLegendsTitle: '영문 각인 표시',
+    optEnLegendsDesc: '자판의 영문 각인을 숨겨 순수 블라인드 연습을 할 수 있습니다.',
+    optZhEnTitle: '단어 아래 영어 뜻 표시',
+    optZhEnDesc: '낱말 연습 시 영어 의미를 함께 표시합니다.',
+    optEnZhTitle: '영단어 아래 뜻 표시',
+    optEnZhDesc: '영어 낱말 연습 시 뜻을 표시합니다.',
+    optHandsTitle: '반투명 손 & 손가락 가이드 표시',
+    optHandsDesc: '기본 자리에 손을 겹쳐 다음 누를 키를 화살표로 안내합니다.',
+    optStrictTitle: '엄격 모드 (오타 시 넘어가지 않음)',
+    optStrictDesc: '정확한 키를 눌러야 다음 글자로 넘어갑니다.',
+    optUnlockAllTitle: '모든 단계 해제',
+    optUnlockAllDesc: '처음부터 모든 키를 연습할 수 있습니다.',
+    optGamifyTitle: '동기부여 모드 (콤보 / 별 / 레벨 / 배지)',
+    optGamifyDesc: '켜면 콤보와 별점을 표시하고, 끄면 집중하기 좋은 미니멀 화면을 유지합니다.',
+    optFingerTitle: '손가락 운지 커스터마이즈',
+    optFingerDesc: '표준 운지를 기준으로 손 크기와 습관에 맞게 키별로 조정할 수 있습니다.',
+    optFingerResetAll: '↺ 표준 운지로 복원',
+    optFingerCommon: '자주 조정하는 키',
+    optFingerLarge: '큰 손 맞춤 조정',
+    optFingerMiniTitle: '원하는 키 자유 설정 (아래 미니 키보드 클릭)',
+    optFingerMiniAllStd: '모두 표준 운지입니다',
+    optFingerMiniCustomCnt: '사용자 설정 {n}개 키',
+    optFingerMiniPrompt: '위 미니 키보드에서 키를 클릭해 담당 손가락을 지정하세요',
+    optFingerMiniResetKey: '이 키를 표준으로',
+    optFingerStdTag: ' (표준)',
+    optFingerCustomTag: ' (사용자 설정)',
+    optFingerCurrent: '선택됨: ',
+    optFingerAssign: '현재 손가락: ',
+    optResetTitle: '학습 기록 초기화',
+    optResetDesc: '현재 계정의 기록, 취약 키, 진행도를 모두 삭제합니다.',
+    optResetBtn: '기록 초기화',
+    optResetConfirmText: '현재 계정의 모든 학습 기록을 삭제할까요? 되돌릴 수 없습니다.',
+    optResetCancel: '취소',
+    optResetConfirmBtn: '삭제 확인',
+    optReplayGuideTitle: '15초 F / J 기본 자리 가이드 다시 보기',
+    optReplayGuideDesc: '터치 타이핑의 시작(F와 J 돌기 찾기)을 언제든 다시 체험할 수 있습니다.',
+    optReplayGuideBtn: '👋 가이드 보기',
+
+    obTitle: '👋 터치 타이핑 첫걸음 (15초)',
+    obSubtitle: '첫날부터 "키보드를 보지 않고 화면만 보는" 습관을 들여보세요:',
+    obStepText: '왼손 검지로 F(ㄹ), 오른손 검지로 J(ㅓ) 위의 작은 돌기를 손끝으로 찾은 뒤 각각 한 번씩 눌러보세요!',
+    obLeftHint: '왼손 검지',
+    obRightHint: '오른손 검지',
+    obWaiting: '키보드의 F 와 J 를 눌러주세요',
+    obDone: '🎉 완벽해요! 나머지 손가락을 옆 자리(ㅁㄴㅇㄹ / ㅓㅏㅣ)에 자연스럽게 올리고 시작해요!',
+    obSkip: '건너뛰기',
+
+    accTitle: '로컬 계정 전환 및 관리',
+    accSubtitle: '사용자마다 진행도, 취약 키, 손가락 설정을 독립적으로 저장합니다.',
+    accPlaceholder: '새 사용자 이름 (예: 3학년 1반 민수)',
+    accCreateBtn: '＋ 생성 및 로그인',
+    accListTitle: '로컬 계정 목록 (클릭하여 전환)',
+    accActiveBadge: '로그인 중',
+    accRenameBtn: '이름 변경',
+    accDeleteBtn: '삭제',
+    accDeleteConfirm: '삭제할까요?',
+    accExportBtn: '⬇ 백업 내보내기 (.json)',
+    accImportBtn: '⬆ 백업 불러오기',
+    defaultUserName: '게스트',
+    bannerLessonNext: '단계 완료!{extra} 다음 단계: "{title}"',
+    bannerDrillDone: '5세트 완료!{extra} ({speed} {unit} · {acc}%)',
+    bannerSwitchedProfile: '"{name}" 계정으로 전환했습니다 ({lesson}단계 해제)',
+    histTagZh: '[주음] ',
+    histTagEn: '[영어] ',
+    histTagJa: '[일본어] ',
+    histTagKo: '[한글] ',
+    histWords: '낱말 연습',
+    histWeak: '취약 키 특훈',
+    accMsgEnterName: '계정 이름을 입력하세요.',
+    accMsgRenameHint: '위 입력창에서 "{name}"의 새 이름을 수정한 뒤 이름 변경을 다시 클릭하세요.',
+    accMsgRenamed: '"{name}"(으)로 변경되었습니다!',
+    accMsgDeleted: '"{name}" 계정을 삭제했습니다.',
+    accMsgExported: '"{name}" 백업 파일을 저장했습니다!',
+    accMsgImported: '"{name}" 계정을 불러와 로그인했습니다!',
+    accMsgImportFail: '불러오기 실패: 올바른 .json 백업 파일인지 확인하세요.',
+    impMsgEmpty: '단어를 붙여넣거나 파일을 선택해 주세요.',
+    impMsgNoValid: '유효한 단어를 찾지 못했습니다.',
+    impMsgReplaced: '사용자 단어장으로 전환했습니다 ({n}개)!',
+    impMsgMerged: '{added}개의 새 단어를 추가했습니다 (총 {total}개)!',
+    impMsgLoadedFile: '불러옴: {name}',
+    impMsgRestored: '기본 단어장으로 복원했습니다 ({n}개).',
+
+    impTitle: '사용자 단어장 / 글 가져오기',
+    impHelpHtml: '쉼표·탭·공백 구분 지원:<br>・<b>단어＋뜻</b>: <code class="px-1 rounded bg-slate-400/15">사과,apple</code><br>・<b>한글 글 그대로 붙여넣기</b>: 자동으로 두벌식 자판 입력 순서로 변환합니다.',
+    impPlaceholder: '예시 (한글):\n학교,school\n친구,friend\n\n한글 단어를 그대로 붙여넣어도 됩니다!',
+    impChooseFile: '📂 .txt / .csv 선택',
+    impMergeBtn: '단어장에 추가',
+    impReplaceBtn: '이것만 연습',
+    impResetBtn: '기본값 복원',
+
+    gamifyCardTitle: '🏆 레벨 및 업적 배지',
+    gamifyStreakUnit: '일 연속',
+    gamifyBestCombo: '최고 콤보',
+    gamifyNextLv: '다음 레벨까지 {n} XP',
+    gamifyTitles: ['타자 새싹', '자리 입문자', '기본자리 고수', '안정적 타자수', '블라인드 신성', '유연한 타자수', '리듬 달인', '스피드 스타', '키보드 마스터', '전설의 타자왕'],
+    badge_first_perfect: '💯 퍼펙트',
+    badge_first_perfect_desc: '한 세트 정확도 100% 달성',
+    badge_combo_30: '🔥 30 콤보',
+    badge_combo_30_desc: '30타 연속 오타 없음',
+    badge_keys_500: '⚡ 성실의 별',
+    badge_keys_500_desc: '누적 500타 달성',
+    badge_streak_3: '📅 3일 연속',
+    badge_streak_3_desc: '3일 연속 출석 연습',
+    badge_first_3star: '⭐ 별 3개 달성',
+    badge_first_3star_desc: '단계 연습에서 별 3개 획득',
+    badge_keys_2000: '🏆 타자 달인',
+    badge_keys_2000_desc: '누적 2,000타 달성',
+
+    fingers: {
+      lp: '왼손 새끼', lr: '왼손 약지', lm: '왼손 중지', li: '왼손 검지',
+      ri: '오른손 검지', rm: '오른손 중지', rr: '오른손 약지', rp: '오른손 새끼',
+      thumb: '양손 엄지', lthumb: '왼손 엄지', rthumb: '오른손 엄지'
     }
   }
 };
@@ -2001,7 +2282,8 @@ function getEffectiveKeyInfo(code, fingerOverrides) {
 const KEYBOARD_LAYOUTS = [
   { id: 'zhuyin',    flag: '🇹🇼', nativeLabel: '注音 (大千)', short: '🇹🇼 注音' },
   { id: 'en_qwerty', flag: '🔤', nativeLabel: 'QWERTY',      short: '🔤 QWERTY' },
-  { id: 'ja_romaji', flag: '🇯🇵', nativeLabel: 'ローマ字',     short: '🇯🇵 ローマ字' }
+  { id: 'ja_romaji', flag: '🇯🇵', nativeLabel: 'ローマ字',     short: '🇯🇵 ローマ字' },
+  { id: 'ko_2set',   flag: '🇰🇷', nativeLabel: '한글 두벌식',  short: '🇰🇷 한글' }
 ];
 
 const LESSONS_BY_LAYOUT = {
@@ -2037,6 +2319,17 @@ const LESSONS_BY_LAYOUT = {
     { id: 7, titleKey: 'ja_l7', title: '第 7 課：羅馬字全字母綜合複習', titleEn: 'Lesson 7: All Romaji Letters Review', titleJa: '第7課：ローマ字 全アルファベット復習', newKeys: [] },
     { id: 8, titleKey: 'ja_l8', title: '第 8 課：數字排 (1 2 3 4 5 6 7 8 9 0)', titleEn: 'Lesson 8: Number Row (1–0)', titleJa: '第8課：数字キー (1 2 3 4 5 6 7 8 9 0)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'] },
     { id: 9, titleKey: 'ja_l9', title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', titleJa: '第9課：全41キー総合チャレンジ', newKeys: [] }
+  ],
+  ko_2set: [
+    { id: 1, titleKey: 'ko_l1', title: '第 1 課：基準排指法 (ㅁㄴㅇㄹ ㅓㅏㅣ)', titleEn: 'Lesson 1: Home Row (ㅁㄴㅇㄹ ㅓㅏㅣ)', titleJa: '第1課：ホームポジション (ㅁㄴㅇㄹ ㅓㅏㅣ)', titleKo: '1단계: 기본 자리 (ㅁㄴㅇㄹ ㅓㅏㅣ)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL'] },
+    { id: 2, titleKey: 'ko_l2', title: '第 2 課：中段食指 (ㅎ ㅗ)', titleEn: 'Lesson 2: Center Index (ㅎ ㅗ)', titleJa: '第2課：中央人差し指 (ㅎ ㅗ)', titleKo: '2단계: 가운데 자리 (ㅎ ㅗ)', newKeys: ['KeyG', 'KeyH'] },
+    { id: 3, titleKey: 'ko_l3', title: '第 3 課：上排左手子音 (ㅂㅈㄷㄱㅅ)', titleEn: 'Lesson 3: Top Left Consonants (ㅂㅈㄷㄱㅅ)', titleJa: '第3課：上段左手の子音 (ㅂㅈㄷㄱㅅ)', titleKo: '3단계: 윗줄 왼손 자음 (ㅂㅈㄷㄱㅅ)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT'] },
+    { id: 4, titleKey: 'ko_l4', title: '第 4 課：上排右手母音 (ㅛㅕㅑㅐㅔ)', titleEn: 'Lesson 4: Top Right Vowels (ㅛㅕㅑㅐㅔ)', titleJa: '第4課：上段右手の母音 (ㅛㅕㅑㅐㅔ)', titleKo: '4단계: 윗줄 오른손 모음 (ㅛㅕㅑㅐㅔ)', newKeys: ['KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP'] },
+    { id: 5, titleKey: 'ko_l5', title: '第 5 課：下排左手子音 (ㅋㅌㅊㅍ)', titleEn: 'Lesson 5: Bottom Left Consonants (ㅋㅌㅊㅍ)', titleJa: '第5課：下段左手の子音 (ㅋㅌㅊㅍ)', titleKo: '5단계: 아랫줄 왼손 자음 (ㅋㅌㅊㅍ)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV'] },
+    { id: 6, titleKey: 'ko_l6', title: '第 6 課：下排右手母音 (ㅠㅜㅡ)', titleEn: 'Lesson 6: Bottom Right Vowels (ㅠㅜㅡ)', titleJa: '第6課：下段右手の母音 (ㅠㅜㅡ)', titleKo: '6단계: 아랫줄 오른손 모음 (ㅠㅜㅡ)', newKeys: ['KeyB', 'KeyN', 'KeyM'] },
+    { id: 7, titleKey: 'ko_l7', title: '第 7 課：韓文 26 字母綜合複習', titleEn: 'Lesson 7: All 26 Hangul Keys Review', titleJa: '第7課：ハングル26キー総復習', titleKo: '7단계: 한글 26자 종합 연습', newKeys: [] },
+    { id: 8, titleKey: 'ko_l8', title: '第 8 課：數字排 (1 2 3 4 5 6 7 8 9 0)', titleEn: 'Lesson 8: Number Row (1–0)', titleJa: '第8課：数字キー (1–0)', titleKo: '8단계: 숫자 자리 (1–0)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'] },
+    { id: 9, titleKey: 'ko_l9', title: '第 9 課：全鍵位綜合挑戰', titleEn: 'Lesson 9: All Keys Challenge', titleJa: '第9課：全キー総合チャレンジ', titleKo: '9단계: 전체 자리 종합 도전', newKeys: [] }
   ]
 };
 
@@ -2063,7 +2356,10 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   const k = CODE_TO_KEY[code];
   if (!k) return '';
   if (k.code === 'Space') return '␣';
-  return isLatinLayout(layoutId) ? k.en : k.zh;
+  if (layoutId === 'ko_2set' && typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[code]) {
+    return KO_CODE_TO_JAMO[code];
+  }
+  return isLatinLayout(layoutId) || layoutId === 'ko_2set' ? k.en : k.zh;
 }
 
 function buildKeyboardDOM(layoutId = 'zhuyin') {
@@ -2074,6 +2370,7 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
   const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', 'pl-14 sm:pl-16', 'justify-center'];
   const isLatin = isLatinLayout(layoutId);
   const isJa = layoutId === 'ja_romaji';
+  const isKo = layoutId === 'ko_2set';
 
   KEY_ROWS.forEach((row, rIdx) => {
     const rowEl = document.createElement('div');
@@ -2086,7 +2383,18 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
 
       if (k.wide) {
         keyEl.className = 'key-cap key-space relative rounded-xl border flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide select-none';
-        keyEl.innerHTML = `<span>${isLatin ? 'SPACE' : k.label}</span>`;
+        keyEl.innerHTML = `<span>${(isLatin || isKo) ? 'SPACE' : k.label}</span>`;
+      } else if (isKo) {
+        keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
+        const jamo = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[k.code]) || null;
+        if (jamo) {
+          keyEl.innerHTML = `
+            <span class="key-zh text-lg sm:text-xl font-bold leading-none">${jamo}</span>
+            <span class="key-en text-[10px] sm:text-xs font-mono opacity-65 mt-0.5 leading-none">${k.en}</span>
+          `;
+        } else {
+          keyEl.innerHTML = `<span class="key-zh text-base sm:text-xl font-mono font-bold leading-none">${k.en}</span>`;
+        }
       } else if (isLatin) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
         const subHint = isJa && k.code === 'Minus'
@@ -21212,6 +21520,188 @@ function parseCustomJaText(rawText, romajiStyle = currentJaRomajiStyle) {
 }
 
 
+/* === js/corpus_ko.js === */
+/**
+ * ============================================================
+ * 韓文 2-Set (두벌식) Unicode 自動拆字引擎與基礎詞庫
+ * 100% 原創整理基礎日常語彙，零版權風險；專注入門盲打（避開 Shift 雙子音）
+ * ============================================================
+ */
+
+const KO_DECKS_META = [
+  { id: 'ko_basic', label: '🇰🇷 기초 한글 단어（초등 입문）' },
+  { id: 'ko_daily', label: '🏫 일상・학교 필수 단어' }
+];
+
+const KO_CODE_TO_JAMO = {
+  KeyQ: 'ㅂ', KeyW: 'ㅈ', KeyE: 'ㄷ', KeyR: 'ㄱ', KeyT: 'ㅅ',
+  KeyY: 'ㅛ', KeyU: 'ㅕ', KeyI: 'ㅑ', KeyO: 'ㅐ', KeyP: 'ㅔ',
+  KeyA: 'ㅁ', KeyS: 'ㄴ', KeyD: 'ㅇ', KeyF: 'ㄹ', KeyG: 'ㅎ',
+  KeyH: 'ㅗ', KeyJ: 'ㅓ', KeyK: 'ㅏ', KeyL: 'ㅣ',
+  KeyZ: 'ㅋ', KeyX: 'ㅌ', KeyC: 'ㅊ', KeyV: 'ㅍ',
+  KeyB: 'ㅠ', KeyN: 'ㅜ', KeyM: 'ㅡ'
+};
+
+const KO_JAMO_TO_CODE = {};
+Object.entries(KO_CODE_TO_JAMO).forEach(([code, jamo]) => {
+  KO_JAMO_TO_CODE[jamo] = code;
+});
+
+const KO_CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const KO_JUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+const KO_JONG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+// 複合母音與複合終聲拆解為單鍵序列（免 Shift）
+const KO_COMPOUND_MAP = {
+  'ㅘ': ['ㅗ','ㅏ'], 'ㅙ': ['ㅗ','ㅐ'], 'ㅚ': ['ㅗ','ㅣ'],
+  'ㅝ': ['ㅜ','ㅓ'], 'ㅞ': ['ㅜ','ㅔ'], 'ㅟ': ['ㅜ','ㅣ'], 'ㅢ': ['ㅡ','ㅣ'],
+  'ㄳ': ['ㄱ','ㅅ'], 'ㄵ': ['ㄴ','ㅈ'], 'ㄶ': ['ㄴ','ㅎ'],
+  'ㄺ': ['ㄹ','ㄱ'], 'ㄻ': ['ㄹ','ㅁ'], 'ㄼ': ['ㄹ','ㅂ'], 'ㄽ': ['ㄹ','ㅅ'],
+  'ㄾ': ['ㄹ','ㅌ'], 'ㄿ': ['ㄹ','ㅍ'], 'ㅀ': ['ㄹ','ㅎ'], 'ㅄ': ['ㅂ','ㅅ']
+};
+
+function hangulCharToJamos(ch) {
+  const cp = ch.charCodeAt(0);
+  if (cp >= 0xAC00 && cp <= 0xD7A3) {
+    const idx = cp - 0xAC00;
+    const cho = KO_CHO[Math.floor(idx / 588)];
+    const jung = KO_JUNG[Math.floor((idx % 588) / 28)];
+    const jong = KO_JONG[idx % 28];
+    const parts = [cho, jung];
+    if (jong) parts.push(jong);
+    const expanded = [];
+    for (const p of parts) {
+      if (KO_COMPOUND_MAP[p]) {
+        expanded.push(...KO_COMPOUND_MAP[p]);
+      } else if (KO_JAMO_TO_CODE[p]) {
+        expanded.push(p);
+      } else {
+        return null; // 含 Shift 雙子音/雙母音，入門模式略過
+      }
+    }
+    return expanded;
+  }
+  if (KO_JAMO_TO_CODE[ch]) return [ch];
+  return null;
+}
+
+function hangulWordToSpec(word) {
+  const chars = [];
+  for (const ch of Array.from(word)) {
+    const jamos = hangulCharToJamos(ch);
+    if (!jamos || jamos.length === 0) return null;
+    const codes = jamos.map(j => ({ sym: j, code: KO_JAMO_TO_CODE[j] }));
+    if (codes.some(c => !c.code)) return null;
+    chars.push({ c: ch, codes });
+  }
+  return chars.length > 0 ? chars : null;
+}
+
+const KO_RAW_DECKS = {
+  ko_basic: [
+    ['나', 980, 'I / me'], ['너', 960, 'you'], ['물', 950, 'water'], ['밥', 945, 'rice / meal'],
+    ['집', 940, 'home'], ['길', 930, 'road'], ['별', 920, 'star'], ['달', 915, 'moon'],
+    ['해', 910, 'sun'], ['비', 905, 'rain'], ['눈', 900, 'snow / eye'], ['손', 895, 'hand'],
+    ['발', 890, 'foot'], ['입', 885, 'mouth'], ['코', 880, 'nose'], ['귀', 875, 'ear'],
+    ['책', 935, 'book'], ['공', 870, 'ball'], ['문', 865, 'door'], ['산', 910, 'mountain'],
+    ['강', 900, 'river'], ['숲', 860, 'forest'], ['불', 855, 'fire'], ['빛', 850, 'light'],
+    ['가방', 930, 'bag'], ['나무', 925, 'tree'], ['바다', 940, 'sea'], ['사과', 935, 'apple'],
+    ['하늘', 945, 'sky'], ['구름', 910, 'cloud'], ['바람', 915, 'wind'], ['우산', 890, 'umbrella'],
+    ['모자', 885, 'hat'], ['신발', 895, 'shoes'], ['시계', 880, 'clock'], ['안경', 875, 'glasses'],
+    ['의자', 890, 'chair'], ['책상', 895, 'desk'], ['창문', 885, 'window'], ['거울', 870, 'mirror'],
+    ['연필', 910, 'pencil'], ['공책', 900, 'notebook'], ['지우개', 875, 'eraser'], ['가위', 860, 'scissors'],
+    ['강아지', 920, 'puppy'], ['고양이', 930, 'cat'], ['사자', 855, 'lion'], ['호랑이', 870, 'tiger'],
+    ['토끼', 850, 'rabbit'], ['거북이', 845, 'turtle'], ['물고기', 880, 'fish'], ['나비', 860, 'butterfly'],
+    ['포도', 870, 'grape'], ['수박', 880, 'watermelon'], ['바나나', 890, 'banana'], ['우유', 910, 'milk'],
+    ['김치', 930, 'kimchi'], ['라면', 925, 'ramen'], ['만두', 885, 'dumpling'], ['과자', 895, 'snack'],
+    ['아침', 930, 'morning'], ['점심', 920, 'lunch'], ['저녁', 925, 'evening'], ['오늘', 960, 'today'],
+    ['내일', 950, 'tomorrow'], ['어제', 935, 'yesterday'], ['지금', 955, 'now'], ['여기', 940, 'here'],
+    ['봄', 890, 'spring'], ['여름', 900, 'summer'], ['가을', 895, 'autumn'], ['겨울', 905, 'winter'],
+    ['하나', 920, 'one'], ['둘', 910, 'two'], ['셋', 905, 'three'], ['넷', 900, 'four'],
+    ['다섯', 890, 'five'], ['여섯', 880, 'six'], ['일곱', 875, 'seven'], ['여덟', 870, 'eight'],
+    ['아홉', 865, 'nine'], ['열', 885, 'ten'], ['엄마', 950, 'mom'], ['아빠', 945, 'dad'],
+    ['언니', 900, 'older sister'], ['누나', 895, 'older sister'], ['형', 890, 'older brother'], ['동생', 910, 'younger sibling'],
+    ['안녕', 975, 'hello'], ['고마워', 955, 'thanks'], ['사랑', 970, 'love'], ['행복', 940, 'happiness'],
+    ['미소', 910, 'smile'], ['노래', 935, 'song'], ['춤', 880, 'dance'], ['그림', 905, 'drawing'],
+    ['사진', 920, 'photo'], ['편지', 900, 'letter'], ['선물', 915, 'gift'], ['놀이', 890, 'play'],
+    ['한국', 960, 'Korea'], ['한글', 955, 'Hangul'], ['서울', 945, 'Seoul'], ['부산', 910, 'Busan'],
+    ['제주', 905, 'Jeju'], ['김밥', 920, 'gimbap'], ['비빔밥', 900, 'bibimbap'], ['불고기', 895, 'bulgogi']
+  ],
+  ko_daily: [
+    ['학교', 965, 'school'], ['선생님', 955, 'teacher'], ['학생', 945, 'student'], ['친구', 960, 'friend'],
+    ['가족', 940, 'family'], ['교실', 910, 'classroom'], ['도서관', 920, 'library'], ['운동장', 890, 'playground'],
+    ['공부', 950, 'study'], ['숙제', 925, 'homework'], ['시험', 915, 'exam'], ['수업', 930, 'class'],
+    ['국어', 895, 'Korean'], ['수학', 910, 'math'], ['과학', 905, 'science'], ['영어', 935, 'English'],
+    ['역사', 890, 'history'], ['음악', 925, 'music'], ['미술', 885, 'art'], ['체육', 890, 'PE'],
+    ['컴퓨터', 940, 'computer'], ['키보드', 935, 'keyboard'], ['화면', 910, 'screen'], ['타자', 950, 'typing'],
+    ['연습', 955, 'practice'], ['인터넷', 915, 'internet'], ['휴대폰', 920, 'phone'], ['메시지', 895, 'message'],
+    ['시간', 960, 'time'], ['매일', 940, 'every day'], ['주말', 925, 'weekend'], ['방학', 915, 'vacation'],
+    ['생일', 930, 'birthday'], ['약속', 920, 'promise'], ['계획', 905, 'plan'], ['목표', 910, 'goal'],
+    ['날씨', 940, 'weather'], ['계절', 900, 'season'], ['자연', 910, 'nature'], ['환경', 895, 'environment'],
+    ['지하철', 925, 'subway'], ['버스', 930, 'bus'], ['기차', 910, 'train'], ['비행기', 915, 'airplane'],
+    ['자전거', 920, 'bicycle'], ['자동차', 915, 'car'], ['공항', 900, 'airport'], ['여행', 945, 'travel'],
+    ['공원', 925, 'park'], ['병원', 920, 'hospital'], ['약국', 895, 'pharmacy'], ['은행', 900, 'bank'],
+    ['시장', 905, 'market'], ['식당', 920, 'restaurant'], ['카페', 935, 'cafe'], ['서점', 895, 'bookstore'],
+    ['커피', 940, 'coffee'], ['주스', 900, 'juice'], ['요리', 925, 'cooking'], ['음식', 935, 'food'],
+    ['과일', 915, 'fruit'], ['채소', 895, 'vegetable'], ['운동', 930, 'exercise'], ['축구', 915, 'soccer'],
+    ['야구', 910, 'baseball'], ['농구', 890, 'basketball'], ['수영', 895, 'swimming'], ['산책', 915, 'walk'],
+    ['영화', 940, 'movie'], ['드라마', 925, 'drama'], ['취미', 920, 'hobby'], ['독서', 905, 'reading'],
+    ['건강', 935, 'health'], ['안전', 925, 'safety'], ['평화', 910, 'peace'], ['미래', 930, 'future'],
+    ['희망', 920, 'hope'], ['노력', 925, 'effort'], ['성공', 920, 'success'], ['감사', 950, 'gratitude'],
+    ['마음', 945, 'heart / mind'], ['생각', 950, 'thought'], ['기분', 935, 'mood'], ['이야기', 940, 'story'],
+    ['질문', 925, 'question'], ['대답', 920, 'answer'], ['이유', 930, 'reason'], ['방법', 925, 'method'],
+    ['준비', 930, 'preparation'], ['시작', 945, 'start'], ['도전', 925, 'challenge'], ['경험', 920, 'experience'],
+    ['먹다', 940, 'eat'], ['마시다', 925, 'drink'], ['보다', 950, 'see'], ['듣다', 930, 'listen'],
+    ['말하다', 935, 'speak'], ['읽다', 925, 'read'], ['가다', 955, 'go'], ['오다', 945, 'come'],
+    ['만들다', 930, 'make'], ['배우다', 940, 'learn'], ['돕다', 915, 'help'], ['웃다', 935, 'smile']
+  ]
+};
+
+function buildKoDeckPool(deckId) {
+  const raw = KO_RAW_DECKS[deckId] || KO_RAW_DECKS.ko_basic;
+  return raw.map(([word, freq, gloss], idx) => {
+    const chars = hangulWordToSpec(word);
+    if (!chars) return null;
+    return { word, chars, freq, rank: idx + 1, gloss: gloss || '' };
+  }).filter(Boolean);
+}
+
+let currentKoDeckId = 'ko_basic';
+let defaultKoWordPool = buildKoDeckPool(currentKoDeckId);
+let activeKoWordPool = [...defaultKoWordPool];
+
+function selectKoDeck(deckId) {
+  currentKoDeckId = KO_RAW_DECKS[deckId] ? deckId : 'ko_basic';
+  defaultKoWordPool = buildKoDeckPool(currentKoDeckId);
+  activeKoWordPool = [...defaultKoWordPool];
+  return activeKoWordPool;
+}
+
+function parseCustomKoText(rawText) {
+  const lines = String(rawText || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const items = [];
+  for (const line of lines) {
+    const parts = line.split(/[,\t]+/).map(s => s.trim()).filter(Boolean);
+    const word = parts[0];
+    if (!word) continue;
+    let freq = 100;
+    let gloss = '';
+    if (parts.length >= 3 && /^\d+$/.test(parts[1])) {
+      freq = Math.max(1, Number(parts[1]));
+      gloss = parts.slice(2).join(', ');
+    } else if (parts.length >= 2) {
+      if (/^\d+$/.test(parts[1])) freq = Math.max(1, Number(parts[1]));
+      else gloss = parts.slice(1).join(', ');
+    }
+    const chars = hangulWordToSpec(word);
+    if (chars) {
+      items.push({ word, chars, freq, rank: items.length + 1, gloss });
+    }
+  }
+  return items;
+}
+
+
 /* === js/app.js === */
 /**
  * ============================================================
@@ -21305,15 +21795,18 @@ function getKeyPitchHz(code) {
 let cachedTwVoice = null;
 let cachedEnVoice = null;
 let cachedJaVoice = null;
+let cachedKoVoice = null;
 
 function getVoiceForLang(lang) {
   if (!('speechSynthesis' in window)) return null;
   const low = lang.toLowerCase();
   const isEn = low.startsWith('en');
   const isJa = low.startsWith('ja');
+  const isKo = low.startsWith('ko');
   if (isEn && cachedEnVoice) return cachedEnVoice;
   if (isJa && cachedJaVoice) return cachedJaVoice;
-  if (!isEn && !isJa && cachedTwVoice) return cachedTwVoice;
+  if (isKo && cachedKoVoice) return cachedKoVoice;
+  if (!isEn && !isJa && !isKo && cachedTwVoice) return cachedTwVoice;
 
   const voices = window.speechSynthesis.getVoices();
   if (isEn) {
@@ -21327,6 +21820,12 @@ function getVoiceForLang(lang) {
       || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja'))
       || null;
     return cachedJaVoice;
+  }
+  if (isKo) {
+    cachedKoVoice = voices.find(v => v.lang && v.lang.toLowerCase() === 'ko-kr')
+      || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ko'))
+      || null;
+    return cachedKoVoice;
   }
   cachedTwVoice = voices.find(v => v.lang && v.lang.toLowerCase() === 'zh-tw')
     || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'))
@@ -21434,13 +21933,25 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
       if (completedWord) {
         const ttsLang = layout === 'en_qwerty' ? 'en-US'
           : layout === 'ja_romaji' ? 'ja-JP'
+          : layout === 'ko_2set' ? 'ko-KR'
           : 'zh-TW';
         speakText(completedWord, ttsLang, 1.05);
       }
       return;
     }
 
-    if (isLatin) {
+    if (layout === 'ko_2set') {
+      if (completedWord) {
+        speakText(completedWord, 'ko-KR', 1.05);
+        return;
+      }
+      if (keyCode === 'Space') return;
+      const jamo = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[keyCode]) || null;
+      if (jamo) {
+        speakText(jamo, 'ko-KR', 1.3);
+        return;
+      }
+    } else if (isLatin) {
       if (completedWord) {
         speakText(completedWord, layout === 'ja_romaji' ? 'ja-JP' : 'en-US', 1.05);
         return;
@@ -21466,8 +21977,8 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
     }
   }
 
-  // 英文／日文羅馬字模式在任何音效下，Space 皆不發音
-  if (isCorrect && isLatin && keyCode === 'Space') return;
+  // 英文／日文羅馬字／韓文模式在任何音效下，Space 皆不發音
+  if (isCorrect && (isLatin || layout === 'ko_2set') && keyCode === 'Space') return;
 
   const ctx = ensureAudioContext();
   if (!ctx) return;
@@ -21492,7 +22003,8 @@ const defaultSavedData = {
   unlockedLessonByLayout: {
     zhuyin: 1,
     en_qwerty: 1,
-    ja_romaji: 1
+    ja_romaji: 1,
+    ko_2set: 1
   },
   totalKeystrokes: 0,
   weakKeys: {},
@@ -21501,14 +22013,14 @@ const defaultSavedData = {
   gamificationData: {
     xp: 0,
     bestCombo: 0,
-    lessonStars: { zhuyin: {}, en_qwerty: {}, ja_romaji: {} },
+    lessonStars: { zhuyin: {}, en_qwerty: {}, ja_romaji: {}, ko_2set: {} },
     streakDays: 0,
     lastPracticeDate: null,
     badges: []
   },
   options: {
-    keyboardLayout: 'zhuyin', // 'zhuyin' | 'en_qwerty' | 'ja_romaji'
-    uiLang: 'zh-TW',          // 'zh-TW' | 'en' | 'ja'
+    keyboardLayout: 'zhuyin', // 'zhuyin' | 'en_qwerty' | 'ja_romaji' | 'ko_2set'
+    uiLang: 'zh-TW',          // 'zh-TW' | 'en' | 'ja' | 'ko'
     sound: true,
     soundMode: 'zhuyin', // 'zhuyin' | 'piano' | 'click'
     enLegends: true,
@@ -21518,6 +22030,7 @@ const defaultSavedData = {
     enDeckId: 'tw_junior',
     jaDeckId: 'ja_kana_basic',
     jaRomajiStyle: 'hepburn', // 'hepburn' | 'kunrei'
+    koDeckId: 'ko_basic',
     showHands: true,
     strictMode: true,
     unlockAll: false,
@@ -21540,6 +22053,7 @@ function normalizeUserData(parsed) {
       zhuyin: legacyUnlocked,
       en_qwerty: 1,
       ja_romaji: 1,
+      ko_2set: 1,
       ...(parsed.unlockedLessonByLayout || {})
     },
     gamificationData: {
@@ -21548,7 +22062,8 @@ function normalizeUserData(parsed) {
       lessonStars: {
         zhuyin: { ...((gRaw.lessonStars && gRaw.lessonStars.zhuyin) || {}) },
         en_qwerty: { ...((gRaw.lessonStars && gRaw.lessonStars.en_qwerty) || {}) },
-        ja_romaji: { ...((gRaw.lessonStars && gRaw.lessonStars.ja_romaji) || {}) }
+        ja_romaji: { ...((gRaw.lessonStars && gRaw.lessonStars.ja_romaji) || {}) },
+        ko_2set: { ...((gRaw.lessonStars && gRaw.lessonStars.ko_2set) || {}) }
       },
       streakDays: Number(gRaw.streakDays) || 0,
       lastPracticeDate: gRaw.lastPracticeDate || null,
@@ -21572,6 +22087,9 @@ function detectInitialLocaleOptions() {
   const hasLang = (code) => typeof I18N !== 'undefined' && Boolean(I18N[code]);
   if (navLang.startsWith('ja') && hasLang('ja')) {
     return { uiLang: 'ja', keyboardLayout: 'ja_romaji' };
+  }
+  if (navLang.startsWith('ko') && hasLang('ko')) {
+    return { uiLang: 'ko', keyboardLayout: 'ko_2set' };
   }
   if (navLang.startsWith('zh-tw') || navLang.startsWith('zh-hk') || navLang.startsWith('zh-hant')) {
     return { uiLang: 'zh-TW', keyboardLayout: 'zhuyin' };
@@ -21900,9 +22418,11 @@ function generateLessonDrill() {
       const code = (nonSpaceSecondary.length > 0 && Math.random() > 0.7)
         ? pickRandom(nonSpaceSecondary)
         : pickRandom(fallbackPool);
-      const disp = isLatinLayout(layout)
-        ? CODE_TO_KEY[code].en.toLowerCase()
-        : CODE_TO_KEY[code].zh;
+      const disp = layout === 'ko_2set'
+        ? getKeyPrimarySymbol(code, 'ko_2set')
+        : isLatinLayout(layout)
+          ? CODE_TO_KEY[code].en.toLowerCase()
+          : CODE_TO_KEY[code].zh;
       targets.push({ code, displayZh: disp });
     }
     if (g < groups - 1) {
@@ -21922,7 +22442,9 @@ function getFilteredWordPool() {
     ? activeEnWordPool
     : layout === 'ja_romaji'
       ? activeJaWordPool
-      : activeWordPool;
+      : layout === 'ko_2set'
+        ? activeKoWordPool
+        : activeWordPool;
   let pool = sourcePool;
   if (state.wordRankRange === '500') {
     pool = sourcePool.slice(0, 500);
@@ -21947,6 +22469,64 @@ function generateWordsDrill() {
   const box = document.getElementById('typing-display-box');
   const availWidth = (box && box.clientWidth > 200) ? (box.clientWidth - 72) : 820;
   const isProjector = state.options.projector;
+
+  if (layout === 'ko_2set') {
+    // 韓文 2-Set 詞彙實戰：顯示韓文音節＋下方字母拆解鍵位＋可選英文釋義
+    const charW = isProjector ? 74 : 52;
+    const wordOverhead = isProjector ? 32 : 24;
+    const gapW = 14;
+    const maxWords = isProjector ? 4 : 5;
+    const maxTotalChars = isProjector ? 8 : 11;
+
+    const chosen = [];
+    let totalChars = 0;
+    let usedWidth = 0;
+    let attempts = 0;
+
+    while (candidatePool.length > 0 && chosen.length < maxWords && totalChars < maxTotalChars && attempts < 80) {
+      attempts++;
+      const idx = sampleWeightedIndex(candidatePool, state.wordFreqMode);
+      const picked = candidatePool.splice(idx, 1)[0];
+      if (!picked || !picked.chars) continue;
+
+      const cLen = picked.chars.length;
+      const estW = cLen * charW + wordOverhead + (chosen.length > 0 ? gapW : 0);
+      if (chosen.length > 0 && (totalChars + cLen > maxTotalChars || usedWidth + estW > availWidth)) {
+        continue;
+      }
+      chosen.push(picked);
+      totalChars += cLen;
+      usedWidth += estW;
+    }
+
+    if (chosen.length === 0) {
+      const fb = buildKoDeckPool('ko_basic').slice(0, 3);
+      chosen.push(...fb);
+    }
+
+    state.recentWords.push(...chosen.map(c => c.word));
+    if (state.recentWords.length > 60) state.recentWords = state.recentWords.slice(-60);
+
+    const targets = [];
+    const wordItems = chosen.map((item, wIdx) => {
+      const chars = item.chars.map((ch, cIdx) => {
+        const codes = ch.codes.map(ck => {
+          const targetIndex = targets.length;
+          targets.push({ code: ck.code, displayZh: ck.sym, wordIdx: wIdx, charIdx: cIdx });
+          return { sym: ck.sym, code: ck.code, targetIndex };
+        });
+        return { c: ch.c, codes };
+      });
+      return { word: item.word, rank: item.rank, freq: item.freq, en: item.gloss || '', chars };
+    });
+
+    state.wordItems = wordItems;
+    state.flatTargets = targets;
+    resetRoundStats();
+    renderPrompt();
+    updateUI();
+    return;
+  }
 
   if (layout === 'ja_romaji') {
     // 日語羅馬字詞彙實戰：顯示日語詞彙（漢字／假名）＋羅馬字逐鍵提示＋可選英文釋義
@@ -22433,8 +23013,9 @@ function updateUI() {
   drawerPracticeControls.classList.toggle('hidden', !isPractice);
 
   const isJaLayout = layout === 'ja_romaji';
+  const isKoLayout = layout === 'ko_2set';
   const isLatin = isLatinLayout(layout);
-  const kbPrefix = isEnLayout ? 'EN · ' : isJaLayout ? 'JA · ' : '';
+  const kbPrefix = isEnLayout ? 'EN · ' : isJaLayout ? 'JA · ' : isKoLayout ? 'KO · ' : '';
   if (state.tab === 'lessons') {
     hudBadge.textContent = state.weakDrillMode
       ? `${kbPrefix}${t('weakHud')}`
@@ -22443,16 +23024,16 @@ function updateUI() {
     lessonControls.classList.remove('hidden');
     wordControls.classList.add('hidden');
   } else if (state.tab === 'words') {
-    hudBadge.textContent = isEnLayout ? t('wordsHudEn') : isJaLayout ? t('wordsHudJa') : t('wordsHudZh');
+    hudBadge.textContent = isEnLayout ? t('wordsHudEn') : isJaLayout ? t('wordsHudJa') : isKoLayout ? t('wordsHudKo') : t('wordsHudZh');
     drillVal.textContent = `${t('groupPrefix')}${state.currentDrill}${t('groupSuffix')}`;
     lessonControls.classList.add('hidden');
     wordControls.classList.remove('hidden');
 
     const filteredLen = getFilteredWordPool().length;
-    const totalLen = (isEnLayout ? activeEnWordPool : isJaLayout ? activeJaWordPool : activeWordPool).length;
+    const totalLen = (isEnLayout ? activeEnWordPool : isJaLayout ? activeJaWordPool : isKoLayout ? activeKoWordPool : activeWordPool).length;
     const zhDeckSel = document.getElementById('zh-deck-select');
     if (zhDeckSel) {
-      zhDeckSel.classList.toggle('hidden', isLatin);
+      zhDeckSel.classList.toggle('hidden', layout !== 'zhuyin');
       zhDeckSel.value = state.options.zhDeckId || 'tbcl_3000';
     }
     const enDeckSel = document.getElementById('en-deck-select');
@@ -22469,6 +23050,11 @@ function updateUI() {
     if (jaStyleSel) {
       jaStyleSel.classList.toggle('hidden', !isJaLayout);
       jaStyleSel.value = state.options.jaRomajiStyle || 'hepburn';
+    }
+    const koDeckSel = document.getElementById('ko-deck-select');
+    if (koDeckSel) {
+      koDeckSel.classList.toggle('hidden', !isKoLayout);
+      koDeckSel.value = state.options.koDeckId || 'ko_basic';
     }
     document.getElementById('word-pool-count').textContent =
       `${t('poolCountPrefix')}${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} ${t('poolCountUnit')}`;
@@ -22541,7 +23127,9 @@ function renderMasteryHeatmap() {
   const detailEl = document.getElementById('heatmap-key-detail');
   if (!kbEl) return;
 
-  const isEnLayout = isLatinLayout(getActiveLayout());
+  const layout = getActiveLayout();
+  const isEnLayout = isLatinLayout(layout);
+  const isKoLayout = layout === 'ko_2set';
   const stats = saved.keyStats || {};
   const weaks = saved.weakKeys || {};
   const offsets = ['pl-0', 'pl-5', 'pl-7', 'pl-10', 'justify-center'];
@@ -22551,6 +23139,10 @@ function renderMasteryHeatmap() {
 
   const formatKeyLabel = (k) => {
     if (k.wide) return 'SPACE';
+    if (isKoLayout) {
+      const j = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[k.code]) || null;
+      return j ? (state.options.enLegends ? `${j} (${k.en})` : j) : k.en;
+    }
     if (isEnLayout) return k.en;
     return state.options.enLegends ? `${k.zh} (${k.en})` : k.zh;
   };
@@ -22605,6 +23197,9 @@ function renderMasteryHeatmap() {
 
       if (k.wide) {
         btn.innerHTML = `<span>SPACE</span>${acc !== null ? `<span class="text-[10px] font-mono opacity-85">${acc}%</span>` : ''}`;
+      } else if (isKoLayout) {
+        const j = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[k.code]) || k.en;
+        btn.innerHTML = `<span class="text-xs font-bold">${j}</span>${accBadge}`;
       } else if (isEnLayout) {
         btn.innerHTML = `<span class="text-xs font-black">${k.en}</span>${accBadge}`;
       } else {
@@ -22733,11 +23328,19 @@ const onboardingState = {
 function updateOnboardingUI() {
   const modal = document.getElementById('onboarding-modal');
   if (!modal) return;
-  const isZhuyin = getActiveLayout() === 'zhuyin';
+  const layout = getActiveLayout();
   const fSub = document.getElementById('ob-key-f-sub');
   const jSub = document.getElementById('ob-key-j-sub');
-  if (fSub) fSub.classList.toggle('hidden', !isZhuyin);
-  if (jSub) jSub.classList.toggle('hidden', !isZhuyin);
+  const subF = layout === 'zhuyin' ? 'ㄑ' : layout === 'ko_2set' ? 'ㄹ' : '';
+  const subJ = layout === 'zhuyin' ? 'ㄨ' : layout === 'ko_2set' ? 'ㅓ' : '';
+  if (fSub) {
+    fSub.textContent = subF;
+    fSub.classList.toggle('hidden', !subF);
+  }
+  if (jSub) {
+    jSub.textContent = subJ;
+    jSub.classList.toggle('hidden', !subJ);
+  }
 
   const fCard = document.getElementById('ob-key-f');
   const jCard = document.getElementById('ob-key-j');
@@ -22958,7 +23561,10 @@ function onDrillComplete() {
   const total = state.typedCount + state.errorCount;
   const accuracy = total > 0 ? Math.round((state.typedCount / total) * 100) : 100;
 
-  const kbTag = layout === 'en_qwerty' ? t('histTagEn') : layout === 'ja_romaji' ? t('histTagJa') : t('histTagZh');
+  const kbTag = layout === 'en_qwerty' ? t('histTagEn')
+    : layout === 'ja_romaji' ? t('histTagJa')
+    : layout === 'ko_2set' ? t('histTagKo')
+    : t('histTagZh');
   const curLessonObj = lessonsList.find(l => l.id === state.currentLesson) || lessonsList[0];
   const label = state.tab === 'words'
     ? `${kbTag}${t('histWords')}`
@@ -23422,6 +24028,7 @@ function buildFingerPrefsUI() {
 
 function getLocalizedLessonTitle(l) {
   const uiLang = state.options.uiLang || 'zh-TW';
+  if (uiLang === 'ko' && l.titleKo) return l.titleKo;
   if (uiLang === 'ja' && l.titleJa) return l.titleJa;
   if (uiLang === 'en' && l.titleEn) return l.titleEn;
   return l.title;
@@ -23475,6 +24082,13 @@ function populateDeckSelects() {
   const jaStyleSel = document.getElementById('ja-romaji-style-select');
   if (jaStyleSel) {
     jaStyleSel.value = state.options.jaRomajiStyle || 'hepburn';
+  }
+  const koDeckSel = document.getElementById('ko-deck-select');
+  if (koDeckSel && typeof KO_DECKS_META !== 'undefined') {
+    koDeckSel.innerHTML = KO_DECKS_META
+      .map(d => `<option value="${d.id}">${t('koDeck_' + d.id)}</option>`)
+      .join('');
+    koDeckSel.value = state.options.koDeckId || 'ko_basic';
   }
 }
 
@@ -23599,6 +24213,7 @@ function applyCustomImport(mode) {
   const layout = getActiveLayout();
   const isEn = layout === 'en_qwerty';
   const isJa = layout === 'ja_romaji';
+  const isKo = layout === 'ko_2set';
   if (!text) {
     statusEl.textContent = t('impMsgEmpty');
     return;
@@ -23608,7 +24223,9 @@ function applyCustomImport(mode) {
     ? buildEnWordPoolFromRaw(text, true)
     : isJa
       ? parseCustomJaText(text, state.options.jaRomajiStyle || 'hepburn')
-      : buildWordPoolFromRaw(text, true);
+      : isKo
+        ? parseCustomKoText(text)
+        : buildWordPoolFromRaw(text, true);
   if (imported.length === 0) {
     statusEl.textContent = t('impMsgNoValid');
     return;
@@ -23617,16 +24234,17 @@ function applyCustomImport(mode) {
   if (mode === 'replace') {
     if (isEn) activeEnWordPool = imported;
     else if (isJa) activeJaWordPool = imported;
+    else if (isKo) activeKoWordPool = imported;
     else activeWordPool = imported;
     statusEl.textContent = t('impMsgReplaced').replace('{n}', imported.length.toLocaleString());
   } else {
-    const targetPool = isEn ? activeEnWordPool : isJa ? activeJaWordPool : activeWordPool;
+    const targetPool = isEn ? activeEnWordPool : isJa ? activeJaWordPool : isKo ? activeKoWordPool : activeWordPool;
     const seen = new Set(targetPool.map(w => w.word));
     let added = 0;
     for (const item of imported) {
       if (!seen.has(item.word)) {
         seen.add(item.word);
-        targetPool.push(isJa ? { ...item, rank: targetPool.length + 1 } : {
+        targetPool.push((isJa || isKo) ? { ...item, rank: targetPool.length + 1 } : {
           word: item.word,
           rank: targetPool.length + 1,
           explicitFreq: item.explicitFreq,
@@ -23780,6 +24398,9 @@ function switchProfile(profileId) {
   if (typeof selectJaDeck === 'function') {
     selectJaDeck(state.options.jaDeckId || 'ja_kana_basic', state.options.jaRomajiStyle || 'hepburn');
   }
+  if (typeof selectKoDeck === 'function') {
+    selectKoDeck(state.options.koDeckId || 'ko_basic');
+  }
   buildKeyboardDOM(layout);
   syncOptionsUI();
   applyTheme();
@@ -23876,6 +24497,9 @@ function init() {
   if (typeof selectJaDeck === 'function') {
     selectJaDeck(state.options.jaDeckId || 'ja_kana_basic', state.options.jaRomajiStyle || 'hepburn');
   }
+  if (typeof selectKoDeck === 'function') {
+    selectKoDeck(state.options.koDeckId || 'ko_basic');
+  }
   buildKeyboardDOM(getActiveLayout());
   buildThemeSwatchesUI();
   buildFingerPrefsUI();
@@ -23934,6 +24558,18 @@ function init() {
     jaStyleSel.addEventListener('change', (e) => {
       state.options.jaRomajiStyle = e.target.value;
       selectJaDeck(state.options.jaDeckId || 'ja_kana_basic', state.options.jaRomajiStyle);
+      state.recentWords = [];
+      state.currentDrill = 1;
+      persistData();
+      e.target.blur();
+      generateWordsDrill();
+    });
+  }
+  const koDeckSel = document.getElementById('ko-deck-select');
+  if (koDeckSel && typeof KO_DECKS_META !== 'undefined') {
+    koDeckSel.addEventListener('change', (e) => {
+      state.options.koDeckId = e.target.value;
+      selectKoDeck(state.options.koDeckId);
       state.recentWords = [];
       state.currentDrill = 1;
       persistData();
@@ -24117,6 +24753,9 @@ function init() {
     } else if (layout === 'ja_romaji') {
       activeJaWordPool = [...defaultJaWordPool];
       count = defaultJaWordPool.length;
+    } else if (layout === 'ko_2set') {
+      activeKoWordPool = [...defaultKoWordPool];
+      count = defaultKoWordPool.length;
     } else {
       activeWordPool = [...defaultWordPool];
       count = defaultWordPool.length;

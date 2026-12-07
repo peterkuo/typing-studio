@@ -182,7 +182,8 @@ function getEffectiveKeyInfo(code, fingerOverrides) {
 const KEYBOARD_LAYOUTS = [
   { id: 'zhuyin',    flag: '🇹🇼', nativeLabel: '注音 (大千)', short: '🇹🇼 注音' },
   { id: 'en_qwerty', flag: '🔤', nativeLabel: 'QWERTY',      short: '🔤 QWERTY' },
-  { id: 'ja_romaji', flag: '🇯🇵', nativeLabel: 'ローマ字',     short: '🇯🇵 ローマ字' }
+  { id: 'ja_romaji', flag: '🇯🇵', nativeLabel: 'ローマ字',     short: '🇯🇵 ローマ字' },
+  { id: 'ko_2set',   flag: '🇰🇷', nativeLabel: '한글 두벌식',  short: '🇰🇷 한글' }
 ];
 
 const LESSONS_BY_LAYOUT = {
@@ -218,6 +219,17 @@ const LESSONS_BY_LAYOUT = {
     { id: 7, titleKey: 'ja_l7', title: '第 7 課：羅馬字全字母綜合複習', titleEn: 'Lesson 7: All Romaji Letters Review', titleJa: '第7課：ローマ字 全アルファベット復習', newKeys: [] },
     { id: 8, titleKey: 'ja_l8', title: '第 8 課：數字排 (1 2 3 4 5 6 7 8 9 0)', titleEn: 'Lesson 8: Number Row (1–0)', titleJa: '第8課：数字キー (1 2 3 4 5 6 7 8 9 0)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'] },
     { id: 9, titleKey: 'ja_l9', title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', titleJa: '第9課：全41キー総合チャレンジ', newKeys: [] }
+  ],
+  ko_2set: [
+    { id: 1, titleKey: 'ko_l1', title: '第 1 課：基準排指法 (ㅁㄴㅇㄹ ㅓㅏㅣ)', titleEn: 'Lesson 1: Home Row (ㅁㄴㅇㄹ ㅓㅏㅣ)', titleJa: '第1課：ホームポジション (ㅁㄴㅇㄹ ㅓㅏㅣ)', titleKo: '1단계: 기본 자리 (ㅁㄴㅇㄹ ㅓㅏㅣ)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL'] },
+    { id: 2, titleKey: 'ko_l2', title: '第 2 課：中段食指 (ㅎ ㅗ)', titleEn: 'Lesson 2: Center Index (ㅎ ㅗ)', titleJa: '第2課：中央人差し指 (ㅎ ㅗ)', titleKo: '2단계: 가운데 자리 (ㅎ ㅗ)', newKeys: ['KeyG', 'KeyH'] },
+    { id: 3, titleKey: 'ko_l3', title: '第 3 課：上排左手子音 (ㅂㅈㄷㄱㅅ)', titleEn: 'Lesson 3: Top Left Consonants (ㅂㅈㄷㄱㅅ)', titleJa: '第3課：上段左手の子音 (ㅂㅈㄷㄱㅅ)', titleKo: '3단계: 윗줄 왼손 자음 (ㅂㅈㄷㄱㅅ)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT'] },
+    { id: 4, titleKey: 'ko_l4', title: '第 4 課：上排右手母音 (ㅛㅕㅑㅐㅔ)', titleEn: 'Lesson 4: Top Right Vowels (ㅛㅕㅑㅐㅔ)', titleJa: '第4課：上段右手の母音 (ㅛㅕㅑㅐㅔ)', titleKo: '4단계: 윗줄 오른손 모음 (ㅛㅕㅑㅐㅔ)', newKeys: ['KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP'] },
+    { id: 5, titleKey: 'ko_l5', title: '第 5 課：下排左手子音 (ㅋㅌㅊㅍ)', titleEn: 'Lesson 5: Bottom Left Consonants (ㅋㅌㅊㅍ)', titleJa: '第5課：下段左手の子音 (ㅋㅌㅊㅍ)', titleKo: '5단계: 아랫줄 왼손 자음 (ㅋㅌㅊㅍ)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV'] },
+    { id: 6, titleKey: 'ko_l6', title: '第 6 課：下排右手母音 (ㅠㅜㅡ)', titleEn: 'Lesson 6: Bottom Right Vowels (ㅠㅜㅡ)', titleJa: '第6課：下段右手の母音 (ㅠㅜㅡ)', titleKo: '6단계: 아랫줄 오른손 모음 (ㅠㅜㅡ)', newKeys: ['KeyB', 'KeyN', 'KeyM'] },
+    { id: 7, titleKey: 'ko_l7', title: '第 7 課：韓文 26 字母綜合複習', titleEn: 'Lesson 7: All 26 Hangul Keys Review', titleJa: '第7課：ハングル26キー総復習', titleKo: '7단계: 한글 26자 종합 연습', newKeys: [] },
+    { id: 8, titleKey: 'ko_l8', title: '第 8 課：數字排 (1 2 3 4 5 6 7 8 9 0)', titleEn: 'Lesson 8: Number Row (1–0)', titleJa: '第8課：数字キー (1–0)', titleKo: '8단계: 숫자 자리 (1–0)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'] },
+    { id: 9, titleKey: 'ko_l9', title: '第 9 課：全鍵位綜合挑戰', titleEn: 'Lesson 9: All Keys Challenge', titleJa: '第9課：全キー総合チャレンジ', titleKo: '9단계: 전체 자리 종합 도전', newKeys: [] }
   ]
 };
 
@@ -244,7 +256,10 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   const k = CODE_TO_KEY[code];
   if (!k) return '';
   if (k.code === 'Space') return '␣';
-  return isLatinLayout(layoutId) ? k.en : k.zh;
+  if (layoutId === 'ko_2set' && typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[code]) {
+    return KO_CODE_TO_JAMO[code];
+  }
+  return isLatinLayout(layoutId) || layoutId === 'ko_2set' ? k.en : k.zh;
 }
 
 function buildKeyboardDOM(layoutId = 'zhuyin') {
@@ -255,6 +270,7 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
   const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', 'pl-14 sm:pl-16', 'justify-center'];
   const isLatin = isLatinLayout(layoutId);
   const isJa = layoutId === 'ja_romaji';
+  const isKo = layoutId === 'ko_2set';
 
   KEY_ROWS.forEach((row, rIdx) => {
     const rowEl = document.createElement('div');
@@ -267,7 +283,18 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
 
       if (k.wide) {
         keyEl.className = 'key-cap key-space relative rounded-xl border flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide select-none';
-        keyEl.innerHTML = `<span>${isLatin ? 'SPACE' : k.label}</span>`;
+        keyEl.innerHTML = `<span>${(isLatin || isKo) ? 'SPACE' : k.label}</span>`;
+      } else if (isKo) {
+        keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
+        const jamo = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[k.code]) || null;
+        if (jamo) {
+          keyEl.innerHTML = `
+            <span class="key-zh text-lg sm:text-xl font-bold leading-none">${jamo}</span>
+            <span class="key-en text-[10px] sm:text-xs font-mono opacity-65 mt-0.5 leading-none">${k.en}</span>
+          `;
+        } else {
+          keyEl.innerHTML = `<span class="key-zh text-base sm:text-xl font-mono font-bold leading-none">${k.en}</span>`;
+        }
       } else if (isLatin) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
         const subHint = isJa && k.code === 'Minus'

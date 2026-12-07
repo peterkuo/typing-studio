@@ -164,6 +164,19 @@ const I18N = {
     optResetConfirmText: '確定要清除目前帳號的所有學習紀錄與進度嗎？此操作無法復原。',
     optResetCancel: '取消',
     optResetConfirmBtn: '確定清除',
+    optReplayGuideTitle: '重看 15 秒 F / J 盲打新手引導',
+    optReplayGuideDesc: '隨時重新體驗基準鍵定位引導（適合給剛接觸盲打的學生練習）。',
+    optReplayGuideBtn: '👋 重看引導',
+
+    // 15 秒 F/J 新手盲打引導
+    obTitle: '👋 歡迎來到盲打第一課（15 秒上手）',
+    obSubtitle: '從第一天起，試著「眼睛看螢幕、不低頭看鍵盤」：',
+    obStepText: '請用左手食指與右手食指，摸出實體鍵盤中間 F 與 J 上面的「小凸起橫線」，然後各按一下！',
+    obLeftHint: '左手食指',
+    obRightHint: '右手食指',
+    obWaiting: '請按下鍵盤上的 F 與 J',
+    obDone: '🎉 太棒了！其他手指自然放在旁邊（A S D F / J K L ;），開始練習吧！',
+    obSkip: '跳過引導',
 
     // 帳號管理彈窗
     accTitle: '使用者帳號切換與管理',
@@ -366,6 +379,19 @@ const I18N = {
     optResetConfirmText: 'Clear all progress for the current account? This cannot be undone.',
     optResetCancel: 'Cancel',
     optResetConfirmBtn: 'Confirm Reset',
+    optReplayGuideTitle: 'Replay 15s F / J Home-Row Guide',
+    optReplayGuideDesc: 'Re-open the interactive F & J bump locator tutorial for beginners.',
+    optReplayGuideBtn: '👋 Replay Guide',
+
+    // 15s F/J Onboarding
+    obTitle: '👋 Your First Touch-Typing Lesson (15s)',
+    obSubtitle: 'From Day 1, keep your eyes on the screen — no peeking at the keyboard:',
+    obStepText: 'Feel the tiny raised bumps on the F and J keys with your left and right index fingers, then press both keys!',
+    obLeftHint: 'Left Index',
+    obRightHint: 'Right Index',
+    obWaiting: 'Press F and J on your keyboard',
+    obDone: '🎉 Awesome! Rest your other fingers beside them (A S D F / J K L ;) — let’s begin!',
+    obSkip: 'Skip Guide',
 
     // Account modal
     accTitle: 'User Accounts & Switching',

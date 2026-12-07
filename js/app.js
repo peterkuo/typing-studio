@@ -290,6 +290,7 @@ const defaultSavedData = {
     unlockAll: false,
     projector: false,
     gamification: false, // 預設關閉，可於設定或頂部快捷列開啟
+    onboardingDone: false, // 首次進入顯示 15 秒 F/J 盲打新手引導
     theme: 'light', // 'light' | 'sage' | 'sakura' | 'dark' | 'forest' | 'warmdark'
     fingerOverrides: {} // { KeyC: 'li', Digit6: 'li', ... }
   }
@@ -1239,7 +1240,125 @@ function renderReports() {
 }
 
 // ==================== 6. 實體鍵位監聽 (IME 免疫) ====================
+const onboardingState = {
+  active: false,
+  fDone: false,
+  jDone: false,
+  closeTimer: null
+};
+
+function updateOnboardingUI() {
+  const modal = document.getElementById('onboarding-modal');
+  if (!modal) return;
+  const isZhuyin = getActiveLayout() !== 'en_qwerty';
+  const fSub = document.getElementById('ob-key-f-sub');
+  const jSub = document.getElementById('ob-key-j-sub');
+  if (fSub) fSub.classList.toggle('hidden', !isZhuyin);
+  if (jSub) jSub.classList.toggle('hidden', !isZhuyin);
+
+  const fCard = document.getElementById('ob-key-f');
+  const jCard = document.getElementById('ob-key-j');
+  const fChk = document.getElementById('ob-check-f');
+  const jChk = document.getElementById('ob-check-j');
+
+  if (fCard) {
+    fCard.classList.toggle('ring-4', onboardingState.fDone);
+    fCard.classList.toggle('ring-emerald-400/60', onboardingState.fDone);
+    fCard.classList.toggle('scale-105', onboardingState.fDone);
+    fCard.classList.toggle('bg-emerald-500/25', onboardingState.fDone);
+  }
+  if (jCard) {
+    jCard.classList.toggle('ring-4', onboardingState.jDone);
+    jCard.classList.toggle('ring-emerald-400/60', onboardingState.jDone);
+    jCard.classList.toggle('scale-105', onboardingState.jDone);
+    jCard.classList.toggle('bg-emerald-500/25', onboardingState.jDone);
+  }
+  if (fChk) fChk.classList.toggle('hidden', !onboardingState.fDone);
+  if (jChk) jChk.classList.toggle('hidden', !onboardingState.jDone);
+
+  const statusEl = document.getElementById('ob-status');
+  if (statusEl) {
+    const bothDone = onboardingState.fDone && onboardingState.jDone;
+    statusEl.textContent = bothDone ? t('obDone') : t('obWaiting');
+    statusEl.classList.toggle('text-emerald-600', bothDone);
+    statusEl.classList.toggle('dark:text-emerald-400', bothDone);
+    statusEl.classList.toggle('text-sky-600', !bothDone);
+    statusEl.classList.toggle('dark:text-sky-400', !bothDone);
+  }
+}
+
+function openOnboarding() {
+  const modal = document.getElementById('onboarding-modal');
+  if (!modal) return;
+  if (onboardingState.closeTimer) {
+    clearTimeout(onboardingState.closeTimer);
+    onboardingState.closeTimer = null;
+  }
+  onboardingState.active = true;
+  onboardingState.fDone = false;
+  onboardingState.jDone = false;
+  modal.classList.remove('hidden');
+  updateOnboardingUI();
+}
+
+function closeOnboarding(markDone = true) {
+  const modal = document.getElementById('onboarding-modal');
+  if (onboardingState.closeTimer) {
+    clearTimeout(onboardingState.closeTimer);
+    onboardingState.closeTimer = null;
+  }
+  onboardingState.active = false;
+  if (modal) modal.classList.add('hidden');
+  if (markDone && !state.options.onboardingDone) {
+    state.options.onboardingDone = true;
+    persistData();
+  }
+}
+
+function handleOnboardingKey(e) {
+  if (e.code === 'Escape') {
+    e.preventDefault();
+    closeOnboarding(true);
+    return;
+  }
+  if (e.code === 'KeyF' || e.code === 'KeyJ') {
+    e.preventDefault();
+    if (onboardingState.fDone && onboardingState.jDone) return;
+    if (e.code === 'KeyF' && !onboardingState.fDone) {
+      onboardingState.fDone = true;
+      playTone(true, false, 'KeyF');
+    } else if (e.code === 'KeyJ' && !onboardingState.jDone) {
+      onboardingState.jDone = true;
+      playTone(true, false, 'KeyJ');
+    }
+    updateOnboardingUI();
+    if (onboardingState.fDone && onboardingState.jDone) {
+      state.options.onboardingDone = true;
+      persistData();
+      if (state.options.gamification && typeof spawnConfetti === 'function') {
+        spawnConfetti();
+      }
+      onboardingState.closeTimer = setTimeout(() => {
+        closeOnboarding(true);
+      }, 1100);
+    }
+    return;
+  }
+  if (CODE_TO_KEY[e.code]) {
+    e.preventDefault();
+  }
+}
+
 function handleKeyDown(e) {
+  // 15 秒 F/J 新手盲打引導開啟時，優先攔截 F / J 與 Esc
+  const onboardingModal = document.getElementById('onboarding-modal');
+  if (onboardingModal && !onboardingModal.classList.contains('hidden')) {
+    if (!e.ctrlKey && !e.altKey && !e.metaKey) {
+      handleOnboardingKey(e);
+    }
+    return;
+  }
+
   if (state.tab !== 'lessons' && state.tab !== 'words') return;
   if (e.ctrlKey || e.altKey || e.metaKey) return;
 
@@ -2491,6 +2610,18 @@ function init() {
   bindToggle('toggle-gamification', 'gamification', onGamifyToggle);
   bindToggle('opt-gamification', 'gamification', onGamifyToggle);
 
+  // 15 秒 F/J 新手盲打引導彈窗
+  const onboardingModal = document.getElementById('onboarding-modal');
+  document.getElementById('btn-skip-onboarding')?.addEventListener('click', () => closeOnboarding(true));
+  document.getElementById('btn-replay-onboarding')?.addEventListener('click', (e) => {
+    e.target.blur();
+    switchTab('lessons');
+    openOnboarding();
+  });
+  onboardingModal?.addEventListener('click', (e) => {
+    if (e.target === onboardingModal) closeOnboarding(true);
+  });
+
   // 重置進度確認
   const resetBox = document.getElementById('reset-confirm-box');
   document.getElementById('btn-reset-request').addEventListener('click', () => resetBox.classList.remove('hidden'));
@@ -2527,6 +2658,9 @@ function init() {
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     updateUI();
+    if (saved.totalKeystrokes === 0 && !state.options.onboardingDone) {
+      openOnboarding();
+    }
   });
 }
 

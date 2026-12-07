@@ -3,7 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>全方位打字練習 — 注音／英文 QWERTY 全螢幕版</title>
+  <title>Typing Studio — 全方位打字練習（注音／英文 QWERTY 盲打入門）</title>
+  <meta name="description" content="免費、零廣告、100% 離線可用的全螢幕盲打入門練習工具。支援繁體中文大千注音與英文 QWERTY 鍵盤、浮動半透明雙手指法引導、6 款護眼主題與真實詞頻語料。">
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://peterkuo.github.io/typing-studio/">
+  <meta property="og:title" content="Typing Studio — Your #1 First Step to Touch Typing (Zhuyin &amp; QWERTY)">
+  <meta property="og:description" content="免費、零廣告、100% 離線可用。專為新手打造的全螢幕盲打入門工具：注音與英文 QWERTY、浮動半透明雙手指法引導、護眼主題與真實詞頻實戰。">
+  <meta property="og:image" content="https://peterkuo.github.io/typing-studio/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Typing Studio — Your #1 First Step to Touch Typing">
+  <meta name="twitter:description" content="Free, ad-free, 100% offline touch typing tutor with floating translucent hands, Zhuyin &amp; English QWERTY, and real-frequency word drills.">
+  <meta name="twitter:image" content="https://peterkuo.github.io/typing-studio/og-preview.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- 支援繁體中文破音字與詞彙自動注音轉換 -->
   <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
@@ -427,6 +440,16 @@
           </div>
         </div>
 
+        <div class="pt-4 border-t border-slate-400/20 flex items-center justify-between gap-4">
+          <div>
+            <div data-i18n="optReplayGuideTitle" class="font-bold">重看 15 秒 F / J 盲打新手引導</div>
+            <div data-i18n="optReplayGuideDesc" class="text-xs opacity-65">隨時重新體驗基準鍵定位引導（適合給剛接觸盲打的學生練習）。</div>
+          </div>
+          <button id="btn-replay-onboarding" data-i18n="optReplayGuideBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 font-bold text-sm border border-sky-500/30 transition shrink-0">
+            👋 重看引導
+          </button>
+        </div>
+
         <div class="pt-4 border-t border-slate-400/20 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <div>
@@ -509,6 +532,56 @@
           <button id="btn-import-replace" data-i18n="impReplaceBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white transition">僅練此份</button>
           <button id="btn-import-reset" data-i18n="impResetBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-400/30 hover:border-sky-500 transition">恢復內建</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 15 秒 F / J 盲打新手互動引導彈窗 ==================== -->
+  <div id="onboarding-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-lg w-full p-6 flex flex-col gap-5 shadow-2xl border border-sky-500/25">
+      <div class="flex flex-col gap-1.5 text-center">
+        <h2 data-i18n="obTitle" class="text-lg sm:text-xl font-black tracking-tight">👋 歡迎來到盲打第一課（15 秒上手）</h2>
+        <p data-i18n="obSubtitle" class="text-xs sm:text-sm font-medium opacity-75">從第一天起，試著「眼睛看螢幕、不低頭看鍵盤」：</p>
+      </div>
+
+      <p data-i18n="obStepText" class="text-xs sm:text-sm leading-relaxed text-center px-2">
+        請用左手食指與右手食指，摸出實體鍵盤中間 F 與 J 上面的「小凸起橫線」，然後各按一下！
+      </p>
+
+      <div class="flex items-center justify-center gap-6 sm:gap-10 py-2">
+        <!-- F Key Card -->
+        <div class="flex flex-col items-center gap-2">
+          <div id="ob-key-f" class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-emerald-500/60 bg-emerald-500/10 flex flex-col items-center justify-center shadow-md transition-all duration-200 select-none">
+            <span id="ob-key-f-sub" class="text-xs font-bold opacity-65">ㄑ</span>
+            <span class="text-2xl sm:text-3xl font-black tracking-tight">F</span>
+            <!-- 實體鍵盤上的小凸起橫線 -->
+            <span class="mt-1 w-6 h-1 rounded-full bg-current opacity-55"></span>
+            <span id="ob-check-f" class="hidden absolute -top-2 -right-2 w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-black flex items-center justify-center shadow">✓</span>
+          </div>
+          <span data-i18n="obLeftHint" class="text-xs font-bold text-emerald-600 dark:text-emerald-400">左手食指</span>
+        </div>
+
+        <!-- J Key Card -->
+        <div class="flex flex-col items-center gap-2">
+          <div id="ob-key-j" class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-rose-500/60 bg-rose-500/10 flex flex-col items-center justify-center shadow-md transition-all duration-200 select-none">
+            <span id="ob-key-j-sub" class="text-xs font-bold opacity-65">ㄨ</span>
+            <span class="text-2xl sm:text-3xl font-black tracking-tight">J</span>
+            <!-- 實體鍵盤上的小凸起橫線 -->
+            <span class="mt-1 w-6 h-1 rounded-full bg-current opacity-55"></span>
+            <span id="ob-check-j" class="hidden absolute -top-2 -right-2 w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-black flex items-center justify-center shadow">✓</span>
+          </div>
+          <span data-i18n="obRightHint" class="text-xs font-bold text-rose-600 dark:text-rose-400">右手食指</span>
+        </div>
+      </div>
+
+      <div id="ob-status" data-i18n="obWaiting" class="text-center text-xs sm:text-sm font-bold text-sky-600 dark:text-sky-400 min-h-[2.25rem] flex items-center justify-center px-2">
+        請按下鍵盤上的 F 與 J
+      </div>
+
+      <div class="flex justify-center pt-1 border-t border-slate-400/15">
+        <button id="btn-skip-onboarding" data-i18n="obSkip" type="button" class="px-4 py-1.5 rounded-lg text-xs font-bold opacity-65 hover:opacity-100 hover:bg-slate-400/15 transition">
+          跳過引導
+        </button>
       </div>
     </div>
   </div>

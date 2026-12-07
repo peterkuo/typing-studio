@@ -1,9 +1,20 @@
 # ⌨️ 全方位打字練習 · Typing Studio
 
-**專為國中小學生與全球自學者設計的免費、100% 離線可用、全螢幕護眼打字練習網站。**  
-支援 **台灣大千注音** 與 **英文 QWERTY** 雙鍵盤，並將「**練習鍵盤**」與「**介面語言**」完全分離——讓台灣學生能用熟悉的中文介面練英打、外籍學習者也能用英文介面練注音！
+> **學盲打的第一入門選擇 — 讓你從第一天起，眼睛不用再低頭看鍵盤！**
 
-👉 **立即線上開始練習**：**[https://peterkuo.github.io/typing-studio/](https://peterkuo.github.io/typing-studio/)**
+**專為國中小學生與全球初學者打造的免費、零廣告、100% 離線可用全螢幕護眼打字練習網站。**  
+透過**精準停駐在基準鍵上的浮動半透明雙手＋指尖動態連線**、**9 課漸進式鍵位解鎖**與**小手／大手個人指法微調**，幫助新手無痛建立正確肌肉記憶、順利學會**台灣大千注音**與**英文 QWERTY** 雙鍵盤盲打；並將「**練習鍵盤**」與「**介面語言**」完全分離，讓台灣學生能用中文介面練英打、外籍學習者也能用英文介面練注音！
+
+👉 **立即開始你的第一堂盲打課**：**[https://peterkuo.github.io/typing-studio/](https://peterkuo.github.io/typing-studio/)**
+
+---
+
+## 🎯 為什麼是學盲打的第一入門選擇？
+
+1. **眼睛不用再低頭找鍵**：10 根半透明手指直接浮在鍵盤正確休息鍵位（`A S D F` / `J K L ;` / `Space`）上，需要伸展時自動拉出指尖動態箭頭指向目標鍵，看螢幕就能練。
+2. **循序漸進 9 課解鎖**：從基準排 8 鍵開始，一課解鎖一小區，搭配弱點按鍵自動分析與一鍵特訓，新手零挫敗感。
+3. **不強迫死板指法**：左手食指（薄荷綠）與右手食指（珊瑚粉）一眼分明，並尊重小手、大手差異，41 鍵都能自由調整成最順手的指法。
+4. **從盲打無縫銜接背單字**：學會指法後，直接進入 10 套真實語料高頻詞庫（會考／學測／TBCL／成語）並可開關中英雙向釋義，越打越有成就感。
 
 ---
 
@@ -84,6 +95,7 @@ node build.js
 
 ## 🌍 English Summary
 
-**Typing Studio** is a free, zero-dependency, 100% offline-ready web typing tutor designed for K-12 students and self-learners worldwide. It decouples **Practice Keyboard** (Taiwan Daqian Zhuyin / English QWERTY) from **UI Language** (Traditional Chinese / English), features home-row-anchored translucent floating hands with animated finger-to-key guides, customizable finger ergonomics, 6 eye-comfort themes, multi-user local profiles with JSON export/import, and 10 real-corpus frequency-weighted vocabulary decks with optional bilingual glosses.
+**Typing Studio — Your #1 First Step into Touch Typing.**  
+A free, ad-free, zero-dependency, 100% offline-ready web typing tutor built to help K-12 students and beginners master touch typing without ever looking down at the keyboard. It decouples **Practice Keyboard** (Taiwan Daqian Zhuyin / English QWERTY) from **UI Language** (Traditional Chinese / English), features home-row-anchored translucent floating hands with animated finger-to-key guides, progressive 9-lesson drills, customizable finger ergonomics for small or large hands, 6 eye-comfort themes, multi-user local profiles with JSON export/import, and 10 real-corpus frequency-weighted vocabulary decks with optional bilingual glosses.
 
-Try it live: **[https://peterkuo.github.io/typing-studio/](https://peterkuo.github.io/typing-studio/)** — or press `Ctrl + S` to save a single portable offline `.html` file!
+Start your first touch-typing lesson live: **[https://peterkuo.github.io/typing-studio/](https://peterkuo.github.io/typing-studio/)** — or press `Ctrl + S` to save a single portable offline `.html` file!

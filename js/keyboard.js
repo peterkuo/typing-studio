@@ -201,8 +201,23 @@ const LESSONS_BY_LAYOUT = {
     { id: 7, titleKey: 'en_l7', title: '第 7 課：數字排左半 (1 2 3 4 5)', titleEn: 'Lesson 7: Number Row Left (1 2 3 4 5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
     { id: 8, titleKey: 'en_l8', title: '第 8 課：數字排右半 (6 7 8 9 0 -)', titleEn: 'Lesson 8: Number Row Right (6 7 8 9 0 -)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
     { id: 9, titleKey: 'en_l9', title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', newKeys: [] }
+  ],
+  ja_romaji: [
+    { id: 1, titleKey: 'ja_l1', title: '第 1 課：基準排指法 (A S D F J K L ;)', titleEn: 'Lesson 1: Home Row (A S D F J K L ;)', titleJa: '第1課：ホームポジション (A S D F J K L ;)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
+    { id: 2, titleKey: 'ja_l2', title: '第 2 課：日語五母音 (A I U E O あいうえお)', titleEn: 'Lesson 2: 5 Vowels (A I U E O)', titleJa: '第2課：母音 あいうえお (A I U E O)', newKeys: ['KeyI', 'KeyU', 'KeyE', 'KeyO'] },
+    { id: 3, titleKey: 'ja_l3', title: '第 3 課：清音高頻子音 (T G H R Y)', titleEn: 'Lesson 3: Core Consonants (T G H R Y)', titleJa: '第3課：基本子音 た・は・ら・や行 (T G H R Y)', newKeys: ['KeyT', 'KeyG', 'KeyH', 'KeyR', 'KeyY'] },
+    { id: 4, titleKey: 'ja_l4', title: '第 4 課：な・ま・わ・ぱ行 (N M W P)', titleEn: 'Lesson 4: N / M / W / P Rows', titleJa: '第4課：な・ま・わ・ぱ行 (N M W P)', newKeys: ['KeyN', 'KeyM', 'KeyW', 'KeyP'] },
+    { id: 5, titleKey: 'ja_l5', title: '第 5 課：濁音與其餘字母 (Z B V C Q X)', titleEn: 'Lesson 5: Voiced & Remaining Letters (Z B V C Q X)', titleJa: '第5課：濁音・残りアルファベット (Z B V C Q X)', newKeys: ['KeyZ', 'KeyB', 'KeyV', 'KeyC', 'KeyQ', 'KeyX'] },
+    { id: 6, titleKey: 'ja_l6', title: '第 6 課：長音符號「ー」與標點 (- , . /)', titleEn: 'Lesson 6: Long Vowel ー & Punctuation (- , . /)', titleJa: '第6課：長音「ー」と句読点 (- , . /)', newKeys: ['Minus', 'Comma', 'Period', 'Slash'] },
+    { id: 7, titleKey: 'ja_l7', title: '第 7 課：羅馬字全字母綜合複習', titleEn: 'Lesson 7: All Romaji Letters Review', titleJa: '第7課：ローマ字 全アルファベット復習', newKeys: [] },
+    { id: 8, titleKey: 'ja_l8', title: '第 8 課：數字排 (1 2 3 4 5 6 7 8 9 0)', titleEn: 'Lesson 8: Number Row (1–0)', titleJa: '第8課：数字キー (1 2 3 4 5 6 7 8 9 0)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'] },
+    { id: 9, titleKey: 'ja_l9', title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', titleJa: '第9課：全41キー総合チャレンジ', newKeys: [] }
   ]
 };
+
+function isLatinLayout(layoutId) {
+  return layoutId === 'en_qwerty' || layoutId === 'ja_romaji';
+}
 
 function getLessonsForLayout(layoutId) {
   return LESSONS_BY_LAYOUT[layoutId] || LESSONS_BY_LAYOUT.zhuyin;
@@ -223,7 +238,7 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   const k = CODE_TO_KEY[code];
   if (!k) return '';
   if (k.code === 'Space') return '␣';
-  return layoutId === 'en_qwerty' ? k.en : k.zh;
+  return isLatinLayout(layoutId) ? k.en : k.zh;
 }
 
 function buildKeyboardDOM(layoutId = 'zhuyin') {
@@ -232,7 +247,8 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
   container.innerHTML = '';
 
   const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', 'pl-14 sm:pl-16', 'justify-center'];
-  const isEn = layoutId === 'en_qwerty';
+  const isLatin = isLatinLayout(layoutId);
+  const isJa = layoutId === 'ja_romaji';
 
   KEY_ROWS.forEach((row, rIdx) => {
     const rowEl = document.createElement('div');
@@ -245,11 +261,14 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
 
       if (k.wide) {
         keyEl.className = 'key-cap key-space relative rounded-xl border flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide select-none';
-        keyEl.innerHTML = `<span>${isEn ? 'SPACE' : k.label}</span>`;
-      } else if (isEn) {
+        keyEl.innerHTML = `<span>${isLatin ? 'SPACE' : k.label}</span>`;
+      } else if (isLatin) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
+        const subHint = isJa && k.code === 'Minus'
+          ? '<span class="text-[10px] sm:text-xs font-bold opacity-65 mt-0.5 leading-none">ー</span>'
+          : '';
         keyEl.innerHTML = `
-          <span class="key-zh text-lg sm:text-2xl font-mono font-bold leading-none">${k.en}</span>
+          <span class="key-zh text-lg sm:text-2xl font-mono font-bold leading-none">${k.en}</span>${subHint}
         `;
       } else {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;

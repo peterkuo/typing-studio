@@ -37,6 +37,7 @@
           <select id="drawer-keyboard-select" title="選擇要練習的鍵盤" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/35 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
             <option value="zhuyin" data-i18n="kbZhuyin">🇹🇼 注音打字 (大千)</option>
             <option value="en_qwerty" data-i18n="kbEnQwerty">🔤 英文打字 (QWERTY)</option>
+            <option value="ja_romaji" data-i18n="kbJaRomaji">🇯🇵 日文打字 (羅馬字)</option>
           </select>
           <nav class="flex items-center gap-1" id="main-nav">
             <button data-tab="lessons" data-i18n="navLessons" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white">課程練習</button>
@@ -58,6 +59,7 @@
           <select id="drawer-uilang-select" class="px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
             <option value="zh-TW">🌐 繁體中文</option>
             <option value="en">🌐 English</option>
+            <option value="ja">🌐 日本語</option>
           </select>
           <select id="drawer-theme-select" class="px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
             <option value="light" data-i18n="theme_light">☀ 柔和米白</option>
@@ -94,6 +96,11 @@
         <div id="word-controls" class="hidden flex items-center gap-2 flex-wrap">
           <select id="zh-deck-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="en-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="ja-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="ja-romaji-style-select" class="hidden text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+            <option value="hepburn" data-i18n="romajiStyleHepburn">赫本式 (shi/chi/tsu)</option>
+            <option value="kunrei" data-i18n="romajiStyleKunrei">訓令式 (si/ti/tu)</option>
+          </select>
           <span data-i18n="freqModeLabel" class="font-bold opacity-70">抽題機率：</span>
           <select id="word-freq-mode" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
             <option value="zipf" data-i18n="freqZipf">依真實詞頻機率抽選 (預設)</option>
@@ -350,6 +357,7 @@
             <select id="opt-keyboard-select" class="text-sm font-bold rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
               <option value="zhuyin" data-i18n="kbZhuyinFull">🇹🇼 注音打字 (大千鍵盤)</option>
               <option value="en_qwerty" data-i18n="kbEnQwertyFull">🔤 英文打字 (QWERTY 鍵盤)</option>
+              <option value="ja_romaji" data-i18n="kbJaRomajiFull">🇯🇵 日文打字 (羅馬字輸入)</option>
             </select>
           </label>
           <label class="flex flex-col gap-1.5 text-xs">
@@ -357,6 +365,7 @@
             <select id="opt-uilang-select" class="text-sm font-bold rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
               <option value="zh-TW">🌐 繁體中文介面</option>
               <option value="en">🌐 English Interface</option>
+              <option value="ja">🌐 日本語インターフェース</option>
             </select>
           </label>
         </div>
@@ -585,10 +594,12 @@
         <select id="ob-keyboard-select" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/35 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
           <option value="zhuyin" data-i18n="kbZhuyin">🇹🇼 注音打字 (大千)</option>
           <option value="en_qwerty" data-i18n="kbEnQwerty">🔤 英文打字 (QWERTY)</option>
+          <option value="ja_romaji" data-i18n="kbJaRomaji">🇯🇵 日文打字 (羅馬字)</option>
         </select>
         <select id="ob-uilang-select" class="text-xs px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
           <option value="zh-TW">🌐 繁體中文</option>
           <option value="en">🌐 English</option>
+          <option value="ja">🌐 日本語</option>
         </select>
       </div>
       <div class="flex flex-col gap-1.5 text-center">
@@ -642,6 +653,7 @@
   <script src="js/keyboard.js"></script>
   <script src="js/corpus.js"></script>
   <script src="js/corpus_en.js"></script>
+  <script src="js/corpus_ja.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

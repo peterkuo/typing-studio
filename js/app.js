@@ -89,12 +89,16 @@ function getKeyPitchHz(code) {
 
 let cachedTwVoice = null;
 let cachedEnVoice = null;
+let cachedJaVoice = null;
 
 function getVoiceForLang(lang) {
   if (!('speechSynthesis' in window)) return null;
-  const isEn = lang.toLowerCase().startsWith('en');
+  const low = lang.toLowerCase();
+  const isEn = low.startsWith('en');
+  const isJa = low.startsWith('ja');
   if (isEn && cachedEnVoice) return cachedEnVoice;
-  if (!isEn && cachedTwVoice) return cachedTwVoice;
+  if (isJa && cachedJaVoice) return cachedJaVoice;
+  if (!isEn && !isJa && cachedTwVoice) return cachedTwVoice;
 
   const voices = window.speechSynthesis.getVoices();
   if (isEn) {
@@ -102,6 +106,12 @@ function getVoiceForLang(lang) {
       || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'))
       || null;
     return cachedEnVoice;
+  }
+  if (isJa) {
+    cachedJaVoice = voices.find(v => v.lang && v.lang.toLowerCase() === 'ja-jp')
+      || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja'))
+      || null;
+    return cachedJaVoice;
   }
   cachedTwVoice = voices.find(v => v.lang && v.lang.toLowerCase() === 'zh-tw')
     || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'))
@@ -202,21 +212,25 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
 
   const mode = state.options.soundMode || 'zhuyin';
   const layout = getActiveLayout();
+  const isLatin = isLatinLayout(layout);
   if (isCorrect && mode === 'zhuyin') {
     // 詞彙實戰模式：不發單鍵語音，僅在完成整個詞／單字時朗讀
     if (state.tab === 'words' && !force) {
       if (completedWord) {
-        speakText(completedWord, layout === 'en_qwerty' ? 'en-US' : 'zh-TW', 1.05);
+        const ttsLang = layout === 'en_qwerty' ? 'en-US'
+          : layout === 'ja_romaji' ? 'ja-JP'
+          : 'zh-TW';
+        speakText(completedWord, ttsLang, 1.05);
       }
       return;
     }
 
-    if (layout === 'en_qwerty') {
+    if (isLatin) {
       if (completedWord) {
-        speakText(completedWord, 'en-US', 1.05);
+        speakText(completedWord, layout === 'ja_romaji' ? 'ja-JP' : 'en-US', 1.05);
         return;
       }
-      // 英文的 Space 不發音
+      // 英文／日文羅馬字的 Space 不發音
       if (keyCode === 'Space') return;
       const kInfo = keyCode ? CODE_TO_KEY[keyCode] : null;
       const spokenEn = keyCode && EN_KEY_SPEECH_MAP[keyCode]
@@ -237,8 +251,8 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
     }
   }
 
-  // 英文模式在任何音效下，Space 皆不發音
-  if (isCorrect && layout === 'en_qwerty' && keyCode === 'Space') return;
+  // 英文／日文羅馬字模式在任何音效下，Space 皆不發音
+  if (isCorrect && isLatin && keyCode === 'Space') return;
 
   const ctx = ensureAudioContext();
   if (!ctx) return;
@@ -262,7 +276,8 @@ const defaultSavedData = {
   unlockedLesson: 1,
   unlockedLessonByLayout: {
     zhuyin: 1,
-    en_qwerty: 1
+    en_qwerty: 1,
+    ja_romaji: 1
   },
   totalKeystrokes: 0,
   weakKeys: {},
@@ -271,14 +286,14 @@ const defaultSavedData = {
   gamificationData: {
     xp: 0,
     bestCombo: 0,
-    lessonStars: { zhuyin: {}, en_qwerty: {} },
+    lessonStars: { zhuyin: {}, en_qwerty: {}, ja_romaji: {} },
     streakDays: 0,
     lastPracticeDate: null,
     badges: []
   },
   options: {
-    keyboardLayout: 'zhuyin', // 'zhuyin' | 'en_qwerty'
-    uiLang: 'zh-TW',          // 'zh-TW' | 'en'
+    keyboardLayout: 'zhuyin', // 'zhuyin' | 'en_qwerty' | 'ja_romaji'
+    uiLang: 'zh-TW',          // 'zh-TW' | 'en' | 'ja'
     sound: true,
     soundMode: 'zhuyin', // 'zhuyin' | 'piano' | 'click'
     enLegends: true,
@@ -286,6 +301,8 @@ const defaultSavedData = {
     showEnZh: true,
     zhDeckId: 'tbcl_3000',
     enDeckId: 'tw_junior',
+    jaDeckId: 'ja_kana_basic',
+    jaRomajiStyle: 'hepburn', // 'hepburn' | 'kunrei'
     showHands: true,
     strictMode: true,
     unlockAll: false,
@@ -307,6 +324,7 @@ function normalizeUserData(parsed) {
     unlockedLessonByLayout: {
       zhuyin: legacyUnlocked,
       en_qwerty: 1,
+      ja_romaji: 1,
       ...(parsed.unlockedLessonByLayout || {})
     },
     gamificationData: {
@@ -314,7 +332,8 @@ function normalizeUserData(parsed) {
       bestCombo: Number(gRaw.bestCombo) || 0,
       lessonStars: {
         zhuyin: { ...((gRaw.lessonStars && gRaw.lessonStars.zhuyin) || {}) },
-        en_qwerty: { ...((gRaw.lessonStars && gRaw.lessonStars.en_qwerty) || {}) }
+        en_qwerty: { ...((gRaw.lessonStars && gRaw.lessonStars.en_qwerty) || {}) },
+        ja_romaji: { ...((gRaw.lessonStars && gRaw.lessonStars.ja_romaji) || {}) }
       },
       streakDays: Number(gRaw.streakDays) || 0,
       lastPracticeDate: gRaw.lastPracticeDate || null,
@@ -666,7 +685,7 @@ function generateLessonDrill() {
       const code = (nonSpaceSecondary.length > 0 && Math.random() > 0.7)
         ? pickRandom(nonSpaceSecondary)
         : pickRandom(fallbackPool);
-      const disp = layout === 'en_qwerty'
+      const disp = isLatinLayout(layout)
         ? CODE_TO_KEY[code].en.toLowerCase()
         : CODE_TO_KEY[code].zh;
       targets.push({ code, displayZh: disp });
@@ -683,7 +702,12 @@ function generateLessonDrill() {
 }
 
 function getFilteredWordPool() {
-  const sourcePool = getActiveLayout() === 'en_qwerty' ? activeEnWordPool : activeWordPool;
+  const layout = getActiveLayout();
+  const sourcePool = layout === 'en_qwerty'
+    ? activeEnWordPool
+    : layout === 'ja_romaji'
+      ? activeJaWordPool
+      : activeWordPool;
   let pool = sourcePool;
   if (state.wordRankRange === '500') {
     pool = sourcePool.slice(0, 500);
@@ -708,6 +732,77 @@ function generateWordsDrill() {
   const box = document.getElementById('typing-display-box');
   const availWidth = (box && box.clientWidth > 200) ? (box.clientWidth - 72) : 820;
   const isProjector = state.options.projector;
+
+  if (layout === 'ja_romaji') {
+    // 日語羅馬字詞彙實戰：顯示日語詞彙（漢字／假名）＋羅馬字逐鍵提示＋可選英文釋義
+    const charW = isProjector ? 28 : 20;
+    const wordOverhead = isProjector ? 44 : 34;
+    const gapW = 14;
+    const maxWords = isProjector ? 3 : 5;
+    const maxTotalKeys = isProjector ? 22 : 34;
+
+    const chosen = [];
+    let totalKeys = 0;
+    let usedWidth = 0;
+    let attempts = 0;
+
+    while (candidatePool.length > 0 && chosen.length < maxWords && totalKeys < maxTotalKeys && attempts < 80) {
+      attempts++;
+      const idx = sampleWeightedIndex(candidatePool, state.wordFreqMode);
+      const picked = candidatePool.splice(idx, 1)[0];
+      if (!picked || !picked.romaji) continue;
+
+      const kLen = picked.romaji.length;
+      const estW = Math.max(kLen, picked.word.length * 1.4) * charW + wordOverhead + (chosen.length > 0 ? gapW : 0);
+      if (chosen.length > 0 && (totalKeys + kLen > maxTotalKeys || usedWidth + estW > availWidth)) {
+        continue;
+      }
+      chosen.push(picked);
+      totalKeys += kLen;
+      usedWidth += estW;
+    }
+
+    if (chosen.length === 0) {
+      chosen.push({ word: 'おはよう', kana: 'おはよう', romaji: 'ohayou', rank: 1, freq: 960, gloss: 'good morning' });
+    }
+
+    state.recentWords.push(...chosen.map(c => c.word));
+    if (state.recentWords.length > 60) state.recentWords = state.recentWords.slice(-60);
+
+    const targets = [];
+    const wordItems = chosen.map((item, wIdx) => {
+      const letters = Array.from(item.romaji).map((ch, cIdx) => {
+        const code = EN_CHAR_TO_CODE[ch.toLowerCase()];
+        const targetIndex = targets.length;
+        if (code) {
+          targets.push({ code, displayZh: ch, wordIdx: wIdx, charIdx: cIdx, isJaWord: true });
+        }
+        return { ch, targetIndex };
+      });
+      let spaceTargetIndex = null;
+      if (wIdx < chosen.length - 1) {
+        spaceTargetIndex = targets.length;
+        targets.push({ code: 'Space', displayZh: ' ', wordIdx: wIdx, isWordSpace: true });
+      }
+      return {
+        word: item.word,
+        kana: item.kana,
+        romaji: item.romaji,
+        rank: item.rank,
+        freq: item.freq,
+        gloss: item.gloss || '',
+        letters,
+        spaceTargetIndex
+      };
+    });
+
+    state.wordItems = wordItems;
+    state.flatTargets = targets;
+    resetRoundStats();
+    renderPrompt();
+    updateUI();
+    return;
+  }
 
   if (layout === 'en_qwerty') {
     // 英文單字實戰：依真實語料頻率機率抽選，單字之間以空白鍵分隔
@@ -905,6 +1000,50 @@ function renderPrompt() {
 
     const currentTarget = state.flatTargets[state.cursor];
 
+    if (getActiveLayout() === 'ja_romaji') {
+      wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
+        const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
+        const allDone = wItem.letters.every(lt => lt.targetIndex < state.cursor);
+        const romajiHtml = wItem.letters.map(lt => {
+          let cls = 'inline-block px-0.5 rounded font-mono ';
+          if (lt.targetIndex < state.cursor) {
+            cls += 'text-emerald-500 opacity-75';
+          } else if (lt.targetIndex === state.cursor) {
+            cls += 'bg-[#facc15] text-[#0f172a] font-bold shadow-sm';
+          } else {
+            cls += 'opacity-70';
+          }
+          return `<span id="pt-${lt.targetIndex}" class="${cls}">${lt.ch}</span>`;
+        }).join('');
+
+        const spaceHtml = wItem.spaceTargetIndex !== null
+          ? `<span id="pt-${wItem.spaceTargetIndex}" class="inline-block ml-1.5 px-1 rounded text-sm font-mono ${wItem.spaceTargetIndex < state.cursor ? 'opacity-25' : wItem.spaceTargetIndex === state.cursor ? 'bg-[#facc15] text-[#0f172a] font-bold' : 'opacity-35'}">␣</span>`
+          : '';
+
+        const kanaSub = (wItem.kana && wItem.kana !== wItem.word)
+          ? `<span class="text-xs opacity-65 ml-1">(${escapeHtml(wItem.kana)})</span>`
+          : '';
+        const glossSub = (state.options.showZhEn && wItem.gloss)
+          ? `<div class="word-zhuyin-sub text-sm sm:text-base font-semibold opacity-85 mt-0.5 leading-tight">${escapeHtml(wItem.gloss)}</div>`
+          : '';
+
+        return `
+          <div class="flex items-center">
+            <div title="${escapeHtml(wItem.word)} (${escapeHtml(wItem.romaji)})${wItem.gloss ? ' · ' + escapeHtml(wItem.gloss) : ''}" class="relative shrink-0 flex flex-col items-center px-3 pt-2 pb-1.5 rounded-xl border"
+                 style="background:${isActiveWord ? 'var(--prompt-word-active)' : 'var(--prompt-word-bg)'}; border-color:var(--prompt-word-border);">
+              <div class="word-char-main text-xl sm:text-2xl font-bold leading-tight ${allDone ? 'opacity-30' : isActiveWord ? 'text-amber-500' : ''}">${escapeHtml(wItem.word)}${kanaSub}</div>
+              <div class="text-sm sm:text-base tracking-wide mt-0.5 flex items-center">${romajiHtml}</div>
+              ${glossSub}
+            </div>
+            ${spaceHtml}
+          </div>
+        `;
+      }).join('');
+
+      requestAnimationFrame(fitPromptToSingleLine);
+      return;
+    }
+
     if (getActiveLayout() === 'en_qwerty') {
       wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
         const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
@@ -1078,7 +1217,9 @@ function updateUI() {
   const isPractice = state.tab === 'lessons' || state.tab === 'words';
   drawerPracticeControls.classList.toggle('hidden', !isPractice);
 
-  const kbPrefix = isEnLayout ? 'EN · ' : '';
+  const isJaLayout = layout === 'ja_romaji';
+  const isLatin = isLatinLayout(layout);
+  const kbPrefix = isEnLayout ? 'EN · ' : isJaLayout ? 'JA · ' : '';
   if (state.tab === 'lessons') {
     hudBadge.textContent = state.weakDrillMode
       ? `${kbPrefix}${t('weakHud')}`
@@ -1087,22 +1228,32 @@ function updateUI() {
     lessonControls.classList.remove('hidden');
     wordControls.classList.add('hidden');
   } else if (state.tab === 'words') {
-    hudBadge.textContent = isEnLayout ? t('wordsHudEn') : t('wordsHudZh');
+    hudBadge.textContent = isEnLayout ? t('wordsHudEn') : isJaLayout ? t('wordsHudJa') : t('wordsHudZh');
     drillVal.textContent = `${t('groupPrefix')}${state.currentDrill}${t('groupSuffix')}`;
     lessonControls.classList.add('hidden');
     wordControls.classList.remove('hidden');
 
     const filteredLen = getFilteredWordPool().length;
-    const totalLen = (isEnLayout ? activeEnWordPool : activeWordPool).length;
+    const totalLen = (isEnLayout ? activeEnWordPool : isJaLayout ? activeJaWordPool : activeWordPool).length;
     const zhDeckSel = document.getElementById('zh-deck-select');
     if (zhDeckSel) {
-      zhDeckSel.classList.toggle('hidden', isEnLayout);
+      zhDeckSel.classList.toggle('hidden', isLatin);
       zhDeckSel.value = state.options.zhDeckId || 'tbcl_3000';
     }
     const enDeckSel = document.getElementById('en-deck-select');
     if (enDeckSel) {
       enDeckSel.classList.toggle('hidden', !isEnLayout);
       enDeckSel.value = state.options.enDeckId || 'tw_junior';
+    }
+    const jaDeckSel = document.getElementById('ja-deck-select');
+    if (jaDeckSel) {
+      jaDeckSel.classList.toggle('hidden', !isJaLayout);
+      jaDeckSel.value = state.options.jaDeckId || 'ja_kana_basic';
+    }
+    const jaStyleSel = document.getElementById('ja-romaji-style-select');
+    if (jaStyleSel) {
+      jaStyleSel.classList.toggle('hidden', !isJaLayout);
+      jaStyleSel.value = state.options.jaRomajiStyle || 'hepburn';
     }
     document.getElementById('word-pool-count').textContent =
       `${t('poolCountPrefix')}${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} ${t('poolCountUnit')}`;
@@ -1138,10 +1289,10 @@ function updateUI() {
       const k = getEffectiveKeyInfo(target.code, state.options.fingerOverrides);
       let keyLabel;
       if (k.code === 'Space') {
-        keyLabel = isEnLayout
+        keyLabel = isLatin
           ? t('spaceLabelEn')
           : (state.options.enLegends ? t('spaceLabelZhFull') : t('spaceLabelZhPure'));
-      } else if (isEnLayout) {
+      } else if (isLatin) {
         keyLabel = k.en;
       } else {
         keyLabel = state.options.enLegends ? `${k.zh} (${k.en})` : k.zh;
@@ -1154,16 +1305,16 @@ function updateUI() {
     }
   }
 
-  // 在英文鍵盤模式隱藏「英文鍵位 / 英文釋義」，改顯示「中文釋義」；在注音模式相反
+  // 在英文/日文鍵盤隱藏「英文鍵位」；在中文/日文顯示「英文釋義」；在英文顯示「中文釋義」
   const wrapEn = document.getElementById('wrap-toggle-en-legends');
-  if (wrapEn) wrapEn.classList.toggle('hidden', isEnLayout);
+  if (wrapEn) wrapEn.classList.toggle('hidden', isLatin);
   const wrapZhEn = document.getElementById('wrap-toggle-zh-en');
   if (wrapZhEn) wrapZhEn.classList.toggle('hidden', isEnLayout);
   const wrapEnZh = document.getElementById('wrap-toggle-en-zh');
   if (wrapEnZh) wrapEnZh.classList.toggle('hidden', !isEnLayout);
 
   const footerHint = document.getElementById('footer-hint');
-  if (footerHint) footerHint.textContent = isEnLayout ? t('footerHintEn') : t('footerHintZh');
+  if (footerHint) footerHint.textContent = isLatin ? t('footerHintEn') : t('footerHintZh');
 
   updateGamificationHUD();
   updateKeyboardVisuals();
@@ -1175,7 +1326,7 @@ function renderMasteryHeatmap() {
   const detailEl = document.getElementById('heatmap-key-detail');
   if (!kbEl) return;
 
-  const isEnLayout = getActiveLayout() === 'en_qwerty';
+  const isEnLayout = isLatinLayout(getActiveLayout());
   const stats = saved.keyStats || {};
   const weaks = saved.weakKeys || {};
   const offsets = ['pl-0', 'pl-5', 'pl-7', 'pl-10', 'justify-center'];
@@ -1367,7 +1518,7 @@ const onboardingState = {
 function updateOnboardingUI() {
   const modal = document.getElementById('onboarding-modal');
   if (!modal) return;
-  const isZhuyin = getActiveLayout() !== 'en_qwerty';
+  const isZhuyin = getActiveLayout() === 'zhuyin';
   const fSub = document.getElementById('ob-key-f-sub');
   const jSub = document.getElementById('ob-key-j-sub');
   if (fSub) fSub.classList.toggle('hidden', !isZhuyin);
@@ -2050,13 +2201,17 @@ function populateLessonSelect() {
   const select = document.getElementById('lesson-select');
   if (!select) return;
   const layout = getActiveLayout();
-  const isEnUi = state.options.uiLang === 'en';
+  const uiLang = state.options.uiLang || 'zh-TW';
   const list = getLessonsForLayout(layout);
   const gStars = (state.options.gamification && getGamifyData().lessonStars?.[layout]) || {};
   select.innerHTML = list
     .map(l => {
       const stars = gStars[l.id] ? `${'⭐'.repeat(gStars[l.id])} ` : '';
-      const title = isEnUi && l.titleEn ? l.titleEn : l.title;
+      const title = uiLang === 'ja' && l.titleJa
+        ? l.titleJa
+        : uiLang === 'en' && l.titleEn
+          ? l.titleEn
+          : l.title;
       return `<option value="${l.id}">${stars}${title}</option>`;
     })
     .join('');
@@ -2077,6 +2232,17 @@ function populateDeckSelects() {
       .map(d => `<option value="${d.id}">${t('enDeck_' + d.id)}</option>`)
       .join('');
     enDeckSel.value = state.options.enDeckId || 'tw_junior';
+  }
+  const jaDeckSel = document.getElementById('ja-deck-select');
+  if (jaDeckSel && typeof JA_DECKS_META !== 'undefined') {
+    jaDeckSel.innerHTML = JA_DECKS_META
+      .map(d => `<option value="${d.id}">${t('jaDeck_' + d.id)}</option>`)
+      .join('');
+    jaDeckSel.value = state.options.jaDeckId || 'ja_kana_basic';
+  }
+  const jaStyleSel = document.getElementById('ja-romaji-style-select');
+  if (jaStyleSel) {
+    jaStyleSel.value = state.options.jaRomajiStyle || 'hepburn';
   }
 }
 
@@ -2128,7 +2294,7 @@ function applyUiLanguage() {
 }
 
 function switchKeyboardLayout(layoutId) {
-  if (layoutId !== 'zhuyin' && layoutId !== 'en_qwerty') return;
+  if (!LESSONS_BY_LAYOUT[layoutId]) return;
   state.options.keyboardLayout = layoutId;
   state.weakDrillMode = false;
   state.recentWords = [];
@@ -2157,32 +2323,41 @@ function switchKeyboardLayout(layoutId) {
 function applyCustomImport(mode) {
   const text = document.getElementById('custom-import-text').value.trim();
   const statusEl = document.getElementById('custom-import-status');
-  const isEn = getActiveLayout() === 'en_qwerty';
+  const layout = getActiveLayout();
+  const isEn = layout === 'en_qwerty';
+  const isJa = layout === 'ja_romaji';
   if (!text) {
     statusEl.textContent = '請先貼上詞彙或選擇檔案。';
     return;
   }
 
-  const imported = isEn ? buildEnWordPoolFromRaw(text, true) : buildWordPoolFromRaw(text, true);
+  const imported = isEn
+    ? buildEnWordPoolFromRaw(text, true)
+    : isJa
+      ? parseCustomJaText(text, state.options.jaRomajiStyle || 'hepburn')
+      : buildWordPoolFromRaw(text, true);
   if (imported.length === 0) {
     statusEl.textContent = isEn
       ? '未偵測到有效的 2 字母以上英文單字。'
-      : '未偵測到有效的 2 字以上中文詞彙。';
+      : isJa
+        ? '未偵測到有效的假名或羅馬字單字。'
+        : '未偵測到有效的 2 字以上中文詞彙。';
     return;
   }
 
   if (mode === 'replace') {
     if (isEn) activeEnWordPool = imported;
+    else if (isJa) activeJaWordPool = imported;
     else activeWordPool = imported;
     statusEl.textContent = `已切換為自訂詞庫，共 ${imported.length.toLocaleString()} 詞！`;
   } else {
-    const targetPool = isEn ? activeEnWordPool : activeWordPool;
+    const targetPool = isEn ? activeEnWordPool : isJa ? activeJaWordPool : activeWordPool;
     const seen = new Set(targetPool.map(w => w.word));
     let added = 0;
     for (const item of imported) {
       if (!seen.has(item.word)) {
         seen.add(item.word);
-        targetPool.push({
+        targetPool.push(isJa ? { ...item, rank: targetPool.length + 1 } : {
           word: item.word,
           rank: targetPool.length + 1,
           explicitFreq: item.explicitFreq,
@@ -2328,6 +2503,9 @@ function switchProfile(profileId) {
   persistData();
   selectZhDeck(state.options.zhDeckId || 'tbcl_3000');
   selectEnDeck(state.options.enDeckId || 'tw_junior');
+  if (typeof selectJaDeck === 'function') {
+    selectJaDeck(state.options.jaDeckId || 'ja_kana_basic', state.options.jaRomajiStyle || 'hepburn');
+  }
   buildKeyboardDOM(layout);
   syncOptionsUI();
   applyTheme();
@@ -2416,6 +2594,9 @@ function importProfileFile(file) {
 function init() {
   initWordCorpus(state.options.zhDeckId || 'tbcl_3000');
   initEnWordCorpus(state.options.enDeckId || 'tw_junior');
+  if (typeof selectJaDeck === 'function') {
+    selectJaDeck(state.options.jaDeckId || 'ja_kana_basic', state.options.jaRomajiStyle || 'hepburn');
+  }
   buildKeyboardDOM(getActiveLayout());
   buildThemeSwatchesUI();
   buildFingerPrefsUI();
@@ -2448,6 +2629,32 @@ function init() {
     enDeckSel.addEventListener('change', (e) => {
       state.options.enDeckId = e.target.value;
       selectEnDeck(state.options.enDeckId);
+      state.recentWords = [];
+      state.currentDrill = 1;
+      persistData();
+      e.target.blur();
+      generateWordsDrill();
+    });
+  }
+
+  // 填入日語詞庫與羅馬字拼法切換選單
+  const jaDeckSel = document.getElementById('ja-deck-select');
+  if (jaDeckSel && typeof JA_DECKS_META !== 'undefined') {
+    jaDeckSel.addEventListener('change', (e) => {
+      state.options.jaDeckId = e.target.value;
+      selectJaDeck(state.options.jaDeckId, state.options.jaRomajiStyle || 'hepburn');
+      state.recentWords = [];
+      state.currentDrill = 1;
+      persistData();
+      e.target.blur();
+      generateWordsDrill();
+    });
+  }
+  const jaStyleSel = document.getElementById('ja-romaji-style-select');
+  if (jaStyleSel) {
+    jaStyleSel.addEventListener('change', (e) => {
+      state.options.jaRomajiStyle = e.target.value;
+      selectJaDeck(state.options.jaDeckId || 'ja_kana_basic', state.options.jaRomajiStyle);
       state.recentWords = [];
       state.currentDrill = 1;
       persistData();
@@ -2623,9 +2830,13 @@ function init() {
   document.getElementById('btn-import-merge').addEventListener('click', () => applyCustomImport('merge'));
   document.getElementById('btn-import-replace').addEventListener('click', () => applyCustomImport('replace'));
   document.getElementById('btn-import-reset').addEventListener('click', () => {
-    if (getActiveLayout() === 'en_qwerty') {
+    const layout = getActiveLayout();
+    if (layout === 'en_qwerty') {
       activeEnWordPool = [...defaultEnWordPool];
       document.getElementById('custom-import-status').textContent = `已恢復內建英文高頻 ${defaultEnWordPool.length.toLocaleString()} 單字庫。`;
+    } else if (layout === 'ja_romaji') {
+      activeJaWordPool = [...defaultJaWordPool];
+      document.getElementById('custom-import-status').textContent = `已恢復內建日語詞庫（${defaultJaWordPool.length.toLocaleString()} 語）。`;
     } else {
       activeWordPool = [...defaultWordPool];
       document.getElementById('custom-import-status').textContent = `已恢復內建 TBCL 台灣高頻 ${defaultWordPool.length.toLocaleString()} 詞庫。`;

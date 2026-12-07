@@ -920,7 +920,7 @@ function updateUI() {
       enDeckSel.value = state.options.enDeckId || 'tw_junior';
     }
     document.getElementById('word-pool-count').textContent =
-      `目前詞庫：${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} 詞`;
+      `${t('poolCountPrefix')}${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} ${t('poolCountUnit')}`;
   } else {
     hudBadge.textContent = state.tab === 'reports' ? t('reportsHud') : t('optionsHud');
   }
@@ -1005,7 +1005,7 @@ function renderReports() {
   const btnWeak = document.getElementById('btn-start-weak-drill');
 
   if (weakEntries.length === 0) {
-    chartEl.innerHTML = '<div class="text-sm opacity-55 py-4 text-center">尚無按錯紀錄，開始練習後系統會自動分析弱點按鍵。</div>';
+    chartEl.innerHTML = `<div class="text-sm opacity-55 py-4 text-center">${t('repWeakEmpty')}</div>`;
     btnWeak.disabled = true;
   } else {
     btnWeak.disabled = false;
@@ -1019,7 +1019,7 @@ function renderReports() {
           <div class="flex-1 bg-slate-400/20 rounded-full h-3.5 overflow-hidden">
             <div class="bg-rose-500 h-full rounded-full transition-all" style="width: ${pct}%"></div>
           </div>
-          <div class="w-16 text-right text-xs font-bold text-rose-500 tabular-nums">${count} 次</div>
+          <div class="w-20 text-right text-xs font-bold text-rose-500 tabular-nums">${count} ${t('repTimesUnit')}</div>
         </div>
       `;
     }).join('');
@@ -1027,7 +1027,7 @@ function renderReports() {
 
   const tbody = document.getElementById('session-history-body');
   if (saved.history.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center opacity-55">尚無練習紀錄</td></tr>';
+    tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center opacity-55">${t('repHistoryEmpty')}</td></tr>`;
   } else {
     tbody.innerHTML = saved.history.slice(0, 15).map(h => `
       <tr class="hover:bg-slate-400/10">
@@ -1215,17 +1215,20 @@ function buildThemeSwatchesUI() {
   const grid = document.getElementById('theme-swatches-grid');
   if (!grid) return;
 
-  grid.innerHTML = THEMES.map(t => `
-    <button type="button" data-theme-id="${t.id}"
+  grid.innerHTML = THEMES.map(th => {
+    const label = t(`theme_${th.id}`).replace(/^[^\s]+\s+/, '');
+    return `
+    <button type="button" data-theme-id="${th.id}"
             class="theme-swatch-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition cursor-pointer">
       <span class="w-7 h-7 rounded-lg border border-slate-400/30 flex items-center justify-center text-sm shrink-0 shadow-inner"
-            style="background:${t.bg}; color:${t.fg};">${t.icon}</span>
+            style="background:${th.bg}; color:${th.fg};">${th.icon}</span>
       <div class="min-w-0">
-        <div class="text-xs font-bold truncate">${t.name}</div>
-        <div class="text-[10px] opacity-65">${t.isDark ? '深色護眼' : '柔和淺色'}</div>
+        <div class="text-xs font-bold truncate">${label}</div>
+        <div class="text-[10px] opacity-65">${th.isDark ? t('themeSubDark') : t('themeSubLight')}</div>
       </div>
     </button>
-  `).join('');
+  `;
+  }).join('');
 
   grid.querySelectorAll('.theme-swatch-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
@@ -1273,7 +1276,7 @@ function toggleFullscreen() {
 function syncFullscreenButton() {
   const btn = document.getElementById('btn-fullscreen');
   if (!btn) return;
-  btn.textContent = document.fullscreenElement ? '✕ 退出全螢幕' : '⛶ 全螢幕';
+  btn.textContent = document.fullscreenElement ? t('fullscreenExit') : t('fullscreenEnter');
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
@@ -1399,8 +1402,8 @@ function syncFingerPrefsUI() {
   const countEl = document.getElementById('mini-kb-custom-count');
   if (countEl) {
     countEl.textContent = customCodes.length > 0
-      ? `目前已自訂 ${customCodes.length} 鍵`
-      : '目前皆為標準教科書指法';
+      ? t('optFingerMiniCustomCnt').replace('{n}', customCodes.length)
+      : t('optFingerMiniAllStd');
   }
 
   KEY_ROWS.flat().forEach(k => {
@@ -1437,7 +1440,7 @@ function renderMiniKeyPicker() {
 
   const code = state.selectedMiniKeyCode;
   if (!code || !CODE_TO_KEY[code]) {
-    labelEl.textContent = '請點擊上方迷你鍵盤中的任意一個按鍵，即可指定手指';
+    labelEl.textContent = t('optFingerMiniPrompt');
     btnsEl.classList.add('hidden');
     btnsEl.classList.remove('flex');
     resetBtn.classList.add('hidden');
@@ -1446,10 +1449,12 @@ function renderMiniKeyPicker() {
 
   const base = CODE_TO_KEY[code];
   const eff = getEffectiveKeyInfo(code, state.options.fingerOverrides);
-  const keyTitle = code === 'Space' ? '一聲 / 空白鍵 (SPACE)' : `${base.zh} (${base.en})`;
+  const keyTitle = code === 'Space'
+    ? (getActiveLayout() === 'en_qwerty' ? 'SPACE' : t('spaceLabelZhFull'))
+    : (getActiveLayout() === 'en_qwerty' ? base.en : `${base.zh} (${base.en})`);
   const isCustom = eff.zone !== base.zone;
 
-  labelEl.innerHTML = `目前選取：<span class="text-sky-600">${keyTitle}</span>　→　目前指法：<span>${eff.finger}</span>${isCustom ? ' <span class="text-amber-600">（已自訂）</span>' : ' <span class="opacity-60">（標準）</span>'}`;
+  labelEl.innerHTML = `${t('optFingerCurrent')}<span class="text-sky-600">${keyTitle}</span>　→　${t('optFingerAssign')}<span>${getFingerNameLocalized(eff.zone)}</span>${isCustom ? ` <span class="text-amber-600">${t('optFingerCustomTag')}</span>` : ` <span class="opacity-60">${t('optFingerStdTag')}</span>`}`;
   resetBtn.classList.toggle('hidden', !isCustom);
 
   const zones = code === 'Space'
@@ -1466,7 +1471,7 @@ function renderMiniKeyPicker() {
       ? 'px-2.5 py-1 rounded-lg font-bold text-white shadow-sm transition'
       : 'px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition';
     const style = active ? `background:${acc.stroke};` : '';
-    return `<button type="button" data-pick-zone="${z}" class="${cls}" style="${style}">${ZONE_LABELS[z]}${isStd ? ' (標準)' : ''}</button>`;
+    return `<button type="button" data-pick-zone="${z}" class="${cls}" style="${style}">${getFingerNameLocalized(z)}${isStd ? t('optFingerStdTag') : ''}</button>`;
   }).join('');
 
   btnsEl.querySelectorAll('button[data-pick-zone]').forEach(btn => {
@@ -1481,14 +1486,20 @@ function buildFingerPrefsUI() {
   const renderQuickGroup = (containerId, items) => {
     const el = document.getElementById(containerId);
     if (!el) return;
-    el.innerHTML = items.map(item => `
+    el.innerHTML = items.map(item => {
+      const base = CODE_TO_KEY[item.code];
+      const lbl = getActiveLayout() === 'en_qwerty'
+        ? (item.code === 'Space' ? 'SPACE' : base.en)
+        : item.label;
+      return `
       <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-400/20 text-xs">
-        <span class="font-bold font-mono-zh shrink-0">${item.label}</span>
+        <span class="font-bold font-mono-zh shrink-0">${lbl}</span>
         <select id="fp-${item.code}" data-code="${item.code}" class="finger-pref-select text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-          ${item.choices.map(c => `<option value="${c.zone}">${c.text}</option>`).join('')}
+          ${item.choices.map(c => `<option value="${c.zone}">${getFingerNameLocalized(c.zone)}${c.zone === base.zone ? t('optFingerStdTag') : ''}</option>`).join('')}
         </select>
       </label>
-    `).join('');
+    `;
+    }).join('');
 
     el.querySelectorAll('.finger-pref-select').forEach(sel => {
       sel.addEventListener('change', (e) => {
@@ -1559,32 +1570,28 @@ function populateLessonSelect() {
   select.value = String(state.currentLesson);
 }
 
+function populateDeckSelects() {
+  const zhDeckSel = document.getElementById('zh-deck-select');
+  if (zhDeckSel && typeof ZH_DECKS_META !== 'undefined') {
+    zhDeckSel.innerHTML = ZH_DECKS_META
+      .map(d => `<option value="${d.id}">${t('zhDeck_' + d.id)}</option>`)
+      .join('');
+    zhDeckSel.value = state.options.zhDeckId || 'tbcl_3000';
+  }
+  const enDeckSel = document.getElementById('en-deck-select');
+  if (enDeckSel && typeof EN_DECKS_META !== 'undefined') {
+    enDeckSel.innerHTML = EN_DECKS_META
+      .map(d => `<option value="${d.id}">${t('enDeck_' + d.id)}</option>`)
+      .join('');
+    enDeckSel.value = state.options.enDeckId || 'tw_junior';
+  }
+}
+
 function applyUiLanguage() {
   const lang = state.options.uiLang || 'zh-TW';
   document.documentElement.lang = lang;
 
-  const setTxt = (id, text) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
-  };
-
-  setTxt('app-brand-title', t('appTitle'));
-  setTxt('lbl-unlocked-prefix', t('unlockedPrefix'));
-  setTxt('lbl-toggle-en-legends', t('toggleEnLegends'));
-  setTxt('lbl-toggle-zh-en', t('toggleZhEn'));
-  setTxt('lbl-toggle-en-zh', t('toggleEnZh'));
-  setTxt('lbl-toggle-sound', t('toggleSound'));
-  setTxt('btn-new-line', t('newLineBtn'));
-
-  const navLabels = {
-    lessons: t('navLessons'),
-    words: t('navWords'),
-    reports: t('navReports'),
-    options: t('navOptions')
-  };
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    if (navLabels[btn.dataset.tab]) btn.textContent = navLabels[btn.dataset.tab];
-  });
+  applyStaticI18nDOM();
 
   const kbSel1 = document.getElementById('drawer-keyboard-select');
   const kbSel2 = document.getElementById('opt-keyboard-select');
@@ -1596,7 +1603,17 @@ function applyUiLanguage() {
   if (uiSel1) uiSel1.value = lang;
   if (uiSel2) uiSel2.value = lang;
 
+  const btnPin = document.getElementById('btn-pin-drawer');
+  if (btnPin) btnPin.textContent = state.drawerPinned ? t('pinActive') : t('pinIdle');
+
   populateLessonSelect();
+  populateDeckSelects();
+  buildThemeSwatchesUI();
+  buildFingerPrefsUI();
+  syncFingerPrefsUI();
+  syncAccountUI();
+  if (state.tab === 'reports') renderReports();
+  applyTheme();
   syncFullscreenButton();
   updateUI();
 }
@@ -1706,16 +1723,16 @@ function syncAccountUI() {
           <div class="min-w-0">
             <div class="font-bold text-sm flex items-center gap-1.5 truncate">
               <span>${escapeHtml(prof.name)}</span>
-              ${isActive ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-600 text-white">目前登入</span>' : ''}
+              ${isActive ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-600 text-white">${t('accActiveBadge')}</span>` : ''}
             </div>
             <div class="text-[11px] opacity-65">
-              已解鎖 ${unlockedCnt}/41 鍵 · 累計 ${(prof.data.totalKeystrokes || 0).toLocaleString()} 鍵${customFingerCnt > 0 ? ` · 自訂 ${customFingerCnt} 指法` : ''}
+              ${t('unlockedPrefix')} ${unlockedCnt}/41 · ${(prof.data.totalKeystrokes || 0).toLocaleString()} ${t('repColKeys')}${customFingerCnt > 0 ? ` · ${t('optFingerMiniCustomCnt').replace('{n}', customFingerCnt)}` : ''}
             </div>
           </div>
         </button>
         <div class="flex items-center gap-1.5 text-[11px] shrink-0">
-          <button type="button" data-rename-id="${prof.id}" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">改名</button>
-          ${canDelete ? `<button type="button" data-delete-id="${prof.id}" class="px-2 py-1 rounded-lg border border-rose-500/30 text-rose-600 hover:bg-rose-500/10 font-medium transition">刪除</button>` : ''}
+          <button type="button" data-rename-id="${prof.id}" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">${t('accRenameBtn')}</button>
+          ${canDelete ? `<button type="button" data-delete-id="${prof.id}" class="px-2 py-1 rounded-lg border border-rose-500/30 text-rose-600 hover:bg-rose-500/10 font-medium transition">${t('accDeleteBtn')}</button>` : ''}
         </div>
       </div>
     `;
@@ -1967,7 +1984,7 @@ function init() {
 
   btnPin.addEventListener('click', (e) => {
     state.drawerPinned = !state.drawerPinned;
-    btnPin.textContent = state.drawerPinned ? '📌 已釘選' : '📌 釘選';
+    btnPin.textContent = state.drawerPinned ? t('pinActive') : t('pinIdle');
     btnPin.classList.toggle('bg-sky-600', state.drawerPinned);
     btnPin.classList.toggle('text-white', state.drawerPinned);
     btnPin.classList.toggle('border-sky-600', state.drawerPinned);

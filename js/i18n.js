@@ -1,7 +1,7 @@
 /**
  * ============================================================
- * 多語系介面架構 (UI Language 與 Practice Keyboard 完全分離)
- * 預設：zh-TW（繁體中文介面），可獨立搭配任何練習鍵盤（注音 / 英文 QWERTY / 未來日韓鍵盤）
+ * 全站多語系架構 (UI Language 與 Practice Keyboard 完全分離)
+ * 完整覆蓋：頂部列、狀態膠囊、練習區、學習報告、設定頁、指法微調、帳號與匯入彈窗
  * ============================================================
  */
 
@@ -10,14 +10,14 @@ const UI_LANGUAGES = [
   { id: 'en', label: 'English' }
 ];
 
-const PRACTICE_KEYBOARDS = [
-  { id: 'zhuyin',    labelZh: '🇹🇼 注音打字 (大千)', labelEn: '🇹🇼 Zhuyin (Daqian)' },
-  { id: 'en_qwerty', labelZh: '🔤 英文打字 (QWERTY)', labelEn: '🔤 English (QWERTY)' }
-];
-
 const I18N = {
   'zh-TW': {
+    docTitle: '全方位打字練習 — 注音／英文 QWERTY 全螢幕版',
     appTitle: '全方位打字練習',
+    kbZhuyin: '🇹🇼 注音打字 (大千)',
+    kbEnQwerty: '🔤 英文打字 (QWERTY)',
+    kbZhuyinFull: '🇹🇼 注音打字 (大千鍵盤)',
+    kbEnQwertyFull: '🔤 英文打字 (QWERTY 鍵盤)',
     navLessons: '課程練習',
     navWords: '詞彙實戰',
     navReports: '學習報告',
@@ -28,7 +28,6 @@ const I18N = {
     accuracyLabel: '準確率',
     progressLabel: '進度',
     unlockedPrefix: '已解鎖',
-    unlockedSuffix: '鍵',
     fullscreenEnter: '⛶ 全螢幕',
     fullscreenExit: '✕ 退出全螢幕',
     pinIdle: '📌 釘選',
@@ -39,7 +38,7 @@ const I18N = {
     freqZipf: '依真實詞頻機率抽選 (預設)',
     freqUniform: '完全均等亂數',
     freqRare: '進階中低頻加強',
-    rangeAll: '完整 3,000 詞庫',
+    rangeAll: '完整詞庫',
     range500: '前 500 核心基礎詞',
     range1500: '前 1,500 常用詞',
     rangeTail: '第 1,001 名後進階詞',
@@ -52,8 +51,11 @@ const I18N = {
     toggleProjector: '大字體',
     newLineBtn: '換一行',
     soundVoice: '按鍵語音',
+    soundVoiceFull: '按鍵語音 (TTS)',
     soundPiano: '琴鍵音階',
+    soundPianoFull: '琴鍵音階 (每鍵不同音)',
     soundClick: '敲擊音',
+    soundClickFull: '清脆敲擊音',
     footerHintZh: '💡 直接偵測實體鍵位，建議切換至「英數輸入模式」以避免系統選字框干擾',
     footerHintEn: '💡 英文打字模式（中文介面）：直接依實體鍵位練習，建議關閉中文輸入法',
     nextKeyPrefix: '下一個按鍵：',
@@ -75,16 +77,127 @@ const I18N = {
     weakHud: '弱點特訓',
     reportsHud: '學習報告',
     optionsHud: '系統設定',
-    kbLabel: '練習鍵盤：',
-    uiLangLabel: '介面語言：',
+    poolCountPrefix: '目前詞庫：',
+    poolCountUnit: '詞',
+    bannerDismiss: '知道了',
+
+    // 主題名稱
+    theme_light: '☀ 柔和米白',
+    theme_sage: '🌿 護眼豆沙綠',
+    theme_sakura: '🌸 柔霧櫻粉',
+    theme_dark: '☾ 靜謐深藍',
+    theme_forest: '🌲 深夜松林',
+    theme_warmdark: '☕ 暖夜咖啡',
+    themeSubLight: '柔和淺色',
+    themeSubDark: '深色護眼',
+
+    // 詞庫名稱
+    zhDeck_tbcl_3000: '📚 國中常用高頻 3,000 詞 (TBCL Lv.1-5)',
+    zhDeck_tbcl_basic: '🌱 國小基礎核心詞 (TBCL Lv.1-3)',
+    zhDeck_tbcl_adv: '✍️ 作文進階修辭詞 (TBCL Lv.5-7)',
+    zhDeck_tw_idioms: '🏮 國中小必背四字成語 (打字背成語)',
+    zhDeck_tw_life: '🧋 台灣美食、景點與校園日常',
+    enDeck_tw_junior: '🎒 國中會考必背 (108課綱 Lv.1-2 / GEPT初級)',
+    enDeck_tw_gsat: '🎓 高中學測核心 (108課綱 Lv.3-4 / GEPT中級)',
+    enDeck_tw_adv: '🏆 進階 6000 單字 (108課綱 Lv.5-6 / 中高級)',
+    enDeck_exam_global: '💼 國際檢定高頻 (多益 / 托福 / 雅思核心)',
+    enDeck_daily_3000: '🗣️ 日常口語高頻 3,000 詞 (真實語料詞頻)',
+
+    // 學習報告頁
+    repTotalKeys: '累計總擊鍵數',
+    repAvgSpeed: '歷史平均速度',
+    repAvgAcc: '歷史平均準確率',
+    repWeakTitle: '最常按錯按鍵 (弱點分析)',
+    repWeakDesc: '自動記錄最常出錯的鍵位，可一鍵展開針對性特訓。',
+    repWeakBtn: '🎯 針對弱點按鍵特訓',
+    repWeakEmpty: '尚無按錯紀錄，開始練習後系統會自動分析弱點按鍵。',
+    repTimesUnit: '次',
+    repHistoryTitle: '最近練習紀錄',
+    repColTime: '時間',
+    repColMode: '模式 / 課程',
+    repColSpeed: '速度 (鍵/分)',
+    repColAcc: '準確率',
+    repColKeys: '擊鍵數',
+    repHistoryEmpty: '尚無練習紀錄',
+
+    // 設定頁
+    optTitle: '練習設定 (Options)',
+    optKbLabel: '練習鍵盤（Target Keyboard）',
+    optUiLangLabel: '介面語言（UI Language，可與鍵盤不同）',
+    optThemeTitle: '介面護眼配色',
+    optThemeDesc: '挑選長時間練習最舒服的色彩風格，將自動記在目前登入帳號中。',
+    optSoundTitle: '音效回饋 (對應按鍵發音)',
+    optSoundDesc: '可選擇朗讀對應語音、每鍵專屬琴鍵音階，或清脆敲擊音；按錯發出低沉提示音。',
+    optSoundTest: '🔊 測試',
+    optEnLegendsTitle: '顯示英文鍵位標示',
+    optEnLegendsDesc: '取消勾選可隱藏虛擬鍵盤上的英文字母，進行純注音盲打。',
+    optZhEnTitle: '中文詞彙顯示簡短英文釋義',
+    optZhEnDesc: '在注音詞彙實戰中，於中文詞卡下方顯示簡短英文意思（適合外籍學習者或中英對照）。',
+    optEnZhTitle: '英文單字顯示簡短中文釋義',
+    optEnZhDesc: '在英文詞彙實戰中，於單字下方顯示簡短繁體中文意思，邊練打字邊記單字。',
+    optHandsTitle: '顯示浮動手形與指法連線',
+    optHandsDesc: '雙手半透明輪廓停駐於正確基準鍵上，並以動態虛線箭頭引導伸展方向。',
+    optStrictTitle: '嚴格模式 (按錯不前進)',
+    optStrictDesc: '開啟時必須按下正確按鍵才會前進到下一鍵。',
+    optUnlockAllTitle: '解鎖全部課程',
+    optUnlockAllDesc: '開啟後可直接標記全部 41 個按鍵為已解鎖狀態。',
+    optFingerTitle: '個人慣用指法設定',
+    optFingerDesc: '先以標準教科書為基準，再依個人習慣逐鍵微調；鍵盤分色與浮動手形連線會同步更新。',
+    optFingerResetAll: '↺ 一鍵恢復標準教科書指法',
+    optFingerCommon: '常見順手 / 小手微調（逐鍵選擇）',
+    optFingerLarge: '大手慣用微調（逐鍵選擇）',
+    optFingerMiniTitle: '自由自訂任意鍵位（點擊下方迷你鍵盤任一鍵）',
+    optFingerMiniAllStd: '目前皆為標準教科書指法',
+    optFingerMiniCustomCnt: '目前已自訂 {n} 鍵',
+    optFingerMiniPrompt: '請點擊上方迷你鍵盤中的任意一個按鍵，即可指定手指',
+    optFingerMiniResetKey: '恢復此鍵標準',
+    optFingerStdTag: '（標準）',
+    optFingerCustomTag: '（已自訂）',
+    optFingerCurrent: '目前選取：',
+    optFingerAssign: '目前指法：',
+    optResetTitle: '重置所有學習進度',
+    optResetDesc: '清除目前登入帳號的歷史紀錄、弱點統計與解鎖進度。',
+    optResetBtn: '重置進度',
+    optResetConfirmText: '確定要清除目前帳號的所有學習紀錄與進度嗎？此操作無法復原。',
+    optResetCancel: '取消',
+    optResetConfirmBtn: '確定清除',
+
+    // 帳號管理彈窗
+    accTitle: '使用者帳號切換與管理',
+    accSubtitle: '每位使用者獨立儲存課程進度、弱點分析與個人慣用指法。',
+    accPlaceholder: '輸入新帳號名稱（例如：701-05 小明）',
+    accCreateBtn: '＋ 建立並登入',
+    accListTitle: '選擇本機帳號（點選即切換）',
+    accActiveBadge: '目前登入',
+    accRenameBtn: '改名',
+    accDeleteBtn: '刪除',
+    accDeleteConfirm: '確定刪除？',
+    accExportBtn: '⬇ 匯出目前帳號備份',
+    accImportBtn: '⬆ 匯入備份檔',
+
+    // 自訂詞庫彈窗
+    impTitle: '匯入自訂詞頻表 / 貼上課文',
+    impHelpHtml: '支援多種格式（逗號、Tab 或空白分隔皆可）：<br>・<b>附底部翻譯（免詞頻）</b>：<code class="px-1 rounded bg-slate-400/15">apple,蘋果</code> 或 <code class="px-1 rounded bg-slate-400/15">圖書館,library</code><br>・<b>附詞頻與翻譯</b>：<code class="px-1 rounded bg-slate-400/15">apple,500,蘋果</code> 或 <code class="px-1 rounded bg-slate-400/15">圖書館,500,library</code><br>・<b>直接貼課文或單字表</b>：沒填詞頻時自動依出現次數計算權重，並嘗試補上內建雙語釋義。',
+    impPlaceholder: '例如（英文）：\napple,蘋果\nlibrary,500,圖書館\n\n例如（中文）：\n圖書館,library\n自然科學,500,science',
+    impChooseFile: '📂 選擇 .txt / .csv',
+    impMergeBtn: '加入詞庫',
+    impReplaceBtn: '僅練此份',
+    impResetBtn: '恢復內建',
+
     fingers: {
       lp: '左手小指', lr: '左手無名指', lm: '左手中指', li: '左手食指',
       ri: '右手食指', rm: '右手中指', rr: '右手無名指', rp: '右手小指',
-      thumb: '大拇指', lthumb: '左手大拇指', rthumb: '右手大拇指'
+      thumb: '雙手大拇指', lthumb: '左手大拇指', rthumb: '右手大拇指'
     }
   },
+
   'en': {
+    docTitle: 'Typing Studio — Offline Zhuyin & English QWERTY Tutor',
     appTitle: 'Typing Studio',
+    kbZhuyin: '🇹🇼 Zhuyin (Daqian)',
+    kbEnQwerty: '🔤 English (QWERTY)',
+    kbZhuyinFull: '🇹🇼 Zhuyin (Daqian Keyboard)',
+    kbEnQwertyFull: '🔤 English (QWERTY Keyboard)',
     navLessons: 'Lessons',
     navWords: 'Words',
     navReports: 'Reports',
@@ -95,7 +208,6 @@ const I18N = {
     accuracyLabel: 'Acc',
     progressLabel: 'Drill',
     unlockedPrefix: 'Unlocked',
-    unlockedSuffix: 'keys',
     fullscreenEnter: '⛶ Fullscreen',
     fullscreenExit: '✕ Exit Fullscreen',
     pinIdle: '📌 Pin',
@@ -103,10 +215,10 @@ const I18N = {
     lessonLabel: 'Lesson:',
     weakBadge: 'Weak Keys Drill',
     freqModeLabel: 'Sampling:',
-    freqZipf: 'Real Frequency Weighted',
+    freqZipf: 'Real Frequency Weighted (Default)',
     freqUniform: 'Uniform Random',
     freqRare: 'Advanced / Lower Freq',
-    rangeAll: 'All 3,000 Words',
+    rangeAll: 'Full Deck',
     range500: 'Top 500 Core Words',
     range1500: 'Top 1,500 Common',
     rangeTail: 'Rank 1,001+ Advanced',
@@ -119,8 +231,11 @@ const I18N = {
     toggleProjector: 'Large Font',
     newLineBtn: 'New Line',
     soundVoice: 'Voice TTS',
+    soundVoiceFull: 'Voice TTS',
     soundPiano: 'Piano Scale',
+    soundPianoFull: 'Piano Scale (Per-Key Pitch)',
     soundClick: 'Key Click',
+    soundClickFull: 'Crisp Key Click',
     footerHintZh: '💡 Reads physical keycodes directly — switch OS input to English to avoid IME popups',
     footerHintEn: '💡 English QWERTY Practice — switch OS input to English for smooth keystroke detection',
     nextKeyPrefix: 'Next key: ',
@@ -142,12 +257,117 @@ const I18N = {
     weakHud: 'Weak Drill',
     reportsHud: 'Reports',
     optionsHud: 'Options',
-    kbLabel: 'Keyboard:',
-    uiLangLabel: 'UI Lang:',
+    poolCountPrefix: 'Active Deck: ',
+    poolCountUnit: 'words',
+    bannerDismiss: 'Got it',
+
+    // Theme names
+    theme_light: '☀ Warm Paper',
+    theme_sage: '🌿 Eye-Care Sage',
+    theme_sakura: '🌸 Soft Sakura',
+    theme_dark: '☾ Midnight Slate',
+    theme_forest: '🌲 Deep Forest',
+    theme_warmdark: '☕ Warm Espresso',
+    themeSubLight: 'Soft Light',
+    themeSubDark: 'Eye-Care Dark',
+
+    // Deck names
+    zhDeck_tbcl_3000: '📚 Core 3,000 Words (TBCL Lv.1-5)',
+    zhDeck_tbcl_basic: '🌱 Beginner Core (TBCL Lv.1-3)',
+    zhDeck_tbcl_adv: '✍️ Advanced Essay (TBCL Lv.5-7)',
+    zhDeck_tw_idioms: '🏮 4-Char Idioms (1,339)',
+    zhDeck_tw_life: '🧋 Taiwan Food, Travel & School',
+    enDeck_tw_junior: '🎒 Junior High Core (TW 108 Lv.1-2 / GEPT Elem.)',
+    enDeck_tw_gsat: '🎓 High School Core (TW 108 Lv.3-4 / GEPT Int.)',
+    enDeck_tw_adv: '🏆 Advanced 6,000 (TW 108 Lv.5-6)',
+    enDeck_exam_global: '💼 Global Exams (TOEIC / TOEFL / IELTS)',
+    enDeck_daily_3000: '🗣️ Daily Spoken 3,000 (Real Corpus Freq)',
+
+    // Reports
+    repTotalKeys: 'Total Keystrokes',
+    repAvgSpeed: 'Average Speed',
+    repAvgAcc: 'Average Accuracy',
+    repWeakTitle: 'Most Missed Keys (Weak Keys)',
+    repWeakDesc: 'Automatically tracks your most error-prone keys for targeted practice.',
+    repWeakBtn: '🎯 Practice Weak Keys',
+    repWeakEmpty: 'No missed keys yet. Start practicing to analyze weak keys.',
+    repTimesUnit: 'misses',
+    repHistoryTitle: 'Recent Practice History',
+    repColTime: 'Time',
+    repColMode: 'Mode / Lesson',
+    repColSpeed: 'Speed (KPM)',
+    repColAcc: 'Accuracy',
+    repColKeys: 'Keys',
+    repHistoryEmpty: 'No practice history yet',
+
+    // Options
+    optTitle: 'Preferences (Options)',
+    optKbLabel: 'Practice Keyboard (Target Layout)',
+    optUiLangLabel: 'UI Language (Independent of Keyboard)',
+    optThemeTitle: 'Eye-Comfort Color Theme',
+    optThemeDesc: 'Pick a comfortable palette for long sessions. Saved per user account.',
+    optSoundTitle: 'Audio Feedback',
+    optSoundDesc: 'Choose Voice TTS pronunciation, per-key Piano scale, or crisp Key Click.',
+    optSoundTest: '🔊 Test',
+    optEnLegendsTitle: 'Show English Key Legends',
+    optEnLegendsDesc: 'Uncheck to hide English letters on the Zhuyin keyboard for pure blind typing.',
+    optZhEnTitle: 'Show English Gloss under Chinese Words',
+    optZhEnDesc: 'Display concise English meanings under Chinese words in Words mode.',
+    optEnZhTitle: 'Show Chinese Gloss under English Words',
+    optEnZhDesc: 'Display concise Traditional Chinese meanings under English words in Words mode.',
+    optHandsTitle: 'Show Floating Hands & Finger Guides',
+    optHandsDesc: 'Translucent hands rest on home keys with animated arrows pointing to target keys.',
+    optStrictTitle: 'Strict Mode (Stop on Error)',
+    optStrictDesc: 'Require pressing the correct key before advancing.',
+    optUnlockAllTitle: 'Unlock All Lessons',
+    optUnlockAllDesc: 'Mark all 41 keys as unlocked immediately.',
+    optFingerTitle: 'Custom Finger Preferences',
+    optFingerDesc: 'Start with standard textbook fingering, then fine-tune individual keys. Colors & guides sync live.',
+    optFingerResetAll: '↺ Reset All to Standard Textbook',
+    optFingerCommon: 'Common / Small-Hand Tweaks (Per Key)',
+    optFingerLarge: 'Large-Hand Tweaks (Per Key)',
+    optFingerMiniTitle: 'Customize Any of the 41 Keys (Click a Key Below)',
+    optFingerMiniAllStd: 'All keys using standard textbook fingering',
+    optFingerMiniCustomCnt: '{n} custom key(s)',
+    optFingerMiniPrompt: 'Click any key on the mini keyboard above to assign its finger',
+    optFingerMiniResetKey: 'Reset This Key',
+    optFingerStdTag: ' (Standard)',
+    optFingerCustomTag: ' (Custom)',
+    optFingerCurrent: 'Selected: ',
+    optFingerAssign: 'Assigned: ',
+    optResetTitle: 'Reset Current Account Progress',
+    optResetDesc: 'Clear practice history, weak keys, and unlocked progress for the active user.',
+    optResetBtn: 'Reset Progress',
+    optResetConfirmText: 'Clear all progress for the current account? This cannot be undone.',
+    optResetCancel: 'Cancel',
+    optResetConfirmBtn: 'Confirm Reset',
+
+    // Account modal
+    accTitle: 'User Accounts & Switching',
+    accSubtitle: 'Each user has independent progress, weak keys, theme, and finger preferences.',
+    accPlaceholder: 'Enter new account name (e.g. Alex)',
+    accCreateBtn: '+ Create & Sign In',
+    accListTitle: 'Local Accounts (Click to Switch)',
+    accActiveBadge: 'Active',
+    accRenameBtn: 'Rename',
+    accDeleteBtn: 'Delete',
+    accDeleteConfirm: 'Confirm?',
+    accExportBtn: '⬇ Export Backup (.json)',
+    accImportBtn: '⬆ Import Backup',
+
+    // Import modal
+    impTitle: 'Import Custom Wordlist / Article',
+    impHelpHtml: 'Supports comma, tab, or space separated formats:<br>・<b>Word + Gloss (no freq)</b>: <code class="px-1 rounded bg-slate-400/15">apple,蘋果</code> or <code class="px-1 rounded bg-slate-400/15">圖書館,library</code><br>・<b>Word + Freq + Gloss</b>: <code class="px-1 rounded bg-slate-400/15">apple,500,蘋果</code> or <code class="px-1 rounded bg-slate-400/15">圖書館,500,library</code><br>・<b>Plain article or word list</b>: auto-counts occurrence frequency and fills built-in glosses when available.',
+    impPlaceholder: 'English example:\napple,蘋果\nlibrary,500,圖書館\n\nChinese example:\n圖書館,library\n自然科學,500,science',
+    impChooseFile: '📂 Choose .txt / .csv',
+    impMergeBtn: 'Merge into Deck',
+    impReplaceBtn: 'Practice Only This',
+    impResetBtn: 'Restore Built-in',
+
     fingers: {
       lp: 'Left Pinky', lr: 'Left Ring', lm: 'Left Middle', li: 'Left Index',
       ri: 'Right Index', rm: 'Right Middle', rr: 'Right Ring', rp: 'Right Pinky',
-      thumb: 'Thumb', lthumb: 'Left Thumb', rthumb: 'Right Thumb'
+      thumb: 'Both Thumbs', lthumb: 'Left Thumb', rthumb: 'Right Thumb'
     }
   }
 };
@@ -162,4 +382,20 @@ function getFingerNameLocalized(zone) {
   const lang = (typeof state !== 'undefined' && state.options && state.options.uiLang) || 'zh-TW';
   const dict = I18N[lang] || I18N['zh-TW'];
   return (dict.fingers && dict.fingers[zone]) || ZONE_LABELS[zone] || '';
+}
+
+function applyStaticI18nDOM() {
+  document.title = t('docTitle');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (key) el.textContent = t(key);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.dataset.i18nHtml;
+    if (key) el.innerHTML = t(key);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.dataset.i18nPlaceholder;
+    if (key) el.setAttribute('placeholder', t(key));
+  });
 }

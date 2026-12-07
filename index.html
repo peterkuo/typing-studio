@@ -343,46 +343,46 @@ body.projector-mode .word-zhuyin-sub {
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 sm:gap-3.5 flex-wrap">
           <div class="flex items-center gap-2 shrink-0">
-            <span id="app-brand-title" class="text-base sm:text-lg font-black tracking-tight text-sky-600 dark:text-sky-400">全方位打字練習</span>
+            <span id="app-brand-title" data-i18n="appTitle" class="text-base sm:text-lg font-black tracking-tight text-sky-600 dark:text-sky-400">全方位打字練習</span>
           </div>
           <!-- 練習鍵盤切換（與介面語言完全分離） -->
           <select id="drawer-keyboard-select" title="選擇要練習的鍵盤" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/35 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
-            <option value="zhuyin">🇹🇼 注音打字 (大千)</option>
-            <option value="en_qwerty">🔤 英文打字 (QWERTY)</option>
+            <option value="zhuyin" data-i18n="kbZhuyin">🇹🇼 注音打字 (大千)</option>
+            <option value="en_qwerty" data-i18n="kbEnQwerty">🔤 英文打字 (QWERTY)</option>
           </select>
           <nav class="flex items-center gap-1" id="main-nav">
-            <button data-tab="lessons" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white">課程練習</button>
-            <button data-tab="words" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">詞彙實戰</button>
-            <button data-tab="reports" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">學習報告</button>
-            <button data-tab="options" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">設定</button>
+            <button data-tab="lessons" data-i18n="navLessons" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white">課程練習</button>
+            <button data-tab="words" data-i18n="navWords" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">詞彙實戰</button>
+            <button data-tab="reports" data-i18n="navReports" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">學習報告</button>
+            <button data-tab="options" data-i18n="navOptions" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">設定</button>
           </nav>
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2 text-xs flex-wrap">
-          <button id="btn-open-account" title="切換或管理登入帳號" class="px-2.5 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 font-bold transition flex items-center gap-1">
+          <button id="btn-open-account" class="px-2.5 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 font-bold transition flex items-center gap-1">
             <span>👤</span>
             <span id="drawer-user-name">預設使用者</span>
             <span class="opacity-60 text-[10px]">▾</span>
           </button>
           <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-400/25 opacity-85">
-            <span id="lbl-unlocked-prefix">已解鎖</span> <b id="drawer-unlocked" class="text-violet-600">8</b> / 41
+            <span id="lbl-unlocked-prefix" data-i18n="unlockedPrefix">已解鎖</span> <b id="drawer-unlocked" class="text-violet-600">8</b> / 41
           </span>
-          <select id="drawer-uilang-select" title="選擇介面語言（獨立於練習鍵盤）" class="px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <select id="drawer-uilang-select" class="px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
             <option value="zh-TW">🌐 繁體中文</option>
             <option value="en">🌐 English</option>
           </select>
-          <select id="drawer-theme-select" title="選擇介面配色主題" class="px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
-            <option value="light">☀ 柔和米白</option>
-            <option value="sage">🌿 護眼豆沙綠</option>
-            <option value="sakura">🌸 柔霧櫻粉</option>
-            <option value="dark">☾ 靜謐深藍</option>
-            <option value="forest">🌲 深夜松林</option>
-            <option value="warmdark">☕ 暖夜咖啡</option>
+          <select id="drawer-theme-select" class="px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="light" data-i18n="theme_light">☀ 柔和米白</option>
+            <option value="sage" data-i18n="theme_sage">🌿 護眼豆沙綠</option>
+            <option value="sakura" data-i18n="theme_sakura">🌸 柔霧櫻粉</option>
+            <option value="dark" data-i18n="theme_dark">☾ 靜謐深藍</option>
+            <option value="forest" data-i18n="theme_forest">🌲 深夜松林</option>
+            <option value="warmdark" data-i18n="theme_warmdark">☕ 暖夜咖啡</option>
           </select>
-          <button id="btn-fullscreen" title="切換全螢幕 (F11)" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">
+          <button id="btn-fullscreen" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">
             ⛶ 全螢幕
           </button>
-          <button id="btn-pin-drawer" title="釘選頂部工具列" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">
+          <button id="btn-pin-drawer" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">
             📌 釘選
           </button>
         </div>
@@ -392,39 +392,33 @@ body.projector-mode .word-zhuyin-sub {
       <div id="drawer-practice-controls" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-400/20 text-xs">
         <!-- 課程選擇 (Lessons) -->
         <div id="lesson-controls" class="flex items-center gap-2 flex-wrap">
-          <span class="font-bold opacity-70">課程：</span>
-          <select id="lesson-select" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <!-- JS 動態填入 -->
-          </select>
+          <span data-i18n="lessonLabel" class="font-bold opacity-70">課程：</span>
+          <select id="lesson-select" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <div class="flex items-center gap-1">
-            <button id="btn-prev-lesson" title="上一課" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 transition">‹</button>
-            <button id="btn-next-lesson" title="下一課" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 transition">›</button>
+            <button id="btn-prev-lesson" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 transition">‹</button>
+            <button id="btn-next-lesson" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 transition">›</button>
           </div>
-          <span id="weak-drill-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 border border-rose-500/30">弱點特訓中</span>
+          <span id="weak-drill-badge" data-i18n="weakBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 border border-rose-500/30">弱點特訓中</span>
           <span id="lesson-new-keys-info" class="hidden lg:inline opacity-70 font-medium"></span>
         </div>
 
         <!-- 詞彙實戰控制 (Words) -->
         <div id="word-controls" class="hidden flex items-center gap-2 flex-wrap">
-          <select id="zh-deck-select" title="選擇中文主題詞庫" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <!-- JS 動態填入 5 套台灣學生中文詞庫 -->
-          </select>
-          <select id="en-deck-select" title="選擇英文主題詞庫" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <!-- JS 動態填入 5 套台灣常用英文詞庫 -->
-          </select>
-          <span class="font-bold opacity-70">抽題機率：</span>
+          <select id="zh-deck-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="en-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <span data-i18n="freqModeLabel" class="font-bold opacity-70">抽題機率：</span>
           <select id="word-freq-mode" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <option value="zipf">依詞頻機率抽選 (預設 · Zipf)</option>
-            <option value="uniform">完全均等亂數</option>
-            <option value="rare">進階中低頻加強</option>
+            <option value="zipf" data-i18n="freqZipf">依真實詞頻機率抽選 (預設)</option>
+            <option value="uniform" data-i18n="freqUniform">完全均等亂數</option>
+            <option value="rare" data-i18n="freqRare">進階中低頻加強</option>
           </select>
           <select id="word-rank-range" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <option value="all">完整 3,000 詞庫</option>
-            <option value="500">前 500 核心基礎詞</option>
-            <option value="1500">前 1,500 常用詞</option>
-            <option value="tail">第 1,001 名後進階詞</option>
+            <option value="all" data-i18n="rangeAll">完整詞庫</option>
+            <option value="500" data-i18n="range500">前 500 核心基礎詞</option>
+            <option value="1500" data-i18n="range1500">前 1,500 常用詞</option>
+            <option value="tail" data-i18n="rangeTail">第 1,001 名後進階詞</option>
           </select>
-          <button id="btn-open-import" class="px-2.5 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 font-bold transition">
+          <button id="btn-open-import" data-i18n="customImportBtn" class="px-2.5 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 font-bold transition">
             ＋ 自訂詞庫
           </button>
           <span id="word-pool-count" class="hidden lg:inline opacity-70 font-medium"></span>
@@ -434,34 +428,34 @@ body.projector-mode .word-zhuyin-sub {
         <div class="flex items-center gap-3 flex-wrap">
           <label class="flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" id="toggle-hands" checked class="w-3.5 h-3.5 accent-sky-600 cursor-pointer">
-            <span>浮動手形</span>
+            <span data-i18n="toggleHands">浮動手形</span>
           </label>
           <label id="wrap-toggle-en-legends" class="flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" id="toggle-en-legends" checked class="w-3.5 h-3.5 accent-sky-600 cursor-pointer">
-            <span id="lbl-toggle-en-legends">英文鍵位</span>
+            <span id="lbl-toggle-en-legends" data-i18n="toggleEnLegends">英文鍵位</span>
           </label>
           <label id="wrap-toggle-zh-en" class="flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" id="toggle-zh-en" class="w-3.5 h-3.5 accent-sky-600 cursor-pointer">
-            <span id="lbl-toggle-zh-en">英文釋義</span>
+            <span id="lbl-toggle-zh-en" data-i18n="toggleZhEn">英文釋義</span>
           </label>
           <label id="wrap-toggle-en-zh" class="hidden flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" id="toggle-en-zh" checked class="w-3.5 h-3.5 accent-sky-600 cursor-pointer">
-            <span id="lbl-toggle-en-zh">中文釋義</span>
+            <span id="lbl-toggle-en-zh" data-i18n="toggleEnZh">中文釋義</span>
           </label>
           <label class="flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" id="toggle-sound" checked class="w-3.5 h-3.5 accent-sky-600 cursor-pointer">
-            <span id="lbl-toggle-sound">音效</span>
+            <span id="lbl-toggle-sound" data-i18n="toggleSound">音效</span>
           </label>
-          <select id="toggle-sound-mode" title="選擇音效類型" class="text-xs font-medium rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <option value="zhuyin">按鍵語音</option>
-            <option value="piano">琴鍵音階</option>
-            <option value="click">敲擊音</option>
+          <select id="toggle-sound-mode" class="text-xs font-medium rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+            <option value="zhuyin" data-i18n="soundVoice">按鍵語音</option>
+            <option value="piano" data-i18n="soundPiano">琴鍵音階</option>
+            <option value="click" data-i18n="soundClick">敲擊音</option>
           </select>
           <label class="flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" id="toggle-projector" class="w-3.5 h-3.5 accent-sky-600 cursor-pointer">
-            <span>大字體</span>
+            <span data-i18n="toggleProjector">大字體</span>
           </label>
-          <button id="btn-new-line" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition active:scale-95">
+          <button id="btn-new-line" data-i18n="newLineBtn" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition active:scale-95">
             換一行
           </button>
         </div>
@@ -473,18 +467,18 @@ body.projector-mode .word-zhuyin-sub {
   <div id="top-hover-zone" class="fixed top-0 left-0 right-0 h-8 z-40 flex items-start justify-center">
     <div id="drawer-handle" class="mt-1.5 px-4 py-1 rounded-full text-xs font-medium flex items-center gap-3 shadow-sm cursor-pointer">
       <span class="opacity-65 flex items-center gap-1">
-        <span class="text-[10px]">▾</span> 滑鼠上移開啟設定
+        <span class="text-[10px]">▾</span> <span data-i18n="hoverHint">滑鼠上移開啟設定</span>
       </span>
       <span class="opacity-25">|</span>
-      <button id="hud-user-btn" type="button" title="點此切換帳號" class="font-bold text-sky-600 hover:underline flex items-center gap-1">
+      <button id="hud-user-btn" type="button" class="font-bold text-sky-600 hover:underline flex items-center gap-1">
         <span>👤</span><span id="hud-user-name">預設使用者</span>
       </button>
       <span class="opacity-25">|</span>
       <span id="hud-mode-badge" class="font-bold text-sky-600">第 1 課</span>
       <span class="opacity-25">|</span>
-      <span>速度 <b id="stat-speed" class="text-sky-600 tabular-nums">0</b> 鍵/分</span>
-      <span>準確率 <b id="stat-accuracy" class="text-emerald-600 tabular-nums">100</b>%</span>
-      <span>進度 <b id="stat-drill" class="text-amber-600 tabular-nums">1 / 5</b></span>
+      <span><span data-i18n="speedLabel">速度</span> <b id="stat-speed" class="text-sky-600 tabular-nums">0</b> <span data-i18n="speedUnit">鍵/分</span></span>
+      <span><span data-i18n="accuracyLabel">準確率</span> <b id="stat-accuracy" class="text-emerald-600 tabular-nums">100</b>%</span>
+      <span><span data-i18n="progressLabel">進度</span> <b id="stat-drill" class="text-amber-600 tabular-nums">1 / 5</b></span>
     </div>
   </div>
 
@@ -492,9 +486,9 @@ body.projector-mode .word-zhuyin-sub {
   <div id="completion-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-md bg-emerald-600 text-white rounded-xl px-4 py-3 shadow-xl flex items-center justify-between gap-3">
     <div class="flex items-center gap-2 text-sm font-bold">
       <span>🎉</span>
-      <span id="completion-message">恭喜完成本課！</span>
+      <span id="completion-message"></span>
     </div>
-    <button id="btn-dismiss-banner" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 transition shrink-0">知道了</button>
+    <button id="btn-dismiss-banner" data-i18n="bannerDismiss" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 transition shrink-0">知道了</button>
   </div>
 
   <!-- ==================== 主畫面區 (佔滿 100vh，零捲動) ==================== -->
@@ -503,36 +497,18 @@ body.projector-mode .word-zhuyin-sub {
     <!-- ==================== 打字練習 / 詞彙實戰 視圖 ==================== -->
     <section id="view-practice" class="flex-1 flex flex-col justify-between gap-3 min-h-0">
 
-      <!-- 固定高度題目區 (絕不隨內容撐開，單行自動等比縮放) -->
+      <!-- 固定高度題目區 (絕不隨內容撐開，單行雙向等比縮放) -->
       <div id="typing-display-box" class="rounded-2xl px-6 flex flex-col items-center justify-center gap-2.5 relative">
-        <!-- Lessons 模式字元串 -->
-        <div id="prompt-lessons" class="font-mono-zh whitespace-nowrap origin-center flex items-center justify-center gap-1.5 transition-transform">
-          <!-- JS 動態渲染 -->
-        </div>
-
-        <!-- Words 模式詞彙串 -->
-        <div id="prompt-words" class="hidden whitespace-nowrap origin-center items-center justify-center gap-3 transition-transform">
-          <!-- JS 動態渲染 -->
-        </div>
-
-        <!-- 單行指法提示膠囊 -->
-        <div id="finger-instruction" class="text-sm sm:text-base font-bold px-4 py-1 rounded-full shrink-0 transition-colors">
-          下一個按鍵：[ㄇ (A)] → 請使用「左手小指」
-        </div>
+        <div id="prompt-lessons" class="font-mono-zh whitespace-nowrap origin-center flex items-center justify-center gap-1.5 transition-transform"></div>
+        <div id="prompt-words" class="hidden whitespace-nowrap origin-center items-center justify-center gap-3 transition-transform"></div>
+        <div id="finger-instruction" class="text-sm sm:text-base font-bold px-4 py-1 rounded-full shrink-0 transition-colors"></div>
       </div>
 
-      <!-- 最大化可見區域：互動式大千鍵盤 + 基準鍵對齊浮動半透明雙手 + 動態連線 -->
+      <!-- 最大化可見區域：互動式鍵盤 + 基準鍵對齊浮動半透明雙手 + 動態連線 -->
       <div class="surface-card flex-1 min-h-0 rounded-2xl px-4 py-3 flex flex-col items-center justify-center relative overflow-hidden">
         <div id="keyboard-hands-wrapper" class="relative flex flex-col items-center justify-center pb-7">
-          <!-- 虛擬鍵盤本體 -->
-          <div id="virtual-keyboard" class="flex flex-col gap-1.5 sm:gap-2 relative z-10">
-            <!-- JS 動態生成 5 排鍵盤 -->
-          </div>
-
-          <!-- 浮在鍵盤上的半透明雙手 SVG (依 A S D F / J K L ; / Space 實際座標動態對齊) -->
+          <div id="virtual-keyboard" class="flex flex-col gap-1.5 sm:gap-2 relative z-10"></div>
           <svg id="floating-hands-svg" class="pointer-events-none absolute inset-0 w-full h-full z-20 overflow-visible"></svg>
-
-          <!-- 動態指尖 → 目標按鍵連線箭頭層 -->
           <svg id="guide-overlay-svg" class="pointer-events-none absolute inset-0 w-full h-full z-30 overflow-visible">
             <defs>
               <marker id="guide-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -545,10 +521,7 @@ body.projector-mode .word-zhuyin-sub {
           </svg>
         </div>
 
-        <!-- 底部極簡提示 -->
-        <div id="footer-hint" class="absolute bottom-2 left-0 right-0 text-center text-[11px] opacity-55 pointer-events-none">
-          💡 直接偵測實體鍵位，建議切換至「英數輸入模式」以避免系統選字框干擾
-        </div>
+        <div id="footer-hint" class="absolute bottom-2 left-0 right-0 text-center text-[11px] opacity-55 pointer-events-none"></div>
       </div>
 
     </section>
@@ -557,15 +530,15 @@ body.projector-mode .word-zhuyin-sub {
     <section id="view-reports" class="hidden flex-1 flex-col gap-4 min-h-0 subview-scroll pb-4">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 shrink-0">
         <div class="surface-card rounded-2xl p-5">
-          <div class="text-xs font-bold opacity-65">累計總擊鍵數</div>
+          <div data-i18n="repTotalKeys" class="text-xs font-bold opacity-65">累計總擊鍵數</div>
           <div class="text-3xl font-black mt-1 tabular-nums" id="rep-total-keys">0</div>
         </div>
         <div class="surface-card rounded-2xl p-5">
-          <div class="text-xs font-bold opacity-65">歷史平均速度</div>
-          <div class="text-3xl font-black text-sky-600 mt-1 tabular-nums"><span id="rep-avg-speed">0</span> <span class="text-sm font-medium opacity-70">鍵/分</span></div>
+          <div data-i18n="repAvgSpeed" class="text-xs font-bold opacity-65">歷史平均速度</div>
+          <div class="text-3xl font-black text-sky-600 mt-1 tabular-nums"><span id="rep-avg-speed">0</span> <span data-i18n="speedUnit" class="text-sm font-medium opacity-70">鍵/分</span></div>
         </div>
         <div class="surface-card rounded-2xl p-5">
-          <div class="text-xs font-bold opacity-65">歷史平均準確率</div>
+          <div data-i18n="repAvgAcc" class="text-xs font-bold opacity-65">歷史平均準確率</div>
           <div class="text-3xl font-black text-emerald-600 mt-1 tabular-nums"><span id="rep-avg-acc">100</span>%</div>
         </div>
       </div>
@@ -573,10 +546,10 @@ body.projector-mode .word-zhuyin-sub {
       <div class="surface-card rounded-2xl p-5 shrink-0">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <h2 class="text-lg font-bold">最常按錯按鍵 (弱點分析)</h2>
-            <p class="text-xs opacity-65">自動記錄最常出錯的注音鍵位，可一鍵展開針對性特訓。</p>
+            <h2 data-i18n="repWeakTitle" class="text-lg font-bold">最常按錯按鍵 (弱點分析)</h2>
+            <p data-i18n="repWeakDesc" class="text-xs opacity-65">自動記錄最常出錯的鍵位，可一鍵展開針對性特訓。</p>
           </div>
-          <button id="btn-start-weak-drill" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+          <button id="btn-start-weak-drill" data-i18n="repWeakBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
             🎯 針對弱點按鍵特訓
           </button>
         </div>
@@ -584,16 +557,16 @@ body.projector-mode .word-zhuyin-sub {
       </div>
 
       <div class="surface-card rounded-2xl p-5 shrink-0">
-        <h2 class="text-lg font-bold mb-3">最近練習紀錄</h2>
+        <h2 data-i18n="repHistoryTitle" class="text-lg font-bold mb-3">最近練習紀錄</h2>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left">
             <thead class="text-xs uppercase opacity-65 border-b border-slate-400/20">
               <tr>
-                <th class="px-4 py-2.5">時間</th>
-                <th class="px-4 py-2.5">模式 / 課程</th>
-                <th class="px-4 py-2.5">速度 (鍵/分)</th>
-                <th class="px-4 py-2.5">準確率</th>
-                <th class="px-4 py-2.5">擊鍵數</th>
+                <th data-i18n="repColTime" class="px-4 py-2.5">時間</th>
+                <th data-i18n="repColMode" class="px-4 py-2.5">模式 / 課程</th>
+                <th data-i18n="repColSpeed" class="px-4 py-2.5">速度 (鍵/分)</th>
+                <th data-i18n="repColAcc" class="px-4 py-2.5">準確率</th>
+                <th data-i18n="repColKeys" class="px-4 py-2.5">擊鍵數</th>
               </tr>
             </thead>
             <tbody id="session-history-body" class="divide-y divide-slate-400/15"></tbody>
@@ -605,19 +578,19 @@ body.projector-mode .word-zhuyin-sub {
     <!-- ==================== 設定視圖 (Options) ==================== -->
     <section id="view-options" class="hidden flex-1 flex-col gap-4 max-w-2xl mx-auto w-full min-h-0 subview-scroll pb-4">
       <div class="surface-card rounded-2xl p-6 flex flex-col gap-5">
-        <h2 class="text-xl font-bold border-b border-slate-400/20 pb-3">練習設定 (Options)</h2>
+        <h2 data-i18n="optTitle" class="text-xl font-bold border-b border-slate-400/20 pb-3">練習設定 (Options)</h2>
 
         <!-- 練習鍵盤與介面語言（彼此獨立設定） -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4 border-b border-slate-400/20">
           <label class="flex flex-col gap-1.5 text-xs">
-            <span class="font-bold">練習鍵盤（Target Keyboard）</span>
+            <span data-i18n="optKbLabel" class="font-bold">練習鍵盤（Target Keyboard）</span>
             <select id="opt-keyboard-select" class="text-sm font-bold rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-              <option value="zhuyin">🇹🇼 注音打字 (大千鍵盤)</option>
-              <option value="en_qwerty">🔤 英文打字 (QWERTY 鍵盤)</option>
+              <option value="zhuyin" data-i18n="kbZhuyinFull">🇹🇼 注音打字 (大千鍵盤)</option>
+              <option value="en_qwerty" data-i18n="kbEnQwertyFull">🔤 英文打字 (QWERTY 鍵盤)</option>
             </select>
           </label>
           <label class="flex flex-col gap-1.5 text-xs">
-            <span class="font-bold">介面語言（UI Language，可與鍵盤不同）</span>
+            <span data-i18n="optUiLangLabel" class="font-bold">介面語言（UI Language，可與鍵盤不同）</span>
             <select id="opt-uilang-select" class="text-sm font-bold rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
               <option value="zh-TW">🌐 繁體中文介面</option>
               <option value="en">🌐 English Interface</option>
@@ -628,72 +601,72 @@ body.projector-mode .word-zhuyin-sub {
         <!-- 介面配色選擇 (6 款護眼主題) -->
         <div class="flex flex-col gap-2.5 pb-4 border-b border-slate-400/20">
           <div>
-            <div class="font-bold">介面護眼配色</div>
-            <div class="text-xs opacity-65">挑選長時間練習最舒服的色彩風格，將自動記在目前登入帳號中。</div>
+            <div data-i18n="optThemeTitle" class="font-bold">介面護眼配色</div>
+            <div data-i18n="optThemeDesc" class="text-xs opacity-65">挑選長時間練習最舒服的色彩風格，將自動記在目前登入帳號中。</div>
           </div>
           <div id="theme-swatches-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-4">
           <label class="flex-1 cursor-pointer" for="opt-sound">
-            <div class="font-bold">音效回饋 (對應按鍵發音)</div>
-            <div class="text-xs opacity-65">可選擇朗讀對應注音語音、每鍵專屬琴鍵音階，或清脆敲擊音；按錯發出低沉提示音。</div>
+            <div data-i18n="optSoundTitle" class="font-bold">音效回饋 (對應按鍵發音)</div>
+            <div data-i18n="optSoundDesc" class="text-xs opacity-65">可選擇朗讀對應語音、每鍵專屬琴鍵音階，或清脆敲擊音；按錯發出低沉提示音。</div>
           </label>
           <div class="flex items-center gap-2 shrink-0">
             <select id="opt-sound-mode" class="text-xs font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-              <option value="zhuyin">注音語音 (zh-TW)</option>
-              <option value="piano">琴鍵音階 (每鍵不同音)</option>
-              <option value="click">清脆敲擊音</option>
+              <option value="zhuyin" data-i18n="soundVoiceFull">按鍵語音 (TTS)</option>
+              <option value="piano" data-i18n="soundPianoFull">琴鍵音階 (每鍵不同音)</option>
+              <option value="click" data-i18n="soundClickFull">清脆敲擊音</option>
             </select>
-            <button id="btn-test-sound" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">🔊 測試</button>
+            <button id="btn-test-sound" data-i18n="optSoundTest" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">🔊 測試</button>
             <input type="checkbox" id="opt-sound" class="w-5 h-5 accent-sky-600 cursor-pointer">
           </div>
         </div>
 
         <label class="flex items-center justify-between gap-4 cursor-pointer">
           <div>
-            <div class="font-bold">顯示英文鍵位標示</div>
-            <div class="text-xs opacity-65">取消勾選可隱藏虛擬鍵盤上的英文字母，進行純注音盲打。</div>
+            <div data-i18n="optEnLegendsTitle" class="font-bold">顯示英文鍵位標示</div>
+            <div data-i18n="optEnLegendsDesc" class="text-xs opacity-65">取消勾選可隱藏虛擬鍵盤上的英文字母，進行純注音盲打。</div>
           </div>
           <input type="checkbox" id="opt-en-legends" class="w-5 h-5 accent-sky-600 cursor-pointer">
         </label>
 
         <label class="flex items-center justify-between gap-4 cursor-pointer">
           <div>
-            <div class="font-bold">中文詞彙顯示簡短英文釋義</div>
-            <div class="text-xs opacity-65">在注音詞彙實戰中，於中文詞卡下方顯示簡短英文意思（適合外籍學習者或中英對照學習）。</div>
+            <div data-i18n="optZhEnTitle" class="font-bold">中文詞彙顯示簡短英文釋義</div>
+            <div data-i18n="optZhEnDesc" class="text-xs opacity-65">在注音詞彙實戰中，於中文詞卡下方顯示簡短英文意思（適合外籍學習者或中英對照）。</div>
           </div>
           <input type="checkbox" id="opt-zh-en" class="w-5 h-5 accent-sky-600 cursor-pointer">
         </label>
 
         <label class="flex items-center justify-between gap-4 cursor-pointer">
           <div>
-            <div class="font-bold">英文單字顯示簡短中文釋義</div>
-            <div class="text-xs opacity-65">在英文詞彙實戰中，於單字下方顯示簡短繁體中文意思，邊練打字邊記單字。</div>
+            <div data-i18n="optEnZhTitle" class="font-bold">英文單字顯示簡短中文釋義</div>
+            <div data-i18n="optEnZhDesc" class="text-xs opacity-65">在英文詞彙實戰中，於單字下方顯示簡短繁體中文意思，邊練打字邊記單字。</div>
           </div>
           <input type="checkbox" id="opt-en-zh" class="w-5 h-5 accent-sky-600 cursor-pointer">
         </label>
 
         <label class="flex items-center justify-between gap-4 cursor-pointer">
           <div>
-            <div class="font-bold">顯示浮動手形與指法連線</div>
-            <div class="text-xs opacity-65">雙手半透明輪廓停駐於正確基準鍵上，並以動態虛線箭頭引導伸展方向。</div>
+            <div data-i18n="optHandsTitle" class="font-bold">顯示浮動手形與指法連線</div>
+            <div data-i18n="optHandsDesc" class="text-xs opacity-65">雙手半透明輪廓停駐於正確基準鍵上，並以動態虛線箭頭引導伸展方向。</div>
           </div>
           <input type="checkbox" id="opt-hands" class="w-5 h-5 accent-sky-600 cursor-pointer">
         </label>
 
         <label class="flex items-center justify-between gap-4 cursor-pointer">
           <div>
-            <div class="font-bold">嚴格模式 (按錯不前進)</div>
-            <div class="text-xs opacity-65">開啟時必須按下正確注音鍵才會前進到下一鍵。</div>
+            <div data-i18n="optStrictTitle" class="font-bold">嚴格模式 (按錯不前進)</div>
+            <div data-i18n="optStrictDesc" class="text-xs opacity-65">開啟時必須按下正確按鍵才會前進到下一鍵。</div>
           </div>
           <input type="checkbox" id="opt-strict" class="w-5 h-5 accent-sky-600 cursor-pointer">
         </label>
 
         <label class="flex items-center justify-between gap-4 cursor-pointer">
           <div>
-            <div class="font-bold">解鎖全部課程</div>
-            <div class="text-xs opacity-65">開啟後可直接標記全部 41 個按鍵為已解鎖狀態。</div>
+            <div data-i18n="optUnlockAllTitle" class="font-bold">解鎖全部課程</div>
+            <div data-i18n="optUnlockAllDesc" class="text-xs opacity-65">開啟後可直接標記全部 41 個按鍵為已解鎖狀態。</div>
           </div>
           <input type="checkbox" id="opt-unlock-all" class="w-5 h-5 accent-sky-600 cursor-pointer">
         </label>
@@ -702,40 +675,36 @@ body.projector-mode .word-zhuyin-sub {
         <div class="pt-4 border-t border-slate-400/20 flex flex-col gap-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-bold">個人慣用指法設定</div>
-              <div class="text-xs opacity-65">先以標準教科書為基準，再依個人習慣逐鍵微調；鍵盤分色、提示文字與浮動手形連線會同步更新。</div>
+              <div data-i18n="optFingerTitle" class="font-bold">個人慣用指法設定</div>
+              <div data-i18n="optFingerDesc" class="text-xs opacity-65">先以標準教科書為基準，再依個人習慣逐鍵微調；鍵盤分色與浮動手形連線會同步更新。</div>
             </div>
-            <button id="btn-preset-standard" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0">
+            <button id="btn-preset-standard" data-i18n="optFingerResetAll" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0">
               ↺ 一鍵恢復標準教科書指法
             </button>
           </div>
 
-          <!-- 區塊 A：常見順手 / 小手常見微調 -->
           <div class="flex flex-col gap-2">
-            <div class="text-xs font-bold opacity-75">常見順手 / 小手微調（逐鍵選擇）</div>
+            <div data-i18n="optFingerCommon" class="text-xs font-bold opacity-75">常見順手 / 小手微調（逐鍵選擇）</div>
             <div id="finger-prefs-common" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
           </div>
 
-          <!-- 區塊 B：大手慣用微調 -->
           <div class="flex flex-col gap-2">
-            <div class="text-xs font-bold opacity-75">大手慣用微調（逐鍵選擇）</div>
+            <div data-i18n="optFingerLarge" class="text-xs font-bold opacity-75">大手慣用微調（逐鍵選擇）</div>
             <div id="finger-prefs-large" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
           </div>
 
-          <!-- 區塊 C：點擊迷你鍵盤任意一鍵，自由指定 41 鍵手指 -->
           <div class="flex flex-col gap-2.5 pt-2 border-t border-slate-400/15">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-bold opacity-75">自由自訂任意鍵位（點擊下方迷你鍵盤任一鍵）</div>
-              <span id="mini-kb-custom-count" class="text-[11px] opacity-65">目前已自訂 0 鍵</span>
+              <div data-i18n="optFingerMiniTitle" class="text-xs font-bold opacity-75">自由自訂任意鍵位（點擊下方迷你鍵盤任一鍵）</div>
+              <span id="mini-kb-custom-count" class="text-[11px] opacity-65"></span>
             </div>
             <div class="rounded-xl p-3 border border-slate-400/20 overflow-x-auto" style="background:var(--bg-surface-alt);">
               <div id="mini-keyboard" class="flex flex-col gap-1 items-center min-w-[460px]"></div>
             </div>
-            <!-- 選中鍵位的手指指派面板 -->
             <div id="mini-kb-picker" class="rounded-xl p-3 border border-slate-400/25 flex flex-col gap-2 text-xs">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div id="mini-kb-selected-label" class="font-bold">請點擊上方迷你鍵盤中的任意一個按鍵</div>
-                <button id="btn-mini-reset-key" class="hidden px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:border-sky-500 text-[11px] font-bold transition">恢復此鍵標準</button>
+                <div id="mini-kb-selected-label" class="font-bold"></div>
+                <button id="btn-mini-reset-key" data-i18n="optFingerMiniResetKey" class="hidden px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:border-sky-500 text-[11px] font-bold transition">恢復此鍵標準</button>
               </div>
               <div id="mini-kb-finger-btns" class="hidden flex-wrap gap-1.5"></div>
             </div>
@@ -745,18 +714,18 @@ body.projector-mode .word-zhuyin-sub {
         <div class="pt-4 border-t border-slate-400/20 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <div>
-              <div class="font-bold text-rose-600">重置所有學習進度</div>
-              <div class="text-xs opacity-65">清除所有歷史紀錄、弱點統計與解鎖進度。</div>
+              <div data-i18n="optResetTitle" class="font-bold text-rose-600">重置所有學習進度</div>
+              <div data-i18n="optResetDesc" class="text-xs opacity-65">清除目前登入帳號的歷史紀錄、弱點統計與解鎖進度。</div>
             </div>
-            <button id="btn-reset-request" class="px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 font-bold text-sm border border-rose-500/30 transition">
+            <button id="btn-reset-request" data-i18n="optResetBtn" class="px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 font-bold text-sm border border-rose-500/30 transition">
               重置進度
             </button>
           </div>
           <div id="reset-confirm-box" class="hidden bg-rose-500/10 border border-rose-500/30 rounded-xl p-3 flex items-center justify-between gap-3">
-            <span class="text-xs font-bold text-rose-600">確定要清除所有學習紀錄與進度嗎？此操作無法復原。</span>
+            <span data-i18n="optResetConfirmText" class="text-xs font-bold text-rose-600">確定要清除目前帳號的所有學習紀錄與進度嗎？此操作無法復原。</span>
             <div class="flex items-center gap-2 shrink-0">
-              <button id="btn-reset-cancel" class="px-3 py-1 rounded-lg border border-slate-400/30 text-xs font-bold">取消</button>
-              <button id="btn-reset-confirm" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">確定清除</button>
+              <button id="btn-reset-cancel" data-i18n="optResetCancel" class="px-3 py-1 rounded-lg border border-slate-400/30 text-xs font-bold">取消</button>
+              <button id="btn-reset-confirm" data-i18n="optResetConfirmBtn" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">確定清除</button>
             </div>
           </div>
         </div>
@@ -770,34 +739,31 @@ body.projector-mode .word-zhuyin-sub {
     <div class="surface-card rounded-2xl max-w-lg w-full p-5 flex flex-col gap-4 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-2.5">
         <div>
-          <h3 class="font-bold text-base">使用者帳號切換與管理</h3>
-          <p class="text-[11px] opacity-65">每位使用者獨立儲存課程進度、弱點分析與個人慣用指法。</p>
+          <h3 data-i18n="accTitle" class="font-bold text-base">使用者帳號切換與管理</h3>
+          <p data-i18n="accSubtitle" class="text-[11px] opacity-65">每位使用者獨立儲存課程進度、弱點分析與個人慣用指法。</p>
         </div>
         <button id="btn-close-account" type="button" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/20 text-sm font-bold">✕</button>
       </div>
 
-      <!-- 新增帳號 -->
       <div class="flex items-center gap-2">
-        <input id="input-new-account" type="text" maxlength="20" placeholder="輸入新帳號名稱（例如：701-05 小明）"
+        <input id="input-new-account" data-i18n-placeholder="accPlaceholder" type="text" maxlength="20" placeholder="輸入新帳號名稱（例如：701-05 小明）"
                class="flex-1 text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500">
-        <button id="btn-create-account" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0">
+        <button id="btn-create-account" data-i18n="accCreateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0">
           ＋ 建立並登入
         </button>
       </div>
 
-      <!-- 現有帳號列表 -->
       <div class="flex flex-col gap-2">
-        <div class="text-xs font-bold opacity-70">選擇本機帳號（點選即切換）</div>
+        <div data-i18n="accListTitle" class="text-xs font-bold opacity-70">選擇本機帳號（點選即切換）</div>
         <div id="account-list" class="flex flex-col gap-2"></div>
       </div>
 
-      <!-- 匯出 / 匯入個人進度（換電腦也能帶走） -->
       <div class="pt-3 border-t border-slate-400/20 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span id="account-status-msg" class="text-emerald-600 font-medium"></span>
         <div class="flex items-center gap-2">
-          <button id="btn-export-profile" type="button" class="px-3 py-1.5 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition">⬇ 匯出目前帳號備份</button>
+          <button id="btn-export-profile" data-i18n="accExportBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition">⬇ 匯出目前帳號備份</button>
           <label class="px-3 py-1.5 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold cursor-pointer transition">
-            ⬆ 匯入備份檔
+            <span data-i18n="accImportBtn">⬆ 匯入備份檔</span>
             <input id="input-import-profile" type="file" accept=".json" class="hidden">
           </label>
         </div>
@@ -809,28 +775,23 @@ body.projector-mode .word-zhuyin-sub {
   <div id="import-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface-card rounded-2xl max-w-xl w-full p-5 flex flex-col gap-3">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-2.5">
-        <h3 class="font-bold text-base">匯入自訂詞頻表 / 貼上課文</h3>
+        <h3 data-i18n="impTitle" class="font-bold text-base">匯入自訂詞頻表 / 貼上課文</h3>
         <button id="btn-close-import" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/20 text-sm font-bold">✕</button>
       </div>
-      <div class="text-xs opacity-75 leading-relaxed">
-        支援多種格式（逗號、Tab 或空白分隔皆可）：<br>
-        ・<b>附底部翻譯（免詞頻）</b>：<code class="px-1 rounded bg-slate-400/15">apple,蘋果</code> 或 <code class="px-1 rounded bg-slate-400/15">圖書館,library</code><br>
-        ・<b>附詞頻與翻譯</b>：<code class="px-1 rounded bg-slate-400/15">apple,500,蘋果</code> 或 <code class="px-1 rounded bg-slate-400/15">圖書館,500,library</code><br>
-        ・<b>直接貼課文或單字表</b>：沒填詞頻時，系統會自動依出現次數計算權重（每詞一次即均等抽題），並自動嘗試補上內建雙語釋義。
-      </div>
-      <textarea id="custom-import-text" rows="5" placeholder="例如（英文）：&#10;apple,蘋果&#10;library,500,圖書館&#10;&#10;例如（中文）：&#10;圖書館,library&#10;自然科學,500,science" class="w-full text-xs p-3 rounded-xl border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono-zh"></textarea>
+      <div data-i18n-html="impHelpHtml" class="text-xs opacity-75 leading-relaxed"></div>
+      <textarea id="custom-import-text" data-i18n-placeholder="impPlaceholder" rows="5" class="w-full text-xs p-3 rounded-xl border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono-zh"></textarea>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <label class="text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-400/30 hover:border-sky-500 cursor-pointer transition">
-            📂 選擇 .txt / .csv
+            <span data-i18n="impChooseFile">📂 選擇 .txt / .csv</span>
             <input type="file" id="custom-import-file" accept=".txt,.csv,.tsv" class="hidden">
           </label>
           <span id="custom-import-status" class="text-xs text-emerald-600 font-medium"></span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-import-merge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white transition">加入詞庫</button>
-          <button id="btn-import-replace" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white transition">僅練此份</button>
-          <button id="btn-import-reset" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-400/30 hover:border-sky-500 transition">恢復內建</button>
+          <button id="btn-import-merge" data-i18n="impMergeBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white transition">加入詞庫</button>
+          <button id="btn-import-replace" data-i18n="impReplaceBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white transition">僅練此份</button>
+          <button id="btn-import-reset" data-i18n="impResetBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-400/30 hover:border-sky-500 transition">恢復內建</button>
         </div>
       </div>
     </div>
@@ -840,8 +801,8 @@ body.projector-mode .word-zhuyin-sub {
 /* === js/i18n.js === */
 /**
  * ============================================================
- * 多語系介面架構 (UI Language 與 Practice Keyboard 完全分離)
- * 預設：zh-TW（繁體中文介面），可獨立搭配任何練習鍵盤（注音 / 英文 QWERTY / 未來日韓鍵盤）
+ * 全站多語系架構 (UI Language 與 Practice Keyboard 完全分離)
+ * 完整覆蓋：頂部列、狀態膠囊、練習區、學習報告、設定頁、指法微調、帳號與匯入彈窗
  * ============================================================
  */
 
@@ -850,14 +811,14 @@ const UI_LANGUAGES = [
   { id: 'en', label: 'English' }
 ];
 
-const PRACTICE_KEYBOARDS = [
-  { id: 'zhuyin',    labelZh: '🇹🇼 注音打字 (大千)', labelEn: '🇹🇼 Zhuyin (Daqian)' },
-  { id: 'en_qwerty', labelZh: '🔤 英文打字 (QWERTY)', labelEn: '🔤 English (QWERTY)' }
-];
-
 const I18N = {
   'zh-TW': {
+    docTitle: '全方位打字練習 — 注音／英文 QWERTY 全螢幕版',
     appTitle: '全方位打字練習',
+    kbZhuyin: '🇹🇼 注音打字 (大千)',
+    kbEnQwerty: '🔤 英文打字 (QWERTY)',
+    kbZhuyinFull: '🇹🇼 注音打字 (大千鍵盤)',
+    kbEnQwertyFull: '🔤 英文打字 (QWERTY 鍵盤)',
     navLessons: '課程練習',
     navWords: '詞彙實戰',
     navReports: '學習報告',
@@ -868,7 +829,6 @@ const I18N = {
     accuracyLabel: '準確率',
     progressLabel: '進度',
     unlockedPrefix: '已解鎖',
-    unlockedSuffix: '鍵',
     fullscreenEnter: '⛶ 全螢幕',
     fullscreenExit: '✕ 退出全螢幕',
     pinIdle: '📌 釘選',
@@ -879,7 +839,7 @@ const I18N = {
     freqZipf: '依真實詞頻機率抽選 (預設)',
     freqUniform: '完全均等亂數',
     freqRare: '進階中低頻加強',
-    rangeAll: '完整 3,000 詞庫',
+    rangeAll: '完整詞庫',
     range500: '前 500 核心基礎詞',
     range1500: '前 1,500 常用詞',
     rangeTail: '第 1,001 名後進階詞',
@@ -892,8 +852,11 @@ const I18N = {
     toggleProjector: '大字體',
     newLineBtn: '換一行',
     soundVoice: '按鍵語音',
+    soundVoiceFull: '按鍵語音 (TTS)',
     soundPiano: '琴鍵音階',
+    soundPianoFull: '琴鍵音階 (每鍵不同音)',
     soundClick: '敲擊音',
+    soundClickFull: '清脆敲擊音',
     footerHintZh: '💡 直接偵測實體鍵位，建議切換至「英數輸入模式」以避免系統選字框干擾',
     footerHintEn: '💡 英文打字模式（中文介面）：直接依實體鍵位練習，建議關閉中文輸入法',
     nextKeyPrefix: '下一個按鍵：',
@@ -915,16 +878,127 @@ const I18N = {
     weakHud: '弱點特訓',
     reportsHud: '學習報告',
     optionsHud: '系統設定',
-    kbLabel: '練習鍵盤：',
-    uiLangLabel: '介面語言：',
+    poolCountPrefix: '目前詞庫：',
+    poolCountUnit: '詞',
+    bannerDismiss: '知道了',
+
+    // 主題名稱
+    theme_light: '☀ 柔和米白',
+    theme_sage: '🌿 護眼豆沙綠',
+    theme_sakura: '🌸 柔霧櫻粉',
+    theme_dark: '☾ 靜謐深藍',
+    theme_forest: '🌲 深夜松林',
+    theme_warmdark: '☕ 暖夜咖啡',
+    themeSubLight: '柔和淺色',
+    themeSubDark: '深色護眼',
+
+    // 詞庫名稱
+    zhDeck_tbcl_3000: '📚 國中常用高頻 3,000 詞 (TBCL Lv.1-5)',
+    zhDeck_tbcl_basic: '🌱 國小基礎核心詞 (TBCL Lv.1-3)',
+    zhDeck_tbcl_adv: '✍️ 作文進階修辭詞 (TBCL Lv.5-7)',
+    zhDeck_tw_idioms: '🏮 國中小必背四字成語 (打字背成語)',
+    zhDeck_tw_life: '🧋 台灣美食、景點與校園日常',
+    enDeck_tw_junior: '🎒 國中會考必背 (108課綱 Lv.1-2 / GEPT初級)',
+    enDeck_tw_gsat: '🎓 高中學測核心 (108課綱 Lv.3-4 / GEPT中級)',
+    enDeck_tw_adv: '🏆 進階 6000 單字 (108課綱 Lv.5-6 / 中高級)',
+    enDeck_exam_global: '💼 國際檢定高頻 (多益 / 托福 / 雅思核心)',
+    enDeck_daily_3000: '🗣️ 日常口語高頻 3,000 詞 (真實語料詞頻)',
+
+    // 學習報告頁
+    repTotalKeys: '累計總擊鍵數',
+    repAvgSpeed: '歷史平均速度',
+    repAvgAcc: '歷史平均準確率',
+    repWeakTitle: '最常按錯按鍵 (弱點分析)',
+    repWeakDesc: '自動記錄最常出錯的鍵位，可一鍵展開針對性特訓。',
+    repWeakBtn: '🎯 針對弱點按鍵特訓',
+    repWeakEmpty: '尚無按錯紀錄，開始練習後系統會自動分析弱點按鍵。',
+    repTimesUnit: '次',
+    repHistoryTitle: '最近練習紀錄',
+    repColTime: '時間',
+    repColMode: '模式 / 課程',
+    repColSpeed: '速度 (鍵/分)',
+    repColAcc: '準確率',
+    repColKeys: '擊鍵數',
+    repHistoryEmpty: '尚無練習紀錄',
+
+    // 設定頁
+    optTitle: '練習設定 (Options)',
+    optKbLabel: '練習鍵盤（Target Keyboard）',
+    optUiLangLabel: '介面語言（UI Language，可與鍵盤不同）',
+    optThemeTitle: '介面護眼配色',
+    optThemeDesc: '挑選長時間練習最舒服的色彩風格，將自動記在目前登入帳號中。',
+    optSoundTitle: '音效回饋 (對應按鍵發音)',
+    optSoundDesc: '可選擇朗讀對應語音、每鍵專屬琴鍵音階，或清脆敲擊音；按錯發出低沉提示音。',
+    optSoundTest: '🔊 測試',
+    optEnLegendsTitle: '顯示英文鍵位標示',
+    optEnLegendsDesc: '取消勾選可隱藏虛擬鍵盤上的英文字母，進行純注音盲打。',
+    optZhEnTitle: '中文詞彙顯示簡短英文釋義',
+    optZhEnDesc: '在注音詞彙實戰中，於中文詞卡下方顯示簡短英文意思（適合外籍學習者或中英對照）。',
+    optEnZhTitle: '英文單字顯示簡短中文釋義',
+    optEnZhDesc: '在英文詞彙實戰中，於單字下方顯示簡短繁體中文意思，邊練打字邊記單字。',
+    optHandsTitle: '顯示浮動手形與指法連線',
+    optHandsDesc: '雙手半透明輪廓停駐於正確基準鍵上，並以動態虛線箭頭引導伸展方向。',
+    optStrictTitle: '嚴格模式 (按錯不前進)',
+    optStrictDesc: '開啟時必須按下正確按鍵才會前進到下一鍵。',
+    optUnlockAllTitle: '解鎖全部課程',
+    optUnlockAllDesc: '開啟後可直接標記全部 41 個按鍵為已解鎖狀態。',
+    optFingerTitle: '個人慣用指法設定',
+    optFingerDesc: '先以標準教科書為基準，再依個人習慣逐鍵微調；鍵盤分色與浮動手形連線會同步更新。',
+    optFingerResetAll: '↺ 一鍵恢復標準教科書指法',
+    optFingerCommon: '常見順手 / 小手微調（逐鍵選擇）',
+    optFingerLarge: '大手慣用微調（逐鍵選擇）',
+    optFingerMiniTitle: '自由自訂任意鍵位（點擊下方迷你鍵盤任一鍵）',
+    optFingerMiniAllStd: '目前皆為標準教科書指法',
+    optFingerMiniCustomCnt: '目前已自訂 {n} 鍵',
+    optFingerMiniPrompt: '請點擊上方迷你鍵盤中的任意一個按鍵，即可指定手指',
+    optFingerMiniResetKey: '恢復此鍵標準',
+    optFingerStdTag: '（標準）',
+    optFingerCustomTag: '（已自訂）',
+    optFingerCurrent: '目前選取：',
+    optFingerAssign: '目前指法：',
+    optResetTitle: '重置所有學習進度',
+    optResetDesc: '清除目前登入帳號的歷史紀錄、弱點統計與解鎖進度。',
+    optResetBtn: '重置進度',
+    optResetConfirmText: '確定要清除目前帳號的所有學習紀錄與進度嗎？此操作無法復原。',
+    optResetCancel: '取消',
+    optResetConfirmBtn: '確定清除',
+
+    // 帳號管理彈窗
+    accTitle: '使用者帳號切換與管理',
+    accSubtitle: '每位使用者獨立儲存課程進度、弱點分析與個人慣用指法。',
+    accPlaceholder: '輸入新帳號名稱（例如：701-05 小明）',
+    accCreateBtn: '＋ 建立並登入',
+    accListTitle: '選擇本機帳號（點選即切換）',
+    accActiveBadge: '目前登入',
+    accRenameBtn: '改名',
+    accDeleteBtn: '刪除',
+    accDeleteConfirm: '確定刪除？',
+    accExportBtn: '⬇ 匯出目前帳號備份',
+    accImportBtn: '⬆ 匯入備份檔',
+
+    // 自訂詞庫彈窗
+    impTitle: '匯入自訂詞頻表 / 貼上課文',
+    impHelpHtml: '支援多種格式（逗號、Tab 或空白分隔皆可）：<br>・<b>附底部翻譯（免詞頻）</b>：<code class="px-1 rounded bg-slate-400/15">apple,蘋果</code> 或 <code class="px-1 rounded bg-slate-400/15">圖書館,library</code><br>・<b>附詞頻與翻譯</b>：<code class="px-1 rounded bg-slate-400/15">apple,500,蘋果</code> 或 <code class="px-1 rounded bg-slate-400/15">圖書館,500,library</code><br>・<b>直接貼課文或單字表</b>：沒填詞頻時自動依出現次數計算權重，並嘗試補上內建雙語釋義。',
+    impPlaceholder: '例如（英文）：\napple,蘋果\nlibrary,500,圖書館\n\n例如（中文）：\n圖書館,library\n自然科學,500,science',
+    impChooseFile: '📂 選擇 .txt / .csv',
+    impMergeBtn: '加入詞庫',
+    impReplaceBtn: '僅練此份',
+    impResetBtn: '恢復內建',
+
     fingers: {
       lp: '左手小指', lr: '左手無名指', lm: '左手中指', li: '左手食指',
       ri: '右手食指', rm: '右手中指', rr: '右手無名指', rp: '右手小指',
-      thumb: '大拇指', lthumb: '左手大拇指', rthumb: '右手大拇指'
+      thumb: '雙手大拇指', lthumb: '左手大拇指', rthumb: '右手大拇指'
     }
   },
+
   'en': {
+    docTitle: 'Typing Studio — Offline Zhuyin & English QWERTY Tutor',
     appTitle: 'Typing Studio',
+    kbZhuyin: '🇹🇼 Zhuyin (Daqian)',
+    kbEnQwerty: '🔤 English (QWERTY)',
+    kbZhuyinFull: '🇹🇼 Zhuyin (Daqian Keyboard)',
+    kbEnQwertyFull: '🔤 English (QWERTY Keyboard)',
     navLessons: 'Lessons',
     navWords: 'Words',
     navReports: 'Reports',
@@ -935,7 +1009,6 @@ const I18N = {
     accuracyLabel: 'Acc',
     progressLabel: 'Drill',
     unlockedPrefix: 'Unlocked',
-    unlockedSuffix: 'keys',
     fullscreenEnter: '⛶ Fullscreen',
     fullscreenExit: '✕ Exit Fullscreen',
     pinIdle: '📌 Pin',
@@ -943,10 +1016,10 @@ const I18N = {
     lessonLabel: 'Lesson:',
     weakBadge: 'Weak Keys Drill',
     freqModeLabel: 'Sampling:',
-    freqZipf: 'Real Frequency Weighted',
+    freqZipf: 'Real Frequency Weighted (Default)',
     freqUniform: 'Uniform Random',
     freqRare: 'Advanced / Lower Freq',
-    rangeAll: 'All 3,000 Words',
+    rangeAll: 'Full Deck',
     range500: 'Top 500 Core Words',
     range1500: 'Top 1,500 Common',
     rangeTail: 'Rank 1,001+ Advanced',
@@ -959,8 +1032,11 @@ const I18N = {
     toggleProjector: 'Large Font',
     newLineBtn: 'New Line',
     soundVoice: 'Voice TTS',
+    soundVoiceFull: 'Voice TTS',
     soundPiano: 'Piano Scale',
+    soundPianoFull: 'Piano Scale (Per-Key Pitch)',
     soundClick: 'Key Click',
+    soundClickFull: 'Crisp Key Click',
     footerHintZh: '💡 Reads physical keycodes directly — switch OS input to English to avoid IME popups',
     footerHintEn: '💡 English QWERTY Practice — switch OS input to English for smooth keystroke detection',
     nextKeyPrefix: 'Next key: ',
@@ -982,12 +1058,117 @@ const I18N = {
     weakHud: 'Weak Drill',
     reportsHud: 'Reports',
     optionsHud: 'Options',
-    kbLabel: 'Keyboard:',
-    uiLangLabel: 'UI Lang:',
+    poolCountPrefix: 'Active Deck: ',
+    poolCountUnit: 'words',
+    bannerDismiss: 'Got it',
+
+    // Theme names
+    theme_light: '☀ Warm Paper',
+    theme_sage: '🌿 Eye-Care Sage',
+    theme_sakura: '🌸 Soft Sakura',
+    theme_dark: '☾ Midnight Slate',
+    theme_forest: '🌲 Deep Forest',
+    theme_warmdark: '☕ Warm Espresso',
+    themeSubLight: 'Soft Light',
+    themeSubDark: 'Eye-Care Dark',
+
+    // Deck names
+    zhDeck_tbcl_3000: '📚 Core 3,000 Words (TBCL Lv.1-5)',
+    zhDeck_tbcl_basic: '🌱 Beginner Core (TBCL Lv.1-3)',
+    zhDeck_tbcl_adv: '✍️ Advanced Essay (TBCL Lv.5-7)',
+    zhDeck_tw_idioms: '🏮 4-Char Idioms (1,339)',
+    zhDeck_tw_life: '🧋 Taiwan Food, Travel & School',
+    enDeck_tw_junior: '🎒 Junior High Core (TW 108 Lv.1-2 / GEPT Elem.)',
+    enDeck_tw_gsat: '🎓 High School Core (TW 108 Lv.3-4 / GEPT Int.)',
+    enDeck_tw_adv: '🏆 Advanced 6,000 (TW 108 Lv.5-6)',
+    enDeck_exam_global: '💼 Global Exams (TOEIC / TOEFL / IELTS)',
+    enDeck_daily_3000: '🗣️ Daily Spoken 3,000 (Real Corpus Freq)',
+
+    // Reports
+    repTotalKeys: 'Total Keystrokes',
+    repAvgSpeed: 'Average Speed',
+    repAvgAcc: 'Average Accuracy',
+    repWeakTitle: 'Most Missed Keys (Weak Keys)',
+    repWeakDesc: 'Automatically tracks your most error-prone keys for targeted practice.',
+    repWeakBtn: '🎯 Practice Weak Keys',
+    repWeakEmpty: 'No missed keys yet. Start practicing to analyze weak keys.',
+    repTimesUnit: 'misses',
+    repHistoryTitle: 'Recent Practice History',
+    repColTime: 'Time',
+    repColMode: 'Mode / Lesson',
+    repColSpeed: 'Speed (KPM)',
+    repColAcc: 'Accuracy',
+    repColKeys: 'Keys',
+    repHistoryEmpty: 'No practice history yet',
+
+    // Options
+    optTitle: 'Preferences (Options)',
+    optKbLabel: 'Practice Keyboard (Target Layout)',
+    optUiLangLabel: 'UI Language (Independent of Keyboard)',
+    optThemeTitle: 'Eye-Comfort Color Theme',
+    optThemeDesc: 'Pick a comfortable palette for long sessions. Saved per user account.',
+    optSoundTitle: 'Audio Feedback',
+    optSoundDesc: 'Choose Voice TTS pronunciation, per-key Piano scale, or crisp Key Click.',
+    optSoundTest: '🔊 Test',
+    optEnLegendsTitle: 'Show English Key Legends',
+    optEnLegendsDesc: 'Uncheck to hide English letters on the Zhuyin keyboard for pure blind typing.',
+    optZhEnTitle: 'Show English Gloss under Chinese Words',
+    optZhEnDesc: 'Display concise English meanings under Chinese words in Words mode.',
+    optEnZhTitle: 'Show Chinese Gloss under English Words',
+    optEnZhDesc: 'Display concise Traditional Chinese meanings under English words in Words mode.',
+    optHandsTitle: 'Show Floating Hands & Finger Guides',
+    optHandsDesc: 'Translucent hands rest on home keys with animated arrows pointing to target keys.',
+    optStrictTitle: 'Strict Mode (Stop on Error)',
+    optStrictDesc: 'Require pressing the correct key before advancing.',
+    optUnlockAllTitle: 'Unlock All Lessons',
+    optUnlockAllDesc: 'Mark all 41 keys as unlocked immediately.',
+    optFingerTitle: 'Custom Finger Preferences',
+    optFingerDesc: 'Start with standard textbook fingering, then fine-tune individual keys. Colors & guides sync live.',
+    optFingerResetAll: '↺ Reset All to Standard Textbook',
+    optFingerCommon: 'Common / Small-Hand Tweaks (Per Key)',
+    optFingerLarge: 'Large-Hand Tweaks (Per Key)',
+    optFingerMiniTitle: 'Customize Any of the 41 Keys (Click a Key Below)',
+    optFingerMiniAllStd: 'All keys using standard textbook fingering',
+    optFingerMiniCustomCnt: '{n} custom key(s)',
+    optFingerMiniPrompt: 'Click any key on the mini keyboard above to assign its finger',
+    optFingerMiniResetKey: 'Reset This Key',
+    optFingerStdTag: ' (Standard)',
+    optFingerCustomTag: ' (Custom)',
+    optFingerCurrent: 'Selected: ',
+    optFingerAssign: 'Assigned: ',
+    optResetTitle: 'Reset Current Account Progress',
+    optResetDesc: 'Clear practice history, weak keys, and unlocked progress for the active user.',
+    optResetBtn: 'Reset Progress',
+    optResetConfirmText: 'Clear all progress for the current account? This cannot be undone.',
+    optResetCancel: 'Cancel',
+    optResetConfirmBtn: 'Confirm Reset',
+
+    // Account modal
+    accTitle: 'User Accounts & Switching',
+    accSubtitle: 'Each user has independent progress, weak keys, theme, and finger preferences.',
+    accPlaceholder: 'Enter new account name (e.g. Alex)',
+    accCreateBtn: '+ Create & Sign In',
+    accListTitle: 'Local Accounts (Click to Switch)',
+    accActiveBadge: 'Active',
+    accRenameBtn: 'Rename',
+    accDeleteBtn: 'Delete',
+    accDeleteConfirm: 'Confirm?',
+    accExportBtn: '⬇ Export Backup (.json)',
+    accImportBtn: '⬆ Import Backup',
+
+    // Import modal
+    impTitle: 'Import Custom Wordlist / Article',
+    impHelpHtml: 'Supports comma, tab, or space separated formats:<br>・<b>Word + Gloss (no freq)</b>: <code class="px-1 rounded bg-slate-400/15">apple,蘋果</code> or <code class="px-1 rounded bg-slate-400/15">圖書館,library</code><br>・<b>Word + Freq + Gloss</b>: <code class="px-1 rounded bg-slate-400/15">apple,500,蘋果</code> or <code class="px-1 rounded bg-slate-400/15">圖書館,500,library</code><br>・<b>Plain article or word list</b>: auto-counts occurrence frequency and fills built-in glosses when available.',
+    impPlaceholder: 'English example:\napple,蘋果\nlibrary,500,圖書館\n\nChinese example:\n圖書館,library\n自然科學,500,science',
+    impChooseFile: '📂 Choose .txt / .csv',
+    impMergeBtn: 'Merge into Deck',
+    impReplaceBtn: 'Practice Only This',
+    impResetBtn: 'Restore Built-in',
+
     fingers: {
       lp: 'Left Pinky', lr: 'Left Ring', lm: 'Left Middle', li: 'Left Index',
       ri: 'Right Index', rm: 'Right Middle', rr: 'Right Ring', rp: 'Right Pinky',
-      thumb: 'Thumb', lthumb: 'Left Thumb', rthumb: 'Right Thumb'
+      thumb: 'Both Thumbs', lthumb: 'Left Thumb', rthumb: 'Right Thumb'
     }
   }
 };
@@ -1002,6 +1183,22 @@ function getFingerNameLocalized(zone) {
   const lang = (typeof state !== 'undefined' && state.options && state.options.uiLang) || 'zh-TW';
   const dict = I18N[lang] || I18N['zh-TW'];
   return (dict.fingers && dict.fingers[zone]) || ZONE_LABELS[zone] || '';
+}
+
+function applyStaticI18nDOM() {
+  document.title = t('docTitle');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (key) el.textContent = t(key);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.dataset.i18nHtml;
+    if (key) el.innerHTML = t(key);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.dataset.i18nPlaceholder;
+    if (key) el.setAttribute('placeholder', t(key));
+  });
 }
 
 
@@ -21034,7 +21231,7 @@ function updateUI() {
       enDeckSel.value = state.options.enDeckId || 'tw_junior';
     }
     document.getElementById('word-pool-count').textContent =
-      `目前詞庫：${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} 詞`;
+      `${t('poolCountPrefix')}${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} ${t('poolCountUnit')}`;
   } else {
     hudBadge.textContent = state.tab === 'reports' ? t('reportsHud') : t('optionsHud');
   }
@@ -21119,7 +21316,7 @@ function renderReports() {
   const btnWeak = document.getElementById('btn-start-weak-drill');
 
   if (weakEntries.length === 0) {
-    chartEl.innerHTML = '<div class="text-sm opacity-55 py-4 text-center">尚無按錯紀錄，開始練習後系統會自動分析弱點按鍵。</div>';
+    chartEl.innerHTML = `<div class="text-sm opacity-55 py-4 text-center">${t('repWeakEmpty')}</div>`;
     btnWeak.disabled = true;
   } else {
     btnWeak.disabled = false;
@@ -21133,7 +21330,7 @@ function renderReports() {
           <div class="flex-1 bg-slate-400/20 rounded-full h-3.5 overflow-hidden">
             <div class="bg-rose-500 h-full rounded-full transition-all" style="width: ${pct}%"></div>
           </div>
-          <div class="w-16 text-right text-xs font-bold text-rose-500 tabular-nums">${count} 次</div>
+          <div class="w-20 text-right text-xs font-bold text-rose-500 tabular-nums">${count} ${t('repTimesUnit')}</div>
         </div>
       `;
     }).join('');
@@ -21141,7 +21338,7 @@ function renderReports() {
 
   const tbody = document.getElementById('session-history-body');
   if (saved.history.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center opacity-55">尚無練習紀錄</td></tr>';
+    tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center opacity-55">${t('repHistoryEmpty')}</td></tr>`;
   } else {
     tbody.innerHTML = saved.history.slice(0, 15).map(h => `
       <tr class="hover:bg-slate-400/10">
@@ -21329,17 +21526,20 @@ function buildThemeSwatchesUI() {
   const grid = document.getElementById('theme-swatches-grid');
   if (!grid) return;
 
-  grid.innerHTML = THEMES.map(t => `
-    <button type="button" data-theme-id="${t.id}"
+  grid.innerHTML = THEMES.map(th => {
+    const label = t(`theme_${th.id}`).replace(/^[^\s]+\s+/, '');
+    return `
+    <button type="button" data-theme-id="${th.id}"
             class="theme-swatch-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition cursor-pointer">
       <span class="w-7 h-7 rounded-lg border border-slate-400/30 flex items-center justify-center text-sm shrink-0 shadow-inner"
-            style="background:${t.bg}; color:${t.fg};">${t.icon}</span>
+            style="background:${th.bg}; color:${th.fg};">${th.icon}</span>
       <div class="min-w-0">
-        <div class="text-xs font-bold truncate">${t.name}</div>
-        <div class="text-[10px] opacity-65">${t.isDark ? '深色護眼' : '柔和淺色'}</div>
+        <div class="text-xs font-bold truncate">${label}</div>
+        <div class="text-[10px] opacity-65">${th.isDark ? t('themeSubDark') : t('themeSubLight')}</div>
       </div>
     </button>
-  `).join('');
+  `;
+  }).join('');
 
   grid.querySelectorAll('.theme-swatch-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
@@ -21387,7 +21587,7 @@ function toggleFullscreen() {
 function syncFullscreenButton() {
   const btn = document.getElementById('btn-fullscreen');
   if (!btn) return;
-  btn.textContent = document.fullscreenElement ? '✕ 退出全螢幕' : '⛶ 全螢幕';
+  btn.textContent = document.fullscreenElement ? t('fullscreenExit') : t('fullscreenEnter');
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
@@ -21513,8 +21713,8 @@ function syncFingerPrefsUI() {
   const countEl = document.getElementById('mini-kb-custom-count');
   if (countEl) {
     countEl.textContent = customCodes.length > 0
-      ? `目前已自訂 ${customCodes.length} 鍵`
-      : '目前皆為標準教科書指法';
+      ? t('optFingerMiniCustomCnt').replace('{n}', customCodes.length)
+      : t('optFingerMiniAllStd');
   }
 
   KEY_ROWS.flat().forEach(k => {
@@ -21551,7 +21751,7 @@ function renderMiniKeyPicker() {
 
   const code = state.selectedMiniKeyCode;
   if (!code || !CODE_TO_KEY[code]) {
-    labelEl.textContent = '請點擊上方迷你鍵盤中的任意一個按鍵，即可指定手指';
+    labelEl.textContent = t('optFingerMiniPrompt');
     btnsEl.classList.add('hidden');
     btnsEl.classList.remove('flex');
     resetBtn.classList.add('hidden');
@@ -21560,10 +21760,12 @@ function renderMiniKeyPicker() {
 
   const base = CODE_TO_KEY[code];
   const eff = getEffectiveKeyInfo(code, state.options.fingerOverrides);
-  const keyTitle = code === 'Space' ? '一聲 / 空白鍵 (SPACE)' : `${base.zh} (${base.en})`;
+  const keyTitle = code === 'Space'
+    ? (getActiveLayout() === 'en_qwerty' ? 'SPACE' : t('spaceLabelZhFull'))
+    : (getActiveLayout() === 'en_qwerty' ? base.en : `${base.zh} (${base.en})`);
   const isCustom = eff.zone !== base.zone;
 
-  labelEl.innerHTML = `目前選取：<span class="text-sky-600">${keyTitle}</span>　→　目前指法：<span>${eff.finger}</span>${isCustom ? ' <span class="text-amber-600">（已自訂）</span>' : ' <span class="opacity-60">（標準）</span>'}`;
+  labelEl.innerHTML = `${t('optFingerCurrent')}<span class="text-sky-600">${keyTitle}</span>　→　${t('optFingerAssign')}<span>${getFingerNameLocalized(eff.zone)}</span>${isCustom ? ` <span class="text-amber-600">${t('optFingerCustomTag')}</span>` : ` <span class="opacity-60">${t('optFingerStdTag')}</span>`}`;
   resetBtn.classList.toggle('hidden', !isCustom);
 
   const zones = code === 'Space'
@@ -21580,7 +21782,7 @@ function renderMiniKeyPicker() {
       ? 'px-2.5 py-1 rounded-lg font-bold text-white shadow-sm transition'
       : 'px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition';
     const style = active ? `background:${acc.stroke};` : '';
-    return `<button type="button" data-pick-zone="${z}" class="${cls}" style="${style}">${ZONE_LABELS[z]}${isStd ? ' (標準)' : ''}</button>`;
+    return `<button type="button" data-pick-zone="${z}" class="${cls}" style="${style}">${getFingerNameLocalized(z)}${isStd ? t('optFingerStdTag') : ''}</button>`;
   }).join('');
 
   btnsEl.querySelectorAll('button[data-pick-zone]').forEach(btn => {
@@ -21595,14 +21797,20 @@ function buildFingerPrefsUI() {
   const renderQuickGroup = (containerId, items) => {
     const el = document.getElementById(containerId);
     if (!el) return;
-    el.innerHTML = items.map(item => `
+    el.innerHTML = items.map(item => {
+      const base = CODE_TO_KEY[item.code];
+      const lbl = getActiveLayout() === 'en_qwerty'
+        ? (item.code === 'Space' ? 'SPACE' : base.en)
+        : item.label;
+      return `
       <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-400/20 text-xs">
-        <span class="font-bold font-mono-zh shrink-0">${item.label}</span>
+        <span class="font-bold font-mono-zh shrink-0">${lbl}</span>
         <select id="fp-${item.code}" data-code="${item.code}" class="finger-pref-select text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-          ${item.choices.map(c => `<option value="${c.zone}">${c.text}</option>`).join('')}
+          ${item.choices.map(c => `<option value="${c.zone}">${getFingerNameLocalized(c.zone)}${c.zone === base.zone ? t('optFingerStdTag') : ''}</option>`).join('')}
         </select>
       </label>
-    `).join('');
+    `;
+    }).join('');
 
     el.querySelectorAll('.finger-pref-select').forEach(sel => {
       sel.addEventListener('change', (e) => {
@@ -21673,32 +21881,28 @@ function populateLessonSelect() {
   select.value = String(state.currentLesson);
 }
 
+function populateDeckSelects() {
+  const zhDeckSel = document.getElementById('zh-deck-select');
+  if (zhDeckSel && typeof ZH_DECKS_META !== 'undefined') {
+    zhDeckSel.innerHTML = ZH_DECKS_META
+      .map(d => `<option value="${d.id}">${t('zhDeck_' + d.id)}</option>`)
+      .join('');
+    zhDeckSel.value = state.options.zhDeckId || 'tbcl_3000';
+  }
+  const enDeckSel = document.getElementById('en-deck-select');
+  if (enDeckSel && typeof EN_DECKS_META !== 'undefined') {
+    enDeckSel.innerHTML = EN_DECKS_META
+      .map(d => `<option value="${d.id}">${t('enDeck_' + d.id)}</option>`)
+      .join('');
+    enDeckSel.value = state.options.enDeckId || 'tw_junior';
+  }
+}
+
 function applyUiLanguage() {
   const lang = state.options.uiLang || 'zh-TW';
   document.documentElement.lang = lang;
 
-  const setTxt = (id, text) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
-  };
-
-  setTxt('app-brand-title', t('appTitle'));
-  setTxt('lbl-unlocked-prefix', t('unlockedPrefix'));
-  setTxt('lbl-toggle-en-legends', t('toggleEnLegends'));
-  setTxt('lbl-toggle-zh-en', t('toggleZhEn'));
-  setTxt('lbl-toggle-en-zh', t('toggleEnZh'));
-  setTxt('lbl-toggle-sound', t('toggleSound'));
-  setTxt('btn-new-line', t('newLineBtn'));
-
-  const navLabels = {
-    lessons: t('navLessons'),
-    words: t('navWords'),
-    reports: t('navReports'),
-    options: t('navOptions')
-  };
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    if (navLabels[btn.dataset.tab]) btn.textContent = navLabels[btn.dataset.tab];
-  });
+  applyStaticI18nDOM();
 
   const kbSel1 = document.getElementById('drawer-keyboard-select');
   const kbSel2 = document.getElementById('opt-keyboard-select');
@@ -21710,7 +21914,17 @@ function applyUiLanguage() {
   if (uiSel1) uiSel1.value = lang;
   if (uiSel2) uiSel2.value = lang;
 
+  const btnPin = document.getElementById('btn-pin-drawer');
+  if (btnPin) btnPin.textContent = state.drawerPinned ? t('pinActive') : t('pinIdle');
+
   populateLessonSelect();
+  populateDeckSelects();
+  buildThemeSwatchesUI();
+  buildFingerPrefsUI();
+  syncFingerPrefsUI();
+  syncAccountUI();
+  if (state.tab === 'reports') renderReports();
+  applyTheme();
   syncFullscreenButton();
   updateUI();
 }
@@ -21820,16 +22034,16 @@ function syncAccountUI() {
           <div class="min-w-0">
             <div class="font-bold text-sm flex items-center gap-1.5 truncate">
               <span>${escapeHtml(prof.name)}</span>
-              ${isActive ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-600 text-white">目前登入</span>' : ''}
+              ${isActive ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-600 text-white">${t('accActiveBadge')}</span>` : ''}
             </div>
             <div class="text-[11px] opacity-65">
-              已解鎖 ${unlockedCnt}/41 鍵 · 累計 ${(prof.data.totalKeystrokes || 0).toLocaleString()} 鍵${customFingerCnt > 0 ? ` · 自訂 ${customFingerCnt} 指法` : ''}
+              ${t('unlockedPrefix')} ${unlockedCnt}/41 · ${(prof.data.totalKeystrokes || 0).toLocaleString()} ${t('repColKeys')}${customFingerCnt > 0 ? ` · ${t('optFingerMiniCustomCnt').replace('{n}', customFingerCnt)}` : ''}
             </div>
           </div>
         </button>
         <div class="flex items-center gap-1.5 text-[11px] shrink-0">
-          <button type="button" data-rename-id="${prof.id}" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">改名</button>
-          ${canDelete ? `<button type="button" data-delete-id="${prof.id}" class="px-2 py-1 rounded-lg border border-rose-500/30 text-rose-600 hover:bg-rose-500/10 font-medium transition">刪除</button>` : ''}
+          <button type="button" data-rename-id="${prof.id}" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">${t('accRenameBtn')}</button>
+          ${canDelete ? `<button type="button" data-delete-id="${prof.id}" class="px-2 py-1 rounded-lg border border-rose-500/30 text-rose-600 hover:bg-rose-500/10 font-medium transition">${t('accDeleteBtn')}</button>` : ''}
         </div>
       </div>
     `;
@@ -22081,7 +22295,7 @@ function init() {
 
   btnPin.addEventListener('click', (e) => {
     state.drawerPinned = !state.drawerPinned;
-    btnPin.textContent = state.drawerPinned ? '📌 已釘選' : '📌 釘選';
+    btnPin.textContent = state.drawerPinned ? t('pinActive') : t('pinIdle');
     btnPin.classList.toggle('bg-sky-600', state.drawerPinned);
     btnPin.classList.toggle('text-white', state.drawerPinned);
     btnPin.classList.toggle('border-sky-600', state.drawerPinned);

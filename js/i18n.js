@@ -1413,8 +1413,10 @@ const I18N = {
 
 function t(key) {
   const lang = (typeof state !== 'undefined' && state.options && state.options.uiLang) || 'zh-TW';
-  const dict = I18N[lang] || I18N['zh-TW'];
-  return dict[key] !== undefined ? dict[key] : (I18N['zh-TW'][key] || key);
+  const dict = I18N[lang] || I18N['en'] || I18N['zh-TW'];
+  if (dict[key] !== undefined) return dict[key];
+  if (I18N['en'] && I18N['en'][key] !== undefined) return I18N['en'][key];
+  return I18N['zh-TW'][key] || key;
 }
 
 function getFingerNameLocalized(zone) {

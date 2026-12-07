@@ -289,7 +289,12 @@ const LESSONS_BY_LAYOUT = {
 };
 
 function isLatinLayout(layoutId) {
-  return layoutId === 'en_qwerty' || layoutId === 'ja_romaji' || layoutId === 'es_qwerty';
+  if (layoutId === 'en_qwerty' || layoutId === 'ja_romaji' || layoutId === 'es_qwerty') return true;
+  if (typeof getGlobalPackByLayout === 'function') {
+    const pack = getGlobalPackByLayout(layoutId);
+    if (pack) return !pack.nonLatinKeycaps;
+  }
+  return false;
 }
 
 function getLessonsForLayout(layoutId) {
@@ -315,6 +320,13 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   if (layoutId === 'ko_2set' && typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[code]) {
     return KO_CODE_TO_JAMO[code];
   }
+  if (typeof getGlobalPackByLayout === 'function') {
+    const pack = getGlobalPackByLayout(layoutId);
+    if (pack) {
+      if (pack.keyOverrides && pack.keyOverrides[code]) return pack.keyOverrides[code];
+      return k.en;
+    }
+  }
   return isLatinLayout(layoutId) || layoutId === 'ko_2set' ? k.en : k.zh;
 }
 
@@ -324,6 +336,7 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
   container.innerHTML = '';
 
   const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', 'pl-14 sm:pl-16', 'justify-center'];
+  const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
   const isLatin = isLatinLayout(layoutId);
   const isJa = layoutId === 'ja_romaji';
   const isKo = layoutId === 'ko_2set';
@@ -339,7 +352,18 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
 
       if (k.wide) {
         keyEl.className = 'key-cap key-space relative rounded-xl border flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide select-none';
-        keyEl.innerHTML = `<span>${(isLatin || isKo) ? 'SPACE' : k.label}</span>`;
+        keyEl.innerHTML = `<span>${(isLatin || isKo || pack) ? 'SPACE' : k.label}</span>`;
+      } else if (pack && pack.nonLatinKeycaps) {
+        keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
+        const nativeCh = pack.keyOverrides && pack.keyOverrides[k.code];
+        if (nativeCh) {
+          keyEl.innerHTML = `
+            <span class="key-zh text-lg sm:text-xl font-bold leading-none">${nativeCh}</span>
+            <span class="key-en text-[10px] sm:text-xs font-mono opacity-65 mt-0.5 leading-none">${k.en}</span>
+          `;
+        } else {
+          keyEl.innerHTML = `<span class="key-zh text-base sm:text-xl font-mono font-bold leading-none">${k.en}</span>`;
+        }
       } else if (isKo) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
         const jamo = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[k.code]) || null;
@@ -353,7 +377,11 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
         }
       } else if (isLatin) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
-        const labelChar = (layoutId === 'es_qwerty' && k.code === 'Semicolon') ? 'Ñ' : k.en;
+        const labelChar = (pack && pack.keyOverrides && pack.keyOverrides[k.code])
+          ? pack.keyOverrides[k.code]
+          : (layoutId === 'es_qwerty' && k.code === 'Semicolon')
+            ? 'Ñ'
+            : k.en;
         const subHint = isJa && k.code === 'Minus'
           ? '<span class="text-[10px] sm:text-xs font-bold opacity-65 mt-0.5 leading-none">ー</span>'
           : '';

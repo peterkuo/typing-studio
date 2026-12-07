@@ -31,6 +31,24 @@ out = out.replace(
   `<script>\n${combinedJs}\n</script>`
 );
 
+// 在單檔開頭嵌入著作權與第三方語料授權聲明（確保 Ctrl+S 離線散佈時符合 LGPL-2.1 / CC BY-SA 4.0 / MIT 標示義務）
+const licenseBanner = `<!--
+  Typing Studio — Offline Standalone Edition
+  Source Code: Copyright (c) 2026 peterkuo, licensed under MIT License.
+  Project & Full Source: https://github.com/peterkuo/typing-studio
+
+  Bundled Third-Party Corpora & Libraries (governed by their original licenses):
+  - Tailwind CSS: MIT License (Tailwind Labs, Inc.)
+  - libchewing-data (tsi.csv): Copyright (c) 2025 libchewing Core Team, LGPL-2.1-or-later
+  - CC-CEDICT (via ivankra/tocfl): CC BY-SA 4.0
+  - FrequencyWords (OpenSubtitles 2018): CC BY-SA 4.0
+  - NAER TBCL (國家教育研究院 臺灣華語文能力基準) & Taiwan 108 6K Reference Vocabulary
+  - ECDICT: MIT License (skywind3000) | OpenCC: Apache-2.0 (BYVoid)
+  See THIRD_PARTY_LICENSES.md in the repository for complete notices.
+-->\n`;
+
+out = out.replace('<!DOCTYPE html>', `<!DOCTYPE html>\n${licenseBanner}`);
+
 fs.writeFileSync(path.join(root, 'index.html'), out, 'utf8');
 
 // 驗證零外部連線依賴

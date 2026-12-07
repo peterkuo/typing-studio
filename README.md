@@ -93,6 +93,13 @@ node build.js
 
 ---
 
+## 📄 授權條款（程式碼與詞庫分離）
+
+- **本專案原創程式碼**（`src/`、`css/style.css`、`js/app.js`、`js/keyboard.js`、`js/i18n.js`、`build.js`）：採用 **[MIT License](LICENSE)**，歡迎免費使用、修改與分享。
+- **內建詞庫與語料資料**（`js/corpus.js`、`js/corpus_en.js` 及打包後的 `index.html` 中之詞庫段落）：沿用各上游開源與政府公開教育資料之原始授權（包含 **LGPL-2.1-or-later**、**CC BY-SA 4.0**、**MIT**、**Apache-2.0** 等），完整出處與授權聲明請見 **[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)**。
+
+---
+
 ## 🌍 English Summary
 
 **Typing Studio — Your #1 First Step into Touch Typing.**  

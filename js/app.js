@@ -320,7 +320,8 @@ const defaultSavedData = {
     theme: 'light', // 'light' | 'sage' | 'sakura' | 'dark' | 'forest' | 'warmdark' | 'hc_dark' | 'hc_light' | 'amber_dark' | 'colorblind' | 'custom'
     customTheme: { bg: '#0f172a', card: '#162033', fg: '#ffea00', accent: '#facc15' },
     fingerOverrides: {} // { KeyC: 'li', Digit6: 'li', ... }
-  }
+  },
+  customDecksByLayout: {} // { [layout]: { mode: 'replace'|'merge', rawText: string } }
 };
 
 function normalizeUserData(parsed) {
@@ -338,6 +339,17 @@ function normalizeUserData(parsed) {
       es_qwerty: 1,
       ...(parsed.unlockedLessonByLayout || {})
     },
+    customDecksByLayout: (() => {
+      const out = {};
+      if (parsed.customDecksByLayout && typeof parsed.customDecksByLayout === 'object') {
+        for (const [k, v] of Object.entries(parsed.customDecksByLayout)) {
+          if (v && typeof v.rawText === 'string' && v.rawText.trim()) {
+            out[k] = { mode: v.mode === 'merge' ? 'merge' : 'replace', rawText: v.rawText };
+          }
+        }
+      }
+      return out;
+    })(),
     gamificationData: {
       xp: Number(gRaw.xp) || 0,
       bestCombo: Number(gRaw.bestCombo) || 0,
@@ -3674,18 +3686,17 @@ function switchKeyboardLayout(layoutId) {
   });
 }
 
-function applyCustomImport(mode) {
-  const text = document.getElementById('custom-import-text').value.trim();
-  const statusEl = document.getElementById('custom-import-status');
-  const layout = getActiveLayout();
+function applyCustomImportForLayout(layout, mode, rawText, { persist = true, updateStatus = true } = {}) {
+  const text = String(rawText || '').trim();
+  const statusEl = updateStatus ? document.getElementById('custom-import-status') : null;
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
   const isEn = layout === 'en_qwerty';
   const isJa = layout === 'ja_romaji';
   const isKo = layout === 'ko_2set';
   const isEs = layout === 'es_qwerty';
   if (!text) {
-    statusEl.textContent = t('impMsgEmpty');
-    return;
+    if (statusEl) statusEl.textContent = t('impMsgEmpty');
+    return false;
   }
 
   const imported = gPack
@@ -3700,8 +3711,8 @@ function applyCustomImport(mode) {
             ? parseCustomEsText(text)
             : buildWordPoolFromRaw(text, true);
   if (imported.length === 0) {
-    statusEl.textContent = t('impMsgNoValid');
-    return;
+    if (statusEl) statusEl.textContent = t('impMsgNoValid');
+    return false;
   }
 
   if (mode === 'replace') {
@@ -3711,7 +3722,7 @@ function applyCustomImport(mode) {
     else if (isKo) activeKoWordPool = imported;
     else if (isEs) activeEsWordPool = imported;
     else activeWordPool = imported;
-    statusEl.textContent = t('impMsgReplaced').replace('{n}', imported.length.toLocaleString());
+    if (statusEl) statusEl.textContent = t('impMsgReplaced').replace('{n}', imported.length.toLocaleString());
   } else {
     const targetPool = gPack ? (globalWordPools[layout] || (globalWordPools[layout] = [])) : isEn ? activeEnWordPool : isJa ? activeJaWordPool : isKo ? activeKoWordPool : isEs ? activeEsWordPool : activeWordPool;
     const seen = new Set(targetPool.map(w => w.word));
@@ -3729,11 +3740,47 @@ function applyCustomImport(mode) {
         added++;
       }
     }
-    statusEl.textContent = t('impMsgMerged')
-      .replace('{added}', added.toLocaleString())
-      .replace('{total}', targetPool.length.toLocaleString());
+    if (statusEl) {
+      statusEl.textContent = t('impMsgMerged')
+        .replace('{added}', added.toLocaleString())
+        .replace('{total}', targetPool.length.toLocaleString());
+    }
   }
 
+  // 自動記在目前帳號的 localStorage（各鍵盤獨立保存；作業模式臨時詞表不覆蓋個人自訂詞庫）
+  if (persist && !state.activeHomework) {
+    if (!saved.customDecksByLayout || typeof saved.customDecksByLayout !== 'object') {
+      saved.customDecksByLayout = {};
+    }
+    const prev = saved.customDecksByLayout[layout];
+    if (mode === 'merge' && prev && prev.mode === 'merge' && prev.rawText) {
+      saved.customDecksByLayout[layout] = { mode: 'merge', rawText: `${prev.rawText}\n${text}` };
+    } else {
+      saved.customDecksByLayout[layout] = { mode, rawText: text };
+    }
+    persistData();
+  }
+  return true;
+}
+
+function restoreSavedCustomDeckForLayout(layout) {
+  if (!saved || !saved.customDecksByLayout) return;
+  const entry = saved.customDecksByLayout[layout];
+  if (!entry || !entry.rawText) return;
+  applyCustomImportForLayout(layout, entry.mode || 'replace', entry.rawText, { persist: false, updateStatus: false });
+}
+
+function restoreAllSavedCustomDecks() {
+  if (!saved || !saved.customDecksByLayout) return;
+  for (const layout of Object.keys(saved.customDecksByLayout)) {
+    restoreSavedCustomDeckForLayout(layout);
+  }
+}
+
+function applyCustomImport(mode) {
+  const text = document.getElementById('custom-import-text').value.trim();
+  const layout = getActiveLayout();
+  if (!applyCustomImportForLayout(layout, mode, text, { persist: true, updateStatus: true })) return;
   state.recentWords = [];
   state.currentDrill = 1;
   document.getElementById('custom-import-text').blur();
@@ -3877,8 +3924,9 @@ function switchProfile(profileId) {
     selectKoDeck(state.options.koDeckId || 'ko_basic');
   }
   if (typeof selectEsDeck === 'function') {
-    selectEsDeck(state.options.esDeckId || 'es_basic');
+    selectEsDeck(state.options.esDeckId || 'es_daily_3000');
   }
+  restoreAllSavedCustomDecks();
   buildKeyboardDOM(layout);
   syncOptionsUI();
   applyTheme();
@@ -3979,8 +4027,9 @@ function init() {
     selectKoDeck(state.options.koDeckId || 'ko_basic');
   }
   if (typeof selectEsDeck === 'function') {
-    selectEsDeck(state.options.esDeckId || 'es_basic');
+    selectEsDeck(state.options.esDeckId || 'es_daily_3000');
   }
+  restoreAllSavedCustomDecks();
   buildKeyboardDOM(getActiveLayout());
   buildThemeSwatchesUI();
   buildFingerPrefsUI();
@@ -4310,6 +4359,10 @@ function init() {
     } else {
       activeWordPool = [...defaultWordPool];
       count = defaultWordPool.length;
+    }
+    if (saved.customDecksByLayout && saved.customDecksByLayout[layout]) {
+      delete saved.customDecksByLayout[layout];
+      persistData();
     }
     document.getElementById('custom-import-status').textContent = t('impMsgRestored').replace('{n}', count.toLocaleString());
     state.recentWords = [];

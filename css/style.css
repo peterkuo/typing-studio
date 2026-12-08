@@ -541,16 +541,16 @@ body.is-fullscreen #finger-instruction {
   font-size: 1.125rem;
 }
 body.is-fullscreen .key-cap {
-  width: clamp(54px, 6.7vw, 96px);
-  height: clamp(54px, 9.6vh, 92px);
+  width: var(--fs-key-w, clamp(58px, 7.2vw, 128px));
+  height: var(--fs-key-h, clamp(58px, 10.5vh, 118px));
 }
 body.is-fullscreen .key-cap.key-space {
-  width: clamp(290px, 38vw, 550px);
-  height: clamp(46px, 8.2vh, 78px);
+  width: var(--fs-space-w, clamp(320px, 41vw, 720px));
+  height: var(--fs-space-h, clamp(48px, 8.6vh, 98px));
 }
 body.is-fullscreen .key-zh {
-  font-size: clamp(1.35rem, 2.4vh, 2.1rem) !important;
+  font-size: var(--fs-key-zh, clamp(1.5rem, 2.8vh, 2.6rem)) !important;
 }
 body.is-fullscreen .key-en {
-  font-size: clamp(0.8rem, 1.35vh, 1.05rem) !important;
+  font-size: var(--fs-key-en, clamp(0.85rem, 1.5vh, 1.25rem)) !important;
 }

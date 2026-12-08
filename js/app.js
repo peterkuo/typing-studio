@@ -1296,14 +1296,44 @@ function fitPromptToSingleLine() {
 
   const contentW = targetEl.scrollWidth;
   const contentH = targetEl.scrollHeight;
+  const isFs = document.body.classList.contains('is-fullscreen');
 
-  const scaleX = (maxW > 0 && contentW > maxW) ? (maxW / contentW) : 1;
-  const scaleY = (maxH > 0 && contentH > maxH) ? (maxH / contentH) : 1;
-  const scale = Math.max(0.48, Math.min(scaleX, scaleY));
+  let scale = 1;
+  if (contentW > 0 && contentH > 0 && maxW > 0 && maxH > 0) {
+    const ratioX = maxW / contentW;
+    const ratioY = maxH / contentH;
+    const maxAllowed = isFs ? 1.85 : 1;
+    scale = Math.max(0.48, Math.min(maxAllowed, ratioX, ratioY));
+  }
 
-  if (scale < 0.999) {
+  if (Math.abs(scale - 1) > 0.005) {
     targetEl.style.transform = `scale(${scale.toFixed(3)})`;
   }
+}
+
+function fitKeyboardToStage() {
+  const rootStyle = document.documentElement.style;
+  if (!document.body.classList.contains('is-fullscreen')) {
+    ['--fs-key-w', '--fs-key-h', '--fs-space-w', '--fs-space-h', '--fs-key-zh', '--fs-key-en']
+      .forEach(v => rootStyle.removeProperty(v));
+    return;
+  }
+  const wrap = document.getElementById('keyboard-hands-wrapper');
+  const card = wrap && wrap.parentElement;
+  if (!card) return;
+  const availW = Math.max(320, card.clientWidth - 40);
+  const availH = Math.max(220, card.clientHeight - 44);
+  // 4 排字元鍵（最多 11 鍵＋錯位約 12.1 倍鍵寬）＋空白鍵＋下方浮動手形空間（約 5.55 倍鍵高）
+  const maxByW = availW / 12.15;
+  const maxByH = availH / 5.55;
+  const keyH = Math.max(52, Math.min(148, Math.floor(Math.min(maxByH, maxByW * 0.96))));
+  const keyW = Math.max(52, Math.min(156, Math.floor(Math.min(maxByW, keyH * 1.08))));
+  rootStyle.setProperty('--fs-key-w', `${keyW}px`);
+  rootStyle.setProperty('--fs-key-h', `${keyH}px`);
+  rootStyle.setProperty('--fs-space-w', `${Math.round(keyW * 5.7)}px`);
+  rootStyle.setProperty('--fs-space-h', `${Math.round(keyH * 0.84)}px`);
+  rootStyle.setProperty('--fs-key-zh', `${Math.max(20, Math.round(keyH * 0.36))}px`);
+  rootStyle.setProperty('--fs-key-en', `${Math.max(12, Math.round(keyH * 0.18))}px`);
 }
 
 // ==================== 5. 畫面渲染 ====================
@@ -2725,6 +2755,7 @@ function setDrawerOpen(open) {
   }
   syncRow1QuickActions();
   requestAnimationFrame(() => {
+    if (typeof fitKeyboardToStage === 'function') fitKeyboardToStage();
     if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
     if (typeof fitPromptToSingleLine === 'function') fitPromptToSingleLine();
     if (typeof updateKeyboardVisuals === 'function') updateKeyboardVisuals();
@@ -2921,12 +2952,14 @@ function syncFullscreenButton() {
   setDrawerOpen(!isFs);
   syncRow1QuickActions();
   const relayout = () => {
+    fitKeyboardToStage();
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
     updateUI();
   };
   requestAnimationFrame(relayout);
   setTimeout(relayout, 120);
+  setTimeout(relayout, 320);
 }
 
 function switchTab(tabName) {
@@ -4433,6 +4466,7 @@ function init() {
 
   // 視窗縮放時重新對齊浮動雙手與單行縮放
   window.addEventListener('resize', () => {
+    fitKeyboardToStage();
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
     updateUI();

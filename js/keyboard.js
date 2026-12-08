@@ -400,6 +400,23 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
       rowEl.appendChild(keyEl);
     });
 
+    // 數字排（Row 0）最右側附加 ⌫ Backspace 鍵（回到上一個詞，滑鼠亦可點擊）
+    if (rIdx === 0) {
+      const bsEl = document.createElement('div');
+      bsEl.id = 'key-Backspace';
+      bsEl.dataset.code = 'Backspace';
+      bsEl.title = 'Backspace — ⌫';
+      bsEl.className = 'key-cap key-backspace-nav hidden relative rounded-xl border flex flex-col items-center justify-center select-none cursor-pointer';
+      bsEl.innerHTML = `
+        <span class="text-sm sm:text-base font-bold leading-none">⌫</span>
+        <span class="text-[9px] sm:text-[10px] font-bold opacity-75 leading-none mt-0.5">BACK</span>
+      `;
+      bsEl.addEventListener('click', () => {
+        if (typeof triggerBackspacePrevWord === 'function') triggerBackspacePrevWord();
+      });
+      rowEl.appendChild(bsEl);
+    }
+
     // 基準排（Row 2）最右側附加 ENTER 🔊 語音發音鍵（僅在語音模式顯示，不影響 41 鍵座標）
     if (rIdx === 2) {
       const enterEl = document.createElement('div');

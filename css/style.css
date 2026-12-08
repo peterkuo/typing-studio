@@ -410,6 +410,18 @@ body.is-fullscreen .key-cap.key-enter-voice {
   height: var(--fs-key-h, 80px);
 }
 
+/* 回到上一個詞：數字排右側 Backspace ⌫ 鍵（詞彙實戰顯示） */
+.key-cap.key-backspace-nav {
+  width: clamp(54px, 6.6vw, 84px);
+  background-color: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.42);
+  color: var(--text-main);
+}
+body.is-fullscreen .key-cap.key-backspace-nav {
+  width: calc(var(--fs-key-w, 80px) * 1.25);
+  height: var(--fs-key-h, 80px);
+}
+
 .key-cap.active-target {
   background-color: #facc15 !important;
   color: #0f172a !important;

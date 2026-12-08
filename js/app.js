@@ -2504,18 +2504,68 @@ function isVoiceModeActive() {
 
 function syncVoiceReplayKeysUI() {
   const show = isVoiceModeActive();
+  const showBs = (state.tab === 'words');
   const enterEl = document.getElementById('key-Enter');
+  const bsEl = document.getElementById('key-Backspace');
   const spaceIcon = document.getElementById('key-space-voice-icon');
-  const prevHidden = enterEl ? enterEl.classList.contains('hidden') : true;
+  const prevEnterHidden = enterEl ? enterEl.classList.contains('hidden') : true;
+  const prevBsHidden = bsEl ? bsEl.classList.contains('hidden') : true;
   if (enterEl) enterEl.classList.toggle('hidden', !show);
+  if (bsEl) bsEl.classList.toggle('hidden', !showBs);
   if (spaceIcon) spaceIcon.classList.toggle('hidden', !show);
-  // 僅當 Enter 鍵顯隱狀態切換時重算浮動雙手，確保十指精準對齊基準鍵
-  if (enterEl && prevHidden !== !show) {
+  // 僅當右側功能鍵顯隱狀態切換時重算浮動雙手，確保十指精準對齊基準鍵
+  if ((enterEl && prevEnterHidden !== !show) || (bsEl && prevBsHidden !== !showBs)) {
     requestAnimationFrame(() => {
       if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
       if (typeof updateKeyboardVisuals === 'function') updateKeyboardVisuals();
     });
   }
+}
+
+function triggerBackspacePrevWord() {
+  if (state.tab !== 'words' && state.tab !== 'lessons') return false;
+  if (!state.flatTargets || state.flatTargets.length === 0 || state.cursor <= 0) return false;
+
+  let newCursor = state.cursor;
+  if (state.tab === 'words' && !state.articleData) {
+    const curTarget = state.flatTargets[state.cursor];
+    const curWordIdx = curTarget ? curTarget.wordIdx : (state.wordItems.length - 1);
+    const findWordStart = (wIdx) => state.flatTargets.findIndex(t => t.wordIdx === wIdx && !t.isWordSpace);
+    const curStart = findWordStart(curWordIdx);
+
+    if (curTarget && !curTarget.isWordSpace && curStart >= 0 && state.cursor > curStart) {
+      // 正在詞中 → 回到目前詞開頭重打
+      newCursor = curStart;
+    } else if (curTarget && curTarget.isWordSpace && curStart >= 0) {
+      // 剛打完詞停在空白 → 回到剛打完那一個詞的開頭
+      newCursor = curStart;
+    } else if (curWordIdx > 0) {
+      // 已在目前詞的第 1 鍵 → 回到上一個詞的開頭
+      const prevStart = findWordStart(curWordIdx - 1);
+      if (prevStart >= 0) newCursor = prevStart;
+    } else {
+      newCursor = 0;
+    }
+  } else if (state.articleData) {
+    // Lv.4 文章：退回上一個字／詞的開頭
+    let c = state.cursor - 1;
+    while (c > 0 && state.flatTargets[c].code === 'Space') c--;
+    while (c > 0 && state.flatTargets[c - 1].code !== 'Space' && state.flatTargets[c - 1].tokenIdx === state.flatTargets[c].tokenIdx) c--;
+    newCursor = Math.max(0, c);
+  } else {
+    // 課程練習：退回前一鍵
+    newCursor = Math.max(0, state.cursor - 1);
+  }
+
+  state.cursor = newCursor;
+  const bsEl = document.getElementById('key-Backspace');
+  if (bsEl) {
+    bsEl.classList.add('pressed-ok');
+    setTimeout(() => bsEl.classList.remove('pressed-ok'), 150);
+  }
+  renderPrompt();
+  updateUI();
+  return true;
 }
 
 function speakWordForLayout(text, layout) {
@@ -2639,6 +2689,14 @@ function handleKeyDown(e) {
     activeEl.blur();
   }
   if (activeTag === 'SELECT') activeEl.blur();
+
+  // Backspace：詞彙實戰回到上一個詞（或重打目前詞）
+  if (e.code === 'Backspace') {
+    if (triggerBackspacePrevWord()) {
+      e.preventDefault();
+      return;
+    }
+  }
 
   // 語音模式發音捷徑鍵：Enter（全 15 國）與 Space（非注音詞中／注音進新詞首鍵前重聽前詞）
   if ((e.code === 'Enter' || e.code === 'Space') && isVoiceModeActive()) {

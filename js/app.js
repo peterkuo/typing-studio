@@ -4800,14 +4800,14 @@ function syncShareCardStudioUI() {
   document.querySelectorAll('.share-style-btn').forEach(btn => {
     const active = btn.dataset.cardStyle === _shareCardState.style;
     btn.className = active
-      ? 'share-style-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition'
-      : 'share-style-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition';
+      ? 'share-style-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition cursor-pointer'
+      : 'share-style-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer';
   });
   document.querySelectorAll('.share-ratio-btn').forEach(btn => {
     const active = btn.dataset.cardRatio === _shareCardState.ratio;
     btn.className = active
-      ? 'share-ratio-btn px-3 py-1.5 rounded-lg font-bold bg-emerald-600 text-white transition'
-      : 'share-ratio-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition';
+      ? 'share-ratio-btn px-3 py-1.5 rounded-lg font-bold bg-emerald-600 text-white transition cursor-pointer'
+      : 'share-ratio-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer';
   });
   redrawShareCardPreview();
 }
@@ -4909,8 +4909,8 @@ function initTeacherAndShareStudio() {
     document.querySelectorAll('.hw-tab-btn').forEach(btn => {
       const active = btn.dataset.hwTab === tabName;
       btn.className = active
-        ? 'hw-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition'
-        : 'hw-tab-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-75 hover:opacity-100 transition';
+        ? 'hw-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition cursor-pointer'
+        : 'hw-tab-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer';
     });
   };
 
@@ -5370,8 +5370,8 @@ function initTeacherAndShareStudio() {
     document.querySelectorAll('.about-tab-btn').forEach(btn => {
       const active = btn.dataset.aboutTab === tab;
       btn.className = active
-        ? 'about-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition'
-        : 'about-tab-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-75 hover:opacity-100 transition';
+        ? 'about-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition cursor-pointer'
+        : 'about-tab-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer';
     });
     aboutModal.classList.remove('hidden');
   };

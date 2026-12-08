@@ -535,7 +535,7 @@
             <div data-i18n="optGlossTitle" class="font-bold">詞彙釋義語言（15×15 跨語對照）</div>
             <div data-i18n="optGlossDesc" class="text-xs opacity-65">自動模式：鍵盤與介面同語言時預設關閉、不同語言時自動顯示介面語言；亦可手動指定任意語言或關閉。</div>
           </div>
-          <select id="opt-gloss-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer shrink-0"></select>
+          <select id="opt-gloss-select" class="text-xs sm:text-sm font-bold rounded-xl px-3 py-1.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer shrink-0"></select>
         </div>
 
         <label class="flex items-center justify-between gap-4 cursor-pointer">
@@ -615,7 +615,7 @@
             <div data-i18n="optReplayGuideTitle" class="font-bold">重看 15 秒 F / J 盲打新手引導</div>
             <div data-i18n="optReplayGuideDesc" class="text-xs opacity-65">隨時重新體驗基準鍵定位引導（適合給剛接觸盲打的學生練習）。</div>
           </div>
-          <button id="btn-replay-onboarding" data-i18n="optReplayGuideBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 font-bold text-sm border border-sky-500/30 transition shrink-0">
+          <button id="btn-replay-onboarding" data-i18n="optReplayGuideBtn" type="button" class="opt-action-btn px-4 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 font-bold text-sm border border-sky-500/30 transition shrink-0">
             👋 重看引導
           </button>
         </div>
@@ -625,18 +625,18 @@
             <div data-i18n="optAboutTitle" class="font-bold">使用說明、隱私與開源授權 (About &amp; Guide)</div>
             <div data-i18n="optAboutDesc" class="text-xs opacity-65">查看完整功能指南、離線使用方式、本機隱私保護與開放語料致謝。</div>
           </div>
-          <button id="btn-opt-open-about" data-i18n="optAboutBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 font-bold text-sm transition shrink-0">
+          <button id="btn-opt-open-about" data-i18n="optAboutBtn" type="button" class="opt-action-btn px-4 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 font-bold text-sm transition shrink-0">
             ℹ️ 說明／關於
           </button>
         </div>
 
         <div class="pt-4 border-t border-slate-400/20 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-4">
             <div>
               <div data-i18n="optResetTitle" class="font-bold text-rose-600">重置所有學習進度</div>
               <div data-i18n="optResetDesc" class="text-xs opacity-65">清除目前登入帳號的歷史紀錄、弱點統計與解鎖進度。</div>
             </div>
-            <button id="btn-reset-request" data-i18n="optResetBtn" class="px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 font-bold text-sm border border-rose-500/30 transition">
+            <button id="btn-reset-request" data-i18n="optResetBtn" class="opt-action-btn px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 font-bold text-sm border border-rose-500/30 transition shrink-0">
               重置進度
             </button>
           </div>
@@ -654,8 +654,8 @@
   </main>
 
   <!-- ==================== 本機多帳號登入 / 切換彈窗 ==================== -->
-  <div id="account-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="surface-card rounded-2xl max-w-lg w-full p-5 flex flex-col gap-4 max-h-[88vh] overflow-y-auto">
+  <div id="account-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-lg w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-2.5">
         <div>
           <h3 data-i18n="accTitle" class="font-bold text-base">使用者帳號切換與管理</h3>
@@ -691,8 +691,8 @@
   </div>
 
   <!-- ==================== 自訂詞庫匯入彈窗 (不佔用主畫面空間) ==================== -->
-  <div id="import-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="surface-card rounded-2xl max-w-xl w-full p-5 flex flex-col gap-3">
+  <div id="import-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-xl w-full p-5 sm:p-6 flex flex-col gap-4">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-2.5">
         <h3 data-i18n="impTitle" class="font-bold text-base">匯入自訂詞頻表 / 貼上課文</h3>
         <button id="btn-close-import" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/20 text-sm font-bold">✕</button>
@@ -782,9 +782,9 @@
 
       <!-- 3 頁籤切換 -->
       <div class="flex items-center gap-1.5 flex-wrap border-b border-slate-400/15 pb-2.5 text-xs">
-        <button type="button" data-hw-tab="create" data-i18n="hwTabCreate" class="hw-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition">📝 老師出作業</button>
-        <button type="button" data-hw-tab="grade" data-i18n="hwTabGrade" class="hw-tab-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-75 hover:opacity-100 transition">✅ 10 秒批次批改</button>
-        <button type="button" data-hw-tab="join" data-i18n="hwTabJoin" class="hw-tab-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-75 hover:opacity-100 transition">📥 學生領取作業</button>
+        <button type="button" data-hw-tab="create" data-i18n="hwTabCreate" class="hw-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition cursor-pointer">📝 老師出作業</button>
+        <button type="button" data-hw-tab="grade" data-i18n="hwTabGrade" class="hw-tab-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">✅ 10 秒批次批改</button>
+        <button type="button" data-hw-tab="join" data-i18n="hwTabJoin" class="hw-tab-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">📥 學生領取作業</button>
       </div>
 
       <!-- Tab 1: 老師出作業 -->
@@ -972,8 +972,8 @@
   </div>
 
   <!-- ==================== 📋 學生作業開場確認卡 (#hw= 連結直達) ==================== -->
-  <div id="hw-briefing-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="surface-card rounded-2xl shadow-2xl max-w-md w-full p-6 flex flex-col gap-4">
+  <div id="hw-briefing-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6 flex flex-col gap-4">
       <div>
         <div class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-violet-500/15 text-violet-600 border border-violet-500/35 mb-1">📝 ASSIGNMENT</div>
         <h3 id="hw-brief-title" class="text-xl font-black">作業</h3>
@@ -991,8 +991,8 @@
   </div>
 
   <!-- ==================== 🏆 作業完賽結算與交卷彈窗 ==================== -->
-  <div id="hw-complete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="surface-card rounded-2xl shadow-2xl max-w-lg w-full p-6 flex flex-col gap-4">
+  <div id="hw-complete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-lg w-full p-5 sm:p-6 flex flex-col gap-4">
       <div class="flex items-start justify-between gap-2">
         <div>
           <div id="hw-done-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-500/15 text-emerald-600 border border-emerald-500/35 mb-1">PASS</div>
@@ -1041,7 +1041,7 @@
   </div>
 
   <!-- ==================== 🎨 多風格分享戰報卡工作室 (Share Card Studio) ==================== -->
-  <div id="share-card-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+  <div id="share-card-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="surface-card rounded-2xl shadow-2xl max-w-4xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-3">
         <div>
@@ -1052,14 +1052,14 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs">
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <button type="button" data-card-style="certificate" data-i18n="shareStyleCert" class="share-style-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition">🎓 正式學園獎狀</button>
-          <button type="button" data-card-style="gamer" data-i18n="shareStyleGamer" class="share-style-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition">🔥 遊戲段位戰報</button>
-          <button type="button" data-card-style="literary" data-i18n="shareStyleLit" class="share-style-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition">📜 文青文章打卡</button>
+        <div class="flex items-center gap-1 flex-wrap">
+          <button type="button" data-card-style="certificate" data-i18n="shareStyleCert" class="share-style-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition cursor-pointer">🎓 正式學園獎狀</button>
+          <button type="button" data-card-style="gamer" data-i18n="shareStyleGamer" class="share-style-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">🔥 遊戲段位戰報</button>
+          <button type="button" data-card-style="literary" data-i18n="shareStyleLit" class="share-style-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">📜 文青文章打卡</button>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" data-card-ratio="landscape" data-i18n="shareRatioLand" class="share-ratio-btn px-3 py-1.5 rounded-lg font-bold bg-emerald-600 text-white transition">🖥️ 橫式 16:9</button>
-          <button type="button" data-card-ratio="story" data-i18n="shareRatioStory" class="share-ratio-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition">📱 直式 9:16</button>
+        <div class="flex items-center gap-1">
+          <button type="button" data-card-ratio="landscape" data-i18n="shareRatioLand" class="share-ratio-btn px-3 py-1.5 rounded-lg font-bold bg-emerald-600 text-white transition cursor-pointer">🖥️ 橫式 16:9</button>
+          <button type="button" data-card-ratio="story" data-i18n="shareRatioStory" class="share-ratio-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">📱 直式 9:16</button>
         </div>
       </div>
 
@@ -1106,8 +1106,8 @@
   </div>
 
   <!-- ==================== ℹ️ 使用說明與關於 (Help & About Modal) ==================== -->
-  <div id="about-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="surface-card rounded-2xl shadow-2xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[88vh] overflow-y-auto" style="max-width:48rem;">
+  <div id="about-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-3xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-3 gap-2">
         <div>
           <h3 data-i18n="aboutModalTitle" class="text-lg font-black">ℹ️ 使用說明與關於 多語盲打入門</h3>
@@ -1117,8 +1117,8 @@
       </div>
 
       <div class="flex items-center gap-2 border-b border-slate-400/15 pb-2.5 text-xs">
-        <button type="button" data-about-tab="guide" data-i18n="aboutTabGuide" class="about-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition">📖 完整使用說明</button>
-        <button type="button" data-about-tab="about" data-i18n="aboutTabAbout" class="about-tab-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-75 hover:opacity-100 transition">ℹ️ 關於、隱私與授權</button>
+        <button type="button" data-about-tab="guide" data-i18n="aboutTabGuide" class="about-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition cursor-pointer">📖 完整使用說明</button>
+        <button type="button" data-about-tab="about" data-i18n="aboutTabAbout" class="about-tab-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">ℹ️ 關於、隱私與授權</button>
       </div>
 
       <!-- Tab 1: 使用說明 -->

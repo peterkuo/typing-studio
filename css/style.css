@@ -483,3 +483,15 @@ body.projector-mode .word-zhuyin-sub {
   flex-shrink: 0;
   text-overflow: ellipsis;
 }
+
+/* 設計系統補齊：離線 Tailwind 缺少的寬彈窗尺寸與設定頁右側等寬按鈕對齊 */
+.max-w-3xl {
+  max-width: 48rem;
+}
+.max-w-4xl {
+  max-width: 56rem;
+}
+.opt-action-btn {
+  min-width: 11rem;
+  text-align: center;
+}

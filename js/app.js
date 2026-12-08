@@ -1746,6 +1746,11 @@ function updateUI() {
   // 在英文/日文鍵盤隱藏「英文鍵位」；在中文/日文顯示「英文釋義」；在英文顯示「中文釋義」
   const wrapEn = document.getElementById('wrap-toggle-en-legends');
   if (wrapEn) wrapEn.classList.toggle('hidden', isLatin);
+  const optEnEl = document.getElementById('opt-en-legends');
+  const optEnLbl = optEnEl && (typeof optEnEl.closest === 'function' ? optEnEl.closest('label') : optEnEl.parentElement);
+  if (optEnLbl) optEnLbl.classList.toggle('hidden', isLatin);
+  const rankRangeEl = document.getElementById('word-rank-range');
+  if (rankRangeEl) rankRangeEl.classList.toggle('hidden', layout !== 'zhuyin' && layout !== 'en_qwerty');
 
   const footerHint = document.getElementById('footer-hint');
   if (footerHint) {
@@ -3247,10 +3252,13 @@ function getLayoutNativeLang(layout) {
 }
 
 function getEffectiveGlossLang() {
+  const kbLang = getLayoutNativeLang(getActiveLayout());
   const pref = state.options.glossLang || 'auto';
   if (pref === 'off') return 'off';
-  if (pref !== 'auto') return pref;
-  const kbLang = getLayoutNativeLang(getActiveLayout());
+  if (pref !== 'auto') {
+    // 禁止出現「打 A 語言鍵盤卻顯示 A 語言釋義」的重複無謂畫面
+    return pref === kbLang ? 'off' : pref;
+  }
   const uiLang = state.options.uiLang || 'zh-TW';
   // 同語言預設關閉；跨語言預設顯示介面語言
   return kbLang === uiLang ? 'off' : uiLang;
@@ -3259,6 +3267,8 @@ function getEffectiveGlossLang() {
 function getWordDisplayGloss(wItem, curLayout) {
   const targetLang = getEffectiveGlossLang();
   if (targetLang === 'off') return '';
+
+  const kbLang = getLayoutNativeLang(curLayout);
 
   // 自訂匯入詞庫若使用者有自寫釋義，優先原樣顯示
   const curDeckId = curLayout === 'zhuyin' ? state.options.zhDeckId
@@ -3272,6 +3282,9 @@ function getWordDisplayGloss(wItem, curLayout) {
     if (customGloss) return customGloss;
   }
 
+  // 非自訂詞庫絕不顯示與目前鍵盤相同的語言釋義
+  if (targetLang === kbLang) return '';
+
   let enConcept = '';
   let directFallback = '';
   if (curLayout === 'en_qwerty') {
@@ -3283,24 +3296,32 @@ function getWordDisplayGloss(wItem, curLayout) {
     enConcept = wItem.gloss || wItem.zh || '';
   }
 
+  let resolved = '';
   if (typeof resolveCrossGloss === 'function') {
-    const res = resolveCrossGloss(enConcept, targetLang, directFallback);
-    if (res) return res;
+    resolved = resolveCrossGloss(enConcept, targetLang, directFallback) || '';
   }
   // 優雅備援：若該稀少詞彙缺少目標語言翻譯，非英文鍵盤則回退顯示英文概念
-  if (curLayout !== 'en_qwerty' && enConcept && targetLang !== getLayoutNativeLang(curLayout)) {
-    return enConcept;
+  if (!resolved && curLayout !== 'en_qwerty' && enConcept && targetLang !== kbLang) {
+    resolved = enConcept;
   }
-  return directFallback || '';
+  if (!resolved) resolved = directFallback || '';
+
+  // 若譯文與題目字完全相同（如外來同源詞 hotel / hotel、computer / computer），避免重複顯示
+  if (resolved && wItem.word && resolved.trim().toLowerCase() === String(wItem.word).trim().toLowerCase()) {
+    return '';
+  }
+  return resolved;
 }
 
 function syncDynamicLanguageAndKeyboardSelects() {
   const kbHtml = KEYBOARD_LAYOUTS.map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
   const uiHtml = UI_LANGUAGES.map(u => `<option value="${u.id}">🌐 ${u.label}</option>`).join('');
+  const curKbLang = getLayoutNativeLang(getActiveLayout());
+  // 釋義語言選單自動排除「目前練習鍵盤本身的語言」，避免選出打 A 語言又看 A 語言釋義
   const glossHtml = [
     `<option value="auto">${t('glossAuto')}</option>`,
     `<option value="off">${t('glossOff')}</option>`,
-    ...UI_LANGUAGES.map(u => `<option value="${u.id}">${u.flag ? u.flag + ' ' : ''}${u.label}</option>`)
+    ...UI_LANGUAGES.filter(u => u.id !== curKbLang).map(u => `<option value="${u.id}">${u.flag ? u.flag + ' ' : ''}${u.label}</option>`)
   ].join('');
   ['drawer-keyboard-select', 'opt-keyboard-select'].forEach(id => {
     const el = document.getElementById(id);
@@ -3310,7 +3331,8 @@ function syncDynamicLanguageAndKeyboardSelects() {
     const el = document.getElementById(id);
     if (el) el.innerHTML = uiHtml;
   });
-  const gPref = state.options.glossLang || 'auto';
+  let gPref = state.options.glossLang || 'auto';
+  if (gPref === curKbLang) gPref = 'auto';
   ['words-gloss-select', 'opt-gloss-select'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {

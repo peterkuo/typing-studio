@@ -625,7 +625,7 @@ body.projector-mode .word-zhuyin-sub {
   <div id="top-hover-zone" class="fixed top-0 left-0 right-0 h-8 z-40 flex items-start justify-center">
     <div id="drawer-handle" class="mt-1.5 px-4 py-1 rounded-full text-xs font-medium flex items-center gap-3 shadow-sm cursor-pointer">
       <span class="opacity-65 flex items-center gap-1">
-        <span class="text-[10px]">▾</span> <span data-i18n="hoverHint">滑鼠上移開啟設定</span>
+        <span class="text-[10px]">▾</span> <span data-i18n="hoverHint">滑鼠上移開啟選單</span>
       </span>
       <span class="opacity-25">|</span>
       <button id="hud-kb-btn" type="button" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
@@ -639,7 +639,7 @@ body.projector-mode .word-zhuyin-sub {
         <span>👤</span><span id="hud-user-name">預設使用者</span>
       </button>
       <span class="opacity-25">|</span>
-      <span id="hud-mode-badge" class="font-bold text-sky-600">第 1 課</span>
+      <span id="hud-mode-badge" class="font-semibold opacity-75 pointer-events-none">第 1 課</span>
       <span class="opacity-25">|</span>
       <span><span data-i18n="speedLabel">速度</span> <b id="stat-speed" class="text-sky-600 tabular-nums">0</b> <span data-i18n="speedUnit">鍵/分</span></span>
       <span><span data-i18n="accuracyLabel">準確率</span> <b id="stat-accuracy" class="text-emerald-600 tabular-nums">100</b>%</span>
@@ -1694,7 +1694,7 @@ const I18N = {
     shareRatioStory: '📱 直式 9:16',
     shareCopyImgBtn: '📋 複製圖片',
     shareDownloadBtn: '📥 下載高畫質 PNG',
-    hoverHint: '滑鼠上移開啟設定',
+    hoverHint: '滑鼠上移開啟選單',
     speedLabel: '速度',
     speedUnit: '鍵/分',
     accuracyLabel: '準確率',
@@ -1752,7 +1752,7 @@ const I18N = {
     groupSuffix: ' 組',
     weakHud: '弱點特訓',
     reportsHud: '學習報告',
-    optionsHud: '系統設定',
+    optionsHud: '設定',
     poolCountPrefix: '目前詞庫：',
     poolCountUnit: '詞',
     bannerDismiss: '知道了',

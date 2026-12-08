@@ -4099,38 +4099,6 @@ function init() {
     e.target.blur();
   });
 
-  document.getElementById('btn-copy-ps-voices')?.addEventListener('click', (e) => {
-    const btn = e.currentTarget;
-    const pre = document.getElementById('ps-voice-script');
-    if (!pre) return;
-    const text = pre.textContent || '';
-    const onCopied = () => {
-      const orig = typeof t === 'function' ? t('optVoiceCopyBtn') : '📋 Copy Script';
-      btn.textContent = typeof t === 'function' ? t('optVoiceCopiedBtn') : '✅ Copied!';
-      setTimeout(() => { btn.textContent = orig; }, 2000);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(onCopied).catch(() => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        onCopied();
-      });
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      onCopied();
-    }
-    btn.blur();
-  });
-
   // 首次點擊或按鍵時預先喚醒 AudioContext 並啟動保活，避免首次按鍵無聲
   const unlockAudioOnce = () => {
     const ctx = ensureAudioContext();

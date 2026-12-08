@@ -23977,19 +23977,23 @@ function getVoiceForLang(lang) {
 }
 
 function speakText(text, lang = 'zh-TW', rate = 1.25) {
-  if (!text || !('speechSynthesis' in window)) return;
+  if (!text || !('speechSynthesis' in window)) return false;
   try {
+    const voices = window.speechSynthesis.getVoices();
+    const voice = getVoiceForLang(lang);
+    // 若系統已載入語音清單但本機未安裝該語系語音包（例如台灣電腦未裝阿拉伯語／俄語語音包），改由呼叫端自動退回 Web Audio 音效
+    if (voices.length > 0 && !voice) return false;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = lang;
-    const voice = getVoiceForLang(lang);
     if (voice) utter.voice = voice;
     utter.rate = rate;
     utter.pitch = 1.02;
     utter.volume = 1.0;
     window.speechSynthesis.speak(utter);
+    return true;
   } catch {
-    // 忽略語音 API 例外
+    return false;
   }
 }
 
@@ -24081,47 +24085,42 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
           : layout === 'ko_2set' ? 'ko-KR'
           : layout === 'es_qwerty' ? 'es-ES'
           : 'zh-TW';
-        speakText(completedWord, ttsLang, 1.05);
+        if (speakText(completedWord, ttsLang, 1.05)) return;
+        // 若本機無該語系語音包，退回清脆鍵盤音回饋
+      } else {
+        return;
       }
-      return;
     }
 
     if (layout === 'ko_2set') {
       if (completedWord) {
-        speakText(completedWord, 'ko-KR', 1.05);
-        return;
-      }
-      if (keyCode === 'Space') return;
-      const jamo = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[keyCode]) || null;
-      if (jamo) {
-        speakText(jamo, 'ko-KR', 1.3);
-        return;
+        if (speakText(completedWord, 'ko-KR', 1.05)) return;
+      } else {
+        if (keyCode === 'Space') return;
+        const jamo = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[keyCode]) || null;
+        if (jamo && speakText(jamo, 'ko-KR', 1.3)) return;
       }
     } else if (isLatin || gPack) {
       if (completedWord) {
         const ttsLang = gPack ? gPack.ttsLang : layout === 'ja_romaji' ? 'ja-JP' : layout === 'es_qwerty' ? 'es-ES' : 'en-US';
-        speakText(completedWord, ttsLang, 1.05);
-        return;
+        if (speakText(completedWord, ttsLang, 1.05)) return;
+      } else {
+        // 英文／日文羅馬字／多國鍵盤的 Space 不發音
+        if (keyCode === 'Space') return;
+        const kInfo = keyCode ? CODE_TO_KEY[keyCode] : null;
+        const spokenEn = (gPack && gPack.keyOverrides && gPack.keyOverrides[keyCode])
+          ? gPack.keyOverrides[keyCode].toLowerCase()
+          : (keyCode && EN_KEY_SPEECH_MAP[keyCode]
+            ? EN_KEY_SPEECH_MAP[keyCode]
+            : (kInfo ? kInfo.en.toLowerCase() : 'a'));
+        if (speakText(spokenEn, gPack && gPack.nonLatinKeycaps ? gPack.ttsLang : 'en-US', 1.3)) return;
       }
-      // 英文／日文羅馬字／多國鍵盤的 Space 不發音
-      if (keyCode === 'Space') return;
-      const kInfo = keyCode ? CODE_TO_KEY[keyCode] : null;
-      const spokenEn = (gPack && gPack.keyOverrides && gPack.keyOverrides[keyCode])
-        ? gPack.keyOverrides[keyCode].toLowerCase()
-        : (keyCode && EN_KEY_SPEECH_MAP[keyCode]
-          ? EN_KEY_SPEECH_MAP[keyCode]
-          : (kInfo ? kInfo.en.toLowerCase() : 'a'));
-      speakText(spokenEn, gPack && gPack.nonLatinKeycaps ? gPack.ttsLang : 'en-US', 1.3);
-      return;
     } else {
       if (completedWord) {
-        speakText(completedWord, 'zh-TW', 1.05);
-        return;
-      }
-      const spoken = keyCode ? KEY_SPEECH_MAP[keyCode] : '波';
-      if (spoken) {
-        speakText(spoken, 'zh-TW', 1.35);
-        return;
+        if (speakText(completedWord, 'zh-TW', 1.05)) return;
+      } else {
+        const spoken = keyCode ? KEY_SPEECH_MAP[keyCode] : '波';
+        if (spoken && speakText(spoken, 'zh-TW', 1.35)) return;
       }
     }
   }

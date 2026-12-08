@@ -713,12 +713,16 @@ body.is-fullscreen .key-en {
             <option value="uniform" data-i18n="freqUniform">完全均等亂數</option>
             <option value="rare" data-i18n="freqRare">進階中低頻加強</option>
           </select>
-          <select id="word-rank-range" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <option value="all" data-i18n="rangeAll">完整詞庫</option>
-            <option value="500" data-i18n="range500">前 500 核心基礎詞</option>
-            <option value="1500" data-i18n="range1500">前 1,500 常用詞</option>
-            <option value="tail" data-i18n="rangeTail">第 1,001 名後進階詞</option>
-          </select>
+          <div id="word-band-picker" class="inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 border border-slate-400/30">
+            <span data-i18n="wordBandsLabel" class="opacity-70 px-0.5 text-xs">分段:</span>
+            <button type="button" data-band="1" title="1–500" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">1</button>
+            <button type="button" data-band="2" title="501–1,000" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">2</button>
+            <button type="button" data-band="3" title="1,001–1,500" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">3</button>
+            <button type="button" data-band="4" title="1,501–2,000" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">4</button>
+            <button type="button" data-band="5" title="2,001–2,500" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">5</button>
+            <button type="button" data-band="6" title="2,501–3,000+" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">6</button>
+            <button type="button" id="btn-word-bands-all" data-i18n="wordBandsAll" class="px-1.5 py-0 rounded text-xs font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">全部</button>
+          </div>
           <span data-i18n="glossLabel" class="font-bold opacity-75">釋義：</span>
           <select id="words-gloss-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <button id="btn-open-import" data-i18n="customImportBtn" class="px-2.5 py-0.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 text-xs sm:text-sm font-bold transition">
@@ -1971,6 +1975,8 @@ const I18N = {
     freqUniform: '完全均等亂數',
     freqRare: '進階中低頻加強',
     rangeAll: '完整詞庫',
+    wordBandsLabel: '分段:',
+    wordBandsAll: '全部',
     range500: '前 500 核心基礎詞',
     range1500: '前 1,500 常用詞',
     rangeTail: '第 1,001 名後進階詞',
@@ -2396,6 +2402,8 @@ const I18N = {
     freqUniform: 'Uniform Random',
     freqRare: 'Advanced / Lower Freq',
     rangeAll: 'Full Deck',
+    wordBandsLabel: 'Bands:',
+    wordBandsAll: 'All',
     range500: 'Top 500 Core Words',
     range1500: 'Top 1,500 Common',
     rangeTail: 'Rank 1,001+ Advanced',
@@ -22845,6 +22853,130 @@ function parseCustomJaText(rawText, romajiStyle = currentJaRomajiStyle) {
   return items;
 }
 
+// 高頻日文漢字讀音表（搭配 gloss_matrix.js 讓日文羅馬字詞庫突破 3,000 詞並具備 15x15 跨語釋義）
+const JA_KANJI_READINGS = {
+  '彼女':'かのじょ','欲しい':'ほしい','良い':'よい','戻る':'もどる','本当に':'ほんとうに','男性':'だんせい',
+  '平均':'へいきん','与える':'あたえる','偶数':'ぐうすう','何でも':'なんでも','生活':'せいかつ','一日':'いちにち',
+  '再び':'ふたたび','以前':'いぜん','その他':'そのた','待つ':'まつ','停止':'ていし','通話':'つうわ',
+  '思考':'しこう','自宅':'じたく','最終':'さいしゅう','常に':'つねに','離れる':'はなれる','お金':'おかね',
+  '名前':'なまえ','場所':'ばしょ','感じる':'かんじる','父親':'ちちおや','信じる':'しんじる','誰か':'だれか',
+  '親切':'しんせつ','滞在':'たいざい','左側':'ひだりがわ','十分':'じゅうぶん','尋ねる':'たずねる','同じ':'おなじ',
+  '息子':'むすこ','試す':'ためす','女性':'じょせい','多数':'たすう','最高':'さいこう','男の子':'おとこのこ',
+  '職業':'しょくぎょう','本物':'ほんもの','両方':'りょうほう','一度':'いちど','兄弟':'きょうだい','可愛い':'かわいい',
+  '全体':'ぜんたい','開始':'かいし','以来':'いらい','推測':'すいそく','物質':'ぶっしつ','会う':'あう',
+  '持ち込み':'もちこみ','今夜':'こんや','一生懸命':'いっしょうけんめい','自分':'じぶん','終了':'しゅうりょう','遊ぶ':'あそぶ',
+  '問題':'もんだい','少数':'しょうすう','警察官':'けいさつかん','言い訳':'いいわけ','営業':'えいぎょう','心臓':'しんぞう',
+  '心配':'しんぱい','後で':'あとで','時計':'とけい','美しい':'うつくしい','医師':'いし','座る':'すわる',
+  '若い':'わかい','番目':'ばんめ','遅い':'おそい','支払う':'しはらう','遠く':'とおく','異なる':'ことなる',
+  '手段':'しゅだん','鉱山':'こうざん','本文':'ほんぶん','睡眠':'すいみん','閉じる':'とじる','反対':'はんたい',
+  '集合':'しゅうごう','記事':'きじ','番号':'ばんごう','瞬間':'しゅんかん','週間':'しゅうかん','安静':'あんせい',
+  '既婚':'きこん','火事':'かじ','姉妹':'しまい','子供':'こども','後ろ':'うしろ','真実':'しんじつ',
+  '休憩':'きゅうけい','事務局':'じむきょく','半分':'はんぶん','権力':'けんりょく','直線':'ちょくせん','送信':'そうしん',
+  '急ぐ':'いそぐ','食べ物':'たべもの','軽い':'かるい','国名':'こくめい','事実':'じじつ','面白い':'おもしろい',
+  '原因':'げんいん','失う':'うしなう','国王':'こくおう','計画':'けいかく','独学':'どくがく','深刻':'しんこく',
+  '病気':'びょうき','怖がる':'こわがる','叔父':'おじ','過去':'かこ','地球':'ちきゅう','可能性':'かのうせい',
+  '上部':'じょうぶ','勝利':'しょうり','空気':'くうき','速い':'はやい','夕方':'ゆうがた','静けさ':'しずけさ',
+  '少ない':'すくない','引っ張る':'ひっぱる','注意深い':'ちゅういぶかい','秘密':'ひみつ','落ちる':'おちる','断層':'だんそう',
+  '歌曲':'かきょく','素晴らしい':'すばらしい','学習':'がくしゅう','投げる':'なげる','画像':'がぞう','大統領':'だいとうりょう',
+  '都道府県':'とどうふけん','強い':'つよい','法律':'ほうりつ','選択':'せんたく','全般':'ぜんぱん','痛み':'いたみ',
+  '役員':'やくいん','忙しい':'いそがしい','間違い':'まちがい','法廷':'ほうてい','建物':'たてもの','年齢':'ねんれい',
+  '売る':'うる','乗る':'のる','許す':'ゆるす','月間':'げっかん','着る':'きる','歌う':'うたう',
+  '付近':'ふきん','素敵':'すてき','真ん中':'まんなか','危険':'きけん','太陽':'たいよう','注目':'ちゅうもく',
+  '興味深い':'きょうみぶかい','集団':'しゅうだん','結婚':'けっこん','参加':'さんか','恐怖':'きょうふ','現在':'げんざい',
+  '楽しむ':'たのしむ','地面':'じめん','面積':'めんせき','驚き':'おどろき','用紙':'ようし','政府':'せいふ',
+  '表紙':'ひょうし','利子':'りし','賛成':'さんせい','少佐':'しょうさ','難しい':'むずかしい','賢い':'かしこい',
+  '公衆':'こうしゅう','午後':'ごご','誇らしい':'ほこらしい','進む':'すすむ','怒り':'いかり','金持ち':'かねもち',
+  '現場':'げんば','尊敬':'そんけい','悲しい':'かなしい','共有':'きょうゆう','笑い':'わらい','匂い':'におい',
+  '正直':'しょうじき','頻繁':'ひんぱん','訪問':'ほうもん','空腹':'くうふく','証明':'しょうめい','非公開':'ひこうかい',
+  '座席':'ざせき','位置':'いち','特に':'とくに','快感':'かいかん','受け入れ':'うけいれ','女王':'じょおう',
+  '運ぶ':'はこぶ','動揺':'どうよう','巨大':'きょだい','店舗':'てんぽ','弁護士':'べんごし','疑念':'ぎねん',
+  '続行':'ぞっこう','村落':'そんらく','決断':'けつだん','現金':'げんきん','差異':'さい','魔法':'まほう',
+  '惑星':'わくせい','汚い':'きたない','検索':'けんさく','通常':'つうじょう','最悪':'さいあく','叔母':'おば',
+  '患者':'かんじゃ','緊張':'きんちょう','決める':'きめる','責め':'せめ','種類':'しゅるい','天国':'てんごく',
+  '人種':'じんしゅ','告示':'こくじ','監督':'かんとく','自身':'じしん','許可':'きょか','部署':'ぶしょ',
+  '義務':'ぎむ','舞台':'ぶたい','鶏肉':'とりにく','低い':'ひくい','認める':'みとめる','二階':'にかい',
+  '二度':'にど','十字架':'じゅうじか','お気に入り':'おきにいり','味見':'あじみ','形式':'けいしき','言及':'げんきゅう',
+  '構築':'こうちく','咽喉':'いんこう','上の':'うえの','気圧':'きあつ','焼き':'やき','群衆':'ぐんしゅう',
+  '精神':'せいしん','費用':'ひよう','空っぽ':'からっぽ','風呂':'ふろ','重い':'おもい','単に':'たんに',
+  '医学':'いがく','美容':'びよう','運転手':'うんてんしゅ','大きい':'おおきい','週末':'しゅうまつ','優れた':'すぐれた',
+  '軍事':'ぐんじ','共通':'きょうつう','正義':'せいぎ','王女':'おうじょ','締切':'しめきり','正解':'せいかい',
+  '言語':'げんご','会話':'かいわ','速度':'そくど','助言':'じょげん','従姉妹':'いとこ','公判':'こうはん',
+  '口座':'こうざ','店長':'てんちょう','恩赦':'おんしゃ','投票':'とうひょう','国民':'こくみん','自由':'じゆう',
+  '市場':'いちば','光景':'こうけい','文字':'もじ','石油':'せきゆ','属する':'ぞくする','話し合う':'はなしあう',
+  '表示':'ひょうじ','埋める':'うめる','状態':'じょうたい','褐色':'かっしょく','快適':'かいてき','意味':'いみ',
+  '辛口':'からくち','宇宙':'うちゅう','意見':'いけん','兵士':'へいし','洗う':'あらう','切符':'きっぷ',
+  '塩基':'えんき','指揮':'しき','作成':'さくせい','合計':'ごうけい','誕生':'たんじょう','引き分け':'ひきわけ',
+  '焦点':'しょうてん','目的':'もくてき','提案':'ていあん','距離':'きょり','弱い':'よわい','孤独':'こどく',
+  '重量':'じゅうりょう','噛む':'かむ','面接':'めんせつ','古代':'こだい','単位':'たんい','紳士':'しんし',
+  '運命':'うんめい','追加':'ついか','庭園':'ていえん','音声':'おんせい','振る':'ふる','屋上':'おくじょう',
+  '砂糖':'さとう','被害':'ひがい','濡れ':'ぬれ','金額':'きんがく','管理':'かんり','契約':'けいやく',
+  '貿易':'ぼうえき','拡散':'かくさん','芸術家':'げいじゅつか','高い':'たかい','教訓':'きょうくん','主体':'しゅたい',
+  '気分':'きぶん','損失':'そんしつ','秘書':'ひしょ','絵画':'かいが','外国':'がいこく','世紀':'せいき',
+  '農場':'のうじょう','大学':'だいがく','正方形':'せいほうけい','大洋':'たいよう','退屈':'たいくつ','寝室':'しんしつ',
+  '図形':'ずけい','安い':'やすい','階下':'かいか','招待':'しょうたい','避ける':'さける','巨人':'きょじん',
+  '期間':'きかん','繰り返す':'くりかえす','中国':'ちゅうごく','知識':'ちしき','祝う':'いわう','上昇':'じょうしょう',
+  '単価':'たんか','陽性':'ようせい','方向':'ほうこう','食事':'しょくじ','届け':'とどけ','公式':'こうしき',
+  '切り替え':'きりかえ','役割':'やくわり','傷口':'きずぐち','勇気':'ゆうき','以下':'いか','郵便':'ゆうびん',
+  '呪文':'じゅもん','木材':'もくざい','休暇':'きゅうか','関心事':'かんしんごと','工場':'こうじょう','中央':'ちゅうおう',
+  '泳ぐ':'およぐ','消える':'きえる','宝物':'たからもの','結果':'けっか','削除':'さくじょ','好奇心':'こうきしん',
+  '読み込む':'よみこむ','前者':'ぜんしゃ','祝日':'しゅくじつ','失敗':'しっぱい','債権':'さいけん','友情':'ゆうじょう',
+  '拒否':'きょひ','表面':'ひょうめん','虚偽':'きょぎ','借りる':'かりる','人気':'にんき','よそ者':'よそもの',
+  '技術':'ぎじゅつ','英明':'えいめい','海岸':'かいがん','素材':'そざい','ご飯':'ごはん','普通':'ふつう',
+  '受け取る':'うけとる','治癒':'ちゆ','学年':'がくねん','日程':'にってい','範囲':'はんい','捕虜':'ほりょ',
+  '青年':'せいねん','無礼':'ぶれい','俳優':'はいゆう','新聞紙':'しんぶんし','宣告':'せんこく','波動':'はどう',
+  '徴収':'ちょうしゅう','作家':'さっか','登る':'のぼる','獲得':'かくとく','ごみ箱':'ごみばこ','債務':'さいむ',
+  '進入':'しんにゅう','尾翼':'びよく','教育':'きょういく','故障':'こしょう','欠如':'けつじょ','砂塵':'さじん',
+  '劇場':'げきじょう','協定':'きょうてい','能力':'のうりょく','人形':'にんぎょう','無視':'むし','役に立つ':'やくにたつ',
+  '試み':'こころみ','集める':'あつめる','薄い':'うすい','配達':'はいたつ','事前':'じぜん','狩人':'かりゅうど',
+  '最新':'さいしん','資本':'しほん','製作':'せいさく','仮面':'かめん','振舞う':'ふるまう','闘争':'とうそう',
+  '品質':'ひんしつ','肩書':'かたがき','人見知り':'ひとみしり','処罰':'しょばつ','発熱':'はつねつ','美術館':'びじゅつかん',
+  '成人':'せいじん','関節':'かんせつ','磨き':'みがき','残高':'ざんだか','危機':'きき','用語':'ようご',
+  '入学':'にゅうがく','隣人':'りんじん','整列':'せいれつ','租税':'そぜい','利己主義':'りこしゅぎ','印刷':'いんさつ',
+  '召使':'めしつかい','業界':'ぎょうかい','学位':'がくい','影響力':'えいきょうりょく','図面':'ずめん','無地':'むじ',
+  '最近':'さいきん','師団':'しだん','遠い':'とおい','基準':'きじゅん','穏やか':'おだやか','取り消し':'とりけし',
+  '論証':'ろんしょう','校長':'こうちょう','利得':'りとく','地下':'ちか','気温':'きおん','等しい':'ひとしい',
+  '神経':'しんけい','港湾':'こうわん','愚か':'おろか','厚い':'あつい','基本':'きほん','環境':'かんきょう',
+  '伝統':'でんとう','灰色':'はいいろ','団体':'だんたい','試験':'しけん','習慣':'しゅうかん','貸す':'かす',
+  '判断':'はんだん','存在':'そんざい','女優':'じょゆう','個人':'こじん','自信':'じしん','制限':'せいげん',
+  '個性':'こせい','正午':'しょうご','応募':'おうぼ','発見':'はっけん','角度':'かくど','応答':'おうとう',
+  '増加':'ぞうか','家具':'かぐ','人口':'じんこう','従う':'したがう','役立つ':'やくだつ','夜食':'やしょく',
+  '頭痛':'ずつう','小説':'しょうせつ','内部':'ないぶ','扶助':'ふじょ','石けん':'せっけん','発達':'はったつ',
+  '曲げる':'まげる','長老':'ちょうろう','賞賛':'しょうさん','支店':'してん','経営':'けいえい','表現':'ひょうげん',
+  '女神':'めがみ','出演':'しゅつえん','滑り台':'すべりだい','支払':'しはらい','重荷':'おもに','冷蔵庫':'れいぞうこ',
+  '土壌':'どじょう','船出':'ふなで','計測':'けいそく','股関節':'こかんせつ','機能':'きのう','農家':'のうか',
+  '実効':'じっこう','子羊':'こひつじ','基底':'きてい','回復':'かいふく','硬貨':'こうか','海外':'かいがい',
+  '社員':'しゃいん','身長':'しんちょう','化学':'かがく','話し合い':'はなしあい','毛布':'もうふ','独立':'どくりつ',
+  '修理':'しゅうり','方法':'ほうほう','動物園':'どうぶつえん','後ろ向き':'うしろむき','日記':'にっき','晴れ':'はれ',
+  '丁寧':'ていねい','飲み込む':'のみこむ','競合':'きょうごう','手数料':'てすうりょう','理想':'りそう','引き出し':'ひきだし',
+  '相対':'そうたい','到着':'とうちゃく','謙虚':'けんきょ','興奮':'こうふん','広い':'ひろい','含める':'ふくめる',
+  '詩人':'しじん','矢印':'やじるし','東部':'とうぶ','感情':'かんじょう','液体':'えきたい','航空機':'こうくうき',
+  '青白い':'あおじろい','比較':'ひかく','封筒':'ふうとう','信仰':'しんこう','鈍い':'にぶい','向上':'こうじょう',
+  '石炭':'せきたん','狭い':'せまい','空欄':'くうらん','加算':'かさん','天井':'てんじょう','原理':'げんり',
+  '食欲':'しょくよく','船員':'せんいん','厳重':'げんじゅう','事務員':'じむいん','配置':'はいち','臓器':'ぞうき',
+  '風船':'ふうせん','地下鉄':'ちかてつ','欠席':'けっせき','便利':'べんり','収入':'しゅうにゅう','歯科医':'しかい',
+  '眠い':'ねむい','国内':'こくない','返信':'へんしん','爪先':'つまさき','成長':'せいちょう','挨拶':'あいさつ',
+  '台詞':'せりふ','気候':'きこう','計器':'けいき','木造':'もくぞう','手袋':'てぶくろ','葉っぱ':'はっぱ',
+  '足首':'あしくび','地震':'じしん','深度':'しんど','切手':'きって','決済':'けっさい','音楽家':'おんがくか',
+  '散髪':'さんぱつ','話題':'わだい','鉄道':'てつどう','困難':'こんなん','風習':'ふうしゅう','分ける':'わける',
+  '囁き':'ささやき','穀物':'こくもつ','原点':'げんてん','酸っぱい':'すっぱい','山頂':'さんちょう','審査':'しんさ',
+  '関係':'かんけい','焼く':'やく','田舎':'いなか','靴下':'くつした','定義':'ていぎ','沸騰':'ふっとう',
+  '快速':'かいそく','拍手':'はくしゅ','選考':'せんこう','雇用':'こよう','理容師':'りようし','雄鶏':'おんどり',
+  '庭師':'にわし','遊び場':'あそびば','事業主':'じぎょうぬし','漁師':'りょうし','紹介':'しょうかい','不在':'ふざい',
+  '歯ブラシ':'はぶらし','改善':'かいぜん','随筆':'ずいひつ','数学':'すうがく','雇う':'やとう','混合物':'こんごうぶつ',
+  '塩辛い':'しおからい','入浴':'にゅうよく','歩道':'ほどう','会員':'かいいん','組み合わせ':'くみあわせ','麺類':'めんるい',
+  '洗面所':'せんめんじょ','乾燥機':'かんそうき','主婦':'しゅふ','指示':'しじ','青少年':'せいしょうねん','後方':'こうほう',
+  '本屋':'ほんや','魚介類':'ぎょかいるい','数量':'すうりょう','豆腐':'とうふ','教科書':'きょうかしょ','後者':'こうしゃ',
+  '聞き手':'ききて','不一致':'ふいっち','初心者':'しょしんしゃ','台風':'たいふう','水着':'みずぎ','要件':'ようけん',
+  '楽しみ':'たのしみ','眉毛':'まゆげ','測定':'そくてい','歯痛':'はいた','急須':'きゅうす','階段':'かいだん',
+  '平日':'へいじつ','大豆':'だいず','隊長':'たいちょう','証拠':'しょうこ','情報':'じょうほう','壊れた':'こわれた',
+  '状況':'じょうきょう','名誉':'めいよ','刑事':'けいじ','混乱':'こんらん','日本酒':'にほんしゅ','教授':'きょうじゅ',
+  '辞める':'やめる','無実':'むじつ','有罪':'ゆうざい','証人':'しょうにん','気体':'きたい','恩寵':'おんちょう',
+  '好機':'こうき','司令官':'しれいかん','謝る':'あやまる','検査官':'けんさかん','緊急':'きんきゅう','経歴':'けいれき',
+  '公使':'こうし','運行':'うんこう','体力':'たいりょく','呼吸':'こきゅう','怪物':'かいぶつ','恐ろしい':'おそろしい',
+  '信用':'しんよう','研究':'けんきゅう','観客':'かんきゃく','嫉妬':'しっと','釈放':'しゃくほう','研究室':'けんきゅうしつ',
+  '弾丸':'だんがん','発行':'はっこう','過程':'かてい','手術':'しゅじゅつ','町長':'ちょうちょう','害する':'がいする'
+};
+
 
 /* === js/corpus_ko.js === */
 /**
@@ -24386,6 +24518,7 @@ const GLOBAL_I18N_EXTRA = {
   'zh-CN': {
     hudKbPrefix: '键盘', hudLangPrefix: '语系',
     headerCollapseBtn: '▲ 收起', headerExpandBtn: '▼ 展开',
+    wordBandsLabel: '分段:', wordBandsAll: '全部',
     hwCompatOkArticle: '✅ 键盘与文章 100% 兼容：共 {units} 字、{keys} 个目标按键，可放心出题。',
     hwCompatOkWords: '✅ 键盘与词表 100% 兼容：全部 {units} 个自定义词汇（共 {keys} 键）皆可练习。',
     hwCompatWarnArticle: '⚠️ 文章中有 {bad} 个字符无法以当前键盘输入（将自动略过：{samples}），其余 {valid}/{total} 字（{keys} 键）可正常练习。',
@@ -34972,6 +35105,302 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
   return '';
 }
 
+// =============================================================================
+// 15 國日常 3,000 詞動態詞庫建構（零檔案膨脹・真實 Zipf 詞頻・100% 41鍵可打・15×15釋義）
+// =============================================================================
+(function hydrateAll3000WordDecks() {
+  if (typeof GLOSS_MATRIX_RAW !== 'string' || typeof GLOSS_TARGET_LANGS === 'undefined') return;
+  const rows = GLOSS_MATRIX_RAW.trim().split(/\r?\n/);
+  const TARGET_COUNT = 3000;
+  const zipfFreq = (rank) => Math.max(10, Math.round(60000 / Math.pow(rank + 5, 0.88)));
+
+  // 注音音節 → 漢語拼音（供 zh_pinyin 從現有注音語料轉換，零額外字典體積）
+  const ZHUYIN_TO_PINYIN_INIT = {
+    'ㄅ':'b','ㄆ':'p','ㄇ':'m','ㄈ':'f','ㄉ':'d','ㄊ':'t','ㄋ':'n','ㄌ':'l',
+    'ㄍ':'g','ㄎ':'k','ㄏ':'h','ㄐ':'j','ㄑ':'q','ㄒ':'x',
+    'ㄓ':'zh','ㄔ':'ch','ㄕ':'sh','ㄖ':'r','ㄗ':'z','ㄘ':'c','ㄙ':'s'
+  };
+  const ZHUYIN_TO_PINYIN_FIN = {
+    'ㄚ':'a','ㄛ':'o','ㄜ':'e','ㄝ':'e','ㄞ':'ai','ㄟ':'ei','ㄠ':'ao','ㄡ':'ou',
+    'ㄢ':'an','ㄣ':'en','ㄤ':'ang','ㄥ':'eng','ㄦ':'er',
+    'ㄧ':'i','ㄧㄚ':'ia','ㄧㄛ':'io','ㄧㄝ':'ie','ㄧㄞ':'iai','ㄧㄠ':'iao','ㄧㄡ':'iu',
+    'ㄧㄢ':'ian','ㄧㄣ':'in','ㄧㄤ':'iang','ㄧㄥ':'ing',
+    'ㄨ':'u','ㄨㄚ':'ua','ㄨㄛ':'uo','ㄨㄞ':'uai','ㄨㄟ':'ui','ㄨㄢ':'uan','ㄨㄣ':'un','ㄨㄤ':'uang','ㄨㄥ':'ong',
+    'ㄩ':'v','ㄩㄝ':'ve','ㄩㄢ':'van','ㄩㄣ':'vn','ㄩㄥ':'iong'
+  };
+  const ZHUYIN_STANDALONE_FIN = {
+    'ㄧ':'yi','ㄧㄚ':'ya','ㄧㄛ':'yo','ㄧㄝ':'ye','ㄧㄠ':'yao','ㄧㄡ':'you','ㄧㄢ':'yan','ㄧㄣ':'yin','ㄧㄤ':'yang','ㄧㄥ':'ying',
+    'ㄨ':'wu','ㄨㄚ':'wa','ㄨㄛ':'wo','ㄨㄞ':'wai','ㄨㄟ':'wei','ㄨㄢ':'wan','ㄨㄣ':'wen','ㄨㄤ':'wang','ㄨㄥ':'weng',
+    'ㄩ':'yu','ㄩㄝ':'yue','ㄩㄢ':'yuan','ㄩㄣ':'yun','ㄩㄥ':'yong'
+  };
+  const zhuyinSylToPinyin = (rawSyl) => {
+    const clean = String(rawSyl || '').replace(/[ˊˇˋ˙\s]/g, '');
+    if (!clean) return '';
+    const first = clean[0];
+    const init = ZHUYIN_TO_PINYIN_INIT[first] || '';
+    const rest = init ? clean.slice(1) : clean;
+    if (!rest) {
+      // 獨立聲母（ㄓ/ㄔ/ㄕ/ㄖ/ㄗ/ㄘ/ㄙ → zhi/chi/shi/ri/zi/ci/si）
+      return init ? (init + 'i') : '';
+    }
+    if (!init) return ZHUYIN_STANDALONE_FIN[rest] || ZHUYIN_TO_PINYIN_FIN[rest] || '';
+    let fin = ZHUYIN_TO_PINYIN_FIN[rest] || '';
+    if (!fin) return '';
+    if ((init === 'j' || init === 'q' || init === 'x') && fin.startsWith('v')) {
+      fin = 'u' + fin.slice(1);
+    }
+    return init + fin;
+  };
+
+  // 建立單字注音快取（僅供 zh_pinyin 轉換）
+  const zhCharZy = new Map();
+  if (typeof ZH_DECKS_RAW !== 'undefined') {
+    for (const raw of Object.values(ZH_DECKS_RAW)) {
+      for (const l of String(raw || '').trim().split(/\r?\n/)) {
+        const p = l.split(',');
+        const w = (p[0] || '').trim();
+        const z = (p[2] || '').trim();
+        if (!w || !z) continue;
+        const cArr = Array.from(w);
+        const sArr = z.split('|');
+        if (cArr.length !== sArr.length) continue;
+        for (let i = 0; i < cArr.length; i++) {
+          if (!zhCharZy.has(cArr[i])) zhCharZy.set(cArr[i], sArr[i]);
+        }
+      }
+    }
+  }
+  const zhWordToPinyin = (word) => {
+    let py = '';
+    for (const ch of Array.from(word)) {
+      const zy = zhCharZy.get(ch);
+      if (!zy) return '';
+      const s = zhuyinSylToPinyin(zy);
+      if (!s) return '';
+      py += s;
+    }
+    return /^[a-z]+$/.test(py) ? py : '';
+  };
+
+  // 越南文 Telex 轉換（供 vi_telex 3,000 詞動態擴充）
+  const VI_TELEX_MAP = {
+    'đ':'dd','á':'as','à':'af','ả':'ar','ã':'ax','ạ':'aj',
+    'ă':'aw','ắ':'aws','ằ':'awf','ẳ':'awr','ẵ':'awx','ặ':'awj',
+    'â':'aa','ấ':'aas','ầ':'aaf','ẩ':'aar','ẫ':'aax','ậ':'aaj',
+    'é':'es','è':'ef','ẻ':'er','ẽ':'ex','ẹ':'ej',
+    'ê':'ee','ế':'ees','ề':'eef','ể':'eer','ễ':'eex','ệ':'eej',
+    'í':'is','ì':'if','ỉ':'ir','ĩ':'ix','ị':'ij',
+    'ó':'os','ò':'of','ỏ':'or','õ':'ox','ọ':'oj',
+    'ô':'oo','ố':'oos','ồ':'oof','ổ':'oor','ỗ':'oox','ộ':'ooj',
+    'ơ':'ow','ớ':'ows','ờ':'owf','ở':'owr','ỡ':'owx','ợ':'owj',
+    'ú':'us','ù':'uf','ủ':'ur','ũ':'ux','ụ':'uj',
+    'ư':'uw','ứ':'uws','ừ':'uwf','ử':'uwr','ữ':'uwx','ự':'uwj',
+    'ý':'ys','ỳ':'yf','ỷ':'yr','ỹ':'yx','ỵ':'yj'
+  };
+  const viWordToTelex = (word) => {
+    let out = '';
+    for (const ch of Array.from(String(word || '').toLowerCase())) {
+      if (ch === ' ') continue;
+      const mapped = VI_TELEX_MAP[ch] || ch;
+      if (!/^[a-z]+$/.test(mapped)) return '';
+      out += mapped;
+    }
+    return out;
+  };
+
+  // 1. 🇯🇵 日文羅馬字 (ja_romaji) -> 3,000 詞
+  if (typeof JA_RAW_DECKS !== 'undefined' && typeof JA_DECKS_META !== 'undefined' && typeof kanaToRomaji === 'function') {
+    const jaCol = GLOSS_TARGET_LANGS.indexOf('ja') + 1;
+    const seen = new Set();
+    const list = [];
+    for (const arr of Object.values(JA_RAW_DECKS)) {
+      for (const r of arr) {
+        const w = String(r[0] || '').trim();
+        if (!w || seen.has(w)) continue;
+        seen.add(w);
+        list.push([w, r[1], zipfFreq(list.length), r[3] || '']);
+      }
+    }
+    const kanjiMap = (typeof JA_KANJI_READINGS !== 'undefined') ? JA_KANJI_READINGS : {};
+    for (let i = 0; i < rows.length && list.length < TARGET_COUNT; i++) {
+      const cols = rows[i].split('\t');
+      const en = (cols[0] || '').trim();
+      const raw = (cols[jaCol] || '').split(/[\/,;（(]/)[0].trim();
+      if (!raw || seen.has(raw)) continue;
+      let kana = '';
+      if (/^[\u3040-\u30ff]+$/.test(raw)) {
+        kana = raw;
+      } else if (kanjiMap[raw]) {
+        kana = kanjiMap[raw];
+      }
+      if (!kana) continue;
+      const rom = kanaToRomaji(kana, 'hepburn');
+      if (!rom || !/^[a-z\-]+$/.test(rom)) continue;
+      seen.add(raw);
+      list.push([raw, kana, zipfFreq(list.length), en]);
+    }
+    JA_RAW_DECKS.ja_daily_3000 = list;
+    if (!JA_DECKS_META.some(m => m.id === 'ja_daily_3000')) {
+      JA_DECKS_META.unshift({
+        id: 'ja_daily_3000',
+        label: `🇯🇵 日常核心 ${list.length.toLocaleString()} 詞（6 段分級）`
+      });
+    }
+    if (typeof selectJaDeck === 'function') selectJaDeck('ja_daily_3000', currentJaRomajiStyle || 'hepburn');
+  }
+
+  // 2. 🇰🇷 韓文 2-Set (ko_2set) -> 3,000 詞
+  if (typeof KO_RAW_DECKS !== 'undefined' && typeof KO_DECKS_META !== 'undefined' && typeof hangulWordToSpec === 'function') {
+    const koCol = GLOSS_TARGET_LANGS.indexOf('ko') + 1;
+    const seen = new Set();
+    const list = [];
+    for (const arr of Object.values(KO_RAW_DECKS)) {
+      for (const r of arr) {
+        const w = String(r[0] || '').trim();
+        if (!w || seen.has(w)) continue;
+        seen.add(w);
+        list.push([w, zipfFreq(list.length), r[2] || '']);
+      }
+    }
+    for (let i = 0; i < rows.length && list.length < TARGET_COUNT; i++) {
+      const cols = rows[i].split('\t');
+      const en = (cols[0] || '').trim();
+      const w = (cols[koCol] || '').split(/[\/,;（(]/)[0].trim();
+      if (!w || w.length < 2 || seen.has(w) || !/^[\uac00-\ud7af]+$/.test(w)) continue;
+      if (!hangulWordToSpec(w)) continue;
+      seen.add(w);
+      list.push([w, zipfFreq(list.length), en]);
+    }
+    KO_RAW_DECKS.ko_daily_3000 = list;
+    if (!KO_DECKS_META.some(m => m.id === 'ko_daily_3000')) {
+      KO_DECKS_META.unshift({
+        id: 'ko_daily_3000',
+        label: `🇰🇷 일상 핵심 ${list.length.toLocaleString()} (6 段分級)`
+      });
+    }
+    if (typeof selectKoDeck === 'function') selectKoDeck('ko_daily_3000');
+  }
+
+  // 3. 🇪🇸 西班牙文 (es_qwerty) -> 3,000 詞
+  if (typeof ES_RAW_DECKS !== 'undefined' && typeof ES_DECKS_META !== 'undefined') {
+    const esCol = GLOSS_TARGET_LANGS.indexOf('es') + 1;
+    const seen = new Set();
+    const list = [];
+    for (const arr of Object.values(ES_RAW_DECKS)) {
+      for (const r of arr) {
+        const w = String(r[0] || '').trim();
+        if (!w || seen.has(w.toLowerCase())) continue;
+        seen.add(w.toLowerCase());
+        list.push([w, zipfFreq(list.length), r[2] || '']);
+      }
+    }
+    for (let i = 0; i < rows.length && list.length < TARGET_COUNT; i++) {
+      const cols = rows[i].split('\t');
+      const en = (cols[0] || '').trim();
+      const w = (cols[esCol] || '').split(/[\/,;（(]/)[0].trim();
+      if (!w || w.length < 2 || seen.has(w.toLowerCase()) || !/^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+$/.test(w)) continue;
+      seen.add(w.toLowerCase());
+      list.push([w, zipfFreq(list.length), en]);
+    }
+    ES_RAW_DECKS.es_daily_3000 = list;
+    if (!ES_DECKS_META.some(m => m.id === 'es_daily_3000')) {
+      ES_DECKS_META.unshift({
+        id: 'es_daily_3000',
+        label: `🇪🇸 Vocabulario ${list.length.toLocaleString()} (6 段分級)`
+      });
+    }
+    if (typeof selectEsDeck === 'function') selectEsDeck('es_daily_3000');
+  }
+
+  // 4. 全部 10 個 GLOBAL_PACKS -> 每國皆達 3,000 詞
+  if (typeof GLOBAL_PACKS !== 'undefined' && Array.isArray(GLOBAL_PACKS)) {
+    const twCol = GLOSS_TARGET_LANGS.indexOf('zh-TW') + 1;
+    for (const pack of GLOBAL_PACKS) {
+      const langIdx = GLOSS_TARGET_LANGS.indexOf(pack.uiLang);
+      if (langIdx < 0) continue;
+      const col = langIdx + 1;
+      const seen = new Set();
+      const list = [];
+
+      // 先保留原本精選基礎詞於最前段（Rank 1..200）
+      for (const d of (pack.decks || [])) {
+        for (const row of (d.words || [])) {
+          const w = String(row[0] || '').trim();
+          if (!w || seen.has(w.toLowerCase())) continue;
+          seen.add(w.toLowerCase());
+          if (pack.mode === 'phonetic') {
+            list.push([w, row[1], zipfFreq(list.length), row[3] || '']);
+          } else {
+            list.push([w, zipfFreq(list.length), row[2] || '']);
+          }
+        }
+      }
+
+      // 預建非拉丁語系 keyOverrides 反查表（俄文等）
+      let nonLatinSet = null;
+      if (pack.nonLatinKeycaps && pack.keyOverrides) {
+        nonLatinSet = new Set(Object.values(pack.keyOverrides).map(v => String(v).toUpperCase()));
+      }
+
+      for (let i = 0; i < rows.length && list.length < TARGET_COUNT; i++) {
+        const cols = rows[i].split('\t');
+        const en = (cols[0] || '').trim();
+        const w = (cols[col] || '').split(/[\/,;（(]/)[0].trim();
+        if (!w || seen.has(w.toLowerCase())) continue;
+
+        if (pack.layoutId === 'zh_pinyin') {
+          if (!/^[\u4e00-\u9fff]{1,4}$/.test(w)) continue;
+          let py = zhWordToPinyin(w);
+          if (!py) {
+            const tw = (cols[twCol] || '').split(/[\/,;（(]/)[0].trim();
+            if (tw && Array.from(tw).length === Array.from(w).length) {
+              py = zhWordToPinyin(tw);
+            }
+          }
+          if (!py) continue;
+          seen.add(w);
+          list.push([w, py, zipfFreq(list.length), en]);
+        } else if (pack.layoutId === 'vi_telex') {
+          if (w.length < 2 || /\s/.test(w)) continue;
+          const telex = viWordToTelex(w);
+          if (!telex || telex.length < 2) continue;
+          seen.add(w.toLowerCase());
+          list.push([w, telex, zipfFreq(list.length), en]);
+        } else {
+          if (w.length < 2 || /\s/.test(w)) continue;
+          let ok = true;
+          for (const ch of Array.from(w)) {
+            if (typeof pack.charToCode === 'function') {
+              if (!pack.charToCode(ch)) { ok = false; break; }
+            } else if (pack.nonLatinKeycaps) {
+              const up = ch.toUpperCase() === 'Ё' ? 'Е' : ch.toUpperCase();
+              if (!nonLatinSet || !nonLatinSet.has(up)) { ok = false; break; }
+            } else if (typeof mapLatinCharWithOverrides === 'function') {
+              if (!mapLatinCharWithOverrides(ch, pack.keyOverrides)) { ok = false; break; }
+            } else {
+              ok = false; break;
+            }
+          }
+          if (!ok) continue;
+          if (pack.layoutId === 'ru_jcuken' && !/[\u0400-\u04ff]/.test(w)) continue;
+          if (pack.layoutId === 'ar_101' && !/[\u0600-\u06ff]/.test(w)) continue;
+          seen.add(w.toLowerCase());
+          list.push([w, zipfFreq(list.length), en]);
+        }
+      }
+
+      const dailyId = `${pack.layoutId}_daily_3000`;
+      if (!pack.decks.some(d => d.id === dailyId)) {
+        pack.decks.unshift({
+          id: dailyId,
+          label: `${pack.flag} ${pack.nativeName} ${list.length.toLocaleString()} (6×500)`,
+          words: list
+        });
+      }
+    }
+  }
+})();
+
 
 /* === js/teacher.js === */
 // =============================================================================
@@ -36729,10 +37158,10 @@ const defaultSavedData = {
     showEnZh: true,
     zhDeckId: 'tbcl_3000',
     enDeckId: 'tw_junior',
-    jaDeckId: 'ja_kana_basic',
+    jaDeckId: 'ja_daily_3000',
     jaRomajiStyle: 'hepburn', // 'hepburn' | 'kunrei'
-    koDeckId: 'ko_basic',
-    esDeckId: 'es_basic',
+    koDeckId: 'ko_daily_3000',
+    esDeckId: 'es_daily_3000',
     globalDeckByLayout: {},
     showHands: true,
     strictMode: true,
@@ -37056,7 +37485,7 @@ const state = {
 
   // 詞彙實戰（預設依詞頻機率抽選）
   wordFreqMode: 'zipf',
-  wordRankRange: 'all',
+  wordBands: [1, 2, 3, 4, 5, 6],
   recentWords: [],
 
   // 當前題目
@@ -37337,13 +37766,18 @@ function getFilteredWordPool() {
           : layout === 'es_qwerty'
             ? activeEsWordPool
             : activeWordPool;
-  let pool = sourcePool;
-  if (state.wordRankRange === '500') {
-    pool = sourcePool.slice(0, 500);
-  } else if (state.wordRankRange === '1500') {
-    pool = sourcePool.slice(0, 1500);
-  } else if (state.wordRankRange === 'tail') {
-    pool = sourcePool.length > 1000 ? sourcePool.slice(1000) : sourcePool;
+  if (sourcePool.length <= 500) return sourcePool;
+  const activeBands = Array.isArray(state.wordBands) && state.wordBands.length > 0
+    ? [...state.wordBands].sort((a, b) => a - b)
+    : [1, 2, 3, 4, 5, 6];
+  if (activeBands.length === 6) return sourcePool;
+  const pool = [];
+  for (const b of activeBands) {
+    const start = (b - 1) * 500;
+    const end = (b === 6) ? sourcePool.length : Math.min(sourcePool.length, b * 500);
+    if (start < sourcePool.length) {
+      for (let i = start; i < end; i++) pool.push(sourcePool[i]);
+    }
   }
   return pool.length > 0 ? pool : sourcePool;
 }
@@ -38289,8 +38723,17 @@ function updateUI() {
   const optEnEl = document.getElementById('opt-en-legends');
   const optEnLbl = optEnEl && (typeof optEnEl.closest === 'function' ? optEnEl.closest('label') : optEnEl.parentElement);
   if (optEnLbl) optEnLbl.classList.toggle('hidden', !hasSubLegend);
-  const rankRangeEl = document.getElementById('word-rank-range');
-  if (rankRangeEl) rankRangeEl.classList.toggle('hidden', layout !== 'zhuyin' && layout !== 'en_qwerty');
+  const bandPickerEl = document.getElementById('word-band-picker');
+  if (bandPickerEl) {
+    const totalLen = (gPack ? (globalWordPools[layout] || []).length
+      : layout === 'en_qwerty' ? activeEnWordPool.length
+      : layout === 'ja_romaji' ? activeJaWordPool.length
+      : layout === 'ko_2set' ? activeKoWordPool.length
+      : layout === 'es_qwerty' ? activeEsWordPool.length
+      : activeWordPool.length);
+    bandPickerEl.classList.toggle('hidden', totalLen <= 500);
+    if (typeof syncWordBandButtonsUI === 'function') syncWordBandButtonsUI();
+  }
 
   const footerHint = document.getElementById('footer-hint');
   if (footerHint) {
@@ -40620,13 +41063,56 @@ function init() {
     generateWordsDrill();
   });
 
-  document.getElementById('word-rank-range').addEventListener('change', (e) => {
-    state.wordRankRange = e.target.value;
+  // 6 段 × 500 詞複選課程分段（1~6 可單選、複選如 1+2、或一鍵全部 1~6）
+  const syncWordBandButtonsUI = () => {
+    const active = new Set(Array.isArray(state.wordBands) && state.wordBands.length ? state.wordBands : [1, 2, 3, 4, 5, 6]);
+    document.querySelectorAll('.word-band-btn').forEach(btn => {
+      const b = Number(btn.dataset.band);
+      const on = active.has(b);
+      btn.className = on
+        ? 'word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer'
+        : 'word-band-btn px-1.5 py-0 rounded text-xs font-bold opacity-55 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer';
+    });
+    const allBtn = document.getElementById('btn-word-bands-all');
+    if (allBtn) {
+      const isAll = active.size === 6;
+      allBtn.className = isAll
+        ? 'px-1.5 py-0 rounded text-xs font-bold text-sky-600 dark:text-sky-400 opacity-100 transition cursor-pointer'
+        : 'px-1.5 py-0 rounded text-xs font-bold opacity-70 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer';
+    }
+  };
+  window.syncWordBandButtonsUI = syncWordBandButtonsUI;
+
+  document.querySelectorAll('.word-band-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const b = Number(btn.dataset.band);
+      const cur = Array.isArray(state.wordBands) ? [...state.wordBands] : [1, 2, 3, 4, 5, 6];
+      if (cur.length === 6) {
+        // 全部開啟時點單一段 → 立即單選該段（例如點 5 就單練第 5 段；再點 2 即變 2+5）
+        state.wordBands = [b];
+      } else if (cur.includes(b)) {
+        // 至少保留 1 段
+        if (cur.length > 1) state.wordBands = cur.filter(x => x !== b);
+      } else {
+        state.wordBands = [...cur, b].sort((x, y) => x - y);
+      }
+      state.recentWords = [];
+      state.currentDrill = 1;
+      syncWordBandButtonsUI();
+      e.target.blur();
+      generateWordsDrill();
+    });
+  });
+
+  document.getElementById('btn-word-bands-all')?.addEventListener('click', (e) => {
+    state.wordBands = [1, 2, 3, 4, 5, 6];
     state.recentWords = [];
     state.currentDrill = 1;
+    syncWordBandButtonsUI();
     e.target.blur();
     generateWordsDrill();
   });
+  syncWordBandButtonsUI();
 
   // 自訂詞庫彈窗
   const importModal = document.getElementById('import-modal');

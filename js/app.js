@@ -306,10 +306,10 @@ const defaultSavedData = {
     showEnZh: true,
     zhDeckId: 'tbcl_3000',
     enDeckId: 'tw_junior',
-    jaDeckId: 'ja_kana_basic',
+    jaDeckId: 'ja_daily_3000',
     jaRomajiStyle: 'hepburn', // 'hepburn' | 'kunrei'
-    koDeckId: 'ko_basic',
-    esDeckId: 'es_basic',
+    koDeckId: 'ko_daily_3000',
+    esDeckId: 'es_daily_3000',
     globalDeckByLayout: {},
     showHands: true,
     strictMode: true,
@@ -633,7 +633,7 @@ const state = {
 
   // 詞彙實戰（預設依詞頻機率抽選）
   wordFreqMode: 'zipf',
-  wordRankRange: 'all',
+  wordBands: [1, 2, 3, 4, 5, 6],
   recentWords: [],
 
   // 當前題目
@@ -914,13 +914,18 @@ function getFilteredWordPool() {
           : layout === 'es_qwerty'
             ? activeEsWordPool
             : activeWordPool;
-  let pool = sourcePool;
-  if (state.wordRankRange === '500') {
-    pool = sourcePool.slice(0, 500);
-  } else if (state.wordRankRange === '1500') {
-    pool = sourcePool.slice(0, 1500);
-  } else if (state.wordRankRange === 'tail') {
-    pool = sourcePool.length > 1000 ? sourcePool.slice(1000) : sourcePool;
+  if (sourcePool.length <= 500) return sourcePool;
+  const activeBands = Array.isArray(state.wordBands) && state.wordBands.length > 0
+    ? [...state.wordBands].sort((a, b) => a - b)
+    : [1, 2, 3, 4, 5, 6];
+  if (activeBands.length === 6) return sourcePool;
+  const pool = [];
+  for (const b of activeBands) {
+    const start = (b - 1) * 500;
+    const end = (b === 6) ? sourcePool.length : Math.min(sourcePool.length, b * 500);
+    if (start < sourcePool.length) {
+      for (let i = start; i < end; i++) pool.push(sourcePool[i]);
+    }
   }
   return pool.length > 0 ? pool : sourcePool;
 }
@@ -1866,8 +1871,17 @@ function updateUI() {
   const optEnEl = document.getElementById('opt-en-legends');
   const optEnLbl = optEnEl && (typeof optEnEl.closest === 'function' ? optEnEl.closest('label') : optEnEl.parentElement);
   if (optEnLbl) optEnLbl.classList.toggle('hidden', !hasSubLegend);
-  const rankRangeEl = document.getElementById('word-rank-range');
-  if (rankRangeEl) rankRangeEl.classList.toggle('hidden', layout !== 'zhuyin' && layout !== 'en_qwerty');
+  const bandPickerEl = document.getElementById('word-band-picker');
+  if (bandPickerEl) {
+    const totalLen = (gPack ? (globalWordPools[layout] || []).length
+      : layout === 'en_qwerty' ? activeEnWordPool.length
+      : layout === 'ja_romaji' ? activeJaWordPool.length
+      : layout === 'ko_2set' ? activeKoWordPool.length
+      : layout === 'es_qwerty' ? activeEsWordPool.length
+      : activeWordPool.length);
+    bandPickerEl.classList.toggle('hidden', totalLen <= 500);
+    if (typeof syncWordBandButtonsUI === 'function') syncWordBandButtonsUI();
+  }
 
   const footerHint = document.getElementById('footer-hint');
   if (footerHint) {
@@ -4197,13 +4211,56 @@ function init() {
     generateWordsDrill();
   });
 
-  document.getElementById('word-rank-range').addEventListener('change', (e) => {
-    state.wordRankRange = e.target.value;
+  // 6 段 × 500 詞複選課程分段（1~6 可單選、複選如 1+2、或一鍵全部 1~6）
+  const syncWordBandButtonsUI = () => {
+    const active = new Set(Array.isArray(state.wordBands) && state.wordBands.length ? state.wordBands : [1, 2, 3, 4, 5, 6]);
+    document.querySelectorAll('.word-band-btn').forEach(btn => {
+      const b = Number(btn.dataset.band);
+      const on = active.has(b);
+      btn.className = on
+        ? 'word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer'
+        : 'word-band-btn px-1.5 py-0 rounded text-xs font-bold opacity-55 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer';
+    });
+    const allBtn = document.getElementById('btn-word-bands-all');
+    if (allBtn) {
+      const isAll = active.size === 6;
+      allBtn.className = isAll
+        ? 'px-1.5 py-0 rounded text-xs font-bold text-sky-600 dark:text-sky-400 opacity-100 transition cursor-pointer'
+        : 'px-1.5 py-0 rounded text-xs font-bold opacity-70 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer';
+    }
+  };
+  window.syncWordBandButtonsUI = syncWordBandButtonsUI;
+
+  document.querySelectorAll('.word-band-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const b = Number(btn.dataset.band);
+      const cur = Array.isArray(state.wordBands) ? [...state.wordBands] : [1, 2, 3, 4, 5, 6];
+      if (cur.length === 6) {
+        // 全部開啟時點單一段 → 立即單選該段（例如點 5 就單練第 5 段；再點 2 即變 2+5）
+        state.wordBands = [b];
+      } else if (cur.includes(b)) {
+        // 至少保留 1 段
+        if (cur.length > 1) state.wordBands = cur.filter(x => x !== b);
+      } else {
+        state.wordBands = [...cur, b].sort((x, y) => x - y);
+      }
+      state.recentWords = [];
+      state.currentDrill = 1;
+      syncWordBandButtonsUI();
+      e.target.blur();
+      generateWordsDrill();
+    });
+  });
+
+  document.getElementById('btn-word-bands-all')?.addEventListener('click', (e) => {
+    state.wordBands = [1, 2, 3, 4, 5, 6];
     state.recentWords = [];
     state.currentDrill = 1;
+    syncWordBandButtonsUI();
     e.target.blur();
     generateWordsDrill();
   });
+  syncWordBandButtonsUI();
 
   // 自訂詞庫彈窗
   const importModal = document.getElementById('import-modal');

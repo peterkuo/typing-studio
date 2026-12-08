@@ -67,7 +67,9 @@ c:\antigravityProject\
    node --check js/app.js
    node build.js
    ```
-4. 確認 `build.js` 輸出沒有多餘外部 `http(s)://` 資源連線後，再 `git commit` 並 `git push` 至 `main`（GitHub Pages 會自動部署至 `https://peterkuo.github.io/typing-studio/`）。
+4. **本機先 commit 驗證，確認穩定後才 push（重要！）**：
+   - 確認 `build.js` 輸出沒有多餘外部 `http(s)://` 資源連線後，**先只做本機 `git commit`（不要自動 `git push`）**，讓使用者直接開啟本機 `index.html` 秒速實測。
+   - **僅在使用者明確指示「發布／推上 GitHub」後**，才執行 `git push origin main` 部署至 GitHub Pages（`https://peterkuo.github.io/typing-studio/`）。
 
 ---
 

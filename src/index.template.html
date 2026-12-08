@@ -789,6 +789,15 @@
 
       <!-- Tab 1: 老師出作業 -->
       <div id="hw-pane-create" class="flex flex-col gap-3 text-xs">
+        <details class="rounded-xl px-3.5 py-2.5 border border-sky-500/30 bg-sky-500/10 leading-relaxed">
+          <summary data-i18n="hwCreateGuideSummary" class="font-bold text-sky-700 dark:text-sky-300 cursor-pointer select-none">💡 30 秒看懂：免後端作業派發、防呆檢查與學生交卷流程</summary>
+          <div data-i18n-html="hwCreateGuideBodyHtml" class="mt-2 opacity-90 flex flex-col gap-1">
+            <div><b>① 免註冊、零伺服器</b>：作業設定與文章會壓縮編碼在 <code>#hw=...</code> 連結與離線作業碼（<code>TSHWZ1-...</code>）中；相同內容永遠產生相同作業 ID。</div>
+            <div><b>② 線上／離線皆可用</b>：即使在自己電腦雙擊 <code>index.html</code> 出題，複製出的連結也會自動指向線上正式網址；斷網電腦教室可下載 <code>.hw.json</code> 或貼離線作業碼。</div>
+            <div><b>③ 標點與相容性防呆</b>：文章中的中英文標點會保留閱讀並自動跳過；若誤選鍵盤或混入打不出的字，下方會即時提示並提供「一鍵切換鍵盤」或「移除打不出的字」。</div>
+            <div><b>④ 學生交卷</b>：學生完成後會獲得一串防篡改交卷碼（<code>TS1|...</code>），貼回 LINE／Classroom 班群，老師切到「✅ 10 秒批次批改」即可整批改完。</div>
+          </div>
+        </details>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldTitle" class="font-bold">作業名稱</span>
@@ -896,9 +905,15 @@
 
       <!-- Tab 2: 老師 10 秒批次批改 -->
       <div id="hw-pane-grade" class="hidden flex flex-col gap-3 text-xs">
-        <p data-i18n="hwGradeDesc" class="opacity-75 leading-relaxed">
-          把 LINE 班群、Google Classroom 留言區裡學生貼的「交卷驗證碼（<code>TS1|...</code>）」整批複製貼上到下方（混雜其他聊天文字也沒關係，系統會自動抓取並驗證防篡改校驗碼）：
-        </p>
+        <div class="rounded-xl p-3.5 border border-sky-500/30 bg-sky-500/10 leading-relaxed flex flex-col gap-1">
+          <div data-i18n="hwGradeGuideTitle" class="font-bold text-sky-700 dark:text-sky-300">📖 批次批改與防篡改驗證說明</div>
+          <div data-i18n-html="hwGradeGuideBodyHtml" class="opacity-90 flex flex-col gap-1">
+            <div><b>・直接整段貼上</b>：把 LINE 班群或 Google Classroom 留言區整批複製貼到下方，<b>混雜學生聊天文字也沒關係</b>，系統會自動抓取每一串 <code>TS1|...</code>。</div>
+            <div><b>・交卷碼欄位格式</b>：<code>TS1|姓名|作業ID|準確率%|速度(鍵/分)|耗時(秒)|PASS/RETRY|弱點鍵|4碼防篡改碼</code></div>
+            <div><b>・防篡改抓包</b>：若學生手動偷改準確率、速度或 <code>PASS</code>，末 4 碼校驗會不符並在表格標紅 <b>TAMPERED</b>。</div>
+            <div><b>・自動去重＋全班弱點</b>：勾選「同學生自動取最高分」會保留最佳成績並紀錄作答次數；同時列出全班 Top 5 弱點鍵，並可一鍵匯出 Excel (<code>.csv</code>)。</div>
+          </div>
+        </div>
         <textarea id="hw-grade-input" dir="ltr" rows="4" placeholder="TS1|502-08-王小明|HW3F8A|98.5|142|108|PASS|KeyP|9C4E" class="w-full rounded-xl p-3 border border-slate-400/30 bg-transparent font-mono text-xs focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -933,6 +948,9 @@
 
       <!-- Tab 3: 學生領取作業 -->
       <div id="hw-pane-join" class="hidden flex flex-col gap-3 text-xs">
+        <div data-i18n-html="hwJoinGuideHtml" class="rounded-xl px-3.5 py-2.5 border border-slate-400/20 opacity-85 leading-relaxed" style="background:var(--bg-surface-alt);">
+          <b>👋 學生作答 3 步驟</b>：① 填寫班級座號姓名 → ② 貼上老師給的作業連結或離線作業碼（或直接點連結／匯入 <code>.hw.json</code>）→ ③ 寫完後按「<b>複製交卷碼</b>」貼回班群或 Classroom 交卷！
+        </div>
         <label class="flex flex-col gap-1">
           <span data-i18n="hwStudentNameLbl" class="font-bold">學生班級・座號・姓名（會自動記住並印在獎狀與成績單上）</span>
           <input id="hw-student-name-input" type="text" data-i18n-placeholder="hwStudentNamePh" placeholder="例如：502-08 王小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">

@@ -1289,6 +1289,15 @@ body.projector-mode .word-zhuyin-sub {
 
       <!-- Tab 1: 老師出作業 -->
       <div id="hw-pane-create" class="flex flex-col gap-3 text-xs">
+        <details class="rounded-xl px-3.5 py-2.5 border border-sky-500/30 bg-sky-500/10 leading-relaxed">
+          <summary data-i18n="hwCreateGuideSummary" class="font-bold text-sky-700 dark:text-sky-300 cursor-pointer select-none">💡 30 秒看懂：免後端作業派發、防呆檢查與學生交卷流程</summary>
+          <div data-i18n-html="hwCreateGuideBodyHtml" class="mt-2 opacity-90 flex flex-col gap-1">
+            <div><b>① 免註冊、零伺服器</b>：作業設定與文章會壓縮編碼在 <code>#hw=...</code> 連結與離線作業碼（<code>TSHWZ1-...</code>）中；相同內容永遠產生相同作業 ID。</div>
+            <div><b>② 線上／離線皆可用</b>：即使在自己電腦雙擊 <code>index.html</code> 出題，複製出的連結也會自動指向線上正式網址；斷網電腦教室可下載 <code>.hw.json</code> 或貼離線作業碼。</div>
+            <div><b>③ 標點與相容性防呆</b>：文章中的中英文標點會保留閱讀並自動跳過；若誤選鍵盤或混入打不出的字，下方會即時提示並提供「一鍵切換鍵盤」或「移除打不出的字」。</div>
+            <div><b>④ 學生交卷</b>：學生完成後會獲得一串防篡改交卷碼（<code>TS1|...</code>），貼回 LINE／Classroom 班群，老師切到「✅ 10 秒批次批改」即可整批改完。</div>
+          </div>
+        </details>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldTitle" class="font-bold">作業名稱</span>
@@ -1396,9 +1405,15 @@ body.projector-mode .word-zhuyin-sub {
 
       <!-- Tab 2: 老師 10 秒批次批改 -->
       <div id="hw-pane-grade" class="hidden flex flex-col gap-3 text-xs">
-        <p data-i18n="hwGradeDesc" class="opacity-75 leading-relaxed">
-          把 LINE 班群、Google Classroom 留言區裡學生貼的「交卷驗證碼（<code>TS1|...</code>）」整批複製貼上到下方（混雜其他聊天文字也沒關係，系統會自動抓取並驗證防篡改校驗碼）：
-        </p>
+        <div class="rounded-xl p-3.5 border border-sky-500/30 bg-sky-500/10 leading-relaxed flex flex-col gap-1">
+          <div data-i18n="hwGradeGuideTitle" class="font-bold text-sky-700 dark:text-sky-300">📖 批次批改與防篡改驗證說明</div>
+          <div data-i18n-html="hwGradeGuideBodyHtml" class="opacity-90 flex flex-col gap-1">
+            <div><b>・直接整段貼上</b>：把 LINE 班群或 Google Classroom 留言區整批複製貼到下方，<b>混雜學生聊天文字也沒關係</b>，系統會自動抓取每一串 <code>TS1|...</code>。</div>
+            <div><b>・交卷碼欄位格式</b>：<code>TS1|姓名|作業ID|準確率%|速度(鍵/分)|耗時(秒)|PASS/RETRY|弱點鍵|4碼防篡改碼</code></div>
+            <div><b>・防篡改抓包</b>：若學生手動偷改準確率、速度或 <code>PASS</code>，末 4 碼校驗會不符並在表格標紅 <b>TAMPERED</b>。</div>
+            <div><b>・自動去重＋全班弱點</b>：勾選「同學生自動取最高分」會保留最佳成績並紀錄作答次數；同時列出全班 Top 5 弱點鍵，並可一鍵匯出 Excel (<code>.csv</code>)。</div>
+          </div>
+        </div>
         <textarea id="hw-grade-input" dir="ltr" rows="4" placeholder="TS1|502-08-王小明|HW3F8A|98.5|142|108|PASS|KeyP|9C4E" class="w-full rounded-xl p-3 border border-slate-400/30 bg-transparent font-mono text-xs focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -1433,6 +1448,9 @@ body.projector-mode .word-zhuyin-sub {
 
       <!-- Tab 3: 學生領取作業 -->
       <div id="hw-pane-join" class="hidden flex flex-col gap-3 text-xs">
+        <div data-i18n-html="hwJoinGuideHtml" class="rounded-xl px-3.5 py-2.5 border border-slate-400/20 opacity-85 leading-relaxed" style="background:var(--bg-surface-alt);">
+          <b>👋 學生作答 3 步驟</b>：① 填寫班級座號姓名 → ② 貼上老師給的作業連結或離線作業碼（或直接點連結／匯入 <code>.hw.json</code>）→ ③ 寫完後按「<b>複製交卷碼</b>」貼回班群或 Classroom 交卷！
+        </div>
         <label class="flex flex-col gap-1">
           <span data-i18n="hwStudentNameLbl" class="font-bold">學生班級・座號・姓名（會自動記住並印在獎狀與成績單上）</span>
           <input id="hw-student-name-input" type="text" data-i18n-placeholder="hwStudentNamePh" placeholder="例如：502-08 王小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
@@ -1765,6 +1783,11 @@ const I18N = {
     hwTabCreate: '📝 老師出作業',
     hwTabGrade: '✅ 10 秒批次批改',
     hwTabJoin: '📥 學生領取作業',
+    hwCreateGuideSummary: '💡 30 秒看懂：免後端作業派發、防呆檢查與學生交卷流程',
+    hwCreateGuideBodyHtml: '<div><b>① 免註冊、零伺服器</b>：作業設定與文章會壓縮編碼在 <code>#hw=...</code> 連結與離線作業碼（<code>TSHWZ1-...</code>）中；相同內容永遠產生相同作業 ID。</div><div><b>② 線上／離線皆可用</b>：即使在自己電腦雙擊 <code>index.html</code> 出題，複製出的連結也會自動指向線上正式網址；斷網電腦教室可下載 <code>.hw.json</code> 或貼離線作業碼。</div><div><b>③ 標點與相容性防呆</b>：文章中的中英文標點會保留閱讀並自動跳過；若誤選鍵盤或混入打不出的字，下方會即時提示並提供「一鍵切換鍵盤」或「移除打不出的字」。</div><div><b>④ 學生交卷</b>：學生完成後會獲得一串防篡改交卷碼（<code>TS1|...</code>），貼回 LINE／Classroom 班群，老師切到「✅ 10 秒批次批改」即可整批改完。</div>',
+    hwGradeGuideTitle: '📖 批次批改與防篡改驗證說明',
+    hwGradeGuideBodyHtml: '<div><b>・直接整段貼上</b>：把 LINE 班群或 Google Classroom 留言區整批複製貼到下方，<b>混雜學生聊天文字也沒關係</b>，系統會自動抓取每一串 <code>TS1|...</code>。</div><div><b>・交卷碼欄位格式</b>：<code>TS1|姓名|作業ID|準確率%|速度(鍵/分)|耗時(秒)|PASS/RETRY|弱點鍵|4碼防篡改碼</code></div><div><b>・防篡改抓包</b>：若學生手動偷改準確率、速度或 <code>PASS</code>，末 4 碼校驗會不符並在表格標紅 <b>TAMPERED</b>。</div><div><b>・自動去重＋全班弱點</b>：勾選「同學生自動取最高分」會保留最佳成績並紀錄作答次數；同時列出全班 Top 5 弱點鍵，並可一鍵匯出 Excel (<code>.csv</code>)。</div>',
+    hwJoinGuideHtml: '<b>👋 學生作答 3 步驟</b>：① 填寫班級座號姓名 → ② 貼上老師給的作業連結或離線作業碼（或直接點連結／匯入 <code>.hw.json</code>）→ ③ 寫完後按「<b>複製交卷碼</b>」貼回班群或 Classroom 交卷！',
     hwFieldTitle: '作業名稱',
     hwTitlePh: '例如：五年級注音期中測驗',
     hwFieldTeacher: '老師名稱（選填）',
@@ -2183,6 +2206,11 @@ const I18N = {
     hwTabCreate: '📝 Create Assignment',
     hwTabGrade: '✅ 10s Batch Grader',
     hwTabJoin: '📥 Join Assignment',
+    hwCreateGuideSummary: '💡 30-second guide: Serverless distribution, validation & student turn-in',
+    hwCreateGuideBodyHtml: '<div><b>1. Zero server, zero login</b>: Your assignment settings & text are compressed into a shareable <code>#hw=...</code> URL and offline code (<code>TSHWZ1-...</code>); identical content always produces the same Assignment ID.</div><div><b>2. Online & offline ready</b>: Links generated from local offline files automatically point to the live online URL for easy sharing; air-gapped labs can use offline codes or <code>.hw.json</code> files.</div><div><b>3. Smart compatibility check</b>: Punctuation stays visible for reading and is auto-skipped; incompatible characters trigger instant warnings with 1-click keyboard switch or cleanup.</div><div><b>4. Student turn-in</b>: Students finish and copy a tamper-evident code (<code>TS1|...</code>) into Classroom/chat — switch to <b>10s Batch Grader</b> to grade the whole class at once.</div>',
+    hwGradeGuideTitle: '📖 How Batch Grading & Tamper Verification Work',
+    hwGradeGuideBodyHtml: '<div><b>• Paste raw chat logs</b>: Copy the entire Google Classroom / Teams / chat thread below — <b>extra chatter is ignored</b>; every <code>TS1|...</code> code is extracted automatically.</div><div><b>• Submission format</b>: <code>TS1|Student|HwID|Acc%|Speed|TimeSec|PASS/RETRY|WeakKeys|4-char-Hash</code></div><div><b>• Anti-tamper detection</b>: If a student edits accuracy, speed, or <code>PASS</code> manually, the 4-char checksum fails and the row is flagged red as <b>TAMPERED</b>.</div><div><b>• Dedupe & Excel export</b>: Keeps each student’s best verified score, highlights the class’s Top 5 weak keys, and exports a clean UTF-8 BOM Excel <code>.csv</code>.</div>',
+    hwJoinGuideHtml: '<b>👋 3 Steps for Students</b>: ① Enter your Class/Name → ② Paste your teacher’s link or offline code (or import <code>.hw.json</code>) → ③ Copy your completion code (<code>TS1|...</code>) and submit it to your teacher!',
     hwFieldTitle: 'Assignment Title',
     hwTitlePh: 'e.g., Grade 5 Touch Typing Quiz',
     hwFieldTeacher: 'Teacher Name (Optional)',
@@ -24286,6 +24314,11 @@ const GLOBAL_I18N_EXTRA = {
     sharePresetCustom: '自定义标准',
     shareSpeedUnit: '键/分',
     shareCriteriaPrefix: '标准：',
+    hwCreateGuideSummary: '💡 30 秒看懂：免后端作业派发、防呆检查与学生交卷流程',
+    hwCreateGuideBodyHtml: '<div><b>① 免注册、零服务器</b>：作业设置与文章会压缩编码在 <code>#hw=...</code> 链接与离线作业码（<code>TSHWZ1-...</code>）中；相同内容永远产生相同作业 ID。</div><div><b>② 在线／离线皆可用</b>：即使在本机双击 <code>index.html</code> 出题，复制出的链接也会自动指向在线正式网址；断网机房可下载 <code>.hw.json</code> 或贴离线作业码。</div><div><b>③ 标点与兼容性防呆</b>：文章中的中英文标点会保留阅读并自动跳过；若误选键盘或混入打不出的字，下方会即时提示并提供「一键切换键盘」或「移除打不出的字」。</div><div><b>④ 学生交卷</b>：学生完成后会获得一串防篡改交卷码（<code>TS1|...</code>），贴回班级群，老师切到「✅ 10 秒批次批改」即可整批改完。</div>',
+    hwGradeGuideTitle: '📖 批次批改与防篡改验证说明',
+    hwGradeGuideBodyHtml: '<div><b>・直接整段粘贴</b>：把班级群或作业评论区整批复制贴到下方，<b>混杂学生聊天文字也没关系</b>，系统会自动抓取每一串 <code>TS1|...</code>。</div><div><b>・交卷码字段格式</b>：<code>TS1|姓名|作业ID|准确率%|速度(键/分)|耗时(秒)|PASS/RETRY|弱点键|4码防篡改码</code></div><div><b>・防篡改抓包</b>：若学生手动偷改准确率、速度或 <code>PASS</code>，末 4 码校验会不符并在表格标红 <b>TAMPERED</b>。</div><div><b>・自动去重＋全班弱点</b>：勾选「同学生自动取最高分」会保留最佳成绩并记录作答次数；同时列出全班 Top 5 弱点键，并可一键导出 Excel (<code>.csv</code>)。</div>',
+    hwJoinGuideHtml: '<b>👋 学生作答 3 步骤</b>：① 填写班级座号姓名 → ② 粘贴老师给的作业链接或离线作业码（或导入 <code>.hw.json</code>）→ ③ 写完后按「<b>复制交卷码</b>」贴回班级群交卷！',
     aboutModalTitle: 'ℹ️ 使用说明与关于 多语盲打入门',
     aboutModalSub: '免费、零广告、100% 离线可用 — 为全球学习者打造的多语盲打入门工具。',
     aboutTabGuide: '📖 完整使用说明',

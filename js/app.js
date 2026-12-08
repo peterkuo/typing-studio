@@ -1757,7 +1757,8 @@ function updateUI() {
   const unlockedCount = state.options.unlockAll
     ? 41
     : getUnlockedKeysForLesson(Math.max(getUnlockedLessonForActiveLayout(), state.currentLesson), layout).length;
-  document.getElementById('drawer-unlocked').textContent = unlockedCount;
+  const dUnlEl = document.getElementById('drawer-unlocked');
+  if (dUnlEl) dUnlEl.textContent = unlockedCount;
 
   const lesson = lessonsList.find(l => l.id === state.currentLesson) || lessonsList[0];
   document.getElementById('lesson-select').value = String(state.currentLesson);
@@ -3994,16 +3995,28 @@ function init() {
   bindUiLangSelect('drawer-uilang-select');
   bindUiLangSelect('opt-uilang-select');
 
-  // 頂部自動收縮抽屜互動
-  const hoverZone = document.getElementById('top-hover-zone');
+  // 頂部主選單改為純點擊展開（不因滑鼠移過自動蓋掉頂部快捷按鈕，零誤觸干擾）
   const drawer = document.getElementById('top-drawer');
-  const handle = document.getElementById('drawer-handle');
+  const btnOpenMenu = document.getElementById('btn-open-menu');
+  const btnCloseDrawer = document.getElementById('btn-close-drawer');
   const btnPin = document.getElementById('btn-pin-drawer');
 
-  hoverZone.addEventListener('mouseenter', () => setDrawerOpen(true));
-  handle.addEventListener('click', () => setDrawerOpen(true));
-  drawer.addEventListener('mouseenter', () => clearTimeout(state.drawerCloseTimer));
-  drawer.addEventListener('mouseleave', scheduleDrawerClose);
+  btnOpenMenu?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = drawer?.classList.contains('drawer-open');
+    setDrawerOpen(!isOpen);
+    e.currentTarget.blur();
+  });
+  btnCloseDrawer?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setDrawerOpen(false);
+    e.currentTarget.blur();
+  });
+  document.addEventListener('click', (e) => {
+    if (!drawer || !drawer.classList.contains('drawer-open') || state.drawerPinned) return;
+    if (drawer.contains(e.target) || (btnOpenMenu && btnOpenMenu.contains(e.target))) return;
+    setDrawerOpen(false);
+  });
 
   btnPin.addEventListener('click', (e) => {
     state.drawerPinned = !state.drawerPinned;

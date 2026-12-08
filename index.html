@@ -27765,9 +27765,7 @@ function init() {
   document.getElementById('btn-test-sound')?.addEventListener('click', (e) => {
     const layout = getActiveLayout();
     const sampleWord = VOICE_TEST_SAMPLES[layout] || 'hello';
-    const isVoice = (state.options.soundMode || 'zhuyin') === 'zhuyin';
     playTone(true, true, 'KeyF', sampleWord);
-    setTimeout(() => playTone(false, true), isVoice ? 950 : 520);
     e.target.blur();
   });
 

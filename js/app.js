@@ -2195,7 +2195,7 @@ function renderReports() {
   const kbStats = getLayoutStats(activeKbLayout);
   const kbMetaRep = (typeof KEYBOARD_LAYOUTS !== 'undefined' && KEYBOARD_LAYOUTS.find(k => k.id === activeKbLayout)) || { flag: '', nativeLabel: activeKbLayout };
   const kbBadgeEl = document.getElementById('rep-active-kb-badge');
-  if (kbBadgeEl) kbBadgeEl.textContent = `⌨️ ${kbMetaRep.flag} ${kbMetaRep.nativeLabel}`;
+  if (kbBadgeEl) kbBadgeEl.textContent = `${kbMetaRep.flag} ${kbMetaRep.nativeLabel}`;
   document.getElementById('rep-total-keys').textContent = (kbStats.totalKeystrokes || 0).toLocaleString();
   renderMasteryHeatmap();
 

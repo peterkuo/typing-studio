@@ -352,7 +352,7 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
 
       if (k.wide) {
         keyEl.className = 'key-cap key-space relative rounded-xl border flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide select-none';
-        keyEl.innerHTML = `<span>${(isLatin || isKo || pack) ? 'SPACE' : k.label}</span>`;
+        keyEl.innerHTML = `<span>${(isLatin || isKo || pack) ? 'SPACE' : k.label}</span><span id="key-space-voice-icon" class="hidden ml-1.5 text-xs opacity-80">🔊</span>`;
       } else if (pack && pack.nonLatinKeycaps) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
         const nativeCh = pack.keyOverrides && pack.keyOverrides[k.code];
@@ -399,6 +399,23 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
       }
       rowEl.appendChild(keyEl);
     });
+
+    // 基準排（Row 2）最右側附加 ENTER 🔊 語音發音鍵（僅在語音模式顯示，不影響 41 鍵座標）
+    if (rIdx === 2) {
+      const enterEl = document.createElement('div');
+      enterEl.id = 'key-Enter';
+      enterEl.dataset.code = 'Enter';
+      enterEl.title = 'Enter — 🔊';
+      enterEl.className = 'key-cap key-enter-voice hidden relative rounded-xl border flex flex-col items-center justify-center select-none cursor-pointer';
+      enterEl.innerHTML = `
+        <span class="text-[11px] sm:text-xs font-bold leading-none tracking-wide">ENTER</span>
+        <span class="text-xs sm:text-sm leading-none mt-0.5">🔊</span>
+      `;
+      enterEl.addEventListener('click', () => {
+        if (typeof triggerVoiceReplay === 'function') triggerVoiceReplay('Enter');
+      });
+      rowEl.appendChild(enterEl);
+    }
 
     container.appendChild(rowEl);
   });

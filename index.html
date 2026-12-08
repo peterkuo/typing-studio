@@ -424,6 +424,28 @@ body {
   height: clamp(40px, 6.6vh, 58px);
 }
 
+/* 語音發音專區：基準排右側 ENTER 🔊 鍵（僅在「按鍵語音」模式顯示） */
+.key-cap.key-enter-voice {
+  width: clamp(58px, 7.2vw, 90px);
+  background-color: rgba(14, 165, 233, 0.12);
+  border-color: rgba(14, 165, 233, 0.42);
+  color: #0369a1;
+}
+html.theme-dark .key-cap.key-enter-voice,
+html.theme-forest .key-cap.key-enter-voice,
+html.theme-warmdark .key-cap.key-enter-voice,
+html.theme-lavender_dark .key-cap.key-enter-voice,
+html.theme-hc_dark .key-cap.key-enter-voice,
+html.theme-amber_dark .key-cap.key-enter-voice {
+  background-color: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+body.is-fullscreen .key-cap.key-enter-voice {
+  width: calc(var(--fs-key-w, 80px) * 1.32);
+  height: var(--fs-key-h, 80px);
+}
+
 .key-cap.active-target {
   background-color: #facc15 !important;
   color: #0f172a !important;
@@ -1847,7 +1869,7 @@ const I18N = {
     aboutSpiritTitle: '🇹🇼 來自臺灣的善意・永久免費・歡迎自由魔改',
     aboutSpiritBody: '這套軟體永久免費、絕不收費、零廣告，程式碼完全開源，非常歡迎大家自由魔改、客製化給學校或孩子使用！本專案來自臺灣，希望大家能多多喜歡臺灣，也願我們一起多做善事、傳遞善念，把好用與溫暖分享給世界。',
     guideVoiceTitle: '🔊 語音朗讀與 15 國發音完整說明',
-    guideVoiceBodyHtml: '<div><b>・三種音效模式</b>（第 3 列或「⚙️ 設定 → 音效回饋」可切換）：<b>語音朗讀</b>（課程念符號／字母；「詞彙實戰」不在逐鍵發音，而是<b>拼完整個字詞時自動朗讀母語發音</b>）、<b>鋼琴音階</b>（悅耳音高提示）、<b>輕快敲擊音</b>（零延遲專注；英文空白鍵一律靜音）。</div><div><b>・為什麼某個語言沒發音？</b> 本工具 100% 純前端離線，發音使用瀏覽器與作業系統內建語音引擎；若本機尚未安裝該國語音包，程式會自動改回敲擊音提示。</div><div><b>・啟用 15 國母語發音最快方法</b>：<br>&nbsp;&nbsp;1. <b>首推免安裝（連網）</b>：改用 Windows 內建 <b>Microsoft Edge</b> 開啟，免裝套件即內建全部 15 國自然雲端語音！<br>&nbsp;&nbsp;2. <b>Windows 10/11 離線語音包</b>：按 <b>Win+I</b> → 時間與語言 → 語音 →「<b>管理語音</b>」→ 新增語音（安裝完完全重開瀏覽器）。<br>&nbsp;&nbsp;3. <b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音。</div><div><b>・立即測試</b>：點「⚙️ 設定」→ 音效回饋旁的「<b>🔊 試聽</b>」即可用該鍵盤語言念一句招呼語，確認發音是否就緒（亦內建防喇叭休眠保活，避免藍牙／HDMI 吃音）。</div>',
+    guideVoiceBodyHtml: '<div><b>・三種音效模式</b>（第 3 列或「⚙️ 設定 → 音效回饋」可切換）：<b>語音朗讀</b>（課程念符號／字母；「詞彙實戰」不在逐鍵發音，而是<b>拼完整個字詞時自動朗讀母語發音</b>）、<b>鋼琴音階</b>（悅耳音高提示）、<b>輕快敲擊音</b>（零延遲專注；英文空白鍵一律靜音）。</div><div><b>・隨時重聽發音（語音模式專屬鍵）</b>：開啟「按鍵語音」時，虛擬鍵盤右側會出現 <b>ENTER 🔊</b>，空白鍵也會標示 🔊。<b>英／日／韓／歐等 14 國</b>打字中按 <b>Space</b> 聽目前單字、停在空白按 <b>Enter</b> 重聽剛打完的單字；<b>台灣注音</b>按 <b>Enter</b> 聽目前詞彙，剛進新詞尚未打注音前按 <b>Space</b> 重聽前一個詞（不扣分、不干擾一聲）。</div><div><b>・為什麼某個語言沒發音？</b> 本工具 100% 純前端離線，發音使用瀏覽器與作業系統內建語音引擎；若本機尚未安裝該國語音包，程式會自動改回敲擊音提示。</div><div><b>・啟用 15 國母語發音最快方法</b>：<br>&nbsp;&nbsp;1. <b>首推免安裝（連網）</b>：改用 Windows 內建 <b>Microsoft Edge</b> 開啟，免裝套件即內建全部 15 國自然雲端語音！<br>&nbsp;&nbsp;2. <b>Windows 10/11 離線語音包</b>：按 <b>Win+I</b> → 時間與語言 → 語音 →「<b>管理語音</b>」→ 新增語音（安裝完完全重開瀏覽器）。<br>&nbsp;&nbsp;3. <b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音。</div><div><b>・立即測試</b>：點「⚙️ 設定」→ 音效回饋旁的「<b>🔊 試聽</b>」即可用該鍵盤語言念一句招呼語，確認發音是否就緒（亦內建防喇叭休眠保活，避免藍牙／HDMI 吃音）。</div>',
     guideCard1Title: '🎯 課程練習、詞彙實戰與自訂匯入',
     guideCard1Body: '「課程練習」從基準鍵 F／J 循序練完 41 鍵；「詞彙實戰」採用真實詞頻語料抽選，還可在詞庫選單點「＋自訂匯入」貼上自己的單字表（支援「apple,蘋果」或「圖書館,library」格式）。',
     guideCard2Title: '🌐 15×15×15 自由混搭與語言精簡',
@@ -2274,7 +2296,7 @@ const I18N = {
     aboutSpiritTitle: '🇹🇼 Made with Love in Taiwan · Free Forever · Fork & Mod Welcome',
     aboutSpiritBody: 'This app is 100% free forever with zero ads, and completely open source — feel free to fork, remix, and customize it for your classroom or community! Crafted in Taiwan; we hope you come to love Taiwan, and may we all do good deeds and pass kindness forward.',
     guideVoiceTitle: '🔊 Speech Pronunciation & 15-Language Audio Guide',
-    guideVoiceBodyHtml: '<div><b>• 3 Audio Modes</b> (switch in Row 3 or <b>⚙️ Options → Sound Feedback</b>): <b>Voice Readout</b> (speaks symbols/letters in Lessons; in Word Drills it stays silent per key and <b>pronounces the full word automatically upon completion</b>), <b>Piano Scale</b> (melodic pitch cues), and <b>Soft Click</b> (zero-latency focus; English Spacebar is always silent).</div><div><b>• Why is a language silent or falling back to clicks?</b> Because this app runs 100% client-side offline, speech uses your browser/OS built-in voice engine (Web Speech API). If a language pack is not installed yet, it automatically falls back to soft clicks.</div><div><b>• Fastest way to enable all 15 native voices</b>:<br>&nbsp;&nbsp;1. <b>Zero-install (online)</b>: Open in <b>Microsoft Edge</b> — built-in natural cloud voices work for all 15 languages out of the box!<br>&nbsp;&nbsp;2. <b>Windows 10/11 offline packs</b>: Press <b>Win+I</b> → Time &amp; language → Speech → <b>Manage voices</b> → Add voices, then restart your browser.<br>&nbsp;&nbsp;3. <b>macOS</b>: System Settings → Accessibility → Spoken Content → System Voice → Manage Voices.</div><div><b>• Test immediately</b>: Click <b>🔊 Test</b> in <b>⚙️ Options → Sound Feedback</b> to hear a native greeting in your active keyboard language (includes anti-sleep keep-alive for Bluetooth/HDMI speakers).</div>',
+    guideVoiceBodyHtml: '<div><b>• 3 Audio Modes</b> (switch in Row 3 or <b>⚙️ Options → Sound Feedback</b>): <b>Voice Readout</b> (speaks symbols/letters in Lessons; in Word Drills it stays silent per key and <b>pronounces the full word automatically upon completion</b>), <b>Piano Scale</b> (melodic pitch cues), and <b>Soft Click</b> (zero-latency focus; English Spacebar is always silent).</div><div><b>• Instant Voice Replay Keys (Voice Mode only)</b>: When Voice Readout is active, <b>ENTER 🔊</b> appears on the right of the home row and 🔊 appears on Spacebar. For <b>14 languages</b>, press <b>Space</b> mid-word to hear the current word and <b>Enter</b> on Space to replay the just-finished word; for <b>Taiwan Zhuyin</b>, press <b>Enter</b> for the current word or <b>Space</b> before starting a new word to replay the previous word (zero error penalty).</div><div><b>• Why is a language silent or falling back to clicks?</b> Because this app runs 100% client-side offline, speech uses your browser/OS built-in voice engine (Web Speech API). If a language pack is not installed yet, it automatically falls back to soft clicks.</div><div><b>• Fastest way to enable all 15 native voices</b>:<br>&nbsp;&nbsp;1. <b>Zero-install (online)</b>: Open in <b>Microsoft Edge</b> — built-in natural cloud voices work for all 15 languages out of the box!<br>&nbsp;&nbsp;2. <b>Windows 10/11 offline packs</b>: Press <b>Win+I</b> → Time &amp; language → Speech → <b>Manage voices</b> → Add voices, then restart your browser.<br>&nbsp;&nbsp;3. <b>macOS</b>: System Settings → Accessibility → Spoken Content → System Voice → Manage Voices.</div><div><b>• Test immediately</b>: Click <b>🔊 Test</b> in <b>⚙️ Options → Sound Feedback</b> to hear a native greeting in your active keyboard language (includes anti-sleep keep-alive for Bluetooth/HDMI speakers).</div>',
     guideCard1Title: '🎯 Lessons, Word Drills & Custom Import',
     guideCard1Body: 'Master all 41 keys step by step from home row (F / J), then practice real frequency-weighted vocabulary. Click “+ Custom Import” in Word Drills to paste your own lists (supports “apple,蘋果” or “圖書館,library”).',
     guideCard2Title: '🌐 15×15×15 Mix & Match + Language Filter',
@@ -4039,7 +4061,7 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
 
       if (k.wide) {
         keyEl.className = 'key-cap key-space relative rounded-xl border flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide select-none';
-        keyEl.innerHTML = `<span>${(isLatin || isKo || pack) ? 'SPACE' : k.label}</span>`;
+        keyEl.innerHTML = `<span>${(isLatin || isKo || pack) ? 'SPACE' : k.label}</span><span id="key-space-voice-icon" class="hidden ml-1.5 text-xs opacity-80">🔊</span>`;
       } else if (pack && pack.nonLatinKeycaps) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
         const nativeCh = pack.keyOverrides && pack.keyOverrides[k.code];
@@ -4086,6 +4108,23 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
       }
       rowEl.appendChild(keyEl);
     });
+
+    // 基準排（Row 2）最右側附加 ENTER 🔊 語音發音鍵（僅在語音模式顯示，不影響 41 鍵座標）
+    if (rIdx === 2) {
+      const enterEl = document.createElement('div');
+      enterEl.id = 'key-Enter';
+      enterEl.dataset.code = 'Enter';
+      enterEl.title = 'Enter — 🔊';
+      enterEl.className = 'key-cap key-enter-voice hidden relative rounded-xl border flex flex-col items-center justify-center select-none cursor-pointer';
+      enterEl.innerHTML = `
+        <span class="text-[11px] sm:text-xs font-bold leading-none tracking-wide">ENTER</span>
+        <span class="text-xs sm:text-sm leading-none mt-0.5">🔊</span>
+      `;
+      enterEl.addEventListener('click', () => {
+        if (typeof triggerVoiceReplay === 'function') triggerVoiceReplay('Enter');
+      });
+      rowEl.appendChild(enterEl);
+    }
 
     container.appendChild(rowEl);
   });
@@ -38755,6 +38794,7 @@ function updateVoicePackHintUI() {
 }
 
 function updateUI() {
+  syncVoiceReplayKeysUI();
   const layout = getActiveLayout();
   const isEnLayout = layout === 'en_qwerty';
   const lessonsList = getLessonsForLayout(layout);
@@ -39515,6 +39555,118 @@ function handleOnboardingKey(e) {
   }
 }
 
+function isVoiceModeActive() {
+  return !!(state.options.sound && (state.options.soundMode || 'zhuyin') === 'zhuyin');
+}
+
+function syncVoiceReplayKeysUI() {
+  const show = isVoiceModeActive();
+  const enterEl = document.getElementById('key-Enter');
+  const spaceIcon = document.getElementById('key-space-voice-icon');
+  const prevHidden = enterEl ? enterEl.classList.contains('hidden') : true;
+  if (enterEl) enterEl.classList.toggle('hidden', !show);
+  if (spaceIcon) spaceIcon.classList.toggle('hidden', !show);
+  // 僅當 Enter 鍵顯隱狀態切換時重算浮動雙手，確保十指精準對齊基準鍵
+  if (enterEl && prevHidden !== !show) {
+    requestAnimationFrame(() => {
+      if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
+      if (typeof updateKeyboardVisuals === 'function') updateKeyboardVisuals();
+    });
+  }
+}
+
+function speakWordForLayout(text, layout) {
+  if (!text) return;
+  const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
+  const ttsLang = gPack ? gPack.ttsLang
+    : layout === 'en_qwerty' ? 'en-US'
+    : layout === 'ja_romaji' ? 'ja-JP'
+    : layout === 'ko_2set' ? 'ko-KR'
+    : layout === 'es_qwerty' ? 'es-ES'
+    : 'zh-TW';
+  speakText(text, ttsLang, 1.0);
+}
+
+function triggerVoiceReplay(keyCode) {
+  if (!isVoiceModeActive()) return false;
+  const target = state.flatTargets[state.cursor];
+  if (!target) return false;
+  const layout = getActiveLayout();
+  const isZhuyin = layout === 'zhuyin';
+
+  // 判斷是否應該攔截此按鍵作為發音鍵
+  let textToSpeak = '';
+  let speakKeyFallback = null;
+
+  if (state.tab === 'words' && !state.articleData) {
+    const curWord = (target.wordIdx !== undefined && state.wordItems[target.wordIdx])
+      ? state.wordItems[target.wordIdx].word : '';
+    const isStartOfNewWord = (target.wordIdx > 0 && state.cursor > 0 &&
+      state.flatTargets[state.cursor - 1]?.wordIdx !== target.wordIdx);
+
+    if (isZhuyin) {
+      if (keyCode === 'Enter') {
+        textToSpeak = curWord;
+      } else if (keyCode === 'Space') {
+        // 台灣注音：剛進新詞且還沒打任何符號前按 Space → 播前一個詞（第 0 詞開頭則播第 0 詞）
+        if (isStartOfNewWord) {
+          textToSpeak = state.wordItems[target.wordIdx - 1]?.word || curWord;
+        } else if (state.cursor === 0 && target.code !== 'Space') {
+          textToSpeak = curWord;
+        } else {
+          return false; // 詞中保留給一聲或正常判錯
+        }
+      } else {
+        return false;
+      }
+    } else {
+      // 非注音 14 國：打字中按 Space（或 Enter）念目前單字；游標在 Space 時按 Enter 重念剛打完的單字
+      if (keyCode === 'Space') {
+        if (target.isWordSpace || target.code === 'Space') return false; // 放行進下一字
+        textToSpeak = curWord;
+      } else if (keyCode === 'Enter') {
+        textToSpeak = curWord;
+      } else {
+        return false;
+      }
+    }
+  } else if (state.articleData) {
+    if (keyCode === 'Space' && (isZhuyin || target.code === 'Space')) return false;
+    if (keyCode !== 'Enter' && keyCode !== 'Space') return false;
+    const tokens = state.articleData.tokens || [];
+    const idx = Math.max(0, target.tokenIdx || 0);
+    if (isZhuyin || layout === 'ja_romaji' || layout === 'zh_pinyin') {
+      textToSpeak = tokens.slice(idx, idx + 8).map(tk => tk.ch).join('').trim();
+    } else {
+      let s = idx, eIdx = idx;
+      while (s > 0 && tokens[s - 1] && tokens[s - 1].typable && tokens[s - 1].ch !== ' ') s--;
+      while (eIdx < tokens.length && tokens[eIdx] && tokens[eIdx].typable && tokens[eIdx].ch !== ' ') eIdx++;
+      textToSpeak = tokens.slice(s, eIdx).map(tk => tk.ch).join('').trim();
+    }
+  } else if (state.tab === 'lessons') {
+    if (keyCode === 'Space' && (isZhuyin || target.code === 'Space')) return false;
+    if (keyCode !== 'Enter' && keyCode !== 'Space') return false;
+    speakKeyFallback = target.code;
+  } else {
+    return false;
+  }
+
+  const el = document.getElementById(`key-${keyCode}`);
+  if (el) {
+    el.classList.add('pressed-ok');
+    setTimeout(() => el.classList.remove('pressed-ok'), 150);
+  }
+  if (textToSpeak) {
+    speakWordForLayout(textToSpeak, layout);
+    return true;
+  }
+  if (speakKeyFallback) {
+    playTone(true, true, speakKeyFallback);
+    return true;
+  }
+  return false;
+}
+
 function handleKeyDown(e) {
   // 15 秒 F/J 新手盲打引導開啟時，優先攔截 F / J 與 Esc
   const onboardingModal = document.getElementById('onboarding-modal');
@@ -39544,6 +39696,14 @@ function handleKeyDown(e) {
     activeEl.blur();
   }
   if (activeTag === 'SELECT') activeEl.blur();
+
+  // 語音模式發音捷徑鍵：Enter（全 15 國）與 Space（非注音詞中／注音進新詞首鍵前重聽前詞）
+  if ((e.code === 'Enter' || e.code === 'Space') && isVoiceModeActive()) {
+    if (triggerVoiceReplay(e.code)) {
+      e.preventDefault();
+      return;
+    }
+  }
 
   if (CODE_TO_KEY[e.code]) {
     e.preventDefault();

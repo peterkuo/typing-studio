@@ -1737,6 +1737,7 @@ function updateVoicePackHintUI() {
 }
 
 function updateUI() {
+  syncVoiceReplayKeysUI();
   const layout = getActiveLayout();
   const isEnLayout = layout === 'en_qwerty';
   const lessonsList = getLessonsForLayout(layout);
@@ -2497,6 +2498,118 @@ function handleOnboardingKey(e) {
   }
 }
 
+function isVoiceModeActive() {
+  return !!(state.options.sound && (state.options.soundMode || 'zhuyin') === 'zhuyin');
+}
+
+function syncVoiceReplayKeysUI() {
+  const show = isVoiceModeActive();
+  const enterEl = document.getElementById('key-Enter');
+  const spaceIcon = document.getElementById('key-space-voice-icon');
+  const prevHidden = enterEl ? enterEl.classList.contains('hidden') : true;
+  if (enterEl) enterEl.classList.toggle('hidden', !show);
+  if (spaceIcon) spaceIcon.classList.toggle('hidden', !show);
+  // 僅當 Enter 鍵顯隱狀態切換時重算浮動雙手，確保十指精準對齊基準鍵
+  if (enterEl && prevHidden !== !show) {
+    requestAnimationFrame(() => {
+      if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
+      if (typeof updateKeyboardVisuals === 'function') updateKeyboardVisuals();
+    });
+  }
+}
+
+function speakWordForLayout(text, layout) {
+  if (!text) return;
+  const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
+  const ttsLang = gPack ? gPack.ttsLang
+    : layout === 'en_qwerty' ? 'en-US'
+    : layout === 'ja_romaji' ? 'ja-JP'
+    : layout === 'ko_2set' ? 'ko-KR'
+    : layout === 'es_qwerty' ? 'es-ES'
+    : 'zh-TW';
+  speakText(text, ttsLang, 1.0);
+}
+
+function triggerVoiceReplay(keyCode) {
+  if (!isVoiceModeActive()) return false;
+  const target = state.flatTargets[state.cursor];
+  if (!target) return false;
+  const layout = getActiveLayout();
+  const isZhuyin = layout === 'zhuyin';
+
+  // 判斷是否應該攔截此按鍵作為發音鍵
+  let textToSpeak = '';
+  let speakKeyFallback = null;
+
+  if (state.tab === 'words' && !state.articleData) {
+    const curWord = (target.wordIdx !== undefined && state.wordItems[target.wordIdx])
+      ? state.wordItems[target.wordIdx].word : '';
+    const isStartOfNewWord = (target.wordIdx > 0 && state.cursor > 0 &&
+      state.flatTargets[state.cursor - 1]?.wordIdx !== target.wordIdx);
+
+    if (isZhuyin) {
+      if (keyCode === 'Enter') {
+        textToSpeak = curWord;
+      } else if (keyCode === 'Space') {
+        // 台灣注音：剛進新詞且還沒打任何符號前按 Space → 播前一個詞（第 0 詞開頭則播第 0 詞）
+        if (isStartOfNewWord) {
+          textToSpeak = state.wordItems[target.wordIdx - 1]?.word || curWord;
+        } else if (state.cursor === 0 && target.code !== 'Space') {
+          textToSpeak = curWord;
+        } else {
+          return false; // 詞中保留給一聲或正常判錯
+        }
+      } else {
+        return false;
+      }
+    } else {
+      // 非注音 14 國：打字中按 Space（或 Enter）念目前單字；游標在 Space 時按 Enter 重念剛打完的單字
+      if (keyCode === 'Space') {
+        if (target.isWordSpace || target.code === 'Space') return false; // 放行進下一字
+        textToSpeak = curWord;
+      } else if (keyCode === 'Enter') {
+        textToSpeak = curWord;
+      } else {
+        return false;
+      }
+    }
+  } else if (state.articleData) {
+    if (keyCode === 'Space' && (isZhuyin || target.code === 'Space')) return false;
+    if (keyCode !== 'Enter' && keyCode !== 'Space') return false;
+    const tokens = state.articleData.tokens || [];
+    const idx = Math.max(0, target.tokenIdx || 0);
+    if (isZhuyin || layout === 'ja_romaji' || layout === 'zh_pinyin') {
+      textToSpeak = tokens.slice(idx, idx + 8).map(tk => tk.ch).join('').trim();
+    } else {
+      let s = idx, eIdx = idx;
+      while (s > 0 && tokens[s - 1] && tokens[s - 1].typable && tokens[s - 1].ch !== ' ') s--;
+      while (eIdx < tokens.length && tokens[eIdx] && tokens[eIdx].typable && tokens[eIdx].ch !== ' ') eIdx++;
+      textToSpeak = tokens.slice(s, eIdx).map(tk => tk.ch).join('').trim();
+    }
+  } else if (state.tab === 'lessons') {
+    if (keyCode === 'Space' && (isZhuyin || target.code === 'Space')) return false;
+    if (keyCode !== 'Enter' && keyCode !== 'Space') return false;
+    speakKeyFallback = target.code;
+  } else {
+    return false;
+  }
+
+  const el = document.getElementById(`key-${keyCode}`);
+  if (el) {
+    el.classList.add('pressed-ok');
+    setTimeout(() => el.classList.remove('pressed-ok'), 150);
+  }
+  if (textToSpeak) {
+    speakWordForLayout(textToSpeak, layout);
+    return true;
+  }
+  if (speakKeyFallback) {
+    playTone(true, true, speakKeyFallback);
+    return true;
+  }
+  return false;
+}
+
 function handleKeyDown(e) {
   // 15 秒 F/J 新手盲打引導開啟時，優先攔截 F / J 與 Esc
   const onboardingModal = document.getElementById('onboarding-modal');
@@ -2526,6 +2639,14 @@ function handleKeyDown(e) {
     activeEl.blur();
   }
   if (activeTag === 'SELECT') activeEl.blur();
+
+  // 語音模式發音捷徑鍵：Enter（全 15 國）與 Space（非注音詞中／注音進新詞首鍵前重聽前詞）
+  if ((e.code === 'Enter' || e.code === 'Space') && isVoiceModeActive()) {
+    if (triggerVoiceReplay(e.code)) {
+      e.preventDefault();
+      return;
+    }
+  }
 
   if (CODE_TO_KEY[e.code]) {
     e.preventDefault();

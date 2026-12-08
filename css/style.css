@@ -388,6 +388,28 @@ body {
   height: clamp(40px, 6.6vh, 58px);
 }
 
+/* 語音發音專區：基準排右側 ENTER 🔊 鍵（僅在「按鍵語音」模式顯示） */
+.key-cap.key-enter-voice {
+  width: clamp(58px, 7.2vw, 90px);
+  background-color: rgba(14, 165, 233, 0.12);
+  border-color: rgba(14, 165, 233, 0.42);
+  color: #0369a1;
+}
+html.theme-dark .key-cap.key-enter-voice,
+html.theme-forest .key-cap.key-enter-voice,
+html.theme-warmdark .key-cap.key-enter-voice,
+html.theme-lavender_dark .key-cap.key-enter-voice,
+html.theme-hc_dark .key-cap.key-enter-voice,
+html.theme-amber_dark .key-cap.key-enter-voice {
+  background-color: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+body.is-fullscreen .key-cap.key-enter-voice {
+  width: calc(var(--fs-key-w, 80px) * 1.32);
+  height: var(--fs-key-h, 80px);
+}
+
 .key-cap.active-target {
   background-color: #facc15 !important;
   color: #0f172a !important;

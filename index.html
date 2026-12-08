@@ -26939,7 +26939,7 @@ function renderLangKeyboardWalls() {
       const cls = active
         ? `inline-flex items-center ${sizeCls} rounded-full font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer`
         : `inline-flex items-center ${sizeCls} rounded-full font-bold border border-slate-400/35 hover:border-sky-500 transition cursor-pointer`;
-      return `<button type="button" data-ui-lang="${item.id}" class="${cls}"><span class="${flagCls}">${item.flag}</span><span>${item.label}</span></button>`;
+      return `<button type="button" lang="${item.id}" dir="ltr" data-ui-lang="${item.id}" class="${cls}"><span class="${flagCls}">${item.flag}</span><span>${item.label}</span></button>`;
     }).join('');
     el.querySelectorAll('button[data-ui-lang]').forEach(btn => {
       btn.addEventListener('click', (e) => {

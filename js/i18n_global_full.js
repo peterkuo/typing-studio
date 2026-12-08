@@ -30,6 +30,7 @@ const GLOBAL_I18N_EXTRA = {
   },
 
   'zh-CN': {
+    hudKbPrefix: '键盘', hudLangPrefix: '语系',
     theme_light: '☀ 柔和米白', theme_sage: '🌿 护眼豆沙绿', theme_sakura: '🌸 柔雾樱粉',
     theme_dark: '☾ 静谧深蓝', theme_forest: '🌲 深夜松林', theme_warmdark: '☕ 暖夜咖啡',
     theme_hc_dark: '♿ 高对比黑黄', theme_hc_light: '♿ 高对比白黑',

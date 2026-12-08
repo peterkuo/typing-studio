@@ -67,10 +67,13 @@
           <button id="btn-open-about" data-i18n="navAbout" type="button" class="px-2.5 py-1 rounded-full font-bold transition-colors border border-slate-400/30 opacity-80 hover:opacity-100 hover:border-sky-500">ℹ️ 說明</button>
         </div>
 
-        <!-- 右側：🌐 語言 · 👤 帳號 ＋ 對稱多語地球 Logo -->
-        <div class="flex items-center gap-1.5 text-xs shrink-0">
+        <!-- 右側：⌨️ 鍵盤 ＋ 🌐 語系（相鄰並列＋清楚標示用途）· 👤 帳號 ＋ 對稱多語地球 Logo -->
+        <div class="flex items-center gap-1.5 text-xs shrink-0 flex-wrap justify-center">
+          <button id="header-kb-btn" type="button" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
+            <span>⌨️</span><span data-i18n="hudKbPrefix" class="opacity-75">鍵盤</span><span id="header-kb-label">🇹🇼 注音</span><span class="text-[10px] opacity-65">▾</span>
+          </button>
           <button id="header-lang-btn" type="button" class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
-            <span>🌐</span><span id="header-lang-label">繁中</span><span class="text-[10px] opacity-65">▾</span>
+            <span>🌐</span><span data-i18n="hudLangPrefix" class="opacity-75">語系</span><span id="header-lang-label">繁中</span><span class="text-[10px] opacity-65">▾</span>
           </button>
           <button id="btn-open-account" type="button" class="px-2.5 py-1 rounded-full bg-slate-500/10 hover:bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-slate-400/30 font-bold transition flex items-center gap-1 cursor-pointer">
             <span>👤</span><span id="drawer-user-name">預設使用者</span>
@@ -83,53 +86,20 @@
         </div>
       </div>
 
-      <!-- 第 2 列（課程與功能列）：⌨️ 鍵盤 · 課程練習 · 當前課程/詞庫與釋義 · 詞彙實戰 ｜ 學習報告 · 👩‍🏫 作業／批改 -->
+      <!-- 第 2 列（固定不位移的課程與功能列）：課程練習＋課程選單 ｜ 詞彙實戰 ｜ 學習報告 · 👩‍🏫 作業／批改 -->
       <div id="header-row-2" class="flex flex-wrap items-center justify-center gap-2 pt-1.5 border-t border-slate-400/20 text-xs">
-        <button id="header-kb-btn" type="button" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
-          <span>⌨️</span><span id="header-kb-label">🇹🇼 注音</span><span class="text-[10px] opacity-65">▾</span>
-        </button>
-
         <button data-tab="lessons" data-i18n="navLessons" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white">課程練習</button>
 
-        <!-- 課程選擇 (Lessons，已移除左右方向按鈕；切到報告／設定時自動隱藏) -->
-        <div id="lesson-controls" class="flex items-center justify-center gap-1.5 flex-wrap">
+        <!-- 課程選單常駐可見（不因切到詞彙實戰而消失，選課立即進入該課） -->
+        <div id="lesson-controls" class="flex items-center justify-center gap-1.5">
           <select id="lesson-select" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <span id="weak-drill-badge" data-i18n="weakBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 border border-rose-500/30">弱點特訓中</span>
           <span id="lesson-new-keys-info" class="hidden xl:inline opacity-70 font-medium"></span>
         </div>
 
-        <button data-tab="words" data-i18n="navWords" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">詞彙實戰</button>
+        <span class="opacity-25 px-0.5">|</span>
 
-        <!-- 詞彙實戰控制 (Words；切到報告／設定時自動隱藏) -->
-        <div id="word-controls" class="hidden flex items-center justify-center gap-1.5 flex-wrap">
-          <select id="zh-deck-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
-          <select id="en-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
-          <select id="ja-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
-          <select id="ko-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
-          <select id="es-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
-          <select id="global-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
-          <select id="ja-romaji-style-select" class="hidden text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <option value="hepburn" data-i18n="romajiStyleHepburn">赫本式 (shi/chi/tsu)</option>
-            <option value="kunrei" data-i18n="romajiStyleKunrei">訓令式 (si/ti/tu)</option>
-          </select>
-          <select id="word-freq-mode" class="text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <option value="zipf" data-i18n="freqZipf">依真實詞頻機率抽選 (預設)</option>
-            <option value="uniform" data-i18n="freqUniform">完全均等亂數</option>
-            <option value="rare" data-i18n="freqRare">進階中低頻加強</option>
-          </select>
-          <select id="word-rank-range" class="text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <option value="all" data-i18n="rangeAll">完整詞庫</option>
-            <option value="500" data-i18n="range500">前 500 核心基礎詞</option>
-            <option value="1500" data-i18n="range1500">前 1,500 常用詞</option>
-            <option value="tail" data-i18n="rangeTail">第 1,001 名後進階詞</option>
-          </select>
-          <span data-i18n="glossLabel" class="font-bold opacity-70">釋義：</span>
-          <select id="words-gloss-select" class="text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
-          <button id="btn-open-import" data-i18n="customImportBtn" class="px-2.5 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 font-bold transition">
-            ＋ 自訂詞庫
-          </button>
-          <span id="word-pool-count" class="hidden xl:inline opacity-70 font-medium"></span>
-        </div>
+        <button data-tab="words" data-i18n="navWords" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">詞彙實戰</button>
 
         <span class="opacity-25 px-0.5">|</span>
 
@@ -137,8 +107,39 @@
         <button id="btn-open-teacher" data-i18n="navTeacher" type="button" class="px-2.5 py-1 rounded-full font-bold transition-colors bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 border border-violet-500/35">👩‍🏫 作業／批改</button>
       </div>
 
-      <!-- 第 3 列（動作與練習選項列，僅練習頁顯示）：浮動手形 · 英文鍵位 · 音效+模式 · 大字體 · 遊戲激勵 · 換一行 · ⛶ 全螢幕 -->
-      <div id="drawer-practice-controls" class="flex flex-wrap items-center justify-center gap-3 pt-1.5 border-t border-slate-400/15 text-xs">
+      <!-- 第 3 列（動作與練習選項列，僅練習頁顯示；詞彙詞庫設定在此獨立顯示，不推動第 2 列按鈕） -->
+      <div id="drawer-practice-controls" class="flex flex-col items-center gap-1.5 pt-1.5 border-t border-slate-400/15 text-xs">
+        <!-- 詞彙實戰詞庫與釋義設定（僅詞彙實戰分頁顯示） -->
+        <div id="word-controls" class="hidden flex items-center justify-center gap-1.5 flex-wrap">
+          <select id="zh-deck-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="en-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="ja-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="ko-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="es-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="global-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="ja-romaji-style-select" class="hidden text-xs font-medium rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+            <option value="hepburn" data-i18n="romajiStyleHepburn">赫本式 (shi/chi/tsu)</option>
+            <option value="kunrei" data-i18n="romajiStyleKunrei">訓令式 (si/ti/tu)</option>
+          </select>
+          <select id="word-freq-mode" class="text-xs font-medium rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+            <option value="zipf" data-i18n="freqZipf">依真實詞頻機率抽選 (預設)</option>
+            <option value="uniform" data-i18n="freqUniform">完全均等亂數</option>
+            <option value="rare" data-i18n="freqRare">進階中低頻加強</option>
+          </select>
+          <select id="word-rank-range" class="text-xs font-medium rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+            <option value="all" data-i18n="rangeAll">完整詞庫</option>
+            <option value="500" data-i18n="range500">前 500 核心基礎詞</option>
+            <option value="1500" data-i18n="range1500">前 1,500 常用詞</option>
+            <option value="tail" data-i18n="rangeTail">第 1,001 名後進階詞</option>
+          </select>
+          <span data-i18n="glossLabel" class="font-bold opacity-70">釋義：</span>
+          <select id="words-gloss-select" class="text-xs font-medium rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <button id="btn-open-import" data-i18n="customImportBtn" class="px-2.5 py-0.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 font-bold transition">
+            ＋ 自訂詞庫
+          </button>
+          <span id="word-pool-count" class="hidden xl:inline opacity-70 font-medium"></span>
+        </div>
+
         <div class="flex items-center justify-center gap-3 flex-wrap">
           <label class="flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" id="toggle-hands" checked class="w-3.5 h-3.5 accent-sky-600 cursor-pointer">

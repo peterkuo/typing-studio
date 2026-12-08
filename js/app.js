@@ -1687,8 +1687,8 @@ function updateUI() {
 
   const isPractice = state.tab === 'lessons' || state.tab === 'words';
   drawerPracticeControls.classList.toggle('hidden', !isPractice);
+  // 課程選單常駐可見（不因切到詞彙實戰而消失，避免第 2 列按鈕位移）；僅隱藏詞彙專屬控制列
   if (!isPractice) {
-    lessonControls?.classList.add('hidden');
     wordControls?.classList.add('hidden');
   }
 
@@ -1708,7 +1708,6 @@ function updateUI() {
   } else if (state.tab === 'words') {
     hudBadge.textContent = gPack ? `${gPack.flag} ${t('navWords')}` : isEnLayout ? t('wordsHudEn') : isJaLayout ? t('wordsHudJa') : isKoLayout ? t('wordsHudKo') : isEsLayout ? t('wordsHudEs') : t('wordsHudZh');
     drillVal.textContent = `${t('groupPrefix')}${state.currentDrill}${t('groupSuffix')}`;
-    lessonControls.classList.add('hidden');
     wordControls.classList.remove('hidden');
 
     const filteredLen = getFilteredWordPool().length;
@@ -4082,7 +4081,11 @@ function init() {
     state.currentLesson = Number(e.target.value);
     state.currentDrill = 1;
     e.target.blur();
-    generateLessonDrill();
+    if (state.tab !== 'lessons') {
+      switchTab('lessons');
+    } else {
+      generateLessonDrill();
+    }
   });
 
   document.getElementById('btn-prev-lesson')?.addEventListener('click', (e) => {

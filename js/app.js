@@ -3047,11 +3047,21 @@ function populateDeckSelects() {
   }
 }
 
+function getDefaultLayoutForUiLang(langId) {
+  if (langId === 'zh-TW') return 'zhuyin';
+  if (langId === 'en') return 'en_qwerty';
+  if (langId === 'ja') return 'ja_romaji';
+  if (langId === 'ko') return 'ko_2set';
+  if (langId === 'es') return 'es_qwerty';
+  const gPack = (typeof getGlobalPackByUiLang === 'function') ? getGlobalPackByUiLang(langId) : null;
+  return gPack ? gPack.layoutId : 'en_qwerty';
+}
+
 function renderLangKeyboardWalls() {
   const lang = state.options.uiLang || 'zh-TW';
   const layout = getActiveLayout();
 
-  const renderUiPills = (containerId) => {
+  const renderUiPills = (containerId, syncKeyboardToo = false) => {
     const el = document.getElementById(containerId);
     if (!el || typeof UI_LANGUAGES === 'undefined') return;
     el.innerHTML = UI_LANGUAGES.map(item => {
@@ -3063,9 +3073,14 @@ function renderLangKeyboardWalls() {
     }).join('');
     el.querySelectorAll('button[data-ui-lang]').forEach(btn => {
       btn.addEventListener('click', (e) => {
-        state.options.uiLang = btn.dataset.uiLang;
-        persistData();
-        applyUiLanguage();
+        const nextLang = btn.dataset.uiLang;
+        state.options.uiLang = nextLang;
+        if (syncKeyboardToo) {
+          switchKeyboardLayout(getDefaultLayoutForUiLang(nextLang));
+        } else {
+          persistData();
+          applyUiLanguage();
+        }
         e.target.blur();
       });
     });
@@ -3089,9 +3104,10 @@ function renderLangKeyboardWalls() {
     });
   };
 
-  renderUiPills('ob-uilang-pills');
+  // 在 15 秒新手引導彈窗點選「🌐 國家/語言」時，同步切換介面語言與該國預設鍵盤（下方 ⌨️ 仍可自由跨語系混搭）
+  renderUiPills('ob-uilang-pills', true);
   renderKbPills('ob-keyboard-pills');
-  renderUiPills('pop-uilang-pills');
+  renderUiPills('pop-uilang-pills', false);
   renderKbPills('pop-keyboard-pills');
 }
 

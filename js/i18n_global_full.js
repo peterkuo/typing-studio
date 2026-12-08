@@ -31,6 +31,7 @@ const GLOBAL_I18N_EXTRA = {
 
   'zh-CN': {
     hudKbPrefix: '键盘', hudLangPrefix: '语系',
+    headerCollapseBtn: '▲ 收起', headerExpandBtn: '▼ 展开',
     hwCompatOkArticle: '✅ 键盘与文章 100% 兼容：共 {units} 字、{keys} 个目标按键，可放心出题。',
     hwCompatOkWords: '✅ 键盘与词表 100% 兼容：全部 {units} 个自定义词汇（共 {keys} 键）皆可练习。',
     hwCompatWarnArticle: '⚠️ 文章中有 {bad} 个字符无法以当前键盘输入（将自动略过：{samples}），其余 {valid}/{total} 字（{keys} 键）可正常练习。',

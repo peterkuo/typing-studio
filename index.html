@@ -560,7 +560,7 @@ body.projector-mode .word-zhuyin-sub {
             <span id="app-brand-title" data-i18n="appTitle" class="text-sm sm:text-base font-black tracking-tight text-sky-600 dark:text-sky-400">多語盲打入門</span>
             <span class="text-[10px] font-bold tracking-wider opacity-55 uppercase">Typing Studio</span>
           </div>
-          <button id="btn-toggle-header-rows" type="button" class="ml-1 px-2 py-0.5 rounded-lg hover:bg-slate-400/15 text-xs font-bold opacity-75 hover:opacity-100 transition cursor-pointer">▲</button>
+          <button id="btn-toggle-header-rows" data-i18n="headerCollapseBtn" type="button" class="ml-1 px-2.5 py-1 rounded-lg hover:bg-slate-400/15 text-xs sm:text-sm font-bold opacity-80 hover:opacity-100 transition cursor-pointer flex items-center gap-1">▲ 收合</button>
         </div>
 
         <!-- 中央：主題快選 · 設定 · ℹ️ 說明 -->
@@ -1883,6 +1883,8 @@ const I18N = {
     hoverHint: '選單',
     hudKbPrefix: '鍵盤',
     hudLangPrefix: '語系',
+    headerCollapseBtn: '▲ 收合',
+    headerExpandBtn: '▼ 展開',
     speedLabel: '速度',
     speedUnit: '鍵/分',
     accuracyLabel: '準確率',
@@ -2306,6 +2308,8 @@ const I18N = {
     hoverHint: 'Menu',
     hudKbPrefix: 'KB',
     hudLangPrefix: 'UI',
+    headerCollapseBtn: '▲ Hide',
+    headerExpandBtn: '▼ Menu',
     speedLabel: 'Speed',
     speedUnit: 'KPM',
     accuracyLabel: 'Acc',
@@ -24311,6 +24315,7 @@ const GLOBAL_I18N_EXTRA = {
 
   'zh-CN': {
     hudKbPrefix: '键盘', hudLangPrefix: '语系',
+    headerCollapseBtn: '▲ 收起', headerExpandBtn: '▼ 展开',
     hwCompatOkArticle: '✅ 键盘与文章 100% 兼容：共 {units} 字、{keys} 个目标按键，可放心出题。',
     hwCompatOkWords: '✅ 键盘与词表 100% 兼容：全部 {units} 个自定义词汇（共 {keys} 键）皆可练习。',
     hwCompatWarnArticle: '⚠️ 文章中有 {bad} 个字符无法以当前键盘输入（将自动略过：{samples}），其余 {valid}/{total} 字（{keys} 键）可正常练习。',
@@ -39051,7 +39056,11 @@ function setDrawerOpen(open) {
   clearTimeout(state.drawerCloseTimer);
   drawer.classList.toggle('drawer-open', open);
   const toggleBtn = document.getElementById('btn-toggle-header-rows');
-  if (toggleBtn) toggleBtn.textContent = open ? '▲' : '▼';
+  if (toggleBtn) {
+    const key = open ? 'headerCollapseBtn' : 'headerExpandBtn';
+    toggleBtn.dataset.i18n = key;
+    toggleBtn.textContent = t(key) || (open ? '▲ 收合' : '▼ 展開');
+  }
   requestAnimationFrame(() => {
     if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
     if (typeof fitPromptToSingleLine === 'function') fitPromptToSingleLine();

@@ -2703,7 +2703,11 @@ function setDrawerOpen(open) {
   clearTimeout(state.drawerCloseTimer);
   drawer.classList.toggle('drawer-open', open);
   const toggleBtn = document.getElementById('btn-toggle-header-rows');
-  if (toggleBtn) toggleBtn.textContent = open ? '▲' : '▼';
+  if (toggleBtn) {
+    const key = open ? 'headerCollapseBtn' : 'headerExpandBtn';
+    toggleBtn.dataset.i18n = key;
+    toggleBtn.textContent = t(key) || (open ? '▲ 收合' : '▼ 展開');
+  }
   requestAnimationFrame(() => {
     if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
     if (typeof fitPromptToSingleLine === 'function') fitPromptToSingleLine();

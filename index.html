@@ -1245,7 +1245,7 @@ const I18N = {
     soundClick: '敲擊音',
     soundClickFull: '清脆敲擊音',
     footerHintZh: '💡 直接偵測實體鍵位，建議切換至「英數輸入模式」以避免系統選字框干擾',
-    footerHintEn: '💡 英文打字模式（中文介面）：直接依實體鍵位練習，建議關閉中文輸入法',
+    footerHintEn: '💡 {kb} — 眼睛看螢幕、手指放基準排；直接讀取實體鍵位，免切系統輸入法即可練習',
     nextKeyPrefix: '下一個按鍵：',
     useFingerPrefix: '→ 請使用「',
     useFingerSuffix: '」',
@@ -1531,7 +1531,7 @@ const I18N = {
     soundClick: 'Key Click',
     soundClickFull: 'Crisp Key Click',
     footerHintZh: '💡 Reads physical keycodes directly — switch OS input to English to avoid IME popups',
-    footerHintEn: '💡 English QWERTY Practice — switch OS input to English for smooth keystroke detection',
+    footerHintEn: '💡 {kb} — Keep eyes on screen; reads physical keys directly (no OS keyboard switch needed)',
     nextKeyPrefix: 'Next key: ',
     useFingerPrefix: '→ Use "',
     useFingerSuffix: '"',
@@ -1822,7 +1822,7 @@ const I18N = {
     weakModeLabel: '🎯 苦手キー特訓モード',
     weakModeBtn: '← 通常レッスンへ戻る',
     footerHintZh: '💡 物理キーを直接読み取るため、IME（日本語/中国語入力）をオフにしなくても練習できます',
-    footerHintEn: '💡 英語タッチタイピング練習 — ホームポジションを意識して画面だけを見て打ちましょう',
+    footerHintEn: '💡 {kb} — 画面だけを見て練習！物理キーを直接読み取るため、IME切替なしで練習できます',
     nextKeyPrefix: '次のキー：',
     useFingerPrefix: '→「',
     useFingerSuffix: '」で押す',
@@ -2105,7 +2105,7 @@ const I18N = {
     weakModeLabel: '🎯 취약 키 집중 특훈',
     weakModeBtn: '← 일반 연습으로',
     footerHintZh: '💡 물리 키를 직접 인식하므로 한/영 전환 없이 바로 연습할 수 있습니다',
-    footerHintEn: '💡 화면만 보며 기본 자리(ㅁㄴㅇㄹ / ㅓㅏㅣ)를 익혀보세요',
+    footerHintEn: '💡 {kb} — 화면만 보며 연습하세요! 물리 키를 직접 인식해 입력기 전환 없이 바로 연습할 수 있습니다',
     nextKeyPrefix: '다음 키: ',
     useFingerPrefix: '→ "',
     useFingerSuffix: '" 사용',
@@ -2388,7 +2388,7 @@ const I18N = {
     weakModeLabel: '🎯 Entrenamiento de teclas difíciles',
     weakModeBtn: '← Volver a lecciones',
     footerHintZh: '💡 Detecta teclas físicas directamente para practicar sin interferencias del sistema',
-    footerHintEn: '💡 Mantén la vista en la pantalla y los dedos en la fila guía (A S D F / J K L Ñ)',
+    footerHintEn: '💡 {kb} — Mira la pantalla; detecta teclas físicas directamente sin cambiar el teclado del sistema',
     nextKeyPrefix: 'Siguiente tecla: ',
     useFingerPrefix: '→ Usa "',
     useFingerSuffix: '"',
@@ -23357,6 +23357,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportDesc: 'Gera PNG offline com nome, data, mapa de 41 teclas e código de verificação.',
     repExportBtn: '📸 Baixar cartão (.png)', repExportDone: '📸 Cartão de progresso baixado (.png)!',
     repCardTitle: 'Certificado de Digitação',
+    footerHintEn: '💡 {kb} — Olhe para a tela; detecta teclas físicas diretamente sem trocar o idioma do sistema',
     gamifyCardTitle: '🏆 Nível e conquistas', gamifyStreakUnit: 'dias seguidos', gamifyBestCombo: 'Melhor combo',
     gamifyNextLv: 'Faltam {n} XP para o próximo nível',
     badge_first_perfect: '💯 Perfeito', badge_first_perfect_desc: '100% de precisão em uma série',
@@ -23377,6 +23378,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportDesc: '自动包含姓名、日期时间、41 键热图与防篡改验证码，100% 离线生成高清 PNG。',
     repExportBtn: '📸 导出成绩单 (.png)', repExportDone: '📸 已下载学习成绩单图片！',
     repCardTitle: '盲打学习成绩单',
+    footerHintEn: '💡 {kb} — 眼睛看屏幕、手指放基准排；直接读取物理键位，无需切换系统输入法',
     gamifyCardTitle: '🏆 学习等级与成就徽章', gamifyStreakUnit: '天连续', gamifyBestCombo: '最高连击',
     gamifyNextLv: '距离下一级还差 {n} XP',
     badge_first_perfect: '💯 完美无瑕', badge_first_perfect_desc: '单回合 100% 准确率',
@@ -23420,6 +23422,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportDesc: 'Buat gambar PNG offline berisi nama, tanggal, peta 41 tombol & kode verifikasi.',
     repExportBtn: '📸 Unduh Kartu (.png)', repExportDone: '📸 Kartu laporan berhasil diunduh (.png)!',
     repCardTitle: 'Sertifikat Latihan Mengetik',
+    footerHintEn: '💡 {kb} — Tatap layar; membaca tombol fisik langsung tanpa perlu ubah keyboard sistem',
     repHeatHint: 'Arahkan kursor atau klik tombol di atas untuk melihat statistik.',
     repHeatDetail: '{key} — Akurasi {acc}% ({hits} benar / {errs} salah)', repHeatDetailNone: '{key} — Belum dilatih',
     repWeakTitle: 'Tombol Paling Sering Salah', repWeakDesc: 'Otomatis mencatat tombol sulit untuk latihan khusus.',
@@ -23478,6 +23481,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportDesc: 'Tạo ảnh PNG offline gồm tên, ngày giờ, bản đồ 41 phím và mã xác thực.',
     repExportBtn: '📸 Tải phiếu ảnh (.png)', repExportDone: '📸 Đã tải xuống phiếu thành tích (.png)!',
     repCardTitle: 'Chứng Nhận Luyện Gõ 10 Ngón',
+    footerHintEn: '💡 {kb} — Nhìn màn hình; nhận phím vật lý trực tiếp không cần đổi bộ gõ hệ thống',
     repHeatHint: 'Di chuột hoặc nhấn vào bất kỳ phím nào để xem chi tiết.',
     repHeatDetail: '{key} — Chính xác {acc}% ({hits} đúng / {errs} sai)', repHeatDetailNone: '{key} — Chưa luyện tập',
     repWeakTitle: 'Phím hay gõ sai nhất', repWeakDesc: 'Tự động ghi nhận phím yếu để luyện riêng.',
@@ -23537,6 +23541,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportDesc: 'Erstellt offline ein PNG mit Name, Datum, 41-Tasten-Heatmap & Prüfcode.',
     repExportBtn: '📸 Zertifikat speichern (.png)', repExportDone: '📸 Lernzertifikat heruntergeladen (.png)!',
     repCardTitle: 'Tipp-Lernzertifikat',
+    footerHintEn: '💡 {kb} — Blick auf den Bildschirm; erkennt physische Tasten direkt ohne System-Umstellung',
     repHeatHint: 'Fahre über eine Taste oder klicke sie an für genaue Werte.',
     repHeatDetail: '{key} — Genauigkeit {acc}% ({hits} richtig / {errs} Fehler)', repHeatDetailNone: '{key} — Noch nicht geübt',
     repWeakTitle: 'Häufigste Fehler-Tasten', repWeakDesc: 'Erkennt automatisch schwierige Tasten für gezieltes Training.',
@@ -23596,6 +23601,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportDesc: 'Genera un PNG offline con nome, data, mappa 41 tasti e codice di verifica.',
     repExportBtn: '📸 Scarica certificato (.png)', repExportDone: '📸 Certificato scaricato (.png)!',
     repCardTitle: 'Certificato di Dattilografia',
+    footerHintEn: '💡 {kb} — Guarda lo schermo; rileva i tasti fisici direttamente senza cambiare tastiera di sistema',
     repHeatHint: 'Passa il mouse o clicca su un tasto per i dettagli.',
     repHeatDetail: '{key} — Precisione {acc}% ({hits} corretti / {errs} errori)', repHeatDetailNone: '{key} — Non ancora esercitato',
     repWeakTitle: 'Tasti con più errori', repWeakDesc: 'Registra automaticamente i tasti difficili per esercizi mirati.',
@@ -23655,6 +23661,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportDesc: 'Génère hors ligne un PNG avec nom, date, carte 41 touches et code de vérification.',
     repExportBtn: '📸 Télécharger (.png)', repExportDone: '📸 Bilan téléchargé (.png) !',
     repCardTitle: 'Certificat de Dactylographie',
+    footerHintEn: '💡 {kb} — Regardez l’écran ; lit les touches physiques directement sans changer le clavier système',
     repHeatHint: 'Survolez ou cliquez une touche pour voir ses statistiques.',
     repHeatDetail: '{key} — Précision {acc}% ({hits} justes / {errs} erreurs)', repHeatDetailNone: '{key} — Pas encore pratiquée',
     repWeakTitle: 'Touches les plus ratées', repWeakDesc: 'Enregistre vos touches difficiles pour un entraînement ciblé.',
@@ -23714,6 +23721,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportDesc: 'Ad, tarih, 41 tuş ısı haritası ve doğrulama kodu içeren çevrimdışı PNG oluşturur.',
     repExportBtn: '📸 Karneyi İndir (.png)', repExportDone: '📸 İlerleme karnesi indirildi (.png)!',
     repCardTitle: 'On Parmak Klavye Karnesi',
+    footerHintEn: '💡 {kb} — Ekrana bakın; sistem klavyesini değiştirmeden fiziksel tuşları doğrudan okur',
     repHeatHint: 'Ayrıntılar için yukarıdaki tuşların üzerine gelin veya tıklayın.',
     repHeatDetail: '{key} — Doğruluk %{acc} ({hits} doğru / {errs} hata)', repHeatDetailNone: '{key} — Henüz çalışılmadı',
     repWeakTitle: 'En Çok Hata Yapılan Tuşlar', repWeakDesc: 'Zor tuşları otomatik kaydeder ve özel çalışma sunar.',
@@ -23773,6 +23781,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportDesc: 'Создаёт офлайн-PNG с именем, датой, тепловой картой 41 клавиши и кодом проверки.',
     repExportBtn: '📸 Скачать PNG', repExportDone: '📸 Сертификат скачан (.png)!',
     repCardTitle: 'Сертификат слепой печати',
+    footerHintEn: '💡 {kb} — Смотрите на экран; считывает физические клавиши напрямую без смены раскладки ОС',
     repHeatHint: 'Наведите или нажмите на клавишу выше для подробной статистики.',
     repHeatDetail: '{key} — Точность {acc}% ({hits} верно / {errs} ошибок)', repHeatDetailNone: '{key} — Ещё не тренировалась',
     repWeakTitle: 'Самые частые ошибки', repWeakDesc: 'Автоматически запоминает трудные клавиши для тренировки.',
@@ -23832,6 +23841,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportDesc: 'ينشئ صورة PNG بدون إنترنت تحتوي الاسم والتاريخ وخريطة 41 مفتاحاً ورمز التحقق.',
     repExportBtn: '📸 تنزيل الشهادة (.png)', repExportDone: '📸 تم تنزيل شهادة التقدم (.png)!',
     repCardTitle: 'شهادة إتقان الطباعة باللمس',
+    footerHintEn: '💡 {kb} — انظر إلى الشاشة؛ يقرأ المفاتيح الفعلية مباشرة دون الحاجة لتبديل لوحة النظام',
     repHeatHint: 'مرّر الفأرة أو انقر على أي مفتاح أعلاه لعرض الإحصاءات.',
     repHeatDetail: '{key} — الدقة {acc}% ({hits} صحيح / {errs} خطأ)', repHeatDetailNone: '{key} — لم يتم التدرب عليه بعد',
     repWeakTitle: 'أكثر المفاتيح خطأً', repWeakDesc: 'يسجل المفاتيح الصعبة تلقائياً لتدريبها بنقرة واحدة.',
@@ -25503,7 +25513,11 @@ function updateUI() {
   if (wrapEnZh) wrapEnZh.classList.toggle('hidden', !isEnLayout);
 
   const footerHint = document.getElementById('footer-hint');
-  if (footerHint) footerHint.textContent = isLatin ? t('footerHintEn') : t('footerHintZh');
+  if (footerHint) {
+    const kbMeta = KEYBOARD_LAYOUTS.find(k => k.id === layout);
+    const kbName = kbMeta ? `${kbMeta.flag} ${kbMeta.nativeLabel}` : layout;
+    footerHint.textContent = t('footerHintEn').replace('{kb}', kbName);
+  }
 
   updateGamificationHUD();
   updateKeyboardVisuals();

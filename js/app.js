@@ -1640,7 +1640,11 @@ function updateUI() {
   if (wrapEnZh) wrapEnZh.classList.toggle('hidden', !isEnLayout);
 
   const footerHint = document.getElementById('footer-hint');
-  if (footerHint) footerHint.textContent = isLatin ? t('footerHintEn') : t('footerHintZh');
+  if (footerHint) {
+    const kbMeta = KEYBOARD_LAYOUTS.find(k => k.id === layout);
+    const kbName = kbMeta ? `${kbMeta.flag} ${kbMeta.nativeLabel}` : layout;
+    footerHint.textContent = t('footerHintEn').replace('{kb}', kbName);
+  }
 
   updateGamificationHUD();
   updateKeyboardVisuals();

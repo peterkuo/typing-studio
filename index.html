@@ -882,6 +882,89 @@ body.projector-mode .word-zhuyin-sub {
             </div>
           </div>
           <div id="voice-pack-hint" class="hidden rounded-xl px-3.5 py-2.5 text-xs leading-relaxed border border-amber-500/35 bg-amber-500/10"></div>
+
+          <!-- 🛠️ 語音疑難排解：Windows 10/11 PowerShell 離線語音包安裝指令稿 -->
+          <details id="voice-troubleshoot-box" class="rounded-xl border border-slate-400/25 px-3.5 py-2.5 text-xs" style="background:var(--bg-surface-alt);">
+            <summary data-i18n="optVoiceTroubleshootTitle" class="font-bold cursor-pointer select-none opacity-85 hover:opacity-100">
+              🛠️ 語音疑難排解：Windows 10/11 PowerShell 安裝離線語音包（可自選語言）
+            </summary>
+            <div class="mt-2.5 flex flex-col gap-2.5">
+              <div data-i18n-html="optVoiceTroubleshootDesc" class="leading-relaxed opacity-85">
+                若在 Windows 10/11「設定」中找不到或無法安裝語音包，可以<b>系統管理員身分</b>開啟 PowerShell（按 <b>Win+X</b> → 終端機 (系統管理員)）貼上以下指令安裝，完成後<b>完全重開瀏覽器</b>（Chrome 可輸入 <code>chrome://restart</code>）。<br>
+                <b>✏️ 不必全裝 15 個語言</b>：只要保留 <code>$locales</code> 中你有興趣的語言行（把不需要的行刪除或在行首加上 <code>#</code> 註解）即可大幅節省下載時間。
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold opacity-70">Windows PowerShell (Run as Administrator)</span>
+                <button id="btn-copy-ps-voices" data-i18n="optVoiceCopyBtn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition cursor-pointer">
+                  📋 複製指令稿
+                </button>
+              </div>
+              <pre id="ps-voice-script" dir="ltr" class="rounded-lg p-3 border border-slate-400/25 overflow-x-auto overflow-y-auto text-[11px] leading-snug" style="max-height:14rem; white-space:pre; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; background:rgba(15,23,42,0.06);"># Typing Studio - Windows 10/11 Offline TTS Voice Pack Installer
+# 1. Open PowerShell as Administrator (Win + X -> Terminal (Admin)).
+# 2. EDIT $locales below: keep ONLY the languages you want (delete or add # to skip others).
+# 3. Paste, run, then completely restart Chrome / Edge (chrome://restart).
+
+$isAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $isAdmin) {
+    Write-Warning "Please run PowerShell as Administrator and try again."
+    return
+}
+
+# Remove or comment out (#) any languages you do not need:
+$locales = @(
+    @{ Tag = "zh-TW"; Name = "Chinese (Traditional, Taiwan)" },
+    @{ Tag = "en-US"; Name = "English (United States)" },
+    @{ Tag = "ja-JP"; Name = "Japanese" },
+    @{ Tag = "ko-KR"; Name = "Korean" },
+    @{ Tag = "es-ES"; Name = "Spanish (Spain)" },
+    @{ Tag = "pt-BR"; Name = "Portuguese (Brazil)" },
+    @{ Tag = "zh-CN"; Name = "Chinese (Simplified)" },
+    @{ Tag = "id-ID"; Name = "Indonesian" },
+    @{ Tag = "vi-VN"; Name = "Vietnamese" },
+    @{ Tag = "de-DE"; Name = "German" },
+    @{ Tag = "it-IT"; Name = "Italian" },
+    @{ Tag = "fr-FR"; Name = "French" },
+    @{ Tag = "tr-TR"; Name = "Turkish" },
+    @{ Tag = "ru-RU"; Name = "Russian" },
+    @{ Tag = "ar-SA"; Name = "Arabic (Saudi Arabia)" }
+)
+
+$installed = @(); $skipped = @(); $failed = @()
+
+foreach ($loc in $locales) {
+    $capName = "Language.TextToSpeech~~~$($loc.Tag)~0.0.1.0"
+    Write-Host "Checking $($loc.Name) ($($loc.Tag))..." -ForegroundColor Cyan
+    try {
+        $cap = Get-WindowsCapability -Online -Name $capName -ErrorAction Stop
+        if (-not $cap) {
+            Write-Warning "  Not available on this Windows build: $capName"
+            $failed += "$($loc.Tag) (unavailable)"
+            continue
+        }
+        if ($cap.State -eq "Installed") {
+            Write-Host "  Already installed, skipping." -ForegroundColor Green
+            $skipped += $loc.Tag
+            continue
+        }
+        Write-Host "  Downloading and installing $capName ..." -ForegroundColor Yellow
+        Add-WindowsCapability -Online -Name $capName -ErrorAction Stop | Out-Null
+        Write-Host "  Installed!" -ForegroundColor Green
+        $installed += $loc.Tag
+    } catch {
+        Write-Warning "  Failed ($($loc.Tag)): $($_.Exception.Message)"
+        $failed += "$($loc.Tag) ($($_.Exception.Message))"
+    }
+}
+
+Write-Host "`n--- Summary ---" -ForegroundColor White
+Write-Host "Newly installed ($($installed.Count)): $($installed -join ', ')" -ForegroundColor Green
+Write-Host "Already installed ($($skipped.Count)): $($skipped -join ', ')" -ForegroundColor Cyan
+if ($failed.Count -gt 0) {
+    Write-Host "Skipped / Failed ($($failed.Count)): $($failed -join '; ')" -ForegroundColor Yellow
+}
+Write-Host "Done! Restart your browser completely (e.g. chrome://restart) to load new voices." -ForegroundColor Magenta</pre>
+            </div>
+          </details>
         </div>
 
         <!-- 介面配色選擇 (護眼與無障礙高對比主題) -->
@@ -1350,6 +1433,10 @@ const I18N = {
     optSoundDesc: '可選擇朗讀對應語音、每鍵專屬琴鍵音階，或清脆敲擊音；按錯發出低沉提示音。',
     optSoundTest: '🔊 測試',
     optVoiceMissingHtml: '<b>💡 目前瀏覽器與本機皆未偵測到 {lang} 語音</b>（自動改用敲擊音回饋）。如需母語發音：<br>・<b>首推免安裝（連網）</b>：直接改用 Windows 內建的 <b>Microsoft Edge</b> 開啟，免裝套件即支援全部 15 國雲端語音<br>・<b>Windows 10/11 本機語音</b>：按 <b>Win+I</b> 開啟設定 → 時間與語言 → 語音 → 往下滑「<b>管理語音</b>」→ 新增語音（安裝後重開瀏覽器；部分語系 Windows 未提供離線包）<br>・<b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音',
+    optVoiceTroubleshootTitle: '🛠️ 語音疑難排解：Windows 10/11 PowerShell 安裝離線語音包（可自選語言）',
+    optVoiceTroubleshootDesc: '若在 Windows 10/11「設定」中找不到或無法安裝語音包，可以<b>系統管理員身分</b>開啟 PowerShell（按 <b>Win+X</b> → 終端機 (系統管理員)）貼上以下英文指令稿安裝，完成後<b>完全重開瀏覽器</b>（Chrome 可輸入 <code>chrome://restart</code>）。<br><b>✏️ 不必全裝 15 個語言</b>：只要保留 <code>$locales</code> 中你有興趣的語言行（把不需要的行刪除或在行首加上 <code>#</code> 註解）即可大幅節省下載時間。',
+    optVoiceCopyBtn: '📋 複製指令稿',
+    optVoiceCopiedBtn: '✅ 已複製！',
     optEnLegendsTitle: '顯示英文鍵位標示',
     optEnLegendsDesc: '取消勾選可隱藏虛擬鍵盤上的英文字母，進行純注音盲打。',
     glossLabel: '釋義：',
@@ -1642,6 +1729,10 @@ const I18N = {
     optSoundDesc: 'Choose Voice TTS pronunciation, per-key Piano scale, or crisp Key Click.',
     optSoundTest: '🔊 Test',
     optVoiceMissingHtml: '<b>💡 No {lang} voice detected in browser or OS</b> (using key-click fallback). To enable native pronunciation:<br>・<b>Recommended (online, no install)</b>: Open in <b>Microsoft Edge</b> for built-in cloud voices covering all 15 languages<br>・<b>Windows 10/11 local voice</b>: Press <b>Win+I</b> → Time &amp; language → Speech → scroll to <b>Manage voices</b> → Add voices (restart browser; some languages have no offline Windows pack)<br>・<b>macOS</b>: System Settings → Accessibility → Spoken Content → System Voice → Manage Voices',
+    optVoiceTroubleshootTitle: '🛠️ Voice Troubleshooting: Windows 10/11 PowerShell Offline Voice Pack Installer',
+    optVoiceTroubleshootDesc: 'If you cannot find or install voices in Windows Settings, open PowerShell as <b>Administrator</b> (<b>Win+X</b> → Terminal (Admin)), paste and run the script below, then <b>fully restart your browser</b> (type <code>chrome://restart</code> in Chrome).<br><b>✏️ No need to install all 15 languages</b>: edit <code>$locales</code> to keep only the languages you want (delete unused lines or prefix them with <code>#</code>) to save time and disk space.',
+    optVoiceCopyBtn: '📋 Copy Script',
+    optVoiceCopiedBtn: '✅ Copied!',
     optEnLegendsTitle: 'Show English Key Legends',
     optEnLegendsDesc: 'Uncheck to hide English letters on the Zhuyin keyboard for pure blind typing.',
     glossLabel: 'Gloss:',
@@ -1935,6 +2026,10 @@ const I18N = {
     optSoundDesc: '音声読み上げ・ピアノ音階・タイプ音から選べます。',
     optSoundTest: '🔊 テスト',
     optVoiceMissingHtml: '<b>💡 {lang} の音声がブラウザ・OS 共に見つかりません</b>（現在はタイプ音で代替）。ネイティブ発音を使うには：<br>・<b>おすすめ（インストール不要・オンライン）</b>：<b>Microsoft Edge</b> で開くと全 15 言語のクラウド音声がそのまま使えます<br>・<b>Windows 10/11 ローカル音声</b>：<b>Win+I</b> → 時刻と言語 → 音声認識 → 下の「<b>音声の管理</b>」→ 音声の追加（後でブラウザ再起動。一部言語はオフライン未対応）<br>・<b>macOS</b>：システム設定 → アクセシビリティ → 読み上げコンテンツ → システムの声 → 声を管理',
+    optVoiceTroubleshootTitle: '🛠️ 音声トラブルシューティング：Windows 10/11 PowerShell 音声パック導入スクリプト',
+    optVoiceTroubleshootDesc: 'Windows の設定から音声を追加できない場合は、<b>管理者として</b> PowerShell を開き（<b>Win+X</b> → ターミナル (管理者)）、下のスクリプトを実行して<b>ブラウザを完全に再起動</b>してください（Chrome は <code>chrome://restart</code>）。<br><b>✏️ 全 15 言語を入れる必要はありません</b>：<code>$locales</code> から必要な言語だけ残し、不要な行を削除または先頭に <code>#</code> を付けてください。',
+    optVoiceCopyBtn: '📋 スクリプトをコピー',
+    optVoiceCopiedBtn: '✅ コピーしました！',
     optEnLegendsTitle: '英字刻印を表示',
     optEnLegendsDesc: '注音練習時に英字刻印を隠して完全ブラインド練習ができます。',
     glossLabel: '訳語：',
@@ -2224,6 +2319,10 @@ const I18N = {
     optSoundDesc: '음성 읽기, 피아노 음계, 경쾌한 타자음 중 선택할 수 있습니다.',
     optSoundTest: '🔊 테스트',
     optVoiceMissingHtml: '<b>💡 브라우저와 OS에 {lang} 음성이 없습니다</b>(현재 타자음으로 대체 중). 원어민 발음을 들으려면:<br>・<b>추천(설치 불필요·온라인)</b>: <b>Microsoft Edge</b>로 열면 15개 언어 클라우드 음성이 모두 기본 지원됩니다<br>・<b>Windows 10/11 로컬 음성</b>: <b>Win+I</b> → 시간 및 언어 → 음성 → 아래 <b>음성 관리</b> → 음성 추가 (브라우저 재시작 필요, 일부 언어는 오프라인 팩 미지원)<br>・<b>macOS</b>: 시스템 설정 → 손쉬운 사용 → 콘텐츠 말하기 → 시스템 음성 → 음성 관리',
+    optVoiceTroubleshootTitle: '🛠️ 음성 문제 해결: Windows 10/11 PowerShell 오프라인 음성 팩 설치 스크립트',
+    optVoiceTroubleshootDesc: 'Windows 설정에서 음성 팩을 찾을 수 없다면 <b>관리자 권한</b>으로 PowerShell을 열고(<b>Win+X</b> → 터미널(관리자)) 아래 스크립트를 실행한 뒤 <b>브라우저를 완전히 재시작</b>하세요(Chrome은 <code>chrome://restart</code>).<br><b>✏️ 15개 언어를 모두 설치할 필요는 없습니다</b>: <code>$locales</code>에서 원하는 언어만 남기고 나머지는 삭제하거나 앞에 <code>#</code>을 붙여 주석 처리하세요.',
+    optVoiceCopyBtn: '📋 스크립트 복사',
+    optVoiceCopiedBtn: '✅ 복사됨!',
     optEnLegendsTitle: '영문 각인 표시',
     optEnLegendsDesc: '자판의 영문 각인을 숨겨 순수 블라인드 연습을 할 수 있습니다.',
     glossLabel: '뜻:',
@@ -2513,6 +2612,10 @@ const I18N = {
     optSoundDesc: 'Elige entre lectura por voz, escala de piano o clic mecánico.',
     optSoundTest: '🔊 Probar',
     optVoiceMissingHtml: '<b>💡 No se detectó voz para {lang} en el navegador ni en el sistema</b> (usando clic de tecla). Para activar pronunciación nativa:<br>・<b>Recomendado (en línea, sin instalar)</b>: Abre en <b>Microsoft Edge</b>, con voces en la nube para los 15 idiomas<br>・<b>Voz local en Windows 10/11</b>: Pulsa <b>Win+I</b> → Hora e idioma → Voz → baja a <b>Administrar voces</b> → Agregar voces (reinicia el navegador; algunos idiomas no tienen paquete sin conexión)<br>・<b>macOS</b>: Ajustes del Sistema → Accesibilidad → Contenido leído → Voz del sistema → Gestionar voces',
+    optVoiceTroubleshootTitle: '🛠️ Solución de problemas de voz: Script PowerShell para instalar voces en Windows 10/11',
+    optVoiceTroubleshootDesc: 'Si no puedes instalar voces desde Configuración de Windows, abre PowerShell como <b>Administrador</b> (<b>Win+X</b> → Terminal (Administrador)), pega y ejecuta el script, y luego <b>reinicia por completo el navegador</b> (<code>chrome://restart</code> en Chrome).<br><b>✏️ No necesitas instalar los 15 idiomas</b>: edita <code>$locales</code> y deja solo los idiomas que te interesen (borra o comenta con <code>#</code> los demás).',
+    optVoiceCopyBtn: '📋 Copiar script',
+    optVoiceCopiedBtn: '✅ ¡Copiado!',
     optEnLegendsTitle: 'Mostrar letras guía',
     optEnLegendsDesc: 'Desactívalo para practicar mecanografía completamente a ciegas.',
     glossLabel: 'Glosa:',
@@ -23402,6 +23505,10 @@ const GLOBAL_I18N_EXTRA = {
     repExportBtn: '📸 导出成绩单 (.png)', repExportDone: '📸 已下载学习成绩单图片！',
     repCardTitle: '盲打学习成绩单',
     optVoiceMissingHtml: '<b>💡 当前浏览器与本机均未检测到 {lang} 语音</b>（自动改用敲击音反馈）。如需母语发音：<br>・<b>首推免安装（联网）</b>：直接改用 Windows 内置的 <b>Microsoft Edge</b> 打开，免装套件即支持全部 15 国云端语音<br>・<b>Windows 10/11 本机语音</b>：按 <b>Win+I</b> 打开设置 → 时间和语言 → 语音 → 往下滑「<b>管理语音</b>」→ 添加语音（安装后重启浏览器；部分语系 Windows 未提供离线包）<br>・<b>macOS</b>：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音',
+    optVoiceTroubleshootTitle: '🛠️ 语音疑难排解：Windows 10/11 PowerShell 安装离线语音包（可自选语言）',
+    optVoiceTroubleshootDesc: '若在 Windows 10/11「设置」中找不到或无法安装语音包，可以<b>管理员身份</b>打开 PowerShell（按 <b>Win+X</b> → 终端 (管理员)）粘贴以下英文脚本安装，完成后<b>完全重启浏览器</b>（Chrome 可输入 <code>chrome://restart</code>）。<br><b>✏️ 不必全装 15 个语言</b>：只需保留 <code>$locales</code> 中你有兴趣的语言行（删除不需要的行或在行首加 <code>#</code> 注释）即可大幅节省下载时间。',
+    optVoiceCopyBtn: '📋 复制脚本',
+    optVoiceCopiedBtn: '✅ 已复制！',
     glossLabel: '释义：', glossAuto: '✨ 自动（跨语言显示界面语）', glossOff: '🚫 关闭释义',
     optGlossTitle: '词汇释义语言（15×15 跨语对照）', optGlossDesc: '自动模式：键盘与界面同语言时默认关闭、不同语言时自动显示界面语言；亦可手动指定任意语言或关闭。',
     footerHintEn: '💡 {kb} — 读取物理键位练习；若系统输入法弹出选词框，请先切换至“英文/直接输入”模式',
@@ -37718,6 +37825,38 @@ function init() {
     const sampleWord = VOICE_TEST_SAMPLES[layout] || 'hello';
     playTone(true, true, 'KeyF', sampleWord);
     e.target.blur();
+  });
+
+  document.getElementById('btn-copy-ps-voices')?.addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    const pre = document.getElementById('ps-voice-script');
+    if (!pre) return;
+    const text = pre.textContent || '';
+    const onCopied = () => {
+      const orig = typeof t === 'function' ? t('optVoiceCopyBtn') : '📋 Copy Script';
+      btn.textContent = typeof t === 'function' ? t('optVoiceCopiedBtn') : '✅ Copied!';
+      setTimeout(() => { btn.textContent = orig; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onCopied).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        onCopied();
+      });
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      onCopied();
+    }
+    btn.blur();
   });
 
   // 首次點擊或按鍵時預先喚醒 AudioContext 並啟動保活，避免首次按鍵無聲

@@ -24076,78 +24076,7 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
       return;
     }
 
-    const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
-  if (gPack) {
-    const isPhonetic = gPack.mode === 'phonetic';
-    const charW = isProjector ? 30 : 21;
-    const wordOverhead = isProjector ? 40 : 30;
-    const gapW = 14;
-    const maxWords = isProjector ? 3 : 5;
-    const maxTotalKeys = isProjector ? 22 : 34;
-
-    const chosen = [];
-    let totalKeys = 0;
-    let usedWidth = 0;
-    let attempts = 0;
-
-    while (candidatePool.length > 0 && chosen.length < maxWords && totalKeys < maxTotalKeys && attempts < 80) {
-      attempts++;
-      const idx = sampleWeightedIndex(candidatePool, state.wordFreqMode);
-      const picked = candidatePool.splice(idx, 1)[0];
-      if (!picked || !picked.word) continue;
-      const keyStr = isPhonetic ? picked.typing : picked.word;
-      const kLen = keyStr.length;
-      const estW = Math.max(kLen, picked.word.length * 1.2) * charW + wordOverhead + (chosen.length > 0 ? gapW : 0);
-      if (chosen.length > 0 && (totalKeys + kLen > maxTotalKeys || usedWidth + estW > availWidth)) {
-        continue;
-      }
-      chosen.push(picked);
-      totalKeys += kLen;
-      usedWidth += estW;
-    }
-
-    if (chosen.length === 0 && basePool.length > 0) chosen.push(basePool[0]);
-
-    state.recentWords.push(...chosen.map(c => c.word));
-    if (state.recentWords.length > 60) state.recentWords = state.recentWords.slice(-60);
-
-    const targets = [];
-    const wordItems = chosen.map((item, wIdx) => {
-      const keyStr = isPhonetic ? item.typing : item.word;
-      const letters = Array.from(keyStr).map((ch, cIdx) => {
-        const code = item.codes ? item.codes[cIdx] : mapLatinCharWithOverrides(ch, gPack.keyOverrides);
-        const targetIndex = targets.length;
-        if (code) {
-          targets.push({ code, displayZh: ch, wordIdx: wIdx, charIdx: cIdx, isGlobalWord: true });
-        }
-        return { ch, targetIndex };
-      });
-      let spaceTargetIndex = null;
-      if (wIdx < chosen.length - 1) {
-        spaceTargetIndex = targets.length;
-        targets.push({ code: 'Space', displayZh: ' ', wordIdx: wIdx, isWordSpace: true });
-      }
-      return {
-        word: item.word,
-        romaji: isPhonetic ? item.typing : '',
-        rank: item.rank,
-        freq: item.freq,
-        zh: item.gloss || '',
-        gloss: item.gloss || '',
-        letters,
-        spaceTargetIndex
-      };
-    });
-
-    state.wordItems = wordItems;
-    state.flatTargets = targets;
-    resetRoundStats();
-    renderPrompt();
-    updateUI();
-    return;
-  }
-
-  if (layout === 'ko_2set') {
+    if (layout === 'ko_2set') {
       if (completedWord) {
         speakText(completedWord, 'ko-KR', 1.05);
         return;
@@ -26170,9 +26099,15 @@ function handleKeyDown(e) {
   if ((importModal && !importModal.classList.contains('hidden'))
       || (accountModal && !accountModal.classList.contains('hidden'))) return;
 
-  const activeTag = document.activeElement ? document.activeElement.tagName : '';
-  if (activeTag === 'TEXTAREA' || activeTag === 'INPUT') return;
-  if (activeTag === 'SELECT') document.activeElement.blur();
+  const activeEl = document.activeElement;
+  const activeTag = activeEl ? activeEl.tagName : '';
+  if (activeTag === 'TEXTAREA') return;
+  if (activeTag === 'INPUT') {
+    const inpType = (activeEl.type || 'text').toLowerCase();
+    if (inpType === 'text' || inpType === 'search' || inpType === 'email' || inpType === 'password') return;
+    activeEl.blur();
+  }
+  if (activeTag === 'SELECT') activeEl.blur();
 
   if (CODE_TO_KEY[e.code]) {
     e.preventDefault();

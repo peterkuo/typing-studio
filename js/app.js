@@ -1311,7 +1311,33 @@ function fitPromptToSingleLine() {
   }
 }
 
+function fitHeaderRow1ToFullscreen() {
+  const rootStyle = document.documentElement.style;
+  if (!document.body.classList.contains('is-fullscreen')) {
+    rootStyle.removeProperty('--fs-row1-font');
+    return;
+  }
+  const row1 = document.getElementById('header-row-1');
+  if (!row1 || row1.clientWidth <= 0) return;
+  // 二分搜尋：在維持「嚴格單列不換行、不溢出」前提下，自動把第 1 列字級放到最大（13px ~ 26px）
+  let lo = 13;
+  let hi = 26;
+  let best = 13;
+  for (let i = 0; i < 8; i++) {
+    const mid = Math.round(((lo + hi) / 2) * 2) / 2;
+    rootStyle.setProperty('--fs-row1-font', `${mid}px`);
+    if (row1.scrollWidth <= row1.clientWidth + 1) {
+      best = mid;
+      lo = mid + 0.5;
+    } else {
+      hi = mid - 0.5;
+    }
+  }
+  rootStyle.setProperty('--fs-row1-font', `${best}px`);
+}
+
 function fitKeyboardToStage() {
+  fitHeaderRow1ToFullscreen();
   const rootStyle = document.documentElement.style;
   if (!document.body.classList.contains('is-fullscreen')) {
     ['--fs-key-w', '--fs-key-h', '--fs-space-w', '--fs-space-h', '--fs-key-zh', '--fs-key-en']

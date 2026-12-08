@@ -706,6 +706,7 @@ const GLOBAL_I18N_EXTRA = {
       optAboutTitle: '使用说明、隐私与开源授权 (About & Guide)', optAboutDesc: '查看完整功能指南、离线使用方式、本机隐私保护与开放语料致谢。', optAboutBtn: 'ℹ️ 说明／关于',
       aboutModalTitle: 'ℹ️ 使用说明与关于 Typing Studio', aboutModalSub: '免费、零广告、100% 离线可用 — 全方位多语言打字练习工具。',
       aboutTabGuide: '📖 快速使用说明', aboutTabAbout: 'ℹ️ 关于、隐私与授权',
+      aboutSpiritTitle: '🇹🇼 来自台湾的善意・永久免费・欢迎自由魔改', aboutSpiritBody: '这套软件永久免费、绝不收费、零广告，代码完全开源，非常欢迎大家自由魔改、定制给学校或孩子使用！本项目来自台湾，希望大家多多喜欢台湾，也愿我们一起多做善事、传递善念。',
       guideCard1Title: '🌐 15×15×15 全球自由混搭', guideCard1Body: '“练习键盘”、“界面语言”与“词汇释义”完全独立，边练盲打边记外语单词。',
       guideCard2Title: '⌨️ 实体键位直读与输入法提醒', guideCard2Body: '直接读取物理键位；若系统输入法弹出选词框拦截，请切换回“英文／直接输入”模式。',
       guideCard3Title: '🖐️ 个人指法自定义与 41 键热图', guideCard3Body: '可在“设置”中微调惯用指法，并在“学习报告”查看 41 键热图与弱点特训。',

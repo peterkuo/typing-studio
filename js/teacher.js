@@ -396,7 +396,7 @@ function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
     return [{ code: 'Space', sym: '␣' }];
   }
   // 標點符號保留閱讀顯示但不要求敲擊，避免撞到被覆蓋的字母鍵（如 Ö/Ç/M/Ñ/ß）
-  if (/^[,.;:!?'"()\[\]{}«»—–…\-\/\\@#$%^&*_+=<>~`、。，．！？；：「」『』（）【】《》]+$/.test(ch)) {
+  if (/^[,.;:!?'"‘’“”()\[\]{}«»—–…\-\/\\@#$%^&*_+=<>~`、。，．！？；：「」『』（）【】《》·•]+$/.test(ch)) {
     return [];
   }
 
@@ -447,6 +447,17 @@ function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
     if (typeof gPack.charToCode === 'function') {
       const c = gPack.charToCode(ch);
       if (c) return [{ code: c, sym: ch }];
+    }
+
+    // 非拉丁語系（如俄文 ЙЦУКЕН）：直接反查 keyOverrides（不分大小寫，並相容 Ё→Е）
+    if (gPack.nonLatinKeycaps && gPack.keyOverrides) {
+      const up = ch.toUpperCase() === 'Ё' ? 'Е' : ch.toUpperCase();
+      for (const [kCode, kLabel] of Object.entries(gPack.keyOverrides)) {
+        if (String(kLabel).toUpperCase() === up) {
+          return [{ code: kCode, sym: ch }];
+        }
+      }
+      return [];
     }
 
     // 拉丁語系統一使用 mapLatinCharWithOverrides（確保去重音後仍重查 AZERTY/QWERTZ/TR-Q 覆蓋表）
@@ -645,7 +656,7 @@ function buildArticleTypingData(rawText, layout, romajiStyle = 'hepburn') {
 
 function isHomeworkSubstantiveChar(ch) {
   if (!ch || /\s/.test(ch)) return false;
-  if (/^[0-9０-９,.;:!?'"()\[\]{}«»—–…\-\/\\@#$%^&*_+=<>~`、。，．！？；：「」『』（）【】《》·•|]+$/.test(ch)) {
+  if (/^[0-9０-９,.;:!?'"‘’“”()\[\]{}«»—–…\-\/\\@#$%^&*_+=<>~`、。，．！？；：「」『』（）【】《》·•|]+$/.test(ch)) {
     return false;
   }
   return true;

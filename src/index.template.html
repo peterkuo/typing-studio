@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Typing Studio — 全方位打字練習（注音／英文 QWERTY 盲打入門）</title>
+  <title>多語盲打入門 | Typing Studio — 15 國鍵盤盲打與跨語詞彙學習</title>
   <meta name="description" content="免費、零廣告、100% 離線可用的全螢幕盲打入門練習工具。支援繁體中文大千注音與英文 QWERTY 鍵盤、浮動半透明雙手指法引導、6 款護眼主題與真實詞頻語料。">
   <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website">
@@ -24,40 +24,38 @@
 </head>
 <body class="h-screen w-screen overflow-hidden flex flex-col relative">
 
-  <!-- ==================== 頂部常駐主選單（正常排版永不遮擋；全螢幕或按 ▲ 時收合） ==================== -->
+  <!-- ==================== 頂部常駐三列式主選單（第1列：帳號與設定｜第2列：課程與導覽｜第3列：動作與選項） ==================== -->
   <header id="top-drawer" class="drawer-open relative z-40 shrink-0 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-col gap-1.5">
-      <!-- 第一列：核心分頁 ｜ 鍵盤・語言・帳號 ｜ 工具與環境 -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5">
-        <div class="flex items-center justify-center gap-2 flex-wrap">
-          <span id="app-brand-title" data-i18n="appTitle" class="text-sm sm:text-base font-black tracking-tight text-sky-600 dark:text-sky-400 shrink-0">全方位打字練習</span>
-          <nav class="flex items-center gap-1 flex-wrap justify-center" id="main-nav">
-            <button data-tab="lessons" data-i18n="navLessons" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white">課程練習</button>
-            <button data-tab="words" data-i18n="navWords" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">詞彙實戰</button>
-            <button data-tab="reports" data-i18n="navReports" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">學習報告</button>
-            <button data-tab="options" data-i18n="navOptions" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">設定</button>
-          </nav>
+
+      <!-- 第 1 列：左右對稱多語 Logo ＋ 帳號與系統設定列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- 左側多語 Logo -->
+        <div class="flex items-center gap-2 shrink-0">
+          <svg class="w-7 h-7 shrink-0 text-sky-600 dark:text-sky-400" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="5" width="28" height="22" rx="6" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/>
+            <rect x="6" y="10" width="5" height="4.5" rx="1.2" fill="currentColor"/>
+            <rect x="13.5" y="10" width="5" height="4.5" rx="1.2" fill="currentColor" fill-opacity="0.75"/>
+            <rect x="21" y="10" width="5" height="4.5" rx="1.2" fill="currentColor" fill-opacity="0.5"/>
+            <rect x="8.5" y="17.5" width="15" height="4" rx="1.5" fill="currentColor" fill-opacity="0.85"/>
+          </svg>
+          <div class="flex flex-col leading-tight">
+            <span id="app-brand-title" data-i18n="appTitle" class="text-sm sm:text-base font-black tracking-tight text-sky-600 dark:text-sky-400">多語盲打入門</span>
+            <span class="text-[10px] font-bold tracking-wider opacity-55 uppercase">Typing Studio</span>
+          </div>
         </div>
 
-        <span class="hidden lg:inline opacity-25 text-xs">|</span>
-
+        <!-- 中央：帳號、鍵盤、語言、主題、全螢幕、收合 -->
         <div class="flex items-center justify-center gap-1.5 text-xs flex-wrap">
+          <button id="btn-open-account" type="button" class="px-2.5 py-1 rounded-full bg-slate-500/10 hover:bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-slate-400/30 font-bold transition flex items-center gap-1 cursor-pointer">
+            <span>👤</span><span id="drawer-user-name">預設使用者</span>
+          </button>
           <button id="header-kb-btn" type="button" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
             <span>⌨️</span><span id="header-kb-label">🇹🇼 注音</span><span class="text-[10px] opacity-65">▾</span>
           </button>
           <button id="header-lang-btn" type="button" class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
             <span>🌐</span><span id="header-lang-label">繁中</span><span class="text-[10px] opacity-65">▾</span>
           </button>
-          <button id="btn-open-account" type="button" class="px-2.5 py-1 rounded-full bg-slate-500/10 hover:bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-slate-400/30 font-bold transition flex items-center gap-1 cursor-pointer">
-            <span>👤</span><span id="drawer-user-name">預設使用者</span>
-          </button>
-        </div>
-
-        <span class="hidden lg:inline opacity-25 text-xs">|</span>
-
-        <div class="flex items-center justify-center gap-1.5 text-xs flex-wrap">
-          <button id="btn-open-teacher" data-i18n="navTeacher" type="button" class="px-2.5 py-1 rounded-full font-bold transition-colors bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 border border-violet-500/35">👩‍🏫 作業／批改</button>
-          <button id="btn-open-about" data-i18n="navAbout" type="button" class="px-2.5 py-1 rounded-full font-bold transition-colors border border-slate-400/30 opacity-80 hover:opacity-100 hover:border-sky-500">ℹ️ 說明</button>
           <select id="drawer-theme-select" class="px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
             <option value="light" data-i18n="theme_light">☀ 柔和米白</option>
             <option value="sage" data-i18n="theme_sage">🌿 護眼豆沙綠</option>
@@ -78,12 +76,35 @@
           </button>
           <button id="btn-close-drawer" type="button" title="Collapse" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold opacity-75 hover:opacity-100 transition">▲</button>
         </div>
+
+        <!-- 右側對稱多語 Logo 徽章（左右視覺平衡） -->
+        <div class="hidden md:flex items-center gap-2 shrink-0 select-none pointer-events-none">
+          <div class="flex flex-col items-end leading-tight">
+            <span class="text-xs font-black tracking-wide text-emerald-600 dark:text-emerald-400">15 × 15</span>
+            <span class="text-[10px] font-bold tracking-wider opacity-55">ㄅ · A · あ · 한 · ع</span>
+          </div>
+          <svg class="w-7 h-7 shrink-0 text-emerald-600 dark:text-emerald-400" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/>
+            <ellipse cx="16" cy="16" rx="5.5" ry="12" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M5 12h22M5 20h22" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </div>
       </div>
 
-      <!-- 第二列：課程 / 詞彙快捷控制列 (置中平衡排版) -->
-      <div id="drawer-practice-controls" class="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-slate-400/20 text-xs">
+      <!-- 第 2 列：課程與功能導覽列（分頁 ＋ 當前課程／詞庫選擇） -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1.5 border-t border-slate-400/20 text-xs">
+        <nav class="flex items-center gap-1 flex-wrap justify-center" id="main-nav">
+          <button data-tab="lessons" data-i18n="navLessons" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white">課程練習</button>
+          <button data-tab="words" data-i18n="navWords" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">詞彙實戰</button>
+          <button data-tab="reports" data-i18n="navReports" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">學習報告</button>
+          <button data-tab="options" data-i18n="navOptions" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">設定</button>
+        </nav>
+
+        <button id="btn-open-teacher" data-i18n="navTeacher" type="button" class="px-2.5 py-1 rounded-full font-bold transition-colors bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 border border-violet-500/35">👩‍🏫 作業／批改</button>
+        <button id="btn-open-about" data-i18n="navAbout" type="button" class="px-2.5 py-1 rounded-full font-bold transition-colors border border-slate-400/30 opacity-80 hover:opacity-100 hover:border-sky-500">ℹ️ 說明</button>
+
         <!-- 課程選擇 (Lessons) -->
-        <div id="lesson-controls" class="flex items-center justify-center gap-2 flex-wrap">
+        <div id="lesson-controls" class="flex items-center justify-center gap-2 flex-wrap pl-2 border-l border-slate-400/25">
           <span data-i18n="lessonLabel" class="font-bold opacity-70">課程：</span>
           <select id="lesson-select" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <div class="flex items-center gap-1">
@@ -91,11 +112,11 @@
             <button id="btn-next-lesson" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 transition">›</button>
           </div>
           <span id="weak-drill-badge" data-i18n="weakBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 border border-rose-500/30">弱點特訓中</span>
-          <span id="lesson-new-keys-info" class="hidden lg:inline opacity-70 font-medium"></span>
+          <span id="lesson-new-keys-info" class="hidden xl:inline opacity-70 font-medium"></span>
         </div>
 
         <!-- 詞彙實戰控制 (Words) -->
-        <div id="word-controls" class="hidden flex items-center justify-center gap-2 flex-wrap">
+        <div id="word-controls" class="hidden flex items-center justify-center gap-2 flex-wrap pl-2 border-l border-slate-400/25">
           <select id="zh-deck-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="en-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="ja-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
@@ -106,27 +127,28 @@
             <option value="hepburn" data-i18n="romajiStyleHepburn">赫本式 (shi/chi/tsu)</option>
             <option value="kunrei" data-i18n="romajiStyleKunrei">訓令式 (si/ti/tu)</option>
           </select>
-          <span data-i18n="freqModeLabel" class="font-bold opacity-70">抽題機率：</span>
-          <select id="word-freq-mode" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+          <select id="word-freq-mode" class="text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
             <option value="zipf" data-i18n="freqZipf">依真實詞頻機率抽選 (預設)</option>
             <option value="uniform" data-i18n="freqUniform">完全均等亂數</option>
             <option value="rare" data-i18n="freqRare">進階中低頻加強</option>
           </select>
-          <select id="word-rank-range" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+          <select id="word-rank-range" class="text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
             <option value="all" data-i18n="rangeAll">完整詞庫</option>
             <option value="500" data-i18n="range500">前 500 核心基礎詞</option>
             <option value="1500" data-i18n="range1500">前 1,500 常用詞</option>
             <option value="tail" data-i18n="rangeTail">第 1,001 名後進階詞</option>
           </select>
           <span data-i18n="glossLabel" class="font-bold opacity-70">釋義：</span>
-          <select id="words-gloss-select" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="words-gloss-select" class="text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <button id="btn-open-import" data-i18n="customImportBtn" class="px-2.5 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 font-bold transition">
             ＋ 自訂詞庫
           </button>
-          <span id="word-pool-count" class="hidden lg:inline opacity-70 font-medium"></span>
+          <span id="word-pool-count" class="hidden xl:inline opacity-70 font-medium"></span>
         </div>
+      </div>
 
-        <!-- 右側快捷開關 -->
+      <!-- 第 3 列：動作與練習選項列 (僅在課程練習／詞彙實戰分頁顯示) -->
+      <div id="drawer-practice-controls" class="flex flex-wrap items-center justify-center gap-3 pt-1.5 border-t border-slate-400/15 text-xs">
         <div class="flex items-center justify-center gap-3 flex-wrap">
           <label class="flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" id="toggle-hands" checked class="w-3.5 h-3.5 accent-sky-600 cursor-pointer">
@@ -153,11 +175,12 @@
             <input type="checkbox" id="toggle-gamification" class="w-3.5 h-3.5 accent-amber-500 cursor-pointer">
             <span data-i18n="toggleGamification">遊戲激勵</span>
           </label>
-          <button id="btn-new-line" data-i18n="newLineBtn" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition active:scale-95">
+          <button id="btn-new-line" data-i18n="newLineBtn" class="px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition active:scale-95">
             換一行
           </button>
         </div>
       </div>
+
     </div>
   </header>
 

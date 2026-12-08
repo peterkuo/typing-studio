@@ -1687,6 +1687,10 @@ function updateUI() {
 
   const isPractice = state.tab === 'lessons' || state.tab === 'words';
   drawerPracticeControls.classList.toggle('hidden', !isPractice);
+  if (!isPractice) {
+    lessonControls?.classList.add('hidden');
+    wordControls?.classList.add('hidden');
+  }
 
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
   const isJaLayout = layout === 'ja_romaji';

@@ -702,7 +702,7 @@ const GLOBAL_I18N_EXTRA = {
   }
   const teacherLabels = {
     'zh-CN': {
-      navTeacher: '👩‍🏫 作业／批改', navAbout: 'ℹ️ 说明', hoverHint: '菜单',
+      navTeacher: '👩‍🏫 作业／批改', navAbout: 'ℹ️ 说明', hoverHint: '菜单', appTitle: '多语盲打入门',
       optAboutTitle: '使用说明、隐私与开源授权 (About & Guide)', optAboutDesc: '查看完整功能指南、离线使用方式、本机隐私保护与开放语料致谢。', optAboutBtn: 'ℹ️ 说明／关于',
       aboutModalTitle: 'ℹ️ 使用说明与关于 Typing Studio', aboutModalSub: '免费、零广告、100% 离线可用 — 全方位多语言打字练习工具。',
       aboutTabGuide: '📖 快速使用说明', aboutTabAbout: 'ℹ️ 关于、隐私与授权',

@@ -4828,6 +4828,37 @@ function init() {
 
   window.addEventListener('keydown', handleKeyDown);
 
+  // iPad / 平板 / 觸控螢幕點擊虛擬鍵盤直接輸入（零延遲、不彈出系統鍵盤、不誤觸放大）
+  const vkbEl = document.getElementById('virtual-keyboard');
+  if (vkbEl) {
+    vkbEl.addEventListener('pointerdown', (e) => {
+      const keyEl = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('.key-cap[data-code]')
+        : null;
+      if (!keyEl) return;
+      const code = keyEl.dataset.code;
+      if (!code) return;
+      e.preventDefault();
+      if (typeof unlockAudioOnce === 'function') unlockAudioOnce();
+      handleKeyDown({
+        code,
+        ctrlKey: false,
+        altKey: false,
+        metaKey: false,
+        preventDefault() {}
+      });
+    });
+  }
+  // 15 秒 F/J 引導卡片亦支援 iPad 觸控點擊
+  document.getElementById('ob-key-f')?.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    handleOnboardingKey({ code: 'KeyF', preventDefault() {} });
+  });
+  document.getElementById('ob-key-j')?.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    handleOnboardingKey({ code: 'KeyJ', preventDefault() {} });
+  });
+
   // 支援網址參數直連特定語系與鍵盤（例如 ?lang=ja&kb=ja_romaji 或 ?lang=en&kb=zhuyin）
   try {
     const params = new URLSearchParams(window.location.search);

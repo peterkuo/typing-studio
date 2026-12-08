@@ -381,6 +381,9 @@ body {
   box-shadow: var(--key-shadow);
   width: clamp(44px, 5.4vw, 68px);
   height: clamp(44px, 7.6vh, 66px);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
 }
 
 .key-cap.key-space {

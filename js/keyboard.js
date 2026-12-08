@@ -411,9 +411,6 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
         <span class="text-sm sm:text-base font-bold leading-none">⌫</span>
         <span class="text-[9px] sm:text-[10px] font-bold opacity-75 leading-none mt-0.5">BACK</span>
       `;
-      bsEl.addEventListener('click', () => {
-        if (typeof triggerBackspacePrevWord === 'function') triggerBackspacePrevWord();
-      });
       rowEl.appendChild(bsEl);
     }
 
@@ -428,9 +425,6 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
         <span class="text-[11px] sm:text-xs font-bold leading-none tracking-wide">ENTER</span>
         <span class="text-xs sm:text-sm leading-none mt-0.5">🔊</span>
       `;
-      enterEl.addEventListener('click', () => {
-        if (typeof triggerVoiceReplay === 'function') triggerVoiceReplay('Enter');
-      });
       rowEl.appendChild(enterEl);
     }
 

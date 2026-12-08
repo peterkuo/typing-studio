@@ -495,3 +495,8 @@ body.projector-mode .word-zhuyin-sub {
   min-width: 11rem;
   text-align: center;
 }
+
+/* 確保頂部三列所有按鈕、下拉選單與勾選標籤完全繼承同一字型 */
+#top-drawer, #top-drawer button, #top-drawer select, #top-drawer label {
+  font-family: inherit;
+}

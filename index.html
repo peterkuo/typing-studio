@@ -363,7 +363,7 @@ body {
   transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
-/* 頂部常駐工具列（正常流排不遮擋下方任何按鈕；全螢幕或手動收合時切換為極簡膠囊） */
+/* 頂部常駐三列式主選單：第 1 列永遠置頂，點 ▲ / ▼ 原地收合或展開第 2、3 列 */
 #top-drawer {
   background-color: var(--bg-drawer);
   border-bottom: 1px solid var(--border-subtle);
@@ -371,28 +371,20 @@ body {
   -webkit-backdrop-filter: blur(12px);
 }
 
-#top-drawer:not(.drawer-open) {
-  display: none;
+#top-drawer:not(.drawer-open) #header-row-2,
+#top-drawer:not(.drawer-open) #drawer-practice-controls {
+  display: none !important;
 }
 
 .pointer-events-auto {
   pointer-events: auto;
 }
 
-/* 頂部收縮狀態的極簡提示膠囊（僅在全螢幕或手動收合主選單時出現） */
-#drawer-handle {
-  background-color: var(--bg-handle);
-  border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+#top-hover-zone {
+  display: none !important;
 }
 
-#top-drawer.drawer-open ~ #top-hover-zone {
-  display: none;
-}
-
-#top-drawer.drawer-open ~ main {
+#top-drawer ~ main {
   padding-top: 0.75rem;
 }
 
@@ -524,13 +516,13 @@ body.projector-mode .word-zhuyin-sub {
 </head>
 <body class="h-screen w-screen overflow-hidden flex flex-col relative">
 
-  <!-- ==================== 頂部常駐三列式主選單（第1列：帳號與設定｜第2列：課程與導覽｜第3列：動作與選項） ==================== -->
+  <!-- ==================== 頂部常駐三列式主選單（第1列：帳號與設定｜第2列：課程與功能｜第3列：動作與選項） ==================== -->
   <header id="top-drawer" class="drawer-open relative z-40 shrink-0 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-col gap-1.5">
 
-      <!-- 第 1 列：左右對稱多語 Logo ＋ 帳號與系統設定列 -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <!-- 左側多語 Logo -->
+      <!-- 第 1 列（永遠常駐）：Logo + 原地 ▲/▼ 收合展開 ｜ 主題・設定・說明 ｜ 語言・帳號・右側對稱多語圖示 -->
+      <div id="header-row-1" class="flex flex-wrap items-center justify-between gap-2">
+        <!-- 左側：多語 Logo ＋ 原地收合／展開按鈕（位置永不變） -->
         <div class="flex items-center gap-2 shrink-0">
           <svg class="w-7 h-7 shrink-0 text-sky-600 dark:text-sky-400" viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <rect x="2" y="5" width="28" height="22" rx="6" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/>
@@ -543,19 +535,11 @@ body.projector-mode .word-zhuyin-sub {
             <span id="app-brand-title" data-i18n="appTitle" class="text-sm sm:text-base font-black tracking-tight text-sky-600 dark:text-sky-400">多語盲打入門</span>
             <span class="text-[10px] font-bold tracking-wider opacity-55 uppercase">Typing Studio</span>
           </div>
+          <button id="btn-toggle-header-rows" type="button" class="ml-1 px-2 py-0.5 rounded-lg border border-slate-400/35 hover:border-sky-500 text-xs font-bold opacity-80 hover:opacity-100 transition cursor-pointer">▲</button>
         </div>
 
-        <!-- 中央：帳號、鍵盤、語言、主題、全螢幕、收合 -->
-        <div class="flex items-center justify-center gap-1.5 text-xs flex-wrap">
-          <button id="btn-open-account" type="button" class="px-2.5 py-1 rounded-full bg-slate-500/10 hover:bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-slate-400/30 font-bold transition flex items-center gap-1 cursor-pointer">
-            <span>👤</span><span id="drawer-user-name">預設使用者</span>
-          </button>
-          <button id="header-kb-btn" type="button" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
-            <span>⌨️</span><span id="header-kb-label">🇹🇼 注音</span><span class="text-[10px] opacity-65">▾</span>
-          </button>
-          <button id="header-lang-btn" type="button" class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
-            <span>🌐</span><span id="header-lang-label">繁中</span><span class="text-[10px] opacity-65">▾</span>
-          </button>
+        <!-- 中央：主題快選 · 設定 · ℹ️ 說明 -->
+        <div class="flex items-center justify-center gap-2 text-xs flex-wrap">
           <select id="drawer-theme-select" class="px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
             <option value="light" data-i18n="theme_light">☀ 柔和米白</option>
             <option value="sage" data-i18n="theme_sage">🌿 護眼豆沙綠</option>
@@ -571,19 +555,19 @@ body.projector-mode .word-zhuyin-sub {
             <option value="colorblind" data-i18n="theme_colorblind">👁️ 色覺友善</option>
             <option value="custom" data-i18n="theme_custom">🎨 自訂個人配色</option>
           </select>
-          <button id="btn-fullscreen" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">
-            ⛶ 全螢幕
-          </button>
-          <button id="btn-close-drawer" type="button" title="Collapse" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold opacity-75 hover:opacity-100 transition">▲</button>
+          <button data-tab="options" data-i18n="navOptions" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">設定</button>
+          <button id="btn-open-about" data-i18n="navAbout" type="button" class="px-2.5 py-1 rounded-full font-bold transition-colors border border-slate-400/30 opacity-80 hover:opacity-100 hover:border-sky-500">ℹ️ 說明</button>
         </div>
 
-        <!-- 右側對稱多語 Logo 徽章（左右視覺平衡） -->
-        <div class="hidden md:flex items-center gap-2 shrink-0 select-none pointer-events-none">
-          <div class="flex flex-col items-end leading-tight">
-            <span class="text-xs font-black tracking-wide text-emerald-600 dark:text-emerald-400">15 × 15</span>
-            <span class="text-[10px] font-bold tracking-wider opacity-55">ㄅ · A · あ · 한 · ع</span>
-          </div>
-          <svg class="w-7 h-7 shrink-0 text-emerald-600 dark:text-emerald-400" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <!-- 右側：🌐 語言 · 👤 帳號 ＋ 對稱多語地球 Logo -->
+        <div class="flex items-center gap-1.5 text-xs shrink-0">
+          <button id="header-lang-btn" type="button" class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
+            <span>🌐</span><span id="header-lang-label">繁中</span><span class="text-[10px] opacity-65">▾</span>
+          </button>
+          <button id="btn-open-account" type="button" class="px-2.5 py-1 rounded-full bg-slate-500/10 hover:bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-slate-400/30 font-bold transition flex items-center gap-1 cursor-pointer">
+            <span>👤</span><span id="drawer-user-name">預設使用者</span>
+          </button>
+          <svg class="hidden md:block w-7 h-7 shrink-0 text-emerald-600 dark:text-emerald-400 ml-1" viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/>
             <ellipse cx="16" cy="16" rx="5.5" ry="12" stroke="currentColor" stroke-width="1.6"/>
             <path d="M5 12h22M5 20h22" stroke="currentColor" stroke-width="1.6"/>
@@ -591,32 +575,25 @@ body.projector-mode .word-zhuyin-sub {
         </div>
       </div>
 
-      <!-- 第 2 列：課程與功能導覽列（分頁 ＋ 當前課程／詞庫選擇） -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1.5 border-t border-slate-400/20 text-xs">
-        <nav class="flex items-center gap-1 flex-wrap justify-center" id="main-nav">
-          <button data-tab="lessons" data-i18n="navLessons" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white">課程練習</button>
-          <button data-tab="words" data-i18n="navWords" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">詞彙實戰</button>
-          <button data-tab="reports" data-i18n="navReports" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">學習報告</button>
-          <button data-tab="options" data-i18n="navOptions" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">設定</button>
-        </nav>
+      <!-- 第 2 列（課程與功能列）：⌨️ 鍵盤 · 課程練習 · 當前課程/詞庫與釋義 · 詞彙實戰 ｜ 學習報告 · 👩‍🏫 作業／批改 -->
+      <div id="header-row-2" class="flex flex-wrap items-center justify-center gap-2 pt-1.5 border-t border-slate-400/20 text-xs">
+        <button id="header-kb-btn" type="button" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
+          <span>⌨️</span><span id="header-kb-label">🇹🇼 注音</span><span class="text-[10px] opacity-65">▾</span>
+        </button>
 
-        <button id="btn-open-teacher" data-i18n="navTeacher" type="button" class="px-2.5 py-1 rounded-full font-bold transition-colors bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 border border-violet-500/35">👩‍🏫 作業／批改</button>
-        <button id="btn-open-about" data-i18n="navAbout" type="button" class="px-2.5 py-1 rounded-full font-bold transition-colors border border-slate-400/30 opacity-80 hover:opacity-100 hover:border-sky-500">ℹ️ 說明</button>
+        <button data-tab="lessons" data-i18n="navLessons" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white">課程練習</button>
 
-        <!-- 課程選擇 (Lessons) -->
-        <div id="lesson-controls" class="flex items-center justify-center gap-2 flex-wrap pl-2 border-l border-slate-400/25">
-          <span data-i18n="lessonLabel" class="font-bold opacity-70">課程：</span>
+        <!-- 課程選擇 (Lessons，已移除左右方向按鈕；切到報告／設定時自動隱藏) -->
+        <div id="lesson-controls" class="flex items-center justify-center gap-1.5 flex-wrap">
           <select id="lesson-select" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
-          <div class="flex items-center gap-1">
-            <button id="btn-prev-lesson" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 transition">‹</button>
-            <button id="btn-next-lesson" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 transition">›</button>
-          </div>
           <span id="weak-drill-badge" data-i18n="weakBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 border border-rose-500/30">弱點特訓中</span>
           <span id="lesson-new-keys-info" class="hidden xl:inline opacity-70 font-medium"></span>
         </div>
 
-        <!-- 詞彙實戰控制 (Words) -->
-        <div id="word-controls" class="hidden flex items-center justify-center gap-2 flex-wrap pl-2 border-l border-slate-400/25">
+        <button data-tab="words" data-i18n="navWords" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">詞彙實戰</button>
+
+        <!-- 詞彙實戰控制 (Words；切到報告／設定時自動隱藏) -->
+        <div id="word-controls" class="hidden flex items-center justify-center gap-1.5 flex-wrap">
           <select id="zh-deck-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="en-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="ja-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
@@ -645,9 +622,14 @@ body.projector-mode .word-zhuyin-sub {
           </button>
           <span id="word-pool-count" class="hidden xl:inline opacity-70 font-medium"></span>
         </div>
+
+        <span class="opacity-25 px-0.5">|</span>
+
+        <button data-tab="reports" data-i18n="navReports" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">學習報告</button>
+        <button id="btn-open-teacher" data-i18n="navTeacher" type="button" class="px-2.5 py-1 rounded-full font-bold transition-colors bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 border border-violet-500/35">👩‍🏫 作業／批改</button>
       </div>
 
-      <!-- 第 3 列：動作與練習選項列 (僅在課程練習／詞彙實戰分頁顯示) -->
+      <!-- 第 3 列（動作與練習選項列，僅練習頁顯示）：浮動手形 · 英文鍵位 · 音效+模式 · 大字體 · 遊戲激勵 · 換一行 · ⛶ 全螢幕 -->
       <div id="drawer-practice-controls" class="flex flex-wrap items-center justify-center gap-3 pt-1.5 border-t border-slate-400/15 text-xs">
         <div class="flex items-center justify-center gap-3 flex-wrap">
           <label class="flex items-center gap-1.5 cursor-pointer">
@@ -677,6 +659,9 @@ body.projector-mode .word-zhuyin-sub {
           </label>
           <button id="btn-new-line" data-i18n="newLineBtn" class="px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition active:scale-95">
             換一行
+          </button>
+          <button id="btn-fullscreen" class="px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">
+            ⛶ 全螢幕
           </button>
         </div>
       </div>
@@ -38589,6 +38574,8 @@ function setDrawerOpen(open) {
   if (!drawer) return;
   clearTimeout(state.drawerCloseTimer);
   drawer.classList.toggle('drawer-open', open);
+  const toggleBtn = document.getElementById('btn-toggle-header-rows');
+  if (toggleBtn) toggleBtn.textContent = open ? '▲' : '▼';
   requestAnimationFrame(() => {
     if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
     if (typeof fitPromptToSingleLine === 'function') fitPromptToSingleLine();
@@ -39896,30 +39883,14 @@ function init() {
   bindUiLangSelect('drawer-uilang-select');
   bindUiLangSelect('opt-uilang-select');
 
-  // 頂部常駐選單收合／展開（平時常駐不亂收，全螢幕或按 ▲ 收合、按 ☰ 選單展開）
+  // 頂部第 1 列原地 ▲/▼ 收合／展開第 2、3 列（位置不變，自然聯想）
   const drawer = document.getElementById('top-drawer');
-  const btnOpenMenu = document.getElementById('btn-open-menu');
-  const btnCloseDrawer = document.getElementById('btn-close-drawer');
-  const btnPin = document.getElementById('btn-pin-drawer');
-
-  btnOpenMenu?.addEventListener('click', (e) => {
+  const btnToggleRows = document.getElementById('btn-toggle-header-rows');
+  btnToggleRows?.addEventListener('click', (e) => {
     e.stopPropagation();
-    setDrawerOpen(true);
+    const isOpen = drawer?.classList.contains('drawer-open');
+    setDrawerOpen(!isOpen);
     e.currentTarget.blur();
-  });
-  btnCloseDrawer?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setDrawerOpen(false);
-    e.currentTarget.blur();
-  });
-
-  btnPin?.addEventListener('click', (e) => {
-    state.drawerPinned = !state.drawerPinned;
-    btnPin.textContent = state.drawerPinned ? t('pinActive') : t('pinIdle');
-    btnPin.classList.toggle('bg-sky-600', state.drawerPinned);
-    btnPin.classList.toggle('text-white', state.drawerPinned);
-    btnPin.classList.toggle('border-sky-600', state.drawerPinned);
-    e.target.blur();
   });
 
   // 帳號管理彈窗
@@ -39985,7 +39956,7 @@ function init() {
     generateLessonDrill();
   });
 
-  document.getElementById('btn-prev-lesson').addEventListener('click', (e) => {
+  document.getElementById('btn-prev-lesson')?.addEventListener('click', (e) => {
     state.weakDrillMode = false;
     state.currentLesson = Math.max(1, state.currentLesson - 1);
     state.currentDrill = 1;
@@ -39993,7 +39964,7 @@ function init() {
     generateLessonDrill();
   });
 
-  document.getElementById('btn-next-lesson').addEventListener('click', (e) => {
+  document.getElementById('btn-next-lesson')?.addEventListener('click', (e) => {
     state.weakDrillMode = false;
     state.currentLesson = Math.min(getLessonsForLayout(getActiveLayout()).length, state.currentLesson + 1);
     state.currentDrill = 1;

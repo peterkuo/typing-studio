@@ -2703,6 +2703,8 @@ function setDrawerOpen(open) {
   if (!drawer) return;
   clearTimeout(state.drawerCloseTimer);
   drawer.classList.toggle('drawer-open', open);
+  const toggleBtn = document.getElementById('btn-toggle-header-rows');
+  if (toggleBtn) toggleBtn.textContent = open ? '▲' : '▼';
   requestAnimationFrame(() => {
     if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
     if (typeof fitPromptToSingleLine === 'function') fitPromptToSingleLine();
@@ -4010,30 +4012,14 @@ function init() {
   bindUiLangSelect('drawer-uilang-select');
   bindUiLangSelect('opt-uilang-select');
 
-  // 頂部常駐選單收合／展開（平時常駐不亂收，全螢幕或按 ▲ 收合、按 ☰ 選單展開）
+  // 頂部第 1 列原地 ▲/▼ 收合／展開第 2、3 列（位置不變，自然聯想）
   const drawer = document.getElementById('top-drawer');
-  const btnOpenMenu = document.getElementById('btn-open-menu');
-  const btnCloseDrawer = document.getElementById('btn-close-drawer');
-  const btnPin = document.getElementById('btn-pin-drawer');
-
-  btnOpenMenu?.addEventListener('click', (e) => {
+  const btnToggleRows = document.getElementById('btn-toggle-header-rows');
+  btnToggleRows?.addEventListener('click', (e) => {
     e.stopPropagation();
-    setDrawerOpen(true);
+    const isOpen = drawer?.classList.contains('drawer-open');
+    setDrawerOpen(!isOpen);
     e.currentTarget.blur();
-  });
-  btnCloseDrawer?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setDrawerOpen(false);
-    e.currentTarget.blur();
-  });
-
-  btnPin?.addEventListener('click', (e) => {
-    state.drawerPinned = !state.drawerPinned;
-    btnPin.textContent = state.drawerPinned ? t('pinActive') : t('pinIdle');
-    btnPin.classList.toggle('bg-sky-600', state.drawerPinned);
-    btnPin.classList.toggle('text-white', state.drawerPinned);
-    btnPin.classList.toggle('border-sky-600', state.drawerPinned);
-    e.target.blur();
   });
 
   // 帳號管理彈窗
@@ -4099,7 +4085,7 @@ function init() {
     generateLessonDrill();
   });
 
-  document.getElementById('btn-prev-lesson').addEventListener('click', (e) => {
+  document.getElementById('btn-prev-lesson')?.addEventListener('click', (e) => {
     state.weakDrillMode = false;
     state.currentLesson = Math.max(1, state.currentLesson - 1);
     state.currentDrill = 1;
@@ -4107,7 +4093,7 @@ function init() {
     generateLessonDrill();
   });
 
-  document.getElementById('btn-next-lesson').addEventListener('click', (e) => {
+  document.getElementById('btn-next-lesson')?.addEventListener('click', (e) => {
     state.weakDrillMode = false;
     state.currentLesson = Math.min(getLessonsForLayout(getActiveLayout()).length, state.currentLesson + 1);
     state.currentDrill = 1;

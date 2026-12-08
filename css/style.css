@@ -327,7 +327,7 @@ body {
   transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
-/* 頂部常駐工具列（正常流排不遮擋下方任何按鈕；全螢幕或手動收合時切換為極簡膠囊） */
+/* 頂部常駐三列式主選單：第 1 列永遠置頂，點 ▲ / ▼ 原地收合或展開第 2、3 列 */
 #top-drawer {
   background-color: var(--bg-drawer);
   border-bottom: 1px solid var(--border-subtle);
@@ -335,28 +335,20 @@ body {
   -webkit-backdrop-filter: blur(12px);
 }
 
-#top-drawer:not(.drawer-open) {
-  display: none;
+#top-drawer:not(.drawer-open) #header-row-2,
+#top-drawer:not(.drawer-open) #drawer-practice-controls {
+  display: none !important;
 }
 
 .pointer-events-auto {
   pointer-events: auto;
 }
 
-/* 頂部收縮狀態的極簡提示膠囊（僅在全螢幕或手動收合主選單時出現） */
-#drawer-handle {
-  background-color: var(--bg-handle);
-  border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+#top-hover-zone {
+  display: none !important;
 }
 
-#top-drawer.drawer-open ~ #top-hover-zone {
-  display: none;
-}
-
-#top-drawer.drawer-open ~ main {
+#top-drawer ~ main {
   padding-top: 0.75rem;
 }
 

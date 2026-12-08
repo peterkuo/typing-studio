@@ -27744,9 +27744,30 @@ function init() {
     getVoiceForLang('en-US');
   }
 
+  const VOICE_TEST_SAMPLES = {
+    zhuyin: '你好',
+    en_qwerty: 'hello',
+    ja_romaji: 'こんにちは',
+    ko_2set: '안녕하세요',
+    es_qwerty: 'hola',
+    pt_br: 'olá',
+    zh_pinyin: '你好',
+    id_qwerty: 'halo',
+    vi_telex: 'xin chào',
+    de_qwertz: 'hallo',
+    it_qwerty: 'ciao',
+    fr_azerty: 'bonjour',
+    tr_q: 'merhaba',
+    ru_jcuken: 'привет',
+    ar_101: 'مرحبا'
+  };
+
   document.getElementById('btn-test-sound')?.addEventListener('click', (e) => {
-    playTone(true, true, 'Digit1');
-    setTimeout(() => playTone(false, true), 520);
+    const layout = getActiveLayout();
+    const sampleWord = VOICE_TEST_SAMPLES[layout] || 'hello';
+    const isVoice = (state.options.soundMode || 'zhuyin') === 'zhuyin';
+    playTone(true, true, 'KeyF', sampleWord);
+    setTimeout(() => playTone(false, true), isVoice ? 950 : 520);
     e.target.blur();
   });
 

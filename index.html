@@ -25408,10 +25408,10 @@ function updateKeyboardVisuals() {
     if (k.code === 'Space') {
       const spSpan = el.querySelector('span');
       if (spSpan) {
-        if (layout === 'en_qwerty') {
-          spSpan.textContent = 'SPACE';
+        if (layout === 'zhuyin') {
+          spSpan.textContent = state.options.enLegends ? t('spaceLabelZhFull') : t('spaceLabelZhPure');
         } else {
-          spSpan.textContent = state.options.enLegends ? k.label : '一聲 / 空格';
+          spSpan.textContent = 'SPACE';
         }
       }
     }

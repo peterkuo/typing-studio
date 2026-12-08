@@ -1302,8 +1302,8 @@ function fitPromptToSingleLine() {
   if (contentW > 0 && contentH > 0 && maxW > 0 && maxH > 0) {
     const ratioX = maxW / contentW;
     const ratioY = maxH / contentH;
-    const maxAllowed = isFs ? 1.85 : 1;
-    scale = Math.max(0.48, Math.min(maxAllowed, ratioX, ratioY));
+    const maxAllowed = isFs ? 3.2 : 1;
+    scale = Math.max(0.42, Math.min(maxAllowed, ratioX, ratioY));
   }
 
   if (Math.abs(scale - 1) > 0.005) {
@@ -1319,11 +1319,11 @@ function fitHeaderRow1ToFullscreen() {
   }
   const row1 = document.getElementById('header-row-1');
   if (!row1 || row1.clientWidth <= 0) return;
-  // 二分搜尋：在維持「嚴格單列不換行、不溢出」前提下，自動把第 1 列字級放到最大（13px ~ 44px）
-  let lo = 13;
-  let hi = 44;
-  let best = 13;
-  for (let i = 0; i < 10; i++) {
+  // 二分搜尋：在維持「嚴格單列不換行、不溢出」前提下，依任意解析度／DPI／瀏覽器縮放把第 1 列字級放到最大（9px ~ 48px）
+  let lo = 9;
+  let hi = 48;
+  let best = 9;
+  for (let i = 0; i < 11; i++) {
     const mid = Math.round(((lo + hi) / 2) * 2) / 2;
     rootStyle.setProperty('--fs-row1-font', `${mid}px`);
     if (row1.scrollWidth <= row1.clientWidth + 1) {
@@ -1347,19 +1347,19 @@ function fitKeyboardToStage() {
   const wrap = document.getElementById('keyboard-hands-wrapper');
   const card = wrap && wrap.parentElement;
   if (!card) return;
-  const availW = Math.max(320, card.clientWidth - 40);
-  const availH = Math.max(220, card.clientHeight - 44);
-  // 4 排字元鍵（最多 11 鍵＋錯位約 12.1 倍鍵寬）＋空白鍵＋下方浮動手形空間（約 5.55 倍鍵高）
+  const availW = Math.max(280, card.clientWidth - 40);
+  const availH = Math.max(180, card.clientHeight - 62);
+  // 4 排字元鍵（最多 11 鍵＋錯位約 12.15 倍鍵寬）＋空白鍵＋下方浮動手形空間（約 5.65 倍鍵高）
   const maxByW = availW / 12.15;
-  const maxByH = availH / 5.55;
-  const keyH = Math.max(52, Math.min(148, Math.floor(Math.min(maxByH, maxByW * 0.96))));
-  const keyW = Math.max(52, Math.min(156, Math.floor(Math.min(maxByW, keyH * 1.08))));
+  const maxByH = availH / 5.65;
+  const keyH = Math.max(30, Math.min(230, Math.floor(Math.min(maxByH, maxByW * 0.96))));
+  const keyW = Math.max(30, Math.min(240, Math.floor(Math.min(maxByW, keyH * 1.08))));
   rootStyle.setProperty('--fs-key-w', `${keyW}px`);
   rootStyle.setProperty('--fs-key-h', `${keyH}px`);
   rootStyle.setProperty('--fs-space-w', `${Math.round(keyW * 5.7)}px`);
   rootStyle.setProperty('--fs-space-h', `${Math.round(keyH * 0.84)}px`);
-  rootStyle.setProperty('--fs-key-zh', `${Math.max(20, Math.round(keyH * 0.36))}px`);
-  rootStyle.setProperty('--fs-key-en', `${Math.max(12, Math.round(keyH * 0.18))}px`);
+  rootStyle.setProperty('--fs-key-zh', `${Math.max(13, Math.round(keyH * 0.36))}px`);
+  rootStyle.setProperty('--fs-key-en', `${Math.max(9, Math.round(keyH * 0.18))}px`);
 }
 
 // ==================== 5. 畫面渲染 ====================

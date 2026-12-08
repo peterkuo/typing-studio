@@ -540,7 +540,7 @@ body.is-fullscreen main {
   padding-bottom: 0.75rem !important;
 }
 body.is-fullscreen #typing-display-box {
-  height: clamp(168px, 27vh, 240px);
+  height: clamp(110px, 26vh, 420px);
 }
 body.is-fullscreen .prompt-lesson-char {
   font-size: clamp(2.5rem, 4.3vh, 3.6rem) !important;

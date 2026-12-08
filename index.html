@@ -399,6 +399,12 @@ body {
   pointer-events: none;
 }
 
+/* 報告頁與設定頁在選單展開時自動預留上方空間，不遮擋頂部按鈕（練習頁維持 100vh 零位移浮層） */
+#top-drawer.drawer-open ~ main #view-reports,
+#top-drawer.drawer-open ~ main #view-options {
+  padding-top: 2.75rem;
+}
+
 /* 嚴格固定高度題目框：無論內容多寡絕不撐開高度 */
 #typing-display-box {
   height: clamp(128px, 22vh, 176px);
@@ -38749,6 +38755,9 @@ function syncFullscreenButton() {
   const btn = document.getElementById('btn-fullscreen');
   if (!btn) return;
   btn.textContent = document.fullscreenElement ? t('fullscreenExit') : t('fullscreenEnter');
+  if (document.fullscreenElement && !state.drawerPinned) {
+    setDrawerOpen(false);
+  }
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
@@ -38758,6 +38767,9 @@ function syncFullscreenButton() {
 
 function switchTab(tabName) {
   state.tab = tabName;
+  if (tabName === 'reports' || tabName === 'options') {
+    setDrawerOpen(true);
+  }
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
     const active = btn.dataset.tab === tabName;
@@ -39874,6 +39886,7 @@ function init() {
   });
   document.addEventListener('click', (e) => {
     if (!drawer || !drawer.classList.contains('drawer-open') || state.drawerPinned) return;
+    if (state.tab === 'reports' || state.tab === 'options') return;
     if (drawer.contains(e.target) || (btnOpenMenu && btnOpenMenu.contains(e.target))) return;
     setDrawerOpen(false);
   });
@@ -40289,6 +40302,8 @@ function init() {
   applyUiLanguage();
   generateLessonDrill();
   initTeacherAndShareStudio();
+  // 預設先展開頂部選單方便導覽；一旦開始打字或進入全螢幕即自動收合
+  setDrawerOpen(true);
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     updateUI();

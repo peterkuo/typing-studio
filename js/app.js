@@ -2889,6 +2889,9 @@ function syncFullscreenButton() {
   const btn = document.getElementById('btn-fullscreen');
   if (!btn) return;
   btn.textContent = document.fullscreenElement ? t('fullscreenExit') : t('fullscreenEnter');
+  if (document.fullscreenElement && !state.drawerPinned) {
+    setDrawerOpen(false);
+  }
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
@@ -2898,6 +2901,9 @@ function syncFullscreenButton() {
 
 function switchTab(tabName) {
   state.tab = tabName;
+  if (tabName === 'reports' || tabName === 'options') {
+    setDrawerOpen(true);
+  }
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
     const active = btn.dataset.tab === tabName;
@@ -4014,6 +4020,7 @@ function init() {
   });
   document.addEventListener('click', (e) => {
     if (!drawer || !drawer.classList.contains('drawer-open') || state.drawerPinned) return;
+    if (state.tab === 'reports' || state.tab === 'options') return;
     if (drawer.contains(e.target) || (btnOpenMenu && btnOpenMenu.contains(e.target))) return;
     setDrawerOpen(false);
   });
@@ -4429,6 +4436,8 @@ function init() {
   applyUiLanguage();
   generateLessonDrill();
   initTeacherAndShareStudio();
+  // 預設先展開頂部選單方便導覽；一旦開始打字或進入全螢幕即自動收合
+  setDrawerOpen(true);
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     updateUI();

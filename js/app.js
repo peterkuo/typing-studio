@@ -2704,10 +2704,11 @@ function syncRow1QuickActions() {
   const isPractice = (state.tab === 'lessons' || state.tab === 'words');
   const btnNew = document.getElementById('btn-row1-new-line');
   const btnExitFs = document.getElementById('btn-row1-exit-fullscreen');
-  if (btnNew) btnNew.classList.toggle('hidden', !((isFs || isCollapsed) && isPractice));
+  // 僅在選單收合（第 3 列隱藏）時於第 1 列顯示捷徑，展開時立刻隱藏避免與第 3 列重複
+  if (btnNew) btnNew.classList.toggle('hidden', !(isCollapsed && isPractice));
   if (btnExitFs) {
     btnExitFs.textContent = t('fullscreenExit');
-    btnExitFs.classList.toggle('hidden', !isFs);
+    btnExitFs.classList.toggle('hidden', !(isCollapsed && isFs));
   }
 }
 

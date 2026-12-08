@@ -4844,6 +4844,7 @@ function initTeacherAndShareStudio() {
   document.getElementById('btn-open-teacher')?.addEventListener('click', (e) => {
     populateHwKbSelect();
     syncCreateFormVisibility();
+    if (typeof renderHwCompatCheck === 'function') renderHwCompatCheck();
     const stuInp = document.getElementById('hw-student-name-input');
     if (stuInp) stuInp.value = getSavedStudentLabel();
     modal?.classList.remove('hidden');
@@ -4864,6 +4865,7 @@ function initTeacherAndShareStudio() {
     const kb = kbSel ? kbSel.value : getActiveLayout();
     const artEl = document.getElementById('hw-create-article');
     if (artEl) artEl.value = HW_SAMPLE_ARTICLES[kb] || HW_SAMPLE_ARTICLES.en_qwerty;
+    renderHwCompatCheck();
   });
 
   const collectCreateForm = () => {
@@ -4885,6 +4887,87 @@ function initTeacherAndShareStudio() {
     };
   };
 
+  let _suggestedHwKb = null;
+  const renderHwCompatCheck = (overrideData = null) => {
+    const banner = document.getElementById('hw-compat-banner');
+    const msgEl = document.getElementById('hw-compat-msg');
+    const switchBtn = document.getElementById('btn-hw-switch-kb');
+    if (!banner || !msgEl || typeof validateHomeworkCompatibility !== 'function') {
+      return { status: 'none' };
+    }
+    const data = overrideData || collectCreateForm();
+    const res = validateHomeworkCompatibility(data, state.options.jaRomajiStyle || 'hepburn');
+    _suggestedHwKb = res.suggestedKb || null;
+
+    if (res.status === 'none') {
+      banner.classList.add('hidden');
+      if (switchBtn) switchBtn.classList.add('hidden');
+      return res;
+    }
+
+    const fmt = (key, vars = {}) => {
+      let s = t(key) || '';
+      for (const [k, v] of Object.entries(vars)) s = s.replace(new RegExp(`\\{${k}\\}`, 'g'), String(v));
+      return s;
+    };
+    const samples = (res.untypableSamples || []).join('、');
+    let msg = '';
+    if (res.kind === 'lesson') {
+      msg = fmt('hwCompatWarnLesson', { max: res.maxLs });
+    } else if (res.kind === 'words') {
+      if (res.status === 'ok') msg = fmt('hwCompatOkWords', { units: res.validUnits, keys: res.totalKeys });
+      else if (res.status === 'warn') msg = fmt('hwCompatWarnWords', { bad: res.untypableCount, samples, valid: res.validUnits, total: res.totalUnits });
+      else msg = fmt('hwCompatErrWords', { bad: res.untypableCount, samples });
+    } else {
+      if (res.status === 'ok') msg = fmt('hwCompatOkArticle', { units: res.validUnits, keys: res.totalKeys });
+      else if (res.status === 'warn') msg = fmt('hwCompatWarnArticle', { bad: res.untypableCount, samples, valid: res.validUnits, total: res.totalUnits, keys: res.totalKeys });
+      else msg = fmt('hwCompatErrArticle', { bad: res.untypableCount, total: res.totalUnits, samples });
+    }
+
+    banner.classList.remove('hidden',
+      'border-emerald-500/35', 'bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300',
+      'border-amber-500/35', 'bg-amber-500/10', 'text-amber-700', 'dark:text-amber-300',
+      'border-rose-500/30', 'bg-rose-500/10', 'text-rose-700', 'dark:text-rose-300'
+    );
+    if (res.status === 'ok') {
+      banner.classList.add('border-emerald-500/35', 'bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300');
+    } else if (res.status === 'warn') {
+      banner.classList.add('border-amber-500/35', 'bg-amber-500/10', 'text-amber-700', 'dark:text-amber-300');
+    } else {
+      banner.classList.add('border-rose-500/30', 'bg-rose-500/10', 'text-rose-700', 'dark:text-rose-300');
+    }
+    msgEl.textContent = msg;
+
+    if (switchBtn) {
+      if (_suggestedHwKb && res.status !== 'ok') {
+        const kbName = (typeof getLayoutDisplayName === 'function') ? getLayoutDisplayName(_suggestedHwKb) : _suggestedHwKb;
+        switchBtn.textContent = fmt('hwCompatSwitchKb', { kb: kbName });
+        switchBtn.classList.remove('hidden');
+      } else {
+        switchBtn.classList.add('hidden');
+      }
+    }
+    return res;
+  };
+
+  document.getElementById('btn-hw-switch-kb')?.addEventListener('click', () => {
+    if (!_suggestedHwKb || !kbSel) return;
+    if (![...kbSel.options].some(o => o.value === _suggestedHwKb)) {
+      const opt = document.createElement('option');
+      opt.value = _suggestedHwKb;
+      opt.textContent = (typeof getLayoutDisplayName === 'function') ? getLayoutDisplayName(_suggestedHwKb) : _suggestedHwKb;
+      kbSel.appendChild(opt);
+    }
+    kbSel.value = _suggestedHwKb;
+    renderHwCompatCheck();
+  });
+
+  kbSel?.addEventListener('change', () => renderHwCompatCheck());
+  lvSel?.addEventListener('change', () => renderHwCompatCheck());
+  document.getElementById('hw-create-article')?.addEventListener('input', () => renderHwCompatCheck());
+  document.getElementById('hw-create-words')?.addEventListener('input', () => renderHwCompatCheck());
+  document.getElementById('hw-create-lesson')?.addEventListener('input', () => renderHwCompatCheck());
+
   document.getElementById('btn-hw-generate')?.addEventListener('click', async () => {
     const data = collectCreateForm();
     if (data.lv === 4 && !data.tx.trim()) {
@@ -4892,6 +4975,15 @@ function initTeacherAndShareStudio() {
       data.tx = HW_SAMPLE_ARTICLES[kb] || HW_SAMPLE_ARTICLES.en_qwerty;
       const artEl = document.getElementById('hw-create-article');
       if (artEl) artEl.value = data.tx;
+    }
+    const compat = renderHwCompatCheck(data);
+    if (compat.status === 'error') {
+      document.getElementById('hw-create-output')?.classList.add('hidden');
+      document.getElementById('hw-compat-banner')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    if (data.lv === 1 && compat.maxLs) {
+      data.ls = Math.max(1, Math.min(compat.maxLs, data.ls));
     }
     const { hw, code } = await encodeHomeworkCode(data);
     _lastGeneratedHw = { hw, code, url: buildHomeworkShareUrl(code) };
@@ -4904,6 +4996,16 @@ function initTeacherAndShareStudio() {
     const data = collectCreateForm();
     if (data.lv === 4 && !data.tx.trim()) {
       data.tx = HW_SAMPLE_ARTICLES[data.kb] || HW_SAMPLE_ARTICLES.en_qwerty;
+      const artEl = document.getElementById('hw-create-article');
+      if (artEl) artEl.value = data.tx;
+    }
+    const compat = renderHwCompatCheck(data);
+    if (compat.status === 'error') {
+      document.getElementById('hw-compat-banner')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    if (data.lv === 1 && compat.maxLs) {
+      data.ls = Math.max(1, Math.min(compat.maxLs, data.ls));
     }
     const { hw } = await encodeHomeworkCode(data);
     startHomeworkAssignment(hw);

@@ -334,6 +334,20 @@ function ensureZhArticleMaps() {
       _zhWordMapCache.set(w, syls);
     }
   }
+  // 常見高頻單字補齊（避免僅出現在單字句法中的虛詞／副詞如「很」「嗎」「呢」漏掉）
+  const COMMON_SINGLE_ZH = {
+    '很':'ㄏㄣˇ','的':'ㄉㄜ˙','了':'ㄌㄜ˙','嗎':'ㄇㄚ˙','呢':'ㄋㄜ˙','吧':'ㄅㄚ˙','啊':'ㄚ˙','啦':'ㄌㄚ˙',
+    '呀':'ㄧㄚ˙','哇':'ㄨㄚ˙','喔':'ㄛ˙','嘛':'ㄇㄚ˙','嗯':'ㄣ','也':'ㄧㄝˇ','都':'ㄉㄡ','就':'ㄐㄧㄡˋ',
+    '才':'ㄘㄞˊ','再':'ㄗㄞˋ','又':'ㄧㄡˋ','還':'ㄏㄞˊ','最':'ㄗㄨㄟˋ','更':'ㄍㄥˋ','把':'ㄅㄚˇ','被':'ㄅㄟˋ',
+    '給':'ㄍㄟˇ','跟':'ㄍㄣ','和':'ㄏㄢˋ','與':'ㄩˇ','或':'ㄏㄨㄛˋ','但':'ㄉㄢˋ','卻':'ㄑㄩㄝˋ','而':'ㄦˊ',
+    '在':'ㄗㄞˋ','從':'ㄘㄨㄥˊ','向':'ㄒㄧㄤˋ','往':'ㄨㄤˇ','到':'ㄉㄠˋ','對':'ㄉㄨㄟˋ','比':'ㄅㄧˇ','讓':'ㄖㄤˋ',
+    '您':'ㄋㄧㄣˊ','她':'ㄊㄚ','牠':'ㄊㄚ','它':'ㄊㄚ','誰':'ㄕㄟˊ','哪':'ㄋㄚˇ','這':'ㄓㄜˋ','那':'ㄋㄚˋ',
+    '每':'ㄇㄟˇ','各':'ㄍㄜˋ','某':'ㄇㄡˇ','些':'ㄒㄧㄝ','個':'ㄍㄜ˙','隻':'ㄓ','條':'ㄊㄧㄠˊ','張':'ㄓㄤ',
+    '趟':'ㄊㄤˋ','遍':'ㄅㄧㄢˋ','著':'ㄓㄜ˙','過':'ㄍㄨㄛˋ','嘿':'ㄏㄟ','喂':'ㄨㄟˊ','咦':'ㄧˊ','喲':'ㄧㄛ˙'
+  };
+  for (const [c, z] of Object.entries(COMMON_SINGLE_ZH)) {
+    if (!_zhCharMapCache.has(c)) _zhCharMapCache.set(c, z);
+  }
 }
 
 function zhuyinSylToCodes(syl) {
@@ -623,4 +637,164 @@ function buildArticleTypingData(rawText, layout, romajiStyle = 'hepburn') {
   }
 
   return { text, tokens, targets };
+}
+
+// =============================================================================
+// 出題相容性檢查引擎（避免鍵盤與文章／詞表語言不符）
+// =============================================================================
+
+function isHomeworkSubstantiveChar(ch) {
+  if (!ch || /\s/.test(ch)) return false;
+  if (/^[0-9０-９,.;:!?'"()\[\]{}«»—–…\-\/\\@#$%^&*_+=<>~`、。，．！？；：「」『』（）【】《》·•|]+$/.test(ch)) {
+    return false;
+  }
+  return true;
+}
+
+function detectLikelyKeyboardFromText(rawText) {
+  const s = String(rawText || '');
+  if (!s.trim()) return null;
+  const counts = {
+    ja_romaji: (s.match(/[\u3040-\u30ff]/g) || []).length,
+    ko_2set: (s.match(/[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f]/g) || []).length,
+    zhuyin: (s.match(/[\u4e00-\u9fff]/g) || []).length,
+    ru_jcuken: (s.match(/[\u0400-\u04ff]/g) || []).length,
+    ar_101: (s.match(/[\u0600-\u06ff]/g) || []).length,
+    th_kedmanee: (s.match(/[\u0e00-\u0e7f]/g) || []).length,
+    hi_inscript: (s.match(/[\u0900-\u097f]/g) || []).length,
+    latin: (s.match(/[A-Za-z]/g) || []).length
+  };
+  // 日文假名優先於純漢字
+  if (counts.ja_romaji >= 2) return 'ja_romaji';
+  const nonLatin = [
+    ['ko_2set', counts.ko_2set],
+    ['zhuyin', counts.zhuyin],
+    ['ru_jcuken', counts.ru_jcuken],
+    ['ar_101', counts.ar_101],
+    ['th_kedmanee', counts.th_kedmanee],
+    ['hi_inscript', counts.hi_inscript]
+  ].sort((a, b) => b[1] - a[1]);
+  if (nonLatin[0][1] > 0 && nonLatin[0][1] >= counts.latin) {
+    return nonLatin[0][0];
+  }
+  if (counts.latin > 0) {
+    if (/[ăâđêôơưĂÂĐÊÔƠƯắằẳẵặấầẩẫậếềểễệốồổỗộớờởỡợứừửữự]/.test(s)) return 'vi_telex';
+    if (/[ğşıİĞŞ]/.test(s)) return 'tr_q';
+    if (/[ßäöüÄÖÜ]/.test(s)) return 'de_qwertz';
+    if (/[ñÑ¿¡]/.test(s)) return 'es_qwerty';
+    if (/[ãõÃÕ]/.test(s)) return 'pt_qwerty';
+    if (/[çœæàâèéêëîïôùûüÇŒÆ]/.test(s)) return 'fr_azerty';
+    return 'en_qwerty';
+  }
+  return null;
+}
+
+/**
+ * 檢查老師表單設定（鍵盤 vs 文章／自訂詞表／課別）是否相容
+ * 回傳 { status: 'none'|'ok'|'warn'|'error', totalUnits, validUnits, totalKeys, untypableCount, untypableSamples, coverage, suggestedKb, kind }
+ */
+function validateHomeworkCompatibility(data, romajiStyle = 'hepburn') {
+  const kb = (data && data.kb) || 'zhuyin';
+  const lv = Number((data && data.lv) || 4);
+
+  if (lv === 1) {
+    const maxLs = (typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[kb])
+      ? LESSONS_BY_LAYOUT[kb].length
+      : 12;
+    const ls = Number(data.ls) || 1;
+    if (ls < 1 || ls > maxLs) {
+      return { status: 'warn', kind: 'lesson', maxLs, ls, suggestedKb: null };
+    }
+    return { status: 'none', kind: 'lesson', maxLs, ls, suggestedKb: null };
+  }
+
+  if (lv === 2 || lv === 3) {
+    const raw = String((data && data.wl) || '').trim();
+    if (!raw) return { status: 'none', kind: 'words', suggestedKb: null };
+    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const words = lines.map(l => l.split(/[,\t]/)[0].trim()).filter(Boolean);
+    if (words.length === 0) return { status: 'none', kind: 'words', suggestedKb: null };
+
+    let validWords = 0;
+    let totalKeys = 0;
+    const badSamples = [];
+    for (const w of words) {
+      const art = buildArticleTypingData(w, kb, romajiStyle);
+      const hasUntypable = art.tokens.some(tk => !tk.typable && isHomeworkSubstantiveChar(tk.ch));
+      if (art.targets.length > 0 && !hasUntypable) {
+        validWords++;
+        totalKeys += art.targets.length;
+      } else {
+        if (badSamples.length < 8 && !badSamples.includes(w)) badSamples.push(w);
+      }
+    }
+    const coverage = Math.round((validWords / words.length) * 100);
+    const detected = detectLikelyKeyboardFromText(words.join(' '));
+    const suggestedKb = (detected && detected !== kb) ? detected : null;
+    if (validWords === 0) {
+      return {
+        status: 'error', kind: 'words',
+        totalUnits: words.length, validUnits: 0, totalKeys: 0,
+        untypableCount: words.length, untypableSamples: badSamples,
+        coverage: 0, suggestedKb
+      };
+    }
+    if (badSamples.length > 0) {
+      return {
+        status: coverage < 30 ? 'error' : 'warn', kind: 'words',
+        totalUnits: words.length, validUnits: validWords, totalKeys,
+        untypableCount: words.length - validWords, untypableSamples: badSamples,
+        coverage, suggestedKb
+      };
+    }
+    return {
+      status: 'ok', kind: 'words',
+      totalUnits: words.length, validUnits: validWords, totalKeys,
+      untypableCount: 0, untypableSamples: [], coverage: 100, suggestedKb: null
+    };
+  }
+
+  // Lv.4 完整文章抄打
+  const rawTx = String((data && data.tx) || '').trim();
+  if (!rawTx) return { status: 'none', kind: 'article', suggestedKb: null };
+  const art = buildArticleTypingData(rawTx, kb, romajiStyle);
+  let substantiveTotal = 0;
+  let substantiveTypable = 0;
+  let untypableCount = 0;
+  const untypableSamples = [];
+  for (const tk of art.tokens) {
+    if (!isHomeworkSubstantiveChar(tk.ch)) continue;
+    substantiveTotal++;
+    if (tk.typable) {
+      substantiveTypable++;
+    } else {
+      untypableCount++;
+      if (untypableSamples.length < 10 && !untypableSamples.includes(tk.ch)) {
+        untypableSamples.push(tk.ch);
+      }
+    }
+  }
+  const coverage = substantiveTotal > 0 ? Math.round((substantiveTypable / substantiveTotal) * 100) : 0;
+  const detected = detectLikelyKeyboardFromText(rawTx);
+  const suggestedKb = (detected && detected !== kb) ? detected : null;
+
+  if (art.targets.length === 0 || (substantiveTotal > 0 && coverage < 20)) {
+    return {
+      status: 'error', kind: 'article',
+      totalUnits: substantiveTotal, validUnits: substantiveTypable, totalKeys: art.targets.length,
+      untypableCount, untypableSamples, coverage, suggestedKb
+    };
+  }
+  if (untypableCount > 0) {
+    return {
+      status: 'warn', kind: 'article',
+      totalUnits: substantiveTotal, validUnits: substantiveTypable, totalKeys: art.targets.length,
+      untypableCount, untypableSamples, coverage, suggestedKb
+    };
+  }
+  return {
+    status: 'ok', kind: 'article',
+    totalUnits: substantiveTotal, validUnits: substantiveTypable, totalKeys: art.targets.length,
+    untypableCount: 0, untypableSamples: [], coverage: 100, suggestedKb: null
+  };
 }

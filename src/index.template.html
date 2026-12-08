@@ -867,7 +867,13 @@
           </label>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 pt-2">
+        <!-- 即時鍵盤與內容相容性檢查結果 -->
+        <div id="hw-compat-banner" class="hidden rounded-xl px-3.5 py-2.5 border text-xs leading-relaxed flex flex-wrap items-center justify-between gap-2">
+          <div id="hw-compat-msg" class="font-bold"></div>
+          <button id="btn-hw-switch-kb" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition shrink-0 cursor-pointer"></button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
           <button id="btn-hw-generate" type="button" data-i18n="hwGenBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-sm transition">🚀 產生作業連結與作業碼</button>
           <button id="btn-hw-preview-student" type="button" data-i18n="hwPreviewBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:border-emerald-500 font-bold transition">👀 以學生身分試打</button>
         </div>

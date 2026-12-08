@@ -1367,7 +1367,13 @@ body.projector-mode .word-zhuyin-sub {
           </label>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 pt-2">
+        <!-- 即時鍵盤與內容相容性檢查結果 -->
+        <div id="hw-compat-banner" class="hidden rounded-xl px-3.5 py-2.5 border text-xs leading-relaxed flex flex-wrap items-center justify-between gap-2">
+          <div id="hw-compat-msg" class="font-bold"></div>
+          <button id="btn-hw-switch-kb" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition shrink-0 cursor-pointer"></button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
           <button id="btn-hw-generate" type="button" data-i18n="hwGenBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-sm transition">🚀 產生作業連結與作業碼</button>
           <button id="btn-hw-preview-student" type="button" data-i18n="hwPreviewBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:border-emerald-500 font-bold transition">👀 以學生身分試打</button>
         </div>
@@ -1753,6 +1759,14 @@ const I18N = {
     hwGenBtn: '🚀 產生作業連結與作業碼',
     hwPreviewBtn: '👀 以學生身分試打',
     hwGenDone: '✅ 作業已產生！把連結貼到 Google Classroom / LINE 班群，學生點開即開始：',
+    hwCompatOkArticle: '✅ 鍵盤與文章 100% 相容：共 {units} 字、{keys} 個目標按鍵，可安心出題。',
+    hwCompatOkWords: '✅ 鍵盤與詞表 100% 相容：全部 {units} 個自訂詞彙（共 {keys} 鍵）皆可練習。',
+    hwCompatWarnArticle: '⚠️ 文章中有 {bad} 個字元無法以目前鍵盤輸入（將自動略過：{samples}），其餘 {valid}/{total} 字（{keys} 鍵）可正常練習。',
+    hwCompatWarnWords: '⚠️ 詞表中有 {bad} 個詞彙無法以目前鍵盤輸入（將略過：{samples}），其餘 {valid}/{total} 個詞彙有效。',
+    hwCompatErrArticle: '🚫 鍵盤與文章不相容！有 {bad}/{total} 個字元無法以目前鍵盤輸入（例如：{samples}），請先改選正確鍵盤或修改文章。',
+    hwCompatErrWords: '🚫 鍵盤與自訂詞表不相容！無法以目前鍵盤輸入（例如：{samples}），請先改選正確鍵盤或修改詞表。',
+    hwCompatWarnLesson: '⚠️ 此鍵盤共有 {max} 課，請輸入 1～{max} 之間的課別。',
+    hwCompatSwitchKb: '🔄 一鍵改用「{kb}」',
     hwCopyUrlBtn: '🔗 複製作業連結',
     hwCopyCodeBtn: '📋 複製離線作業碼',
     hwExportJsonBtn: '⬇ 下載 .hw.json',
@@ -2151,6 +2165,14 @@ const I18N = {
     hwGenBtn: '🚀 Generate Share Link & Code',
     hwPreviewBtn: '👀 Preview as Student',
     hwGenDone: '✅ Assignment ready! Share this link in Google Classroom or chat:',
+    hwCompatOkArticle: '✅ 100% compatible: {units} typable characters ({keys} target keystrokes) ready for students.',
+    hwCompatOkWords: '✅ 100% compatible: all {units} custom words ({keys} keystrokes) match the selected keyboard.',
+    hwCompatWarnArticle: '⚠️ {bad} character(s) cannot be typed on this keyboard and will be skipped ({samples}); {valid}/{total} chars ({keys} keys) are typable.',
+    hwCompatWarnWords: '⚠️ {bad} word(s) cannot be typed on this keyboard and will be skipped ({samples}); {valid}/{total} words remain valid.',
+    hwCompatErrArticle: '🚫 Keyboard & article mismatch! {bad}/{total} characters cannot be typed on this keyboard (e.g. {samples}). Please switch keyboard or edit the text.',
+    hwCompatErrWords: '🚫 Keyboard & custom word list mismatch! Words cannot be typed on this keyboard (e.g. {samples}). Please switch keyboard or edit the list.',
+    hwCompatWarnLesson: '⚠️ This keyboard has {max} lessons. Please enter a lesson number between 1 and {max}.',
+    hwCompatSwitchKb: '🔄 Switch to “{kb}”',
     hwCopyUrlBtn: '🔗 Copy Link',
     hwCopyCodeBtn: '📋 Copy Offline Code',
     hwExportJsonBtn: '⬇ Export .hw.json',
@@ -24189,6 +24211,14 @@ const GLOBAL_I18N_EXTRA = {
 
   'zh-CN': {
     hudKbPrefix: '键盘', hudLangPrefix: '语系',
+    hwCompatOkArticle: '✅ 键盘与文章 100% 兼容：共 {units} 字、{keys} 个目标按键，可放心出题。',
+    hwCompatOkWords: '✅ 键盘与词表 100% 兼容：全部 {units} 个自定义词汇（共 {keys} 键）皆可练习。',
+    hwCompatWarnArticle: '⚠️ 文章中有 {bad} 个字符无法以当前键盘输入（将自动略过：{samples}），其余 {valid}/{total} 字（{keys} 键）可正常练习。',
+    hwCompatWarnWords: '⚠️ 词表中有 {bad} 个词汇无法以当前键盘输入（将略过：{samples}），其余 {valid}/{total} 个词汇有效。',
+    hwCompatErrArticle: '🚫 键盘与文章不兼容！有 {bad}/{total} 个字符无法以当前键盘输入（例如：{samples}），请先改选正确键盘或修改文章。',
+    hwCompatErrWords: '🚫 键盘与自定义词表不兼容！无法以当前键盘输入（例如：{samples}），请先改选正确键盘或修改词表。',
+    hwCompatWarnLesson: '⚠️ 此键盘共有 {max} 课，请输入 1～{max} 之间的课别。',
+    hwCompatSwitchKb: '🔄 一键改用「{kb}」',
     aboutModalTitle: 'ℹ️ 使用说明与关于 多语盲打入门',
     aboutModalSub: '免费、零广告、100% 离线可用 — 为全球学习者打造的多语盲打入门工具。',
     aboutTabGuide: '📖 完整使用说明',
@@ -35088,6 +35118,20 @@ function ensureZhArticleMaps() {
       _zhWordMapCache.set(w, syls);
     }
   }
+  // 常見高頻單字補齊（避免僅出現在單字句法中的虛詞／副詞如「很」「嗎」「呢」漏掉）
+  const COMMON_SINGLE_ZH = {
+    '很':'ㄏㄣˇ','的':'ㄉㄜ˙','了':'ㄌㄜ˙','嗎':'ㄇㄚ˙','呢':'ㄋㄜ˙','吧':'ㄅㄚ˙','啊':'ㄚ˙','啦':'ㄌㄚ˙',
+    '呀':'ㄧㄚ˙','哇':'ㄨㄚ˙','喔':'ㄛ˙','嘛':'ㄇㄚ˙','嗯':'ㄣ','也':'ㄧㄝˇ','都':'ㄉㄡ','就':'ㄐㄧㄡˋ',
+    '才':'ㄘㄞˊ','再':'ㄗㄞˋ','又':'ㄧㄡˋ','還':'ㄏㄞˊ','最':'ㄗㄨㄟˋ','更':'ㄍㄥˋ','把':'ㄅㄚˇ','被':'ㄅㄟˋ',
+    '給':'ㄍㄟˇ','跟':'ㄍㄣ','和':'ㄏㄢˋ','與':'ㄩˇ','或':'ㄏㄨㄛˋ','但':'ㄉㄢˋ','卻':'ㄑㄩㄝˋ','而':'ㄦˊ',
+    '在':'ㄗㄞˋ','從':'ㄘㄨㄥˊ','向':'ㄒㄧㄤˋ','往':'ㄨㄤˇ','到':'ㄉㄠˋ','對':'ㄉㄨㄟˋ','比':'ㄅㄧˇ','讓':'ㄖㄤˋ',
+    '您':'ㄋㄧㄣˊ','她':'ㄊㄚ','牠':'ㄊㄚ','它':'ㄊㄚ','誰':'ㄕㄟˊ','哪':'ㄋㄚˇ','這':'ㄓㄜˋ','那':'ㄋㄚˋ',
+    '每':'ㄇㄟˇ','各':'ㄍㄜˋ','某':'ㄇㄡˇ','些':'ㄒㄧㄝ','個':'ㄍㄜ˙','隻':'ㄓ','條':'ㄊㄧㄠˊ','張':'ㄓㄤ',
+    '趟':'ㄊㄤˋ','遍':'ㄅㄧㄢˋ','著':'ㄓㄜ˙','過':'ㄍㄨㄛˋ','嘿':'ㄏㄟ','喂':'ㄨㄟˊ','咦':'ㄧˊ','喲':'ㄧㄛ˙'
+  };
+  for (const [c, z] of Object.entries(COMMON_SINGLE_ZH)) {
+    if (!_zhCharMapCache.has(c)) _zhCharMapCache.set(c, z);
+  }
 }
 
 function zhuyinSylToCodes(syl) {
@@ -35377,6 +35421,166 @@ function buildArticleTypingData(rawText, layout, romajiStyle = 'hepburn') {
   }
 
   return { text, tokens, targets };
+}
+
+// =============================================================================
+// 出題相容性檢查引擎（避免鍵盤與文章／詞表語言不符）
+// =============================================================================
+
+function isHomeworkSubstantiveChar(ch) {
+  if (!ch || /\s/.test(ch)) return false;
+  if (/^[0-9０-９,.;:!?'"()\[\]{}«»—–…\-\/\\@#$%^&*_+=<>~`、。，．！？；：「」『』（）【】《》·•|]+$/.test(ch)) {
+    return false;
+  }
+  return true;
+}
+
+function detectLikelyKeyboardFromText(rawText) {
+  const s = String(rawText || '');
+  if (!s.trim()) return null;
+  const counts = {
+    ja_romaji: (s.match(/[\u3040-\u30ff]/g) || []).length,
+    ko_2set: (s.match(/[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f]/g) || []).length,
+    zhuyin: (s.match(/[\u4e00-\u9fff]/g) || []).length,
+    ru_jcuken: (s.match(/[\u0400-\u04ff]/g) || []).length,
+    ar_101: (s.match(/[\u0600-\u06ff]/g) || []).length,
+    th_kedmanee: (s.match(/[\u0e00-\u0e7f]/g) || []).length,
+    hi_inscript: (s.match(/[\u0900-\u097f]/g) || []).length,
+    latin: (s.match(/[A-Za-z]/g) || []).length
+  };
+  // 日文假名優先於純漢字
+  if (counts.ja_romaji >= 2) return 'ja_romaji';
+  const nonLatin = [
+    ['ko_2set', counts.ko_2set],
+    ['zhuyin', counts.zhuyin],
+    ['ru_jcuken', counts.ru_jcuken],
+    ['ar_101', counts.ar_101],
+    ['th_kedmanee', counts.th_kedmanee],
+    ['hi_inscript', counts.hi_inscript]
+  ].sort((a, b) => b[1] - a[1]);
+  if (nonLatin[0][1] > 0 && nonLatin[0][1] >= counts.latin) {
+    return nonLatin[0][0];
+  }
+  if (counts.latin > 0) {
+    if (/[ăâđêôơưĂÂĐÊÔƠƯắằẳẵặấầẩẫậếềểễệốồổỗộớờởỡợứừửữự]/.test(s)) return 'vi_telex';
+    if (/[ğşıİĞŞ]/.test(s)) return 'tr_q';
+    if (/[ßäöüÄÖÜ]/.test(s)) return 'de_qwertz';
+    if (/[ñÑ¿¡]/.test(s)) return 'es_qwerty';
+    if (/[ãõÃÕ]/.test(s)) return 'pt_qwerty';
+    if (/[çœæàâèéêëîïôùûüÇŒÆ]/.test(s)) return 'fr_azerty';
+    return 'en_qwerty';
+  }
+  return null;
+}
+
+/**
+ * 檢查老師表單設定（鍵盤 vs 文章／自訂詞表／課別）是否相容
+ * 回傳 { status: 'none'|'ok'|'warn'|'error', totalUnits, validUnits, totalKeys, untypableCount, untypableSamples, coverage, suggestedKb, kind }
+ */
+function validateHomeworkCompatibility(data, romajiStyle = 'hepburn') {
+  const kb = (data && data.kb) || 'zhuyin';
+  const lv = Number((data && data.lv) || 4);
+
+  if (lv === 1) {
+    const maxLs = (typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[kb])
+      ? LESSONS_BY_LAYOUT[kb].length
+      : 12;
+    const ls = Number(data.ls) || 1;
+    if (ls < 1 || ls > maxLs) {
+      return { status: 'warn', kind: 'lesson', maxLs, ls, suggestedKb: null };
+    }
+    return { status: 'none', kind: 'lesson', maxLs, ls, suggestedKb: null };
+  }
+
+  if (lv === 2 || lv === 3) {
+    const raw = String((data && data.wl) || '').trim();
+    if (!raw) return { status: 'none', kind: 'words', suggestedKb: null };
+    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const words = lines.map(l => l.split(/[,\t]/)[0].trim()).filter(Boolean);
+    if (words.length === 0) return { status: 'none', kind: 'words', suggestedKb: null };
+
+    let validWords = 0;
+    let totalKeys = 0;
+    const badSamples = [];
+    for (const w of words) {
+      const art = buildArticleTypingData(w, kb, romajiStyle);
+      const hasUntypable = art.tokens.some(tk => !tk.typable && isHomeworkSubstantiveChar(tk.ch));
+      if (art.targets.length > 0 && !hasUntypable) {
+        validWords++;
+        totalKeys += art.targets.length;
+      } else {
+        if (badSamples.length < 8 && !badSamples.includes(w)) badSamples.push(w);
+      }
+    }
+    const coverage = Math.round((validWords / words.length) * 100);
+    const detected = detectLikelyKeyboardFromText(words.join(' '));
+    const suggestedKb = (detected && detected !== kb) ? detected : null;
+    if (validWords === 0) {
+      return {
+        status: 'error', kind: 'words',
+        totalUnits: words.length, validUnits: 0, totalKeys: 0,
+        untypableCount: words.length, untypableSamples: badSamples,
+        coverage: 0, suggestedKb
+      };
+    }
+    if (badSamples.length > 0) {
+      return {
+        status: coverage < 30 ? 'error' : 'warn', kind: 'words',
+        totalUnits: words.length, validUnits: validWords, totalKeys,
+        untypableCount: words.length - validWords, untypableSamples: badSamples,
+        coverage, suggestedKb
+      };
+    }
+    return {
+      status: 'ok', kind: 'words',
+      totalUnits: words.length, validUnits: validWords, totalKeys,
+      untypableCount: 0, untypableSamples: [], coverage: 100, suggestedKb: null
+    };
+  }
+
+  // Lv.4 完整文章抄打
+  const rawTx = String((data && data.tx) || '').trim();
+  if (!rawTx) return { status: 'none', kind: 'article', suggestedKb: null };
+  const art = buildArticleTypingData(rawTx, kb, romajiStyle);
+  let substantiveTotal = 0;
+  let substantiveTypable = 0;
+  let untypableCount = 0;
+  const untypableSamples = [];
+  for (const tk of art.tokens) {
+    if (!isHomeworkSubstantiveChar(tk.ch)) continue;
+    substantiveTotal++;
+    if (tk.typable) {
+      substantiveTypable++;
+    } else {
+      untypableCount++;
+      if (untypableSamples.length < 10 && !untypableSamples.includes(tk.ch)) {
+        untypableSamples.push(tk.ch);
+      }
+    }
+  }
+  const coverage = substantiveTotal > 0 ? Math.round((substantiveTypable / substantiveTotal) * 100) : 0;
+  const detected = detectLikelyKeyboardFromText(rawTx);
+  const suggestedKb = (detected && detected !== kb) ? detected : null;
+
+  if (art.targets.length === 0 || (substantiveTotal > 0 && coverage < 20)) {
+    return {
+      status: 'error', kind: 'article',
+      totalUnits: substantiveTotal, validUnits: substantiveTypable, totalKeys: art.targets.length,
+      untypableCount, untypableSamples, coverage, suggestedKb
+    };
+  }
+  if (untypableCount > 0) {
+    return {
+      status: 'warn', kind: 'article',
+      totalUnits: substantiveTotal, validUnits: substantiveTypable, totalKeys: art.targets.length,
+      untypableCount, untypableSamples, coverage, suggestedKb
+    };
+  }
+  return {
+    status: 'ok', kind: 'article',
+    totalUnits: substantiveTotal, validUnits: substantiveTypable, totalKeys: art.targets.length,
+    untypableCount: 0, untypableSamples: [], coverage: 100, suggestedKb: null
+  };
 }
 
 
@@ -40777,6 +40981,7 @@ function initTeacherAndShareStudio() {
   document.getElementById('btn-open-teacher')?.addEventListener('click', (e) => {
     populateHwKbSelect();
     syncCreateFormVisibility();
+    if (typeof renderHwCompatCheck === 'function') renderHwCompatCheck();
     const stuInp = document.getElementById('hw-student-name-input');
     if (stuInp) stuInp.value = getSavedStudentLabel();
     modal?.classList.remove('hidden');
@@ -40797,6 +41002,7 @@ function initTeacherAndShareStudio() {
     const kb = kbSel ? kbSel.value : getActiveLayout();
     const artEl = document.getElementById('hw-create-article');
     if (artEl) artEl.value = HW_SAMPLE_ARTICLES[kb] || HW_SAMPLE_ARTICLES.en_qwerty;
+    renderHwCompatCheck();
   });
 
   const collectCreateForm = () => {
@@ -40818,6 +41024,87 @@ function initTeacherAndShareStudio() {
     };
   };
 
+  let _suggestedHwKb = null;
+  const renderHwCompatCheck = (overrideData = null) => {
+    const banner = document.getElementById('hw-compat-banner');
+    const msgEl = document.getElementById('hw-compat-msg');
+    const switchBtn = document.getElementById('btn-hw-switch-kb');
+    if (!banner || !msgEl || typeof validateHomeworkCompatibility !== 'function') {
+      return { status: 'none' };
+    }
+    const data = overrideData || collectCreateForm();
+    const res = validateHomeworkCompatibility(data, state.options.jaRomajiStyle || 'hepburn');
+    _suggestedHwKb = res.suggestedKb || null;
+
+    if (res.status === 'none') {
+      banner.classList.add('hidden');
+      if (switchBtn) switchBtn.classList.add('hidden');
+      return res;
+    }
+
+    const fmt = (key, vars = {}) => {
+      let s = t(key) || '';
+      for (const [k, v] of Object.entries(vars)) s = s.replace(new RegExp(`\\{${k}\\}`, 'g'), String(v));
+      return s;
+    };
+    const samples = (res.untypableSamples || []).join('、');
+    let msg = '';
+    if (res.kind === 'lesson') {
+      msg = fmt('hwCompatWarnLesson', { max: res.maxLs });
+    } else if (res.kind === 'words') {
+      if (res.status === 'ok') msg = fmt('hwCompatOkWords', { units: res.validUnits, keys: res.totalKeys });
+      else if (res.status === 'warn') msg = fmt('hwCompatWarnWords', { bad: res.untypableCount, samples, valid: res.validUnits, total: res.totalUnits });
+      else msg = fmt('hwCompatErrWords', { bad: res.untypableCount, samples });
+    } else {
+      if (res.status === 'ok') msg = fmt('hwCompatOkArticle', { units: res.validUnits, keys: res.totalKeys });
+      else if (res.status === 'warn') msg = fmt('hwCompatWarnArticle', { bad: res.untypableCount, samples, valid: res.validUnits, total: res.totalUnits, keys: res.totalKeys });
+      else msg = fmt('hwCompatErrArticle', { bad: res.untypableCount, total: res.totalUnits, samples });
+    }
+
+    banner.classList.remove('hidden',
+      'border-emerald-500/35', 'bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300',
+      'border-amber-500/35', 'bg-amber-500/10', 'text-amber-700', 'dark:text-amber-300',
+      'border-rose-500/30', 'bg-rose-500/10', 'text-rose-700', 'dark:text-rose-300'
+    );
+    if (res.status === 'ok') {
+      banner.classList.add('border-emerald-500/35', 'bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300');
+    } else if (res.status === 'warn') {
+      banner.classList.add('border-amber-500/35', 'bg-amber-500/10', 'text-amber-700', 'dark:text-amber-300');
+    } else {
+      banner.classList.add('border-rose-500/30', 'bg-rose-500/10', 'text-rose-700', 'dark:text-rose-300');
+    }
+    msgEl.textContent = msg;
+
+    if (switchBtn) {
+      if (_suggestedHwKb && res.status !== 'ok') {
+        const kbName = (typeof getLayoutDisplayName === 'function') ? getLayoutDisplayName(_suggestedHwKb) : _suggestedHwKb;
+        switchBtn.textContent = fmt('hwCompatSwitchKb', { kb: kbName });
+        switchBtn.classList.remove('hidden');
+      } else {
+        switchBtn.classList.add('hidden');
+      }
+    }
+    return res;
+  };
+
+  document.getElementById('btn-hw-switch-kb')?.addEventListener('click', () => {
+    if (!_suggestedHwKb || !kbSel) return;
+    if (![...kbSel.options].some(o => o.value === _suggestedHwKb)) {
+      const opt = document.createElement('option');
+      opt.value = _suggestedHwKb;
+      opt.textContent = (typeof getLayoutDisplayName === 'function') ? getLayoutDisplayName(_suggestedHwKb) : _suggestedHwKb;
+      kbSel.appendChild(opt);
+    }
+    kbSel.value = _suggestedHwKb;
+    renderHwCompatCheck();
+  });
+
+  kbSel?.addEventListener('change', () => renderHwCompatCheck());
+  lvSel?.addEventListener('change', () => renderHwCompatCheck());
+  document.getElementById('hw-create-article')?.addEventListener('input', () => renderHwCompatCheck());
+  document.getElementById('hw-create-words')?.addEventListener('input', () => renderHwCompatCheck());
+  document.getElementById('hw-create-lesson')?.addEventListener('input', () => renderHwCompatCheck());
+
   document.getElementById('btn-hw-generate')?.addEventListener('click', async () => {
     const data = collectCreateForm();
     if (data.lv === 4 && !data.tx.trim()) {
@@ -40825,6 +41112,15 @@ function initTeacherAndShareStudio() {
       data.tx = HW_SAMPLE_ARTICLES[kb] || HW_SAMPLE_ARTICLES.en_qwerty;
       const artEl = document.getElementById('hw-create-article');
       if (artEl) artEl.value = data.tx;
+    }
+    const compat = renderHwCompatCheck(data);
+    if (compat.status === 'error') {
+      document.getElementById('hw-create-output')?.classList.add('hidden');
+      document.getElementById('hw-compat-banner')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    if (data.lv === 1 && compat.maxLs) {
+      data.ls = Math.max(1, Math.min(compat.maxLs, data.ls));
     }
     const { hw, code } = await encodeHomeworkCode(data);
     _lastGeneratedHw = { hw, code, url: buildHomeworkShareUrl(code) };
@@ -40837,6 +41133,16 @@ function initTeacherAndShareStudio() {
     const data = collectCreateForm();
     if (data.lv === 4 && !data.tx.trim()) {
       data.tx = HW_SAMPLE_ARTICLES[data.kb] || HW_SAMPLE_ARTICLES.en_qwerty;
+      const artEl = document.getElementById('hw-create-article');
+      if (artEl) artEl.value = data.tx;
+    }
+    const compat = renderHwCompatCheck(data);
+    if (compat.status === 'error') {
+      document.getElementById('hw-compat-banner')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    if (data.lv === 1 && compat.maxLs) {
+      data.ls = Math.max(1, Math.min(compat.maxLs, data.ls));
     }
     const { hw } = await encodeHomeworkCode(data);
     startHomeworkAssignment(hw);

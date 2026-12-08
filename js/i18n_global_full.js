@@ -31,6 +31,14 @@ const GLOBAL_I18N_EXTRA = {
 
   'zh-CN': {
     hudKbPrefix: '键盘', hudLangPrefix: '语系',
+    hwCompatOkArticle: '✅ 键盘与文章 100% 兼容：共 {units} 字、{keys} 个目标按键，可放心出题。',
+    hwCompatOkWords: '✅ 键盘与词表 100% 兼容：全部 {units} 个自定义词汇（共 {keys} 键）皆可练习。',
+    hwCompatWarnArticle: '⚠️ 文章中有 {bad} 个字符无法以当前键盘输入（将自动略过：{samples}），其余 {valid}/{total} 字（{keys} 键）可正常练习。',
+    hwCompatWarnWords: '⚠️ 词表中有 {bad} 个词汇无法以当前键盘输入（将略过：{samples}），其余 {valid}/{total} 个词汇有效。',
+    hwCompatErrArticle: '🚫 键盘与文章不兼容！有 {bad}/{total} 个字符无法以当前键盘输入（例如：{samples}），请先改选正确键盘或修改文章。',
+    hwCompatErrWords: '🚫 键盘与自定义词表不兼容！无法以当前键盘输入（例如：{samples}），请先改选正确键盘或修改词表。',
+    hwCompatWarnLesson: '⚠️ 此键盘共有 {max} 课，请输入 1～{max} 之间的课别。',
+    hwCompatSwitchKb: '🔄 一键改用「{kb}」',
     aboutModalTitle: 'ℹ️ 使用说明与关于 多语盲打入门',
     aboutModalSub: '免费、零广告、100% 离线可用 — 为全球学习者打造的多语盲打入门工具。',
     aboutTabGuide: '📖 完整使用说明',

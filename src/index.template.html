@@ -288,8 +288,11 @@
     <section id="view-reports" class="hidden flex-1 flex-col gap-4 min-h-0 subview-scroll pb-4">
       <div class="surface-card rounded-2xl px-5 py-3.5 shrink-0 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div data-i18n="repExportTitle" class="font-bold text-sm sm:text-base">📸 一鍵產出學習成績單圖片（交作業／分享專用）</div>
-          <div data-i18n="repExportDesc" class="text-xs opacity-65">自動包含姓名、日期時間、41 鍵熱圖與防篡改驗證碼，100% 離線產生高畫質 PNG。</div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="rep-active-kb-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">⌨️</span>
+            <span data-i18n="repExportTitle" class="font-bold text-sm sm:text-base">📸 一鍵產出學習成績單圖片（交作業／分享專用）</span>
+          </div>
+          <div data-i18n="repExportDesc" class="text-xs opacity-65 mt-0.5">自動包含姓名、日期時間、41 鍵熱圖與防篡改驗證碼，100% 離線產生高畫質 PNG。</div>
         </div>
         <button id="btn-export-report-card" data-i18n="repExportBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0 cursor-pointer">
           📸 匯出成績單圖片 (.png)

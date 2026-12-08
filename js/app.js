@@ -354,6 +354,30 @@ function normalizeUserData(parsed) {
     weakKeys: { ...(parsed.weakKeys || {}) },
     keyStats: { ...(parsed.keyStats || {}) },
     history: Array.isArray(parsed.history) ? parsed.history : [],
+    statsByLayout: (() => {
+      const sbl = {};
+      if (parsed.statsByLayout && typeof parsed.statsByLayout === 'object') {
+        for (const [k, v] of Object.entries(parsed.statsByLayout)) {
+          if (!v || typeof v !== 'object') continue;
+          sbl[k] = {
+            totalKeystrokes: Number(v.totalKeystrokes) || 0,
+            weakKeys: { ...(v.weakKeys || {}) },
+            keyStats: { ...(v.keyStats || {}) },
+            history: Array.isArray(v.history) ? [...v.history] : []
+          };
+        }
+      } else if ((Number(parsed.totalKeystrokes) || 0) > 0 || (Array.isArray(parsed.history) && parsed.history.length > 0)) {
+        // 向下相容舊版資料：自動將舊版未分鍵盤統計遷移至原本使用中的鍵盤
+        const legacyKb = (parsed.options && parsed.options.keyboardLayout) || 'zhuyin';
+        sbl[legacyKb] = {
+          totalKeystrokes: Number(parsed.totalKeystrokes) || 0,
+          weakKeys: { ...(parsed.weakKeys || {}) },
+          keyStats: { ...(parsed.keyStats || {}) },
+          history: Array.isArray(parsed.history) ? [...parsed.history] : []
+        };
+      }
+      return sbl;
+    })(),
     options: {
       ...defaultSavedData.options,
       ...(parsed.options || {}),
@@ -369,6 +393,21 @@ function normalizeUserData(parsed) {
       }
     }
   };
+}
+
+function getLayoutStats(layout = getActiveLayout()) {
+  if (!saved.statsByLayout || typeof saved.statsByLayout !== 'object') {
+    saved.statsByLayout = {};
+  }
+  if (!saved.statsByLayout[layout]) {
+    saved.statsByLayout[layout] = {
+      totalKeystrokes: 0,
+      weakKeys: {},
+      keyStats: {},
+      history: []
+    };
+  }
+  return saved.statsByLayout[layout];
 }
 
 // 啟動時自動將 GLOBAL_PACKS 註冊至 UI_LANGUAGES、I18N、KEYBOARD_LAYOUTS 與 LESSONS_BY_LAYOUT
@@ -1800,8 +1839,9 @@ function renderMasteryHeatmap() {
   const layout = getActiveLayout();
   const isEnLayout = isLatinLayout(layout);
   const isKoLayout = layout === 'ko_2set';
-  const stats = saved.keyStats || {};
-  const weaks = saved.weakKeys || {};
+  const kbStats = getLayoutStats(layout);
+  const stats = kbStats.keyStats || {};
+  const weaks = kbStats.weakKeys || {};
   const offsets = ['pl-0', 'pl-5', 'pl-7', 'pl-10', 'justify-center'];
 
   let masteredCount = 0;
@@ -1959,16 +1999,17 @@ function exportReportCardPNG() {
   const userName = getDisplayProfileName(activeProf);
   const layout = getActiveLayout();
   const kbMeta = KEYBOARD_LAYOUTS.find(k => k.id === layout) || { flag: '⌨️', nativeLabel: layout };
-  const totalKeys = saved.totalKeystrokes || 0;
-  const avgSpeed = saved.history.length > 0
-    ? Math.round(saved.history.reduce((s, h) => s + h.speed, 0) / saved.history.length)
+  const kbStats = getLayoutStats(layout);
+  const totalKeys = kbStats.totalKeystrokes || 0;
+  const avgSpeed = kbStats.history.length > 0
+    ? Math.round(kbStats.history.reduce((s, h) => s + h.speed, 0) / kbStats.history.length)
     : 0;
-  const avgAcc = saved.history.length > 0
-    ? Math.round(saved.history.reduce((s, h) => s + h.accuracy, 0) / saved.history.length)
+  const avgAcc = kbStats.history.length > 0
+    ? Math.round(kbStats.history.reduce((s, h) => s + h.accuracy, 0) / kbStats.history.length)
     : 100;
 
-  const stats = saved.keyStats || {};
-  const weaks = saved.weakKeys || {};
+  const stats = kbStats.keyStats || {};
+  const weaks = kbStats.weakKeys || {};
   let masteredCount = 0;
   KEY_ROWS.flat().forEach(k => {
     const ks = stats[k.code] || {};
@@ -2145,7 +2186,12 @@ function exportReportCardPNG() {
 }
 
 function renderReports() {
-  document.getElementById('rep-total-keys').textContent = saved.totalKeystrokes.toLocaleString();
+  const activeKbLayout = getActiveLayout();
+  const kbStats = getLayoutStats(activeKbLayout);
+  const kbMetaRep = (typeof KEYBOARD_LAYOUTS !== 'undefined' && KEYBOARD_LAYOUTS.find(k => k.id === activeKbLayout)) || { flag: '', nativeLabel: activeKbLayout };
+  const kbBadgeEl = document.getElementById('rep-active-kb-badge');
+  if (kbBadgeEl) kbBadgeEl.textContent = `⌨️ ${kbMetaRep.flag} ${kbMetaRep.nativeLabel}`;
+  document.getElementById('rep-total-keys').textContent = (kbStats.totalKeystrokes || 0).toLocaleString();
   renderMasteryHeatmap();
 
   // 遊戲化等級與徽章卡片（僅在開啟遊戲化激勵時顯示）
@@ -2179,9 +2225,9 @@ function renderReports() {
     }
   }
 
-  if (saved.history.length > 0) {
-    const avgSpeed = Math.round(saved.history.reduce((s, h) => s + h.speed, 0) / saved.history.length);
-    const avgAcc = Math.round(saved.history.reduce((s, h) => s + h.accuracy, 0) / saved.history.length);
+  if (kbStats.history.length > 0) {
+    const avgSpeed = Math.round(kbStats.history.reduce((s, h) => s + h.speed, 0) / kbStats.history.length);
+    const avgAcc = Math.round(kbStats.history.reduce((s, h) => s + h.accuracy, 0) / kbStats.history.length);
     document.getElementById('rep-avg-speed').textContent = avgSpeed;
     document.getElementById('rep-avg-acc').textContent = avgAcc;
   } else {
@@ -2189,7 +2235,7 @@ function renderReports() {
     document.getElementById('rep-avg-acc').textContent = '100';
   }
 
-  const weakEntries = Object.entries(saved.weakKeys)
+  const weakEntries = Object.entries(kbStats.weakKeys)
     .filter(([code, count]) => count > 0 && CODE_TO_KEY[code])
     .sort((a, b) => b[1] - a[1])
     .slice(0, 8);
@@ -2223,10 +2269,10 @@ function renderReports() {
   }
 
   const tbody = document.getElementById('session-history-body');
-  if (saved.history.length === 0) {
+  if (kbStats.history.length === 0) {
     tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center opacity-55">${t('repHistoryEmpty')}</td></tr>`;
   } else {
-    tbody.innerHTML = saved.history.slice(0, 15).map(h => `
+    tbody.innerHTML = kbStats.history.slice(0, 15).map(h => `
       <tr class="hover:bg-slate-400/10">
         <td class="px-4 py-2.5 opacity-70 text-xs">${h.time}</td>
         <td class="px-4 py-2.5 font-medium">${h.label}</td>
@@ -2434,9 +2480,10 @@ function handleKeyDown(e) {
     playTone(true, false, e.code, completedWord);
     state.typedCount++;
     saved.totalKeystrokes++;
-    if (!saved.keyStats) saved.keyStats = {};
-    if (!saved.keyStats[target.code]) saved.keyStats[target.code] = { hits: 0, errs: 0 };
-    saved.keyStats[target.code].hits += 1;
+    const kbStHit = getLayoutStats();
+    kbStHit.totalKeystrokes++;
+    if (!kbStHit.keyStats[target.code]) kbStHit.keyStats[target.code] = { hits: 0, errs: 0 };
+    kbStHit.keyStats[target.code].hits += 1;
     state.cursor++;
 
     // 遊戲化數據累積（連擊、XP、打卡）
@@ -2471,10 +2518,10 @@ function handleKeyDown(e) {
     if (state.activeHomework) {
       state.hwAgg.weakCounts[target.code] = (state.hwAgg.weakCounts[target.code] || 0) + 1;
     }
-    saved.weakKeys[target.code] = (saved.weakKeys[target.code] || 0) + 1;
-    if (!saved.keyStats) saved.keyStats = {};
-    if (!saved.keyStats[target.code]) saved.keyStats[target.code] = { hits: 0, errs: 0 };
-    saved.keyStats[target.code].errs += 1;
+    const kbStErr = getLayoutStats();
+    kbStErr.weakKeys[target.code] = (kbStErr.weakKeys[target.code] || 0) + 1;
+    if (!kbStErr.keyStats[target.code]) kbStErr.keyStats[target.code] = { hits: 0, errs: 0 };
+    kbStErr.keyStats[target.code].errs += 1;
 
     if (pressedEl) {
       pressedEl.classList.add('wrong-flash');
@@ -2525,8 +2572,9 @@ function onDrillComplete() {
       : `${kbTag}${getLocalizedLessonTitle(curLessonObj)}`;
 
   const nowStr = new Date().toLocaleTimeString(state.options.uiLang || 'zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  saved.history.unshift({ time: nowStr, label, speed, accuracy, keys: state.typedCount });
-  if (saved.history.length > 50) saved.history.pop();
+  const kbStDone = getLayoutStats(layout);
+  kbStDone.history.unshift({ time: nowStr, label, speed, accuracy, keys: state.typedCount });
+  if (kbStDone.history.length > 50) kbStDone.history.pop();
 
   // 更新每日打卡與 XP 獎勵
   updateDailyStreak();
@@ -4063,7 +4111,7 @@ function init() {
   });
 
   document.getElementById('btn-start-weak-drill').addEventListener('click', () => {
-    const topWeak = Object.entries(saved.weakKeys)
+    const topWeak = Object.entries(getLayoutStats().weakKeys)
       .filter(([code, cnt]) => cnt > 0 && CODE_TO_KEY[code] && code !== 'Space')
       .sort((a, b) => b[1] - a[1])
       .slice(0, 6)
@@ -4555,7 +4603,7 @@ function buildShareCardPayload(hwSummary) {
       rankTitle: lvInfo.title,
       passage: hwSummary.passage || '',
       verifyCode: hwSummary.submissionCode || '',
-      keyStats: saved.keyStats || {},
+      keyStats: getLayoutStats(layout).keyStats || {},
       layout,
       lblAcc: t('repColAcc'),
       lblSpeed: t('repColSpeed'),
@@ -4567,14 +4615,15 @@ function buildShareCardPayload(hwSummary) {
     };
   }
 
-  const avgSpeed = saved.history.length
-    ? Math.round(saved.history.reduce((s, h) => s + h.speed, 0) / saved.history.length) : 0;
-  const avgAcc = saved.history.length
-    ? Math.round(saved.history.reduce((s, h) => s + h.accuracy, 0) / saved.history.length) : 100;
+  const kbStCard = getLayoutStats(layout);
+  const avgSpeed = kbStCard.history.length
+    ? Math.round(kbStCard.history.reduce((s, h) => s + h.speed, 0) / kbStCard.history.length) : 0;
+  const avgAcc = kbStCard.history.length
+    ? Math.round(kbStCard.history.reduce((s, h) => s + h.accuracy, 0) / kbStCard.history.length) : 100;
   const grade = typeof computeTypingGrade === 'function' ? computeTypingGrade(avgAcc, avgSpeed, 90, 0) : 'A';
   const stu = getSavedStudentLabel();
   const verifyCode = typeof generateSubmissionCode === 'function'
-    ? generateSubmissionCode({ studentName: stu, hwId: 'REPORT', acc: avgAcc, speed: avgSpeed, timeSec: Math.max(1, saved.history.length * 30), passed: avgAcc >= 90 })
+    ? generateSubmissionCode({ studentName: stu, hwId: 'REPORT', acc: avgAcc, speed: avgSpeed, timeSec: Math.max(1, kbStCard.history.length * 30), passed: avgAcc >= 90 })
     : '';
 
   return {
@@ -4589,14 +4638,14 @@ function buildShareCardPayload(hwSummary) {
     acc: avgAcc,
     speed: avgSpeed,
     timeStr: '',
-    totalKeys: saved.totalKeystrokes || 0,
+    totalKeys: kbStCard.totalKeystrokes || 0,
     grade,
     passed: avgAcc >= 90,
     combo: gData.bestCombo || 0,
     rankTitle: lvInfo.title,
     passage: '',
     verifyCode,
-    keyStats: saved.keyStats || {},
+    keyStats: kbStCard.keyStats || {},
     layout,
     lblAcc: t('repColAcc'),
     lblSpeed: t('repColSpeed'),

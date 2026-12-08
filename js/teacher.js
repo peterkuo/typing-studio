@@ -121,9 +121,18 @@ async function decodeHomeworkCode(rawInput) {
 }
 
 function buildHomeworkShareUrl(code) {
-  const base = (typeof location !== 'undefined' && location.href)
-    ? location.href.split('#')[0].split('?')[0]
-    : 'https://peterkuo.github.io/typing-studio/';
+  const DEFAULT_ONLINE_BASE = 'https://peterkuo.github.io/typing-studio/';
+  if (typeof location === 'undefined' || !location.href) {
+    return `${DEFAULT_ONLINE_BASE}#hw=${code}`;
+  }
+  const proto = String(location.protocol || '').toLowerCase();
+  const host = String(location.hostname || '').toLowerCase();
+  // 若在本機雙擊離線檔 (file://) 或本機開發伺服器 (localhost/127.0.0.1) 出題，
+  // 分享連結自動改用線上正式網址，讓學生點開即可線上作答；若佈署在學校自架網站或 Cloudflare Pages 則維持原網址。
+  if (proto === 'file:' || host === 'localhost' || host === '127.0.0.1' || host === '::1') {
+    return `${DEFAULT_ONLINE_BASE}#hw=${code}`;
+  }
+  const base = location.href.split('#')[0].split('?')[0];
   return `${base}#hw=${code}`;
 }
 

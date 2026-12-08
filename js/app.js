@@ -545,7 +545,8 @@ function bootstrapGlobalPacks() {
       LESSONS_BY_LAYOUT[pack.layoutId] = pack.lessons;
     }
     if (!I18N[pack.uiLang]) {
-      I18N[pack.uiLang] = { ...I18N['en'], ...pack.i18n };
+      const extra = (typeof GLOBAL_I18N_EXTRA !== 'undefined' && GLOBAL_I18N_EXTRA[pack.uiLang]) || {};
+      I18N[pack.uiLang] = { ...I18N['en'], ...pack.i18n, ...extra };
     }
     defaultSavedData.unlockedLessonByLayout[pack.layoutId] = 1;
     defaultSavedData.gamificationData.lessonStars[pack.layoutId] = {};
@@ -2129,12 +2130,16 @@ function renderReports() {
   } else {
     btnWeak.disabled = false;
     const maxErr = weakEntries[0][1];
+    const activeLayout = getActiveLayout();
+    const isLatinCur = isLatinLayout(activeLayout);
     chartEl.innerHTML = weakEntries.map(([code, count]) => {
       const k = CODE_TO_KEY[code];
+      const sym = k.wide ? 'SPACE' : getKeyPrimarySymbol(code, activeLayout);
+      const showSubEn = !k.wide && !isLatinCur && state.options.enLegends && sym !== k.en;
       const pct = Math.max(8, Math.round((count / maxErr) * 100));
       return `
         <div class="flex items-center gap-3 text-sm">
-          <div class="w-20 font-bold shrink-0">${k.zh}${state.options.enLegends ? ` <span class="text-xs font-mono opacity-60">(${k.en})</span>` : ''}</div>
+          <div class="w-20 font-bold shrink-0">${sym}${showSubEn ? ` <span class="text-xs font-mono opacity-60">(${k.en})</span>` : ''}</div>
           <div class="flex-1 bg-slate-400/20 rounded-full h-3.5 overflow-hidden">
             <div class="bg-rose-500 h-full rounded-full transition-all" style="width: ${pct}%"></div>
           </div>
@@ -2861,9 +2866,11 @@ function renderMiniKeyPicker() {
 
   const base = CODE_TO_KEY[code];
   const eff = getEffectiveKeyInfo(code, state.options.fingerOverrides);
+  const activeLayout = getActiveLayout();
+  const primarySym = getKeyPrimarySymbol(code, activeLayout);
   const keyTitle = code === 'Space'
-    ? (getActiveLayout() === 'en_qwerty' ? 'SPACE' : t('spaceLabelZhFull'))
-    : (getActiveLayout() === 'en_qwerty' ? base.en : `${base.zh} (${base.en})`);
+    ? (activeLayout === 'zhuyin' ? t('spaceLabelZhFull') : 'SPACE')
+    : (isLatinLayout(activeLayout) || primarySym === base.en ? primarySym : `${primarySym} (${base.en})`);
   const isCustom = eff.zone !== base.zone;
 
   labelEl.innerHTML = `${t('optFingerCurrent')}<span class="text-sky-600">${keyTitle}</span>　→　${t('optFingerAssign')}<span>${getFingerNameLocalized(eff.zone)}</span>${isCustom ? ` <span class="text-amber-600">${t('optFingerCustomTag')}</span>` : ` <span class="opacity-60">${t('optFingerStdTag')}</span>`}`;
@@ -2895,14 +2902,17 @@ function renderMiniKeyPicker() {
 }
 
 function buildFingerPrefsUI() {
+  const activeLayout = getActiveLayout();
+  const isLatin = isLatinLayout(activeLayout);
   const renderQuickGroup = (containerId, items) => {
     const el = document.getElementById(containerId);
     if (!el) return;
     el.innerHTML = items.map(item => {
       const base = CODE_TO_KEY[item.code];
-      const lbl = getActiveLayout() === 'en_qwerty'
-        ? (item.code === 'Space' ? 'SPACE' : base.en)
-        : item.label;
+      const sym = getKeyPrimarySymbol(item.code, activeLayout);
+      const lbl = item.code === 'Space'
+        ? (activeLayout === 'zhuyin' ? item.label : 'SPACE')
+        : (isLatin || sym === base.en ? sym : `${sym} (${base.en})`);
       return `
       <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-400/20 text-xs">
         <span class="font-bold font-mono-zh shrink-0">${lbl}</span>
@@ -2936,13 +2946,17 @@ function buildFingerPrefsUI() {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.id = `mini-key-${k.code}`;
-        btn.title = k.wide ? 'SPACE (點擊自訂指法)' : `${k.zh} (${k.en}) — 點擊自訂指法`;
+        const sym = getKeyPrimarySymbol(k.code, activeLayout);
+        const showSubEn = !isLatin && sym !== k.en;
+        btn.title = k.wide ? 'SPACE' : (showSubEn ? `${sym} (${k.en})` : sym);
         btn.className = k.wide
           ? 'relative h-7 w-44 rounded-md border text-[11px] font-bold flex items-center justify-center transition cursor-pointer'
           : 'relative h-8 w-9 rounded-md border flex flex-col items-center justify-center leading-none transition cursor-pointer';
         btn.innerHTML = k.wide
           ? `<span class="mini-space-label">SPACE</span><span class="mini-custom-dot hidden absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-amber-500"></span>`
-          : `<span class="text-xs font-bold">${k.zh}</span><span class="mini-key-en text-[9px] font-mono opacity-60">${k.en}</span><span class="mini-custom-dot hidden absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500"></span>`;
+          : showSubEn
+            ? `<span class="text-xs font-bold">${sym}</span><span class="mini-key-en text-[9px] font-mono opacity-60">${k.en}</span><span class="mini-custom-dot hidden absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500"></span>`
+            : `<span class="text-xs font-bold font-mono">${sym}</span><span class="mini-custom-dot hidden absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500"></span>`;
         btn.addEventListener('click', (e) => {
           state.selectedMiniKeyCode = k.code;
           syncFingerPrefsUI();

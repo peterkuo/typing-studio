@@ -71,9 +71,11 @@
             <option value="light" data-i18n="theme_light">☀ 柔和米白</option>
             <option value="sage" data-i18n="theme_sage">🌿 護眼豆沙綠</option>
             <option value="sakura" data-i18n="theme_sakura">🌸 柔霧櫻粉</option>
+            <option value="nord_light" data-i18n="theme_nord_light">❄️ 北歐霧藍</option>
             <option value="dark" data-i18n="theme_dark">☾ 靜謐深藍</option>
             <option value="forest" data-i18n="theme_forest">🌲 深夜松林</option>
             <option value="warmdark" data-i18n="theme_warmdark">☕ 暖夜咖啡</option>
+            <option value="lavender_dark" data-i18n="theme_lavender_dark">🔮 薰衣草夜</option>
             <option value="hc_dark" data-i18n="theme_hc_dark">♿ 高對比黑黃</option>
             <option value="hc_light" data-i18n="theme_hc_light">♿ 高對比白黑</option>
             <option value="amber_dark" data-i18n="theme_amber_dark">🟡 柔光黑琥珀</option>
@@ -477,40 +479,40 @@
           </div>
           <div id="theme-swatches-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
 
-          <!-- 🎨 自訂個人配色調色盤（無障礙／低視能友善，即時 WCAG 對比度檢測） -->
-          <div class="rounded-xl p-3.5 border border-slate-400/25 flex flex-col gap-3 mt-1" style="background:var(--bg-surface-alt);">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div data-i18n="optCustomThemeTitle" class="text-xs font-bold">🎨 自訂個人配色（專為視力需求與個人偏好設計）</div>
-                <div data-i18n="optCustomThemeDesc" class="text-[11px] opacity-65">調整任一顏色立即套用並自動儲存，系統會即時計算 WCAG 閱讀對比度。</div>
-              </div>
+          <!-- 🎨 自訂個人配色調色盤（預設收合為單列，點擊後展開；即時 WCAG 對比度檢測） -->
+          <details id="custom-theme-details" class="rounded-xl px-3.5 py-2.5 border border-slate-400/25 mt-1" style="background:var(--bg-surface-alt);">
+            <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+              <span data-i18n="optCustomThemeTitle">🎨 自訂個人配色（專為視力需求與個人偏好設計）</span>
               <span id="custom-contrast-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-slate-400/30 shrink-0"></span>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-              <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
-                <span data-i18n="optColorBg" class="font-medium">背景色</span>
-                <input type="color" id="custom-color-bg" value="#0f172a" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-              </label>
-              <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
-                <span data-i18n="optColorCard" class="font-medium">卡片底色</span>
-                <input type="color" id="custom-color-card" value="#162033" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-              </label>
-              <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
-                <span data-i18n="optColorFg" class="font-medium">文字色</span>
-                <input type="color" id="custom-color-fg" value="#ffea00" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-              </label>
-              <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
-                <span data-i18n="optColorAccent" class="font-medium">高亮色</span>
-                <input type="color" id="custom-color-accent" value="#facc15" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-              </label>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" id="btn-apply-custom-theme" data-i18n="optCustomApply" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">套用自訂配色</button>
-                <button type="button" id="btn-reset-custom-theme" data-i18n="optCustomReset" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">恢復預設</button>
+            </summary>
+            <div class="mt-3 flex flex-col gap-3">
+              <div data-i18n="optCustomThemeDesc" class="text-[11px] opacity-65">調整任一顏色立即套用並自動儲存，系統會即時計算 WCAG 閱讀對比度。</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
+                  <span data-i18n="optColorBg" class="font-medium">背景色</span>
+                  <input type="color" id="custom-color-bg" value="#0f172a" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+                </label>
+                <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
+                  <span data-i18n="optColorCard" class="font-medium">卡片底色</span>
+                  <input type="color" id="custom-color-card" value="#162033" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+                </label>
+                <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
+                  <span data-i18n="optColorFg" class="font-medium">文字色</span>
+                  <input type="color" id="custom-color-fg" value="#ffea00" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+                </label>
+                <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
+                  <span data-i18n="optColorAccent" class="font-medium">高亮色</span>
+                  <input type="color" id="custom-color-accent" value="#facc15" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" id="btn-apply-custom-theme" data-i18n="optCustomApply" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">套用自訂配色</button>
+                  <button type="button" id="btn-reset-custom-theme" data-i18n="optCustomReset" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">恢復預設</button>
+                </div>
               </div>
             </div>
-          </div>
+          </details>
         </div>
 
         <label class="flex items-center justify-between gap-4 cursor-pointer">

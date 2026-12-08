@@ -738,4 +738,19 @@ const GLOBAL_I18N_EXTRA = {
   for (const [lang, obj] of Object.entries(teacherLabels)) {
     if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
   }
+  const themeExtras = {
+    'zh-CN': { theme_nord_light: '❄️ 北欧雾蓝', theme_lavender_dark: '🔮 薰衣草夜' },
+    'pt': { theme_nord_light: '❄️ Névoa nórdica', theme_lavender_dark: '🔮 Lavanda noturna' },
+    'id': { theme_nord_light: '❄️ Kabut Nordik', theme_lavender_dark: '🔮 Lavender Malam' },
+    'vi': { theme_nord_light: '❄️ Sương Bắc Âu', theme_lavender_dark: '🔮 Oải hương đêm' },
+    'de': { theme_nord_light: '❄️ Nordisches Blau', theme_lavender_dark: '🔮 Lavendelnacht' },
+    'it': { theme_nord_light: '❄️ Nebbia nordica', theme_lavender_dark: '🔮 Lavanda notturna' },
+    'fr': { theme_nord_light: '❄️ Brume nordique', theme_lavender_dark: '🔮 Lavande nocturne' },
+    'tr': { theme_nord_light: '❄️ Kuzey Sisi', theme_lavender_dark: '🔮 Gece Lavantası' },
+    'ru': { theme_nord_light: '❄️ Скандинавский лёд', theme_lavender_dark: '🔮 Лавандовая ночь' },
+    'ar': { theme_nord_light: '❄️ ضباب شمالي', theme_lavender_dark: '🔮 ليل الخزامى' }
+  };
+  for (const [lang, obj] of Object.entries(themeExtras)) {
+    if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+  }
 })();

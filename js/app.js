@@ -2714,16 +2714,18 @@ function scheduleDrawerClose() {
 }
 
 const THEMES = [
-  { id: 'light',      name: '柔和米白',     icon: '☀',  isDark: false, access: false, bg: '#f5f4ef', card: '#ffffff', fg: '#1e293b' },
-  { id: 'sage',       name: '護眼豆沙綠',   icon: '🌿', isDark: false, access: false, bg: '#e9f1eb', card: '#f7fbf8', fg: '#1d3328' },
-  { id: 'sakura',     name: '柔霧櫻粉',     icon: '🌸', isDark: false, access: false, bg: '#faf1f4', card: '#fffcfd', fg: '#35212b' },
-  { id: 'dark',       name: '靜謐深藍',     icon: '☾',  isDark: true,  access: false, bg: '#0f172a', card: '#162033', fg: '#e2e8f0' },
-  { id: 'forest',     name: '深夜松林',     icon: '🌲', isDark: true,  access: false, bg: '#0d1915', card: '#142620', fg: '#dceee5' },
-  { id: 'warmdark',   name: '暖夜咖啡',     icon: '☕', isDark: true,  access: false, bg: '#1a1614', card: '#251f1c', fg: '#efe6de' },
-  { id: 'hc_dark',    name: '高對比黑黃',   icon: '♿', isDark: true,  access: true,  bg: '#000000', card: '#0a0a0a', fg: '#ffea00' },
-  { id: 'hc_light',   name: '高對比白黑',   icon: '♿', isDark: false, access: true,  bg: '#ffffff', card: '#ffffff', fg: '#000000' },
-  { id: 'amber_dark', name: '柔光黑琥珀',   icon: '🟡', isDark: true,  access: true,  bg: '#12100c', card: '#1b1711', fg: '#ffd166' },
-  { id: 'colorblind', name: '色覺友善',     icon: '👁️', isDark: false, access: true,  bg: '#f4f6f9', card: '#ffffff', fg: '#0f172a' }
+  { id: 'light',         name: '柔和米白',     icon: '☀',  isDark: false, access: false, bg: '#f5f4ef', card: '#ffffff', fg: '#1e293b' },
+  { id: 'sage',          name: '護眼豆沙綠',   icon: '🌿', isDark: false, access: false, bg: '#e9f1eb', card: '#f7fbf8', fg: '#1d3328' },
+  { id: 'sakura',        name: '柔霧櫻粉',     icon: '🌸', isDark: false, access: false, bg: '#faf1f4', card: '#fffcfd', fg: '#35212b' },
+  { id: 'nord_light',    name: '北歐霧藍',     icon: '❄️', isDark: false, access: false, bg: '#edf3f8', card: '#f9fcff', fg: '#1b2a3a' },
+  { id: 'dark',          name: '靜謐深藍',     icon: '☾',  isDark: true,  access: false, bg: '#0f172a', card: '#162033', fg: '#e2e8f0' },
+  { id: 'forest',        name: '深夜松林',     icon: '🌲', isDark: true,  access: false, bg: '#0d1915', card: '#142620', fg: '#dceee5' },
+  { id: 'warmdark',      name: '暖夜咖啡',     icon: '☕', isDark: true,  access: false, bg: '#1a1614', card: '#251f1c', fg: '#efe6de' },
+  { id: 'lavender_dark', name: '薰衣草夜',     icon: '🔮', isDark: true,  access: false, bg: '#141122', card: '#1e1932', fg: '#eae6f7' },
+  { id: 'hc_dark',       name: '高對比黑黃',   icon: '♿', isDark: true,  access: true,  bg: '#000000', card: '#0a0a0a', fg: '#ffea00' },
+  { id: 'hc_light',      name: '高對比白黑',   icon: '♿', isDark: false, access: true,  bg: '#ffffff', card: '#ffffff', fg: '#000000' },
+  { id: 'amber_dark',    name: '柔光黑琥珀',   icon: '🟡', isDark: true,  access: true,  bg: '#12100c', card: '#1b1711', fg: '#ffd166' },
+  { id: 'colorblind',    name: '色覺友善',     icon: '👁️', isDark: false, access: true,  bg: '#f4f6f9', card: '#ffffff', fg: '#0f172a' }
 ];
 
 function hexToRgb(hex) {

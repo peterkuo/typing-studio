@@ -72,6 +72,54 @@ html.theme-sakura {
   --tip-dot-fill: rgba(124, 92, 107, 0.55);
 }
 
+html.theme-nord_light {
+  --bg-page: #edf3f8;
+  --bg-surface: #f9fcff;
+  --bg-surface-alt: #e4eef6;
+  --bg-drawer: rgba(246, 250, 254, 0.95);
+  --bg-handle: rgba(249, 252, 255, 0.92);
+  --border-subtle: rgba(30, 64, 100, 0.11);
+  --border-strong: rgba(30, 64, 100, 0.20);
+  --text-main: #1b2a3a;
+  --text-muted: #52687e;
+  --text-done: #9fb2c4;
+  --shadow-card: 0 4px 20px rgba(30, 64, 100, 0.06);
+  --key-shadow: 0 3px 0 rgba(30, 64, 100, 0.14);
+  --prompt-card-bg: #f9fcff;
+  --prompt-word-bg: rgba(30, 64, 100, 0.035);
+  --prompt-word-active: rgba(56, 189, 248, 0.18);
+  --prompt-word-border: rgba(30, 64, 100, 0.12);
+  --palm-fill: rgba(74, 104, 134, 0.12);
+  --palm-stroke: rgba(62, 92, 122, 0.45);
+  --finger-fill: rgba(255, 255, 255, 0.30);
+  --finger-stroke: rgba(62, 92, 122, 0.50);
+  --tip-dot-fill: rgba(62, 92, 122, 0.55);
+}
+
+html.theme-lavender_dark {
+  --bg-page: #141122;
+  --bg-surface: #1e1932;
+  --bg-surface-alt: #272140;
+  --bg-drawer: rgba(20, 17, 34, 0.95);
+  --bg-handle: rgba(30, 25, 50, 0.90);
+  --border-subtle: rgba(196, 181, 253, 0.16);
+  --border-strong: rgba(196, 181, 253, 0.28);
+  --text-main: #eae6f7;
+  --text-muted: #a69cc8;
+  --text-done: #5c537d;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.32);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.44);
+  --prompt-card-bg: #221c38;
+  --prompt-word-bg: rgba(196, 181, 253, 0.05);
+  --prompt-word-active: rgba(167, 139, 250, 0.22);
+  --prompt-word-border: rgba(196, 181, 253, 0.20);
+  --palm-fill: rgba(167, 139, 250, 0.11);
+  --palm-stroke: rgba(167, 139, 250, 0.44);
+  --finger-fill: rgba(255, 255, 255, 0.06);
+  --finger-stroke: rgba(167, 139, 250, 0.48);
+  --tip-dot-fill: rgba(167, 139, 250, 0.58);
+}
+
 html.theme-dark {
   --bg-page: #0f172a;
   --bg-surface: #162033;

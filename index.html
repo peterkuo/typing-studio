@@ -108,6 +108,54 @@ html.theme-sakura {
   --tip-dot-fill: rgba(124, 92, 107, 0.55);
 }
 
+html.theme-nord_light {
+  --bg-page: #edf3f8;
+  --bg-surface: #f9fcff;
+  --bg-surface-alt: #e4eef6;
+  --bg-drawer: rgba(246, 250, 254, 0.95);
+  --bg-handle: rgba(249, 252, 255, 0.92);
+  --border-subtle: rgba(30, 64, 100, 0.11);
+  --border-strong: rgba(30, 64, 100, 0.20);
+  --text-main: #1b2a3a;
+  --text-muted: #52687e;
+  --text-done: #9fb2c4;
+  --shadow-card: 0 4px 20px rgba(30, 64, 100, 0.06);
+  --key-shadow: 0 3px 0 rgba(30, 64, 100, 0.14);
+  --prompt-card-bg: #f9fcff;
+  --prompt-word-bg: rgba(30, 64, 100, 0.035);
+  --prompt-word-active: rgba(56, 189, 248, 0.18);
+  --prompt-word-border: rgba(30, 64, 100, 0.12);
+  --palm-fill: rgba(74, 104, 134, 0.12);
+  --palm-stroke: rgba(62, 92, 122, 0.45);
+  --finger-fill: rgba(255, 255, 255, 0.30);
+  --finger-stroke: rgba(62, 92, 122, 0.50);
+  --tip-dot-fill: rgba(62, 92, 122, 0.55);
+}
+
+html.theme-lavender_dark {
+  --bg-page: #141122;
+  --bg-surface: #1e1932;
+  --bg-surface-alt: #272140;
+  --bg-drawer: rgba(20, 17, 34, 0.95);
+  --bg-handle: rgba(30, 25, 50, 0.90);
+  --border-subtle: rgba(196, 181, 253, 0.16);
+  --border-strong: rgba(196, 181, 253, 0.28);
+  --text-main: #eae6f7;
+  --text-muted: #a69cc8;
+  --text-done: #5c537d;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.32);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.44);
+  --prompt-card-bg: #221c38;
+  --prompt-word-bg: rgba(196, 181, 253, 0.05);
+  --prompt-word-active: rgba(167, 139, 250, 0.22);
+  --prompt-word-border: rgba(196, 181, 253, 0.20);
+  --palm-fill: rgba(167, 139, 250, 0.11);
+  --palm-stroke: rgba(167, 139, 250, 0.44);
+  --finger-fill: rgba(255, 255, 255, 0.06);
+  --finger-stroke: rgba(167, 139, 250, 0.48);
+  --tip-dot-fill: rgba(167, 139, 250, 0.58);
+}
+
 html.theme-dark {
   --bg-page: #0f172a;
   --bg-surface: #162033;
@@ -522,9 +570,11 @@ body.projector-mode .word-zhuyin-sub {
             <option value="light" data-i18n="theme_light">☀ 柔和米白</option>
             <option value="sage" data-i18n="theme_sage">🌿 護眼豆沙綠</option>
             <option value="sakura" data-i18n="theme_sakura">🌸 柔霧櫻粉</option>
+            <option value="nord_light" data-i18n="theme_nord_light">❄️ 北歐霧藍</option>
             <option value="dark" data-i18n="theme_dark">☾ 靜謐深藍</option>
             <option value="forest" data-i18n="theme_forest">🌲 深夜松林</option>
             <option value="warmdark" data-i18n="theme_warmdark">☕ 暖夜咖啡</option>
+            <option value="lavender_dark" data-i18n="theme_lavender_dark">🔮 薰衣草夜</option>
             <option value="hc_dark" data-i18n="theme_hc_dark">♿ 高對比黑黃</option>
             <option value="hc_light" data-i18n="theme_hc_light">♿ 高對比白黑</option>
             <option value="amber_dark" data-i18n="theme_amber_dark">🟡 柔光黑琥珀</option>
@@ -928,40 +978,40 @@ body.projector-mode .word-zhuyin-sub {
           </div>
           <div id="theme-swatches-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
 
-          <!-- 🎨 自訂個人配色調色盤（無障礙／低視能友善，即時 WCAG 對比度檢測） -->
-          <div class="rounded-xl p-3.5 border border-slate-400/25 flex flex-col gap-3 mt-1" style="background:var(--bg-surface-alt);">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div data-i18n="optCustomThemeTitle" class="text-xs font-bold">🎨 自訂個人配色（專為視力需求與個人偏好設計）</div>
-                <div data-i18n="optCustomThemeDesc" class="text-[11px] opacity-65">調整任一顏色立即套用並自動儲存，系統會即時計算 WCAG 閱讀對比度。</div>
-              </div>
+          <!-- 🎨 自訂個人配色調色盤（預設收合為單列，點擊後展開；即時 WCAG 對比度檢測） -->
+          <details id="custom-theme-details" class="rounded-xl px-3.5 py-2.5 border border-slate-400/25 mt-1" style="background:var(--bg-surface-alt);">
+            <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+              <span data-i18n="optCustomThemeTitle">🎨 自訂個人配色（專為視力需求與個人偏好設計）</span>
               <span id="custom-contrast-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-slate-400/30 shrink-0"></span>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-              <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
-                <span data-i18n="optColorBg" class="font-medium">背景色</span>
-                <input type="color" id="custom-color-bg" value="#0f172a" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-              </label>
-              <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
-                <span data-i18n="optColorCard" class="font-medium">卡片底色</span>
-                <input type="color" id="custom-color-card" value="#162033" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-              </label>
-              <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
-                <span data-i18n="optColorFg" class="font-medium">文字色</span>
-                <input type="color" id="custom-color-fg" value="#ffea00" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-              </label>
-              <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
-                <span data-i18n="optColorAccent" class="font-medium">高亮色</span>
-                <input type="color" id="custom-color-accent" value="#facc15" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-              </label>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" id="btn-apply-custom-theme" data-i18n="optCustomApply" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">套用自訂配色</button>
-                <button type="button" id="btn-reset-custom-theme" data-i18n="optCustomReset" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">恢復預設</button>
+            </summary>
+            <div class="mt-3 flex flex-col gap-3">
+              <div data-i18n="optCustomThemeDesc" class="text-[11px] opacity-65">調整任一顏色立即套用並自動儲存，系統會即時計算 WCAG 閱讀對比度。</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
+                  <span data-i18n="optColorBg" class="font-medium">背景色</span>
+                  <input type="color" id="custom-color-bg" value="#0f172a" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+                </label>
+                <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
+                  <span data-i18n="optColorCard" class="font-medium">卡片底色</span>
+                  <input type="color" id="custom-color-card" value="#162033" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+                </label>
+                <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
+                  <span data-i18n="optColorFg" class="font-medium">文字色</span>
+                  <input type="color" id="custom-color-fg" value="#ffea00" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+                </label>
+                <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-400/25 cursor-pointer">
+                  <span data-i18n="optColorAccent" class="font-medium">高亮色</span>
+                  <input type="color" id="custom-color-accent" value="#facc15" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" id="btn-apply-custom-theme" data-i18n="optCustomApply" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">套用自訂配色</button>
+                  <button type="button" id="btn-reset-custom-theme" data-i18n="optCustomReset" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">恢復預設</button>
+                </div>
               </div>
             </div>
-          </div>
+          </details>
         </div>
 
         <label class="flex items-center justify-between gap-4 cursor-pointer">
@@ -1761,6 +1811,8 @@ const I18N = {
     theme_light: '☀ 柔和米白',
     theme_sage: '🌿 護眼豆沙綠',
     theme_sakura: '🌸 柔霧櫻粉',
+    theme_nord_light: '❄️ 北歐霧藍',
+    theme_lavender_dark: '🔮 薰衣草夜',
     theme_dark: '☾ 靜謐深藍',
     theme_forest: '🌲 深夜松林',
     theme_warmdark: '☕ 暖夜咖啡',
@@ -2149,6 +2201,8 @@ const I18N = {
     theme_light: '☀ Warm Paper',
     theme_sage: '🌿 Eye-Care Sage',
     theme_sakura: '🌸 Soft Sakura',
+    theme_nord_light: '❄️ Nord Mist',
+    theme_lavender_dark: '🔮 Midnight Lavender',
     theme_dark: '☾ Midnight Slate',
     theme_forest: '🌲 Deep Forest',
     theme_warmdark: '☕ Warm Espresso',
@@ -2480,6 +2534,8 @@ const I18N = {
     theme_light: '☀ やさしい生成り',
     theme_sage: '🌿 目に優しい抹茶',
     theme_sakura: '🌸 さくらミスト',
+    theme_nord_light: '❄️ 北欧ミストブルー',
+    theme_lavender_dark: '🔮 ラベンダーナイト',
     theme_dark: '☾ 静かなダークブルー',
     theme_forest: '🌲 深夜の森',
     theme_warmdark: '☕ ウォームカフェ',
@@ -2802,6 +2858,8 @@ const I18N = {
     theme_light: '☀ 부드러운 아이보리',
     theme_sage: '🌿 눈 편한 세이지',
     theme_sakura: '🌸 벚꽃 파스텔',
+    theme_nord_light: '❄️ 노르딕 미스트',
+    theme_lavender_dark: '🔮 라벤더 나이트',
     theme_dark: '☾ 차분한 다크블루',
     theme_forest: '🌲 깊은 숲 다크',
     theme_warmdark: '☕ 따뜻한 카페 다크',
@@ -3124,6 +3182,8 @@ const I18N = {
     theme_light: '☀ Marfil suave',
     theme_sage: '🌿 Verde salvia',
     theme_sakura: '🌸 Rosa sakura',
+    theme_nord_light: '❄️ Niebla nórdica',
+    theme_lavender_dark: '🔮 Lavanda nocturna',
     theme_dark: '☾ Azul noche',
     theme_forest: '🌲 Bosque nocturno',
     theme_warmdark: '☕ Café cálido',
@@ -24781,6 +24841,21 @@ const GLOBAL_I18N_EXTRA = {
   for (const [lang, obj] of Object.entries(teacherLabels)) {
     if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
   }
+  const themeExtras = {
+    'zh-CN': { theme_nord_light: '❄️ 北欧雾蓝', theme_lavender_dark: '🔮 薰衣草夜' },
+    'pt': { theme_nord_light: '❄️ Névoa nórdica', theme_lavender_dark: '🔮 Lavanda noturna' },
+    'id': { theme_nord_light: '❄️ Kabut Nordik', theme_lavender_dark: '🔮 Lavender Malam' },
+    'vi': { theme_nord_light: '❄️ Sương Bắc Âu', theme_lavender_dark: '🔮 Oải hương đêm' },
+    'de': { theme_nord_light: '❄️ Nordisches Blau', theme_lavender_dark: '🔮 Lavendelnacht' },
+    'it': { theme_nord_light: '❄️ Nebbia nordica', theme_lavender_dark: '🔮 Lavanda notturna' },
+    'fr': { theme_nord_light: '❄️ Brume nordique', theme_lavender_dark: '🔮 Lavande nocturne' },
+    'tr': { theme_nord_light: '❄️ Kuzey Sisi', theme_lavender_dark: '🔮 Gece Lavantası' },
+    'ru': { theme_nord_light: '❄️ Скандинавский лёд', theme_lavender_dark: '🔮 Лавандовая ночь' },
+    'ar': { theme_nord_light: '❄️ ضباب شمالي', theme_lavender_dark: '🔮 ليل الخزامى' }
+  };
+  for (const [lang, obj] of Object.entries(themeExtras)) {
+    if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+  }
 })();
 
 
@@ -38511,16 +38586,18 @@ function scheduleDrawerClose() {
 }
 
 const THEMES = [
-  { id: 'light',      name: '柔和米白',     icon: '☀',  isDark: false, access: false, bg: '#f5f4ef', card: '#ffffff', fg: '#1e293b' },
-  { id: 'sage',       name: '護眼豆沙綠',   icon: '🌿', isDark: false, access: false, bg: '#e9f1eb', card: '#f7fbf8', fg: '#1d3328' },
-  { id: 'sakura',     name: '柔霧櫻粉',     icon: '🌸', isDark: false, access: false, bg: '#faf1f4', card: '#fffcfd', fg: '#35212b' },
-  { id: 'dark',       name: '靜謐深藍',     icon: '☾',  isDark: true,  access: false, bg: '#0f172a', card: '#162033', fg: '#e2e8f0' },
-  { id: 'forest',     name: '深夜松林',     icon: '🌲', isDark: true,  access: false, bg: '#0d1915', card: '#142620', fg: '#dceee5' },
-  { id: 'warmdark',   name: '暖夜咖啡',     icon: '☕', isDark: true,  access: false, bg: '#1a1614', card: '#251f1c', fg: '#efe6de' },
-  { id: 'hc_dark',    name: '高對比黑黃',   icon: '♿', isDark: true,  access: true,  bg: '#000000', card: '#0a0a0a', fg: '#ffea00' },
-  { id: 'hc_light',   name: '高對比白黑',   icon: '♿', isDark: false, access: true,  bg: '#ffffff', card: '#ffffff', fg: '#000000' },
-  { id: 'amber_dark', name: '柔光黑琥珀',   icon: '🟡', isDark: true,  access: true,  bg: '#12100c', card: '#1b1711', fg: '#ffd166' },
-  { id: 'colorblind', name: '色覺友善',     icon: '👁️', isDark: false, access: true,  bg: '#f4f6f9', card: '#ffffff', fg: '#0f172a' }
+  { id: 'light',         name: '柔和米白',     icon: '☀',  isDark: false, access: false, bg: '#f5f4ef', card: '#ffffff', fg: '#1e293b' },
+  { id: 'sage',          name: '護眼豆沙綠',   icon: '🌿', isDark: false, access: false, bg: '#e9f1eb', card: '#f7fbf8', fg: '#1d3328' },
+  { id: 'sakura',        name: '柔霧櫻粉',     icon: '🌸', isDark: false, access: false, bg: '#faf1f4', card: '#fffcfd', fg: '#35212b' },
+  { id: 'nord_light',    name: '北歐霧藍',     icon: '❄️', isDark: false, access: false, bg: '#edf3f8', card: '#f9fcff', fg: '#1b2a3a' },
+  { id: 'dark',          name: '靜謐深藍',     icon: '☾',  isDark: true,  access: false, bg: '#0f172a', card: '#162033', fg: '#e2e8f0' },
+  { id: 'forest',        name: '深夜松林',     icon: '🌲', isDark: true,  access: false, bg: '#0d1915', card: '#142620', fg: '#dceee5' },
+  { id: 'warmdark',      name: '暖夜咖啡',     icon: '☕', isDark: true,  access: false, bg: '#1a1614', card: '#251f1c', fg: '#efe6de' },
+  { id: 'lavender_dark', name: '薰衣草夜',     icon: '🔮', isDark: true,  access: false, bg: '#141122', card: '#1e1932', fg: '#eae6f7' },
+  { id: 'hc_dark',       name: '高對比黑黃',   icon: '♿', isDark: true,  access: true,  bg: '#000000', card: '#0a0a0a', fg: '#ffea00' },
+  { id: 'hc_light',      name: '高對比白黑',   icon: '♿', isDark: false, access: true,  bg: '#ffffff', card: '#ffffff', fg: '#000000' },
+  { id: 'amber_dark',    name: '柔光黑琥珀',   icon: '🟡', isDark: true,  access: true,  bg: '#12100c', card: '#1b1711', fg: '#ffd166' },
+  { id: 'colorblind',    name: '色覺友善',     icon: '👁️', isDark: false, access: true,  bg: '#f4f6f9', card: '#ffffff', fg: '#0f172a' }
 ];
 
 function hexToRgb(hex) {

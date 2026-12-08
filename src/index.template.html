@@ -181,8 +181,11 @@
         <span class="text-[10px]">▾</span> <span data-i18n="hoverHint">滑鼠上移開啟設定</span>
       </span>
       <span class="opacity-25">|</span>
-      <button id="hud-lang-btn" type="button" class="font-bold text-sky-600 hover:underline flex items-center gap-1">
-        <span>🌐</span><span id="hud-lang-label">🇹🇼 注音 · 繁中</span><span class="text-[10px] opacity-65">▾</span>
+      <button id="hud-kb-btn" type="button" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
+        <span>⌨️</span><span id="hud-kb-label">🇹🇼 注音</span><span class="text-[10px] opacity-65">▾</span>
+      </button>
+      <button id="hud-lang-btn" type="button" class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
+        <span>🌐</span><span id="hud-lang-label">繁中</span><span class="text-[10px] opacity-65">▾</span>
       </button>
       <span class="opacity-25">|</span>
       <button id="hud-user-btn" type="button" class="font-bold text-sky-600 hover:underline flex items-center gap-1">
@@ -201,15 +204,21 @@
     </div>
   </div>
 
-  <!-- 首頁極簡 🌐 語言 × 鍵盤快速切換彈出卡片 -->
+  <!-- 首頁極簡 ⌨️ 練習鍵盤 × 🌐 介面語言 快速切換彈出卡片（兩區清楚分離） -->
   <div id="lang-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" style="top: 2.75rem;">
-    <div id="lang-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 shadow-2xl border border-sky-500/30 max-w-xl w-full flex flex-col gap-3">
-      <div class="flex items-center gap-2 flex-wrap">
-        <span class="text-sm shrink-0" title="Language">🌐</span>
+    <div id="lang-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 sm:p-5 shadow-2xl border border-sky-500/30 max-w-2xl w-full flex flex-col gap-4 max-h-[82vh] overflow-y-auto">
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center gap-1.5 text-xs font-black text-sky-600 dark:text-sky-400">
+          <span>🌐</span>
+          <span data-i18n="optUiLangLabel">介面語言（UI Language）</span>
+        </div>
         <div id="pop-uilang-pills" class="flex items-center gap-1.5 flex-wrap"></div>
       </div>
-      <div class="flex items-center gap-2 flex-wrap pt-2 border-t border-slate-400/15">
-        <span class="text-sm shrink-0" title="Keyboard">⌨️</span>
+      <div class="flex flex-col gap-2 pt-3 border-t border-slate-400/20">
+        <div class="flex items-center gap-1.5 text-xs font-black text-emerald-600 dark:text-emerald-400">
+          <span>⌨️</span>
+          <span data-i18n="optKbLabel">練習鍵盤（Target Keyboard）</span>
+        </div>
         <div id="pop-keyboard-pills" class="flex items-center gap-1.5 flex-wrap"></div>
       </div>
     </div>

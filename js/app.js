@@ -3158,12 +3158,12 @@ function applyUiLanguage() {
   if (uiSel1) uiSel1.value = lang;
   if (uiSel2) uiSel2.value = lang;
 
+  const hudKbLabel = document.getElementById('hud-kb-label');
   const hudLangLabel = document.getElementById('hud-lang-label');
-  if (hudLangLabel) {
-    const kbMeta = (typeof KEYBOARD_LAYOUTS !== 'undefined' && KEYBOARD_LAYOUTS.find(k => k.id === layout)) || { short: layout };
-    const uiMeta = (typeof UI_LANGUAGES !== 'undefined' && UI_LANGUAGES.find(u => u.id === lang)) || { short: lang };
-    hudLangLabel.textContent = `${kbMeta.short} · ${uiMeta.short}`;
-  }
+  const kbMeta = (typeof KEYBOARD_LAYOUTS !== 'undefined' && KEYBOARD_LAYOUTS.find(k => k.id === layout)) || { short: layout };
+  const uiMeta = (typeof UI_LANGUAGES !== 'undefined' && UI_LANGUAGES.find(u => u.id === lang)) || { short: lang };
+  if (hudKbLabel) hudKbLabel.textContent = kbMeta.short;
+  if (hudLangLabel) hudLangLabel.textContent = uiMeta.short;
   renderLangKeyboardWalls();
   updateOnboardingUI();
 
@@ -3974,16 +3974,18 @@ function init() {
   });
   const langPopover = document.getElementById('lang-popover');
   const langPopoverCard = document.getElementById('lang-popover-card');
-  document.getElementById('hud-lang-btn')?.addEventListener('click', (e) => {
+  const toggleLangPopover = (e) => {
     e.stopPropagation();
     if (langPopover) {
       langPopover.classList.toggle('hidden');
       if (!langPopover.classList.contains('hidden')) renderLangKeyboardWalls();
     }
-  });
+  };
+  document.getElementById('hud-lang-btn')?.addEventListener('click', toggleLangPopover);
+  document.getElementById('hud-kb-btn')?.addEventListener('click', toggleLangPopover);
   document.addEventListener('click', (e) => {
     if (langPopover && !langPopover.classList.contains('hidden')) {
-      if (langPopoverCard && !langPopoverCard.contains(e.target) && !e.target.closest('#hud-lang-btn')) {
+      if (langPopoverCard && !langPopoverCard.contains(e.target) && !e.target.closest('#hud-lang-btn') && !e.target.closest('#hud-kb-btn')) {
         langPopover.classList.add('hidden');
       }
     }

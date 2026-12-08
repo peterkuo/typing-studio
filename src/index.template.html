@@ -419,7 +419,27 @@
           </label>
         </div>
 
-        <!-- 介面配色選擇 (6 款護眼主題) -->
+        <!-- 音效回饋（緊鄰練習鍵盤，方便切換鍵盤後立即確認語音與測試發聲） -->
+        <div class="flex flex-col gap-2.5 pb-4 border-b border-slate-400/20">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <label class="flex-1 cursor-pointer" for="opt-sound">
+              <div data-i18n="optSoundTitle" class="font-bold">音效回饋 (對應按鍵發音)</div>
+              <div data-i18n="optSoundDesc" class="text-xs opacity-65">可選擇朗讀對應語音、每鍵專屬琴鍵音階，或清脆敲擊音；按錯發出低沉提示音。</div>
+            </label>
+            <div class="flex items-center gap-2 shrink-0">
+              <select id="opt-sound-mode" class="text-xs font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+                <option value="zhuyin" data-i18n="soundVoiceFull">按鍵語音 (TTS)</option>
+                <option value="piano" data-i18n="soundPianoFull">琴鍵音階 (每鍵不同音)</option>
+                <option value="click" data-i18n="soundClickFull">清脆敲擊音</option>
+              </select>
+              <button id="btn-test-sound" data-i18n="optSoundTest" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">🔊 測試</button>
+              <input type="checkbox" id="opt-sound" class="w-5 h-5 accent-sky-600 cursor-pointer">
+            </div>
+          </div>
+          <div id="voice-pack-hint" class="hidden rounded-xl px-3.5 py-2.5 text-xs leading-relaxed border border-amber-500/35 bg-amber-500/10"></div>
+        </div>
+
+        <!-- 介面配色選擇 (護眼與無障礙高對比主題) -->
         <div class="flex flex-col gap-2.5 pb-4 border-b border-slate-400/20">
           <div>
             <div data-i18n="optThemeTitle" class="font-bold">介面護眼配色</div>
@@ -462,23 +482,6 @@
             </div>
           </div>
         </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <label class="flex-1 cursor-pointer" for="opt-sound">
-            <div data-i18n="optSoundTitle" class="font-bold">音效回饋 (對應按鍵發音)</div>
-            <div data-i18n="optSoundDesc" class="text-xs opacity-65">可選擇朗讀對應語音、每鍵專屬琴鍵音階，或清脆敲擊音；按錯發出低沉提示音。</div>
-          </label>
-          <div class="flex items-center gap-2 shrink-0">
-            <select id="opt-sound-mode" class="text-xs font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-              <option value="zhuyin" data-i18n="soundVoiceFull">按鍵語音 (TTS)</option>
-              <option value="piano" data-i18n="soundPianoFull">琴鍵音階 (每鍵不同音)</option>
-              <option value="click" data-i18n="soundClickFull">清脆敲擊音</option>
-            </select>
-            <button id="btn-test-sound" data-i18n="optSoundTest" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">🔊 測試</button>
-            <input type="checkbox" id="opt-sound" class="w-5 h-5 accent-sky-600 cursor-pointer">
-          </div>
-        </div>
-        <div id="voice-pack-hint" class="hidden rounded-xl px-3.5 py-2.5 text-xs leading-relaxed border border-amber-500/35 bg-amber-500/10"></div>
 
         <label class="flex items-center justify-between gap-4 cursor-pointer">
           <div>

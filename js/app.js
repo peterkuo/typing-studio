@@ -301,6 +301,7 @@ const defaultSavedData = {
     soundMode: 'zhuyin', // 'zhuyin' | 'piano' | 'click'
     enLegends: true,
     glossLang: 'auto', // 'auto' | 'off' | any UI language id ('zh-TW', 'en', 'ja', ...)
+    visibleLangs: [], // [] = 全部 15 國顯示；非空陣列 = 僅顯示使用者勾選的語言 ID（如 ['zh-TW','en','ja']）
     showZhEn: false,
     showEnZh: true,
     zhDeckId: 'tbcl_3000',
@@ -388,6 +389,9 @@ function normalizeUserData(parsed) {
       globalDeckByLayout: {
         ...((parsed.options && parsed.options.globalDeckByLayout) || {})
       },
+      visibleLangs: Array.isArray(parsed.options && parsed.options.visibleLangs)
+        ? [...parsed.options.visibleLangs]
+        : [],
       fingerOverrides: {
         ...((parsed.options && parsed.options.fingerOverrides) || {})
       }
@@ -3260,14 +3264,77 @@ function getDefaultLayoutForUiLang(langId) {
   return gPack ? gPack.layoutId : 'en_qwerty';
 }
 
+function getVisibleLangSet() {
+  const list = Array.isArray(state.options.visibleLangs) ? state.options.visibleLangs : [];
+  if (list.length === 0) return null; // null 代表顯示全部 15 國
+  const set = new Set(list);
+  // 永遠保留目前使用中的介面語言與練習鍵盤語言，避免把自己鎖在外面
+  set.add(state.options.uiLang || 'zh-TW');
+  set.add(getLayoutNativeLang(getActiveLayout()));
+  return set;
+}
+
+function getVisibleUiLanguages() {
+  if (typeof UI_LANGUAGES === 'undefined') return [];
+  const set = getVisibleLangSet();
+  if (!set) return UI_LANGUAGES;
+  return UI_LANGUAGES.filter(u => set.has(u.id));
+}
+
+function getVisibleKeyboardLayouts() {
+  if (typeof KEYBOARD_LAYOUTS === 'undefined') return [];
+  const set = getVisibleLangSet();
+  if (!set) return KEYBOARD_LAYOUTS;
+  return KEYBOARD_LAYOUTS.filter(k => set.has(getLayoutNativeLang(k.id)));
+}
+
+function renderVisibleLangsPicker() {
+  const grid = document.getElementById('opt-visible-langs-grid');
+  const countEl = document.getElementById('opt-visible-langs-count');
+  if (!grid || typeof UI_LANGUAGES === 'undefined') return;
+
+  const activeUi = state.options.uiLang || 'zh-TW';
+  const activeKbLang = getLayoutNativeLang(getActiveLayout());
+  const set = getVisibleLangSet();
+  const visibleCount = set ? UI_LANGUAGES.filter(u => set.has(u.id)).length : UI_LANGUAGES.length;
+  if (countEl) countEl.textContent = `${visibleCount} / ${UI_LANGUAGES.length}`;
+
+  grid.innerHTML = UI_LANGUAGES.map(u => {
+    const isChecked = !set || set.has(u.id);
+    const isLocked = (u.id === activeUi || u.id === activeKbLang);
+    const cls = isChecked
+      ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer'
+      : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border border-slate-400/35 opacity-55 hover:opacity-90 transition cursor-pointer';
+    return `<button type="button" lang="${u.id}" dir="ltr" data-vis-lang="${u.id}" class="${cls}" ${isLocked ? 'title="Currently active"' : ''}><span>${u.flag}</span><span>${u.label}</span>${isChecked ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
+  }).join('');
+
+  grid.querySelectorAll('button[data-vis-lang]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const id = btn.dataset.visLang;
+      const curSet = getVisibleLangSet() || new Set(UI_LANGUAGES.map(u => u.id));
+      if (curSet.has(id)) {
+        if (id === activeUi || id === activeKbLang) return; // 不允許隱藏目前使用中的語言
+        curSet.delete(id);
+      } else {
+        curSet.add(id);
+      }
+      state.options.visibleLangs = curSet.size >= UI_LANGUAGES.length ? [] : [...curSet];
+      persistData();
+      applyUiLanguage();
+      e.target.blur();
+    });
+  });
+}
+
 function renderLangKeyboardWalls() {
   const lang = state.options.uiLang || 'zh-TW';
   const layout = getActiveLayout();
 
-  const renderUiPills = (containerId, syncKeyboardToo = false, largeMode = false) => {
+  const renderUiPills = (containerId, syncKeyboardToo = false, largeMode = false, respectFilter = false) => {
     const el = document.getElementById(containerId);
     if (!el || typeof UI_LANGUAGES === 'undefined') return;
-    el.innerHTML = UI_LANGUAGES.map(item => {
+    const list = respectFilter ? getVisibleUiLanguages() : UI_LANGUAGES;
+    el.innerHTML = list.map(item => {
       const active = item.id === lang;
       const sizeCls = largeMode ? 'px-3.5 py-1.5 text-sm gap-1.5' : 'px-3 py-1 text-xs gap-1';
       const flagCls = largeMode ? 'text-lg leading-none' : 'text-sm leading-none';
@@ -3294,7 +3361,7 @@ function renderLangKeyboardWalls() {
   const renderKbPills = (containerId) => {
     const el = document.getElementById(containerId);
     if (!el || typeof KEYBOARD_LAYOUTS === 'undefined') return;
-    el.innerHTML = KEYBOARD_LAYOUTS.map(item => {
+    el.innerHTML = getVisibleKeyboardLayouts().map(item => {
       const active = item.id === layout;
       const cls = active
         ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm transition cursor-pointer'
@@ -3309,10 +3376,11 @@ function renderLangKeyboardWalls() {
     });
   };
 
-  // 15 秒新手引導只顯示醒目的大型「國旗＋母語」按鈕（一鍵同步介面與該國預設鍵盤），避免兩排混淆
-  renderUiPills('ob-uilang-pills', true, true);
-  renderUiPills('pop-uilang-pills', false, false);
+  // 15 秒新手引導永遠顯示全部 15 國；首頁快速彈窗依使用者自訂常用國家過濾
+  renderUiPills('ob-uilang-pills', true, true, false);
+  renderUiPills('pop-uilang-pills', false, false, true);
   renderKbPills('pop-keyboard-pills');
+  renderVisibleLangsPicker();
 }
 
 function getLayoutNativeLang(layout) {
@@ -3388,14 +3456,16 @@ function getWordDisplayGloss(wItem, curLayout) {
 }
 
 function syncDynamicLanguageAndKeyboardSelects() {
-  const kbHtml = KEYBOARD_LAYOUTS.map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
-  const uiHtml = UI_LANGUAGES.map(u => `<option value="${u.id}">🌐 ${u.label}</option>`).join('');
+  const visKbs = getVisibleKeyboardLayouts();
+  const visUis = getVisibleUiLanguages();
+  const kbHtml = visKbs.map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
+  const uiHtml = visUis.map(u => `<option value="${u.id}">🌐 ${u.label}</option>`).join('');
   const curKbLang = getLayoutNativeLang(getActiveLayout());
-  // 釋義語言選單自動排除「目前練習鍵盤本身的語言」，避免選出打 A 語言又看 A 語言釋義
+  // 釋義語言選單自動排除「目前練習鍵盤本身的語言」，並依使用者常用國家清單過濾
   const glossHtml = [
     `<option value="auto">${t('glossAuto')}</option>`,
     `<option value="off">${t('glossOff')}</option>`,
-    ...UI_LANGUAGES.filter(u => u.id !== curKbLang).map(u => `<option value="${u.id}">${u.flag ? u.flag + ' ' : ''}${u.label}</option>`)
+    ...visUis.filter(u => u.id !== curKbLang).map(u => `<option value="${u.id}">${u.flag ? u.flag + ' ' : ''}${u.label}</option>`)
   ].join('');
   ['drawer-keyboard-select', 'opt-keyboard-select'].forEach(id => {
     const el = document.getElementById(id);
@@ -4736,7 +4806,7 @@ function initTeacherAndShareStudio() {
 
   const populateHwKbSelect = () => {
     if (!kbSel || typeof KEYBOARD_LAYOUTS === 'undefined') return;
-    kbSel.innerHTML = KEYBOARD_LAYOUTS.map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
+    kbSel.innerHTML = getVisibleKeyboardLayouts().map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
     kbSel.value = getActiveLayout();
   };
 
@@ -5020,6 +5090,20 @@ function initTeacherAndShareStudio() {
   });
 
   window.addEventListener('hashchange', checkHomeworkUrlHash);
+
+  document.getElementById('btn-visible-langs-all')?.addEventListener('click', (e) => {
+    state.options.visibleLangs = [];
+    persistData();
+    applyUiLanguage();
+    e.target.blur();
+  });
+  document.getElementById('btn-visible-langs-current')?.addEventListener('click', (e) => {
+    const keep = [...new Set([state.options.uiLang || 'zh-TW', getLayoutNativeLang(getActiveLayout())])];
+    state.options.visibleLangs = keep;
+    persistData();
+    applyUiLanguage();
+    e.target.blur();
+  });
 
   // ℹ️ 使用說明與關於彈窗控制
   const aboutModal = document.getElementById('about-modal');

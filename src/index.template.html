@@ -431,6 +431,24 @@
           </label>
         </div>
 
+        <!-- 🌐 自訂常用國家／語言清單（隱藏用不到的國家，讓所有選單更清爽） -->
+        <details id="opt-visible-langs-box" class="rounded-xl border border-slate-400/25 px-3.5 py-2.5 text-xs" style="background:var(--bg-surface-alt);">
+          <summary class="font-bold cursor-pointer select-none flex items-center justify-between gap-2">
+            <span data-i18n="optVisibleLangsTitle">🌐 自訂顯示的國家／語言（隱藏用不到的國家）</span>
+            <span id="opt-visible-langs-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-300">15 / 15</span>
+          </summary>
+          <div class="mt-2.5 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-i18n="optVisibleLangsDesc" class="opacity-70">勾選與你有關的國家，其餘國家會自動從鍵盤、介面與釋義選單中隱藏（隨時可再勾回）。</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btn-visible-langs-all" data-i18n="optVisibleLangsAll" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition">全選 (15)</button>
+                <button id="btn-visible-langs-current" data-i18n="optVisibleLangsCurrent" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-emerald-500 font-bold transition">只留目前使用中</button>
+              </div>
+            </div>
+            <div id="opt-visible-langs-grid" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </details>
+
         <!-- 音效回饋（緊鄰練習鍵盤，方便切換鍵盤後立即確認語音與測試發聲） -->
         <div class="flex flex-col gap-2.5 pb-4 border-b border-slate-400/20">
           <div class="flex flex-wrap items-center justify-between gap-4">

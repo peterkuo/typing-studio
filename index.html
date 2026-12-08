@@ -882,6 +882,24 @@ body.projector-mode .word-zhuyin-sub {
           </label>
         </div>
 
+        <!-- 🌐 自訂常用國家／語言清單（隱藏用不到的國家，讓所有選單更清爽） -->
+        <details id="opt-visible-langs-box" class="rounded-xl border border-slate-400/25 px-3.5 py-2.5 text-xs" style="background:var(--bg-surface-alt);">
+          <summary class="font-bold cursor-pointer select-none flex items-center justify-between gap-2">
+            <span data-i18n="optVisibleLangsTitle">🌐 自訂顯示的國家／語言（隱藏用不到的國家）</span>
+            <span id="opt-visible-langs-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-300">15 / 15</span>
+          </summary>
+          <div class="mt-2.5 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-i18n="optVisibleLangsDesc" class="opacity-70">勾選與你有關的國家，其餘國家會自動從鍵盤、介面與釋義選單中隱藏（隨時可再勾回）。</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btn-visible-langs-all" data-i18n="optVisibleLangsAll" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition">全選 (15)</button>
+                <button id="btn-visible-langs-current" data-i18n="optVisibleLangsCurrent" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-emerald-500 font-bold transition">只留目前使用中</button>
+              </div>
+            </div>
+            <div id="opt-visible-langs-grid" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </details>
+
         <!-- 音效回饋（緊鄰練習鍵盤，方便切換鍵盤後立即確認語音與測試發聲） -->
         <div class="flex flex-col gap-2.5 pb-4 border-b border-slate-400/20">
           <div class="flex flex-wrap items-center justify-between gap-4">
@@ -1820,6 +1838,10 @@ const I18N = {
     optTitle: '練習設定 (Options)',
     optKbLabel: '練習鍵盤（Target Keyboard）',
     optUiLangLabel: '介面語言（UI Language，可與鍵盤不同）',
+    optVisibleLangsTitle: '🌐 自訂顯示的國家／語言（隱藏用不到的國家）',
+    optVisibleLangsDesc: '勾選與你有關的國家，其餘國家會自動從鍵盤、介面與釋義選單中隱藏（隨時可再勾回）。',
+    optVisibleLangsAll: '全選 (15)',
+    optVisibleLangsCurrent: '只留目前使用中',
     optThemeTitle: '介面護眼配色',
     optThemeDesc: '挑選長時間練習最舒服的色彩風格，將自動記在目前登入帳號中。',
     optSoundTitle: '音效回饋 (對應按鍵發音)',
@@ -2204,6 +2226,10 @@ const I18N = {
     optTitle: 'Preferences (Options)',
     optKbLabel: 'Practice Keyboard (Target Layout)',
     optUiLangLabel: 'UI Language (Independent of Keyboard)',
+    optVisibleLangsTitle: '🌐 Customize Visible Languages (Hide unused countries)',
+    optVisibleLangsDesc: 'Keep only the languages you care about; others are hidden from keyboard, UI, and gloss menus (re-enable anytime).',
+    optVisibleLangsAll: 'Select All (15)',
+    optVisibleLangsCurrent: 'Active Only',
     optThemeTitle: 'Eye-Comfort Color Theme',
     optThemeDesc: 'Pick a comfortable palette for long sessions. Saved per user account.',
     optSoundTitle: 'Audio Feedback',
@@ -2528,6 +2554,10 @@ const I18N = {
     optTitle: '設定 (Options)',
     optKbLabel: '練習するキーボード',
     optUiLangLabel: '表示言語（キーボードと独立して選択可能）',
+    optVisibleLangsTitle: '🌐 表示する国・言語をカスタマイズ（不要な言語を非表示）',
+    optVisibleLangsDesc: '使う言語だけを残して、キーボード・UI・訳語メニューをすっきり整理できます。',
+    optVisibleLangsAll: 'すべて選択 (15)',
+    optVisibleLangsCurrent: '使用中のみ',
     optThemeTitle: '目に優しいカラーテーマ',
     optThemeDesc: '長時間の練習でも疲れにくい配色を選べます。',
     optSoundTitle: 'サウンド設定',
@@ -2846,6 +2876,10 @@ const I18N = {
     optTitle: '설정 (Options)',
     optKbLabel: '연습할 키보드',
     optUiLangLabel: '화면 언어 (키보드와 독립 선택)',
+    optVisibleLangsTitle: '🌐 표시할 국가/언어 선택 (안 쓰는 언어 숨기기)',
+    optVisibleLangsDesc: '관심 있는 언어만 남기고 나머지는 키보드·UI·뜻 메뉴에서 숨깁니다.',
+    optVisibleLangsAll: '전체 선택 (15)',
+    optVisibleLangsCurrent: '사용 중만 남기기',
     optThemeTitle: '눈이 편안한 컬러 테마',
     optThemeDesc: '장시간 연습에도 눈이 덜 피로한 색상을 선택하세요.',
     optSoundTitle: '사운드 피드백',
@@ -3164,6 +3198,10 @@ const I18N = {
     optTitle: 'Ajustes (Options)',
     optKbLabel: 'Teclado de práctica',
     optUiLangLabel: 'Idioma de la interfaz (independiente del teclado)',
+    optVisibleLangsTitle: '🌐 Personalizar idiomas visibles (Ocultar países no usados)',
+    optVisibleLangsDesc: 'Deja solo los idiomas que te interesan; los demás se ocultarán de los menús.',
+    optVisibleLangsAll: 'Todos (15)',
+    optVisibleLangsCurrent: 'Solo activos',
     optThemeTitle: 'Tema de color para cuidar la vista',
     optThemeDesc: 'Elige una paleta cómoda para sesiones largas.',
     optSoundTitle: 'Sonido',
@@ -24719,7 +24757,8 @@ const GLOBAL_I18N_EXTRA = {
       guideCard5Title: '🎨 3 款战报奖状与 9:16 分享图', guideCard5Body: '支持学园奖状、游戏段位战报与文青文章卡，横式 16:9 / 竖式 9:16 离线导出高清 PNG。',
       guideCard6Title: '💾 Ctrl+S 离线单文件与账号迁移', guideCard6Body: '按 Ctrl+S 即可存成 100% 离线单文件带进断网机房，支持 .json 备份跨电脑迁移。',
       aboutPrivacyTitle: '🔒 100% 本机隐私・零追踪・零广告', aboutPrivacyBody: '所有进度、配色与账号均仅存储在浏览器本地 localStorage 中，绝不上传任何服务器。',
-      aboutOpenSourceTitle: '🌟 开源项目与授权 (MIT License)', aboutCreditsTitle: '📚 开放语料与第三方致谢', hwExitBtn: '退出', hwModalTitle: '👩‍🏫 作业派发与批量批改中心',
+      aboutOpenSourceTitle: '🌟 开源项目与授权 (MIT License)', aboutCreditsTitle: '📚 开放语料与第三方致谢',
+      optVisibleLangsTitle: '🌐 自定义显示的国家／语言（隐藏用不到的国家）', optVisibleLangsDesc: '勾选与你有关的国家，其余国家会自动从键盘、界面与释义菜单中隐藏。', optVisibleLangsAll: '全选 (15)', optVisibleLangsCurrent: '只留当前使用中', hwExitBtn: '退出', hwModalTitle: '👩‍🏫 作业派发与批量批改中心',
       hwModalSub: '免注册、免后端：30 秒出题生成专属链接，10 秒批量批改全班交卷码并导出 Excel。',
       hwTabCreate: '📝 老师出作业', hwTabGrade: '✅ 10 秒批量批改', hwTabJoin: '📥 学生领取作业',
       hwLv1: 'Lv.1 基础键位关卡', hwLv2: 'Lv.2 单词／词汇实战', hwLv3: 'Lv.3 盲打考试模式', hwLv4: 'Lv.4 完整文章抄打 🏆',
@@ -36059,6 +36098,7 @@ const defaultSavedData = {
     soundMode: 'zhuyin', // 'zhuyin' | 'piano' | 'click'
     enLegends: true,
     glossLang: 'auto', // 'auto' | 'off' | any UI language id ('zh-TW', 'en', 'ja', ...)
+    visibleLangs: [], // [] = 全部 15 國顯示；非空陣列 = 僅顯示使用者勾選的語言 ID（如 ['zh-TW','en','ja']）
     showZhEn: false,
     showEnZh: true,
     zhDeckId: 'tbcl_3000',
@@ -36146,6 +36186,9 @@ function normalizeUserData(parsed) {
       globalDeckByLayout: {
         ...((parsed.options && parsed.options.globalDeckByLayout) || {})
       },
+      visibleLangs: Array.isArray(parsed.options && parsed.options.visibleLangs)
+        ? [...parsed.options.visibleLangs]
+        : [],
       fingerOverrides: {
         ...((parsed.options && parsed.options.fingerOverrides) || {})
       }
@@ -39018,14 +39061,77 @@ function getDefaultLayoutForUiLang(langId) {
   return gPack ? gPack.layoutId : 'en_qwerty';
 }
 
+function getVisibleLangSet() {
+  const list = Array.isArray(state.options.visibleLangs) ? state.options.visibleLangs : [];
+  if (list.length === 0) return null; // null 代表顯示全部 15 國
+  const set = new Set(list);
+  // 永遠保留目前使用中的介面語言與練習鍵盤語言，避免把自己鎖在外面
+  set.add(state.options.uiLang || 'zh-TW');
+  set.add(getLayoutNativeLang(getActiveLayout()));
+  return set;
+}
+
+function getVisibleUiLanguages() {
+  if (typeof UI_LANGUAGES === 'undefined') return [];
+  const set = getVisibleLangSet();
+  if (!set) return UI_LANGUAGES;
+  return UI_LANGUAGES.filter(u => set.has(u.id));
+}
+
+function getVisibleKeyboardLayouts() {
+  if (typeof KEYBOARD_LAYOUTS === 'undefined') return [];
+  const set = getVisibleLangSet();
+  if (!set) return KEYBOARD_LAYOUTS;
+  return KEYBOARD_LAYOUTS.filter(k => set.has(getLayoutNativeLang(k.id)));
+}
+
+function renderVisibleLangsPicker() {
+  const grid = document.getElementById('opt-visible-langs-grid');
+  const countEl = document.getElementById('opt-visible-langs-count');
+  if (!grid || typeof UI_LANGUAGES === 'undefined') return;
+
+  const activeUi = state.options.uiLang || 'zh-TW';
+  const activeKbLang = getLayoutNativeLang(getActiveLayout());
+  const set = getVisibleLangSet();
+  const visibleCount = set ? UI_LANGUAGES.filter(u => set.has(u.id)).length : UI_LANGUAGES.length;
+  if (countEl) countEl.textContent = `${visibleCount} / ${UI_LANGUAGES.length}`;
+
+  grid.innerHTML = UI_LANGUAGES.map(u => {
+    const isChecked = !set || set.has(u.id);
+    const isLocked = (u.id === activeUi || u.id === activeKbLang);
+    const cls = isChecked
+      ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer'
+      : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border border-slate-400/35 opacity-55 hover:opacity-90 transition cursor-pointer';
+    return `<button type="button" lang="${u.id}" dir="ltr" data-vis-lang="${u.id}" class="${cls}" ${isLocked ? 'title="Currently active"' : ''}><span>${u.flag}</span><span>${u.label}</span>${isChecked ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
+  }).join('');
+
+  grid.querySelectorAll('button[data-vis-lang]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const id = btn.dataset.visLang;
+      const curSet = getVisibleLangSet() || new Set(UI_LANGUAGES.map(u => u.id));
+      if (curSet.has(id)) {
+        if (id === activeUi || id === activeKbLang) return; // 不允許隱藏目前使用中的語言
+        curSet.delete(id);
+      } else {
+        curSet.add(id);
+      }
+      state.options.visibleLangs = curSet.size >= UI_LANGUAGES.length ? [] : [...curSet];
+      persistData();
+      applyUiLanguage();
+      e.target.blur();
+    });
+  });
+}
+
 function renderLangKeyboardWalls() {
   const lang = state.options.uiLang || 'zh-TW';
   const layout = getActiveLayout();
 
-  const renderUiPills = (containerId, syncKeyboardToo = false, largeMode = false) => {
+  const renderUiPills = (containerId, syncKeyboardToo = false, largeMode = false, respectFilter = false) => {
     const el = document.getElementById(containerId);
     if (!el || typeof UI_LANGUAGES === 'undefined') return;
-    el.innerHTML = UI_LANGUAGES.map(item => {
+    const list = respectFilter ? getVisibleUiLanguages() : UI_LANGUAGES;
+    el.innerHTML = list.map(item => {
       const active = item.id === lang;
       const sizeCls = largeMode ? 'px-3.5 py-1.5 text-sm gap-1.5' : 'px-3 py-1 text-xs gap-1';
       const flagCls = largeMode ? 'text-lg leading-none' : 'text-sm leading-none';
@@ -39052,7 +39158,7 @@ function renderLangKeyboardWalls() {
   const renderKbPills = (containerId) => {
     const el = document.getElementById(containerId);
     if (!el || typeof KEYBOARD_LAYOUTS === 'undefined') return;
-    el.innerHTML = KEYBOARD_LAYOUTS.map(item => {
+    el.innerHTML = getVisibleKeyboardLayouts().map(item => {
       const active = item.id === layout;
       const cls = active
         ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm transition cursor-pointer'
@@ -39067,10 +39173,11 @@ function renderLangKeyboardWalls() {
     });
   };
 
-  // 15 秒新手引導只顯示醒目的大型「國旗＋母語」按鈕（一鍵同步介面與該國預設鍵盤），避免兩排混淆
-  renderUiPills('ob-uilang-pills', true, true);
-  renderUiPills('pop-uilang-pills', false, false);
+  // 15 秒新手引導永遠顯示全部 15 國；首頁快速彈窗依使用者自訂常用國家過濾
+  renderUiPills('ob-uilang-pills', true, true, false);
+  renderUiPills('pop-uilang-pills', false, false, true);
   renderKbPills('pop-keyboard-pills');
+  renderVisibleLangsPicker();
 }
 
 function getLayoutNativeLang(layout) {
@@ -39146,14 +39253,16 @@ function getWordDisplayGloss(wItem, curLayout) {
 }
 
 function syncDynamicLanguageAndKeyboardSelects() {
-  const kbHtml = KEYBOARD_LAYOUTS.map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
-  const uiHtml = UI_LANGUAGES.map(u => `<option value="${u.id}">🌐 ${u.label}</option>`).join('');
+  const visKbs = getVisibleKeyboardLayouts();
+  const visUis = getVisibleUiLanguages();
+  const kbHtml = visKbs.map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
+  const uiHtml = visUis.map(u => `<option value="${u.id}">🌐 ${u.label}</option>`).join('');
   const curKbLang = getLayoutNativeLang(getActiveLayout());
-  // 釋義語言選單自動排除「目前練習鍵盤本身的語言」，避免選出打 A 語言又看 A 語言釋義
+  // 釋義語言選單自動排除「目前練習鍵盤本身的語言」，並依使用者常用國家清單過濾
   const glossHtml = [
     `<option value="auto">${t('glossAuto')}</option>`,
     `<option value="off">${t('glossOff')}</option>`,
-    ...UI_LANGUAGES.filter(u => u.id !== curKbLang).map(u => `<option value="${u.id}">${u.flag ? u.flag + ' ' : ''}${u.label}</option>`)
+    ...visUis.filter(u => u.id !== curKbLang).map(u => `<option value="${u.id}">${u.flag ? u.flag + ' ' : ''}${u.label}</option>`)
   ].join('');
   ['drawer-keyboard-select', 'opt-keyboard-select'].forEach(id => {
     const el = document.getElementById(id);
@@ -40494,7 +40603,7 @@ function initTeacherAndShareStudio() {
 
   const populateHwKbSelect = () => {
     if (!kbSel || typeof KEYBOARD_LAYOUTS === 'undefined') return;
-    kbSel.innerHTML = KEYBOARD_LAYOUTS.map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
+    kbSel.innerHTML = getVisibleKeyboardLayouts().map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
     kbSel.value = getActiveLayout();
   };
 
@@ -40778,6 +40887,20 @@ function initTeacherAndShareStudio() {
   });
 
   window.addEventListener('hashchange', checkHomeworkUrlHash);
+
+  document.getElementById('btn-visible-langs-all')?.addEventListener('click', (e) => {
+    state.options.visibleLangs = [];
+    persistData();
+    applyUiLanguage();
+    e.target.blur();
+  });
+  document.getElementById('btn-visible-langs-current')?.addEventListener('click', (e) => {
+    const keep = [...new Set([state.options.uiLang || 'zh-TW', getLayoutNativeLang(getActiveLayout())])];
+    state.options.visibleLangs = keep;
+    persistData();
+    applyUiLanguage();
+    e.target.blur();
+  });
 
   // ℹ️ 使用說明與關於彈窗控制
   const aboutModal = document.getElementById('about-modal');

@@ -2912,17 +2912,20 @@ function toggleFullscreen() {
 }
 
 function syncFullscreenButton() {
+  const isFs = !!document.fullscreenElement;
+  document.body.classList.toggle('is-fullscreen', isFs);
   const btn = document.getElementById('btn-fullscreen');
-  if (!btn) return;
-  btn.textContent = document.fullscreenElement ? t('fullscreenExit') : t('fullscreenEnter');
+  if (btn) btn.textContent = isFs ? t('fullscreenExit') : t('fullscreenEnter');
   // 進入全螢幕時自動收合選單專注練習；離開全螢幕自動恢復常駐選單
-  setDrawerOpen(!document.fullscreenElement);
+  setDrawerOpen(!isFs);
   syncRow1QuickActions();
-  requestAnimationFrame(() => {
+  const relayout = () => {
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
     updateUI();
-  });
+  };
+  requestAnimationFrame(relayout);
+  setTimeout(relayout, 120);
 }
 
 function switchTab(tabName) {

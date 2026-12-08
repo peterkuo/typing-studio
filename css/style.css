@@ -500,3 +500,57 @@ body.projector-mode .word-zhuyin-sub {
 #top-drawer, #top-drawer button, #top-drawer select, #top-drawer label {
   font-family: inherit;
 }
+
+/* ==================== ⛶ 全螢幕沉浸放大模式（1 列頂部＋超大題目區＋超大鍵盤） ==================== */
+body.is-fullscreen #top-drawer > div {
+  max-width: 96vw;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+body.is-fullscreen #header-row-1 {
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+}
+body.is-fullscreen #header-row-1 button,
+body.is-fullscreen #header-row-1 select {
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+body.is-fullscreen #app-brand-title {
+  font-size: 1.125rem;
+}
+body.is-fullscreen main {
+  max-width: 96vw !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+  padding-bottom: 0.75rem !important;
+}
+body.is-fullscreen #typing-display-box {
+  height: clamp(168px, 27vh, 240px);
+}
+body.is-fullscreen .prompt-lesson-char {
+  font-size: clamp(2.5rem, 4.3vh, 3.6rem) !important;
+}
+body.is-fullscreen .word-char-main {
+  font-size: clamp(2.15rem, 3.8vh, 3.1rem) !important;
+}
+body.is-fullscreen .word-zhuyin-sub {
+  font-size: clamp(1.25rem, 2.2vh, 1.7rem) !important;
+}
+body.is-fullscreen #finger-instruction {
+  font-size: 1.125rem;
+}
+body.is-fullscreen .key-cap {
+  width: clamp(54px, 6.7vw, 96px);
+  height: clamp(54px, 9.6vh, 92px);
+}
+body.is-fullscreen .key-cap.key-space {
+  width: clamp(290px, 38vw, 550px);
+  height: clamp(46px, 8.2vh, 78px);
+}
+body.is-fullscreen .key-zh {
+  font-size: clamp(1.35rem, 2.4vh, 2.1rem) !important;
+}
+body.is-fullscreen .key-en {
+  font-size: clamp(0.8rem, 1.35vh, 1.05rem) !important;
+}

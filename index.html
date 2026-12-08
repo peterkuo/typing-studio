@@ -34911,9 +34911,8 @@ async function decompressUtf8(bytes, compressed) {
  * 產生短作業代碼與 #hw= 分享連結（優先使用 deflate-raw 壓縮，自動相容無壓縮格式）
  */
 async function encodeHomeworkCode(hwObj) {
-  const clean = {
+  const base = {
     v: 1,
-    id: hwObj.id || ('HW' + fnv1aHex((hwObj.t || '') + Date.now() + Math.random(), 4)),
     t: String(hwObj.t || 'Typing Assignment').trim().slice(0, 80),
     by: String(hwObj.by || '').trim().slice(0, 40),
     kb: hwObj.kb || 'zhuyin',
@@ -34925,6 +34924,26 @@ async function encodeHomeworkCode(hwObj) {
     ex: Number(hwObj.ex) || 0,
     wl: String(hwObj.wl || '').trim().slice(0, 2000),
     tx: String(hwObj.tx || '').trim().slice(0, 1500)
+  };
+  // 依作業內容決定性雜湊產生固定 ID：相同內容永遠產出相同 ID 與連結，改任一字即換新 ID
+  const contentSig = [
+    base.t, base.by, base.kb, base.lv, base.ls, base.rd,
+    base.pa, base.ps, base.ex, base.wl, base.tx
+  ].join('\u001f');
+  const clean = {
+    v: base.v,
+    id: hwObj.id || ('HW' + fnv1aHex(contentSig, 4)),
+    t: base.t,
+    by: base.by,
+    kb: base.kb,
+    lv: base.lv,
+    ls: base.ls,
+    rd: base.rd,
+    pa: base.pa,
+    ps: base.ps,
+    ex: base.ex,
+    wl: base.wl,
+    tx: base.tx
   };
   const json = JSON.stringify(clean);
   const { compressed, bytes } = await compressUtf8(json);

@@ -700,4 +700,29 @@ const GLOBAL_I18N_EXTRA = {
       Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
     }
   }
+  const teacherLabels = {
+    'zh-CN': {
+      navTeacher: '👩‍🏫 作业／批改', hwExitBtn: '退出', hwModalTitle: '👩‍🏫 作业派发与批量批改中心',
+      hwModalSub: '免注册、免后端：30 秒出题生成专属链接，10 秒批量批改全班交卷码并导出 Excel。',
+      hwTabCreate: '📝 老师出作业', hwTabGrade: '✅ 10 秒批量批改', hwTabJoin: '📥 学生领取作业',
+      hwLv1: 'Lv.1 基础键位关卡', hwLv2: 'Lv.2 单词／词汇实战', hwLv3: 'Lv.3 盲打考试模式', hwLv4: 'Lv.4 完整文章抄打 🏆',
+      hwGenBtn: '🚀 生成作业链接与作业码', hwPreviewBtn: '👀 以学生身份试打',
+      hwParseBtn: '⚡ 一键批量批改', hwExportCsvBtn: '📊 导出 Excel (.csv)',
+      hwOpenShareBtn: '🎨 制作奖状／分享战报图', hwRetryBtn: '↻ 再挑战',
+      shareModalTitle: '🎨 分享战报与奖状工作室', shareStyleCert: '🎓 正式学园奖状', shareStyleGamer: '🔥 游戏段位战报', shareStyleLit: '📜 文青文章打卡',
+      shareRatioLand: '🖥️ 横式 16:9', shareRatioStory: '📱 竖式 9:16', shareCopyImgBtn: '📋 复制图片', shareDownloadBtn: '📥 下载高清 PNG'
+    },
+    'pt': { navTeacher: '👩‍🏫 Tarefas', hwExitBtn: 'Sair', shareStyleCert: '🎓 Certificado', shareStyleGamer: '🔥 Rank Gamer', shareStyleLit: '📜 Cartão Literário' },
+    'id': { navTeacher: '👩‍🏫 Tugas', hwExitBtn: 'Keluar', shareStyleCert: '🎓 Sertifikat', shareStyleGamer: '🔥 Peringkat', shareStyleLit: '📜 Kartu Teks' },
+    'vi': { navTeacher: '👩‍🏫 Bài tập', hwExitBtn: 'Thoát', shareStyleCert: '🎓 Chứng nhận', shareStyleGamer: '🔥 Xếp hạng', shareStyleLit: '📜 Thẻ bài viết' },
+    'de': { navTeacher: '👩‍🏫 Aufgaben', hwExitBtn: 'Beenden', shareStyleCert: '🎓 Urkunde', shareStyleGamer: '🔥 Rang-Karte', shareStyleLit: '📜 Text-Karte' },
+    'it': { navTeacher: '👩‍🏫 Compiti', hwExitBtn: 'Esci', shareStyleCert: '🎓 Attestato', shareStyleGamer: '🔥 Grado Gamer', shareStyleLit: '📜 Card Letteraria' },
+    'fr': { navTeacher: '👩‍🏫 Devoirs', hwExitBtn: 'Quitter', shareStyleCert: '🎓 Certificat', shareStyleGamer: '🔥 Carte Rang', shareStyleLit: '📜 Carte Texte' },
+    'tr': { navTeacher: '👩‍🏫 Ödevler', hwExitBtn: 'Çıkış', shareStyleCert: '🎓 Sertifika', shareStyleGamer: '🔥 Rütbe Kartı', shareStyleLit: '📜 Metin Kartı' },
+    'ru': { navTeacher: '👩‍🏫 Задания', hwExitBtn: 'Выход', shareStyleCert: '🎓 Сертификат', shareStyleGamer: '🔥 Ранг-карта', shareStyleLit: '📜 Карточка текста' },
+    'ar': { navTeacher: '👩‍🏫 الواجبات', hwExitBtn: 'خروج', shareStyleCert: '🎓 شهادة', shareStyleGamer: '🔥 بطاقة تصنيف', shareStyleLit: '📜 بطاقة نص' }
+  };
+  for (const [lang, obj] of Object.entries(teacherLabels)) {
+    if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+  }
 })();

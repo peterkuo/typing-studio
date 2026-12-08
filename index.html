@@ -497,6 +497,7 @@ body.projector-mode .word-zhuyin-sub {
             <button data-tab="words" data-i18n="navWords" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">詞彙實戰</button>
             <button data-tab="reports" data-i18n="navReports" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">學習報告</button>
             <button data-tab="options" data-i18n="navOptions" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">設定</button>
+            <button id="btn-open-teacher" data-i18n="navTeacher" type="button" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 border border-violet-500/35">👩‍🏫 作業／批改</button>
           </nav>
         </div>
 
@@ -690,11 +691,24 @@ body.projector-mode .word-zhuyin-sub {
       <!-- 固定高度題目區 (絕不隨內容撐開，單行雙向等比縮放) -->
       <div id="typing-display-box" class="rounded-2xl px-6 flex flex-col items-center justify-center gap-2.5 relative">
         <!-- 連擊浮動角標（僅開啟遊戲化激勵且連擊 >= 5 時顯示，不佔版面高度） -->
+        <div id="hud-hw-pill" class="hidden flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/35 text-[11px] font-bold">
+          <span id="hud-hw-title">📝 作業模式</span>
+          <button id="btn-exit-hw" type="button" data-i18n="hwExitBtn" class="ml-1 px-1.5 py-0 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-600 dark:text-rose-300 text-[10px] font-bold transition">退出</button>
+        </div>
         <div id="combo-badge" class="hidden absolute top-2.5 right-3.5 z-20 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black bg-amber-500/15 text-amber-600 border border-amber-500/35 tabular-nums pointer-events-none">
           🔥 0 Combo
         </div>
+        <!-- Lv.4 文章抄打精巧進度條（浮動於題目區最上緣，絕不撐開高度） -->
+        <div id="article-progress-wrap" class="hidden absolute top-1.5 left-4 right-4 z-10 flex items-center gap-3 text-[11px] font-bold opacity-80 pointer-events-none">
+          <span id="article-progress-label" class="shrink-0 tabular-nums">0%</span>
+          <div class="flex-1 h-1.5 rounded-full bg-slate-400/20 overflow-hidden">
+            <div id="article-progress-bar" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all" style="width:0%"></div>
+          </div>
+          <span id="article-timer-label" class="shrink-0 tabular-nums font-mono">00:00</span>
+        </div>
         <div id="prompt-lessons" class="font-mono-zh whitespace-nowrap origin-center flex items-center justify-center gap-1.5 transition-transform"></div>
         <div id="prompt-words" class="hidden whitespace-nowrap origin-center items-center justify-center gap-3 transition-transform"></div>
+        <div id="prompt-article" class="hidden whitespace-nowrap origin-center items-center justify-center gap-1 transition-transform"></div>
         <div id="finger-instruction" class="text-sm sm:text-base font-bold px-4 py-1 rounded-full shrink-0 transition-colors"></div>
       </div>
 
@@ -1248,6 +1262,268 @@ Write-Host "Done! Restart your browser completely (e.g. chrome://restart) to loa
     </div>
   </div>
 
+  <!-- ==================== 👩‍🏫 老師出題／10 秒批次批改／學生輸入作業碼 彈窗 ==================== -->
+  <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-3xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-400/20 pb-3 gap-2">
+        <div>
+          <h3 data-i18n="hwModalTitle" class="text-lg font-black">👩‍🏫 作業派發與批次批改中心</h3>
+          <p data-i18n="hwModalSub" class="text-xs opacity-65">免註冊、免後端：30 秒出題產生專屬連結，10 秒批次批改全班交卷碼並匯出 Excel。</p>
+        </div>
+        <button id="btn-close-teacher" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
+      </div>
+
+      <!-- 3 頁籤切換 -->
+      <div class="flex items-center gap-1.5 flex-wrap border-b border-slate-400/15 pb-2.5 text-xs">
+        <button type="button" data-hw-tab="create" data-i18n="hwTabCreate" class="hw-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition">📝 老師出作業</button>
+        <button type="button" data-hw-tab="grade" data-i18n="hwTabGrade" class="hw-tab-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-75 hover:opacity-100 transition">✅ 10 秒批次批改</button>
+        <button type="button" data-hw-tab="join" data-i18n="hwTabJoin" class="hw-tab-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-75 hover:opacity-100 transition">📥 學生領取作業</button>
+      </div>
+
+      <!-- Tab 1: 老師出作業 -->
+      <div id="hw-pane-create" class="flex flex-col gap-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span data-i18n="hwFieldTitle" class="font-bold">作業名稱</span>
+            <input id="hw-create-title" type="text" data-i18n-placeholder="hwTitlePh" placeholder="例如：五年級注音期中測驗" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-i18n="hwFieldTeacher" class="font-bold">老師名稱（選填）</span>
+            <input id="hw-create-teacher" type="text" data-i18n-placeholder="hwTeacherPh" placeholder="例如：王老師" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="flex flex-col gap-1">
+            <span data-i18n="hwFieldKb" class="font-bold">指定練習鍵盤</span>
+            <select id="hw-create-kb" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold cursor-pointer"></select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-i18n="hwFieldLevel" class="font-bold">作業難度</span>
+            <select id="hw-create-level" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold cursor-pointer">
+              <option value="1" data-i18n="hwLv1">Lv.1 基礎鍵位關卡</option>
+              <option value="2" data-i18n="hwLv2">Lv.2 單字／詞彙實戰</option>
+              <option value="3" data-i18n="hwLv3">Lv.3 盲打考試模式</option>
+              <option value="4" data-i18n="hwLv4" selected>Lv.4 完整文章抄打 🏆</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-i18n="hwFieldPassAcc" class="font-bold">及格準確率 (%)</span>
+            <input id="hw-create-pass-acc" type="number" min="50" max="100" value="90" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
+          </label>
+        </div>
+
+        <!-- Lv.1 / Lv.2 / Lv.3 課別與回合 -->
+        <div id="hw-create-nonarticle-row" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="flex flex-col gap-1">
+            <span data-i18n="hwFieldLesson" class="font-bold">指定課別 (Lv.1)</span>
+            <input id="hw-create-lesson" type="number" min="1" max="12" value="1" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-i18n="hwFieldRounds" class="font-bold">目標回合數</span>
+            <input id="hw-create-rounds" type="number" min="1" max="15" value="3" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-i18n="hwFieldPassSpeed" class="font-bold">最低速度門檻 (0=不限)</span>
+            <input id="hw-create-pass-speed" type="number" min="0" max="400" value="0" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
+          </label>
+        </div>
+
+        <!-- Lv.2/Lv.3 自訂生字表 -->
+        <label id="hw-create-words-wrap" class="hidden flex flex-col gap-1">
+          <span data-i18n="hwFieldWords" class="font-bold">指定生字／單字表（選填，留空則自動抽內建詞庫）</span>
+          <textarea id="hw-create-words" rows="3" data-i18n-placeholder="hwWordsPh" placeholder="apple,蘋果&#10;library,圖書館" class="rounded-xl p-3 border border-slate-400/30 bg-transparent text-sm font-mono focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+        </label>
+
+        <!-- Lv.4 完整文章輸入 -->
+        <label id="hw-create-article-wrap" class="flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <span data-i18n="hwFieldArticle" class="font-bold">貼上要學生完整抄打的文章（支援 15 國語言，中文自動轉注音鍵位）</span>
+            <button id="btn-hw-sample-article" type="button" data-i18n="hwSampleBtn" class="px-2 py-0.5 rounded-lg border border-slate-400/30 hover:border-sky-500 text-[11px] font-bold transition">✨ 填入範例文章</button>
+          </div>
+          <textarea id="hw-create-article" rows="4" data-i18n-placeholder="hwArticlePh" placeholder="請貼上文章全文（例如：今天天氣很好，我們一起去圖書館看書並練習盲打。）" class="rounded-xl p-3 border border-slate-400/30 bg-transparent text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+        </label>
+
+        <!-- 考試鎖定選項 -->
+        <div class="flex flex-wrap items-center gap-4 pt-1">
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input id="hw-lock-hands" type="checkbox" class="w-4 h-4 accent-violet-600 cursor-pointer">
+            <span data-i18n="hwLockHands">考試鎖定：隱藏浮動手形</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input id="hw-lock-strict" type="checkbox" checked class="w-4 h-4 accent-violet-600 cursor-pointer">
+            <span data-i18n="hwLockStrict">強制嚴格模式（按錯不前進）</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input id="hw-lock-gloss" type="checkbox" class="w-4 h-4 accent-violet-600 cursor-pointer">
+            <span data-i18n="hwLockGloss">關閉釋義提示</span>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-2">
+          <button id="btn-hw-generate" type="button" data-i18n="hwGenBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-sm transition">🚀 產生作業連結與作業碼</button>
+          <button id="btn-hw-preview-student" type="button" data-i18n="hwPreviewBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:border-emerald-500 font-bold transition">👀 以學生身分試打</button>
+        </div>
+
+        <!-- 產出結果區 -->
+        <div id="hw-create-output" class="hidden rounded-xl p-3.5 border border-emerald-500/35 bg-emerald-500/10 flex flex-col gap-2.5">
+          <div class="font-bold text-emerald-700 dark:text-emerald-300" data-i18n="hwGenDone">✅ 作業已產生！把連結貼到 Google Classroom / LINE 班群，學生點開即開始：</div>
+          <input id="hw-output-url" type="text" readonly class="w-full rounded-lg px-3 py-1.5 border border-slate-400/30 bg-transparent font-mono text-[11px]">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-hw-copy-url" type="button" data-i18n="hwCopyUrlBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">🔗 複製作業連結</button>
+            <button id="btn-hw-copy-code" type="button" data-i18n="hwCopyCodeBtn" class="px-3 py-1.5 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition">📋 複製離線作業碼</button>
+            <button id="btn-hw-export-json" type="button" data-i18n="hwExportJsonBtn" class="px-3 py-1.5 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition">⬇ 下載 .hw.json</button>
+            <span id="hw-copy-status" class="text-xs font-bold text-emerald-600 dark:text-emerald-300"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: 老師 10 秒批次批改 -->
+      <div id="hw-pane-grade" class="hidden flex flex-col gap-3 text-xs">
+        <p data-i18n="hwGradeDesc" class="opacity-75 leading-relaxed">
+          把 LINE 班群、Google Classroom 留言區裡學生貼的「交卷驗證碼（<code>TS1|...</code>）」整批複製貼上到下方（混雜其他聊天文字也沒關係，系統會自動抓取並驗證防篡改校驗碼）：
+        </p>
+        <textarea id="hw-grade-input" rows="4" placeholder="TS1|502-08-王小明|HW3F8A|98.5|142|108|PASS|KeyP|9C4E" class="w-full rounded-xl p-3 border border-slate-400/30 bg-transparent font-mono text-xs focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="btn-hw-parse-grades" type="button" data-i18n="hwParseBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-sm transition">⚡ 一鍵批次批改</button>
+            <button id="btn-hw-export-csv" type="button" data-i18n="hwExportCsvBtn" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm transition">📊 匯出 Excel (.csv)</button>
+          </div>
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input id="hw-grade-dedupe" type="checkbox" checked class="w-4 h-4 accent-sky-600 cursor-pointer">
+            <span data-i18n="hwDedupeBest">同學生自動取最高分</span>
+          </label>
+        </div>
+
+        <div id="hw-grade-summary" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        <div id="hw-grade-weak-bar" class="hidden rounded-xl px-3.5 py-2 border border-rose-500/30 bg-rose-500/10 text-xs font-bold"></div>
+        <div id="hw-grade-table-wrap" class="hidden overflow-x-auto rounded-xl border border-slate-400/20">
+          <table class="w-full text-xs text-left">
+            <thead class="opacity-70 border-b border-slate-400/20" style="background:var(--bg-surface-alt);">
+              <tr>
+                <th class="px-3 py-2" data-i18n="hwColStudent">學生</th>
+                <th class="px-3 py-2" data-i18n="hwColStatus">狀態</th>
+                <th class="px-3 py-2" data-i18n="hwColGrade">等級</th>
+                <th class="px-3 py-2" data-i18n="repColAcc">準確率</th>
+                <th class="px-3 py-2" data-i18n="repColSpeed">速度</th>
+                <th class="px-3 py-2" data-i18n="hwColTime">耗時</th>
+                <th class="px-3 py-2" data-i18n="hwColVerify">驗證</th>
+              </tr>
+            </thead>
+            <tbody id="hw-grade-tbody" class="divide-y divide-slate-400/15"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: 學生領取作業 -->
+      <div id="hw-pane-join" class="hidden flex flex-col gap-3 text-xs">
+        <label class="flex flex-col gap-1">
+          <span data-i18n="hwStudentNameLbl" class="font-bold">學生班級・座號・姓名（會自動記住並印在獎狀與成績單上）</span>
+          <input id="hw-student-name-input" type="text" data-i18n-placeholder="hwStudentNamePh" placeholder="例如：502-08 王小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span data-i18n="hwJoinCodeLbl" class="font-bold">貼上老師給的「作業連結」或「離線作業碼 (TSHW...)」</span>
+          <textarea id="hw-join-code-input" rows="3" placeholder="https://peterkuo.github.io/typing-studio/#hw=... 或 TSHWZ1-..." class="w-full rounded-xl p-3 border border-slate-400/30 bg-transparent font-mono text-xs focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+        </label>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-hw-start-join" type="button" data-i18n="hwStartJoinBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-sm transition">▶ 開始寫作業</button>
+          <label class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 font-bold cursor-pointer transition">
+            <span data-i18n="hwImportJsonBtn">📂 匯入 .hw.json 作業檔</span>
+            <input id="hw-import-json-file" type="file" accept=".json" class="hidden">
+          </label>
+          <span id="hw-join-msg" class="text-xs font-bold text-rose-500"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 🏆 作業完賽結算與交卷彈窗 ==================== -->
+  <div id="hw-complete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-lg w-full p-6 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div id="hw-done-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-500/15 text-emerald-600 border border-emerald-500/35 mb-1">PASS</div>
+          <h3 id="hw-done-title" class="text-xl font-black">🎉 作業完成！</h3>
+          <div id="hw-done-sub" class="text-xs opacity-65 mt-0.5"></div>
+        </div>
+        <div id="hw-done-grade" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-900 font-black text-2xl flex items-center justify-center shadow-md shrink-0">S</div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="rounded-xl p-3 border border-slate-400/20" style="background:var(--bg-surface-alt);">
+          <div data-i18n="repColAcc" class="text-[11px] opacity-65 font-bold">準確率</div>
+          <div id="hw-done-acc" class="text-2xl font-black text-emerald-600 tabular-nums">100%</div>
+        </div>
+        <div class="rounded-xl p-3 border border-slate-400/20" style="background:var(--bg-surface-alt);">
+          <div data-i18n="repColSpeed" class="text-[11px] opacity-65 font-bold">速度</div>
+          <div id="hw-done-speed" class="text-2xl font-black text-sky-600 tabular-nums">0</div>
+        </div>
+        <div class="rounded-xl p-3 border border-slate-400/20" style="background:var(--bg-surface-alt);">
+          <div data-i18n="hwColTime" class="text-[11px] opacity-65 font-bold">耗時</div>
+          <div id="hw-done-time" class="text-2xl font-black text-violet-600 tabular-nums">00:00</div>
+        </div>
+      </div>
+
+      <label class="flex flex-col gap-1 text-xs">
+        <span data-i18n="hwStudentNameLbl" class="font-bold">學生班級・座號・姓名</span>
+        <input id="hw-done-student-input" type="text" class="rounded-xl px-3 py-1.5 border border-slate-400/30 bg-transparent text-sm font-bold">
+      </label>
+
+      <div class="flex flex-col gap-1.5 text-xs">
+        <span data-i18n="hwSubCodeLbl" class="font-bold">防篡改交卷驗證碼（貼到 Google Classroom / LINE 給老師批改）</span>
+        <div class="flex items-center gap-2">
+          <input id="hw-done-code-output" type="text" readonly class="flex-1 rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent font-mono text-[11px]">
+          <button id="btn-hw-copy-submission" type="button" data-i18n="hwCopySubBtn" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shrink-0 transition">📋 複製交卷碼</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-400/20">
+        <button id="btn-hw-open-share" type="button" data-i18n="hwOpenShareBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-black text-xs sm:text-sm shadow-sm transition">🎨 製作獎狀／分享戰報圖</button>
+        <div class="flex items-center gap-2">
+          <button id="btn-hw-retry" type="button" data-i18n="hwRetryBtn" class="px-3 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">↻ 再挑戰</button>
+          <button id="btn-hw-close-done" type="button" data-i18n="bannerDismiss" class="px-3 py-2 rounded-xl border border-slate-400/30 text-xs font-bold opacity-75 hover:opacity-100 transition">知道了</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 🎨 多風格分享戰報卡工作室 (Share Card Studio) ==================== -->
+  <div id="share-card-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-4xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-400/20 pb-3">
+        <div>
+          <h3 data-i18n="shareModalTitle" class="text-lg font-black">🎨 分享戰報與獎狀工作室</h3>
+          <p data-i18n="shareModalSub" class="text-xs opacity-65">3 款精美風格 × 橫式／直式 9:16 限動版，100% 離線產生高畫質 PNG。</p>
+        </div>
+        <button id="btn-close-share" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-card-style="certificate" data-i18n="shareStyleCert" class="share-style-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition">🎓 正式學園獎狀</button>
+          <button type="button" data-card-style="gamer" data-i18n="shareStyleGamer" class="share-style-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition">🔥 遊戲段位戰報</button>
+          <button type="button" data-card-style="literary" data-i18n="shareStyleLit" class="share-style-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition">📜 文青文章打卡</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-card-ratio="landscape" data-i18n="shareRatioLand" class="share-ratio-btn px-3 py-1.5 rounded-lg font-bold bg-emerald-600 text-white transition">🖥️ 橫式 16:9</button>
+          <button type="button" data-card-ratio="story" data-i18n="shareRatioStory" class="share-ratio-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition">📱 直式 9:16</button>
+        </div>
+      </div>
+
+      <div class="rounded-xl p-3 border border-slate-400/20 flex items-center justify-center overflow-hidden" style="background:var(--bg-surface-alt);">
+        <canvas id="share-card-preview" class="max-w-full rounded-lg shadow-lg" style="max-height:52vh; width:auto; height:auto;"></canvas>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="share-card-status" class="text-xs font-bold text-emerald-600 dark:text-emerald-300"></span>
+        <div class="flex items-center gap-2">
+          <button id="btn-share-copy-img" type="button" data-i18n="shareCopyImgBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">📋 複製圖片</button>
+          <button id="btn-share-download" type="button" data-i18n="shareDownloadBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">📥 下載高畫質 PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
 /* === js/i18n.js === */
 /**
@@ -1283,6 +1559,68 @@ const I18N = {
     navWords: '詞彙實戰',
     navReports: '學習報告',
     navOptions: '設定',
+    navTeacher: '👩‍🏫 作業／批改',
+    hwExitBtn: '退出',
+    hwModalTitle: '👩‍🏫 作業派發與批次批改中心',
+    hwModalSub: '免註冊、免後端：30 秒出題產生專屬連結，10 秒批次批改全班交卷碼並匯出 Excel。',
+    hwTabCreate: '📝 老師出作業',
+    hwTabGrade: '✅ 10 秒批次批改',
+    hwTabJoin: '📥 學生領取作業',
+    hwFieldTitle: '作業名稱',
+    hwTitlePh: '例如：五年級注音期中測驗',
+    hwFieldTeacher: '老師名稱（選填）',
+    hwTeacherPh: '例如：王老師',
+    hwFieldKb: '指定練習鍵盤',
+    hwFieldLevel: '作業難度',
+    hwLv1: 'Lv.1 基礎鍵位關卡',
+    hwLv2: 'Lv.2 單字／詞彙實戰',
+    hwLv3: 'Lv.3 盲打考試模式',
+    hwLv4: 'Lv.4 完整文章抄打 🏆',
+    hwFieldPassAcc: '及格準確率 (%)',
+    hwFieldLesson: '指定課別 (Lv.1)',
+    hwFieldRounds: '目標回合數',
+    hwFieldPassSpeed: '最低速度門檻 (0=不限)',
+    hwFieldWords: '指定生字／單字表（選填，留空則自動抽內建詞庫）',
+    hwWordsPh: 'apple,蘋果\nlibrary,圖書館',
+    hwFieldArticle: '貼上要學生完整抄打的文章（支援 15 國語言，中文自動轉注音鍵位）',
+    hwSampleBtn: '✨ 填入範例文章',
+    hwArticlePh: '請貼上文章全文（例如：今天天氣很好，我們一起去圖書館看書並練習盲打。）',
+    hwLockHands: '考試鎖定：隱藏浮動手形',
+    hwLockStrict: '強制嚴格模式（按錯不前進）',
+    hwLockGloss: '關閉釋義提示',
+    hwGenBtn: '🚀 產生作業連結與作業碼',
+    hwPreviewBtn: '👀 以學生身分試打',
+    hwGenDone: '✅ 作業已產生！把連結貼到 Google Classroom / LINE 班群，學生點開即開始：',
+    hwCopyUrlBtn: '🔗 複製作業連結',
+    hwCopyCodeBtn: '📋 複製離線作業碼',
+    hwExportJsonBtn: '⬇ 下載 .hw.json',
+    hwGradeDesc: '把 LINE 班群、Google Classroom 留言區裡學生貼的「交卷驗證碼（TS1|...）」整批複製貼上到下方（混雜聊天文字也沒關係，系統會自動抓取並驗證防篡改校驗碼）：',
+    hwParseBtn: '⚡ 一鍵批次批改',
+    hwExportCsvBtn: '📊 匯出 Excel (.csv)',
+    hwDedupeBest: '同學生自動取最高分',
+    hwColStudent: '學生',
+    hwColStatus: '狀態',
+    hwColGrade: '等級',
+    hwColTime: '耗時',
+    hwColVerify: '驗證',
+    hwStudentNameLbl: '學生班級・座號・姓名（會自動記住並印在獎狀與成績單上）',
+    hwStudentNamePh: '例如：502-08 王小明',
+    hwJoinCodeLbl: '貼上老師給的「作業連結」或「離線作業碼 (TSHW...)」',
+    hwStartJoinBtn: '▶ 開始寫作業',
+    hwImportJsonBtn: '📂 匯入 .hw.json 作業檔',
+    hwSubCodeLbl: '防篡改交卷驗證碼（貼到 Google Classroom / LINE 給老師批改）',
+    hwCopySubBtn: '📋 複製交卷碼',
+    hwOpenShareBtn: '🎨 製作獎狀／分享戰報圖',
+    hwRetryBtn: '↻ 再挑戰',
+    shareModalTitle: '🎨 分享戰報與獎狀工作室',
+    shareModalSub: '3 款精美風格 × 橫式／直式 9:16 限動版，100% 離線產生高畫質 PNG。',
+    shareStyleCert: '🎓 正式學園獎狀',
+    shareStyleGamer: '🔥 遊戲段位戰報',
+    shareStyleLit: '📜 文青文章打卡',
+    shareRatioLand: '🖥️ 橫式 16:9',
+    shareRatioStory: '📱 直式 9:16',
+    shareCopyImgBtn: '📋 複製圖片',
+    shareDownloadBtn: '📥 下載高畫質 PNG',
     hoverHint: '滑鼠上移開啟設定',
     speedLabel: '速度',
     speedUnit: '鍵/分',
@@ -1579,6 +1917,68 @@ const I18N = {
     navWords: 'Words',
     navReports: 'Reports',
     navOptions: 'Options',
+    navTeacher: '👩‍🏫 Classroom',
+    hwExitBtn: 'Exit',
+    hwModalTitle: '👩‍🏫 Teacher Assignment & Batch Grader Studio',
+    hwModalSub: 'No login, no server: create a shareable link in 30s, batch-grade the whole class in 10s, and export Excel CSV.',
+    hwTabCreate: '📝 Create Assignment',
+    hwTabGrade: '✅ 10s Batch Grader',
+    hwTabJoin: '📥 Join Assignment',
+    hwFieldTitle: 'Assignment Title',
+    hwTitlePh: 'e.g., Grade 5 Touch Typing Quiz',
+    hwFieldTeacher: 'Teacher Name (Optional)',
+    hwTeacherPh: 'e.g., Ms. Chen',
+    hwFieldKb: 'Target Keyboard',
+    hwFieldLevel: 'Difficulty Level',
+    hwLv1: 'Lv.1 Key Lesson Drill',
+    hwLv2: 'Lv.2 Vocabulary Practice',
+    hwLv3: 'Lv.3 Blind Exam Mode',
+    hwLv4: 'Lv.4 Full Article Typing 🏆',
+    hwFieldPassAcc: 'Pass Accuracy (%)',
+    hwFieldLesson: 'Lesson # (Lv.1)',
+    hwFieldRounds: 'Target Rounds',
+    hwFieldPassSpeed: 'Min Speed (0 = none)',
+    hwFieldWords: 'Custom Word List (optional; leave blank for built-in deck)',
+    hwWordsPh: 'apple,fruit\nlibrary,place with books',
+    hwFieldArticle: 'Paste the full article for students to type (all 15 languages supported)',
+    hwSampleBtn: '✨ Insert Sample Article',
+    hwArticlePh: 'Paste the passage here...',
+    hwLockHands: 'Exam Lock: Hide floating hands',
+    hwLockStrict: 'Force Strict Mode (must fix errors)',
+    hwLockGloss: 'Disable word glosses',
+    hwGenBtn: '🚀 Generate Share Link & Code',
+    hwPreviewBtn: '👀 Preview as Student',
+    hwGenDone: '✅ Assignment ready! Share this link in Google Classroom or chat:',
+    hwCopyUrlBtn: '🔗 Copy Link',
+    hwCopyCodeBtn: '📋 Copy Offline Code',
+    hwExportJsonBtn: '⬇ Export .hw.json',
+    hwGradeDesc: 'Paste student submission codes (TS1|...) from Google Classroom or chat below (mixed chat text is fine — codes are auto-extracted and verified):',
+    hwParseBtn: '⚡ Batch Grade Now',
+    hwExportCsvBtn: '📊 Export Excel (.csv)',
+    hwDedupeBest: 'Keep best score per student',
+    hwColStudent: 'Student',
+    hwColStatus: 'Status',
+    hwColGrade: 'Grade',
+    hwColTime: 'Time',
+    hwColVerify: 'Verify',
+    hwStudentNameLbl: 'Student Class / Seat / Name (saved for certificates & grading)',
+    hwStudentNamePh: 'e.g., 5A-08 Alex',
+    hwJoinCodeLbl: 'Paste Teacher Assignment Link or Offline Code (TSHW...)',
+    hwStartJoinBtn: '▶ Start Assignment',
+    hwImportJsonBtn: '📂 Import .hw.json',
+    hwSubCodeLbl: 'Tamper-Evident Submission Code (paste to teacher for grading)',
+    hwCopySubBtn: '📋 Copy Code',
+    hwOpenShareBtn: '🎨 Create Certificate / Share Card',
+    hwRetryBtn: '↻ Retry',
+    shareModalTitle: '🎨 Certificate & Share Card Studio',
+    shareModalSub: '3 themes × Landscape 16:9 / Story 9:16 — 100% offline HD PNG.',
+    shareStyleCert: '🎓 Certificate',
+    shareStyleGamer: '🔥 Gamer Rank',
+    shareStyleLit: '📜 Literary Card',
+    shareRatioLand: '🖥️ Landscape 16:9',
+    shareRatioStory: '📱 Story 9:16',
+    shareCopyImgBtn: '📋 Copy Image',
+    shareDownloadBtn: '📥 Download HD PNG',
     hoverHint: 'Hover top for settings',
     speedLabel: 'Speed',
     speedUnit: 'KPM',
@@ -1875,6 +2275,23 @@ const I18N = {
     navWords: '単語練習',
     navReports: '学習レポート',
     navOptions: '設定',
+    navTeacher: '👩‍🏫 課題・採点',
+    hwExitBtn: '終了',
+    hwModalTitle: '👩‍🏫 課題作成・一括採点スタジオ',
+    hwModalSub: 'ログイン不要：30秒で課題リンク作成、10秒でクラス全員を一括採点＆Excel出力。',
+    hwTabCreate: '📝 課題を作成',
+    hwTabGrade: '✅ 10秒一括採点',
+    hwTabJoin: '📥 課題に参加',
+    hwLv1: 'Lv.1 キーレッスン', hwLv2: 'Lv.2 単語実践', hwLv3: 'Lv.3 ブラインドテスト', hwLv4: 'Lv.4 長文タイピング 🏆',
+    hwGenBtn: '🚀 課題リンクを作成', hwPreviewBtn: '👀 生徒として試打',
+    hwParseBtn: '⚡ 一括採点する', hwExportCsvBtn: '📊 CSV出力',
+    hwColStudent: '生徒', hwColStatus: '合否', hwColGrade: 'ランク', hwColTime: '時間', hwColVerify: '検証',
+    hwOpenShareBtn: '🎨 認定証・戦績カード作成', hwRetryBtn: '↻ 再挑戦',
+    shareModalTitle: '🎨 認定証・シェアカード工房',
+    shareModalSub: '3スタイル × 横16:9／縦9:16ストーリー版を完全オフラインで高画質PNG出力。',
+    shareStyleCert: '🎓 認定証', shareStyleGamer: '🔥 ランク戦績', shareStyleLit: '📜 文章カード',
+    shareRatioLand: '🖥️ 横 16:9', shareRatioStory: '📱 縦 9:16',
+    shareCopyImgBtn: '📋 画像コピー', shareDownloadBtn: '📥 PNG保存',
     hoverHint: '上にカーソルで設定を表示',
     speedLabel: '速度',
     speedUnit: '打/分',
@@ -2168,6 +2585,21 @@ const I18N = {
     navWords: '낱말 연습',
     navReports: '학습 리포트',
     navOptions: '설정',
+    navTeacher: '👩‍🏫 과제·채점',
+    hwExitBtn: '나가기',
+    hwModalTitle: '👩‍🏫 과제 출제 및 일괄 채점 스튜디오',
+    hwModalSub: '로그인 없이 30초 만에 과제 링크 생성, 10초 만에 반 전체 일괄 채점 및 CSV 내보내기.',
+    hwTabCreate: '📝 과제 출제', hwTabGrade: '✅ 10초 일괄 채점', hwTabJoin: '📥 과제 참여',
+    hwLv1: 'Lv.1 기초 자리', hwLv2: 'Lv.2 단어 연습', hwLv3: 'Lv.3 블라인드 시험', hwLv4: 'Lv.4 긴 글 타자 🏆',
+    hwGenBtn: '🚀 과제 링크 생성', hwPreviewBtn: '👀 학생 미리보기',
+    hwParseBtn: '⚡ 일괄 채점', hwExportCsvBtn: '📊 Excel(.csv) 저장',
+    hwColStudent: '학생', hwColStatus: '결과', hwColGrade: '등급', hwColTime: '시간', hwColVerify: '검증',
+    hwOpenShareBtn: '🎨 상장·공유 카드 만들기', hwRetryBtn: '↻ 다시 도전',
+    shareModalTitle: '🎨 상장·공유 카드 스튜디오',
+    shareModalSub: '3가지 테마 × 가로 16:9 / 세로 9:16 스토리용 고화질 PNG 오프라인 생성.',
+    shareStyleCert: '🎓 상장', shareStyleGamer: '🔥 랭크 카드', shareStyleLit: '📜 문장 카드',
+    shareRatioLand: '🖥️ 가로 16:9', shareRatioStory: '📱 세로 9:16',
+    shareCopyImgBtn: '📋 이미지 복사', shareDownloadBtn: '📥 PNG 다운로드',
     hoverHint: '위로 마우스를 올려 설정 열기',
     speedLabel: '타수',
     speedUnit: '타/분',
@@ -2461,6 +2893,21 @@ const I18N = {
     navWords: 'Palabras',
     navReports: 'Informes',
     navOptions: 'Ajustes',
+    navTeacher: '👩‍🏫 Clase / Tareas',
+    hwExitBtn: 'Salir',
+    hwModalTitle: '👩‍🏫 Tareas y Corrección Masiva',
+    hwModalSub: 'Sin registro ni servidor: crea enlaces en 30s, corrige toda la clase en 10s y exporta a Excel.',
+    hwTabCreate: '📝 Crear tarea', hwTabGrade: '✅ Corrección 10s', hwTabJoin: '📥 Unirse',
+    hwLv1: 'Nv.1 Lección', hwLv2: 'Nv.2 Palabras', hwLv3: 'Nv.3 Examen ciego', hwLv4: 'Nv.4 Artículo completo 🏆',
+    hwGenBtn: '🚀 Generar enlace y código', hwPreviewBtn: '👀 Probar como alumno',
+    hwParseBtn: '⚡ Corregir ahora', hwExportCsvBtn: '📊 Exportar CSV',
+    hwColStudent: 'Alumno', hwColStatus: 'Estado', hwColGrade: 'Nota', hwColTime: 'Tiempo', hwColVerify: 'Verif.',
+    hwOpenShareBtn: '🎨 Crear diploma / tarjeta', hwRetryBtn: '↻ Reintentar',
+    shareModalTitle: '🎨 Estudio de Diplomas y Tarjetas',
+    shareModalSub: '3 estilos × 16:9 / 9:16 Historia — PNG HD 100 % sin conexión.',
+    shareStyleCert: '🎓 Diploma', shareStyleGamer: '🔥 Rango Gamer', shareStyleLit: '📜 Tarjeta Literaria',
+    shareRatioLand: '🖥️ Horizontal 16:9', shareRatioStory: '📱 Vertical 9:16',
+    shareCopyImgBtn: '📋 Copiar imagen', shareDownloadBtn: '📥 Descargar PNG',
     hoverHint: 'Pasa el cursor arriba para ajustes',
     speedLabel: 'Velocidad',
     speedUnit: 'PPM',
@@ -24165,6 +24612,31 @@ const GLOBAL_I18N_EXTRA = {
       Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
     }
   }
+  const teacherLabels = {
+    'zh-CN': {
+      navTeacher: '👩‍🏫 作业／批改', hwExitBtn: '退出', hwModalTitle: '👩‍🏫 作业派发与批量批改中心',
+      hwModalSub: '免注册、免后端：30 秒出题生成专属链接，10 秒批量批改全班交卷码并导出 Excel。',
+      hwTabCreate: '📝 老师出作业', hwTabGrade: '✅ 10 秒批量批改', hwTabJoin: '📥 学生领取作业',
+      hwLv1: 'Lv.1 基础键位关卡', hwLv2: 'Lv.2 单词／词汇实战', hwLv3: 'Lv.3 盲打考试模式', hwLv4: 'Lv.4 完整文章抄打 🏆',
+      hwGenBtn: '🚀 生成作业链接与作业码', hwPreviewBtn: '👀 以学生身份试打',
+      hwParseBtn: '⚡ 一键批量批改', hwExportCsvBtn: '📊 导出 Excel (.csv)',
+      hwOpenShareBtn: '🎨 制作奖状／分享战报图', hwRetryBtn: '↻ 再挑战',
+      shareModalTitle: '🎨 分享战报与奖状工作室', shareStyleCert: '🎓 正式学园奖状', shareStyleGamer: '🔥 游戏段位战报', shareStyleLit: '📜 文青文章打卡',
+      shareRatioLand: '🖥️ 横式 16:9', shareRatioStory: '📱 竖式 9:16', shareCopyImgBtn: '📋 复制图片', shareDownloadBtn: '📥 下载高清 PNG'
+    },
+    'pt': { navTeacher: '👩‍🏫 Tarefas', hwExitBtn: 'Sair', shareStyleCert: '🎓 Certificado', shareStyleGamer: '🔥 Rank Gamer', shareStyleLit: '📜 Cartão Literário' },
+    'id': { navTeacher: '👩‍🏫 Tugas', hwExitBtn: 'Keluar', shareStyleCert: '🎓 Sertifikat', shareStyleGamer: '🔥 Peringkat', shareStyleLit: '📜 Kartu Teks' },
+    'vi': { navTeacher: '👩‍🏫 Bài tập', hwExitBtn: 'Thoát', shareStyleCert: '🎓 Chứng nhận', shareStyleGamer: '🔥 Xếp hạng', shareStyleLit: '📜 Thẻ bài viết' },
+    'de': { navTeacher: '👩‍🏫 Aufgaben', hwExitBtn: 'Beenden', shareStyleCert: '🎓 Urkunde', shareStyleGamer: '🔥 Rang-Karte', shareStyleLit: '📜 Text-Karte' },
+    'it': { navTeacher: '👩‍🏫 Compiti', hwExitBtn: 'Esci', shareStyleCert: '🎓 Attestato', shareStyleGamer: '🔥 Grado Gamer', shareStyleLit: '📜 Card Letteraria' },
+    'fr': { navTeacher: '👩‍🏫 Devoirs', hwExitBtn: 'Quitter', shareStyleCert: '🎓 Certificat', shareStyleGamer: '🔥 Carte Rang', shareStyleLit: '📜 Carte Texte' },
+    'tr': { navTeacher: '👩‍🏫 Ödevler', hwExitBtn: 'Çıkış', shareStyleCert: '🎓 Sertifika', shareStyleGamer: '🔥 Rütbe Kartı', shareStyleLit: '📜 Metin Kartı' },
+    'ru': { navTeacher: '👩‍🏫 Задания', hwExitBtn: 'Выход', shareStyleCert: '🎓 Сертификат', shareStyleGamer: '🔥 Ранг-карта', shareStyleLit: '📜 Карточка текста' },
+    'ar': { navTeacher: '👩‍🏫 الواجبات', hwExitBtn: 'خروج', shareStyleCert: '🎓 شهادة', shareStyleGamer: '🔥 بطاقة تصنيف', shareStyleLit: '📜 بطاقة نص' }
+  };
+  for (const [lang, obj] of Object.entries(teacherLabels)) {
+    if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+  }
 })();
 
 
@@ -34020,6 +34492,1070 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
 }
 
 
+/* === js/teacher.js === */
+// =============================================================================
+// Typing Studio — Teacher Assignment Studio, Lv.4 Article Engine & Batch Grader
+// 100% 離線純前端：免後端伺服器、免註冊，透過 #hw= 網址／作業碼／.hw.json 派發與批改
+// =============================================================================
+
+const TS_SUBMISSION_SALT = 'TS_EDU_V1_2026_OFFLINE';
+
+function fnv1aHex(str, len = 4) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h.toString(16).toUpperCase().padStart(8, '0').slice(0, len);
+}
+
+function bytesToBase64Url(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlToBytes(b64u) {
+  const pad = '='.repeat((4 - (b64u.length % 4)) % 4);
+  const b64 = b64u.replace(/-/g, '+').replace(/_/g, '/') + pad;
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function compressUtf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  if (typeof CompressionStream === 'function') {
+    try {
+      const cs = new CompressionStream('deflate-raw');
+      const writer = cs.writable.getWriter();
+      writer.write(bytes);
+      writer.close();
+      const buf = await new Response(cs.readable).arrayBuffer();
+      return { compressed: true, bytes: new Uint8Array(buf) };
+    } catch (_) {}
+  }
+  return { compressed: false, bytes };
+}
+
+async function decompressUtf8(bytes, compressed) {
+  if (compressed && typeof DecompressionStream === 'function') {
+    const ds = new DecompressionStream('deflate-raw');
+    const writer = ds.writable.getWriter();
+    writer.write(bytes);
+    writer.close();
+    const buf = await new Response(ds.readable).arrayBuffer();
+    return new TextDecoder().decode(buf);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+/**
+ * 產生短作業代碼與 #hw= 分享連結（優先使用 deflate-raw 壓縮，自動相容無壓縮格式）
+ */
+async function encodeHomeworkCode(hwObj) {
+  const clean = {
+    v: 1,
+    id: hwObj.id || ('HW' + fnv1aHex((hwObj.t || '') + Date.now() + Math.random(), 4)),
+    t: String(hwObj.t || 'Typing Assignment').trim().slice(0, 80),
+    by: String(hwObj.by || '').trim().slice(0, 40),
+    kb: hwObj.kb || 'zhuyin',
+    lv: Math.min(4, Math.max(1, Number(hwObj.lv) || 1)),
+    ls: Math.max(1, Number(hwObj.ls) || 1),
+    rd: Math.min(20, Math.max(1, Number(hwObj.rd) || 1)),
+    pa: Math.min(100, Math.max(50, Number(hwObj.pa) || 90)),
+    ps: Math.max(0, Number(hwObj.ps) || 0),
+    ex: Number(hwObj.ex) || 0,
+    wl: String(hwObj.wl || '').trim().slice(0, 2000),
+    tx: String(hwObj.tx || '').trim().slice(0, 1500)
+  };
+  const json = JSON.stringify(clean);
+  const { compressed, bytes } = await compressUtf8(json);
+  const prefix = compressed ? 'TSHWZ1-' : 'TSHW1-';
+  return { hw: clean, code: prefix + bytesToBase64Url(bytes) };
+}
+
+async function decodeHomeworkCode(rawInput) {
+  if (!rawInput || typeof rawInput !== 'string') return null;
+  let str = rawInput.trim();
+  // 支援直接貼整條 URL（擷取 #hw=...）
+  const hashMatch = str.match(/#hw=([A-Za-z0-9\-_]+)/);
+  if (hashMatch) str = hashMatch[1];
+
+  // 支援直接貼 JSON（.hw.json）
+  if (str.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(str);
+      if (parsed && parsed.kb && parsed.lv) return parsed;
+    } catch (_) { return null; }
+  }
+
+  let compressed = false;
+  let payload = '';
+  if (str.startsWith('TSHWZ1-')) {
+    compressed = true;
+    payload = str.slice(7);
+  } else if (str.startsWith('TSHW1-')) {
+    compressed = false;
+    payload = str.slice(6);
+  } else {
+    return null;
+  }
+
+  try {
+    const bytes = base64UrlToBytes(payload);
+    const json = await decompressUtf8(bytes, compressed);
+    const parsed = JSON.parse(json);
+    if (!parsed || !parsed.kb || !parsed.lv) return null;
+    return parsed;
+  } catch (e) {
+    console.warn('decodeHomeworkCode failed:', e);
+    return null;
+  }
+}
+
+function buildHomeworkShareUrl(code) {
+  const base = (typeof location !== 'undefined' && location.href)
+    ? location.href.split('#')[0].split('?')[0]
+    : 'https://peterkuo.github.io/typing-studio/';
+  return `${base}#hw=${code}`;
+}
+
+/**
+ * 計算等級評分 (S+ / S / A / B / C)
+ */
+function computeTypingGrade(acc, speed, passAcc = 90, passSpeed = 0) {
+  const a = Number(acc) || 0;
+  const s = Number(speed) || 0;
+  if (a >= 98 && s >= Math.max(120, passSpeed + 30)) return 'S+';
+  if (a >= 96 && s >= Math.max(85, passSpeed + 10)) return 'S';
+  if (a >= Math.max(90, passAcc)) return 'A';
+  if (a >= 80) return 'B';
+  return 'C';
+}
+
+/**
+ * 產生防篡改交卷驗證碼 (TS1|學生|作業ID|準確率|速度|秒數|PASS/RETRY|弱點鍵|4碼校驗)
+ */
+function generateSubmissionCode({ studentName, hwId, acc, speed, timeSec, passed, weakCodes = [] }) {
+  const safeStudent = String(studentName || 'Student')
+    .replace(/[|\r\n\t]/g, ' ')
+    .trim()
+    .slice(0, 32) || 'Student';
+  const safeHwId = String(hwId || 'FREE').replace(/[|\s]/g, '').slice(0, 12) || 'FREE';
+  const safeAcc = (Math.round((Number(acc) || 0) * 10) / 10).toFixed(1);
+  const safeSpeed = String(Math.max(0, Math.round(Number(speed) || 0)));
+  const safeSec = String(Math.max(1, Math.round(Number(timeSec) || 1)));
+  const safePass = passed ? 'PASS' : 'RETRY';
+  const safeWeak = (Array.isArray(weakCodes) ? weakCodes.slice(0, 3) : [])
+    .map(c => String(c).replace(/[^A-Za-z0-9]/g, ''))
+    .filter(Boolean)
+    .join(',') || '-';
+
+  const body = `TS1|${safeStudent}|${safeHwId}|${safeAcc}|${safeSpeed}|${safeSec}|${safePass}|${safeWeak}`;
+  const sig = fnv1aHex(`${body}|${TS_SUBMISSION_SALT}`, 4);
+  return `${body}|${sig}`;
+}
+
+function verifyAndParseSubmissionToken(token) {
+  const parts = String(token || '').trim().split('|');
+  if (parts.length !== 9 || parts[0] !== 'TS1') return null;
+  const [ver, student, hwId, accStr, speedStr, secStr, status, weakStr, sig] = parts;
+  const body = parts.slice(0, 8).join('|');
+  const expectedSig = fnv1aHex(`${body}|${TS_SUBMISSION_SALT}`, 4);
+  const valid = (sig === expectedSig);
+  const acc = parseFloat(accStr) || 0;
+  const speed = parseInt(speedStr, 10) || 0;
+  const timeSec = parseInt(secStr, 10) || 0;
+  const passed = status === 'PASS';
+  const weakKeys = (weakStr && weakStr !== '-') ? weakStr.split(',').filter(Boolean) : [];
+  const grade = computeTypingGrade(acc, speed, 90, 0);
+  return {
+    raw: token,
+    student,
+    hwId,
+    acc,
+    speed,
+    timeSec,
+    passed,
+    weakKeys,
+    grade,
+    valid
+  };
+}
+
+/**
+ * 批次解析老師貼上的一整段 LINE / Google Classroom 交卷文字
+ */
+function parseBatchSubmissions(rawText, dedupeBest = true) {
+  const matches = String(rawText || '').match(/TS1\|[^\s\r\n]+/g) || [];
+  const parsed = matches.map(verifyAndParseSubmissionToken).filter(Boolean);
+
+  let rows = parsed;
+  if (dedupeBest) {
+    const byStudent = new Map();
+    for (const r of parsed) {
+      const key = `${r.hwId}::${r.student.toLowerCase()}`;
+      const prev = byStudent.get(key);
+      if (!prev) {
+        byStudent.set(key, { ...r, attempts: 1 });
+      } else {
+        const attempts = prev.attempts + 1;
+        // 優先保留已驗證、達標、準確率高、速度快的紀錄
+        const scoreR = (r.valid ? 1e6 : 0) + (r.passed ? 1e5 : 0) + r.acc * 100 + r.speed;
+        const scoreP = (prev.valid ? 1e6 : 0) + (prev.passed ? 1e5 : 0) + prev.acc * 100 + prev.speed;
+        byStudent.set(key, scoreR >= scoreP ? { ...r, attempts } : { ...prev, attempts });
+      }
+    }
+    rows = [...byStudent.values()];
+  } else {
+    rows = parsed.map(r => ({ ...r, attempts: 1 }));
+  }
+
+  const validRows = rows.filter(r => r.valid);
+  const passedCount = validRows.filter(r => r.passed).length;
+  const avgAcc = validRows.length
+    ? Math.round((validRows.reduce((s, r) => s + r.acc, 0) / validRows.length) * 10) / 10
+    : 0;
+  const avgSpeed = validRows.length
+    ? Math.round(validRows.reduce((s, r) => s + r.speed, 0) / validRows.length)
+    : 0;
+
+  const weakFreq = {};
+  for (const r of validRows) {
+    for (const k of r.weakKeys) weakFreq[k] = (weakFreq[k] || 0) + 1;
+  }
+  const topWeakKeys = Object.entries(weakFreq)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([code, count]) => ({ code, count }));
+
+  return {
+    totalTokens: parsed.length,
+    rows,
+    validCount: validRows.length,
+    tamperedCount: rows.length - validRows.length,
+    passedCount,
+    passRate: validRows.length ? Math.round((passedCount / validRows.length) * 100) : 0,
+    avgAcc,
+    avgSpeed,
+    topWeakKeys
+  };
+}
+
+function formatSecondsMMSS(sec) {
+  const s = Math.max(0, Math.round(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+}
+
+function exportGradedRowsToCSV(rows, hwTitle = 'TypingStudio_Grades') {
+  const esc = (v) => {
+    const s = String(v ?? '');
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const header = ['Student', 'Assignment_ID', 'Status', 'Grade', 'Accuracy_%', 'Speed', 'Time', 'Attempts', 'Verified', 'Weak_Keys'];
+  const lines = [header.join(',')];
+  for (const r of rows) {
+    lines.push([
+      esc(r.student),
+      esc(r.hwId),
+      esc(r.passed ? 'PASS' : 'RETRY'),
+      esc(r.grade),
+      esc(r.acc.toFixed(1)),
+      esc(r.speed),
+      esc(formatSecondsMMSS(r.timeSec)),
+      esc(r.attempts || 1),
+      esc(r.valid ? 'OK' : 'TAMPERED'),
+      esc(r.weakKeys.join(' '))
+    ].join(','));
+  }
+  // 加上 UTF-8 BOM，讓 Windows Excel 直接雙擊不亂碼
+  const csvContent = '\uFEFF' + lines.join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const safeName = String(hwTitle || 'grades').replace(/[^\w\u4e00-\u9fff\-]+/g, '_').slice(0, 40);
+  a.download = `${safeName}_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+// =============================================================================
+// Lv.4 完整文章抄打拆解引擎 (支援全部 15 種鍵盤)
+// =============================================================================
+
+let _zhWordMapCache = null;
+let _zhCharMapCache = null;
+let _zhSymToCodeCache = null;
+
+function ensureZhArticleMaps() {
+  if (!_zhSymToCodeCache && typeof KEY_ROWS !== 'undefined') {
+    _zhSymToCodeCache = {};
+    for (const row of KEY_ROWS) {
+      for (const k of row) {
+        if (k.zh) _zhSymToCodeCache[k.zh] = k.code;
+      }
+    }
+    _zhSymToCodeCache[' '] = 'Space';
+  }
+  if (_zhWordMapCache && _zhCharMapCache) return;
+  _zhWordMapCache = new Map();
+  _zhCharMapCache = new Map();
+  if (typeof ZH_DECKS_RAW !== 'undefined') {
+    for (const raw of Object.values(ZH_DECKS_RAW)) {
+      const lines = String(raw || '').trim().split(/\r?\n/);
+      for (let i = 0; i < lines.length; i++) {
+        const parts = lines[i].split(',');
+        const w = (parts[0] || '').trim();
+        const zRaw = (parts[2] || '').trim();
+        if (!w || !zRaw) continue;
+        const syls = zRaw.split('|');
+        const cArr = Array.from(w);
+        if (syls.length !== cArr.length) continue;
+        if (!_zhWordMapCache.has(w)) _zhWordMapCache.set(w, syls);
+        for (let j = 0; j < cArr.length; j++) {
+          if (!_zhCharMapCache.has(cArr[j])) _zhCharMapCache.set(cArr[j], syls[j]);
+        }
+      }
+    }
+  }
+  if (typeof TW_WORD_OVERRIDES !== 'undefined') {
+    for (const [w, syls] of Object.entries(TW_WORD_OVERRIDES)) {
+      _zhWordMapCache.set(w, syls);
+    }
+  }
+}
+
+function zhuyinSylToCodes(syl) {
+  ensureZhArticleMaps();
+  const s = String(syl || '').trim();
+  if (!s) return [];
+  const out = [];
+  const syms = Array.from(s);
+  let hasTone = false;
+  for (const sym of syms) {
+    if (sym === 'ˊ' || sym === 'ˇ' || sym === 'ˋ' || sym === '˙') hasTone = true;
+    const code = _zhSymToCodeCache && _zhSymToCodeCache[sym];
+    if (code) out.push({ code, sym });
+  }
+  // 台灣大千注音一聲需按空白鍵
+  if (out.length > 0 && !hasTone) {
+    out.push({ code: 'Space', sym: '␣' });
+  }
+  return out;
+}
+
+function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
+  if (!ch || ch === '\r' || ch === '\n') return [];
+  if (ch === ' ' || ch === '\t') {
+    // 非注音文章保留空白鍵；注音文章空白略過不當一聲
+    if (layout === 'zhuyin') return [];
+    return [{ code: 'Space', sym: '␣' }];
+  }
+
+  if (layout === 'zhuyin') {
+    if (typeof wordToZhuyinItem === 'function') {
+      const item = wordToZhuyinItem(ch);
+      if (item && item.chars && item.chars[0] && item.chars[0].codes && item.chars[0].codes.length) {
+        return item.chars[0].codes.map(c => ({ code: c.code, sym: c.sym }));
+      }
+    }
+    return [];
+  }
+
+  if (layout === 'ko_2set') {
+    if (typeof hangulCharToJamos === 'function' && typeof KO_JAMO_TO_CODE !== 'undefined') {
+      const jamos = hangulCharToJamos(ch);
+      if (jamos && jamos.length) {
+        const mapped = [];
+        for (const j of jamos) {
+          const code = KO_JAMO_TO_CODE[j];
+          if (code) mapped.push({ code, sym: j });
+        }
+        if (mapped.length) return mapped;
+      }
+    }
+    return [];
+  }
+
+  if (layout === 'ja_romaji') {
+    if (/[\u3040-\u30ff]/.test(ch) && typeof kanaToRomaji === 'function') {
+      const rom = kanaToRomaji(ch, romajiStyle || 'hepburn');
+      if (rom) {
+        const mapped = [];
+        for (const rc of rom.toLowerCase()) {
+          const code = (typeof EN_CHAR_TO_CODE !== 'undefined') ? EN_CHAR_TO_CODE[rc] : null;
+          if (code) mapped.push({ code, sym: rc });
+        }
+        if (mapped.length) return mapped;
+      }
+    }
+    const low = ch.toLowerCase();
+    const code = (typeof EN_CHAR_TO_CODE !== 'undefined') ? EN_CHAR_TO_CODE[low] : null;
+    return code ? [{ code, sym: low }] : [];
+  }
+
+  if (gPack) {
+    // 優先比對 keyOverrides（德語 ö/ß、法語 AZERTY、俄語、阿拉伯語、土語 ş/ö/ç、葡語 ç 等）
+    const low = ch.toLowerCase();
+    if (gPack.keyOverrides) {
+      for (const [code, sym] of Object.entries(gPack.keyOverrides)) {
+        if (String(sym).toLowerCase() === low) {
+          return [{ code, sym: ch }];
+        }
+      }
+    }
+    // 簡中拼音文章：若是中文字則查注音／拼音表，否則直接比對英文字母
+    if (gPack.layoutId === 'zh_pinyin' && /[\u4e00-\u9fff]/.test(ch)) {
+      if (typeof BUILTIN_ZHUYIN_MAP !== 'undefined' && BUILTIN_ZHUYIN_MAP[ch]) {
+        // 以標準英數對照略過複雜轉換，若詞庫無拼音則回退
+      }
+    }
+    if (!gPack.nonLatinKeycaps) {
+      // 拉丁語系：先試原始字元，再試去除變音符號的基底字母（如 é -> e）
+      const base = low.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const code = (typeof EN_CHAR_TO_CODE !== 'undefined')
+        ? (EN_CHAR_TO_CODE[low] || EN_CHAR_TO_CODE[base])
+        : null;
+      if (code) return [{ code, sym: ch }];
+    }
+    return [];
+  }
+
+  // en_qwerty & es_qwerty
+  const low = ch.toLowerCase();
+  if (layout === 'es_qwerty' && low === 'ñ') {
+    return [{ code: 'Semicolon', sym: 'ñ' }];
+  }
+  const base = low.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const code = (typeof EN_CHAR_TO_CODE !== 'undefined')
+    ? (EN_CHAR_TO_CODE[low] || EN_CHAR_TO_CODE[base])
+    : null;
+  return code ? [{ code, sym: ch }] : [];
+}
+
+/**
+ * 將整篇文章轉成打字引擎可直接執行的 tokens 與 flatTargets
+ */
+function buildArticleTypingData(rawText, layout, romajiStyle = 'hepburn') {
+  const text = String(rawText || '').replace(/\r\n/g, '\n').trim();
+  const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
+  const chars = Array.from(text);
+  const tokens = [];
+  const targets = [];
+
+  // 注音模式先以 3~2 字詞優先查多音字（例如「音樂」「快樂」），再查單字表，提升台灣在地讀音準確度
+  if (layout === 'zhuyin') {
+    ensureZhArticleMaps();
+    let i = 0;
+    while (i < chars.length) {
+      const ch = chars[i];
+      if (/[\u4e00-\u9fff]/.test(ch)) {
+        let matchedSyls = null;
+        let matchLen = 1;
+        for (const len of [4, 3, 2]) {
+          if (i + len <= chars.length) {
+            const sub = chars.slice(i, i + len).join('');
+            if (_zhWordMapCache && _zhWordMapCache.has(sub)) {
+              matchedSyls = _zhWordMapCache.get(sub);
+              matchLen = len;
+              break;
+            }
+          }
+        }
+        if (!matchedSyls && _zhCharMapCache && _zhCharMapCache.has(ch)) {
+          matchedSyls = [_zhCharMapCache.get(ch)];
+          matchLen = 1;
+        }
+
+        if (matchedSyls && matchedSyls.length === matchLen) {
+          for (let j = 0; j < matchLen; j++) {
+            const cChar = chars[i + j];
+            const rawCodes = zhuyinSylToCodes(matchedSyls[j]);
+            const tokenIdx = tokens.length;
+            const startTarget = targets.length;
+            const codeList = rawCodes.map(c => {
+              const targetIndex = targets.length;
+              targets.push({ code: c.code, displayZh: c.sym, tokenIdx, charIdx: j, isArticle: true });
+              return { code: c.code, sym: c.sym, targetIndex };
+            });
+            tokens.push({
+              ch: cChar,
+              typable: codeList.length > 0,
+              codes: codeList,
+              startTarget,
+              endTarget: targets.length - 1
+            });
+          }
+          i += matchLen;
+          continue;
+        }
+      }
+      // 非中文字（標點、換行、數字等）保留顯示但自動略過
+      tokens.push({ ch, typable: false, codes: [], startTarget: -1, endTarget: -1 });
+      i++;
+    }
+  } else {
+    // 連續空白壓成單一空白，避免文章多餘空白卡住
+    let prevWasSpace = true;
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (ch === ' ' || ch === '\t' || ch === '\n') {
+        if (ch === '\n') {
+          tokens.push({ ch: '\n', typable: false, codes: [], startTarget: -1, endTarget: -1 });
+          prevWasSpace = true;
+          continue;
+        }
+        if (prevWasSpace) continue;
+        prevWasSpace = true;
+      } else {
+        prevWasSpace = false;
+      }
+
+      const mapped = mapArticleCharToCodes(ch, layout, gPack, romajiStyle);
+      const tokenIdx = tokens.length;
+      if (mapped.length > 0) {
+        const startTarget = targets.length;
+        const codeList = mapped.map((m, mIdx) => {
+          const targetIndex = targets.length;
+          targets.push({ code: m.code, displayZh: m.sym, tokenIdx, charIdx: mIdx, isArticle: true });
+          return { code: m.code, sym: m.sym, targetIndex };
+        });
+        tokens.push({
+          ch,
+          typable: true,
+          codes: codeList,
+          startTarget,
+          endTarget: targets.length - 1
+        });
+      } else {
+        tokens.push({ ch, typable: false, codes: [], startTarget: -1, endTarget: -1 });
+      }
+    }
+    // 移除結尾多餘的空白鍵目標
+    while (targets.length > 0 && targets[targets.length - 1].code === 'Space') {
+      const popped = targets.pop();
+      const tk = tokens[popped.tokenIdx];
+      if (tk) {
+        tk.typable = false;
+        tk.codes = [];
+        tk.startTarget = -1;
+        tk.endTarget = -1;
+      }
+    }
+  }
+
+  return { text, tokens, targets };
+}
+
+
+/* === js/share_cards.js === */
+// =============================================================================
+// Typing Studio — Multi-Style Shareable Report Card Studio (100% Offline Canvas)
+// 支援 3 款風格 (certificate / gamer / literary) × 2 種比例 (landscape 16:9 / story 9:16)
+// =============================================================================
+
+function drawRoundedRectPath(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+
+function wrapCanvasText(ctx, text, maxWidth, maxLines = 8) {
+  const clean = String(text || '').replace(/\r\n/g, '\n').trim();
+  if (!clean) return [];
+  const paragraphs = clean.split('\n');
+  const lines = [];
+  for (const para of paragraphs) {
+    if (!para.trim()) continue;
+    let cur = '';
+    for (const ch of Array.from(para)) {
+      const next = cur + ch;
+      if (ctx.measureText(next).width > maxWidth && cur.length > 0) {
+        lines.push(cur);
+        cur = ch;
+        if (lines.length >= maxLines) break;
+      } else {
+        cur = next;
+      }
+    }
+    if (cur && lines.length < maxLines) lines.push(cur);
+    if (lines.length >= maxLines) break;
+  }
+  if (lines.length === maxLines && clean.length > lines.join('').length + 2) {
+    lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+  }
+  return lines;
+}
+
+function drawMiniHeatmapCanvas(ctx, { x, y, width, keyStats, layout, dark = false }) {
+  if (typeof KEY_ROWS === 'undefined') return;
+  const rows = KEY_ROWS;
+  const gap = 6;
+  const keyW = Math.floor((width - gap * 10) / 11.4);
+  const keyH = Math.max(26, Math.round(keyW * 0.78));
+  const rowOffsets = [0, keyW * 0.35, keyW * 0.65, keyW * 1.1];
+
+  rows.forEach((row, rIdx) => {
+    const rowY = y + rIdx * (keyH + gap);
+    const offsetX = x + (rowOffsets[rIdx] || 0);
+    row.forEach((k, cIdx) => {
+      const kx = offsetX + cIdx * (keyW + gap);
+      const st = (keyStats && keyStats[k.code]) || null;
+      const total = st ? ((st.hits || 0) + (st.errs || 0)) : 0;
+      const acc = total > 0 ? Math.round(((st.hits || 0) / total) * 100) : null;
+
+      let fill, stroke, fg;
+      if (acc === null) {
+        fill = dark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.16)';
+        stroke = dark ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.38)';
+        fg = dark ? '#94a3b8' : '#64748b';
+      } else if (acc >= 95) {
+        fill = dark ? 'rgba(16,185,129,0.28)' : 'rgba(16,185,129,0.22)';
+        stroke = '#10b981';
+        fg = dark ? '#6ee7b7' : '#065f46';
+      } else if (acc >= 85) {
+        fill = dark ? 'rgba(245,158,11,0.28)' : 'rgba(245,158,11,0.22)';
+        stroke = '#f59e0b';
+        fg = dark ? '#fcd34d' : '#92400e';
+      } else {
+        fill = dark ? 'rgba(244,63,94,0.28)' : 'rgba(244,63,94,0.22)';
+        stroke = '#f43f5e';
+        fg = dark ? '#fda4af' : '#9f1239';
+      }
+
+      drawRoundedRectPath(ctx, kx, rowY, keyW, keyH, 7);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+
+      const sym = (typeof getKeyPrimarySymbol === 'function')
+        ? getKeyPrimarySymbol(k.code, layout)
+        : (k.en || '');
+      ctx.fillStyle = fg;
+      ctx.font = `700 ${Math.max(12, Math.round(keyH * 0.42))}px "Noto Sans TC","Segoe UI",sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(sym).slice(0, 2), kx + keyW / 2, rowY + keyH / 2 + 1);
+    });
+  });
+}
+
+function drawOfficialStamp(ctx, cx, cy, r, mainText, subText, color = '#b91c1c') {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-0.18);
+
+  // 外圓與內圓
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.arc(0, 0, r - 8, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // 中央橫幅
+  ctx.fillStyle = color;
+  ctx.font = `900 ${Math.round(r * 0.42)}px "Segoe UI","Noto Sans TC",sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(mainText, 0, -4);
+
+  ctx.font = `700 ${Math.round(r * 0.21)}px "Segoe UI","Noto Sans TC",sans-serif`;
+  ctx.fillText(subText, 0, r * 0.34);
+
+  ctx.font = `700 ${Math.round(r * 0.22)}px sans-serif`;
+  ctx.fillText('★ ★ ★', 0, -r * 0.48);
+
+  ctx.restore();
+}
+
+/**
+ * 渲染多風格分享戰報卡到指定 Canvas
+ * @param {HTMLCanvasElement} canvas
+ * @param {object} payload - { style: 'certificate'|'gamer'|'literary', ratio: 'landscape'|'story', studentName, hwTitle, teacherName, kbLabel, dateStr, acc, speed, timeStr, totalKeys, grade, passed, combo, rankTitle, passage, verifyCode, keyStats, layout }
+ */
+function renderShareCardToCanvas(canvas, payload) {
+  const isStory = payload.ratio === 'story';
+  const W = isStory ? 1080 : 1200;
+  const H = isStory ? 1920 : 740;
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const style = payload.style || 'certificate';
+  const fontStack = '"Noto Sans TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif';
+
+  if (style === 'gamer') {
+    renderGamerCard(ctx, W, H, isStory, payload, fontStack);
+  } else if (style === 'literary') {
+    renderLiteraryCard(ctx, W, H, isStory, payload, fontStack);
+  } else {
+    renderCertificateCard(ctx, W, H, isStory, payload, fontStack);
+  }
+}
+
+function renderCertificateCard(ctx, W, H, isStory, p, font) {
+  // 象牙證書底色
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, '#fdfbf7');
+  bgGrad.addColorStop(1, '#f5efe2');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // 雙層金色邊框
+  ctx.strokeStyle = '#c89b3c';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+  ctx.strokeStyle = '#e5c983';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(36, 36, W - 72, H - 72);
+
+  const padX = isStory ? 84 : 74;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+
+  // 標題列
+  ctx.fillStyle = '#92400e';
+  ctx.font = `800 ${isStory ? 26 : 18}px ${font}`;
+  ctx.fillText('TYPING STUDIO · CERTIFICATE OF ACHIEVEMENT', padX, isStory ? 120 : 88);
+
+  ctx.fillStyle = '#1e293b';
+  ctx.font = `900 ${isStory ? 56 : 38}px ${font}`;
+  const titleText = p.hwTitle || p.cardTitle || 'Touch Typing Certificate';
+  ctx.fillText(titleText.slice(0, isStory ? 22 : 30), padX, isStory ? 196 : 138);
+
+  ctx.fillStyle = '#475569';
+  ctx.font = `600 ${isStory ? 28 : 19}px ${font}`;
+  const subLine = `${p.studentName || 'Student'}${p.teacherName ? '  ·  ' + p.teacherName : ''}  ·  ${p.kbLabel || ''}  ·  ${p.dateStr || ''}`;
+  ctx.fillText(subLine, padX, isStory ? 248 : 174);
+
+  // 官方印章
+  const stampR = isStory ? 96 : 62;
+  const stampX = W - padX - stampR - 10;
+  const stampY = isStory ? 185 : 122;
+  const stampColor = p.passed === false ? '#b45309' : '#b91c1c';
+  const stampLabel = p.passed === false ? 'PRACTICE' : (p.grade === 'S+' || p.grade === 'S' ? 'EXCELLENT' : 'PASS');
+  drawOfficialStamp(ctx, stampX, stampY, stampR, stampLabel, `GRADE ${p.grade || 'A'}`, stampColor);
+
+  // 4 個 KPI 卡片
+  const kpis = [
+    { label: p.lblAcc || 'Accuracy', value: `${p.acc}%`, color: '#059669' },
+    { label: p.lblSpeed || 'Speed', value: `${p.speed}`, color: '#0284c7' },
+    { label: p.timeStr ? (p.lblTime || 'Time') : (p.lblKeys || 'Total Keys'), value: p.timeStr || String(p.totalKeys || 0), color: '#7c3aed' },
+    { label: p.lblGrade || 'Grade', value: p.grade || 'A', color: '#d97706' }
+  ];
+
+  const kpiY = isStory ? 330 : 206;
+  const cols = isStory ? 2 : 4;
+  const gap = isStory ? 24 : 18;
+  const boxW = Math.floor((W - padX * 2 - gap * (cols - 1)) / cols);
+  const boxH = isStory ? 175 : 108;
+
+  kpis.forEach((k, idx) => {
+    const col = idx % cols;
+    const row = Math.floor(idx / cols);
+    const bx = padX + col * (boxW + gap);
+    const by = kpiY + row * (boxH + gap);
+    drawRoundedRectPath(ctx, bx, by, boxW, boxH, 16);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(200,155,60,0.35)';
+    ctx.stroke();
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = `700 ${isStory ? 24 : 15}px ${font}`;
+    ctx.fillText(k.label, bx + 22, by + (isStory ? 46 : 32));
+
+    ctx.fillStyle = k.color;
+    ctx.font = `900 ${isStory ? 62 : 38}px ${font}`;
+    ctx.fillText(k.value, bx + 22, by + (isStory ? 132 : 84));
+  });
+
+  // 41 鍵熱圖區
+  const heatY = isStory ? 740 : 344;
+  const heatBoxH = isStory ? 540 : 284;
+  drawRoundedRectPath(ctx, padX, heatY, W - padX * 2, heatBoxH, 18);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(148,163,184,0.3)';
+  ctx.stroke();
+
+  ctx.fillStyle = '#334155';
+  ctx.font = `800 ${isStory ? 28 : 17}px ${font}`;
+  ctx.fillText(p.lblHeatmap || '41-Key Mastery Heatmap', padX + 24, heatY + (isStory ? 48 : 34));
+
+  drawMiniHeatmapCanvas(ctx, {
+    x: padX + 24,
+    y: heatY + (isStory ? 84 : 52),
+    width: W - padX * 2 - 48,
+    keyStats: p.keyStats,
+    layout: p.layout,
+    dark: false
+  });
+
+  // 若為直式且有文章摘要，加上文章框
+  if (isStory && p.passage) {
+    const pY = heatY + heatBoxH + 36;
+    drawRoundedRectPath(ctx, padX, pY, W - padX * 2, 340, 18);
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(200,155,60,0.35)';
+    ctx.stroke();
+    ctx.fillStyle = '#334155';
+    ctx.font = `600 28px ${font}`;
+    const lines = wrapCanvasText(ctx, `“${p.passage}”`, W - padX * 2 - 56, 6);
+    lines.forEach((ln, i) => ctx.fillText(ln, padX + 28, pY + 62 + i * 44));
+  }
+
+  // 底部驗證碼與網址
+  const footY = H - (isStory ? 86 : 56);
+  ctx.fillStyle = '#64748b';
+  ctx.font = `700 ${isStory ? 22 : 14}px ui-monospace,Consolas,monospace`;
+  ctx.textAlign = 'left';
+  ctx.fillText(p.verifyCode || '', padX, footY);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#92400e';
+  ctx.font = `700 ${isStory ? 22 : 14}px ${font}`;
+  ctx.fillText('peterkuo.github.io/typing-studio', W - padX, footY);
+}
+
+function renderGamerCard(ctx, W, H, isStory, p, font) {
+  // 深色電競漸層底
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#090d1a');
+  bg.addColorStop(0.55, '#131b3a');
+  bg.addColorStop(1, '#090f1d');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 環境光暈
+  const orb1 = ctx.createRadialGradient(W * 0.85, H * 0.15, 20, W * 0.85, H * 0.15, isStory ? 460 : 340);
+  orb1.addColorStop(0, 'rgba(56,189,248,0.28)');
+  orb1.addColorStop(1, 'rgba(56,189,248,0)');
+  ctx.fillStyle = orb1;
+  ctx.fillRect(0, 0, W, H);
+
+  const orb2 = ctx.createRadialGradient(W * 0.15, H * 0.85, 20, W * 0.15, H * 0.85, isStory ? 480 : 340);
+  orb2.addColorStop(0, 'rgba(245,158,11,0.22)');
+  orb2.addColorStop(1, 'rgba(245,158,11,0)');
+  ctx.fillStyle = orb2;
+  ctx.fillRect(0, 0, W, H);
+
+  // 霓虹外框
+  drawRoundedRectPath(ctx, 22, 22, W - 44, H - 44, 26);
+  ctx.strokeStyle = 'rgba(56,189,248,0.45)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  const padX = isStory ? 76 : 66;
+  ctx.textAlign = 'left';
+
+  // 左上稱號與玩家資訊
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = `800 ${isStory ? 26 : 16}px ${font}`;
+  ctx.fillText(`⚡ TYPING STUDIO // ${p.rankTitle || 'RANKED REPORT'}`, padX, isStory ? 112 : 76);
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = `900 ${isStory ? 62 : 42}px ${font}`;
+  ctx.fillText((p.studentName || 'PLAYER').slice(0, 20), padX, isStory ? 192 : 128);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = `600 ${isStory ? 28 : 18}px ${font}`;
+  ctx.fillText(`${p.hwTitle ? p.hwTitle + ' · ' : ''}${p.kbLabel || ''} · ${p.dateStr || ''}`, padX, isStory ? 242 : 162);
+
+  // 右上發光段位大徽章 (S+ / S / A / B)
+  const rankR = isStory ? 105 : 68;
+  const rankCx = W - padX - rankR;
+  const rankCy = isStory ? 180 : 118;
+  const rankGrad = ctx.createLinearGradient(rankCx - rankR, rankCy - rankR, rankCx + rankR, rankCy + rankR);
+  if (p.grade === 'S+' || p.grade === 'S') {
+    rankGrad.addColorStop(0, '#facc15');
+    rankGrad.addColorStop(1, '#f97316');
+  } else if (p.grade === 'A') {
+    rankGrad.addColorStop(0, '#38bdf8');
+    rankGrad.addColorStop(1, '#818cf8');
+  } else {
+    rankGrad.addColorStop(0, '#34d399');
+    rankGrad.addColorStop(1, '#0ea5e9');
+  }
+  ctx.beginPath();
+  ctx.arc(rankCx, rankCy, rankR, 0, Math.PI * 2);
+  ctx.fillStyle = rankGrad;
+  ctx.fill();
+
+  ctx.fillStyle = '#0f172a';
+  ctx.font = `900 ${isStory ? 86 : 56}px "Segoe UI",sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(p.grade || 'A', rankCx, rankCy + 4);
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+
+  // 數據能量條 (Accuracy & Speed)
+  const barY = isStory ? 340 : 196;
+  const drawStatBar = (bx, by, bw, label, valText, ratio, c1, c2) => {
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = `700 ${isStory ? 26 : 16}px ${font}`;
+    ctx.fillText(label, bx, by);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = `900 ${isStory ? 36 : 24}px ${font}`;
+    ctx.fillText(valText, bx + bw, by);
+    ctx.textAlign = 'left';
+
+    const trackY = by + (isStory ? 18 : 12);
+    const trackH = isStory ? 22 : 14;
+    drawRoundedRectPath(ctx, bx, trackY, bw, trackH, trackH / 2);
+    ctx.fillStyle = 'rgba(148,163,184,0.2)';
+    ctx.fill();
+
+    const fillW = Math.max(trackH, Math.round(bw * Math.min(1, Math.max(0.05, ratio))));
+    const g = ctx.createLinearGradient(bx, trackY, bx + fillW, trackY);
+    g.addColorStop(0, c1);
+    g.addColorStop(1, c2);
+    drawRoundedRectPath(ctx, bx, trackY, fillW, trackH, trackH / 2);
+    ctx.fillStyle = g;
+    ctx.fill();
+  };
+
+  if (isStory) {
+    const bw = W - padX * 2;
+    drawStatBar(padX, barY, bw, p.lblAcc || 'ACCURACY', `${p.acc}%`, (Number(p.acc) || 0) / 100, '#10b981', '#34d399');
+    drawStatBar(padX, barY + 115, bw, p.lblSpeed || 'SPEED', `${p.speed}`, Math.min(1, (Number(p.speed) || 0) / 220), '#0284c7', '#38bdf8');
+    drawStatBar(padX, barY + 230, bw, p.timeStr ? (p.lblTime || 'TIME') : (p.lblCombo || 'BEST COMBO'), p.timeStr || `🔥 ${p.combo || 0}`, 0.85, '#f59e0b', '#fbbf24');
+  } else {
+    const bw = Math.floor((W - padX * 2 - 40) / 2);
+    drawStatBar(padX, barY + 18, bw, p.lblAcc || 'ACCURACY', `${p.acc}%`, (Number(p.acc) || 0) / 100, '#10b981', '#34d399');
+    drawStatBar(padX + bw + 40, barY + 18, bw, p.lblSpeed || 'SPEED', `${p.speed}  ${p.timeStr ? '· ' + p.timeStr : '· 🔥' + (p.combo || 0)}`, Math.min(1, (Number(p.speed) || 0) / 220), '#0284c7', '#38bdf8');
+  }
+
+  // 發光深色 41 鍵熱圖
+  const heatY = isStory ? 720 : 284;
+  const heatH = isStory ? 560 : 340;
+  drawRoundedRectPath(ctx, padX, heatY, W - padX * 2, heatH, 20);
+  ctx.fillStyle = 'rgba(15,23,42,0.72)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(56,189,248,0.28)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#e2e8f0';
+  ctx.font = `800 ${isStory ? 28 : 17}px ${font}`;
+  ctx.fillText(`🗺️ ${p.lblHeatmap || '41-KEY MASTERY RADAR'}`, padX + 24, heatY + (isStory ? 48 : 34));
+
+  drawMiniHeatmapCanvas(ctx, {
+    x: padX + 24,
+    y: heatY + (isStory ? 86 : 56),
+    width: W - padX * 2 - 48,
+    keyStats: p.keyStats,
+    layout: p.layout,
+    dark: true
+  });
+
+  // 底部驗證碼與網址
+  const footY = H - (isStory ? 84 : 52);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = `700 ${isStory ? 22 : 14}px ui-monospace,Consolas,monospace`;
+  ctx.fillText(p.verifyCode || '', padX, footY);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = `700 ${isStory ? 22 : 14}px ${font}`;
+  ctx.fillText('peterkuo.github.io/typing-studio', W - padX, footY);
+}
+
+function renderLiteraryCard(ctx, W, H, isStory, p, font) {
+  // 文青溫潤紙張底
+  ctx.fillStyle = '#f6f3ec';
+  ctx.fillRect(0, 0, W, H);
+
+  // 簡約細線框
+  ctx.strokeStyle = '#d6cfc2';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(36, 36, W - 72, H - 72);
+
+  const padX = isStory ? 96 : 88;
+  ctx.textAlign = 'left';
+
+  // 頂部標籤
+  ctx.fillStyle = '#64748b';
+  ctx.font = `700 ${isStory ? 24 : 15}px ${font}`;
+  ctx.fillText(`TYPING STUDIO · ${p.kbLabel || ''}`, padX, isStory ? 128 : 92);
+
+  ctx.textAlign = 'right';
+  ctx.fillText(p.dateStr || '', W - padX, isStory ? 128 : 92);
+  ctx.textAlign = 'left';
+
+  // 巨大優雅引號
+  ctx.fillStyle = 'rgba(148,163,184,0.35)';
+  ctx.font = `900 ${isStory ? 160 : 110}px Georgia,serif`;
+  ctx.fillText('“', padX - 16, isStory ? 310 : 210);
+
+  // 文章金句或學習摘要
+  const quoteText = (p.passage && p.passage.trim())
+    ? p.passage.trim()
+    : (p.hwTitle
+      ? `${p.hwTitle} — ${p.acc}% · ${p.speed}`
+      : 'Every keystroke builds muscle memory, rhythm, and fluency across languages.');
+
+  ctx.fillStyle = '#1e293b';
+  ctx.font = `700 ${isStory ? 44 : 30}px ${font}`;
+  const lines = wrapCanvasText(ctx, quoteText, W - padX * 2, isStory ? 12 : 6);
+  const lineH = isStory ? 72 : 50;
+  const startY = isStory ? 370 : 228;
+  lines.forEach((ln, idx) => {
+    ctx.fillText(ln, padX, startY + idx * lineH);
+  });
+
+  // 分隔線
+  const divY = isStory ? 1360 : 548;
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(padX, divY);
+  ctx.lineTo(W - padX, divY);
+  ctx.stroke();
+
+  // 底部簽名與精簡成績
+  ctx.fillStyle = '#0f172a';
+  ctx.font = `800 ${isStory ? 40 : 26}px ${font}`;
+  ctx.fillText(`— ${p.studentName || 'Student'}`, padX, divY + (isStory ? 84 : 52));
+
+  ctx.fillStyle = '#475569';
+  ctx.font = `600 ${isStory ? 28 : 18}px ${font}`;
+  const statSummary = `${p.lblAcc || 'Acc'} ${p.acc}%  ·  ${p.lblSpeed || 'Speed'} ${p.speed}${p.timeStr ? '  ·  ' + p.timeStr : ''}  ·  Grade ${p.grade || 'A'}`;
+  ctx.fillText(statSummary, padX, divY + (isStory ? 142 : 90));
+
+  // 右下簡約印記
+  const footY = H - (isStory ? 96 : 62);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = `600 ${isStory ? 20 : 13}px ui-monospace,Consolas,monospace`;
+  ctx.fillText(p.verifyCode || '', padX, footY);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#64748b';
+  ctx.font = `700 ${isStory ? 22 : 14}px ${font}`;
+  ctx.fillText('peterkuo.github.io/typing-studio', W - padX, footY);
+}
+
+
 /* === js/app.js === */
 /**
  * ============================================================
@@ -35259,11 +36795,13 @@ function generateWordsDrill() {
 function fitPromptToSingleLine() {
   const box = document.getElementById('typing-display-box');
   if (!box) return;
-  const targetEl = state.tab === 'lessons'
-    ? document.getElementById('prompt-lessons')
-    : state.tab === 'words'
-      ? document.getElementById('prompt-words')
-      : null;
+  const targetEl = state.articleData
+    ? document.getElementById('prompt-article')
+    : state.tab === 'lessons'
+      ? document.getElementById('prompt-lessons')
+      : state.tab === 'words'
+        ? document.getElementById('prompt-words')
+        : null;
   if (!targetEl) return;
 
   targetEl.style.transform = '';
@@ -35288,6 +36826,84 @@ function fitPromptToSingleLine() {
 function renderPrompt() {
   const lessonsEl = document.getElementById('prompt-lessons');
   const wordsEl = document.getElementById('prompt-words');
+  const articleEl = document.getElementById('prompt-article');
+  const articleProgWrap = document.getElementById('article-progress-wrap');
+
+  // Lv.4 完整文章抄打模式（固定高度單行滑動視窗，絕不撐開鍵盤）
+  if (state.articleData && articleEl) {
+    lessonsEl.classList.add('hidden');
+    wordsEl.classList.add('hidden');
+    wordsEl.classList.remove('flex');
+    articleEl.classList.remove('hidden');
+    articleEl.classList.add('flex');
+    if (articleProgWrap) articleProgWrap.classList.remove('hidden');
+
+    const { tokens } = state.articleData;
+    const totalTargets = state.flatTargets.length || 1;
+    const curTarget = state.flatTargets[state.cursor] || state.flatTargets[totalTargets - 1];
+    const curTokIdx = curTarget ? curTarget.tokenIdx : tokens.length - 1;
+    const curLayout = getActiveLayout();
+    const isPhoneticArticle = (curLayout === 'zhuyin' || curLayout === 'ko_2set' || curLayout === 'ja_romaji');
+
+    const winBefore = isPhoneticArticle ? 3 : 8;
+    const winAfter = isPhoneticArticle ? 10 : 22;
+    const startIdx = Math.max(0, curTokIdx - winBefore);
+    const endIdx = Math.min(tokens.length, curTokIdx + winAfter + 1);
+
+    const htmlParts = [];
+    for (let i = startIdx; i < endIdx; i++) {
+      const tk = tokens[i];
+      if (tk.ch === '\n') {
+        htmlParts.push('<span class="inline-block px-1 text-base opacity-35 font-mono">↵</span>');
+        continue;
+      }
+      if (!tk.typable) {
+        const passed = i < curTokIdx;
+        htmlParts.push(`<span class="inline-block px-0.5 text-2xl sm:text-3xl font-bold ${passed ? 'opacity-25' : 'opacity-65'}">${escapeHtml(tk.ch)}</span>`);
+        continue;
+      }
+      const isCurrent = i === curTokIdx;
+      const allDone = tk.endTarget < state.cursor;
+      if (isPhoneticArticle) {
+        const subHtml = tk.codes.map(c => {
+          let sc = 'inline-block px-0.5 rounded ';
+          if (c.targetIndex < state.cursor) sc += 'text-emerald-500 opacity-75';
+          else if (c.targetIndex === state.cursor) sc += 'bg-[#facc15] text-[#0f172a] font-bold';
+          else sc += 'opacity-60';
+          return `<span id="pt-${c.targetIndex}" class="${sc}">${escapeHtml(c.sym)}</span>`;
+        }).join('');
+        htmlParts.push(`
+          <div class="inline-flex flex-col items-center px-1.5 py-0.5 rounded-lg ${isCurrent ? 'ring-1 ring-amber-400/75 bg-amber-500/10' : ''}">
+            <div class="word-char-main text-2xl sm:text-3xl font-bold leading-tight ${allDone ? 'opacity-30' : isCurrent ? 'text-amber-500' : ''}">${escapeHtml(tk.ch)}</div>
+            <div class="word-zhuyin-sub text-xs sm:text-sm font-mono-zh mt-0.5 flex items-center gap-0.5">${subHtml}</div>
+          </div>
+        `);
+      } else {
+        const c = tk.codes[0];
+        const disp = tk.ch === ' ' ? '&nbsp;' : escapeHtml(tk.ch);
+        let cls = 'inline-block px-0.5 rounded font-mono-zh text-2xl sm:text-3xl font-bold ';
+        if (allDone) cls += 'opacity-30';
+        else if (c && c.targetIndex === state.cursor) cls += 'bg-[#facc15] text-[#0f172a] shadow-sm';
+        htmlParts.push(`<span id="pt-${c ? c.targetIndex : ''}" class="${cls}">${disp}</span>`);
+      }
+    }
+    articleEl.innerHTML = htmlParts.join('');
+
+    const pct = Math.min(100, Math.round((state.cursor / totalTargets) * 100));
+    const barEl = document.getElementById('article-progress-bar');
+    const lblEl = document.getElementById('article-progress-label');
+    if (barEl) barEl.style.width = `${pct}%`;
+    if (lblEl) lblEl.textContent = `${pct}% (${state.cursor}/${totalTargets})`;
+
+    requestAnimationFrame(fitPromptToSingleLine);
+    return;
+  }
+
+  if (articleEl) {
+    articleEl.classList.add('hidden');
+    articleEl.classList.remove('flex');
+  }
+  if (articleProgWrap) articleProgWrap.classList.add('hidden');
 
   if (state.tab === 'lessons') {
     lessonsEl.classList.remove('hidden');
@@ -36286,11 +37902,12 @@ function handleKeyDown(e) {
   if (state.tab !== 'lessons' && state.tab !== 'words') return;
   if (e.ctrlKey || e.altKey || e.metaKey) return;
 
-  // 若匯入或帳號彈窗開啟，或在輸入文字框內，放行正常打字
-  const importModal = document.getElementById('import-modal');
-  const accountModal = document.getElementById('account-modal');
-  if ((importModal && !importModal.classList.contains('hidden'))
-      || (accountModal && !accountModal.classList.contains('hidden'))) return;
+  // 若匯入、帳號、作業或分享彈窗開啟，或在輸入文字框內，放行正常打字
+  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-complete-modal', 'share-card-modal'];
+  for (const mid of modalIds) {
+    const mEl = document.getElementById(mid);
+    if (mEl && !mEl.classList.contains('hidden')) return;
+  }
 
   const activeEl = document.activeElement;
   const activeTag = activeEl ? activeEl.tagName : '';
@@ -36316,7 +37933,20 @@ function handleKeyDown(e) {
   const target = state.flatTargets[state.cursor];
   if (!target) return;
 
-  if (!state.startTime) state.startTime = Date.now();
+  if (!state.startTime) {
+    state.startTime = Date.now();
+    if (state.activeHomework && !state.hwAgg.startTime) {
+      state.hwAgg.startTime = state.startTime;
+    }
+    if (state.articleData && !state.articleTimerId) {
+      state.articleTimerId = setInterval(() => {
+        const el = document.getElementById('article-timer-label');
+        if (el && state.startTime && typeof formatSecondsMMSS === 'function') {
+          el.textContent = formatSecondsMMSS((Date.now() - state.startTime) / 1000);
+        }
+      }, 500);
+    }
+  }
 
   const pressedEl = document.getElementById(`key-${e.code}`);
 
@@ -36366,6 +37996,9 @@ function handleKeyDown(e) {
     playTone(false);
     state.errorCount++;
     state.combo = 0;
+    if (state.activeHomework) {
+      state.hwAgg.weakCounts[target.code] = (state.hwAgg.weakCounts[target.code] || 0) + 1;
+    }
     saved.weakKeys[target.code] = (saved.weakKeys[target.code] || 0) + 1;
     if (!saved.keyStats) saved.keyStats = {};
     if (!saved.keyStats[target.code]) saved.keyStats[target.code] = { hits: 0, errs: 0 };
@@ -36429,6 +38062,55 @@ function onDrillComplete() {
   const prevLv = getGamifyLevelInfo(gData.xp).level;
   gData.xp += Math.round(accuracy / 10);
   let starsEarned = 0;
+
+  // 作業模式結算攔截：累積多回合或完成 Lv.4 完整文章後彈出交卷與出圖視窗
+  if (state.activeHomework) {
+    state.hwAgg.keys += state.typedCount;
+    state.hwAgg.errors += state.errorCount;
+    state.hwRoundDone = (state.hwRoundDone || 0) + 1;
+
+    const hw = state.activeHomework;
+    const isFinished = !!state.articleData || state.hwRoundDone >= (hw.rd || 1);
+    if (isFinished) {
+      if (state.articleTimerId) {
+        clearInterval(state.articleTimerId);
+        state.articleTimerId = null;
+      }
+      const elapsedSec = Math.max(1, Math.round((Date.now() - (state.hwAgg.startTime || state.startTime || Date.now())) / 1000));
+      const totalAll = state.hwAgg.keys + state.hwAgg.errors;
+      const finalAcc = totalAll > 0 ? Math.round((state.hwAgg.keys / totalAll) * 1000) / 10 : 100;
+      const finalSpeed = Math.round(state.hwAgg.keys / Math.max(elapsedSec / 60, 0.01));
+      const passed = finalAcc >= (hw.pa || 90) && finalSpeed >= (hw.ps || 0);
+      const grade = typeof computeTypingGrade === 'function'
+        ? computeTypingGrade(finalAcc, finalSpeed, hw.pa || 90, hw.ps || 0)
+        : (finalAcc >= 95 ? 'S' : 'A');
+      const weakCodes = Object.entries(state.hwAgg.weakCounts || {})
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([c]) => c);
+
+      persistData();
+      if (passed) fireConfetti();
+      showHomeworkCompleteModal({
+        hw,
+        acc: finalAcc,
+        speed: finalSpeed,
+        timeSec: elapsedSec,
+        totalKeys: state.hwAgg.keys,
+        passed,
+        grade,
+        weakCodes,
+        passage: state.articleData ? state.articleData.text : ''
+      });
+      return;
+    } else {
+      updateHomeworkHudPill();
+      persistData();
+      if (state.tab === 'words') generateWordsDrill();
+      else generateLessonDrill();
+      return;
+    }
+  }
 
   if (state.tab === 'lessons') {
     if (state.currentDrill >= 5) {
@@ -37887,7 +39569,7 @@ function init() {
 
   // 弱點特訓與成績單圖片匯出
   document.getElementById('btn-export-report-card')?.addEventListener('click', (e) => {
-    exportReportCardPNG();
+    openShareCardStudio(null);
     e.target.blur();
   });
 
@@ -38156,13 +39838,632 @@ function init() {
   applyTheme();
   applyUiLanguage();
   generateLessonDrill();
+  initTeacherAndShareStudio();
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     updateUI();
-    if (saved.totalKeystrokes === 0 && !state.options.onboardingDone) {
+    const hasHwHash = typeof window !== 'undefined' && /#hw=/.test(window.location.hash || '');
+    if (hasHwHash) {
+      checkHomeworkUrlHash();
+    } else if (saved.totalKeystrokes === 0 && !state.options.onboardingDone) {
       openOnboarding();
     }
   });
+}
+
+// =============================================================================
+// 👩‍🏫 老師出作業 / 批次批改 / Lv.4 文章抄打 / 🎨 多風格分享戰報工作室 控制器
+// =============================================================================
+
+const HW_SAMPLE_ARTICLES = {
+  zhuyin: '今天天氣很好，我們一起到圖書館閱讀並練習盲打。只要每天堅持十分鐘，手指就會記住每個鍵位的位置，打字又快又準。',
+  en_qwerty: 'Good typing is not about rushing. Keep your fingers relaxed on the home row, look at the screen, and let steady accuracy build real speed.',
+  ja_romaji: 'きょうはとてもいいてんきです。まいにちすこしずつれんしゅうすれば、ゆびがしぜんにきーをおぼえます。',
+  ko_2set: '오늘 날씨가 정말 좋습니다. 매일 조금씩 연습하면 손가락이 자연스럽게 자판을 기억합니다.',
+  es_qwerty: 'Hoy hace un buen día para practicar mecanografía. Mantén los dedos en la fila guía y escribe con calma y precisión.',
+  pt_br: 'Hoje é um ótimo dia para praticar digitação. Mantenha os dedos na fileira guia e busque precisão antes da velocidade.',
+  zh_pinyin: 'jin tian tian qi hen hao wo men yi qi lian xi da zi mei tian shi fen zhong jiu neng kuai su jin bu',
+  id_qwerty: 'Hari ini cuaca sangat cerah. Mari berlatih mengetik sepuluh jari dengan tenang dan akurat setiap hari.',
+  vi_telex: 'Hôm nay thời tiết rất đẹp. Hãy luyện gõ mười ngón mỗi ngày để tăng tốc độ và độ chính xác.',
+  de_qwertz: 'Heute ist ein guter Tag zum Üben. Lege deine Finger auf die Grundreihe und achte zuerst auf Genauigkeit.',
+  it_qwerty: 'Oggi è una bella giornata per esercitarsi. Tieni le dita sulla fila guida e scrivi con calma e precisione.',
+  fr_azerty: 'Aujourd’hui est une belle journée pour pratiquer la dactylographie. Garde les doigts sur la rangée guide avec précision.',
+  tr_q: 'Bugün on parmak yazma çalışmak için harika bir gün. Önce doğruluğa odaklan, hız kendiliğinden gelir.',
+  ru_jcuken: 'Сегодня отличный день для тренировки слепой печати. Держите пальцы на основной строке и печатайте точно.',
+  ar_101: 'اليوم يوم جميل للتدرب على الطباعة باللمس. حافظ على أصابعك في صف الارتكاز وركز على الدقة أولا.'
+};
+
+let _hwSavedOptionsBackup = null;
+let _lastGeneratedHw = null;
+let _lastGradedResult = null;
+let _lastHwSummary = null;
+let _shareCardState = { style: 'certificate', ratio: 'landscape', context: null };
+
+function updateHomeworkHudPill() {
+  const pill = document.getElementById('hud-hw-pill');
+  const titleEl = document.getElementById('hud-hw-title');
+  if (!pill || !titleEl) return;
+  if (!state.activeHomework) {
+    pill.classList.add('hidden');
+    return;
+  }
+  const hw = state.activeHomework;
+  pill.classList.remove('hidden');
+  if (state.articleData) {
+    titleEl.textContent = `📝 ${hw.t} (Lv.4)`;
+  } else {
+    const curRd = Math.min((state.hwRoundDone || 0) + 1, hw.rd || 1);
+    titleEl.textContent = `📝 ${hw.t} (${curRd}/${hw.rd || 1})`;
+  }
+}
+
+function exitHomeworkAssignment() {
+  if (state.articleTimerId) {
+    clearInterval(state.articleTimerId);
+    state.articleTimerId = null;
+  }
+  state.activeHomework = null;
+  state.articleData = null;
+  state.hwRoundDone = 0;
+  state.hwAgg = { keys: 0, errors: 0, startTime: null, weakCounts: {} };
+  if (_hwSavedOptionsBackup) {
+    state.options.showHands = _hwSavedOptionsBackup.showHands;
+    state.options.strictMode = _hwSavedOptionsBackup.strictMode;
+    state.options.glossLang = _hwSavedOptionsBackup.glossLang;
+    _hwSavedOptionsBackup = null;
+    syncOptionsUI();
+  }
+  updateHomeworkHudPill();
+  if (state.tab === 'words') generateWordsDrill();
+  else generateLessonDrill();
+  renderPrompt();
+  updateUI();
+}
+
+function startHomeworkAssignment(hw) {
+  if (!hw || !hw.kb) return;
+  if (state.articleTimerId) {
+    clearInterval(state.articleTimerId);
+    state.articleTimerId = null;
+  }
+  // 備份使用者原本設定，退出作業時自動復原
+  if (!_hwSavedOptionsBackup) {
+    _hwSavedOptionsBackup = {
+      showHands: state.options.showHands,
+      strictMode: state.options.strictMode,
+      glossLang: state.options.glossLang
+    };
+  }
+
+  // 切換至作業指定鍵盤
+  if (LESSONS_BY_LAYOUT[hw.kb] && getActiveLayout() !== hw.kb) {
+    state.options.keyboardLayout = hw.kb;
+    buildKeyboardDOM();
+    applyUiLanguage();
+  }
+
+  // 套用考試鎖定選項 (bitmask: 1=hideHands, 4=strict, 8=glossOff)
+  const ex = Number(hw.ex) || 0;
+  if (ex & 1) state.options.showHands = false;
+  if (ex & 4) state.options.strictMode = true;
+  if (ex & 8) state.options.glossLang = 'off';
+  syncOptionsUI();
+
+  state.activeHomework = hw;
+  state.hwRoundDone = 0;
+  state.hwAgg = { keys: 0, errors: 0, startTime: null, weakCounts: {} };
+  state.articleData = null;
+
+  const timerEl = document.getElementById('article-timer-label');
+  if (timerEl) timerEl.textContent = '00:00';
+
+  if (Number(hw.lv) === 4 && hw.tx) {
+    const art = buildArticleTypingData(hw.tx, hw.kb, state.options.jaRomajiStyle || 'hepburn');
+    if (!art.targets || art.targets.length === 0) {
+      showBanner('⚠️ 文章中找不到可對應目前鍵盤的字元，請確認練習鍵盤與文章語言一致。');
+      exitHomeworkAssignment();
+      return;
+    }
+    state.articleData = art;
+    state.tab = 'words';
+    switchTab('words');
+    state.flatTargets = art.targets;
+    resetRoundStats();
+    renderPrompt();
+    updateHomeworkHudPill();
+    updateUI();
+  } else if (Number(hw.lv) === 1) {
+    state.tab = 'lessons';
+    state.weakDrillMode = false;
+    state.currentLesson = Math.min(getLessonsForLayout(hw.kb).length, Math.max(1, Number(hw.ls) || 1));
+    switchTab('lessons');
+    generateLessonDrill();
+    updateHomeworkHudPill();
+    updateUI();
+  } else {
+    // Lv.2 單字詞表 / Lv.3 盲打測驗
+    state.tab = 'words';
+    if (hw.wl && hw.wl.trim()) {
+      const impEl = document.getElementById('custom-import-text');
+      if (impEl) {
+        impEl.value = hw.wl.trim();
+        applyCustomImport('replace');
+      }
+    }
+    switchTab('words');
+    generateWordsDrill();
+    updateHomeworkHudPill();
+    updateUI();
+  }
+
+  document.getElementById('teacher-modal')?.classList.add('hidden');
+  document.getElementById('hw-complete-modal')?.classList.add('hidden');
+  setDrawerOpen(false);
+}
+
+function getSavedStudentLabel() {
+  try {
+    const v = localStorage.getItem('typing_studio_student_label');
+    if (v && v.trim()) return v.trim();
+  } catch (_) {}
+  const prof = profilesStore.profiles.find(p => p.id === profilesStore.activeId);
+  return prof ? getDisplayProfileName(prof) : 'Student';
+}
+
+function saveStudentLabel(val) {
+  try {
+    if (val && val.trim()) localStorage.setItem('typing_studio_student_label', val.trim().slice(0, 32));
+  } catch (_) {}
+}
+
+function showHomeworkCompleteModal(summary) {
+  _lastHwSummary = summary;
+  const modal = document.getElementById('hw-complete-modal');
+  if (!modal) return;
+
+  const badge = document.getElementById('hw-done-badge');
+  if (badge) {
+    badge.textContent = summary.passed ? '✅ PASS' : '↻ RETRY';
+    badge.className = summary.passed
+      ? 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-500/15 text-emerald-600 border border-emerald-500/35 mb-1'
+      : 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-500/15 text-amber-600 border border-amber-500/35 mb-1';
+  }
+  document.getElementById('hw-done-title').textContent = `🎉 ${summary.hw.t}`;
+  document.getElementById('hw-done-sub').textContent =
+    `${summary.hw.by ? summary.hw.by + ' · ' : ''}Pass ≥ ${summary.hw.pa || 90}%${summary.hw.ps ? ' · ≥ ' + summary.hw.ps : ''}`;
+  document.getElementById('hw-done-grade').textContent = summary.grade;
+  document.getElementById('hw-done-acc').textContent = `${summary.acc}%`;
+  document.getElementById('hw-done-speed').textContent = String(summary.speed);
+  document.getElementById('hw-done-time').textContent = formatSecondsMMSS(summary.timeSec);
+
+  const stuInp = document.getElementById('hw-done-student-input');
+  const codeOut = document.getElementById('hw-done-code-output');
+  const refreshSubCode = () => {
+    const stu = (stuInp && stuInp.value.trim()) || getSavedStudentLabel();
+    saveStudentLabel(stu);
+    const code = generateSubmissionCode({
+      studentName: stu,
+      hwId: summary.hw.id,
+      acc: summary.acc,
+      speed: summary.speed,
+      timeSec: summary.timeSec,
+      passed: summary.passed,
+      weakCodes: summary.weakCodes
+    });
+    summary.submissionCode = code;
+    summary.studentName = stu;
+    if (codeOut) codeOut.value = code;
+  };
+  if (stuInp) {
+    stuInp.value = getSavedStudentLabel();
+    stuInp.oninput = refreshSubCode;
+  }
+  refreshSubCode();
+  modal.classList.remove('hidden');
+}
+
+function buildShareCardPayload(hwSummary) {
+  const layout = getActiveLayout();
+  const kbMeta = (typeof KEYBOARD_LAYOUTS !== 'undefined' && KEYBOARD_LAYOUTS.find(k => k.id === layout)) || { flag: '', nativeLabel: layout };
+  const dateStr = new Date().toLocaleDateString(state.options.uiLang || 'zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+  const gData = getGamifyData();
+  const lvInfo = getGamifyLevelInfo(gData.xp || 0);
+
+  if (hwSummary) {
+    return {
+      style: _shareCardState.style,
+      ratio: _shareCardState.ratio,
+      studentName: hwSummary.studentName || getSavedStudentLabel(),
+      hwTitle: hwSummary.hw.t,
+      teacherName: hwSummary.hw.by || '',
+      cardTitle: t('repCardTitle'),
+      kbLabel: `${kbMeta.flag} ${kbMeta.nativeLabel}`,
+      dateStr,
+      acc: hwSummary.acc,
+      speed: hwSummary.speed,
+      timeStr: formatSecondsMMSS(hwSummary.timeSec),
+      totalKeys: hwSummary.totalKeys,
+      grade: hwSummary.grade,
+      passed: hwSummary.passed,
+      combo: gData.bestCombo || 0,
+      rankTitle: lvInfo.title,
+      passage: hwSummary.passage || '',
+      verifyCode: hwSummary.submissionCode || '',
+      keyStats: saved.keyStats || {},
+      layout,
+      lblAcc: t('repColAcc'),
+      lblSpeed: t('repColSpeed'),
+      lblTime: t('hwColTime'),
+      lblKeys: t('repTotalKeys'),
+      lblGrade: t('hwColGrade'),
+      lblCombo: t('gamifyBestCombo'),
+      lblHeatmap: t('repHeatTitle')
+    };
+  }
+
+  const avgSpeed = saved.history.length
+    ? Math.round(saved.history.reduce((s, h) => s + h.speed, 0) / saved.history.length) : 0;
+  const avgAcc = saved.history.length
+    ? Math.round(saved.history.reduce((s, h) => s + h.accuracy, 0) / saved.history.length) : 100;
+  const grade = typeof computeTypingGrade === 'function' ? computeTypingGrade(avgAcc, avgSpeed, 90, 0) : 'A';
+  const stu = getSavedStudentLabel();
+  const verifyCode = typeof generateSubmissionCode === 'function'
+    ? generateSubmissionCode({ studentName: stu, hwId: 'REPORT', acc: avgAcc, speed: avgSpeed, timeSec: Math.max(1, saved.history.length * 30), passed: avgAcc >= 90 })
+    : '';
+
+  return {
+    style: _shareCardState.style,
+    ratio: _shareCardState.ratio,
+    studentName: stu,
+    hwTitle: '',
+    teacherName: '',
+    cardTitle: t('repCardTitle'),
+    kbLabel: `${kbMeta.flag} ${kbMeta.nativeLabel}`,
+    dateStr,
+    acc: avgAcc,
+    speed: avgSpeed,
+    timeStr: '',
+    totalKeys: saved.totalKeystrokes || 0,
+    grade,
+    passed: avgAcc >= 90,
+    combo: gData.bestCombo || 0,
+    rankTitle: lvInfo.title,
+    passage: '',
+    verifyCode,
+    keyStats: saved.keyStats || {},
+    layout,
+    lblAcc: t('repColAcc'),
+    lblSpeed: t('repColSpeed'),
+    lblTime: t('hwColTime'),
+    lblKeys: t('repTotalKeys'),
+    lblGrade: t('hwColGrade'),
+    lblCombo: t('gamifyBestCombo'),
+    lblHeatmap: t('repHeatTitle')
+  };
+}
+
+function redrawShareCardPreview() {
+  const canvas = document.getElementById('share-card-preview');
+  if (!canvas || typeof renderShareCardToCanvas !== 'function') return;
+  const payload = buildShareCardPayload(_shareCardState.context);
+  renderShareCardToCanvas(canvas, payload);
+}
+
+function openShareCardStudio(hwSummaryOrNull) {
+  _shareCardState.context = hwSummaryOrNull || null;
+  if (hwSummaryOrNull && hwSummaryOrNull.passage) {
+    _shareCardState.style = 'literary';
+  }
+  const modal = document.getElementById('share-card-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  document.getElementById('share-card-status').textContent = '';
+
+  document.querySelectorAll('.share-style-btn').forEach(btn => {
+    const active = btn.dataset.cardStyle === _shareCardState.style;
+    btn.className = active
+      ? 'share-style-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition'
+      : 'share-style-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition';
+  });
+  document.querySelectorAll('.share-ratio-btn').forEach(btn => {
+    const active = btn.dataset.cardRatio === _shareCardState.ratio;
+    btn.className = active
+      ? 'share-ratio-btn px-3 py-1.5 rounded-lg font-bold bg-emerald-600 text-white transition'
+      : 'share-ratio-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition';
+  });
+  redrawShareCardPreview();
+}
+
+async function checkHomeworkUrlHash() {
+  const hash = window.location.hash || '';
+  if (!/#hw=/.test(hash) || typeof decodeHomeworkCode !== 'function') return;
+  const hw = await decodeHomeworkCode(hash);
+  if (hw) {
+    startHomeworkAssignment(hw);
+  }
+}
+
+function initTeacherAndShareStudio() {
+  const modal = document.getElementById('teacher-modal');
+  const kbSel = document.getElementById('hw-create-kb');
+  const lvSel = document.getElementById('hw-create-level');
+
+  const syncCreateFormVisibility = () => {
+    const lv = Number(lvSel ? lvSel.value : 4);
+    document.getElementById('hw-create-article-wrap')?.classList.toggle('hidden', lv !== 4);
+    document.getElementById('hw-create-nonarticle-row')?.classList.toggle('hidden', lv === 4);
+    document.getElementById('hw-create-words-wrap')?.classList.toggle('hidden', lv !== 2 && lv !== 3);
+    if (lv === 3) {
+      const lh = document.getElementById('hw-lock-hands');
+      const ls = document.getElementById('hw-lock-strict');
+      if (lh) lh.checked = true;
+      if (ls) ls.checked = true;
+    }
+  };
+
+  const populateHwKbSelect = () => {
+    if (!kbSel || typeof KEYBOARD_LAYOUTS === 'undefined') return;
+    kbSel.innerHTML = KEYBOARD_LAYOUTS.map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
+    kbSel.value = getActiveLayout();
+  };
+
+  const switchHwTab = (tabName) => {
+    ['create', 'grade', 'join'].forEach(name => {
+      document.getElementById(`hw-pane-${name}`)?.classList.toggle('hidden', name !== tabName);
+    });
+    document.querySelectorAll('.hw-tab-btn').forEach(btn => {
+      const active = btn.dataset.hwTab === tabName;
+      btn.className = active
+        ? 'hw-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition'
+        : 'hw-tab-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-75 hover:opacity-100 transition';
+    });
+  };
+
+  document.getElementById('btn-open-teacher')?.addEventListener('click', (e) => {
+    populateHwKbSelect();
+    syncCreateFormVisibility();
+    const stuInp = document.getElementById('hw-student-name-input');
+    if (stuInp) stuInp.value = getSavedStudentLabel();
+    modal?.classList.remove('hidden');
+    e.target.blur();
+  });
+  document.getElementById('btn-close-teacher')?.addEventListener('click', () => modal?.classList.add('hidden'));
+  document.getElementById('btn-exit-hw')?.addEventListener('click', (e) => {
+    exitHomeworkAssignment();
+    e.target.blur();
+  });
+
+  document.querySelectorAll('.hw-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchHwTab(btn.dataset.hwTab));
+  });
+  lvSel?.addEventListener('change', syncCreateFormVisibility);
+
+  document.getElementById('btn-hw-sample-article')?.addEventListener('click', () => {
+    const kb = kbSel ? kbSel.value : getActiveLayout();
+    const artEl = document.getElementById('hw-create-article');
+    if (artEl) artEl.value = HW_SAMPLE_ARTICLES[kb] || HW_SAMPLE_ARTICLES.en_qwerty;
+  });
+
+  const collectCreateForm = () => {
+    const ex = (document.getElementById('hw-lock-hands')?.checked ? 1 : 0)
+      | (document.getElementById('hw-lock-strict')?.checked ? 4 : 0)
+      | (document.getElementById('hw-lock-gloss')?.checked ? 8 : 0);
+    return {
+      t: document.getElementById('hw-create-title')?.value.trim() || 'Typing Assignment',
+      by: document.getElementById('hw-create-teacher')?.value.trim() || '',
+      kb: kbSel ? kbSel.value : getActiveLayout(),
+      lv: Number(lvSel ? lvSel.value : 4),
+      ls: Number(document.getElementById('hw-create-lesson')?.value) || 1,
+      rd: Number(document.getElementById('hw-create-rounds')?.value) || 3,
+      pa: Number(document.getElementById('hw-create-pass-acc')?.value) || 90,
+      ps: Number(document.getElementById('hw-create-pass-speed')?.value) || 0,
+      ex,
+      wl: document.getElementById('hw-create-words')?.value || '',
+      tx: document.getElementById('hw-create-article')?.value || ''
+    };
+  };
+
+  document.getElementById('btn-hw-generate')?.addEventListener('click', async () => {
+    const data = collectCreateForm();
+    if (data.lv === 4 && !data.tx.trim()) {
+      const kb = data.kb;
+      data.tx = HW_SAMPLE_ARTICLES[kb] || HW_SAMPLE_ARTICLES.en_qwerty;
+      const artEl = document.getElementById('hw-create-article');
+      if (artEl) artEl.value = data.tx;
+    }
+    const { hw, code } = await encodeHomeworkCode(data);
+    _lastGeneratedHw = { hw, code, url: buildHomeworkShareUrl(code) };
+    document.getElementById('hw-output-url').value = _lastGeneratedHw.url;
+    document.getElementById('hw-create-output')?.classList.remove('hidden');
+    document.getElementById('hw-copy-status').textContent = '';
+  });
+
+  document.getElementById('btn-hw-preview-student')?.addEventListener('click', async () => {
+    const data = collectCreateForm();
+    if (data.lv === 4 && !data.tx.trim()) {
+      data.tx = HW_SAMPLE_ARTICLES[data.kb] || HW_SAMPLE_ARTICLES.en_qwerty;
+    }
+    const { hw } = await encodeHomeworkCode(data);
+    startHomeworkAssignment(hw);
+  });
+
+  document.getElementById('btn-hw-copy-url')?.addEventListener('click', async () => {
+    if (!_lastGeneratedHw) return;
+    try { await navigator.clipboard.writeText(_lastGeneratedHw.url); } catch (_) {}
+    document.getElementById('hw-copy-status').textContent = '✅ Link copied!';
+  });
+
+  document.getElementById('btn-hw-copy-code')?.addEventListener('click', async () => {
+    if (!_lastGeneratedHw) return;
+    try { await navigator.clipboard.writeText(_lastGeneratedHw.code); } catch (_) {}
+    document.getElementById('hw-copy-status').textContent = '✅ Code copied!';
+  });
+
+  document.getElementById('btn-hw-export-json')?.addEventListener('click', () => {
+    if (!_lastGeneratedHw) return;
+    const blob = new Blob([JSON.stringify(_lastGeneratedHw.hw, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${_lastGeneratedHw.hw.id}.hw.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  });
+
+  // Tab 2: 10 秒批次批改
+  document.getElementById('btn-hw-parse-grades')?.addEventListener('click', () => {
+    const raw = document.getElementById('hw-grade-input')?.value || '';
+    const dedupe = !!document.getElementById('hw-grade-dedupe')?.checked;
+    const res = parseBatchSubmissions(raw, dedupe);
+    _lastGradedResult = res;
+
+    const sumEl = document.getElementById('hw-grade-summary');
+    const weakEl = document.getElementById('hw-grade-weak-bar');
+    const tblWrap = document.getElementById('hw-grade-table-wrap');
+    const tbody = document.getElementById('hw-grade-tbody');
+    const csvBtn = document.getElementById('btn-hw-export-csv');
+
+    if (res.rows.length === 0) {
+      sumEl?.classList.add('hidden');
+      weakEl?.classList.add('hidden');
+      tblWrap?.classList.add('hidden');
+      csvBtn?.classList.add('hidden');
+      return;
+    }
+
+    if (sumEl) {
+      sumEl.classList.remove('hidden');
+      sumEl.innerHTML = `
+        <div class="rounded-xl p-2.5 border border-slate-400/20" style="background:var(--bg-surface-alt);"><div class="opacity-65">Students</div><div class="text-lg font-black">${res.rows.length}</div></div>
+        <div class="rounded-xl p-2.5 border border-slate-400/20" style="background:var(--bg-surface-alt);"><div class="opacity-65">Pass Rate</div><div class="text-lg font-black text-emerald-600">${res.passRate}% (${res.passedCount}/${res.validCount})</div></div>
+        <div class="rounded-xl p-2.5 border border-slate-400/20" style="background:var(--bg-surface-alt);"><div class="opacity-65">Avg Acc</div><div class="text-lg font-black text-sky-600">${res.avgAcc}%</div></div>
+        <div class="rounded-xl p-2.5 border border-slate-400/20" style="background:var(--bg-surface-alt);"><div class="opacity-65">Avg Speed</div><div class="text-lg font-black text-violet-600">${res.avgSpeed}</div></div>
+      `;
+    }
+    if (weakEl) {
+      if (res.topWeakKeys.length) {
+        weakEl.classList.remove('hidden');
+        const layout = getActiveLayout();
+        const labels = res.topWeakKeys.map(w => `${getKeyPrimarySymbol(w.code, layout)} (${w.count})`).join(' · ');
+        weakEl.textContent = `🎯 Class Top Weak Keys: ${labels}`;
+      } else {
+        weakEl.classList.add('hidden');
+      }
+    }
+    if (tbody) {
+      tbody.innerHTML = res.rows.map(r => `
+        <tr>
+          <td class="px-3 py-2 font-bold">${escapeHtml(r.student)}${r.attempts > 1 ? ` <span class="opacity-50">(${r.attempts}×)</span>` : ''}</td>
+          <td class="px-3 py-2 font-bold ${r.passed ? 'text-emerald-600' : 'text-amber-600'}">${r.passed ? '✅ PASS' : '↻ RETRY'}</td>
+          <td class="px-3 py-2 font-black">${r.grade}</td>
+          <td class="px-3 py-2 tabular-nums">${r.acc.toFixed(1)}%</td>
+          <td class="px-3 py-2 tabular-nums">${r.speed}</td>
+          <td class="px-3 py-2 font-mono tabular-nums">${formatSecondsMMSS(r.timeSec)}</td>
+          <td class="px-3 py-2 font-bold ${r.valid ? 'text-emerald-600' : 'text-rose-600'}">${r.valid ? '🔒 OK' : '⚠️ TAMPERED'}</td>
+        </tr>
+      `).join('');
+    }
+    tblWrap?.classList.remove('hidden');
+    csvBtn?.classList.remove('hidden');
+  });
+
+  document.getElementById('btn-hw-export-csv')?.addEventListener('click', () => {
+    if (_lastGradedResult && _lastGradedResult.rows.length) {
+      exportGradedRowsToCSV(_lastGradedResult.rows, 'TypingStudio_ClassGrades');
+    }
+  });
+
+  // Tab 3: 學生領取作業
+  document.getElementById('btn-hw-start-join')?.addEventListener('click', async () => {
+    const stu = document.getElementById('hw-student-name-input')?.value.trim();
+    if (stu) saveStudentLabel(stu);
+    const raw = document.getElementById('hw-join-code-input')?.value.trim();
+    const msgEl = document.getElementById('hw-join-msg');
+    const hw = await decodeHomeworkCode(raw);
+    if (!hw) {
+      if (msgEl) msgEl.textContent = '❌ Invalid assignment link or code.';
+      return;
+    }
+    if (msgEl) msgEl.textContent = '';
+    startHomeworkAssignment(hw);
+  });
+
+  document.getElementById('hw-import-json-file')?.addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const text = await file.text();
+    const hw = await decodeHomeworkCode(text);
+    const msgEl = document.getElementById('hw-join-msg');
+    if (!hw) {
+      if (msgEl) msgEl.textContent = '❌ Invalid .hw.json file.';
+      return;
+    }
+    if (msgEl) msgEl.textContent = '';
+    startHomeworkAssignment(hw);
+    e.target.value = '';
+  });
+
+  // 完賽結算彈窗按鈕
+  document.getElementById('btn-hw-copy-submission')?.addEventListener('click', async (e) => {
+    const val = document.getElementById('hw-done-code-output')?.value || '';
+    try { await navigator.clipboard.writeText(val); } catch (_) {}
+    const orig = e.target.textContent;
+    e.target.textContent = '✅';
+    setTimeout(() => { e.target.textContent = orig; }, 1400);
+  });
+  document.getElementById('btn-hw-open-share')?.addEventListener('click', () => {
+    document.getElementById('hw-complete-modal')?.classList.add('hidden');
+    openShareCardStudio(_lastHwSummary);
+  });
+  document.getElementById('btn-hw-retry')?.addEventListener('click', () => {
+    if (state.activeHomework) startHomeworkAssignment(state.activeHomework);
+  });
+  document.getElementById('btn-hw-close-done')?.addEventListener('click', () => {
+    document.getElementById('hw-complete-modal')?.classList.add('hidden');
+  });
+
+  // 分享戰報工作室彈窗按鈕
+  document.getElementById('btn-close-share')?.addEventListener('click', () => {
+    document.getElementById('share-card-modal')?.classList.add('hidden');
+  });
+  document.querySelectorAll('.share-style-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      _shareCardState.style = btn.dataset.cardStyle;
+      openShareCardStudio(_shareCardState.context);
+    });
+  });
+  document.querySelectorAll('.share-ratio-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      _shareCardState.ratio = btn.dataset.cardRatio;
+      openShareCardStudio(_shareCardState.context);
+    });
+  });
+  document.getElementById('btn-share-download')?.addEventListener('click', () => {
+    const canvas = document.getElementById('share-card-preview');
+    if (!canvas) return;
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = `TypingStudio_${_shareCardState.style}_${_shareCardState.ratio}_${new Date().toISOString().slice(0, 10)}.png`;
+    a.click();
+    document.getElementById('share-card-status').textContent = '✅ PNG downloaded!';
+  });
+  document.getElementById('btn-share-copy-img')?.addEventListener('click', () => {
+    const canvas = document.getElementById('share-card-preview');
+    if (!canvas || !navigator.clipboard || typeof ClipboardItem === 'undefined') {
+      document.getElementById('share-card-status').textContent = '💡 Please use Download PNG.';
+      return;
+    }
+    canvas.toBlob(async (blob) => {
+      if (!blob) return;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        document.getElementById('share-card-status').textContent = '✅ Image copied to clipboard!';
+      } catch (_) {
+        document.getElementById('share-card-status').textContent = '💡 Please use Download PNG.';
+      }
+    }, 'image/png');
+  });
+
+  window.addEventListener('hashchange', checkHomeworkUrlHash);
 }
 
 window.addEventListener('DOMContentLoaded', init);

@@ -1236,11 +1236,13 @@ function generateWordsDrill() {
 function fitPromptToSingleLine() {
   const box = document.getElementById('typing-display-box');
   if (!box) return;
-  const targetEl = state.tab === 'lessons'
-    ? document.getElementById('prompt-lessons')
-    : state.tab === 'words'
-      ? document.getElementById('prompt-words')
-      : null;
+  const targetEl = state.articleData
+    ? document.getElementById('prompt-article')
+    : state.tab === 'lessons'
+      ? document.getElementById('prompt-lessons')
+      : state.tab === 'words'
+        ? document.getElementById('prompt-words')
+        : null;
   if (!targetEl) return;
 
   targetEl.style.transform = '';
@@ -1265,6 +1267,84 @@ function fitPromptToSingleLine() {
 function renderPrompt() {
   const lessonsEl = document.getElementById('prompt-lessons');
   const wordsEl = document.getElementById('prompt-words');
+  const articleEl = document.getElementById('prompt-article');
+  const articleProgWrap = document.getElementById('article-progress-wrap');
+
+  // Lv.4 完整文章抄打模式（固定高度單行滑動視窗，絕不撐開鍵盤）
+  if (state.articleData && articleEl) {
+    lessonsEl.classList.add('hidden');
+    wordsEl.classList.add('hidden');
+    wordsEl.classList.remove('flex');
+    articleEl.classList.remove('hidden');
+    articleEl.classList.add('flex');
+    if (articleProgWrap) articleProgWrap.classList.remove('hidden');
+
+    const { tokens } = state.articleData;
+    const totalTargets = state.flatTargets.length || 1;
+    const curTarget = state.flatTargets[state.cursor] || state.flatTargets[totalTargets - 1];
+    const curTokIdx = curTarget ? curTarget.tokenIdx : tokens.length - 1;
+    const curLayout = getActiveLayout();
+    const isPhoneticArticle = (curLayout === 'zhuyin' || curLayout === 'ko_2set' || curLayout === 'ja_romaji');
+
+    const winBefore = isPhoneticArticle ? 3 : 8;
+    const winAfter = isPhoneticArticle ? 10 : 22;
+    const startIdx = Math.max(0, curTokIdx - winBefore);
+    const endIdx = Math.min(tokens.length, curTokIdx + winAfter + 1);
+
+    const htmlParts = [];
+    for (let i = startIdx; i < endIdx; i++) {
+      const tk = tokens[i];
+      if (tk.ch === '\n') {
+        htmlParts.push('<span class="inline-block px-1 text-base opacity-35 font-mono">↵</span>');
+        continue;
+      }
+      if (!tk.typable) {
+        const passed = i < curTokIdx;
+        htmlParts.push(`<span class="inline-block px-0.5 text-2xl sm:text-3xl font-bold ${passed ? 'opacity-25' : 'opacity-65'}">${escapeHtml(tk.ch)}</span>`);
+        continue;
+      }
+      const isCurrent = i === curTokIdx;
+      const allDone = tk.endTarget < state.cursor;
+      if (isPhoneticArticle) {
+        const subHtml = tk.codes.map(c => {
+          let sc = 'inline-block px-0.5 rounded ';
+          if (c.targetIndex < state.cursor) sc += 'text-emerald-500 opacity-75';
+          else if (c.targetIndex === state.cursor) sc += 'bg-[#facc15] text-[#0f172a] font-bold';
+          else sc += 'opacity-60';
+          return `<span id="pt-${c.targetIndex}" class="${sc}">${escapeHtml(c.sym)}</span>`;
+        }).join('');
+        htmlParts.push(`
+          <div class="inline-flex flex-col items-center px-1.5 py-0.5 rounded-lg ${isCurrent ? 'ring-1 ring-amber-400/75 bg-amber-500/10' : ''}">
+            <div class="word-char-main text-2xl sm:text-3xl font-bold leading-tight ${allDone ? 'opacity-30' : isCurrent ? 'text-amber-500' : ''}">${escapeHtml(tk.ch)}</div>
+            <div class="word-zhuyin-sub text-xs sm:text-sm font-mono-zh mt-0.5 flex items-center gap-0.5">${subHtml}</div>
+          </div>
+        `);
+      } else {
+        const c = tk.codes[0];
+        const disp = tk.ch === ' ' ? '&nbsp;' : escapeHtml(tk.ch);
+        let cls = 'inline-block px-0.5 rounded font-mono-zh text-2xl sm:text-3xl font-bold ';
+        if (allDone) cls += 'opacity-30';
+        else if (c && c.targetIndex === state.cursor) cls += 'bg-[#facc15] text-[#0f172a] shadow-sm';
+        htmlParts.push(`<span id="pt-${c ? c.targetIndex : ''}" class="${cls}">${disp}</span>`);
+      }
+    }
+    articleEl.innerHTML = htmlParts.join('');
+
+    const pct = Math.min(100, Math.round((state.cursor / totalTargets) * 100));
+    const barEl = document.getElementById('article-progress-bar');
+    const lblEl = document.getElementById('article-progress-label');
+    if (barEl) barEl.style.width = `${pct}%`;
+    if (lblEl) lblEl.textContent = `${pct}% (${state.cursor}/${totalTargets})`;
+
+    requestAnimationFrame(fitPromptToSingleLine);
+    return;
+  }
+
+  if (articleEl) {
+    articleEl.classList.add('hidden');
+    articleEl.classList.remove('flex');
+  }
+  if (articleProgWrap) articleProgWrap.classList.add('hidden');
 
   if (state.tab === 'lessons') {
     lessonsEl.classList.remove('hidden');
@@ -2263,11 +2343,12 @@ function handleKeyDown(e) {
   if (state.tab !== 'lessons' && state.tab !== 'words') return;
   if (e.ctrlKey || e.altKey || e.metaKey) return;
 
-  // 若匯入或帳號彈窗開啟，或在輸入文字框內，放行正常打字
-  const importModal = document.getElementById('import-modal');
-  const accountModal = document.getElementById('account-modal');
-  if ((importModal && !importModal.classList.contains('hidden'))
-      || (accountModal && !accountModal.classList.contains('hidden'))) return;
+  // 若匯入、帳號、作業或分享彈窗開啟，或在輸入文字框內，放行正常打字
+  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-complete-modal', 'share-card-modal'];
+  for (const mid of modalIds) {
+    const mEl = document.getElementById(mid);
+    if (mEl && !mEl.classList.contains('hidden')) return;
+  }
 
   const activeEl = document.activeElement;
   const activeTag = activeEl ? activeEl.tagName : '';
@@ -2293,7 +2374,20 @@ function handleKeyDown(e) {
   const target = state.flatTargets[state.cursor];
   if (!target) return;
 
-  if (!state.startTime) state.startTime = Date.now();
+  if (!state.startTime) {
+    state.startTime = Date.now();
+    if (state.activeHomework && !state.hwAgg.startTime) {
+      state.hwAgg.startTime = state.startTime;
+    }
+    if (state.articleData && !state.articleTimerId) {
+      state.articleTimerId = setInterval(() => {
+        const el = document.getElementById('article-timer-label');
+        if (el && state.startTime && typeof formatSecondsMMSS === 'function') {
+          el.textContent = formatSecondsMMSS((Date.now() - state.startTime) / 1000);
+        }
+      }, 500);
+    }
+  }
 
   const pressedEl = document.getElementById(`key-${e.code}`);
 
@@ -2343,6 +2437,9 @@ function handleKeyDown(e) {
     playTone(false);
     state.errorCount++;
     state.combo = 0;
+    if (state.activeHomework) {
+      state.hwAgg.weakCounts[target.code] = (state.hwAgg.weakCounts[target.code] || 0) + 1;
+    }
     saved.weakKeys[target.code] = (saved.weakKeys[target.code] || 0) + 1;
     if (!saved.keyStats) saved.keyStats = {};
     if (!saved.keyStats[target.code]) saved.keyStats[target.code] = { hits: 0, errs: 0 };
@@ -2406,6 +2503,55 @@ function onDrillComplete() {
   const prevLv = getGamifyLevelInfo(gData.xp).level;
   gData.xp += Math.round(accuracy / 10);
   let starsEarned = 0;
+
+  // 作業模式結算攔截：累積多回合或完成 Lv.4 完整文章後彈出交卷與出圖視窗
+  if (state.activeHomework) {
+    state.hwAgg.keys += state.typedCount;
+    state.hwAgg.errors += state.errorCount;
+    state.hwRoundDone = (state.hwRoundDone || 0) + 1;
+
+    const hw = state.activeHomework;
+    const isFinished = !!state.articleData || state.hwRoundDone >= (hw.rd || 1);
+    if (isFinished) {
+      if (state.articleTimerId) {
+        clearInterval(state.articleTimerId);
+        state.articleTimerId = null;
+      }
+      const elapsedSec = Math.max(1, Math.round((Date.now() - (state.hwAgg.startTime || state.startTime || Date.now())) / 1000));
+      const totalAll = state.hwAgg.keys + state.hwAgg.errors;
+      const finalAcc = totalAll > 0 ? Math.round((state.hwAgg.keys / totalAll) * 1000) / 10 : 100;
+      const finalSpeed = Math.round(state.hwAgg.keys / Math.max(elapsedSec / 60, 0.01));
+      const passed = finalAcc >= (hw.pa || 90) && finalSpeed >= (hw.ps || 0);
+      const grade = typeof computeTypingGrade === 'function'
+        ? computeTypingGrade(finalAcc, finalSpeed, hw.pa || 90, hw.ps || 0)
+        : (finalAcc >= 95 ? 'S' : 'A');
+      const weakCodes = Object.entries(state.hwAgg.weakCounts || {})
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([c]) => c);
+
+      persistData();
+      if (passed) fireConfetti();
+      showHomeworkCompleteModal({
+        hw,
+        acc: finalAcc,
+        speed: finalSpeed,
+        timeSec: elapsedSec,
+        totalKeys: state.hwAgg.keys,
+        passed,
+        grade,
+        weakCodes,
+        passage: state.articleData ? state.articleData.text : ''
+      });
+      return;
+    } else {
+      updateHomeworkHudPill();
+      persistData();
+      if (state.tab === 'words') generateWordsDrill();
+      else generateLessonDrill();
+      return;
+    }
+  }
 
   if (state.tab === 'lessons') {
     if (state.currentDrill >= 5) {
@@ -3864,7 +4010,7 @@ function init() {
 
   // 弱點特訓與成績單圖片匯出
   document.getElementById('btn-export-report-card')?.addEventListener('click', (e) => {
-    exportReportCardPNG();
+    openShareCardStudio(null);
     e.target.blur();
   });
 
@@ -4133,13 +4279,632 @@ function init() {
   applyTheme();
   applyUiLanguage();
   generateLessonDrill();
+  initTeacherAndShareStudio();
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     updateUI();
-    if (saved.totalKeystrokes === 0 && !state.options.onboardingDone) {
+    const hasHwHash = typeof window !== 'undefined' && /#hw=/.test(window.location.hash || '');
+    if (hasHwHash) {
+      checkHomeworkUrlHash();
+    } else if (saved.totalKeystrokes === 0 && !state.options.onboardingDone) {
       openOnboarding();
     }
   });
+}
+
+// =============================================================================
+// 👩‍🏫 老師出作業 / 批次批改 / Lv.4 文章抄打 / 🎨 多風格分享戰報工作室 控制器
+// =============================================================================
+
+const HW_SAMPLE_ARTICLES = {
+  zhuyin: '今天天氣很好，我們一起到圖書館閱讀並練習盲打。只要每天堅持十分鐘，手指就會記住每個鍵位的位置，打字又快又準。',
+  en_qwerty: 'Good typing is not about rushing. Keep your fingers relaxed on the home row, look at the screen, and let steady accuracy build real speed.',
+  ja_romaji: 'きょうはとてもいいてんきです。まいにちすこしずつれんしゅうすれば、ゆびがしぜんにきーをおぼえます。',
+  ko_2set: '오늘 날씨가 정말 좋습니다. 매일 조금씩 연습하면 손가락이 자연스럽게 자판을 기억합니다.',
+  es_qwerty: 'Hoy hace un buen día para practicar mecanografía. Mantén los dedos en la fila guía y escribe con calma y precisión.',
+  pt_br: 'Hoje é um ótimo dia para praticar digitação. Mantenha os dedos na fileira guia e busque precisão antes da velocidade.',
+  zh_pinyin: 'jin tian tian qi hen hao wo men yi qi lian xi da zi mei tian shi fen zhong jiu neng kuai su jin bu',
+  id_qwerty: 'Hari ini cuaca sangat cerah. Mari berlatih mengetik sepuluh jari dengan tenang dan akurat setiap hari.',
+  vi_telex: 'Hôm nay thời tiết rất đẹp. Hãy luyện gõ mười ngón mỗi ngày để tăng tốc độ và độ chính xác.',
+  de_qwertz: 'Heute ist ein guter Tag zum Üben. Lege deine Finger auf die Grundreihe und achte zuerst auf Genauigkeit.',
+  it_qwerty: 'Oggi è una bella giornata per esercitarsi. Tieni le dita sulla fila guida e scrivi con calma e precisione.',
+  fr_azerty: 'Aujourd’hui est une belle journée pour pratiquer la dactylographie. Garde les doigts sur la rangée guide avec précision.',
+  tr_q: 'Bugün on parmak yazma çalışmak için harika bir gün. Önce doğruluğa odaklan, hız kendiliğinden gelir.',
+  ru_jcuken: 'Сегодня отличный день для тренировки слепой печати. Держите пальцы на основной строке и печатайте точно.',
+  ar_101: 'اليوم يوم جميل للتدرب على الطباعة باللمس. حافظ على أصابعك في صف الارتكاز وركز على الدقة أولا.'
+};
+
+let _hwSavedOptionsBackup = null;
+let _lastGeneratedHw = null;
+let _lastGradedResult = null;
+let _lastHwSummary = null;
+let _shareCardState = { style: 'certificate', ratio: 'landscape', context: null };
+
+function updateHomeworkHudPill() {
+  const pill = document.getElementById('hud-hw-pill');
+  const titleEl = document.getElementById('hud-hw-title');
+  if (!pill || !titleEl) return;
+  if (!state.activeHomework) {
+    pill.classList.add('hidden');
+    return;
+  }
+  const hw = state.activeHomework;
+  pill.classList.remove('hidden');
+  if (state.articleData) {
+    titleEl.textContent = `📝 ${hw.t} (Lv.4)`;
+  } else {
+    const curRd = Math.min((state.hwRoundDone || 0) + 1, hw.rd || 1);
+    titleEl.textContent = `📝 ${hw.t} (${curRd}/${hw.rd || 1})`;
+  }
+}
+
+function exitHomeworkAssignment() {
+  if (state.articleTimerId) {
+    clearInterval(state.articleTimerId);
+    state.articleTimerId = null;
+  }
+  state.activeHomework = null;
+  state.articleData = null;
+  state.hwRoundDone = 0;
+  state.hwAgg = { keys: 0, errors: 0, startTime: null, weakCounts: {} };
+  if (_hwSavedOptionsBackup) {
+    state.options.showHands = _hwSavedOptionsBackup.showHands;
+    state.options.strictMode = _hwSavedOptionsBackup.strictMode;
+    state.options.glossLang = _hwSavedOptionsBackup.glossLang;
+    _hwSavedOptionsBackup = null;
+    syncOptionsUI();
+  }
+  updateHomeworkHudPill();
+  if (state.tab === 'words') generateWordsDrill();
+  else generateLessonDrill();
+  renderPrompt();
+  updateUI();
+}
+
+function startHomeworkAssignment(hw) {
+  if (!hw || !hw.kb) return;
+  if (state.articleTimerId) {
+    clearInterval(state.articleTimerId);
+    state.articleTimerId = null;
+  }
+  // 備份使用者原本設定，退出作業時自動復原
+  if (!_hwSavedOptionsBackup) {
+    _hwSavedOptionsBackup = {
+      showHands: state.options.showHands,
+      strictMode: state.options.strictMode,
+      glossLang: state.options.glossLang
+    };
+  }
+
+  // 切換至作業指定鍵盤
+  if (LESSONS_BY_LAYOUT[hw.kb] && getActiveLayout() !== hw.kb) {
+    state.options.keyboardLayout = hw.kb;
+    buildKeyboardDOM();
+    applyUiLanguage();
+  }
+
+  // 套用考試鎖定選項 (bitmask: 1=hideHands, 4=strict, 8=glossOff)
+  const ex = Number(hw.ex) || 0;
+  if (ex & 1) state.options.showHands = false;
+  if (ex & 4) state.options.strictMode = true;
+  if (ex & 8) state.options.glossLang = 'off';
+  syncOptionsUI();
+
+  state.activeHomework = hw;
+  state.hwRoundDone = 0;
+  state.hwAgg = { keys: 0, errors: 0, startTime: null, weakCounts: {} };
+  state.articleData = null;
+
+  const timerEl = document.getElementById('article-timer-label');
+  if (timerEl) timerEl.textContent = '00:00';
+
+  if (Number(hw.lv) === 4 && hw.tx) {
+    const art = buildArticleTypingData(hw.tx, hw.kb, state.options.jaRomajiStyle || 'hepburn');
+    if (!art.targets || art.targets.length === 0) {
+      showBanner('⚠️ 文章中找不到可對應目前鍵盤的字元，請確認練習鍵盤與文章語言一致。');
+      exitHomeworkAssignment();
+      return;
+    }
+    state.articleData = art;
+    state.tab = 'words';
+    switchTab('words');
+    state.flatTargets = art.targets;
+    resetRoundStats();
+    renderPrompt();
+    updateHomeworkHudPill();
+    updateUI();
+  } else if (Number(hw.lv) === 1) {
+    state.tab = 'lessons';
+    state.weakDrillMode = false;
+    state.currentLesson = Math.min(getLessonsForLayout(hw.kb).length, Math.max(1, Number(hw.ls) || 1));
+    switchTab('lessons');
+    generateLessonDrill();
+    updateHomeworkHudPill();
+    updateUI();
+  } else {
+    // Lv.2 單字詞表 / Lv.3 盲打測驗
+    state.tab = 'words';
+    if (hw.wl && hw.wl.trim()) {
+      const impEl = document.getElementById('custom-import-text');
+      if (impEl) {
+        impEl.value = hw.wl.trim();
+        applyCustomImport('replace');
+      }
+    }
+    switchTab('words');
+    generateWordsDrill();
+    updateHomeworkHudPill();
+    updateUI();
+  }
+
+  document.getElementById('teacher-modal')?.classList.add('hidden');
+  document.getElementById('hw-complete-modal')?.classList.add('hidden');
+  setDrawerOpen(false);
+}
+
+function getSavedStudentLabel() {
+  try {
+    const v = localStorage.getItem('typing_studio_student_label');
+    if (v && v.trim()) return v.trim();
+  } catch (_) {}
+  const prof = profilesStore.profiles.find(p => p.id === profilesStore.activeId);
+  return prof ? getDisplayProfileName(prof) : 'Student';
+}
+
+function saveStudentLabel(val) {
+  try {
+    if (val && val.trim()) localStorage.setItem('typing_studio_student_label', val.trim().slice(0, 32));
+  } catch (_) {}
+}
+
+function showHomeworkCompleteModal(summary) {
+  _lastHwSummary = summary;
+  const modal = document.getElementById('hw-complete-modal');
+  if (!modal) return;
+
+  const badge = document.getElementById('hw-done-badge');
+  if (badge) {
+    badge.textContent = summary.passed ? '✅ PASS' : '↻ RETRY';
+    badge.className = summary.passed
+      ? 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-500/15 text-emerald-600 border border-emerald-500/35 mb-1'
+      : 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-500/15 text-amber-600 border border-amber-500/35 mb-1';
+  }
+  document.getElementById('hw-done-title').textContent = `🎉 ${summary.hw.t}`;
+  document.getElementById('hw-done-sub').textContent =
+    `${summary.hw.by ? summary.hw.by + ' · ' : ''}Pass ≥ ${summary.hw.pa || 90}%${summary.hw.ps ? ' · ≥ ' + summary.hw.ps : ''}`;
+  document.getElementById('hw-done-grade').textContent = summary.grade;
+  document.getElementById('hw-done-acc').textContent = `${summary.acc}%`;
+  document.getElementById('hw-done-speed').textContent = String(summary.speed);
+  document.getElementById('hw-done-time').textContent = formatSecondsMMSS(summary.timeSec);
+
+  const stuInp = document.getElementById('hw-done-student-input');
+  const codeOut = document.getElementById('hw-done-code-output');
+  const refreshSubCode = () => {
+    const stu = (stuInp && stuInp.value.trim()) || getSavedStudentLabel();
+    saveStudentLabel(stu);
+    const code = generateSubmissionCode({
+      studentName: stu,
+      hwId: summary.hw.id,
+      acc: summary.acc,
+      speed: summary.speed,
+      timeSec: summary.timeSec,
+      passed: summary.passed,
+      weakCodes: summary.weakCodes
+    });
+    summary.submissionCode = code;
+    summary.studentName = stu;
+    if (codeOut) codeOut.value = code;
+  };
+  if (stuInp) {
+    stuInp.value = getSavedStudentLabel();
+    stuInp.oninput = refreshSubCode;
+  }
+  refreshSubCode();
+  modal.classList.remove('hidden');
+}
+
+function buildShareCardPayload(hwSummary) {
+  const layout = getActiveLayout();
+  const kbMeta = (typeof KEYBOARD_LAYOUTS !== 'undefined' && KEYBOARD_LAYOUTS.find(k => k.id === layout)) || { flag: '', nativeLabel: layout };
+  const dateStr = new Date().toLocaleDateString(state.options.uiLang || 'zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+  const gData = getGamifyData();
+  const lvInfo = getGamifyLevelInfo(gData.xp || 0);
+
+  if (hwSummary) {
+    return {
+      style: _shareCardState.style,
+      ratio: _shareCardState.ratio,
+      studentName: hwSummary.studentName || getSavedStudentLabel(),
+      hwTitle: hwSummary.hw.t,
+      teacherName: hwSummary.hw.by || '',
+      cardTitle: t('repCardTitle'),
+      kbLabel: `${kbMeta.flag} ${kbMeta.nativeLabel}`,
+      dateStr,
+      acc: hwSummary.acc,
+      speed: hwSummary.speed,
+      timeStr: formatSecondsMMSS(hwSummary.timeSec),
+      totalKeys: hwSummary.totalKeys,
+      grade: hwSummary.grade,
+      passed: hwSummary.passed,
+      combo: gData.bestCombo || 0,
+      rankTitle: lvInfo.title,
+      passage: hwSummary.passage || '',
+      verifyCode: hwSummary.submissionCode || '',
+      keyStats: saved.keyStats || {},
+      layout,
+      lblAcc: t('repColAcc'),
+      lblSpeed: t('repColSpeed'),
+      lblTime: t('hwColTime'),
+      lblKeys: t('repTotalKeys'),
+      lblGrade: t('hwColGrade'),
+      lblCombo: t('gamifyBestCombo'),
+      lblHeatmap: t('repHeatTitle')
+    };
+  }
+
+  const avgSpeed = saved.history.length
+    ? Math.round(saved.history.reduce((s, h) => s + h.speed, 0) / saved.history.length) : 0;
+  const avgAcc = saved.history.length
+    ? Math.round(saved.history.reduce((s, h) => s + h.accuracy, 0) / saved.history.length) : 100;
+  const grade = typeof computeTypingGrade === 'function' ? computeTypingGrade(avgAcc, avgSpeed, 90, 0) : 'A';
+  const stu = getSavedStudentLabel();
+  const verifyCode = typeof generateSubmissionCode === 'function'
+    ? generateSubmissionCode({ studentName: stu, hwId: 'REPORT', acc: avgAcc, speed: avgSpeed, timeSec: Math.max(1, saved.history.length * 30), passed: avgAcc >= 90 })
+    : '';
+
+  return {
+    style: _shareCardState.style,
+    ratio: _shareCardState.ratio,
+    studentName: stu,
+    hwTitle: '',
+    teacherName: '',
+    cardTitle: t('repCardTitle'),
+    kbLabel: `${kbMeta.flag} ${kbMeta.nativeLabel}`,
+    dateStr,
+    acc: avgAcc,
+    speed: avgSpeed,
+    timeStr: '',
+    totalKeys: saved.totalKeystrokes || 0,
+    grade,
+    passed: avgAcc >= 90,
+    combo: gData.bestCombo || 0,
+    rankTitle: lvInfo.title,
+    passage: '',
+    verifyCode,
+    keyStats: saved.keyStats || {},
+    layout,
+    lblAcc: t('repColAcc'),
+    lblSpeed: t('repColSpeed'),
+    lblTime: t('hwColTime'),
+    lblKeys: t('repTotalKeys'),
+    lblGrade: t('hwColGrade'),
+    lblCombo: t('gamifyBestCombo'),
+    lblHeatmap: t('repHeatTitle')
+  };
+}
+
+function redrawShareCardPreview() {
+  const canvas = document.getElementById('share-card-preview');
+  if (!canvas || typeof renderShareCardToCanvas !== 'function') return;
+  const payload = buildShareCardPayload(_shareCardState.context);
+  renderShareCardToCanvas(canvas, payload);
+}
+
+function openShareCardStudio(hwSummaryOrNull) {
+  _shareCardState.context = hwSummaryOrNull || null;
+  if (hwSummaryOrNull && hwSummaryOrNull.passage) {
+    _shareCardState.style = 'literary';
+  }
+  const modal = document.getElementById('share-card-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  document.getElementById('share-card-status').textContent = '';
+
+  document.querySelectorAll('.share-style-btn').forEach(btn => {
+    const active = btn.dataset.cardStyle === _shareCardState.style;
+    btn.className = active
+      ? 'share-style-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition'
+      : 'share-style-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition';
+  });
+  document.querySelectorAll('.share-ratio-btn').forEach(btn => {
+    const active = btn.dataset.cardRatio === _shareCardState.ratio;
+    btn.className = active
+      ? 'share-ratio-btn px-3 py-1.5 rounded-lg font-bold bg-emerald-600 text-white transition'
+      : 'share-ratio-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition';
+  });
+  redrawShareCardPreview();
+}
+
+async function checkHomeworkUrlHash() {
+  const hash = window.location.hash || '';
+  if (!/#hw=/.test(hash) || typeof decodeHomeworkCode !== 'function') return;
+  const hw = await decodeHomeworkCode(hash);
+  if (hw) {
+    startHomeworkAssignment(hw);
+  }
+}
+
+function initTeacherAndShareStudio() {
+  const modal = document.getElementById('teacher-modal');
+  const kbSel = document.getElementById('hw-create-kb');
+  const lvSel = document.getElementById('hw-create-level');
+
+  const syncCreateFormVisibility = () => {
+    const lv = Number(lvSel ? lvSel.value : 4);
+    document.getElementById('hw-create-article-wrap')?.classList.toggle('hidden', lv !== 4);
+    document.getElementById('hw-create-nonarticle-row')?.classList.toggle('hidden', lv === 4);
+    document.getElementById('hw-create-words-wrap')?.classList.toggle('hidden', lv !== 2 && lv !== 3);
+    if (lv === 3) {
+      const lh = document.getElementById('hw-lock-hands');
+      const ls = document.getElementById('hw-lock-strict');
+      if (lh) lh.checked = true;
+      if (ls) ls.checked = true;
+    }
+  };
+
+  const populateHwKbSelect = () => {
+    if (!kbSel || typeof KEYBOARD_LAYOUTS === 'undefined') return;
+    kbSel.innerHTML = KEYBOARD_LAYOUTS.map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
+    kbSel.value = getActiveLayout();
+  };
+
+  const switchHwTab = (tabName) => {
+    ['create', 'grade', 'join'].forEach(name => {
+      document.getElementById(`hw-pane-${name}`)?.classList.toggle('hidden', name !== tabName);
+    });
+    document.querySelectorAll('.hw-tab-btn').forEach(btn => {
+      const active = btn.dataset.hwTab === tabName;
+      btn.className = active
+        ? 'hw-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition'
+        : 'hw-tab-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-75 hover:opacity-100 transition';
+    });
+  };
+
+  document.getElementById('btn-open-teacher')?.addEventListener('click', (e) => {
+    populateHwKbSelect();
+    syncCreateFormVisibility();
+    const stuInp = document.getElementById('hw-student-name-input');
+    if (stuInp) stuInp.value = getSavedStudentLabel();
+    modal?.classList.remove('hidden');
+    e.target.blur();
+  });
+  document.getElementById('btn-close-teacher')?.addEventListener('click', () => modal?.classList.add('hidden'));
+  document.getElementById('btn-exit-hw')?.addEventListener('click', (e) => {
+    exitHomeworkAssignment();
+    e.target.blur();
+  });
+
+  document.querySelectorAll('.hw-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchHwTab(btn.dataset.hwTab));
+  });
+  lvSel?.addEventListener('change', syncCreateFormVisibility);
+
+  document.getElementById('btn-hw-sample-article')?.addEventListener('click', () => {
+    const kb = kbSel ? kbSel.value : getActiveLayout();
+    const artEl = document.getElementById('hw-create-article');
+    if (artEl) artEl.value = HW_SAMPLE_ARTICLES[kb] || HW_SAMPLE_ARTICLES.en_qwerty;
+  });
+
+  const collectCreateForm = () => {
+    const ex = (document.getElementById('hw-lock-hands')?.checked ? 1 : 0)
+      | (document.getElementById('hw-lock-strict')?.checked ? 4 : 0)
+      | (document.getElementById('hw-lock-gloss')?.checked ? 8 : 0);
+    return {
+      t: document.getElementById('hw-create-title')?.value.trim() || 'Typing Assignment',
+      by: document.getElementById('hw-create-teacher')?.value.trim() || '',
+      kb: kbSel ? kbSel.value : getActiveLayout(),
+      lv: Number(lvSel ? lvSel.value : 4),
+      ls: Number(document.getElementById('hw-create-lesson')?.value) || 1,
+      rd: Number(document.getElementById('hw-create-rounds')?.value) || 3,
+      pa: Number(document.getElementById('hw-create-pass-acc')?.value) || 90,
+      ps: Number(document.getElementById('hw-create-pass-speed')?.value) || 0,
+      ex,
+      wl: document.getElementById('hw-create-words')?.value || '',
+      tx: document.getElementById('hw-create-article')?.value || ''
+    };
+  };
+
+  document.getElementById('btn-hw-generate')?.addEventListener('click', async () => {
+    const data = collectCreateForm();
+    if (data.lv === 4 && !data.tx.trim()) {
+      const kb = data.kb;
+      data.tx = HW_SAMPLE_ARTICLES[kb] || HW_SAMPLE_ARTICLES.en_qwerty;
+      const artEl = document.getElementById('hw-create-article');
+      if (artEl) artEl.value = data.tx;
+    }
+    const { hw, code } = await encodeHomeworkCode(data);
+    _lastGeneratedHw = { hw, code, url: buildHomeworkShareUrl(code) };
+    document.getElementById('hw-output-url').value = _lastGeneratedHw.url;
+    document.getElementById('hw-create-output')?.classList.remove('hidden');
+    document.getElementById('hw-copy-status').textContent = '';
+  });
+
+  document.getElementById('btn-hw-preview-student')?.addEventListener('click', async () => {
+    const data = collectCreateForm();
+    if (data.lv === 4 && !data.tx.trim()) {
+      data.tx = HW_SAMPLE_ARTICLES[data.kb] || HW_SAMPLE_ARTICLES.en_qwerty;
+    }
+    const { hw } = await encodeHomeworkCode(data);
+    startHomeworkAssignment(hw);
+  });
+
+  document.getElementById('btn-hw-copy-url')?.addEventListener('click', async () => {
+    if (!_lastGeneratedHw) return;
+    try { await navigator.clipboard.writeText(_lastGeneratedHw.url); } catch (_) {}
+    document.getElementById('hw-copy-status').textContent = '✅ Link copied!';
+  });
+
+  document.getElementById('btn-hw-copy-code')?.addEventListener('click', async () => {
+    if (!_lastGeneratedHw) return;
+    try { await navigator.clipboard.writeText(_lastGeneratedHw.code); } catch (_) {}
+    document.getElementById('hw-copy-status').textContent = '✅ Code copied!';
+  });
+
+  document.getElementById('btn-hw-export-json')?.addEventListener('click', () => {
+    if (!_lastGeneratedHw) return;
+    const blob = new Blob([JSON.stringify(_lastGeneratedHw.hw, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${_lastGeneratedHw.hw.id}.hw.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  });
+
+  // Tab 2: 10 秒批次批改
+  document.getElementById('btn-hw-parse-grades')?.addEventListener('click', () => {
+    const raw = document.getElementById('hw-grade-input')?.value || '';
+    const dedupe = !!document.getElementById('hw-grade-dedupe')?.checked;
+    const res = parseBatchSubmissions(raw, dedupe);
+    _lastGradedResult = res;
+
+    const sumEl = document.getElementById('hw-grade-summary');
+    const weakEl = document.getElementById('hw-grade-weak-bar');
+    const tblWrap = document.getElementById('hw-grade-table-wrap');
+    const tbody = document.getElementById('hw-grade-tbody');
+    const csvBtn = document.getElementById('btn-hw-export-csv');
+
+    if (res.rows.length === 0) {
+      sumEl?.classList.add('hidden');
+      weakEl?.classList.add('hidden');
+      tblWrap?.classList.add('hidden');
+      csvBtn?.classList.add('hidden');
+      return;
+    }
+
+    if (sumEl) {
+      sumEl.classList.remove('hidden');
+      sumEl.innerHTML = `
+        <div class="rounded-xl p-2.5 border border-slate-400/20" style="background:var(--bg-surface-alt);"><div class="opacity-65">Students</div><div class="text-lg font-black">${res.rows.length}</div></div>
+        <div class="rounded-xl p-2.5 border border-slate-400/20" style="background:var(--bg-surface-alt);"><div class="opacity-65">Pass Rate</div><div class="text-lg font-black text-emerald-600">${res.passRate}% (${res.passedCount}/${res.validCount})</div></div>
+        <div class="rounded-xl p-2.5 border border-slate-400/20" style="background:var(--bg-surface-alt);"><div class="opacity-65">Avg Acc</div><div class="text-lg font-black text-sky-600">${res.avgAcc}%</div></div>
+        <div class="rounded-xl p-2.5 border border-slate-400/20" style="background:var(--bg-surface-alt);"><div class="opacity-65">Avg Speed</div><div class="text-lg font-black text-violet-600">${res.avgSpeed}</div></div>
+      `;
+    }
+    if (weakEl) {
+      if (res.topWeakKeys.length) {
+        weakEl.classList.remove('hidden');
+        const layout = getActiveLayout();
+        const labels = res.topWeakKeys.map(w => `${getKeyPrimarySymbol(w.code, layout)} (${w.count})`).join(' · ');
+        weakEl.textContent = `🎯 Class Top Weak Keys: ${labels}`;
+      } else {
+        weakEl.classList.add('hidden');
+      }
+    }
+    if (tbody) {
+      tbody.innerHTML = res.rows.map(r => `
+        <tr>
+          <td class="px-3 py-2 font-bold">${escapeHtml(r.student)}${r.attempts > 1 ? ` <span class="opacity-50">(${r.attempts}×)</span>` : ''}</td>
+          <td class="px-3 py-2 font-bold ${r.passed ? 'text-emerald-600' : 'text-amber-600'}">${r.passed ? '✅ PASS' : '↻ RETRY'}</td>
+          <td class="px-3 py-2 font-black">${r.grade}</td>
+          <td class="px-3 py-2 tabular-nums">${r.acc.toFixed(1)}%</td>
+          <td class="px-3 py-2 tabular-nums">${r.speed}</td>
+          <td class="px-3 py-2 font-mono tabular-nums">${formatSecondsMMSS(r.timeSec)}</td>
+          <td class="px-3 py-2 font-bold ${r.valid ? 'text-emerald-600' : 'text-rose-600'}">${r.valid ? '🔒 OK' : '⚠️ TAMPERED'}</td>
+        </tr>
+      `).join('');
+    }
+    tblWrap?.classList.remove('hidden');
+    csvBtn?.classList.remove('hidden');
+  });
+
+  document.getElementById('btn-hw-export-csv')?.addEventListener('click', () => {
+    if (_lastGradedResult && _lastGradedResult.rows.length) {
+      exportGradedRowsToCSV(_lastGradedResult.rows, 'TypingStudio_ClassGrades');
+    }
+  });
+
+  // Tab 3: 學生領取作業
+  document.getElementById('btn-hw-start-join')?.addEventListener('click', async () => {
+    const stu = document.getElementById('hw-student-name-input')?.value.trim();
+    if (stu) saveStudentLabel(stu);
+    const raw = document.getElementById('hw-join-code-input')?.value.trim();
+    const msgEl = document.getElementById('hw-join-msg');
+    const hw = await decodeHomeworkCode(raw);
+    if (!hw) {
+      if (msgEl) msgEl.textContent = '❌ Invalid assignment link or code.';
+      return;
+    }
+    if (msgEl) msgEl.textContent = '';
+    startHomeworkAssignment(hw);
+  });
+
+  document.getElementById('hw-import-json-file')?.addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const text = await file.text();
+    const hw = await decodeHomeworkCode(text);
+    const msgEl = document.getElementById('hw-join-msg');
+    if (!hw) {
+      if (msgEl) msgEl.textContent = '❌ Invalid .hw.json file.';
+      return;
+    }
+    if (msgEl) msgEl.textContent = '';
+    startHomeworkAssignment(hw);
+    e.target.value = '';
+  });
+
+  // 完賽結算彈窗按鈕
+  document.getElementById('btn-hw-copy-submission')?.addEventListener('click', async (e) => {
+    const val = document.getElementById('hw-done-code-output')?.value || '';
+    try { await navigator.clipboard.writeText(val); } catch (_) {}
+    const orig = e.target.textContent;
+    e.target.textContent = '✅';
+    setTimeout(() => { e.target.textContent = orig; }, 1400);
+  });
+  document.getElementById('btn-hw-open-share')?.addEventListener('click', () => {
+    document.getElementById('hw-complete-modal')?.classList.add('hidden');
+    openShareCardStudio(_lastHwSummary);
+  });
+  document.getElementById('btn-hw-retry')?.addEventListener('click', () => {
+    if (state.activeHomework) startHomeworkAssignment(state.activeHomework);
+  });
+  document.getElementById('btn-hw-close-done')?.addEventListener('click', () => {
+    document.getElementById('hw-complete-modal')?.classList.add('hidden');
+  });
+
+  // 分享戰報工作室彈窗按鈕
+  document.getElementById('btn-close-share')?.addEventListener('click', () => {
+    document.getElementById('share-card-modal')?.classList.add('hidden');
+  });
+  document.querySelectorAll('.share-style-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      _shareCardState.style = btn.dataset.cardStyle;
+      openShareCardStudio(_shareCardState.context);
+    });
+  });
+  document.querySelectorAll('.share-ratio-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      _shareCardState.ratio = btn.dataset.cardRatio;
+      openShareCardStudio(_shareCardState.context);
+    });
+  });
+  document.getElementById('btn-share-download')?.addEventListener('click', () => {
+    const canvas = document.getElementById('share-card-preview');
+    if (!canvas) return;
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = `TypingStudio_${_shareCardState.style}_${_shareCardState.ratio}_${new Date().toISOString().slice(0, 10)}.png`;
+    a.click();
+    document.getElementById('share-card-status').textContent = '✅ PNG downloaded!';
+  });
+  document.getElementById('btn-share-copy-img')?.addEventListener('click', () => {
+    const canvas = document.getElementById('share-card-preview');
+    if (!canvas || !navigator.clipboard || typeof ClipboardItem === 'undefined') {
+      document.getElementById('share-card-status').textContent = '💡 Please use Download PNG.';
+      return;
+    }
+    canvas.toBlob(async (blob) => {
+      if (!blob) return;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        document.getElementById('share-card-status').textContent = '✅ Image copied to clipboard!';
+      } catch (_) {
+        document.getElementById('share-card-status').textContent = '💡 Please use Download PNG.';
+      }
+    }, 'image/png');
+  });
+
+  window.addEventListener('hashchange', checkHomeworkUrlHash);
 }
 
 window.addEventListener('DOMContentLoaded', init);

@@ -363,29 +363,23 @@ body {
   transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
-/* 頂部自動收縮抽屜 (Overlay，絕不推動下方排版) */
+/* 頂部常駐工具列（正常流排不遮擋下方任何按鈕；全螢幕或手動收合時切換為極簡膠囊） */
 #top-drawer {
   background-color: var(--bg-drawer);
   border-bottom: 1px solid var(--border-subtle);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transform: translateY(-102%);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
-#top-drawer.drawer-open {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
+#top-drawer:not(.drawer-open) {
+  display: none;
 }
 
-/* 頂部收縮狀態的極簡提示膠囊 */
 .pointer-events-auto {
   pointer-events: auto;
 }
 
+/* 頂部收縮狀態的極簡提示膠囊（僅在全螢幕或手動收合主選單時出現） */
 #drawer-handle {
   background-color: var(--bg-handle);
   border: 1px solid var(--border-subtle);
@@ -394,15 +388,12 @@ body {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-#top-drawer.drawer-open ~ #top-hover-zone #drawer-handle {
-  opacity: 0;
-  pointer-events: none;
+#top-drawer.drawer-open ~ #top-hover-zone {
+  display: none;
 }
 
-/* 報告頁與設定頁在選單展開時自動預留上方空間，不遮擋頂部按鈕（練習頁維持 100vh 零位移浮層） */
-#top-drawer.drawer-open ~ main #view-reports,
-#top-drawer.drawer-open ~ main #view-options {
-  padding-top: 2.75rem;
+#top-drawer.drawer-open ~ main {
+  padding-top: 0.75rem;
 }
 
 /* 嚴格固定高度題目框：無論內容多寡絕不撐開高度 */
@@ -533,13 +524,13 @@ body.projector-mode .word-zhuyin-sub {
 </head>
 <body class="h-screen w-screen overflow-hidden flex flex-col relative">
 
-  <!-- ==================== 頂部點擊展開主選單抽屜 (Overlay 浮層，不推動下方排版) ==================== -->
-  <header id="top-drawer" class="fixed top-0 left-0 right-0 z-50 shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col gap-2">
-      <!-- 第一列：核心分頁 ｜ 教學與說明 ｜ 環境與控制（移除與頂部膠囊重複的欄位，單列置中平衡） -->
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <div class="flex items-center justify-center gap-2.5 flex-wrap">
-          <span id="app-brand-title" data-i18n="appTitle" class="text-base sm:text-lg font-black tracking-tight text-sky-600 dark:text-sky-400 shrink-0">全方位打字練習</span>
+  <!-- ==================== 頂部常駐主選單（正常排版永不遮擋；全螢幕或按 ▲ 時收合） ==================== -->
+  <header id="top-drawer" class="drawer-open relative z-40 shrink-0 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-col gap-1.5">
+      <!-- 第一列：核心分頁 ｜ 鍵盤・語言・帳號 ｜ 工具與環境 -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+          <span id="app-brand-title" data-i18n="appTitle" class="text-sm sm:text-base font-black tracking-tight text-sky-600 dark:text-sky-400 shrink-0">全方位打字練習</span>
           <nav class="flex items-center gap-1 flex-wrap justify-center" id="main-nav">
             <button data-tab="lessons" data-i18n="navLessons" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white">課程練習</button>
             <button data-tab="words" data-i18n="navWords" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">詞彙實戰</button>
@@ -551,13 +542,22 @@ body.projector-mode .word-zhuyin-sub {
         <span class="hidden lg:inline opacity-25 text-xs">|</span>
 
         <div class="flex items-center justify-center gap-1.5 text-xs flex-wrap">
-          <button id="btn-open-teacher" data-i18n="navTeacher" type="button" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 border border-violet-500/35">👩‍🏫 作業／批改</button>
-          <button id="btn-open-about" data-i18n="navAbout" type="button" class="px-2.5 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors border border-slate-400/30 opacity-80 hover:opacity-100 hover:border-sky-500">ℹ️ 說明</button>
+          <button id="header-kb-btn" type="button" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
+            <span>⌨️</span><span id="header-kb-label">🇹🇼 注音</span><span class="text-[10px] opacity-65">▾</span>
+          </button>
+          <button id="header-lang-btn" type="button" class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-bold hover:opacity-90 flex items-center gap-1 transition cursor-pointer">
+            <span>🌐</span><span id="header-lang-label">繁中</span><span class="text-[10px] opacity-65">▾</span>
+          </button>
+          <button id="btn-open-account" type="button" class="px-2.5 py-1 rounded-full bg-slate-500/10 hover:bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-slate-400/30 font-bold transition flex items-center gap-1 cursor-pointer">
+            <span>👤</span><span id="drawer-user-name">預設使用者</span>
+          </button>
         </div>
 
         <span class="hidden lg:inline opacity-25 text-xs">|</span>
 
         <div class="flex items-center justify-center gap-1.5 text-xs flex-wrap">
+          <button id="btn-open-teacher" data-i18n="navTeacher" type="button" class="px-2.5 py-1 rounded-full font-bold transition-colors bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 border border-violet-500/35">👩‍🏫 作業／批改</button>
+          <button id="btn-open-about" data-i18n="navAbout" type="button" class="px-2.5 py-1 rounded-full font-bold transition-colors border border-slate-400/30 opacity-80 hover:opacity-100 hover:border-sky-500">ℹ️ 說明</button>
           <select id="drawer-theme-select" class="px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
             <option value="light" data-i18n="theme_light">☀ 柔和米白</option>
             <option value="sage" data-i18n="theme_sage">🌿 護眼豆沙綠</option>
@@ -576,10 +576,7 @@ body.projector-mode .word-zhuyin-sub {
           <button id="btn-fullscreen" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">
             ⛶ 全螢幕
           </button>
-          <button id="btn-pin-drawer" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition">
-            📌 釘選
-          </button>
-          <button id="btn-close-drawer" type="button" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-rose-500 font-bold opacity-75 hover:opacity-100 transition">✕</button>
+          <button id="btn-close-drawer" type="button" title="Collapse" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold opacity-75 hover:opacity-100 transition">▲</button>
         </div>
       </div>
 
@@ -695,7 +692,7 @@ body.projector-mode .word-zhuyin-sub {
   </div>
 
   <!-- 首頁極簡 ⌨️ 練習鍵盤 × 🌐 介面語言 快速切換彈出卡片（兩區清楚分離、置中平衡） -->
-  <div id="lang-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" style="top: 2.75rem;">
+  <div id="lang-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" style="top: 3.25rem;">
     <div id="lang-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 sm:p-5 shadow-2xl border border-sky-500/30 max-w-2xl w-full flex flex-col gap-4 max-h-[82vh] overflow-y-auto">
       <div class="flex flex-col items-center gap-2">
         <div class="flex items-center justify-center gap-1.5 text-xs font-black text-sky-600 dark:text-sky-400">
@@ -38314,10 +38311,7 @@ function handleKeyDown(e) {
     return;
   }
 
-  // 開始打字時自動收起未釘選的頂部設定浮層，最大化專注區域
-  if (!state.drawerPinned) {
-    setDrawerOpen(false);
-  }
+  // 打字時維持頂部常駐選單不亂消失；僅在全螢幕或手動按 ▲ 收合時隱藏
 
   const target = state.flatTargets[state.cursor];
   if (!target) return;
@@ -38568,6 +38562,11 @@ function setDrawerOpen(open) {
   if (!drawer) return;
   clearTimeout(state.drawerCloseTimer);
   drawer.classList.toggle('drawer-open', open);
+  requestAnimationFrame(() => {
+    if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
+    if (typeof fitPromptToSingleLine === 'function') fitPromptToSingleLine();
+    if (typeof updateKeyboardVisuals === 'function') updateKeyboardVisuals();
+  });
 }
 
 function scheduleDrawerClose() {
@@ -38755,9 +38754,8 @@ function syncFullscreenButton() {
   const btn = document.getElementById('btn-fullscreen');
   if (!btn) return;
   btn.textContent = document.fullscreenElement ? t('fullscreenExit') : t('fullscreenEnter');
-  if (document.fullscreenElement && !state.drawerPinned) {
-    setDrawerOpen(false);
-  }
+  // 進入全螢幕時自動收合選單專注練習；離開全螢幕自動恢復常駐選單
+  setDrawerOpen(!document.fullscreenElement);
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
@@ -39382,10 +39380,14 @@ function applyUiLanguage() {
 
   const hudKbLabel = document.getElementById('hud-kb-label');
   const hudLangLabel = document.getElementById('hud-lang-label');
+  const hdrKbLabel = document.getElementById('header-kb-label');
+  const hdrLangLabel = document.getElementById('header-lang-label');
   const kbMeta = (typeof KEYBOARD_LAYOUTS !== 'undefined' && KEYBOARD_LAYOUTS.find(k => k.id === layout)) || { short: layout };
   const uiMeta = (typeof UI_LANGUAGES !== 'undefined' && UI_LANGUAGES.find(u => u.id === lang)) || { short: lang };
   if (hudKbLabel) hudKbLabel.textContent = kbMeta.short;
   if (hudLangLabel) hudLangLabel.textContent = uiMeta.short;
+  if (hdrKbLabel) hdrKbLabel.textContent = kbMeta.short;
+  if (hdrLangLabel) hdrLangLabel.textContent = uiMeta.short;
   renderLangKeyboardWalls();
   updateOnboardingUI();
 
@@ -39867,7 +39869,7 @@ function init() {
   bindUiLangSelect('drawer-uilang-select');
   bindUiLangSelect('opt-uilang-select');
 
-  // 頂部主選單改為純點擊展開（不因滑鼠移過自動蓋掉頂部快捷按鈕，零誤觸干擾）
+  // 頂部常駐選單收合／展開（平時常駐不亂收，全螢幕或按 ▲ 收合、按 ☰ 選單展開）
   const drawer = document.getElementById('top-drawer');
   const btnOpenMenu = document.getElementById('btn-open-menu');
   const btnCloseDrawer = document.getElementById('btn-close-drawer');
@@ -39875,8 +39877,7 @@ function init() {
 
   btnOpenMenu?.addEventListener('click', (e) => {
     e.stopPropagation();
-    const isOpen = drawer?.classList.contains('drawer-open');
-    setDrawerOpen(!isOpen);
+    setDrawerOpen(true);
     e.currentTarget.blur();
   });
   btnCloseDrawer?.addEventListener('click', (e) => {
@@ -39884,14 +39885,8 @@ function init() {
     setDrawerOpen(false);
     e.currentTarget.blur();
   });
-  document.addEventListener('click', (e) => {
-    if (!drawer || !drawer.classList.contains('drawer-open') || state.drawerPinned) return;
-    if (state.tab === 'reports' || state.tab === 'options') return;
-    if (drawer.contains(e.target) || (btnOpenMenu && btnOpenMenu.contains(e.target))) return;
-    setDrawerOpen(false);
-  });
 
-  btnPin.addEventListener('click', (e) => {
+  btnPin?.addEventListener('click', (e) => {
     state.drawerPinned = !state.drawerPinned;
     btnPin.textContent = state.drawerPinned ? t('pinActive') : t('pinIdle');
     btnPin.classList.toggle('bg-sky-600', state.drawerPinned);
@@ -40245,9 +40240,13 @@ function init() {
   };
   document.getElementById('hud-lang-btn')?.addEventListener('click', toggleLangPopover);
   document.getElementById('hud-kb-btn')?.addEventListener('click', toggleLangPopover);
+  document.getElementById('header-lang-btn')?.addEventListener('click', toggleLangPopover);
+  document.getElementById('header-kb-btn')?.addEventListener('click', toggleLangPopover);
   document.addEventListener('click', (e) => {
     if (langPopover && !langPopover.classList.contains('hidden')) {
-      if (langPopoverCard && !langPopoverCard.contains(e.target) && !e.target.closest('#hud-lang-btn') && !e.target.closest('#hud-kb-btn')) {
+      if (langPopoverCard && !langPopoverCard.contains(e.target)
+          && !e.target.closest('#hud-lang-btn') && !e.target.closest('#hud-kb-btn')
+          && !e.target.closest('#header-lang-btn') && !e.target.closest('#header-kb-btn')) {
         langPopover.classList.add('hidden');
       }
     }

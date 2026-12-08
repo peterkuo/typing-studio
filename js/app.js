@@ -2448,10 +2448,7 @@ function handleKeyDown(e) {
     return;
   }
 
-  // 開始打字時自動收起未釘選的頂部設定浮層，最大化專注區域
-  if (!state.drawerPinned) {
-    setDrawerOpen(false);
-  }
+  // 打字時維持頂部常駐選單不亂消失；僅在全螢幕或手動按 ▲ 收合時隱藏
 
   const target = state.flatTargets[state.cursor];
   if (!target) return;
@@ -2702,6 +2699,11 @@ function setDrawerOpen(open) {
   if (!drawer) return;
   clearTimeout(state.drawerCloseTimer);
   drawer.classList.toggle('drawer-open', open);
+  requestAnimationFrame(() => {
+    if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
+    if (typeof fitPromptToSingleLine === 'function') fitPromptToSingleLine();
+    if (typeof updateKeyboardVisuals === 'function') updateKeyboardVisuals();
+  });
 }
 
 function scheduleDrawerClose() {
@@ -2889,9 +2891,8 @@ function syncFullscreenButton() {
   const btn = document.getElementById('btn-fullscreen');
   if (!btn) return;
   btn.textContent = document.fullscreenElement ? t('fullscreenExit') : t('fullscreenEnter');
-  if (document.fullscreenElement && !state.drawerPinned) {
-    setDrawerOpen(false);
-  }
+  // 進入全螢幕時自動收合選單專注練習；離開全螢幕自動恢復常駐選單
+  setDrawerOpen(!document.fullscreenElement);
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
@@ -3516,10 +3517,14 @@ function applyUiLanguage() {
 
   const hudKbLabel = document.getElementById('hud-kb-label');
   const hudLangLabel = document.getElementById('hud-lang-label');
+  const hdrKbLabel = document.getElementById('header-kb-label');
+  const hdrLangLabel = document.getElementById('header-lang-label');
   const kbMeta = (typeof KEYBOARD_LAYOUTS !== 'undefined' && KEYBOARD_LAYOUTS.find(k => k.id === layout)) || { short: layout };
   const uiMeta = (typeof UI_LANGUAGES !== 'undefined' && UI_LANGUAGES.find(u => u.id === lang)) || { short: lang };
   if (hudKbLabel) hudKbLabel.textContent = kbMeta.short;
   if (hudLangLabel) hudLangLabel.textContent = uiMeta.short;
+  if (hdrKbLabel) hdrKbLabel.textContent = kbMeta.short;
+  if (hdrLangLabel) hdrLangLabel.textContent = uiMeta.short;
   renderLangKeyboardWalls();
   updateOnboardingUI();
 
@@ -4001,7 +4006,7 @@ function init() {
   bindUiLangSelect('drawer-uilang-select');
   bindUiLangSelect('opt-uilang-select');
 
-  // 頂部主選單改為純點擊展開（不因滑鼠移過自動蓋掉頂部快捷按鈕，零誤觸干擾）
+  // 頂部常駐選單收合／展開（平時常駐不亂收，全螢幕或按 ▲ 收合、按 ☰ 選單展開）
   const drawer = document.getElementById('top-drawer');
   const btnOpenMenu = document.getElementById('btn-open-menu');
   const btnCloseDrawer = document.getElementById('btn-close-drawer');
@@ -4009,8 +4014,7 @@ function init() {
 
   btnOpenMenu?.addEventListener('click', (e) => {
     e.stopPropagation();
-    const isOpen = drawer?.classList.contains('drawer-open');
-    setDrawerOpen(!isOpen);
+    setDrawerOpen(true);
     e.currentTarget.blur();
   });
   btnCloseDrawer?.addEventListener('click', (e) => {
@@ -4018,14 +4022,8 @@ function init() {
     setDrawerOpen(false);
     e.currentTarget.blur();
   });
-  document.addEventListener('click', (e) => {
-    if (!drawer || !drawer.classList.contains('drawer-open') || state.drawerPinned) return;
-    if (state.tab === 'reports' || state.tab === 'options') return;
-    if (drawer.contains(e.target) || (btnOpenMenu && btnOpenMenu.contains(e.target))) return;
-    setDrawerOpen(false);
-  });
 
-  btnPin.addEventListener('click', (e) => {
+  btnPin?.addEventListener('click', (e) => {
     state.drawerPinned = !state.drawerPinned;
     btnPin.textContent = state.drawerPinned ? t('pinActive') : t('pinIdle');
     btnPin.classList.toggle('bg-sky-600', state.drawerPinned);
@@ -4379,9 +4377,13 @@ function init() {
   };
   document.getElementById('hud-lang-btn')?.addEventListener('click', toggleLangPopover);
   document.getElementById('hud-kb-btn')?.addEventListener('click', toggleLangPopover);
+  document.getElementById('header-lang-btn')?.addEventListener('click', toggleLangPopover);
+  document.getElementById('header-kb-btn')?.addEventListener('click', toggleLangPopover);
   document.addEventListener('click', (e) => {
     if (langPopover && !langPopover.classList.contains('hidden')) {
-      if (langPopoverCard && !langPopoverCard.contains(e.target) && !e.target.closest('#hud-lang-btn') && !e.target.closest('#hud-kb-btn')) {
+      if (langPopoverCard && !langPopoverCard.contains(e.target)
+          && !e.target.closest('#hud-lang-btn') && !e.target.closest('#hud-kb-btn')
+          && !e.target.closest('#header-lang-btn') && !e.target.closest('#header-kb-btn')) {
         langPopover.classList.add('hidden');
       }
     }

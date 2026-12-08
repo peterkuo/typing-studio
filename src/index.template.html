@@ -27,9 +27,9 @@
   <!-- ==================== 頂部自動收縮設定抽屜 (Overlay 浮層，不推動下方排版) ==================== -->
   <header id="top-drawer" class="fixed top-0 left-0 right-0 z-50 shadow-lg">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col gap-2">
-      <!-- 第一列：品牌、分頁導覽、即時數據、主題與全螢幕 -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 sm:gap-3.5 flex-wrap">
+      <!-- 第一列：品牌、分頁導覽、即時數據、主題與全螢幕（置中平衡排版，換行不偏左） -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <div class="flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
           <div class="flex items-center gap-2 shrink-0">
             <span id="app-brand-title" data-i18n="appTitle" class="text-base sm:text-lg font-black tracking-tight text-sky-600 dark:text-sky-400">全方位打字練習</span>
           </div>
@@ -51,7 +51,7 @@
           </nav>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 text-xs flex-wrap">
+        <div class="flex items-center justify-center gap-1.5 sm:gap-2 text-xs flex-wrap">
           <button id="btn-open-account" class="px-2.5 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 font-bold transition flex items-center gap-1">
             <span>👤</span>
             <span id="drawer-user-name">預設使用者</span>
@@ -91,10 +91,10 @@
         </div>
       </div>
 
-      <!-- 第二列：課程 / 詞彙快捷控制列 (僅在練習分頁顯示) -->
-      <div id="drawer-practice-controls" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-400/20 text-xs">
+      <!-- 第二列：課程 / 詞彙快捷控制列 (置中平衡排版) -->
+      <div id="drawer-practice-controls" class="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-slate-400/20 text-xs">
         <!-- 課程選擇 (Lessons) -->
-        <div id="lesson-controls" class="flex items-center gap-2 flex-wrap">
+        <div id="lesson-controls" class="flex items-center justify-center gap-2 flex-wrap">
           <span data-i18n="lessonLabel" class="font-bold opacity-70">課程：</span>
           <select id="lesson-select" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <div class="flex items-center gap-1">
@@ -106,7 +106,7 @@
         </div>
 
         <!-- 詞彙實戰控制 (Words) -->
-        <div id="word-controls" class="hidden flex items-center gap-2 flex-wrap">
+        <div id="word-controls" class="hidden flex items-center justify-center gap-2 flex-wrap">
           <select id="zh-deck-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="en-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="ja-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
@@ -138,7 +138,7 @@
         </div>
 
         <!-- 右側快捷開關 -->
-        <div class="flex items-center gap-3 flex-wrap">
+        <div class="flex items-center justify-center gap-3 flex-wrap">
           <label class="flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" id="toggle-hands" checked class="w-3.5 h-3.5 accent-sky-600 cursor-pointer">
             <span data-i18n="toggleHands">浮動手形</span>
@@ -202,22 +202,22 @@
     </div>
   </div>
 
-  <!-- 首頁極簡 ⌨️ 練習鍵盤 × 🌐 介面語言 快速切換彈出卡片（兩區清楚分離） -->
+  <!-- 首頁極簡 ⌨️ 練習鍵盤 × 🌐 介面語言 快速切換彈出卡片（兩區清楚分離、置中平衡） -->
   <div id="lang-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" style="top: 2.75rem;">
     <div id="lang-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 sm:p-5 shadow-2xl border border-sky-500/30 max-w-2xl w-full flex flex-col gap-4 max-h-[82vh] overflow-y-auto">
-      <div class="flex flex-col gap-2">
-        <div class="flex items-center gap-1.5 text-xs font-black text-sky-600 dark:text-sky-400">
+      <div class="flex flex-col items-center gap-2">
+        <div class="flex items-center justify-center gap-1.5 text-xs font-black text-sky-600 dark:text-sky-400">
           <span>🌐</span>
           <span data-i18n="optUiLangLabel">介面語言（UI Language）</span>
         </div>
-        <div id="pop-uilang-pills" class="flex items-center gap-1.5 flex-wrap"></div>
+        <div id="pop-uilang-pills" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
       </div>
-      <div class="flex flex-col gap-2 pt-3 border-t border-slate-400/20">
-        <div class="flex items-center gap-1.5 text-xs font-black text-emerald-600 dark:text-emerald-400">
+      <div class="flex flex-col items-center gap-2 pt-3 border-t border-slate-400/20">
+        <div class="flex items-center justify-center gap-1.5 text-xs font-black text-emerald-600 dark:text-emerald-400">
           <span>⌨️</span>
           <span data-i18n="optKbLabel">練習鍵盤（Target Keyboard）</span>
         </div>
-        <div id="pop-keyboard-pills" class="flex items-center gap-1.5 flex-wrap"></div>
+        <div id="pop-keyboard-pills" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
       </div>
     </div>
   </div>

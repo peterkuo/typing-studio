@@ -799,7 +799,7 @@ favorite	喜歡的事物	最愛	お気に入り	즐겨	favoritos	favorita	kesuka
 taste	味道	味道	味見		degustar	gosto	rame	nếm	probieren	gusti	goûter	lezzet	вкус	تذوق
 prince	王子	王子	プリンス	프린스	principe	principe	pangeran	hoàng	fürst	principe	prince	prens	принц	برنس
 form	形狀	形式	形式	형식	forma	formar	formulir	mẫu	formular	forma	forme	formu	форме	شكل
-silly	愚蠢的	傻	バカ	바보	tonto	bobo	konyol	silly	dumm	sciocca	idiot	şapşal	глупая	سخيف
+silly	愚蠢的	傻			tonto	bobo	konyol	silly	dumm	sciocca		şapşal	глупая	سخيف
 mention	提到	提及	言及	언급	mención	mencionar	menyebutkan		erwähnung	menzionare	mentionner		упомянуть	
 build	建立	建	構築	빌드	construya	construir	membangun		bauen	costruisci	bâtir	inşa	строить	بناء
 throat	咽喉	喉	咽喉	목구멍	garganta	garganta	tenggorokan	họng	kehle	gola	gorge	boğaz	горла	حنجرة
@@ -915,7 +915,7 @@ pardon	原諒		恩赦		perdon	perdão	grasi		vergebung		pardonnez		пардон
 vote	投票	表決	投票	투표	voto	votação	suara	vote	abstimmung	vota	votez	oylar	голосования	التصويت
 national	國家的	國家	国民	국립	nacionales	nacionais	gimn	gạt	nationaler	nazionale	nationaux	millî	национальные	الوطنية
 super	跑龍套角色	超	スーパー	슈퍼	súper	super	super	siêu	super	super	super	süper	супер	سوبر
-natural	白癡	自然	自然	자연	naturalidad	naturais	alamiah	chích	natürlichen	naturali	naturel	doğal	естественные	الطبيعية
+natural	自然的	自然	自然	자연	naturalidad	naturais	alamiah	chích	natürlichen	naturali	naturel	doğal	естественные	الطبيعية
 copy	副本	複製	コピー	복사	copiar	copiar	menyalin	chép	abschrift	copiare	copiez	kopya	копирование	نسخة
 plus	加上	加上	プラス	플러스	además	plus	ditambah	cộng	zzgl	plus	plus	artı	плюс	زايد
 cake	蛋糕	蛋糕	ケーキ	케이크	pastel	bolos	kue	bánh	torten	torta	gateau	pasta	торт	كعك
@@ -1020,7 +1020,6 @@ member	成員	會員	メンバ	멤버	miembro	membro	anggota		mitglieds	membro	m
 enter	進入	輸入		입력	entrar	entra	masukkan	nhập	geben	inserisci	entrer	girin	войти	ادخال
 garden	花園	園	庭園	가든	jardín	jardim	masya	vườn	gartenanlage	giardino	jardins	bahçe	гарден	حديقة
 brave	勇敢的	勇者	ブレイブ	용감한	valiente	bravo	berani		tapfer	coraggiosi	braves	cesur	храбрый	شجاع
-pig	豬	豬	ブタ	돼지	cerdo	porco	babi	lợn	schweine	suino	cochon	domuz	свинья	خنزير
 model	模型	模範	モデル	모델	modelos	modelo	model	model	vorbild	modello	modele	manken	модели	الموديل
 finger	手指	指頭	フィンガー	핑거	dedo	dedo	jari	finger	fingern	dito	doigt	parmağı	палец	اصبع
 medicine	藥	藥品	医学	의학	medicina	remédio	kedokteran	thuốc	medikament	medicina	médecine	ilaçlar	медицина	الطب
@@ -1297,7 +1296,7 @@ debt	債務	債務	債務	채무	deudas	dívida	utang	nợ	schuld	indebitamento	
 wire	電線	電線	ワイヤ	와이어	alambre	arame	kawat	dây	draht	fili	fils	kablo	провод	السلك
 circle	圓周	圓形	サークル	서클	circunferencia	círculo	lingkar	tròn	kreis	cerchio	cercle	daire	круг	الدائرة
 approach	接近		進入	접근법	enfoque	abordagem	dekati		vorgehensweise	avvicinamento	approche	yaklaşım	подход	نهج
-tail	尾部	尾巴	尾翼	꼬리	rabo	cauda	ekor	đuôi	schwanz	coda	queue	kuyruk	хвост	الذيل
+tail	尾部	尾巴	尾翼	꼬리	rabo	cauda	ekor	đuôi		coda	queue	kuyruk	хвост	الذيل
 education	教育	教育	教育	교육학	educación	educação	edukasi		ausbildung	istruzione	enseignement	eğitim	просвещение	تعليم
 library	圖書館	圖書館	図書館	도서관	biblioteca	biblioteca	pustaka		bücherei	biblioteca	bibliothèque	kütüphane	библиотеки	مكتبة
 current	湧流	電流	現在	현재	actualidad	correntes	arus		aktuell	attuali	actuel	güncel	текущий	التيار
@@ -1533,7 +1532,6 @@ parent	父母	家長		부모	progenitor	pais	orangtua		muttergesellschaft	genito
 album	粘貼簿	相簿	アルバム	앨범	álbum	álbum	album	album	fotoalbum	album	album	albüm	альбом	الالبوم
 helpful	有幫助的		役立つ		servicial	útil	menolong		hilfreiche	utile	serviable	yararlı	полезное	مفيدة
 supper	晚餐	晚餐	夜食	만찬	cena	ceia	perjamuan		abendbrot	cena	souper		ужин	
-coke	可口可樂	可樂	コーク	코카콜라	coque	cocaína	kokain	coca	kokerei	cocaina	cocaïne	cola	кокс	الكوكا
 highway	公路	高速公路	ハイウェイ	고속도로	autovía	rodovia	highway		autobahn	autostrada	route	otoban	шоссе	
 diet	日常飲食	飲食	ダイエット	다이어트	dieta	dietas	diet	diêt	futter	dieta	diète	rejim	рацион	حمية
 thirsty	口渴的	渴了		목마른	sedientos	sede	kehausan	khát	durst	sete	assoiffé	susamış	жажда	عطشان
@@ -1950,7 +1948,6 @@ lantern	燈籠	燈籠	ランタン	랜턴	linterna	lanterna	lentera	toulouse	lat
 combine	聯合	結合	組み合わせ	결합	combinan	combinar	gabungkan		kombiniert	combina	combiner	birleştir	объединять	
 noodle	面條	麵條	麺類	국수	fideos		bakmi	mì	nudel	noodle	nouilles	erişte	лапша	
 restroom	洗手間		洗面所	화장실			toilet		toiletten			tuvalet		
-heroine	巾幗英雄	女主角	ヒロイン		heroína	heroína		heroine	heldin	eroina	héroïne	kahraman	героиня	البطلة
 dictionary	字典	詞典	辞書	사전	diccionario	dicionário	kamus	điển	wörterbuch	dizionario	dictionnaire	sözlük	словарь	قاموس
 spelling	拼	拼字	つづり	철자	ortografía	ortografia	mengeja	spell	rechtschreibung	ortografia	orthographe	heceleme	написание	التهجئة
 riches	財富	財富	金持ち	재물	riquezas	riquezas	kekayaan	riches	reichtums	ricchezze	richesse	zenginlik	богатства	ثروات
@@ -2152,7 +2149,7 @@ theory	理論	理論	セオリー	이론	teoría	teorias	teori	thuyết	theorie	
 permission	許可	允許	許可	권한	permiso	permissão	ijin	phép	berechtigung	permesso	autorisation	izni	разрешите	تصريح
 barely	幾乎不	勉強	辛うじて	간신히	apenas	mal	nyaris	khan	kaum				еле	
 regret	遺憾	後悔	後悔	후회	pesar	arrependimentos	penyesalan		bedauern	rimpianto	regrette	pişmanlık	сожаление	الندم
-assistant	助手	助手	助手	조교	auxiliar	assistente	pembantu	ass	assistentin	assistente	adjointe	yardımcı	ассистент	مساعد
+assistant	助手	助手	助手	조교	auxiliar	assistente	pembantu		assistentin	assistente	adjointe	yardımcı	ассистент	مساعد
 rush	匆促	急	ラッシュ	러쉬	rush	rush	rush	rush	eile	fretta	ruée	acele	раш	راش
 rough	粗糙的東西	毛坯	ラフ		duro	áspero	kasar	rough	grob	rude	rude	sert	жесть	الخام
 professional	專業人才	專業	プロフェッショナル	프로페셔널	profesional	profissionais	profesional		fachmann	professionale	professionnels	mesleki	профессиональное	مهنية
@@ -2170,7 +2167,7 @@ familiar	熟悉的	熟悉	おなじみ	익숙한	familiarizado	familiarizado	akr
 insurance	保險	保險費	保険	보험	aseguradoras	seguros	asuransi		versicherung	assicurazione	assurances	sigortası	страховка	التامين
 political	政治的	政治		정치	político	politico	politik		politischen	politico		siyasi	политических	السياسي
 site	位置	網站	サイト	사이트	sitio	sítio	situs	website	website	sito	site	sitede	сайт	
-horn	角	牛角	クラクション		bocina	corno	terompet	sừng	horn	corno	trompette	boynuz	хорн	هورن
+horn	角	牛角	クラクション		bocina		terompet	sừng	horn		trompette	boynuz	хорн	هورن
 pity	遺憾	可惜	哀れみ		lastima	piedade	kasihan		erbarmen	peccato	pitié	yazık	жаль	شفقة
 ashamed	慚愧的		恥ずかしい	부끄러워	avergonzado	envergonhada	malu		schämen		honteuse	utanç	стыдно	
 assume	假定				asumir	assumam	berasumsi		annehmen		présumer	farz		نفترض
@@ -2231,7 +2228,7 @@ presence	出席	存在		존재	presencia	presença	kehadirannya		vorhandensein	p
 precious	寶貴的	珍貴	尊い	소중한	precioso	precioso	berharga	quý	kostbar	pregiati	précieux	degerli	прелесть	الثمينة
 exchange	交換	兌換	交換	교환	canje	troca	tukar		austausch	scambio	échange	takas	биржа	تبادل
 convince	說服	說服		설득	convencer	convence	yakinkan		überzeugen	convincere	convaincre	ikna	убедить	اقنع
-beast	畜生	野獸	野獣	짐승	bestia	fera	binatang	tã	biest	bestia	bête	canavar	чудовище	الوحش
+beast	野獸	野獸	野獣	짐승	bestia	fera	binatang	tã	biest	bestia	bête	canavar	чудовище	الوحش
 drag	拖	阻力	ドラッグ	끌기	arrastra	arrasto	seret	lôi	schleppen	trascinare	traîner	sürükle		اسحب
 creature	人	生物	生き物	생명체	criatura	criatura	makhluk		kreatur	creatura	créature	yaratık	тварь	مخلوق
 shift	變化	輪班	シフト	쉬프트	turno	turno	pergeseran	ca	schicht	spostamento	maj	vardiya	сдвиг	مناوبة
@@ -2772,7 +2769,6 @@ compete	競爭	競爭		경쟁	compite	competir	bersaing		konkurrieren	competere	
 democracy	民主政治	民主	民主主義	민주주의	democracia	democracia	demokrasi		demokratie	democrazia	démocratie	demokrasi	демократии	الديمقراطية
 technical	技術上的	技術	テクニカル	테크니컬	tecnica	técnicos	teknis		technischer	tecnica	technique	teknik	технические	تقنية
 shepherd	牧羊人	牧羊人	シェパード	양치기	pastor	pastor	gembala	shepherd	hirten	pastore	berger	çoban	шепард	الراعي
-brutal	殘忍的	野蠻			brutales	brutais	brutal	brutal	brutalen	brutale	brutale	acımasız	жестокие	وحشية
 vain	無價值的	虛榮			vanos	vaidosa	sia		umsonst	vana	vains			عبثا
 retire	隱居		引退	은퇴	retirarse	aposentar			ruhestand					
 inspiration	靈感	激勵	インスピレーション	영감	inspiración	inspiração	inspirasi	inspiration	anregungen	ispirazioni	inspiration	ilham	вдохновение	الهام
@@ -3217,7 +3213,6 @@ drift	漂流物	漂移	ドリフト	드리프트	deriva	deriva	melayang	trôi	tr
 demonstrate	示範				demuestre	demonstrar	menunjukkan		nachweisen	dimostrare	démontrer		демонстрировать	
 beggar	乞丐	乞丐	乞食		mendigo	mendigo	pengemis	beggar	bettler	mendicante	mendiant	dilenci	нищий	المتسول
 roar	吼	吼吼			rugir	rugir	mengaum	gầm	brüllen	ruggito	rugissement	roar		
-queer	怪人			퀴어	maricón	bicha			schwul	frocio	pédé	ibne		
 resignation	辭職	辭職	辞表	사직	dimisión	resignação	pengunduran		kündigung	rassegnazione	résignation	istifa	отставку	استقالة
 blink	眨眼	眨	点滅	깜빡	parpadeo	piscar	berkedip	nháy	blinken	batter	clin	blink		
 reform	改革	改革	改革	개혁개방	reformar	reformar	reformasi		reformieren	riforma	reforme	reformu	реформирование	اصلاح
@@ -4072,7 +4067,7 @@ academy	學院	學院	アカデミー	아카데미아	academia	academia	akademi	
 sneak	鬼鬼祟祟做事	偷偷	こっそり	몰래	escondidas	sneak	menyelinap	lẻn	schleichen			gizlice	тайком	
 testify	證明	作證	証言	증언	testificar	testemunhar	bersaksi		bezeugen	testimoniare	témoigne	tanıklık		يشهد
 serving	服務	serv	給仕		servir	servindo	melayani	serv	servieren	servire	servant	hizmet	служение	تخدم
-rubbish	廢物	垃圾	ごみ	쓰레기	basuras	lixo	sampah		blödsinn	immondizia	détritus	çöp	мусор	
+rubbish	垃圾	垃圾	ごみ	쓰레기	basuras	lixo	sampah		blödsinn	immondizia	détritus	çöp	мусор	
 widow	寡婦	遺孀	未亡人		viuda	viúva	janda	widow	witwe	vedova	veuves	dul	вдовы	الارملة
 random	隨意	隨機	ランダム	무작위	azar	aleatoriamente	acak	cuốc	zufällig	casuale	hasard	rastgele	случайный	عشوائية
 trauma	外傷	創傷	トラウマ	트라우마	traumatismo	traumatismo	trauma	tổn	trauma	traumi	traumatisme	travma	травмы	الصدمة
@@ -4299,7 +4294,6 @@ vacuum	真空	真空	バキューム	진공	vacío	aspirador	vakum		staubsauger	
 corrupt	腐敗的	腐敗		부패	corromper	corrupta	korup		korrupte	corrotti	corrompue	yozlaşmış		الفاسدة
 investigator	調查者			탐정	investigadora	investigadora	penyelidik		ermittler	investigatore	enquêteur	araştırmacı	следователь	
 institution	機構	體制	制度	기관	institución	instituição	institusi	sở	träger	istituzione	institution	enstitü	учреждение	مؤسسة
-alcoholic	酒鬼		アル中	알코올	alcohólicas	alcoólica	beralkohol		alkoholische	alcolizzato	alcoolique	alkollü	алкоголик	
 chapel	小教堂	禮拜堂	チャペル	채플	ermita	capela	kapel	chapel	kapelle	cappella	chapelle	chapel	часовне	شابل
 fabric	織物	布料	布地		tela	tecidos	kain	vải	stoff	tessuto	tissu	kumaş	ткань	النسيج
 pension	養老金	退休金	年金	연금	pensión	pensão	pensiun		rentenversicherung	pensione	retraite	pansiyon	пенсии	
@@ -4319,7 +4313,6 @@ inevitable	不可避免的	無可避免	やむを得ない	불가피한	inevitab
 tick	滴答聲	蜱	ダニ	눈금	tic	assinalar	centang	tắc	ankreuzen	spunta	cocher	tik	тик	تيك
 rival	對手	對手	ライバル	라이벌	rivales	rival	saingan		rivalen	rivali	rivale	rakip	соперник	منافس
 purchase	購買	購買	購入	구매	compra	compra	pembelian	mua	kaufen	acquisto	achats	alışveriş	покупки	شراء
-whisky	威士忌酒	威士忌	ウィスキー	위스키	whisky	whiskey	wiski	whiskey	whiskey	whisky	whisky	viski	виски	
 submit	使服從	提交	送信	제출합니다	presentar	submeter	ajukan	gửi	vorzulegen	invia	soumettre	gönderin		تقديم
 supervisor	管理者	主管			supervisora	supervisora	pengawas		aufsicht	supervisore	superviseur		руководитель	مشرف
 resident	居民		住民	주민	residente	residente	penduduk	resident	ansässig	residenti	résidente	yerleşik	резидент	مقيمة
@@ -4359,7 +4352,6 @@ documentary	記錄片	紀錄片	ドキュメンタリー	다큐멘터리	documen
 donor	捐贈人		ドナー		donantes	doadora	penyumbang		spender	donatore	donateur	verici	донор	متبرع
 mortgage	抵押	抵押		모기지	hipoteca	hipoteca	hipotek	vay	hypothek	ipoteche	hypothèques	ipotek	ипотечных	رهن
 outrageous	暴虐的				escandaloso	ultrajante	keterlaluan	outrageous	unerhört	scandalosa	scandaleux			
-slaughter	殘殺	屠殺	屠殺		matanza	matança	jagal		schlachten	macellazione	abattage	katliam	резня	مذبحة
 legendary	傳說的	傳奇	伝説	전설	legendario	legendário	legendaris		legendäre	leggendario	légendaire	efsanevi	легендарный	الاسطوري
 saddle	鞍	馬鞍	サドル	안장	montura	selim	sadel	sale	sattel	sella	selle	eyer	седло	السرج
 burial	埋葬	喪葬	埋葬	매장	sepultura	enterro	pemakaman	táng	begraben	sepoltura	enfouissement	defin	похороны	الدفن
@@ -4429,7 +4421,6 @@ caution	小心	謹慎	注意	경고	prudencia	precaução			vorsicht	cautela	pru
 obligation	義務	義務	義務	의무	obligación	obrigação	kewajiban		pflicht	obblighi	obligation	yükümlülük	обязанность	الالتزام
 clearance	清除		クリアランス		aclaramiento	apuramento	clearance		freigabe	clearance	clairance		разминированию	الترخيص
 comet	彗星	彗星	彗星	혜성	cometa	cometa	komet	comet	komet	cometa	comètes	kuyruklu	комета	المذنب
-vomit	吐出			구토	vomito	vômito	muntah	spy	kotze	vomito	vomir	kusma	рвота	قيء
 ruthless	無情的	無情			despiadada	impiedoso	kejam		skrupellos	spietati	impitoyable	insafsız	безжалостным	
 doom	厄運		ドゥーム		fatalidad	perdição	azab	doom	verderben	destino	doom	azap	погибель	الهلاك
 aisle	走廊	走道	通路	통로	pasillo	corredor				corridoio	allée	koridor	проход	
@@ -5160,7 +5151,6 @@ cholesterol	膽固醇	膽固醇	コレステロール	콜레스테롤	colesterol
 broth	原汁清湯		ブイヨン	육수	caldo	caldo	kaldu	canh	brühe	brodo	bouillon		бульон	مرق
 devour	吞食	吞食			devorar	devorar	melahap		verschlingen	divorare	dévorer			
 restraint	抑製	克制	拘束	자제	restricción	contenção			zurückhaltung	moderazione	retenue		сдержанность	
-assassinate	暗殺			암살	asesinar	assassinar			ermorden	assassinare	assassiner	suikast		
 mentality	精神力	心態			mentalidad	mentalidade	mentalitas		mentalität	mentalità	mentalité	zihniyeti	менталитет	العقلية
 strand	股	strand			strand	vertente	strand	strand	teilbereich	strand	volet	strand	strand	
 tedious	沉悶的				tedioso	entediante					fastidieux			
@@ -6124,7 +6114,6 @@ options	選擇	選項	オプション	옵션	opciones	opções	opsi		optionen	op
 britain	英國	不列顛		브리튼	britania		britania	britain	großbritannien			britanya	британия	بريطانيا
 countries	國家	國家	国々	나라	paises	países	negara	quốc	länder	paesi	pays	ülkeler	стран	بلدان
 companies	公司	公司	会社	회사	compañias	companhias	perusahaan	ty	unternehmen	aziende	compagnies	firmalar	компаниям	الشركات
-homicide	殺人	凶案	殺人	살인	homicidios	homicídios	pembunuhan		mordfall	omicidi	homicides	cinayet	убийство	
 dishes	餐具	菜	ディッシュ	접시	platillos	louças	piring	món	gerichte	piatti	vaisselle	yemekler	посуда	صحون
 sales	銷售的	銷售	販売	매출	rebajas	vendas	penjualan	bán	vertrieb	vendite	soldes	satış	продажа	المبيعات
 informed	見多識廣的				informada	informada	diinformasikan	informe	informierte	informate	informée	bilgili	информировать	
@@ -6190,11 +6179,9 @@ photographs	照片	照片	写真	사진들	fotografias	fotografias	foto		fotogra
 physically	按自然規律				físicamente	fisicamente	fisik		physisch	fisicamente	physiquement		физически	بدنيا
 stations	車站	站	えき	스테이션	estaciones	estações	stasiun	trạm	tankstellen	stazioni	gares	istasyonlar	станций	محطات
 elements	原理	元素	要素	원소	elementos	elementos	unsur		elementen	elementi	éléments	unsurlar	элементы	عناصر
-autopsy	驗屍	驗屍	検死	부검	autopsia	autópsia	otopsi		autopsie	autopsia	autopsie	otopsi	вскрытия	التشريح
 relieved	寬慰的			해소	aliviada	aliviada	lega		erleichtert	sollevata	soulagés	rahatlamış	облегчение	مرتاح
 remaining	剩餘的	剩餘	残り	남음	restante	remanescente	sisa		übrig	rimanente	restantes	kaldı	оставшийся	المتبقية
 roommate	住在同室的人	室友		룸메이트	compañera		sekamar		mitbewohnerin	coinquilina	coloc		соседка	
-scum	浮渣		クズ	scum	escoria	escória	buih	bã	abschaum	feccia	ordure			
 dated	有日期的	dat	dat	dat	fechado	datada	tertanggal	dat	ausgegangen	datati	datés	tarihli	dat	dat
 clubs	梅花	俱樂部	クラブ	클럽	palos	discotecas	klub	clb	diskotheken	club	discothèques	kulüpler	клубы	نوادي
 defence	防衛	國防	ディフェンス	방위	defensa	defesa	pembela		verteidigungspolitik	difesa	défense	defans	защита	دفاع
@@ -6219,7 +6206,6 @@ pierce	刺穿	pierce	ピアス	피어스	pierce	pierce	pierce	pierce	pierce	pier
 handling	處理	處理	ハンドリング	처리	manejo	manuseamento	penanganan	handl	umgang	movimentazione	maniabilité	başa	обработка	التعامل
 accidentally	偶然地			우연히	accidentalmente	acidentalmente			unbeabsichtigt	accidentalmente	accidentellement	kazara	нечаянно	
 blackmail	勒索	敲詐勒索	脅迫	협박	chantaje	chantagear	memeras		erpressung	ricatto	chantage	şantaj	шантаж	ابتزاز
-scotch	蘇格蘭人		スコッチ	스카치	escocés	uísque	wiski	scotch	whisky	scotch	ecossais	iskoç	виски	
 warden	典獄官				alcaide	carcereiro	wasalam		wärter	direttore		müdür	начальник	
 helpless	無助的	無奈	無力	무기력	indefensa	indefeso	berdaya		hilflos	indifesi	impuissante	çaresiz		عاجزة
 trains	火車	火車	電車	기차	tren	comboios	kereta		bahnen	treni	trains	trenler	поезда	قطارات
@@ -6593,8 +6579,7 @@ letting	租金		lett		lett		membiarkan		lassen		lett		lett
 began	begin的過				empezó	começou			begonnen	cominciò	commencé		началось	
 aye	贊成票				aye		aye	aye	aye	aye	aye			
 jeff	傑夫	jeff	ジェフ	제프	jeff	jeff	jeff	jeff	jeff	jeff	jeff	jeff	джеф	جيف
-ho	嗬													
-balls	胡說八道	丸子	ボール	공	cojones	tomates	bola	bi	kugeln	palline	boules	toplar	шарики	الكرات
+balls	胡說八道	丸子	ボール	공		tomates	bola	bi	kugeln	palline	boules	toplar	шарики	الكرات
 destroyed	被毀	消滅	破壊された	파괴됨	destruida	destruídos	dihancurkan	hỏng	vernichteten	distrutta	détruite	imha	уничтожен	دمر
 ended	結束的	終結	終了	종료되었습니다	terminó	terminou	berakhir	kết	beendet	fine	fin	bitir	закончилось	نهاية
 stolen	steal的過			도난	robada	roubadas	dicuri	chôm	gestohlene	rubate	volée	çalınmış	украли	سرقت
@@ -6918,7 +6903,6 @@ gasping	痙攣的				suspiro	ofegante		gasp		gasp	haletant		вздох
 fully	十分地	充分			plenamente	plenamente	sepenuhnya		voll	pienamente	complètement	tamamen	полностью	
 robin	旅鶇	robin	ロビン	로빈과	robin	robin	robin	robin	robin	robin	robin	robin	робин	روبين
 morgan	摩根馬	morgan	モルガン	모건	morgana	morgana	morgan	morgan	morgan	morgana	morgane	morgan	морган	مورجان
-bastards	私生子	王八蛋	ろくでなし		bastardos	bastardos	bajingan		bastarde	bastardi	bâtards	piç	сволочи	لقيط
 puts	賣出選擇權		put		pone	colocar	menempatkan	chua	setzen	mette	mis	koyar	ставит	يضع
 leads	領導者	鉛	リード	리드	pistas	cadastros	prospek	dẫn	führt	piombo	prospects	kurşun	ведет	الرصاص
 blows	吹	吹	吹く		golpes	golpes	berhembus	hỉ	weht	soffia	coups	darbeler	удары	الضربات
@@ -7006,7 +6990,7 @@ jumped	跳躍	跳	ジャンプ	점프	saltado	pulou	melompat	nhảy	gesprungen	s
 firing	燒毀	消防	fir	불	disparando	disparar	menembakkan	bắn	schießen	abete	sapin	ateşle	увольнение	النار
 abby	艾比	abby	アビー	애비	abby	abby	abby	abby	abby	abby	abby	abby	эбби	
 stopping	停止			멈추기	deteniendo	parar	menghentikan		anhalten			durdurmak	остановка	
-asks	可用座位公裡	問	尋ねる	물어본다	preguntar	pede	tanya	bảo	bittet	chiede	demander	soruyor	спрашивает	اسال
+asks	可用座位公裡	問	尋ねる	물어본다	preguntar		tanya	bảo	bittet	chiede	demander	soruyor	спрашивает	اسال
 jean	牛仔褲	讓	ジャン		jean	jean	jean	jean	jean	jean	jean	jean	жан	
 swimming	遊泳	游泳	水泳	수영	nadando	natação	berenang	bơi	schwimmen	nuoto	nager	yüzme	плавание	للسباحة
 linda	琳達	linda	リンダ	린다	linda		linda	linda	linda	linda	linda	linda	линда	ليندا
@@ -7110,7 +7094,7 @@ catherine	輪圈外緣裝有倒	catherine	キャサリン	캐서린	caterina	cat
 burns	絡腮胡子	燒傷	バーンズ	번스	quemaduras	queimaduras	membakar	cháy	brennt	ustioni	brûlure	yanar	бёрнс	حروق
 beaten	被打敗了的				golpeados	espancado	dipukuli		geschlagen	battuti	vaincu	dövülmüş	избили	
 fans	風扇	粉絲	ファン	팬들	admiradores	fãs	penggemar	fan	fächer	ventilatori	ventilateurs	taraftar	поклонники	المعجبين
-coughing	咳嗽	咳嗽		기침	tos	tossir	batuk	ho	husten	tossire	toux	öksürük	кашель	السعال
+coughing	咳嗽	咳嗽		기침	tos	tossir	batuk		husten	tossire	toux	öksürük	кашель	السعال
 cats	高級電視研究中	貓	ねこ	고양이	gato	gatos	kucing	mèo	katze	gatti	chats	kediler	кошек	القطط
 stephen	斯蒂芬	stephen	スティーヴン	스테파노	esteban	marcelo	stephen	stephen	stephan	stefano	stéphane	stephen	стефан	ستيفن
 realise	實現								realisieren					
@@ -7127,7 +7111,6 @@ walks	搭板	步行	散歩	산책	caminatas	caminha	berjalan		spaziergänge	pass
 russia	俄國	俄	ロシア	러시아	rusia	rússia	rusia	nga	rußland	russia	russie	rusya	россия	روسيا
 dumped	廢棄的		ダンプ	dump	arrojado	largado	dicampakkan	đổ	abladen	discarica	largué	atılmış	бросил	تفريغ
 centre	中心	中心	中央	중앙	centro	centrar	tengah	centre	zentrum	centro	centre	merkezi	центр	المركز
-murders	謀殺	謀殺	殺人	살인사건	homicidios	assassínios	pembunuhan		morden	omicidi	assassinats	cinayetleri	убийства	القتل
 tina	蒂娜	tina	ティナ	티나	tina	tina	tina	tina	tina	tina	tina	tina	тина	تينا
 jeremy	傑裡米			제레미	jeremy	jeremy	jeremy	jeremy	jeremy	jeremy	jérémie	jeremy	джереми	جيريمي
 ellen	埃倫	ellen		엘런	elena	ellen	ellen	ellen	eilen	ellen	hélène	ellen	эллен	ايلين
@@ -7151,7 +7134,6 @@ greetings	問候	問候	あいさつ	인사	saludos	saudações	salam		grüsse	s
 neighbors	街坊鄰裡	鄰	近所	이웃들	vecinas	vizinhos	tetangga	xóm	nachbarschaft	vicini	voisines	komşular	соседи	الجيران
 hannah	漢娜	hannah			hannah	hannah	icha	hannah	hannah	hannah	hannah	hannah	ханна	
 everyday	每天的	天天	日常	매일	cotidiano	quotidiana	everyday		alltag		quotidien	hergün	повседневной	يوميا
-idiots	傻子	白痴	バカ	멍청이	idiotas	idiotas	idiot		idioten	idioti	crétins	salaklar	идиоты	ابله
 holly	冬青樹	冬青		홀리	holly	holly	holly	holly	holly	holly	holly	holly	холли	هولي
 enjoyed	享有	享受	楽しむ	즐겼다	disfruté	curti	menikmati		genoss	goduto	apprécié	keyif	наслаждался	استمتعت
 smiling	微笑的	微笑	笑顔	미소	sonrisa	sorrindo	tersenyum	cười	lächelnd	sorridenti	sourire	gülümseyen	улыбается	تبتسم
@@ -7677,7 +7659,6 @@ senior high school	高中
 deliberately	故意		わざと		deliberadamente	deliberadamente	sengaja		bewusst	volutamente	délibérément	bilerek	умышленно	
 to protest	抗議	抗議	抗議	시위	protestas	protesto	protes		protestiere	proteste	protestation	protesto	протеста	احتجاج
 to expand	擴大	擴張		확장	ampliar	expandir	perluas	bung	erweitern	espandere	étendre	genişlet	расширения	التوسع
-the male sex	男性													
 self-confidence	自信													
 to earn money	賺錢													
 footstep	腳步													
@@ -8127,7 +8108,6 @@ to split up	分裂
 to deny	否認	否認	拒否	거부	niegan	negue	mendustakan	chối	leugnet	nega	refuser	inkar	отрицать	ينكر
 difficult problem	難題													
 unrelated	無關								unabhängige			alakasız		
-murderer	凶手		殺人犯	살인범	asesino	assassina	pembunuh		mörderin	assassina	meurtrière	katil	убийца	
 to draw up	制定													
 to comply with	遵守													
 to be sorry	抱歉													
@@ -8580,7 +8560,6 @@ oolong tea	烏龍茶
 winter vacation	寒假													
 somebody’s treat	請客													
 toothpaste	牙膏	牙膏	歯磨き	치약			odol		zahnpasta	dentifricio	dentifrice	macunu		
-ham	火腿	火腿	ハム		jamones	pernil	ham	ham	schinken	prosciutto	jambon	jambon	ветчина	هام
 milk tea	奶茶													
 to picnic	野餐	野餐	ピクニック	피크닉	picnic	piquenique	piknik	picnic	picknick	picnic	nique	piknik	пикник	نزهة
 instant noodle	泡麵													

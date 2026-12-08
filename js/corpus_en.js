@@ -929,7 +929,7 @@ pardon,33755,原諒
 vote,33737,投票
 national,33697,國家的
 super,33639,跑龍套角色
-natural,33540,白癡
+natural,33540,自然的
 copy,33489,副本
 plus,33414,加上
 cake,33256,蛋糕
@@ -1034,7 +1034,6 @@ member,27112,成員
 enter,27074,進入
 garden,27044,花園
 brave,26990,勇敢的
-pig,26989,豬
 model,26977,模型
 finger,26967,手指
 medicine,26958,藥
@@ -1547,7 +1546,6 @@ parent,10204,父母
 album,10199,粘貼簿
 helpful,10173,有幫助的
 supper,10144,晚餐
-coke,10133,可口可樂
 highway,10103,公路
 diet,10092,日常飲食
 thirsty,10053,口渴的
@@ -1964,7 +1962,6 @@ lantern,2625,燈籠
 combine,2624,聯合
 noodle,2590,面條
 restroom,2579,洗手間
-heroine,2571,巾幗英雄
 dictionary,2567,字典
 spelling,2531,拼
 riches,2502,財富
@@ -2247,7 +2244,7 @@ presence,18788,出席
 precious,18562,寶貴的
 exchange,18494,交換
 convince,18445,說服
-beast,18414,畜生
+beast,18414,野獸
 drag,18380,拖
 creature,18303,人
 shift,18253,變化
@@ -2788,7 +2785,6 @@ compete,6863,競爭
 democracy,6848,民主政治
 technical,6813,技術上的
 shepherd,6803,牧羊人
-brutal,6802,殘忍的
 vain,6800,無價值的
 retire,6786,隱居
 inspiration,6778,靈感
@@ -3233,7 +3229,6 @@ drift,3943,漂流物
 demonstrate,3918,示範
 beggar,3917,乞丐
 roar,3907,吼
-queer,3906,怪人
 resignation,3903,辭職
 blink,3893,眨眼
 reform,3888,改革
@@ -4090,7 +4085,7 @@ academy,10509,學院
 sneak,10416,鬼鬼祟祟做事
 testify,10361,證明
 serving,10281,服務
-rubbish,10181,廢物
+rubbish,10181,垃圾
 widow,10080,寡婦
 random,10039,隨意
 trauma,10014,外傷
@@ -4317,7 +4312,6 @@ vacuum,4989,真空
 corrupt,4986,腐敗的
 investigator,4985,調查者
 institution,4978,機構
-alcoholic,4973,酒鬼
 chapel,4973,小教堂
 fabric,4971,織物
 pension,4963,養老金
@@ -4337,7 +4331,6 @@ inevitable,4826,不可避免的
 tick,4825,滴答聲
 rival,4823,對手
 purchase,4819,購買
-whisky,4810,威士忌酒
 submit,4796,使服從
 supervisor,4796,管理者
 resident,4794,居民
@@ -4377,7 +4370,6 @@ documentary,4587,記錄片
 donor,4586,捐贈人
 mortgage,4586,抵押
 outrageous,4569,暴虐的
-slaughter,4562,殘殺
 legendary,4550,傳說的
 saddle,4531,鞍
 burial,4520,埋葬
@@ -4447,7 +4439,6 @@ caution,4012,小心
 obligation,4005,義務
 clearance,4001,清除
 comet,3980,彗星
-vomit,3972,吐出
 ruthless,3942,無情的
 doom,3937,厄運
 aisle,3933,走廊
@@ -5178,7 +5169,6 @@ cholesterol,1466,膽固醇
 broth,1462,原汁清湯
 devour,1460,吞食
 restraint,1460,抑製
-assassinate,1458,暗殺
 mentality,1455,精神力
 strand,1453,股
 tedious,1453,沉悶的
@@ -6383,7 +6373,7 @@ uniform,18533,製服
 exchange,18494,交換
 steps,18492,台階
 convince,18445,說服
-beast,18414,畜生
+beast,18414,野獸
 drag,18380,拖
 cab,18379,計程車
 ordinary,18352,平常的
@@ -6768,7 +6758,6 @@ companies,11033,公司
 fantasy,11031,幻想
 pitch,11022,程度
 hammer,11015,錘
-homicide,11008,殺人
 charm,10980,吸引力
 dishes,10980,餐具
 helicopter,10980,直升機
@@ -7154,7 +7143,6 @@ elements,7774,原理
 announcement,7759,公告
 oath,7758,誓約
 deposit,7747,存款
-autopsy,7728,驗屍
 lecture,7721,演講
 assistance,7707,協助
 relieved,7707,寬慰的
@@ -7180,7 +7168,6 @@ lip,7597,脣
 anonymous,7582,姓氏不詳的
 error,7563,錯誤
 roommate,7535,住在同室的人
-scum,7530,浮渣
 commitment,7523,委托
 react,7521,起反應
 protest,7517,抗議
@@ -7291,7 +7278,6 @@ designer,7017,設計者
 blackmail,6988,勒索
 risky,6984,危險的
 glorious,6982,光榮的
-scotch,6965,蘇格蘭人
 blank,6956,空格
 tender,6954,嫩的
 tub,6944,桶
@@ -7320,7 +7306,6 @@ formal,6824,正式的
 technical,6813,技術上的
 rod,6808,竿
 shepherd,6803,牧羊人
-brutal,6802,殘忍的
 vain,6800,無價值的
 retire,6786,隱居
 inspiration,6778,靈感
@@ -8736,7 +8721,7 @@ taught,33613,teach的過
 robert,33595,警察
 biggest,33564,最大的
 plays,33550,戲劇集
-natural,33540,白癡
+natural,33540,自然的
 dancing,33491,舞蹈
 copy,33489,副本
 plus,33414,加上
@@ -8862,7 +8847,6 @@ aye,30029,贊成票
 jeff,29984,傑夫
 female,29953,女性
 release,29892,釋放
-ho,29883,嗬
 cards,29871,一副紙牌
 balls,29799,胡說八道
 destroyed,29789,被毀
@@ -8988,7 +8972,6 @@ spanish,27061,西班牙人
 garden,27044,花園
 brings,27005,帶來
 brave,26990,勇敢的
-pig,26989,豬
 model,26977,模型
 finger,26967,手指
 medicine,26958,藥
@@ -9553,7 +9536,7 @@ exchange,18494,交換
 steps,18492,台階
 blake,18491,布萊克
 convince,18445,說服
-beast,18414,畜生
+beast,18414,野獸
 cow,18392,母牛
 files,18385,檔案
 signs,18381,標志
@@ -9721,7 +9704,6 @@ passion,16878,激情
 writer,16877,作家
 empire,16875,帝國
 hire,16865,租金
-bastards,16864,私生子
 puts,16846,賣出選擇權
 leads,16844,領導者
 blows,16823,吹
@@ -10237,7 +10219,6 @@ distant,12801,遠的
 dumped,12793,廢棄的
 motion,12791,移動
 centre,12782,中心
-murders,12778,謀殺
 tina,12777,蒂娜
 jeremy,12772,傑裡米
 seal,12770,印章
@@ -10280,7 +10261,6 @@ hannah,12632,漢娜
 everyday,12627,每天的
 generous,12622,慷慨的
 gain,12620,增益
-idiots,12614,傻子
 holly,12610,冬青樹
 enjoyed,12603,享有
 jungle,12593,叢林

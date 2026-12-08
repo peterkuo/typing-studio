@@ -1380,7 +1380,7 @@ const ZH_DECKS_RAW = {
 擴大,99,ㄎㄨㄛˋ|ㄉㄚˋ,to expand
 內在,99,ㄋㄟˋ|ㄗㄞˋ,inner
 猴子,98,ㄏㄡˊ|ㄗ˙,monkey
-男性,98,ㄋㄢˊ|ㄒㄧㄥˋ,the male sex
+男性,98,ㄋㄢˊ|ㄒㄧㄥˋ,male
 自信,98,ㄗˋ|ㄒㄧㄣˋ,self-confidence
 賺錢,98,ㄓㄨㄢˋ|ㄑㄧㄢˊ,to earn money
 腳步,98,ㄐㄧㄠˇ|ㄅㄨˋ,footstep
@@ -2326,7 +2326,6 @@ const ZH_DECKS_RAW = {
 十足,43,ㄕˊ|ㄗㄨˊ,ample
 無關,43,ㄨˊ|ㄍㄨㄢ ,unrelated
 消除,43,ㄒㄧㄠ |ㄔㄨˊ,to eliminate
-凶手,43,ㄒㄩㄥ |ㄕㄡˇ,murderer
 爭議,43,ㄓㄥ |ㄧˋ,controversy
 制定,43,ㄓˋ|ㄉㄧㄥˋ,to draw up
 主導,43,ㄓㄨˇ|ㄉㄠˇ,leading
@@ -3911,7 +3910,6 @@ const ZH_DECKS_RAW = {
 睡衣,8,ㄕㄨㄟˋ|ㄧ ,pajamas
 小費,8,ㄒㄧㄠˇ|ㄈㄟˋ,tip
 房東,7,ㄈㄤˊ|ㄉㄨㄥ ,Landlord
-火腿,7,ㄏㄨㄛˇ|ㄊㄨㄟˇ,ham
 奶茶,7,ㄋㄞˇ|ㄔㄚˊ,milk tea
 野餐,7,ㄧㄝˇ|ㄘㄢ ,to picnic
 郵票,7,ㄧㄡˊ|ㄆㄧㄠˋ,stamp
@@ -5081,7 +5079,6 @@ const ZH_DECKS_RAW = {
 十足,43,ㄕˊ|ㄗㄨˊ,ample
 無關,43,ㄨˊ|ㄍㄨㄢ ,unrelated
 消除,43,ㄒㄧㄠ |ㄔㄨˊ,to eliminate
-凶手,43,ㄒㄩㄥ |ㄕㄡˇ,murderer
 爭議,43,ㄓㄥ |ㄧˋ,controversy
 制定,43,ㄓˋ|ㄉㄧㄥˋ,to draw up
 主導,43,ㄓㄨˇ|ㄉㄠˇ,leading

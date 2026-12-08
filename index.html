@@ -25226,12 +25226,14 @@ const GLOBAL_I18N_EXTRA = {
       aboutModalTitle: 'ℹ️ 使用说明与关于 Typing Studio', aboutModalSub: '免费、零广告、100% 离线可用 — 全方位多语言打字练习工具。',
       aboutTabGuide: '📖 快速使用说明', aboutTabAbout: 'ℹ️ 关于、隐私与授权',
       aboutSpiritTitle: '🇹🇼 来自台湾的善意・永久免费・欢迎自由魔改', aboutSpiritBody: '这套软件永久免费、绝不收费、零广告，代码完全开源，非常欢迎大家自由魔改、定制给学校或孩子使用！本项目来自台湾，希望大家多多喜欢台湾，也愿我们一起多做善事、传递善念。',
-      guideCard1Title: '🌐 15×15×15 全球自由混搭', guideCard1Body: '“练习键盘”、“界面语言”与“词汇释义”完全独立，边练盲打边记外语单词。',
-      guideCard2Title: '⌨️ 实体键位直读与输入法提醒', guideCard2Body: '直接读取物理键位；若系统输入法弹出选词框拦截，请切换回“英文／直接输入”模式。',
-      guideCard3Title: '🖐️ 个人指法自定义与 41 键热图', guideCard3Body: '可在“设置”中微调惯用指法，并在“学习报告”查看 41 键热图与弱点特训。',
-      guideCard4Title: '👩‍🏫 老师出作业与 10 秒批量批改', guideCard4Body: '免注册免后端！支持 Lv.1～Lv.4 完整文章抄打，收回交卷码即可批量批改并导出 Excel。',
-      guideCard5Title: '🎨 3 款战报奖状与 9:16 分享图', guideCard5Body: '支持学园奖状、游戏段位战报与文青文章卡，横式 16:9 / 竖式 9:16 离线导出高清 PNG。',
-      guideCard6Title: '💾 Ctrl+S 离线单文件与账号迁移', guideCard6Body: '按 Ctrl+S 即可存成 100% 离线单文件带进断网机房，支持 .json 备份跨电脑迁移。',
+      guideCard1Title: '🎯 课程练习、词汇实战与自定义导入', guideCard1Body: '“课程练习”从基准键 F／J 循序练完 41 键；“词汇实战”内置 15 国各 3,000+ 词并支持 6 段自由复选，亦可导入自定义词表（支持「apple,苹果」）。',
+      guideCard2Title: '🌐 15×15×15 自由混搭与语言精简', guideCard2Body: '第 1 列“⌨️ 键盘”与“🌐 语系”完全独立，可自由混搭 15 国键盘、界面与词汇释义；也可在“设置”精简只显示常用语言。',
+      guideCard3Title: '⌨️ 实体键位直读与输入法提醒', guideCard3Body: '直接读取物理键位；若系统输入法弹出选词框拦截，请切换回“英文／直接输入”模式即可顺畅练习。',
+      guideCard4Title: '🖐️ 个人指法自定义与分键盘独立热图', guideCard4Body: '可在“设置”中微调大手／小手指法或点击 41 键迷你键盘改键，并在“学习报告”查看 15 国各自独立的 41 键热图与弱点特训。',
+      guideCard5Title: '🎨 12 款护眼配色、全屏与专注收起', guideCard5Body: '提供浅色、深色护眼、高对比与色觉友善共 12 款主题；点“▲ 收起”或“⛶ 全屏”即可沉浸放大专注练习。',
+      guideCard6Title: '👩‍🏫 老师出作业（Lv.1～4）与 10 秒批量批改', guideCard6Body: '免注册免后端！支持 Lv.1～Lv.4 完整文章抄打与实时兼容性检查，收回交卷码即可 10 秒批量批改并导出 Excel。',
+      guideCard7Title: '📸 3 款成绩单分享图卡（16:9／9:16）', guideCard7Body: '支持学园奖状、游戏段位战报与文青文章卡，可选单次课程与自定义评分标准，横式 16:9 / 竖式 9:16 离线导出高清 PNG。',
+      guideCard8Title: '💾 Ctrl+S 离线单文件与多账号迁移', guideCard8Body: '按 Ctrl+S 即可存成 100% 离线单文件带进断网机房；导入的自定义词库会自动保存在本地，支持 .json 备份跨电脑迁移。',
       aboutPrivacyTitle: '🔒 100% 本机隐私・零追踪・零广告', aboutPrivacyBody: '所有进度、配色与账号均仅存储在浏览器本地 localStorage 中，绝不上传任何服务器。',
       aboutOpenSourceTitle: '🌟 开源项目与授权 (MIT License)', aboutCreditsTitle: '📚 开放语料与第三方致谢',
       optVisibleLangsTitle: '🌐 自定义显示的国家／语言（隐藏用不到的国家）', optVisibleLangsDesc: '勾选与你有关的国家，其余国家会自动从键盘、界面与释义菜单中隐藏。', optVisibleLangsAll: '全选 (15)', optVisibleLangsCurrent: '只留当前使用中', hwExitBtn: '退出', hwModalTitle: '👩‍🏫 作业派发与批量批改中心',
@@ -25271,6 +25273,170 @@ const GLOBAL_I18N_EXTRA = {
   };
   for (const [lang, obj] of Object.entries(themeExtras)) {
     if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+  }
+
+  // 補齊其餘 12 國最新介面、發音說明、6段選單、老師指南與成績單標準翻譯
+  const latestUiAndGuides = {
+    'ja': {
+      headerCollapseBtn: '▲ 折りたたむ', headerExpandBtn: '▼ 展開',
+      wordBandsLabel: '範囲:', wordBandsAll: 'すべて',
+      guideVoiceTitle: '🔊 音声読み上げ・15か国発音ガイド',
+      guideVoiceBodyHtml: '<div><b>・3つの音声モード</b>：<b>音声読み上げ</b>（単語完了時にネイティブ発音）、<b>ピアノ音階</b>、<b>軽いクリック音</b>。</div><div><b>・発音が出ない場合</b>：本アプリは完全オフライン動作のため OS／ブラウザ内蔵音声を使います。<b>Microsoft Edge</b> で開くと追加インストール不要で15か国すべての自然な音声が利用でき、Windows は <b>Win+I → 時刻と言語 → 音声認識 → 音声の管理</b>、macOS は <b>システム設定 → アクセシビリティ → 読み上げコンテンツ</b> から音声を追加できます。</div><div><b>・テスト</b>：「⚙️ 設定」の <b>🔊 テスト</b> で今すぐ確認できます。</div>',
+      hwCreateGuideSummary: '💡 30秒ガイド：サーバー不要の課題配布・互換チェック・提出の流れ',
+      hwGradeGuideTitle: '📖 一括採点と改ざん検知の仕組み',
+      hwJoinGuideHtml: '<b>👋 生徒の3ステップ</b>：① クラス・氏名を入力 → ② 先生のリンク／コード（または <code>.hw.json</code>）を貼付 → ③ 完了後に提出コード（<code>TS1|...</code>）をコピーして提出！',
+      shareSourceLbl: '📊 成績ソース', shareSourceAll: '全履歴の平均（総合）',
+      shareCriteriaLbl: '🎯 基準', sharePresetBeginner: '入門 (≥85% · ≥20)', sharePresetStandard: '標準 (≥90% · ≥40)',
+      sharePresetAdvanced: '上級 (≥95% · ≥80)', sharePresetAccOnly: '正確率のみ (≥90%)', sharePresetCustom: 'カスタム',
+      shareSpeedUnit: '打/分', shareCriteriaPrefix: '基準：'
+    },
+    'ko': {
+      headerCollapseBtn: '▲ 접기', headerExpandBtn: '▼ 펼치기',
+      wordBandsLabel: '구간:', wordBandsAll: '전체',
+      guideVoiceTitle: '🔊 음성 발음 및 15개국 오디오 가이드',
+      guideVoiceBodyHtml: '<div><b>• 3가지 사운드 모드</b>: <b>음성 읽기</b>(단어 완성 시 원어민 발음), <b>피아노 음계</b>, <b>경쾌한 클릭음</b>.</div><div><b>• 발음이 나오지 않을 때</b>: 100% 오프라인 웹앱이므로 OS/브라우저 내장 음성을 사용합니다. <b>Microsoft Edge</b>로 열면 설치 없이 15개국 자연스러운 음성을 바로 들을 수 있으며, Windows는 <b>Win+I → 시간 및 언어 → 음성 → 음성 관리</b>, macOS는 <b>손쉬운 사용 → 콘텐츠 말하기</b>에서 음성을 추가할 수 있습니다.</div><div><b>• 즉시 테스트</b>: ⚙️ 설정의 <b>🔊 테스트</b> 버튼으로 바로 확인하세요.</div>',
+      hwCreateGuideSummary: '💡 30초 안내: 서버 없는 과제 배포·호환성 검사·제출 흐름',
+      hwGradeGuideTitle: '📖 일괄 채점 및 위변조 검증 안내',
+      hwJoinGuideHtml: '<b>👋 학생 3단계</b>: ① 학번·이름 입력 → ② 선생님 링크/코드(또는 <code>.hw.json</code>) 붙여넣기 → ③ 완료 후 제출 코드(<code>TS1|...</code>) 복사하여 제출!',
+      shareSourceLbl: '📊 성적 출처', shareSourceAll: '전체 기록 평균',
+      shareCriteriaLbl: '🎯 기준', sharePresetBeginner: '입문 (≥85% · ≥20)', sharePresetStandard: '표준 (≥90% · ≥40)',
+      sharePresetAdvanced: '고급 (≥95% · ≥80)', sharePresetAccOnly: '정확도만 (≥90%)', sharePresetCustom: '직접 설정',
+      shareSpeedUnit: '타/분', shareCriteriaPrefix: '기준: '
+    },
+    'es': {
+      headerCollapseBtn: '▲ Ocultar', headerExpandBtn: '▼ Menú',
+      wordBandsLabel: 'Bloques:', wordBandsAll: 'Todo',
+      guideVoiceTitle: '🔊 Pronunciación y guía de audio (15 idiomas)',
+      guideVoiceBodyHtml: '<div><b>• 3 modos de audio</b>: <b>Voz TTS</b> (pronuncia cada palabra al completarla), <b>Escala de piano</b> y <b>Clic suave</b>.</div><div><b>• ¿Sin voz en algún idioma?</b> Al ser 100 % sin conexión, usa las voces del navegador/sistema. Abre en <b>Microsoft Edge</b> para obtener las 15 voces al instante sin instalar nada, o añade paquetes en <b>Win+I → Hora e idioma → Voz</b> (Windows) / <b>Contenido leído</b> (macOS).</div>',
+      hwCreateGuideSummary: '💡 Guía rápida: tareas sin servidor, verificación y entrega',
+      hwGradeGuideTitle: '📖 Corrección masiva y verificación antimanipulación',
+      hwJoinGuideHtml: '<b>👋 3 pasos</b>: ① Escribe tu nombre → ② Pega el enlace o código del profesor → ③ Al terminar, copia el código <code>TS1|...</code> y entrégalo.',
+      shareSourceLbl: '📊 Origen', shareSourceAll: 'Promedio general',
+      shareCriteriaLbl: '🎯 Criterio', sharePresetBeginner: 'Inicial (≥85% · ≥20)', sharePresetStandard: 'Estándar (≥90% · ≥40)',
+      sharePresetAdvanced: 'Avanzado (≥95% · ≥80)', sharePresetAccOnly: 'Solo precisión (≥90%)', sharePresetCustom: 'Personalizado',
+      shareSpeedUnit: 'ppm', shareCriteriaPrefix: 'Meta: '
+    },
+    'pt': {
+      hudKbPrefix: 'Teclado', hudLangPrefix: 'Idioma', headerCollapseBtn: '▲ Ocultar', headerExpandBtn: '▼ Menu',
+      wordBandsLabel: 'Faixas:', wordBandsAll: 'Tudo',
+      guideVoiceTitle: '🔊 Pronúncia por voz e guia de áudio (15 idiomas)',
+      guideVoiceBodyHtml: '<div><b>• 3 modos de som</b>: <b>Voz TTS</b> (lê a palavra ao concluir), <b>Piano</b> e <b>Clique suave</b>.</div><div><b>• Sem voz?</b> Use o <b>Microsoft Edge</b> para ouvir os 15 idiomas sem instalar nada, ou adicione vozes em <b>Win+I → Hora e idioma → Fala</b> / <b>macOS → Conteúdo Falado</b>.</div>',
+      hwCreateGuideSummary: '💡 Guia rápido: tarefas sem servidor e verificação automática',
+      hwGradeGuideTitle: '📖 Correção em lote e verificação de integridade',
+      hwJoinGuideHtml: '<b>👋 3 passos</b>: ① Digite seu nome → ② Cole o link/código do professor → ③ Copie o código <code>TS1|...</code> ao concluir.',
+      shareSourceLbl: '📊 Origem', shareSourceAll: 'Média geral do histórico',
+      shareCriteriaLbl: '🎯 Critério', sharePresetBeginner: 'Iniciante (≥85% · ≥20)', sharePresetStandard: 'Padrão (≥90% · ≥40)',
+      sharePresetAdvanced: 'Avançado (≥95% · ≥80)', sharePresetAccOnly: 'Só precisão (≥90%)', sharePresetCustom: 'Personalizado',
+      shareSpeedUnit: 'tpm', shareCriteriaPrefix: 'Meta: '
+    },
+    'id': {
+      hudKbPrefix: 'Keyboard', hudLangPrefix: 'Bahasa', headerCollapseBtn: '▲ Tutup', headerExpandBtn: '▼ Menu',
+      wordBandsLabel: 'Tahap:', wordBandsAll: 'Semua',
+      guideVoiceTitle: '🔊 Panduan Suara & Pelafalan 15 Bahasa',
+      guideVoiceBodyHtml: '<div><b>• 3 Mode Suara</b>: <b>Suara TTS</b> (membacakan kata saat selesai), <b>Piano</b>, dan <b>Klik Halus</b>.</div><div><b>• Suara belum aktif?</b> Buka di <b>Microsoft Edge</b> untuk 15 bahasa langsung tanpa instal, atau tambah suara di <b>Win+I → Time &amp; language → Speech</b> / <b>macOS → Spoken Content</b>.</div>',
+      hwCreateGuideSummary: '💡 Panduan 30 detik: tugas tanpa server & cek kompatibilitas',
+      hwGradeGuideTitle: '📖 Penilaian Massal & Verifikasi Anti-Ubah',
+      hwJoinGuideHtml: '<b>👋 3 Langkah Siswa</b>: ① Isi nama → ② Tempel tautan/kode guru → ③ Salin kode <code>TS1|...</code> setelah selesai.',
+      shareSourceLbl: '📊 Sumber', shareSourceAll: 'Rata-rata Semua Riwayat',
+      shareCriteriaLbl: '🎯 Standar', sharePresetBeginner: 'Pemula (≥85% · ≥20)', sharePresetStandard: 'Standar (≥90% · ≥40)',
+      sharePresetAdvanced: 'Mahir (≥95% · ≥80)', sharePresetAccOnly: 'Akurasi saja (≥90%)', sharePresetCustom: 'Kustom',
+      shareSpeedUnit: 'kpm', shareCriteriaPrefix: 'Lulus: '
+    },
+    'vi': {
+      hudKbPrefix: 'Bàn phím', hudLangPrefix: 'Ngôn ngữ', headerCollapseBtn: '▲ Thu gọn', headerExpandBtn: '▼ Mở rộng',
+      wordBandsLabel: 'Phần:', wordBandsAll: 'Tất cả',
+      guideVoiceTitle: '🔊 Hướng dẫn Phát âm & Giọng đọc 15 Ngôn ngữ',
+      guideVoiceBodyHtml: '<div><b>• 3 chế độ âm thanh</b>: <b>Giọng đọc TTS</b> (đọc cả từ khi gõ xong), <b>Piano</b> và <b>Tiếng gõ nhẹ</b>.</div><div><b>• Chưa có giọng đọc?</b> Mở bằng <b>Microsoft Edge</b> để dùng ngay 15 giọng tự nhiên không cần cài, hoặc thêm gói giọng trong <b>Win+I → Speech</b> / <b>macOS → Spoken Content</b>.</div>',
+      hwCreateGuideSummary: '💡 Hướng dẫn nhanh: giao bài không cần máy chủ & kiểm tra phím',
+      hwGradeGuideTitle: '📖 Chấm bài hàng loạt & xác thực chống sửa điểm',
+      hwJoinGuideHtml: '<b>👋 3 bước học sinh</b>: ① Nhập họ tên → ② Dán liên kết/mã bài tập → ③ Hoàn thành và sao chép mã <code>TS1|...</code> nộp thầy cô.',
+      shareSourceLbl: '📊 Nguồn', shareSourceAll: 'Trung bình toàn bộ lịch sử',
+      shareCriteriaLbl: '🎯 Chuẩn', sharePresetBeginner: 'Cơ bản (≥85% · ≥20)', sharePresetStandard: 'Tiêu chuẩn (≥90% · ≥40)',
+      sharePresetAdvanced: 'Nâng cao (≥95% · ≥80)', sharePresetAccOnly: 'Chỉ độ chính xác (≥90%)', sharePresetCustom: 'Tùy chỉnh',
+      shareSpeedUnit: 'phím/p', shareCriteriaPrefix: 'Đạt: '
+    },
+    'de': {
+      hudKbPrefix: 'Tastatur', hudLangPrefix: 'Sprache', headerCollapseBtn: '▲ Einklappen', headerExpandBtn: '▼ Menü',
+      wordBandsLabel: 'Stufen:', wordBandsAll: 'Alle',
+      guideVoiceTitle: '🔊 Sprachausgabe & 15-Sprachen-Audioleitfaden',
+      guideVoiceBodyHtml: '<div><b>• 3 Audiomodi</b>: <b>Sprachausgabe</b> (liest jedes fertige Wort vor), <b>Klavier</b> und <b>Sanfter Klick</b>.</div><div><b>• Keine Stimme?</b> In <b>Microsoft Edge</b> funktionieren alle 15 Stimmen sofort ohne Installation; offline unter <b>Win+I → Zeit &amp; Sprache → Spracherkennung</b> bzw. <b>macOS → Gesprochene Inhalte</b>.</div>',
+      hwCreateGuideSummary: '💡 Kurzanleitung: Aufgaben ohne Server & Kompatibilitätsprüfung',
+      hwGradeGuideTitle: '📖 Sammelbewertung & Manipulationsschutz',
+      hwJoinGuideHtml: '<b>👋 3 Schritte</b>: ① Namen eingeben → ② Link/Code der Lehrkraft einfügen → ③ Abgabecode (<code>TS1|...</code>) kopieren.',
+      shareSourceLbl: '📊 Quelle', shareSourceAll: 'Gesamtdurchschnitt',
+      shareCriteriaLbl: '🎯 Maßstab', sharePresetBeginner: 'Einstieg (≥85% · ≥20)', sharePresetStandard: 'Standard (≥90% · ≥40)',
+      sharePresetAdvanced: 'Profi (≥95% · ≥80)', sharePresetAccOnly: 'Nur Genauigkeit (≥90%)', sharePresetCustom: 'Eigener',
+      shareSpeedUnit: 'A/Min', shareCriteriaPrefix: 'Ziel: '
+    },
+    'it': {
+      hudKbPrefix: 'Tastiera', hudLangPrefix: 'Lingua', headerCollapseBtn: '▲ Riduci', headerExpandBtn: '▼ Menu',
+      wordBandsLabel: 'Fasce:', wordBandsAll: 'Tutte',
+      guideVoiceTitle: '🔊 Pronuncia vocale e guida audio (15 lingue)',
+      guideVoiceBodyHtml: '<div><b>• 3 modalità audio</b>: <b>Voce TTS</b> (legge la parola completata), <b>Pianoforte</b> e <b>Clic leggero</b>.</div><div><b>• Voce non disponibile?</b> Usa <b>Microsoft Edge</b> per avere subito tutte le 15 voci senza installazioni, oppure aggiungi le voci in <b>Win+I → Voce</b> / <b>macOS → Contenuto letto</b>.</div>',
+      hwCreateGuideSummary: '💡 Guida rapida: compiti senza server e verifica compatibilità',
+      hwGradeGuideTitle: '📖 Correzione rapida e verifica anti-manomissione',
+      hwJoinGuideHtml: '<b>👋 3 passaggi</b>: ① Inserisci il nome → ② Incolla link o codice → ③ Copia il codice <code>TS1|...</code> a fine prova.',
+      shareSourceLbl: '📊 Fonte', shareSourceAll: 'Media generale',
+      shareCriteriaLbl: '🎯 Criterio', sharePresetBeginner: 'Base (≥85% · ≥20)', sharePresetStandard: 'Standard (≥90% · ≥40)',
+      sharePresetAdvanced: 'Avanzato (≥95% · ≥80)', sharePresetAccOnly: 'Solo precisione (≥90%)', sharePresetCustom: 'Personalizzato',
+      shareSpeedUnit: 'b/min', shareCriteriaPrefix: 'Soglia: '
+    },
+    'fr': {
+      hudKbPrefix: 'Clavier', hudLangPrefix: 'Langue', headerCollapseBtn: '▲ Réduire', headerExpandBtn: '▼ Menu',
+      wordBandsLabel: 'Paliers:', wordBandsAll: 'Tout',
+      guideVoiceTitle: '🔊 Prononciation vocale et guide audio (15 langues)',
+      guideVoiceBodyHtml: '<div><b>• 3 modes audio</b> : <b>Voix TTS</b> (prononce chaque mot terminé), <b>Piano</b> et <b>Clic discret</b>.</div><div><b>• Pas de voix ?</b> Ouvrez dans <b>Microsoft Edge</b> pour profiter des 15 voix sans installation, ou ajoutez des voix dans <b>Win+I → Voix</b> / <b>macOS → Contenu énoncé</b>.</div>',
+      hwCreateGuideSummary: '💡 Guide 30s : devoirs sans serveur et contrôle clavier',
+      hwGradeGuideTitle: '📖 Correction par lot et vérification anti-fraude',
+      hwJoinGuideHtml: '<b>👋 3 étapes</b> : ① Entrez votre nom → ② Collez le lien/code du professeur → ③ Copiez le code <code>TS1|...</code> une fois terminé.',
+      shareSourceLbl: '📊 Source', shareSourceAll: 'Moyenne globale',
+      shareCriteriaLbl: '🎯 Seuil', sharePresetBeginner: 'Débutant (≥85% · ≥20)', sharePresetStandard: 'Standard (≥90% · ≥40)',
+      sharePresetAdvanced: 'Avancé (≥95% · ≥80)', sharePresetAccOnly: 'Précision seule (≥90%)', sharePresetCustom: 'Personnalisé',
+      shareSpeedUnit: 'f/min', shareCriteriaPrefix: 'Seuil : '
+    },
+    'tr': {
+      hudKbPrefix: 'Klavye', hudLangPrefix: 'Dil', headerCollapseBtn: '▲ Daralt', headerExpandBtn: '▼ Menü',
+      wordBandsLabel: 'Bölüm:', wordBandsAll: 'Tümü',
+      guideVoiceTitle: '🔊 Sesli Okuma ve 15 Dil Telaffuz Rehberi',
+      guideVoiceBodyHtml: '<div><b>• 3 Ses Modu</b>: <b>Sesli Okuma</b> (kelime bitince okur), <b>Piyano</b> ve <b>Hafif Tıklama</b>.</div><div><b>• Ses çıkmıyorsa?</b> <b>Microsoft Edge</b> ile kurulumsuz 15 dilde doğal ses kullanabilir veya <b>Win+I → Konuşma</b> / <b>macOS → Seslendirilen İçerik</b> bölümünden ses ekleyebilirsiniz.</div>',
+      hwCreateGuideSummary: '💡 30 sn rehber: sunucusuz ödev, uyumluluk kontrolü ve teslim',
+      hwGradeGuideTitle: '📖 Toplu Değerlendirme ve Güvenlik Doğrulaması',
+      hwJoinGuideHtml: '<b>👋 3 Adım</b>: ① Adınızı yazın → ② Öğretmen bağlantısını/kodunu yapıştırın → ③ Bitince <code>TS1|...</code> kodunu kopyalayıp gönderin.',
+      shareSourceLbl: '📊 Kaynak', shareSourceAll: 'Tüm Geçmiş Ortalaması',
+      shareCriteriaLbl: '🎯 Ölçüt', sharePresetBeginner: 'Başlangıç (≥85% · ≥20)', sharePresetStandard: 'Standart (≥90% · ≥40)',
+      sharePresetAdvanced: 'İleri (≥95% · ≥80)', sharePresetAccOnly: 'Yalnızca doğruluk (≥90%)', sharePresetCustom: 'Özel',
+      shareSpeedUnit: 'tuş/dk', shareCriteriaPrefix: 'Geçme: '
+    },
+    'ru': {
+      hudKbPrefix: 'Клавиатура', hudLangPrefix: 'Язык', headerCollapseBtn: '▲ Свернуть', headerExpandBtn: '▼ Меню',
+      wordBandsLabel: 'Блоки:', wordBandsAll: 'Все',
+      guideVoiceTitle: '🔊 Озвучка и руководство по произношению (15 языков)',
+      guideVoiceBodyHtml: '<div><b>• 3 режима звука</b>: <b>Голос TTS</b> (озвучивает слово после набора), <b>Пианино</b> и <b>Лёгкий клик</b>.</div><div><b>• Нет голоса?</b> Откройте в <b>Microsoft Edge</b> для мгновенной озвучки на всех 15 языках без установки, либо добавьте голоса в <b>Win+I → Речь</b> / <b>macOS → Устный контент</b>.</div>',
+      hwCreateGuideSummary: '💡 Краткая инструкция: задания без сервера и проверка раскладки',
+      hwGradeGuideTitle: '📖 Массовая проверка и защита от подделки',
+      hwJoinGuideHtml: '<b>👋 3 шага ученика</b>: ① Введите имя → ② Вставьте ссылку/код учителя → ③ Скопируйте код <code>TS1|...</code> после завершения.',
+      shareSourceLbl: '📊 Источник', shareSourceAll: 'Среднее по всей истории',
+      shareCriteriaLbl: '🎯 Критерий', sharePresetBeginner: 'Базовый (≥85% · ≥20)', sharePresetStandard: 'Стандарт (≥90% · ≥40)',
+      sharePresetAdvanced: 'Продвинутый (≥95% · ≥80)', sharePresetAccOnly: 'Только точность (≥90%)', sharePresetCustom: 'Свой',
+      shareSpeedUnit: 'зн/м', shareCriteriaPrefix: 'Порог: '
+    },
+    'ar': {
+      hudKbPrefix: 'لوحة', hudLangPrefix: 'اللغة', headerCollapseBtn: '▲ طيّ', headerExpandBtn: '▼ القائمة',
+      wordBandsLabel: 'المجموعات:', wordBandsAll: 'الكل',
+      guideVoiceTitle: '🔊 دليل النطق الصوتي لـ 15 لغة',
+      guideVoiceBodyHtml: '<div><b>• 3 أوضاع للصوت</b>: <b>النطق الصوتي</b> (ينطق الكلمة عند إكمالها)، <b>البيانو</b>، و<b>نقرة هادئة</b>.</div><div><b>• لا يوجد صوت؟</b> افتح التطبيق في <b>Microsoft Edge</b> للحصول على جميع الأصوات الـ 15 مباشرة دون تثبيت، أو أضف حزم الصوت من <b>Win+I → الكلام</b> / <b>macOS → المحتوى المنطوق</b>.</div>',
+      hwCreateGuideSummary: '💡 دليل سريع: إرسال الواجبات دون خادم وفحص توافق اللوحة',
+      hwGradeGuideTitle: '📖 التصحيح الجماعي والتحقق من السلامة',
+      hwJoinGuideHtml: '<b>👋 3 خطوات للطالب</b>: ① اكتب اسمك → ② الصق رابط أو رمز المعلم → ③ انسخ رمز التسليم <code>TS1|...</code> بعد الإكمال.',
+      shareSourceLbl: '📊 المصدر', shareSourceAll: 'متوسط السجل الكامل',
+      shareCriteriaLbl: '🎯 المعيار', sharePresetBeginner: 'مبتدئ (≥85% · ≥20)', sharePresetStandard: 'قياسي (≥90% · ≥40)',
+      sharePresetAdvanced: 'متقدم (≥95% · ≥80)', sharePresetAccOnly: 'الدقة فقط (≥90%)', sharePresetCustom: 'مخصص',
+      shareSpeedUnit: 'ح/د', shareCriteriaPrefix: 'المعيار: '
+    }
+  };
+  for (const [lang, obj] of Object.entries(latestUiAndGuides)) {
+    if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+    else if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
 

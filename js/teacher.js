@@ -259,7 +259,8 @@ function formatSecondsMMSS(sec) {
 
 function exportGradedRowsToCSV(rows, hwTitle = 'TypingStudio_Grades') {
   const esc = (v) => {
-    const s = String(v ?? '');
+    let s = String(v ?? '');
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
     return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const header = ['Student', 'Assignment_ID', 'Status', 'Grade', 'Accuracy_%', 'Speed', 'Time', 'Attempts', 'Verified', 'Weak_Keys'];

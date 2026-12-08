@@ -44,12 +44,12 @@ function wrapCanvasText(ctx, text, maxWidth, maxLines = 8) {
   return lines;
 }
 
-function drawMiniHeatmapCanvas(ctx, { x, y, width, keyStats, layout, dark = false }) {
+function drawMiniHeatmapCanvas(ctx, { x, y, width, maxHeight = 260, keyStats, layout, dark = false }) {
   if (typeof KEY_ROWS === 'undefined') return;
   const rows = KEY_ROWS.slice(0, 4); // 前 4 排為 40 個字元鍵
   const gap = 6;
   const keyW = Math.floor((width - gap * 10) / 11.4);
-  const keyH = Math.max(26, Math.round(keyW * 0.78));
+  const keyH = Math.max(24, Math.min(Math.round(keyW * 0.72), Math.floor((maxHeight - gap * 3) / 4)));
   const rowOffsets = [0, keyW * 0.35, keyW * 0.65, keyW * 1.1];
 
   rows.forEach((row, rIdx) => {
@@ -183,15 +183,16 @@ function renderCertificateCard(ctx, W, H, isStory, p, font) {
   ctx.font = `800 ${isStory ? 26 : 18}px ${font}`;
   ctx.fillText('TYPING STUDIO · CERTIFICATE OF ACHIEVEMENT', padX, isStory ? 120 : 88);
 
+  const headerMaxW = W - padX * 2 - (isStory ? 220 : 160);
   ctx.fillStyle = '#1e293b';
   ctx.font = `900 ${isStory ? 56 : 38}px ${font}`;
   const titleText = p.hwTitle || p.cardTitle || 'Touch Typing Certificate';
-  ctx.fillText(titleText.slice(0, isStory ? 22 : 30), padX, isStory ? 196 : 138);
+  ctx.fillText(titleText.slice(0, isStory ? 24 : 32), padX, isStory ? 196 : 138, headerMaxW);
 
   ctx.fillStyle = '#475569';
   ctx.font = `600 ${isStory ? 28 : 19}px ${font}`;
   const subLine = `${p.studentName || 'Student'}${p.teacherName ? '  ·  ' + p.teacherName : ''}  ·  ${p.kbLabel || ''}  ·  ${p.dateStr || ''}`;
-  ctx.fillText(subLine, padX, isStory ? 248 : 174);
+  ctx.fillText(subLine, padX, isStory ? 248 : 174, headerMaxW);
 
   // 官方印章
   const stampR = isStory ? 96 : 62;
@@ -252,8 +253,9 @@ function renderCertificateCard(ctx, W, H, isStory, p, font) {
 
   drawMiniHeatmapCanvas(ctx, {
     x: padX + 24,
-    y: heatY + (isStory ? 84 : 52),
+    y: heatY + (isStory ? 84 : 50),
     width: W - padX * 2 - 48,
+    maxHeight: heatBoxH - (isStory ? 110 : 66),
     keyStats: p.keyStats,
     layout: p.layout,
     dark: false
@@ -273,17 +275,29 @@ function renderCertificateCard(ctx, W, H, isStory, p, font) {
     lines.forEach((ln, i) => ctx.fillText(ln, padX + 28, pY + 62 + i * 44));
   }
 
-  // 底部驗證碼與網址
-  const footY = H - (isStory ? 86 : 56);
-  ctx.fillStyle = '#64748b';
-  ctx.font = `700 ${isStory ? 22 : 14}px ui-monospace,Consolas,monospace`;
-  ctx.textAlign = 'left';
-  ctx.fillText(p.verifyCode || '', padX, footY);
+  // 底部驗證碼與網址（直式 9:16 分兩行避免重疊）
+  if (isStory) {
+    ctx.fillStyle = '#64748b';
+    ctx.font = `700 18px ui-monospace,Consolas,monospace`;
+    ctx.textAlign = 'left';
+    ctx.fillText(p.verifyCode || '', padX, H - 102, W - padX * 2);
 
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#92400e';
-  ctx.font = `700 ${isStory ? 22 : 14}px ${font}`;
-  ctx.fillText('peterkuo.github.io/typing-studio', W - padX, footY);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#92400e';
+    ctx.font = `700 22px ${font}`;
+    ctx.fillText('peterkuo.github.io/typing-studio', W - padX, H - 62);
+  } else {
+    const footY = H - 56;
+    ctx.fillStyle = '#64748b';
+    ctx.font = `700 13px ui-monospace,Consolas,monospace`;
+    ctx.textAlign = 'left';
+    ctx.fillText(p.verifyCode || '', padX, footY, W - padX * 2 - 260);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#92400e';
+    ctx.font = `700 14px ${font}`;
+    ctx.fillText('peterkuo.github.io/typing-studio', W - padX, footY);
+  }
 }
 
 function renderGamerCard(ctx, W, H, isStory, p, font) {
@@ -414,21 +428,35 @@ function renderGamerCard(ctx, W, H, isStory, p, font) {
     x: padX + 24,
     y: heatY + (isStory ? 86 : 56),
     width: W - padX * 2 - 48,
+    maxHeight: heatH - (isStory ? 114 : 74),
     keyStats: p.keyStats,
     layout: p.layout,
     dark: true
   });
 
-  // 底部驗證碼與網址
-  const footY = H - (isStory ? 84 : 52);
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = `700 ${isStory ? 22 : 14}px ui-monospace,Consolas,monospace`;
-  ctx.fillText(p.verifyCode || '', padX, footY);
+  // 底部驗證碼與網址（直式 9:16 分兩行避免重疊）
+  if (isStory) {
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = `700 18px ui-monospace,Consolas,monospace`;
+    ctx.textAlign = 'left';
+    ctx.fillText(p.verifyCode || '', padX, H - 102, W - padX * 2);
 
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#38bdf8';
-  ctx.font = `700 ${isStory ? 22 : 14}px ${font}`;
-  ctx.fillText('peterkuo.github.io/typing-studio', W - padX, footY);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = `700 22px ${font}`;
+    ctx.fillText('peterkuo.github.io/typing-studio', W - padX, H - 62);
+  } else {
+    const footY = H - 52;
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = `700 13px ui-monospace,Consolas,monospace`;
+    ctx.textAlign = 'left';
+    ctx.fillText(p.verifyCode || '', padX, footY, W - padX * 2 - 260);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = `700 14px ${font}`;
+    ctx.fillText('peterkuo.github.io/typing-studio', W - padX, footY);
+  }
 }
 
 function renderLiteraryCard(ctx, W, H, isStory, p, font) {
@@ -493,14 +521,27 @@ function renderLiteraryCard(ctx, W, H, isStory, p, font) {
   const statSummary = `${p.lblAcc || 'Acc'} ${p.acc}%  ·  ${p.lblSpeed || 'Speed'} ${p.speed}${p.timeStr ? '  ·  ' + p.timeStr : ''}  ·  Grade ${p.grade || 'A'}`;
   ctx.fillText(statSummary, padX, divY + (isStory ? 142 : 90));
 
-  // 右下簡約印記
-  const footY = H - (isStory ? 96 : 62);
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = `600 ${isStory ? 20 : 13}px ui-monospace,Consolas,monospace`;
-  ctx.fillText(p.verifyCode || '', padX, footY);
+  // 右下簡約印記（直式 9:16 分兩行避免重疊）
+  if (isStory) {
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = `600 18px ui-monospace,Consolas,monospace`;
+    ctx.textAlign = 'left';
+    ctx.fillText(p.verifyCode || '', padX, H - 108, W - padX * 2);
 
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#64748b';
-  ctx.font = `700 ${isStory ? 22 : 14}px ${font}`;
-  ctx.fillText('peterkuo.github.io/typing-studio', W - padX, footY);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#64748b';
+    ctx.font = `700 22px ${font}`;
+    ctx.fillText('peterkuo.github.io/typing-studio', W - padX, H - 68);
+  } else {
+    const footY = H - 62;
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = `600 13px ui-monospace,Consolas,monospace`;
+    ctx.textAlign = 'left';
+    ctx.fillText(p.verifyCode || '', padX, footY, W - padX * 2 - 260);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#64748b';
+    ctx.font = `700 14px ${font}`;
+    ctx.fillText('peterkuo.github.io/typing-studio', W - padX, footY);
+  }
 }

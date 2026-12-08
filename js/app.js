@@ -1385,6 +1385,7 @@ function renderPrompt() {
     const curGPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(curLayout) : null;
     if (curLayout === 'ja_romaji' || (curGPack && curGPack.mode === 'phonetic')) {
       wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
+        if (!wItem || !Array.isArray(wItem.letters)) return '';
         const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
         const allDone = wItem.letters.every(lt => lt.targetIndex < state.cursor);
         const romajiHtml = wItem.letters.map(lt => {
@@ -1430,6 +1431,7 @@ function renderPrompt() {
 
     if (curLayout === 'en_qwerty' || curLayout === 'es_qwerty' || (curGPack && curGPack.mode === 'direct')) {
       wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
+        if (!wItem || !Array.isArray(wItem.letters)) return '';
         const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
         const isRtlWord = !!(curGPack && curGPack.rtl);
         const lettersHtml = wItem.letters.map(lt => {
@@ -1476,6 +1478,7 @@ function renderPrompt() {
     }
 
     wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
+      if (!wItem || !Array.isArray(wItem.chars)) return '';
       const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
       const charsHtml = wItem.chars.map((ch, cIdx) => {
         const isCurrentChar = isActiveWord && currentTarget.charIdx === cIdx;
@@ -4367,6 +4370,11 @@ function exitHomeworkAssignment() {
     _hwSavedOptionsBackup = null;
     syncOptionsUI();
   }
+  try {
+    if (typeof history !== 'undefined' && /#hw=/.test(location.hash || '')) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  } catch (_) {}
   updateHomeworkHudPill();
   if (state.tab === 'words') generateWordsDrill();
   else generateLessonDrill();
@@ -4380,13 +4388,17 @@ function startHomeworkAssignment(hw) {
     clearInterval(state.articleTimerId);
     state.articleTimerId = null;
   }
-  // 備份使用者原本設定，退出作業時自動復原
+  // 備份或還原使用者原本設定，避免連續開啟作業時殘留前一次的考試鎖定
   if (!_hwSavedOptionsBackup) {
     _hwSavedOptionsBackup = {
       showHands: state.options.showHands,
       strictMode: state.options.strictMode,
       glossLang: state.options.glossLang
     };
+  } else {
+    state.options.showHands = _hwSavedOptionsBackup.showHands;
+    state.options.strictMode = _hwSavedOptionsBackup.strictMode;
+    state.options.glossLang = _hwSavedOptionsBackup.glossLang;
   }
 
   // 切換至作業指定鍵盤
@@ -4460,7 +4472,7 @@ function getSavedStudentLabel() {
     const v = localStorage.getItem('typing_studio_student_label');
     if (v && v.trim()) return v.trim();
   } catch (_) {}
-  const prof = profilesStore.profiles.find(p => p.id === profilesStore.activeId);
+  const prof = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
   return prof ? getDisplayProfileName(prof) : 'Student';
 }
 
@@ -4603,16 +4615,7 @@ function redrawShareCardPreview() {
   renderShareCardToCanvas(canvas, payload);
 }
 
-function openShareCardStudio(hwSummaryOrNull) {
-  _shareCardState.context = hwSummaryOrNull || null;
-  if (hwSummaryOrNull && hwSummaryOrNull.passage) {
-    _shareCardState.style = 'literary';
-  }
-  const modal = document.getElementById('share-card-modal');
-  if (!modal) return;
-  modal.classList.remove('hidden');
-  document.getElementById('share-card-status').textContent = '';
-
+function syncShareCardStudioUI() {
   document.querySelectorAll('.share-style-btn').forEach(btn => {
     const active = btn.dataset.cardStyle === _shareCardState.style;
     btn.className = active
@@ -4626,6 +4629,16 @@ function openShareCardStudio(hwSummaryOrNull) {
       : 'share-ratio-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-80 hover:opacity-100 transition';
   });
   redrawShareCardPreview();
+}
+
+function openShareCardStudio(hwSummaryOrNull) {
+  _shareCardState.context = hwSummaryOrNull || null;
+  _shareCardState.style = (hwSummaryOrNull && hwSummaryOrNull.passage) ? 'literary' : 'certificate';
+  const modal = document.getElementById('share-card-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  document.getElementById('share-card-status').textContent = '';
+  syncShareCardStudioUI();
 }
 
 let _pendingHashHw = null;
@@ -4665,12 +4678,11 @@ function initTeacherAndShareStudio() {
     document.getElementById('hw-create-article-wrap')?.classList.toggle('hidden', lv !== 4);
     document.getElementById('hw-create-nonarticle-row')?.classList.toggle('hidden', lv === 4);
     document.getElementById('hw-create-words-wrap')?.classList.toggle('hidden', lv !== 2 && lv !== 3);
-    if (lv === 3) {
-      const lh = document.getElementById('hw-lock-hands');
-      const ls = document.getElementById('hw-lock-strict');
-      if (lh) lh.checked = true;
-      if (ls) ls.checked = true;
-    }
+    const lessonEl = document.getElementById('hw-create-lesson');
+    const lessonLbl = lessonEl && (typeof lessonEl.closest === 'function' ? lessonEl.closest('label') : lessonEl.parentElement);
+    if (lessonLbl) lessonLbl.classList.toggle('hidden', lv !== 1);
+    const lh = document.getElementById('hw-lock-hands');
+    if (lh) lh.checked = (lv === 3);
   };
 
   const populateHwKbSelect = () => {
@@ -4863,6 +4875,8 @@ function initTeacherAndShareStudio() {
   });
 
   document.getElementById('hw-import-json-file')?.addEventListener('change', async (e) => {
+    const stu = document.getElementById('hw-student-name-input')?.value.trim();
+    if (stu) saveStudentLabel(stu);
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     const text = await file.text();
@@ -4887,6 +4901,11 @@ function initTeacherAndShareStudio() {
   document.getElementById('btn-hw-brief-cancel')?.addEventListener('click', () => {
     document.getElementById('hw-briefing-modal')?.classList.add('hidden');
     _pendingHashHw = null;
+    try {
+      if (typeof history !== 'undefined' && /#hw=/.test(location.hash || '')) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    } catch (_) {}
   });
 
   // 完賽結算彈窗按鈕
@@ -4906,6 +4925,7 @@ function initTeacherAndShareStudio() {
   });
   document.getElementById('btn-hw-close-done')?.addEventListener('click', () => {
     document.getElementById('hw-complete-modal')?.classList.add('hidden');
+    exitHomeworkAssignment();
   });
 
   // 分享戰報工作室彈窗按鈕
@@ -4915,13 +4935,13 @@ function initTeacherAndShareStudio() {
   document.querySelectorAll('.share-style-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       _shareCardState.style = btn.dataset.cardStyle;
-      openShareCardStudio(_shareCardState.context);
+      syncShareCardStudioUI();
     });
   });
   document.querySelectorAll('.share-ratio-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       _shareCardState.ratio = btn.dataset.cardRatio;
-      openShareCardStudio(_shareCardState.context);
+      syncShareCardStudioUI();
     });
   });
   document.getElementById('btn-share-download')?.addEventListener('click', () => {
@@ -4931,7 +4951,7 @@ function initTeacherAndShareStudio() {
     a.href = canvas.toDataURL('image/png');
     a.download = `TypingStudio_${_shareCardState.style}_${_shareCardState.ratio}_${new Date().toISOString().slice(0, 10)}.png`;
     a.click();
-    document.getElementById('share-card-status').textContent = '✅ PNG downloaded!';
+    document.getElementById('share-card-status').textContent = t('repExportDone');
   });
   document.getElementById('btn-share-copy-img')?.addEventListener('click', () => {
     const canvas = document.getElementById('share-card-preview');

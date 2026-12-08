@@ -37,7 +37,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportDesc: '自动包含姓名、日期时间、41 键热图与防篡改验证码，100% 离线生成高清 PNG。',
     repExportBtn: '📸 导出成绩单 (.png)', repExportDone: '📸 已下载学习成绩单图片！',
     repCardTitle: '盲打学习成绩单',
-    optVoiceMissingHtml: '<b>💡 当前浏览器与本机均未检测到 {lang} 语音</b>（自动改用敲击音反馈）。如需母语发音：<br>・<b>最快免安装（联网）</b>：改用 <b>Microsoft Edge</b> 打开，内置涵盖全部 15 国云端语音<br>・<b>Windows 10/11（Chrome 或离线通用）</b>：设置 → 时间和语言 → 语音 → 添加语音（安装后重启浏览器）<br>・<b>macOS</b>：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音',
+    optVoiceMissingHtml: '<b>💡 当前浏览器与本机均未检测到 {lang} 语音</b>（自动改用敲击音反馈）。如需母语发音：<br>・<b>首推免安装（联网）</b>：直接改用 Windows 内置的 <b>Microsoft Edge</b> 打开，免装套件即支持全部 15 国云端语音<br>・<b>Windows 10/11 本机语音</b>：按 <b>Win+I</b> 打开设置 → 时间和语言 → 语音 → 往下滑「<b>管理语音</b>」→ 添加语音（安装后重启浏览器；部分语系 Windows 未提供离线包）<br>・<b>macOS</b>：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音',
     footerHintEn: '💡 {kb} — 读取物理键位练习；若系统输入法弹出选词框，请先切换至“英文/直接输入”模式',
     gamifyCardTitle: '🏆 学习等级与成就徽章', gamifyStreakUnit: '天连续', gamifyBestCombo: '最高连击',
     gamifyNextLv: '距离下一级还差 {n} XP',

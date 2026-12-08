@@ -300,6 +300,7 @@ const defaultSavedData = {
     sound: true,
     soundMode: 'zhuyin', // 'zhuyin' | 'piano' | 'click'
     enLegends: true,
+    glossLang: 'auto', // 'auto' | 'off' | any UI language id ('zh-TW', 'en', 'ja', ...)
     showZhEn: false,
     showEnZh: true,
     zhDeckId: 'tbcl_3000',
@@ -1317,13 +1318,14 @@ function renderPrompt() {
         const kanaSub = (wItem.kana && wItem.kana !== wItem.word)
           ? `<span class="text-xs opacity-65 ml-1">(${escapeHtml(wItem.kana)})</span>`
           : '';
-        const glossSub = (state.options.showZhEn && wItem.gloss)
-          ? `<div class="word-zhuyin-sub text-sm sm:text-base font-semibold opacity-85 mt-0.5 leading-tight">${escapeHtml(wItem.gloss)}</div>`
+        const resolvedGloss = getWordDisplayGloss(wItem, curLayout);
+        const glossSub = resolvedGloss
+          ? `<div dir="auto" class="word-zhuyin-sub text-sm sm:text-base font-semibold opacity-85 mt-0.5 leading-tight">${escapeHtml(resolvedGloss)}</div>`
           : '';
 
         return `
           <div class="flex items-center">
-            <div title="${escapeHtml(wItem.word)} (${escapeHtml(wItem.romaji)})${wItem.gloss ? ' · ' + escapeHtml(wItem.gloss) : ''}" class="relative shrink-0 flex flex-col items-center px-3 pt-2 pb-1.5 rounded-xl border"
+            <div title="${escapeHtml(wItem.word)} (${escapeHtml(wItem.romaji)})${resolvedGloss ? ' · ' + escapeHtml(resolvedGloss) : (wItem.gloss ? ' · ' + escapeHtml(wItem.gloss) : '')}" class="relative shrink-0 flex flex-col items-center px-3 pt-2 pb-1.5 rounded-xl border"
                  style="background:${isActiveWord ? 'var(--prompt-word-active)' : 'var(--prompt-word-bg)'}; border-color:var(--prompt-word-border);">
               <div class="word-char-main text-xl sm:text-2xl font-bold leading-tight ${allDone ? 'opacity-30' : isActiveWord ? 'text-amber-500' : ''}">${escapeHtml(wItem.word)}${kanaSub}</div>
               <div class="text-sm sm:text-base tracking-wide mt-0.5 flex items-center">${romajiHtml}</div>
@@ -1357,13 +1359,13 @@ function renderPrompt() {
           ? `<span id="pt-${wItem.spaceTargetIndex}" class="inline-block ml-1.5 px-1 rounded text-sm font-mono ${wItem.spaceTargetIndex < state.cursor ? 'opacity-25' : wItem.spaceTargetIndex === state.cursor ? 'bg-[#facc15] text-[#0f172a] font-bold' : 'opacity-35'}">␣</span>`
           : '';
 
+        const resolvedGloss = getWordDisplayGloss(wItem, curLayout);
         const freqTip = wItem.freq
-          ? `英文真實詞頻排名 #${wItem.rank}（出現 ${Math.round(wItem.freq).toLocaleString()} 次）${wItem.zh ? ' · ' + wItem.zh : ''}`
-          : `Rank #${wItem.rank}`;
+          ? `#${wItem.rank} (${Math.round(wItem.freq).toLocaleString()})${resolvedGloss ? ' · ' + resolvedGloss : ''}`
+          : `Rank #${wItem.rank}${resolvedGloss ? ' · ' + resolvedGloss : ''}`;
 
-        const showGloss = getActiveLayout() === 'en_qwerty' ? state.options.showEnZh : state.options.showZhEn;
-        const zhSubHtml = (showGloss && wItem.zh)
-          ? `<div class="word-zhuyin-sub text-base sm:text-lg font-semibold opacity-85 mt-1 leading-tight tracking-wide">${escapeHtml(wItem.zh)}</div>`
+        const zhSubHtml = resolvedGloss
+          ? `<div dir="auto" class="word-zhuyin-sub text-base sm:text-lg font-semibold opacity-85 mt-1 leading-tight tracking-wide">${escapeHtml(resolvedGloss)}</div>`
           : '';
 
         return `
@@ -1416,11 +1418,12 @@ function renderPrompt() {
         `;
       }).join('');
 
+      const resolvedGloss = getWordDisplayGloss(wItem, curLayout);
       const freqTip = wItem.freq
-        ? `TBCL 實測詞頻排名 #${wItem.rank}（語料出現 ${Math.round(wItem.freq).toLocaleString()} 次）${wItem.en ? ' · ' + wItem.en : ''}`
-        : `詞頻排名 #${wItem.rank}`;
-      const enSubHtml = (state.options.showZhEn && wItem.en)
-        ? `<div class="word-zhuyin-sub text-base sm:text-lg font-semibold opacity-85 mt-1 leading-tight tracking-normal">${escapeHtml(wItem.en)}</div>`
+        ? `#${wItem.rank} (${Math.round(wItem.freq).toLocaleString()})${resolvedGloss ? ' · ' + resolvedGloss : ''}`
+        : `#${wItem.rank}${resolvedGloss ? ' · ' + resolvedGloss : ''}`;
+      const enSubHtml = resolvedGloss
+        ? `<div dir="auto" class="word-zhuyin-sub text-base sm:text-lg font-semibold opacity-85 mt-1 leading-tight tracking-normal">${escapeHtml(resolvedGloss)}</div>`
         : '';
       return `
         <div title="${freqTip}" class="relative shrink-0 flex flex-col items-center px-2.5 pt-2 pb-1.5 rounded-xl border"
@@ -1663,10 +1666,6 @@ function updateUI() {
   // 在英文/日文鍵盤隱藏「英文鍵位」；在中文/日文顯示「英文釋義」；在英文顯示「中文釋義」
   const wrapEn = document.getElementById('wrap-toggle-en-legends');
   if (wrapEn) wrapEn.classList.toggle('hidden', isLatin);
-  const wrapZhEn = document.getElementById('wrap-toggle-zh-en');
-  if (wrapZhEn) wrapZhEn.classList.toggle('hidden', isEnLayout);
-  const wrapEnZh = document.getElementById('wrap-toggle-en-zh');
-  if (wrapEnZh) wrapEnZh.classList.toggle('hidden', !isEnLayout);
 
   const footerHint = document.getElementById('footer-hint');
   if (footerHint) {
@@ -2720,15 +2719,11 @@ function syncOptionsUI() {
   document.getElementById('toggle-en-legends').checked = state.options.enLegends;
   document.getElementById('opt-en-legends').checked = state.options.enLegends;
 
-  const tZhEn = document.getElementById('toggle-zh-en');
-  const oZhEn = document.getElementById('opt-zh-en');
-  if (tZhEn) tZhEn.checked = !!state.options.showZhEn;
-  if (oZhEn) oZhEn.checked = !!state.options.showZhEn;
-
-  const tEnZh = document.getElementById('toggle-en-zh');
-  const oEnZh = document.getElementById('opt-en-zh');
-  if (tEnZh) tEnZh.checked = state.options.showEnZh !== false;
-  if (oEnZh) oEnZh.checked = state.options.showEnZh !== false;
+  const gPref = state.options.glossLang || 'auto';
+  const wGloss = document.getElementById('words-gloss-select');
+  const oGloss = document.getElementById('opt-gloss-select');
+  if (wGloss) wGloss.value = gPref;
+  if (oGloss) oGloss.value = gPref;
 
   document.getElementById('toggle-hands').checked = state.options.showHands;
   document.getElementById('opt-hands').checked = state.options.showHands;
@@ -3095,9 +3090,72 @@ function renderLangKeyboardWalls() {
   renderKbPills('pop-keyboard-pills');
 }
 
+function getLayoutNativeLang(layout) {
+  if (layout === 'zhuyin') return 'zh-TW';
+  if (layout === 'en_qwerty') return 'en';
+  if (layout === 'ja_romaji') return 'ja';
+  if (layout === 'ko_2set') return 'ko';
+  if (layout === 'es_qwerty') return 'es';
+  const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
+  return gPack ? gPack.langId : 'en';
+}
+
+function getEffectiveGlossLang() {
+  const pref = state.options.glossLang || 'auto';
+  if (pref === 'off') return 'off';
+  if (pref !== 'auto') return pref;
+  const kbLang = getLayoutNativeLang(getActiveLayout());
+  const uiLang = state.options.uiLang || 'zh-TW';
+  // 同語言預設關閉；跨語言預設顯示介面語言
+  return kbLang === uiLang ? 'off' : uiLang;
+}
+
+function getWordDisplayGloss(wItem, curLayout) {
+  const targetLang = getEffectiveGlossLang();
+  if (targetLang === 'off') return '';
+
+  // 自訂匯入詞庫若使用者有自寫釋義，優先原樣顯示
+  const curDeckId = curLayout === 'zhuyin' ? state.options.zhDeckId
+    : curLayout === 'en_qwerty' ? state.options.enDeckId
+    : curLayout === 'ja_romaji' ? state.options.jaDeckId
+    : curLayout === 'ko_2set' ? state.options.koDeckId
+    : curLayout === 'es_qwerty' ? state.options.esDeckId
+    : (state.options.globalDeckByLayout && state.options.globalDeckByLayout[curLayout]);
+  if (curDeckId === 'custom') {
+    const customGloss = wItem.zh || wItem.en || wItem.gloss || '';
+    if (customGloss) return customGloss;
+  }
+
+  let enConcept = '';
+  let directFallback = '';
+  if (curLayout === 'en_qwerty') {
+    enConcept = wItem.word || '';
+    if (targetLang === 'zh-TW' && wItem.zh) directFallback = wItem.zh;
+  } else if (curLayout === 'zhuyin' || curLayout === 'ko_2set') {
+    enConcept = wItem.en || '';
+  } else {
+    enConcept = wItem.gloss || wItem.zh || '';
+  }
+
+  if (typeof resolveCrossGloss === 'function') {
+    const res = resolveCrossGloss(enConcept, targetLang, directFallback);
+    if (res) return res;
+  }
+  // 優雅備援：若該稀少詞彙缺少目標語言翻譯，非英文鍵盤則回退顯示英文概念
+  if (curLayout !== 'en_qwerty' && enConcept && targetLang !== getLayoutNativeLang(curLayout)) {
+    return enConcept;
+  }
+  return directFallback || '';
+}
+
 function syncDynamicLanguageAndKeyboardSelects() {
   const kbHtml = KEYBOARD_LAYOUTS.map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
   const uiHtml = UI_LANGUAGES.map(u => `<option value="${u.id}">🌐 ${u.label}</option>`).join('');
+  const glossHtml = [
+    `<option value="auto">${t('glossAuto')}</option>`,
+    `<option value="off">${t('glossOff')}</option>`,
+    ...UI_LANGUAGES.map(u => `<option value="${u.id}">${u.flag ? u.flag + ' ' : ''}${u.label}</option>`)
+  ].join('');
   ['drawer-keyboard-select', 'opt-keyboard-select'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.innerHTML = kbHtml;
@@ -3105,6 +3163,14 @@ function syncDynamicLanguageAndKeyboardSelects() {
   ['drawer-uilang-select', 'opt-uilang-select'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.innerHTML = uiHtml;
+  });
+  const gPref = state.options.glossLang || 'auto';
+  ['words-gloss-select', 'opt-gloss-select'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.innerHTML = glossHtml;
+      el.value = gPref;
+    }
   });
 }
 
@@ -3146,6 +3212,7 @@ function applyUiLanguage() {
   syncFingerPrefsUI();
   syncAccountUI();
   if (state.tab === 'reports') renderReports();
+  if (state.tab === 'words') renderPrompt();
   applyTheme();
   syncFullscreenButton();
   updateUI();
@@ -3899,10 +3966,15 @@ function init() {
   window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
   bindToggle('toggle-en-legends', 'enLegends', updateUI);
   bindToggle('opt-en-legends', 'enLegends', updateUI);
-  bindToggle('toggle-zh-en', 'showZhEn', () => { renderPrompt(); updateUI(); });
-  bindToggle('opt-zh-en', 'showZhEn', () => { renderPrompt(); updateUI(); });
-  bindToggle('toggle-en-zh', 'showEnZh', () => { renderPrompt(); updateUI(); });
-  bindToggle('opt-en-zh', 'showEnZh', () => { renderPrompt(); updateUI(); });
+  ['words-gloss-select', 'opt-gloss-select'].forEach(id => {
+    document.getElementById(id)?.addEventListener('change', (e) => {
+      state.options.glossLang = e.target.value || 'auto';
+      persistData();
+      syncOptionsUI();
+      if (state.tab === 'words') renderPrompt();
+      e.target.blur();
+    });
+  });
   bindToggle('toggle-hands', 'showHands', updateUI);
   bindToggle('opt-hands', 'showHands', updateUI);
   bindToggle('opt-strict', 'strictMode');
@@ -3917,6 +3989,7 @@ function init() {
   const onGamifyToggle = () => {
     populateLessonSelect();
     if (state.tab === 'reports') renderReports();
+  if (state.tab === 'words') renderPrompt();
     updateUI();
   };
   bindToggle('toggle-gamification', 'gamification', onGamifyToggle);

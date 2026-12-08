@@ -1319,11 +1319,11 @@ function fitHeaderRow1ToFullscreen() {
   }
   const row1 = document.getElementById('header-row-1');
   if (!row1 || row1.clientWidth <= 0) return;
-  // 二分搜尋：在維持「嚴格單列不換行、不溢出」前提下，自動把第 1 列字級放到最大（13px ~ 26px）
+  // 二分搜尋：在維持「嚴格單列不換行、不溢出」前提下，自動把第 1 列字級放到最大（13px ~ 44px）
   let lo = 13;
-  let hi = 26;
+  let hi = 44;
   let best = 13;
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 10; i++) {
     const mid = Math.round(((lo + hi) / 2) * 2) / 2;
     rootStyle.setProperty('--fs-row1-font', `${mid}px`);
     if (row1.scrollWidth <= row1.clientWidth + 1) {

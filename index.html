@@ -485,7 +485,7 @@ body.projector-mode .word-zhuyin-sub {
             <span id="app-brand-title" data-i18n="appTitle" class="text-base sm:text-lg font-black tracking-tight text-sky-600 dark:text-sky-400">全方位打字練習</span>
           </div>
           <!-- 練習鍵盤切換（與介面語言完全分離） -->
-          <select id="drawer-keyboard-select" title="選擇要練習的鍵盤" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/35 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <select id="drawer-keyboard-select" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/35 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
             <option value="zhuyin" data-i18n="kbZhuyin">🇹🇼 注音打字 (大千)</option>
             <option value="en_qwerty" data-i18n="kbEnQwerty">🔤 英文打字 (QWERTY)</option>
             <option value="ja_romaji" data-i18n="kbJaRomaji">🇯🇵 日文打字 (羅馬字)</option>
@@ -24018,6 +24018,155 @@ const GLOBAL_I18N_EXTRA = {
   }
 };
 
+// 補齊 10 國語系的語音包提示、PowerShell 疑難排解、HUD 標籤、橫幅與匯入／帳號提示，達成 15×15 零遺漏
+(function mergeCompleteGlobalI18n() {
+  const patches = {
+    'zh-CN': {
+      romajiStyleHepburn: '平文式 (shi/chi/tsu)', romajiStyleKunrei: '训令式 (si/ti/tu)',
+      gamifyTitles: ['🌱 打字新手', '🌿 键位学徒', '🍃 流畅行者', '🔥 疾风指尖', '⚡ 盲打达人', '👑 键盘宗师'],
+      wordsHudEn: '英文词汇实战', wordsHudJa: '日文词汇实战', wordsHudKo: '韩文词汇实战', wordsHudEs: '西语词汇实战', wordsHudZh: '注音词汇实战',
+      histTagEn: '英文', histTagJa: '日文', histTagKo: '韩文', histTagEs: '西语', histTagZh: '注音',
+      optVoiceTroubleshootTitle: '🛠️ 语音疑难排解：Windows 10/11 PowerShell 安装离线语音包（可自选语言）',
+      optVoiceTroubleshootDesc: '若在 Windows 10/11「设置」中找不到或无法安装语音包，可以<b>管理员身份</b>打开 PowerShell（按 <b>Win+X</b> → 终端(管理员)）粘贴以下指令安装，完成后<b>完全重启浏览器</b>（Chrome 可输入 <code>chrome://restart</code>）。<br><b>✏️ 不必全装 15 个语言</b>：只需保留 <code>$locales</code> 中你有兴趣的语言行（删除或在行首加 <code>#</code> 注释不需要的语言）即可大幅节省下载时间。',
+      optVoiceCopyBtn: '📋 复制脚本', optVoiceCopiedBtn: '✅ 已复制！'
+    },
+    'pt': {
+      gamifyTitles: ['🌱 Iniciante', '🌿 Aprendiz', '🍃 Constante', '🔥 Veloz', '⚡ Mestre', '👑 Lenda'],
+      wordsHudEn: 'Palavras EN', wordsHudJa: 'Palavras JA', wordsHudKo: 'Palavras KO', wordsHudEs: 'Palavras ES', wordsHudZh: 'Palavras ZH',
+      histTagEn: 'EN', histTagJa: 'JA', histTagKo: 'KO', histTagEs: 'ES', histTagZh: 'ZH',
+      optVoiceMissingHtml: '<b>💡 Nenhuma voz {lang} detectada no navegador ou sistema</b> (usando som de tecla). Para ativar pronúncia nativa:<br>・<b>Recomendado (online, sem instalar)</b>: Abra no <b>Microsoft Edge</b>, com vozes na nuvem para todos os 15 idiomas<br>・<b>Windows 10/11</b>: Pressione <b>Win+I</b> → Hora e idioma → Fala → <b>Gerenciar vozes</b> → Adicionar vozes (reinicie o navegador)<br>・<b>macOS</b>: Ajustes do Sistema → Acessibilidade → Conteúdo Falado → Voz do Sistema → Gerenciar Vozes',
+      optVoiceTroubleshootTitle: '🛠️ Solução de voz: Instalar pacotes offline via PowerShell (Windows 10/11)',
+      optVoiceTroubleshootDesc: 'Se não encontrar a voz nas Configurações do Windows, abra o PowerShell como <b>Administrador</b> (<b>Win+X</b> → Terminal (Admin)), cole o script e <b>reinicie o navegador</b>.<br><b>✏️ Dica</b>: Mantenha em <code>$locales</code> apenas os idiomas desejados (remova ou comente com <code>#</code>).',
+      optVoiceCopyBtn: '📋 Copiar script', optVoiceCopiedBtn: '✅ Copiado!'
+    },
+    'id': {
+      gamifyTitles: ['🌱 Pemula', '🌿 Pelajar', '🍃 Stabil', '🔥 Cepat', '⚡ Ahli', '👑 Master'],
+      wordsHudEn: 'Kata EN', wordsHudJa: 'Kata JA', wordsHudKo: 'Kata KO', wordsHudEs: 'Kata ES', wordsHudZh: 'Kata ZH',
+      histTagEn: 'EN', histTagJa: 'JA', histTagKo: 'KO', histTagEs: 'ES', histTagZh: 'ZH',
+      histWords: 'Latihan Kata', histWeak: 'Latihan Tombol Lemah',
+      spaceLabelEn: 'SPACE', spaceLabelZhFull: 'SPACE', spaceLabelZhPure: 'SPACE',
+      weakKeysPrefix: 'Tombol lemah: ', newKeysPrefix: 'Tombol baru: ', allKeysReviewEn: 'Ulasan semua tombol', allKeysReviewZh: 'Ulasan semua tombol',
+      bannerLessonNext: '🎉 Pelajaran {n} selesai! Lanjut ke Pelajaran {next}.', bannerDrillDone: '✅ Latihan selesai!', bannerSwitchedProfile: '👤 Beralih ke profil: {name}',
+      impMsgEmpty: 'Masukkan atau pilih file daftar kata.', impMsgNoValid: 'Tidak ada kata yang valid.', impMsgReplaced: '✅ Diganti dengan {n} kata.', impMsgMerged: '✅ Ditambahkan {n} kata.', impMsgLoadedFile: '📂 File dimuat ({n} baris).', impMsgRestored: '↺ Daftar kata bawaan dipulihkan.',
+      accMsgRenameHint: 'Masukkan nama baru.', accMsgRenamed: '✅ Nama profil diubah.', accMsgDeleted: '🗑️ Profil dihapus.', accMsgEnterName: 'Masukkan nama profil.', accMsgExported: '✅ Cadangan (.json) diekspor.', accMsgImported: '✅ Profil diimpor!', accMsgImportFail: '❌ File cadangan tidak valid.',
+      optVoiceMissingHtml: '<b>💡 Suara {lang} tidak terdeteksi di browser atau OS</b> (menggunakan bunyi ketukan). Untuk suara penutur asli:<br>・<b>Disarankan (online, tanpa instal)</b>: Buka di <b>Microsoft Edge</b> untuk suara cloud bawaan 15 bahasa<br>・<b>Windows 10/11</b>: Tekan <b>Win+I</b> → Waktu &amp; bahasa → Ucapan → <b>Kelola suara</b> → Tambahkan suara (mulai ulang browser)<br>・<b>macOS</b>: Pengaturan Sistem → Aksesibilitas → Konten Lisan → Suara Sistem → Kelola Suara',
+      optVoiceTroubleshootTitle: '🛠️ Pemecahan Masalah Suara: Instal paket suara offline via PowerShell (Windows 10/11)',
+      optVoiceTroubleshootDesc: 'Jika paket suara tidak ditemukan di Pengaturan Windows, buka PowerShell sebagai <b>Administrator</b> (<b>Win+X</b> → Terminal (Admin)), tempel skrip, lalu <b>mulai ulang browser</b>.<br><b>✏️ Tips</b>: Sisakan hanya bahasa yang diinginkan di <code>$locales</code> (hapus atau beri <code>#</code>).',
+      optVoiceCopyBtn: '📋 Salin skrip', optVoiceCopiedBtn: '✅ Disalin!'
+    },
+    'vi': {
+      gamifyTitles: ['🌱 Người mới', '🌿 Tập sự', '🍃 Ổn định', '🔥 Tốc độ', '⚡ Cao thủ', '👑 Bậc thầy'],
+      wordsHudEn: 'Từ vựng EN', wordsHudJa: 'Từ vựng JA', wordsHudKo: 'Từ vựng KO', wordsHudEs: 'Từ vựng ES', wordsHudZh: 'Từ vựng ZH',
+      histTagEn: 'EN', histTagJa: 'JA', histTagKo: 'KO', histTagEs: 'ES', histTagZh: 'ZH',
+      histWords: 'Luyện từ vựng', histWeak: 'Luyện phím hay sai',
+      spaceLabelEn: 'SPACE', spaceLabelZhFull: 'SPACE', spaceLabelZhPure: 'SPACE',
+      weakKeysPrefix: 'Phím cần luyện: ', newKeysPrefix: 'Phím mới: ', allKeysReviewEn: 'Ôn tập toàn bộ phím', allKeysReviewZh: 'Ôn tập toàn bộ phím',
+      bannerLessonNext: '🎉 Hoàn thành bài {n}! Chuyển sang bài {next}.', bannerDrillDone: '✅ Hoàn thành lượt luyện!', bannerSwitchedProfile: '👤 Đã chuyển hồ sơ: {name}',
+      impMsgEmpty: 'Vui lòng nhập hoặc chọn tệp từ vựng.', impMsgNoValid: 'Không tìm thấy từ hợp lệ.', impMsgReplaced: '✅ Đã thay bằng {n} từ.', impMsgMerged: '✅ Đã thêm {n} từ.', impMsgLoadedFile: '📂 Đã tải tệp ({n} dòng).', impMsgRestored: '↺ Đã khôi phục bộ từ mặc định.',
+      accMsgRenameHint: 'Nhập tên mới.', accMsgRenamed: '✅ Đã đổi tên hồ sơ.', accMsgDeleted: '🗑️ Đã xóa hồ sơ.', accMsgEnterName: 'Vui lòng nhập tên hồ sơ.', accMsgExported: '✅ Đã xuất bản sao lưu (.json).', accMsgImported: '✅ Đã nhập hồ sơ!', accMsgImportFail: '❌ Tệp sao lưu không hợp lệ.',
+      optVoiceMissingHtml: '<b>💡 Không tìm thấy giọng {lang} trên trình duyệt hoặc hệ thống</b> (đang dùng âm gõ phím). Để nghe phát âm bản xứ:<br>・<b>Khuyên dùng (trực tuyến, không cần cài)</b>: Mở bằng <b>Microsoft Edge</b> có sẵn giọng đám mây cho cả 15 ngôn ngữ<br>・<b>Windows 10/11</b>: Nhấn <b>Win+I</b> → Giờ &amp; ngôn ngữ → Giọng nói → <b>Quản lý giọng nói</b> → Thêm giọng nói (khởi động lại trình duyệt)<br>・<b>macOS</b>: Cài đặt Hệ thống → Trợ năng → Nội dung được đọc → Giọng nói hệ thống → Quản lý giọng nói',
+      optVoiceTroubleshootTitle: '🛠️ Khắc phục giọng nói: Cài gói giọng offline bằng PowerShell (Windows 10/11)',
+      optVoiceTroubleshootDesc: 'Nếu không cài được trong Cài đặt Windows, hãy mở PowerShell với quyền <b>Quản trị viên</b> (<b>Win+X</b> → Terminal (Admin)), dán lệnh rồi <b>khởi động lại trình duyệt</b>.<br><b>✏️ Mẹo</b>: Chỉ giữ lại ngôn ngữ bạn cần trong <code>$locales</code> (xóa hoặc thêm <code>#</code> đầu dòng).',
+      optVoiceCopyBtn: '📋 Sao chép lệnh', optVoiceCopiedBtn: '✅ Đã sao chép!'
+    },
+    'de': {
+      gamifyTitles: ['🌱 Anfänger', '🌿 Lehrling', '🍃 Sicher', '🔥 Schnell', '⚡ Profi', '👑 Meister'],
+      wordsHudEn: 'Wörter EN', wordsHudJa: 'Wörter JA', wordsHudKo: 'Wörter KO', wordsHudEs: 'Wörter ES', wordsHudZh: 'Wörter ZH',
+      histTagEn: 'EN', histTagJa: 'JA', histTagKo: 'KO', histTagEs: 'ES', histTagZh: 'ZH',
+      histWords: 'Worttraining', histWeak: 'Schwierige Tasten',
+      spaceLabelEn: 'SPACE', spaceLabelZhFull: 'SPACE', spaceLabelZhPure: 'SPACE',
+      weakKeysPrefix: 'Fokus-Tasten: ', newKeysPrefix: 'Neue Tasten: ', allKeysReviewEn: 'Alle Tasten wiederholen', allKeysReviewZh: 'Alle Tasten wiederholen',
+      bannerLessonNext: '🎉 Lektion {n} geschafft! Weiter mit Lektion {next}.', bannerDrillDone: '✅ Übung abgeschlossen!', bannerSwitchedProfile: '👤 Profil gewechselt: {name}',
+      impMsgEmpty: 'Bitte Wörter eingeben oder Datei wählen.', impMsgNoValid: 'Keine gültigen Wörter gefunden.', impMsgReplaced: '✅ Durch {n} Wörter ersetzt.', impMsgMerged: '✅ {n} Wörter hinzugefügt.', impMsgLoadedFile: '📂 Datei geladen ({n} Zeilen).', impMsgRestored: '↺ Standardliste wiederhergestellt.',
+      accMsgRenameHint: 'Neuen Namen eingeben.', accMsgRenamed: '✅ Profil umbenannt.', accMsgDeleted: '🗑️ Profil gelöscht.', accMsgEnterName: 'Bitte Profilnamen eingeben.', accMsgExported: '✅ Backup (.json) exportiert.', accMsgImported: '✅ Profil importiert!', accMsgImportFail: '❌ Ungültige Backup-Datei.',
+      optVoiceMissingHtml: '<b>💡 Keine {lang}-Stimme in Browser oder System gefunden</b> (Tastenklick-Fallback aktiv). Für muttersprachliche Aussprache:<br>・<b>Empfohlen (online, ohne Installation)</b>: In <b>Microsoft Edge</b> öffnen – integrierte Cloud-Stimmen für alle 15 Sprachen<br>・<b>Windows 10/11</b>: <b>Win+I</b> → Zeit &amp; Sprache → Spracherkennung → <b>Stimmen verwalten</b> → Stimmen hinzufügen (Browser neu starten)<br>・<b>macOS</b>: Systemeinstellungen → Bedienungshilfen → Gesprochene Inhalte → Systemstimme → Stimmen verwalten',
+      optVoiceTroubleshootTitle: '🛠️ Sprach-Hilfe: Offline-Stimmen per PowerShell installieren (Windows 10/11)',
+      optVoiceTroubleshootDesc: 'Falls Stimmen in den Windows-Einstellungen fehlen, PowerShell als <b>Administrator</b> öffnen (<b>Win+X</b> → Terminal (Admin)), Skript einfügen und <b>Browser neu starten</b>.<br><b>✏️ Tipp</b>: Behalte in <code>$locales</code> nur gewünschte Sprachen (andere löschen oder mit <code>#</code> auskommentieren).',
+      optVoiceCopyBtn: '📋 Skript kopieren', optVoiceCopiedBtn: '✅ Kopiert!'
+    },
+    'it': {
+      gamifyTitles: ['🌱 Principiante', '🌿 Apprendista', '🍃 Costante', '🔥 Veloce', '⚡ Esperto', '👑 Maestro'],
+      wordsHudEn: 'Parole EN', wordsHudJa: 'Parole JA', wordsHudKo: 'Parole KO', wordsHudEs: 'Parole ES', wordsHudZh: 'Parole ZH',
+      histTagEn: 'EN', histTagJa: 'JA', histTagKo: 'KO', histTagEs: 'ES', histTagZh: 'ZH',
+      histWords: 'Pratica parole', histWeak: 'Tasti difficili',
+      spaceLabelEn: 'SPACE', spaceLabelZhFull: 'SPACE', spaceLabelZhPure: 'SPACE',
+      weakKeysPrefix: 'Tasti difficili: ', newKeysPrefix: 'Nuovi tasti: ', allKeysReviewEn: 'Ripasso completo', allKeysReviewZh: 'Ripasso completo',
+      bannerLessonNext: '🎉 Lezione {n} completata! Passa alla lezione {next}.', bannerDrillDone: '✅ Esercizio completato!', bannerSwitchedProfile: '👤 Profilo attivo: {name}',
+      impMsgEmpty: 'Inserisci o seleziona un file di parole.', impMsgNoValid: 'Nessuna parola valida trovata.', impMsgReplaced: '✅ Sostituito con {n} parole.', impMsgMerged: '✅ Aggiunte {n} parole.', impMsgLoadedFile: '📂 File caricato ({n} righe).', impMsgRestored: '↺ Elenco predefinito ripristinato.',
+      accMsgRenameHint: 'Inserisci un nuovo nome.', accMsgRenamed: '✅ Profilo rinominato.', accMsgDeleted: '🗑️ Profilo eliminato.', accMsgEnterName: 'Inserisci un nome profilo.', accMsgExported: '✅ Backup (.json) esportato.', accMsgImported: '✅ Profilo importato!', accMsgImportFail: '❌ File di backup non valido.',
+      optVoiceMissingHtml: '<b>💡 Nessuna voce {lang} rilevata nel browser o nel sistema</b> (uso clic tasto). Per la pronuncia nativa:<br>・<b>Consigliato (online, senza installare)</b>: Apri in <b>Microsoft Edge</b> con voci cloud integrate per tutte le 15 lingue<br>・<b>Windows 10/11</b>: Premi <b>Win+I</b> → Data/ora e lingua → Riconoscimento vocale → <b>Gestisci voci</b> → Aggiungi voci (riavvia il browser)<br>・<b>macOS</b>: Impostazioni di Sistema → Accessibilità → Contenuto letto ad alta voce → Voce di sistema → Gestisci voci',
+      optVoiceTroubleshootTitle: '🛠️ Risoluzione voce: Installa pacchetti offline con PowerShell (Windows 10/11)',
+      optVoiceTroubleshootDesc: 'Se non trovi la voce nelle Impostazioni Windows, apri PowerShell come <b>Amministratore</b> (<b>Win+X</b> → Terminale (Admin)), incolla lo script e <b>riavvia il browser</b>.<br><b>✏️ Suggerimento</b>: Lascia in <code>$locales</code> solo le lingue desiderate (rimuovi o commenta con <code>#</code>).',
+      optVoiceCopyBtn: '📋 Copia script', optVoiceCopiedBtn: '✅ Copiato!'
+    },
+    'fr': {
+      gamifyTitles: ['🌱 Débutant', '🌿 Apprenti', '🍃 Régulier', '🔥 Rapide', '⚡ Expert', '👑 Maître'],
+      wordsHudEn: 'Mots EN', wordsHudJa: 'Mots JA', wordsHudKo: 'Mots KO', wordsHudEs: 'Mots ES', wordsHudZh: 'Mots ZH',
+      histTagEn: 'EN', histTagJa: 'JA', histTagKo: 'KO', histTagEs: 'ES', histTagZh: 'ZH',
+      histWords: 'Pratique mots', histWeak: 'Touches difficiles',
+      spaceLabelEn: 'SPACE', spaceLabelZhFull: 'SPACE', spaceLabelZhPure: 'SPACE',
+      weakKeysPrefix: 'Touches à travailler : ', newKeysPrefix: 'Nouvelles touches : ', allKeysReviewEn: 'Révision complète', allKeysReviewZh: 'Révision complète',
+      bannerLessonNext: '🎉 Leçon {n} terminée ! Passage à la leçon {next}.', bannerDrillDone: '✅ Série terminée !', bannerSwitchedProfile: '👤 Profil actif : {name}',
+      impMsgEmpty: 'Veuillez saisir ou choisir un fichier.', impMsgNoValid: 'Aucun mot valide trouvé.', impMsgReplaced: '✅ Remplacé par {n} mots.', impMsgMerged: '✅ {n} mots ajoutés.', impMsgLoadedFile: '📂 Fichier chargé ({n} lignes).', impMsgRestored: '↺ Liste par défaut restaurée.',
+      accMsgRenameHint: 'Saisissez un nouveau nom.', accMsgRenamed: '✅ Profil renommé.', accMsgDeleted: '🗑️ Profil supprimé.', accMsgEnterName: 'Saisissez un nom de profil.', accMsgExported: '✅ Sauvegarde (.json) exportée.', accMsgImported: '✅ Profil importé !', accMsgImportFail: '❌ Fichier de sauvegarde invalide.',
+      optVoiceMissingHtml: '<b>💡 Aucune voix {lang} détectée dans le navigateur ou le système</b> (clic clavier utilisé). Pour la prononciation native :<br>・<b>Recommandé (en ligne, sans installation)</b> : Ouvrez dans <b>Microsoft Edge</b> (voix cloud intégrées pour les 15 langues)<br>・<b>Windows 10/11</b> : Appuyez sur <b>Win+I</b> → Heure et langue → Voix → <b>Gérer les voix</b> → Ajouter des voix (redémarrez le navigateur)<br>・<b>macOS</b> : Réglages Système → Accessibilité → Contenu énoncé → Voix système → Gérer les voix',
+      optVoiceTroubleshootTitle: '🛠️ Dépannage vocal : Installer des voix hors ligne via PowerShell (Windows 10/11)',
+      optVoiceTroubleshootDesc: 'Si les voix n’apparaissent pas dans Windows, ouvrez PowerShell en <b>Administrateur</b> (<b>Win+X</b> → Terminal (Admin)), collez le script puis <b>redémarrez le navigateur</b>.<br><b>✏️ Astuce</b> : Ne gardez que vos langues dans <code>$locales</code> (supprimez ou préfixez avec <code>#</code>).',
+      optVoiceCopyBtn: '📋 Copier le script', optVoiceCopiedBtn: '✅ Copié !'
+    },
+    'tr': {
+      gamifyTitles: ['🌱 Başlangıç', '🌿 Çırak', '🍃 Düzenli', '🔥 Hızlı', '⚡ Uzman', '👑 Usta'],
+      wordsHudEn: 'Kelimeler EN', wordsHudJa: 'Kelimeler JA', wordsHudKo: 'Kelimeler KO', wordsHudEs: 'Kelimeler ES', wordsHudZh: 'Kelimeler ZH',
+      histTagEn: 'EN', histTagJa: 'JA', histTagKo: 'KO', histTagEs: 'ES', histTagZh: 'ZH',
+      histWords: 'Kelime Pratiği', histWeak: 'Zor Tuşlar',
+      spaceLabelEn: 'SPACE', spaceLabelZhFull: 'SPACE', spaceLabelZhPure: 'SPACE',
+      weakKeysPrefix: 'Zor tuşlar: ', newKeysPrefix: 'Yeni tuşlar: ', allKeysReviewEn: 'Tüm tuşlar tekrarı', allKeysReviewZh: 'Tüm tuşlar tekrarı',
+      bannerLessonNext: '🎉 Ders {n} tamamlandı! Ders {next} başlıyor.', bannerDrillDone: '✅ Alıştırma tamamlandı!', bannerSwitchedProfile: '👤 Profil değiştirildi: {name}',
+      impMsgEmpty: 'Lütfen kelime girin veya dosya seçin.', impMsgNoValid: 'Geçerli kelime bulunamadı.', impMsgReplaced: '✅ {n} kelime ile değiştirildi.', impMsgMerged: '✅ {n} kelime eklendi.', impMsgLoadedFile: '📂 Dosya yüklendi ({n} satır).', impMsgRestored: '↺ Varsayılan liste geri yüklendi.',
+      accMsgRenameHint: 'Yeni ad girin.', accMsgRenamed: '✅ Profil yeniden adlandırıldı.', accMsgDeleted: '🗑️ Profil silindi.', accMsgEnterName: 'Profil adı girin.', accMsgExported: '✅ Yedek (.json) dışa aktarıldı.', accMsgImported: '✅ Profil içe aktarıldı!', accMsgImportFail: '❌ Geçersiz yedek dosyası.',
+      optVoiceMissingHtml: '<b>💡 Tarayıcıda veya sistemde {lang} sesi bulunamadı</b> (tuş sesi kullanılıyor). Ana dil telaffuzu için:<br>・<b>Önerilen (çevrimiçi, kurulumsuz)</b>: 15 dilin tümünde yerleşik bulut sesleri sunan <b>Microsoft Edge</b> ile açın<br>・<b>Windows 10/11</b>: <b>Win+I</b> → Saat ve dil → Konuşma → <b>Sesleri yönet</b> → Ses ekle (tarayıcıyı yeniden başlatın)<br>・<b>macOS</b>: Sistem Ayarları → Erişilebilirlik → Sesli İçerik → Sistem Sesi → Sesleri Yönet',
+      optVoiceTroubleshootTitle: '🛠️ Ses Sorun Giderme: PowerShell ile Çevrimdışı Ses Paketi Kurulumu (Windows 10/11)',
+      optVoiceTroubleshootDesc: 'Windows Ayarlarında ses paketi görünmüyorsa PowerShell’i <b>Yönetici</b> olarak açın (<b>Win+X</b> → Terminal (Yönetici)), komutu yapıştırıp <b>tarayıcıyı yeniden başlatın</b>.<br><b>✏️ İpucu</b>: <code>$locales</code> içinde yalnızca istediğiniz dilleri bırakın (diğerlerini silin veya başına <code>#</code> ekleyin).',
+      optVoiceCopyBtn: '📋 Komutu kopyala', optVoiceCopiedBtn: '✅ Kopyalandı!'
+    },
+    'ru': {
+      gamifyTitles: ['🌱 Новичок', '🌿 Ученик', '🍃 Уверенный', '🔥 Быстрый', '⚡ Профи', '👑 Мастер'],
+      wordsHudEn: 'Слова EN', wordsHudJa: 'Слова JA', wordsHudKo: 'Слова KO', wordsHudEs: 'Слова ES', wordsHudZh: 'Слова ZH',
+      histTagEn: 'EN', histTagJa: 'JA', histTagKo: 'KO', histTagEs: 'ES', histTagZh: 'ZH',
+      histWords: 'Практика слов', histWeak: 'Сложные клавиши',
+      spaceLabelEn: 'SPACE', spaceLabelZhFull: 'SPACE', spaceLabelZhPure: 'SPACE',
+      weakKeysPrefix: 'Сложные клавиши: ', newKeysPrefix: 'Новые клавиши: ', allKeysReviewEn: 'Повтор всех клавиш', allKeysReviewZh: 'Повтор всех клавиш',
+      bannerLessonNext: '🎉 Урок {n} пройден! Переход к уроку {next}.', bannerDrillDone: '✅ Упражнение завершено!', bannerSwitchedProfile: '👤 Активный профиль: {name}',
+      impMsgEmpty: 'Введите слова или выберите файл.', impMsgNoValid: 'Подходящие слова не найдены.', impMsgReplaced: '✅ Заменено на {n} слов.', impMsgMerged: '✅ Добавлено {n} слов.', impMsgLoadedFile: '📂 Файл загружен ({n} строк).', impMsgRestored: '↺ Список по умолчанию восстановлен.',
+      accMsgRenameHint: 'Введите новое имя.', accMsgRenamed: '✅ Профиль переименован.', accMsgDeleted: '🗑️ Профиль удалён.', accMsgEnterName: 'Введите имя профиля.', accMsgExported: '✅ Резервная копия (.json) сохранена.', accMsgImported: '✅ Профиль импортирован!', accMsgImportFail: '❌ Неверный файл резервной копии.',
+      optVoiceMissingHtml: '<b>💡 Голос {lang} не найден в браузере и системе</b> (используется звук клавиш). Для озвучки носителя:<br>・<b>Рекомендуется (онлайн, без установки)</b>: Откройте в <b>Microsoft Edge</b> — встроенные облачные голоса для всех 15 языков<br>・<b>Windows 10/11</b>: Нажмите <b>Win+I</b> → Время и язык → Речь → <b>Управление голосами</b> → Добавить голоса (перезапустите браузер)<br>・<b>macOS</b>: Системные настройки → Универсальный доступ → Устный контент → Системный голос → Управление голосами',
+      optVoiceTroubleshootTitle: '🛠️ Устранение проблем: установка офлайн-голосов через PowerShell (Windows 10/11)',
+      optVoiceTroubleshootDesc: 'Если голоса не устанавливаются в настройках Windows, откройте PowerShell от имени <b>администратора</b> (<b>Win+X</b> → Терминал (Админ)), вставьте скрипт и <b>перезапустите браузер</b>.<br><b>✏️ Совет</b>: Оставьте в <code>$locales</code> только нужные языки (удалите или поставьте <code>#</code>).',
+      optVoiceCopyBtn: '📋 Копировать скрипт', optVoiceCopiedBtn: '✅ Скопировано!'
+    },
+    'ar': {
+      gamifyTitles: ['🌱 مبتدئ', '🌿 متعلم', '🍃 ثابت', '🔥 سريع', '⚡ محترف', '👑 خبير'],
+      wordsHudEn: 'كلمات EN', wordsHudJa: 'كلمات JA', wordsHudKo: 'كلمات KO', wordsHudEs: 'كلمات ES', wordsHudZh: 'كلمات ZH',
+      histTagEn: 'EN', histTagJa: 'JA', histTagKo: 'KO', histTagEs: 'ES', histTagZh: 'ZH',
+      histWords: 'تدريب الكلمات', histWeak: 'المفاتيح الصعبة',
+      spaceLabelEn: 'SPACE', spaceLabelZhFull: 'SPACE', spaceLabelZhPure: 'SPACE',
+      weakKeysPrefix: 'مفاتيح للتركيز: ', newKeysPrefix: 'مفاتيح جديدة: ', allKeysReviewEn: 'مراجعة كل المفاتيح', allKeysReviewZh: 'مراجعة كل المفاتيح',
+      bannerLessonNext: '🎉 اكتمل الدرس {n}! الانتقال إلى الدرس {next}.', bannerDrillDone: '✅ اكتمل التمرين!', bannerSwitchedProfile: '👤 تم التبديل إلى: {name}',
+      impMsgEmpty: 'يرجى إدخال كلمات أو اختيار ملف.', impMsgNoValid: 'لم يتم العثور على كلمات صالحة.', impMsgReplaced: '✅ تم الاستبدال بـ {n} كلمة.', impMsgMerged: '✅ تمت إضافة {n} كلمة.', impMsgLoadedFile: '📂 تم تحميل الملف ({n} سطر).', impMsgRestored: '↺ تمت استعادة القائمة الافتراضية.',
+      accMsgRenameHint: 'أدخل اسماً جديداً.', accMsgRenamed: '✅ تمت إعادة التسمية.', accMsgDeleted: '🗑️ تم حذف الملف.', accMsgEnterName: 'يرجى إدخال اسم الملف.', accMsgExported: '✅ تم تصدير النسخة (.json).', accMsgImported: '✅ تم استيراد الملف!', accMsgImportFail: '❌ ملف النسخة غير صالح.',
+      optVoiceMissingHtml: '<b>💡 لم يتم العثور على صوت {lang} في المتصفح أو النظام</b> (تم التبديل لصوت النقرات). لتفعيل النطق الأصلي:<br>・<b>الأسهل (بدون تثبيت، عبر الإنترنت)</b>: افتح الموقع في <b>Microsoft Edge</b> الذي يدعم أصوات جميع اللغات الـ 15 تلقائياً<br>・<b>Windows 10/11</b>: اضغط <b>Win+I</b> → الوقت واللغة → الكلام → <b>إدارة الأصوات</b> → إضافة أصوات (ثم أعد تشغيل المتصفح)<br>・<b>macOS</b>: إعدادات النظام → تسهيلات الاستخدام → المحتوى المنطوق → صوت النظام → إدارة الأصوات',
+      optVoiceTroubleshootTitle: '🛠️ حل مشكلات الصوت: تثبيت حزم الصوت عبر PowerShell (Windows 10/11)',
+      optVoiceTroubleshootDesc: 'إذا تعذر تثبيت الصوت من إعدادات ويندوز، افتح PowerShell بصلاحية <b>المسؤول</b> (<b>Win+X</b> → Terminal (Admin))، الصق الأمر ثم <b>أعد تشغيل المتصفح</b>.<br><b>✏️ نصيحة</b>: أبقِ اللغات المطلوبة فقط داخل <code>$locales</code> (احذف الباقي أو أضف <code>#</code>).',
+      optVoiceCopyBtn: '📋 نسخ الأمر', optVoiceCopiedBtn: '✅ تم النسخ!'
+    }
+  };
+  for (const [lang, obj] of Object.entries(patches)) {
+    if (GLOBAL_I18N_EXTRA[lang]) {
+      Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+    }
+  }
+})();
+
 
 /* === js/gloss_matrix.js === */
 // =============================================================================
@@ -36680,7 +36829,7 @@ function syncFingerPrefsUI() {
     if (enEl) enEl.style.display = state.options.enLegends ? '' : 'none';
     if (k.code === 'Space') {
       const spEl = btn.querySelector('.mini-space-label');
-      if (spEl) spEl.textContent = state.options.enLegends ? 'SPACE' : '空白鍵';
+      if (spEl) spEl.textContent = t('spaceLabelEn') || 'SPACE';
     }
   });
 

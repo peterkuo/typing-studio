@@ -2806,7 +2806,7 @@ function syncFingerPrefsUI() {
     if (enEl) enEl.style.display = state.options.enLegends ? '' : 'none';
     if (k.code === 'Space') {
       const spEl = btn.querySelector('.mini-space-label');
-      if (spEl) spEl.textContent = state.options.enLegends ? 'SPACE' : '空白鍵';
+      if (spEl) spEl.textContent = t('spaceLabelEn') || 'SPACE';
     }
   });
 

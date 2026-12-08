@@ -870,7 +870,10 @@
         <!-- 即時鍵盤與內容相容性檢查結果 -->
         <div id="hw-compat-banner" class="hidden rounded-xl px-3.5 py-2.5 border text-xs leading-relaxed flex flex-wrap items-center justify-between gap-2">
           <div id="hw-compat-msg" class="font-bold"></div>
-          <button id="btn-hw-switch-kb" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition shrink-0 cursor-pointer"></button>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button id="btn-hw-strip-untypable" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold transition cursor-pointer"></button>
+            <button id="btn-hw-switch-kb" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition cursor-pointer"></button>
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 pt-1">

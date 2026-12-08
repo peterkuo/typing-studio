@@ -4892,6 +4892,7 @@ function initTeacherAndShareStudio() {
     const banner = document.getElementById('hw-compat-banner');
     const msgEl = document.getElementById('hw-compat-msg');
     const switchBtn = document.getElementById('btn-hw-switch-kb');
+    const stripBtn = document.getElementById('btn-hw-strip-untypable');
     if (!banner || !msgEl || typeof validateHomeworkCompatibility !== 'function') {
       return { status: 'none' };
     }
@@ -4902,6 +4903,7 @@ function initTeacherAndShareStudio() {
     if (res.status === 'none') {
       banner.classList.add('hidden');
       if (switchBtn) switchBtn.classList.add('hidden');
+      if (stripBtn) stripBtn.classList.add('hidden');
       return res;
     }
 
@@ -4938,6 +4940,16 @@ function initTeacherAndShareStudio() {
     }
     msgEl.textContent = msg;
 
+    if (stripBtn) {
+      if ((res.kind === 'article' || res.kind === 'words') && res.untypableCount > 0 && res.validUnits > 0) {
+        const key = res.kind === 'words' ? 'hwCompatStripWords' : 'hwCompatStripArticle';
+        stripBtn.textContent = fmt(key, { n: res.untypableCount });
+        stripBtn.classList.remove('hidden');
+      } else {
+        stripBtn.classList.add('hidden');
+      }
+    }
+
     if (switchBtn) {
       if (_suggestedHwKb && res.status !== 'ok') {
         const kbName = (typeof getLayoutDisplayName === 'function') ? getLayoutDisplayName(_suggestedHwKb) : _suggestedHwKb;
@@ -4949,6 +4961,20 @@ function initTeacherAndShareStudio() {
     }
     return res;
   };
+
+  document.getElementById('btn-hw-strip-untypable')?.addEventListener('click', () => {
+    if (typeof stripUntypableHomeworkContent !== 'function') return;
+    const data = collectCreateForm();
+    const { cleaned } = stripUntypableHomeworkContent(data, state.options.jaRomajiStyle || 'hepburn');
+    if (data.lv === 2 || data.lv === 3) {
+      const el = document.getElementById('hw-create-words');
+      if (el) el.value = cleaned;
+    } else if (data.lv === 4) {
+      const el = document.getElementById('hw-create-article');
+      if (el) el.value = cleaned;
+    }
+    renderHwCompatCheck();
+  });
 
   document.getElementById('btn-hw-switch-kb')?.addEventListener('click', () => {
     if (!_suggestedHwKb || !kbSel) return;

@@ -809,3 +809,47 @@ function validateHomeworkCompatibility(data, romajiStyle = 'hepburn') {
     untypableCount: 0, untypableSamples: [], coverage: 100, suggestedKb: null
   };
 }
+
+/**
+ * 一鍵移除文章或詞表中「目前鍵盤無法輸入」的字元／詞彙（保留可打字元、換行與閱讀標點）
+ */
+function stripUntypableHomeworkContent(data, romajiStyle = 'hepburn') {
+  const kb = (data && data.kb) || 'zhuyin';
+  const lv = Number((data && data.lv) || 4);
+
+  if (lv === 2 || lv === 3) {
+    const raw = String((data && data.wl) || '');
+    const kept = [];
+    let removed = 0;
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      const word = trimmed.split(/[,\t]/)[0].trim();
+      if (!word) continue;
+      const art = buildArticleTypingData(word, kb, romajiStyle);
+      const hasUntypable = art.tokens.some(tk => !tk.typable && isHomeworkSubstantiveChar(tk.ch));
+      if (art.targets.length > 0 && !hasUntypable) {
+        kept.push(trimmed);
+      } else {
+        removed++;
+      }
+    }
+    return { cleaned: kept.join('\n'), removed };
+  }
+
+  // Lv.4 文章：保留所有可打 token、空白、換行與標點，只刪掉「無法輸入的實質字元」
+  const rawTx = String((data && data.tx) || '');
+  const art = buildArticleTypingData(rawTx, kb, romajiStyle);
+  let out = '';
+  let removed = 0;
+  for (const tk of art.tokens) {
+    if (!tk.typable && isHomeworkSubstantiveChar(tk.ch)) {
+      removed++;
+      continue;
+    }
+    out += tk.ch;
+  }
+  // 清理因刪字產生的多餘連續空白（保留換行）
+  out = out.replace(/[ \t]{2,}/g, ' ').replace(/ +\n/g, '\n').replace(/\n +/g, '\n').trim();
+  return { cleaned: out, removed };
+}

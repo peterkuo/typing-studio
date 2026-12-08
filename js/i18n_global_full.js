@@ -39,6 +39,8 @@ const GLOBAL_I18N_EXTRA = {
     hwCompatErrWords: '🚫 键盘与自定义词表不兼容！无法以当前键盘输入（例如：{samples}），请先改选正确键盘或修改词表。',
     hwCompatWarnLesson: '⚠️ 此键盘共有 {max} 课，请输入 1～{max} 之间的课别。',
     hwCompatSwitchKb: '🔄 一键改用「{kb}」',
+    hwCompatStripArticle: '🧹 移除打不出的字 ({n})',
+    hwCompatStripWords: '🧹 移除不兼容词汇 ({n})',
     aboutModalTitle: 'ℹ️ 使用说明与关于 多语盲打入门',
     aboutModalSub: '免费、零广告、100% 离线可用 — 为全球学习者打造的多语盲打入门工具。',
     aboutTabGuide: '📖 完整使用说明',

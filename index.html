@@ -1370,7 +1370,10 @@ body.projector-mode .word-zhuyin-sub {
         <!-- 即時鍵盤與內容相容性檢查結果 -->
         <div id="hw-compat-banner" class="hidden rounded-xl px-3.5 py-2.5 border text-xs leading-relaxed flex flex-wrap items-center justify-between gap-2">
           <div id="hw-compat-msg" class="font-bold"></div>
-          <button id="btn-hw-switch-kb" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition shrink-0 cursor-pointer"></button>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button id="btn-hw-strip-untypable" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold transition cursor-pointer"></button>
+            <button id="btn-hw-switch-kb" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition cursor-pointer"></button>
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -1767,6 +1770,8 @@ const I18N = {
     hwCompatErrWords: '🚫 鍵盤與自訂詞表不相容！無法以目前鍵盤輸入（例如：{samples}），請先改選正確鍵盤或修改詞表。',
     hwCompatWarnLesson: '⚠️ 此鍵盤共有 {max} 課，請輸入 1～{max} 之間的課別。',
     hwCompatSwitchKb: '🔄 一鍵改用「{kb}」',
+    hwCompatStripArticle: '🧹 移除打不出的字 ({n})',
+    hwCompatStripWords: '🧹 移除不相容詞彙 ({n})',
     hwCopyUrlBtn: '🔗 複製作業連結',
     hwCopyCodeBtn: '📋 複製離線作業碼',
     hwExportJsonBtn: '⬇ 下載 .hw.json',
@@ -2173,6 +2178,8 @@ const I18N = {
     hwCompatErrWords: '🚫 Keyboard & custom word list mismatch! Words cannot be typed on this keyboard (e.g. {samples}). Please switch keyboard or edit the list.',
     hwCompatWarnLesson: '⚠️ This keyboard has {max} lessons. Please enter a lesson number between 1 and {max}.',
     hwCompatSwitchKb: '🔄 Switch to “{kb}”',
+    hwCompatStripArticle: '🧹 Remove untypable chars ({n})',
+    hwCompatStripWords: '🧹 Remove incompatible words ({n})',
     hwCopyUrlBtn: '🔗 Copy Link',
     hwCopyCodeBtn: '📋 Copy Offline Code',
     hwExportJsonBtn: '⬇ Export .hw.json',
@@ -24219,6 +24226,8 @@ const GLOBAL_I18N_EXTRA = {
     hwCompatErrWords: '🚫 键盘与自定义词表不兼容！无法以当前键盘输入（例如：{samples}），请先改选正确键盘或修改词表。',
     hwCompatWarnLesson: '⚠️ 此键盘共有 {max} 课，请输入 1～{max} 之间的课别。',
     hwCompatSwitchKb: '🔄 一键改用「{kb}」',
+    hwCompatStripArticle: '🧹 移除打不出的字 ({n})',
+    hwCompatStripWords: '🧹 移除不兼容词汇 ({n})',
     aboutModalTitle: 'ℹ️ 使用说明与关于 多语盲打入门',
     aboutModalSub: '免费、零广告、100% 离线可用 — 为全球学习者打造的多语盲打入门工具。',
     aboutTabGuide: '📖 完整使用说明',
@@ -35594,6 +35603,50 @@ function validateHomeworkCompatibility(data, romajiStyle = 'hepburn') {
   };
 }
 
+/**
+ * 一鍵移除文章或詞表中「目前鍵盤無法輸入」的字元／詞彙（保留可打字元、換行與閱讀標點）
+ */
+function stripUntypableHomeworkContent(data, romajiStyle = 'hepburn') {
+  const kb = (data && data.kb) || 'zhuyin';
+  const lv = Number((data && data.lv) || 4);
+
+  if (lv === 2 || lv === 3) {
+    const raw = String((data && data.wl) || '');
+    const kept = [];
+    let removed = 0;
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      const word = trimmed.split(/[,\t]/)[0].trim();
+      if (!word) continue;
+      const art = buildArticleTypingData(word, kb, romajiStyle);
+      const hasUntypable = art.tokens.some(tk => !tk.typable && isHomeworkSubstantiveChar(tk.ch));
+      if (art.targets.length > 0 && !hasUntypable) {
+        kept.push(trimmed);
+      } else {
+        removed++;
+      }
+    }
+    return { cleaned: kept.join('\n'), removed };
+  }
+
+  // Lv.4 文章：保留所有可打 token、空白、換行與標點，只刪掉「無法輸入的實質字元」
+  const rawTx = String((data && data.tx) || '');
+  const art = buildArticleTypingData(rawTx, kb, romajiStyle);
+  let out = '';
+  let removed = 0;
+  for (const tk of art.tokens) {
+    if (!tk.typable && isHomeworkSubstantiveChar(tk.ch)) {
+      removed++;
+      continue;
+    }
+    out += tk.ch;
+  }
+  // 清理因刪字產生的多餘連續空白（保留換行）
+  out = out.replace(/[ \t]{2,}/g, ' ').replace(/ +\n/g, '\n').replace(/\n +/g, '\n').trim();
+  return { cleaned: out, removed };
+}
+
 
 /* === js/share_cards.js === */
 // =============================================================================
@@ -41040,6 +41093,7 @@ function initTeacherAndShareStudio() {
     const banner = document.getElementById('hw-compat-banner');
     const msgEl = document.getElementById('hw-compat-msg');
     const switchBtn = document.getElementById('btn-hw-switch-kb');
+    const stripBtn = document.getElementById('btn-hw-strip-untypable');
     if (!banner || !msgEl || typeof validateHomeworkCompatibility !== 'function') {
       return { status: 'none' };
     }
@@ -41050,6 +41104,7 @@ function initTeacherAndShareStudio() {
     if (res.status === 'none') {
       banner.classList.add('hidden');
       if (switchBtn) switchBtn.classList.add('hidden');
+      if (stripBtn) stripBtn.classList.add('hidden');
       return res;
     }
 
@@ -41086,6 +41141,16 @@ function initTeacherAndShareStudio() {
     }
     msgEl.textContent = msg;
 
+    if (stripBtn) {
+      if ((res.kind === 'article' || res.kind === 'words') && res.untypableCount > 0 && res.validUnits > 0) {
+        const key = res.kind === 'words' ? 'hwCompatStripWords' : 'hwCompatStripArticle';
+        stripBtn.textContent = fmt(key, { n: res.untypableCount });
+        stripBtn.classList.remove('hidden');
+      } else {
+        stripBtn.classList.add('hidden');
+      }
+    }
+
     if (switchBtn) {
       if (_suggestedHwKb && res.status !== 'ok') {
         const kbName = (typeof getLayoutDisplayName === 'function') ? getLayoutDisplayName(_suggestedHwKb) : _suggestedHwKb;
@@ -41097,6 +41162,20 @@ function initTeacherAndShareStudio() {
     }
     return res;
   };
+
+  document.getElementById('btn-hw-strip-untypable')?.addEventListener('click', () => {
+    if (typeof stripUntypableHomeworkContent !== 'function') return;
+    const data = collectCreateForm();
+    const { cleaned } = stripUntypableHomeworkContent(data, state.options.jaRomajiStyle || 'hepburn');
+    if (data.lv === 2 || data.lv === 3) {
+      const el = document.getElementById('hw-create-words');
+      if (el) el.value = cleaned;
+    } else if (data.lv === 4) {
+      const el = document.getElementById('hw-create-article');
+      if (el) el.value = cleaned;
+    }
+    renderHwCompatCheck();
+  });
 
   document.getElementById('btn-hw-switch-kb')?.addEventListener('click', () => {
     if (!_suggestedHwKb || !kbSel) return;

@@ -1495,6 +1495,36 @@ function updateKeyboardVisuals() {
   requestAnimationFrame(() => updateHandAndGuideLine(targetCode, showHands, state.options.fingerOverrides));
 }
 
+function getActiveTtsLang() {
+  const layout = getActiveLayout();
+  const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
+  if (gPack) return gPack.ttsLang;
+  if (layout === 'en_qwerty') return 'en-US';
+  if (layout === 'ja_romaji') return 'ja-JP';
+  if (layout === 'ko_2set') return 'ko-KR';
+  if (layout === 'es_qwerty') return 'es-ES';
+  return 'zh-TW';
+}
+
+function updateVoicePackHintUI() {
+  const hintEl = document.getElementById('voice-pack-hint');
+  if (!hintEl) return;
+  const isVoiceMode = state.options.sound && (state.options.soundMode || 'zhuyin') === 'zhuyin';
+  if (!isVoiceMode || !('speechSynthesis' in window)) {
+    hintEl.classList.add('hidden');
+    return;
+  }
+  const voices = window.speechSynthesis.getVoices();
+  const ttsLang = getActiveTtsLang();
+  const hasVoice = voices.length === 0 || Boolean(getVoiceForLang(ttsLang));
+  if (hasVoice) {
+    hintEl.classList.add('hidden');
+  } else {
+    hintEl.innerHTML = t('optVoiceMissingHtml').replace('{lang}', `<code>${ttsLang}</code>`);
+    hintEl.classList.remove('hidden');
+  }
+}
+
 function updateUI() {
   const layout = getActiveLayout();
   const isEnLayout = layout === 'en_qwerty';
@@ -1645,6 +1675,7 @@ function updateUI() {
     footerHint.textContent = t('footerHintEn').replace('{kb}', kbName);
   }
 
+  updateVoicePackHintUI();
   updateGamificationHUD();
   updateKeyboardVisuals();
 }
@@ -3824,6 +3855,7 @@ function init() {
       for (const k of Object.keys(voiceCache)) delete voiceCache[k];
       getVoiceForLang('zh-TW');
       getVoiceForLang('en-US');
+      updateVoicePackHintUI();
     };
     getVoiceForLang('zh-TW');
     getVoiceForLang('en-US');

@@ -1052,45 +1052,70 @@
 
   <!-- ==================== ℹ️ 使用說明與關於 (Help & About Modal) ==================== -->
   <div id="about-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="surface-card rounded-2xl shadow-2xl max-w-2xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[88vh] overflow-y-auto">
+    <div class="surface-card rounded-2xl shadow-2xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[88vh] overflow-y-auto" style="max-width:48rem;">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-3 gap-2">
         <div>
-          <h3 data-i18n="aboutModalTitle" class="text-lg font-black">ℹ️ 使用說明與關於 Typing Studio</h3>
-          <p data-i18n="aboutModalSub" class="text-xs opacity-65">免費、零廣告、100% 離線可用 — 為台灣與全球學習者打造的全方位打字練習工具。</p>
+          <h3 data-i18n="aboutModalTitle" class="text-lg font-black">ℹ️ 使用說明與關於 多語盲打入門</h3>
+          <p data-i18n="aboutModalSub" class="text-xs opacity-65">免費、零廣告、100% 離線可用 — 為台灣與全球學習者打造的多語盲打入門工具。</p>
         </div>
         <button id="btn-close-about" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
 
       <div class="flex items-center gap-2 border-b border-slate-400/15 pb-2.5 text-xs">
-        <button type="button" data-about-tab="guide" data-i18n="aboutTabGuide" class="about-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition">📖 快速使用說明</button>
+        <button type="button" data-about-tab="guide" data-i18n="aboutTabGuide" class="about-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition">📖 完整使用說明</button>
         <button type="button" data-about-tab="about" data-i18n="aboutTabAbout" class="about-tab-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-75 hover:opacity-100 transition">ℹ️ 關於、隱私與授權</button>
       </div>
 
       <!-- Tab 1: 使用說明 -->
-      <div id="about-pane-guide" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
-        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
-          <div data-i18n="guideCard1Title" class="font-bold text-sm">🌐 15×15×15 全球自由混搭</div>
-          <div data-i18n="guideCard1Body" class="opacity-80">「練習鍵盤」、「介面語言」與「詞彙釋義」完全獨立！例如用繁體中文介面練德文或日文，底下自動對照中文釋義，邊練盲打邊記單字。</div>
+      <div id="about-pane-guide" class="flex flex-col gap-3 text-xs leading-relaxed">
+        <!-- 重點專區：發音與音效完整說明 -->
+        <div class="rounded-xl p-4 border border-sky-500/35 bg-sky-500/10 flex flex-col gap-1.5">
+          <div data-i18n="guideVoiceTitle" class="font-bold text-sm text-sky-700 dark:text-sky-300">🔊 語音朗讀與 15 國發音完整說明</div>
+          <div data-i18n-html="guideVoiceBodyHtml" class="opacity-90 flex flex-col gap-1.5">
+            <div><b>・三種音效模式</b>（第 3 列或「⚙️ 設定 → 音效回饋」可切換）：<b>語音朗讀</b>（課程念符號／字母；「詞彙實戰」不在逐鍵發音，而是<b>拼完整個字詞時自動朗讀母語發音</b>）、<b>鋼琴音階</b>（悅耳音高提示）、<b>輕快敲擊音</b>（零延遲專注；英文空白鍵一律靜音）。</div>
+            <div><b>・為什麼某個語言沒發音？</b> 本工具 100% 純前端離線，發音使用瀏覽器與作業系統內建語音引擎；若本機尚未安裝該國語音包，程式會自動改回敲擊音提示。</div>
+            <div><b>・啟用 15 國母語發音最快方法</b>：<br>
+              &nbsp;&nbsp;1. <b>首推免安裝（連網）</b>：改用 Windows 內建 <b>Microsoft Edge</b> 開啟，免裝套件即內建全部 15 國自然雲端語音！<br>
+              &nbsp;&nbsp;2. <b>Windows 10/11 離線語音包</b>：按 <b>Win+I</b> → 時間與語言 → 語音 →「<b>管理語音</b>」→ 新增語音（安裝完完全重開瀏覽器）。<br>
+              &nbsp;&nbsp;3. <b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音。
+            </div>
+            <div><b>・立即測試</b>：點「⚙️ 設定」→ 音效回饋旁的「<b>🔊 試聽</b>」即可用該鍵盤語言念一句招呼語，確認發音是否就緒（亦內建防喇叭休眠保活，避免藍牙／HDMI 吃音）。</div>
+          </div>
         </div>
-        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
-          <div data-i18n="guideCard2Title" class="font-bold text-sm">⌨️ 實體鍵位直讀與輸入法提醒</div>
-          <div data-i18n="guideCard2Body" class="opacity-80">直接偵測實體按鍵位置，一般情況不需切換輸入法；若系統輸入法（如無蝦米或注音）仍跳出選字框攔截，切回「英文／直接輸入」模式即可順暢練習。</div>
-        </div>
-        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
-          <div data-i18n="guideCard3Title" class="font-bold text-sm">🖐️ 個人指法自訂與 41 鍵熱圖</div>
-          <div data-i18n="guideCard3Body" class="opacity-80">在「設定」可調整大手／小手慣用指法，虛擬鍵盤分色與浮動雙手會即時同步；「學習報告」提供 41 鍵紅黃綠熟練度熱圖與弱點一鍵特訓。</div>
-        </div>
-        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
-          <div data-i18n="guideCard4Title" class="font-bold text-sm">👩‍🏫 老師出作業與 10 秒批次批改</div>
-          <div data-i18n="guideCard4Body" class="opacity-80">免註冊、免後端！支援 Lv.1～Lv.4（含完整文章抄打），一鍵產生分享連結或離線作業檔；收回學生防篡改交卷碼貼上即可批次批改並匯出 Excel (.csv)。</div>
-        </div>
-        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
-          <div data-i18n="guideCard5Title" class="font-bold text-sm">🎨 3 款戰報獎狀與 9:16 分享圖</div>
-          <div data-i18n="guideCard5Body" class="opacity-80">支援「正式學園獎狀」、「遊戲段位戰報」與「文青文章打卡」，並可一鍵切換橫式 16:9 或直式 9:16 限動版，100% 離線下載高畫質 PNG。</div>
-        </div>
-        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
-          <div data-i18n="guideCard6Title" class="font-bold text-sm">💾 Ctrl+S 離線單檔與帳號移轉</div>
-          <div data-i18n="guideCard6Body" class="opacity-80">直接按 Ctrl+S 另存網頁即可存成 100% 離線單檔帶進無網路電腦教室；點右上角「帳號」可建立多位學生檔案，並用 .json 備份跨電腦移轉。</div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+            <div data-i18n="guideCard1Title" class="font-bold text-sm">🎯 課程練習、詞彙實戰與自訂匯入</div>
+            <div data-i18n="guideCard1Body" class="opacity-80">「課程練習」從基準鍵 F／J 循序練完 41 鍵；「詞彙實戰」採用真實詞頻語料抽選，還可在詞庫選單點「＋自訂匯入」貼上自己的單字表（支援「apple,蘋果」或「圖書館,library」格式）。</div>
+          </div>
+          <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+            <div data-i18n="guideCard2Title" class="font-bold text-sm">🌐 15×15×15 自由混搭與語言精簡</div>
+            <div data-i18n="guideCard2Body" class="opacity-80">第 1 列「⌨️ 鍵盤」與「🌐 語系」完全獨立，可自由混搭 15 國鍵盤、介面與詞彙釋義（例如中文介面練日文並看中文釋義）。若只想練特定幾種語言，可在「設定 → 顯示語言篩選」精簡選單。</div>
+          </div>
+          <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+            <div data-i18n="guideCard3Title" class="font-bold text-sm">⌨️ 實體鍵位直讀與輸入法提醒</div>
+            <div data-i18n="guideCard3Body" class="opacity-80">直接偵測實體按鍵位置，一般情況不需切換輸入法；若系統輸入法（如注音、無蝦米）仍跳出選字框攔截按鍵，請先切回系統「英文／直接輸入」模式即可順暢練習。</div>
+          </div>
+          <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+            <div data-i18n="guideCard4Title" class="font-bold text-sm">🖐️ 個人指法自訂與分鍵盤獨立熱圖</div>
+            <div data-i18n="guideCard4Body" class="opacity-80">在「設定」可調整大手／小手慣用指法或點 41 鍵迷你鍵盤自由改鍵，鍵盤分色與浮動雙手即時同步；「學習報告」為 15 國鍵盤各自獨立記錄 41 鍵紅黃綠熟練度熱圖與弱點一鍵特訓。</div>
+          </div>
+          <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+            <div data-i18n="guideCard5Title" class="font-bold text-sm">🎨 12 款護眼配色、全螢幕與專注收合</div>
+            <div data-i18n="guideCard5Body" class="opacity-80">提供柔和淺色、深色護眼、高對比與色覺友善等 12 款主題，並可自訂無障礙調色盤；點左上「▲ 收合」或第 3 列「⛶ 全螢幕」可無干擾專注練習，並隨時開關浮動手形、大字體與遊戲激勵。</div>
+          </div>
+          <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+            <div data-i18n="guideCard6Title" class="font-bold text-sm">👩‍🏫 老師出作業（Lv.1～4）與 10 秒批次批改</div>
+            <div data-i18n="guideCard6Body" class="opacity-80">免註冊、免後端！支援 Lv.1 基礎鍵位～Lv.4 完整文章抄打，一鍵產生分享連結或離線作業檔；收回學生防篡改交卷碼貼上即可 10 秒批次批改並匯出 Excel (.csv)。</div>
+          </div>
+          <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+            <div data-i18n="guideCard7Title" class="font-bold text-sm">📸 3 款成績單分享圖卡（16:9／9:16）</div>
+            <div data-i18n="guideCard7Body" class="opacity-80">支援「正式學園獎狀」、「遊戲段位戰報」與「文青文章打卡」，可一鍵切換橫式 16:9 或直式 9:16 限動版，100% 離線下載高畫質 PNG。</div>
+          </div>
+          <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+            <div data-i18n="guideCard8Title" class="font-bold text-sm">💾 Ctrl+S 離線單檔與多帳號移轉</div>
+            <div data-i18n="guideCard8Body" class="opacity-80">直接按 Ctrl+S 另存網頁即可存成 100% 離線單檔帶進無網路電腦教室；點右上角「👤 帳號」可建立多位學生檔案，並用 .json 備份跨電腦移轉。</div>
+          </div>
         </div>
       </div>
 

@@ -31,6 +31,11 @@ const GLOBAL_I18N_EXTRA = {
 
   'zh-CN': {
     hudKbPrefix: '键盘', hudLangPrefix: '语系',
+    aboutModalTitle: 'ℹ️ 使用说明与关于 多语盲打入门',
+    aboutModalSub: '免费、零广告、100% 离线可用 — 为全球学习者打造的多语盲打入门工具。',
+    aboutTabGuide: '📖 完整使用说明',
+    guideVoiceTitle: '🔊 语音朗读与 15 国发音完整说明',
+    guideVoiceBodyHtml: '<div><b>・三种音效模式</b>（第 3 列或「⚙️ 设置 → 音效反馈」可切换）：<b>语音朗读</b>（课程念符号／字母；「词汇实战」不在逐键发音，而是<b>拼完整个字词时自动朗读母语发音</b>）、<b>钢琴音阶</b>（悦耳音高提示）、<b>轻快敲击音</b>（零延迟专注；英文空格键一律静音）。</div><div><b>・为什么某个语言没发音？</b> 本工具 100% 纯前端离线，发音使用浏览器与操作系统内置语音引擎；若本机尚未安装该国语音包，程序会自动改回敲击音提示。</div><div><b>・启用 15 国母语发音最快方法</b>：<br>&nbsp;&nbsp;1. <b>首推免安装（联网）</b>：改用 Windows 内置 <b>Microsoft Edge</b> 打开，免装套件即内置全部 15 国自然云端语音！<br>&nbsp;&nbsp;2. <b>Windows 10/11 离线语音包</b>：按 <b>Win+I</b> → 时间和语言 → 语音 →「<b>管理语音</b>」→ 添加语音（安装完完全重启浏览器）。<br>&nbsp;&nbsp;3. <b>macOS</b>：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音。</div><div><b>・立即测试</b>：点「⚙️ 设置」→ 音效反馈旁的「<b>🔊 试听</b>」即可用该键盘语言念一句招呼语，确认发音是否就绪。</div>',
     theme_light: '☀ 柔和米白', theme_sage: '🌿 护眼豆沙绿', theme_sakura: '🌸 柔雾樱粉',
     theme_dark: '☾ 静谧深蓝', theme_forest: '🌲 深夜松林', theme_warmdark: '☕ 暖夜咖啡',
     theme_hc_dark: '♿ 高对比黑黄', theme_hc_light: '♿ 高对比白黑',

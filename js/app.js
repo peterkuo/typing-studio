@@ -2697,6 +2697,20 @@ function showBanner(msg) {
 }
 
 // ==================== 7. 頂部自動收縮抽屜、主題與全螢幕控制 ====================
+function syncRow1QuickActions() {
+  const drawer = document.getElementById('top-drawer');
+  const isFs = !!document.fullscreenElement;
+  const isCollapsed = drawer ? !drawer.classList.contains('drawer-open') : false;
+  const isPractice = (state.tab === 'lessons' || state.tab === 'words');
+  const btnNew = document.getElementById('btn-row1-new-line');
+  const btnExitFs = document.getElementById('btn-row1-exit-fullscreen');
+  if (btnNew) btnNew.classList.toggle('hidden', !((isFs || isCollapsed) && isPractice));
+  if (btnExitFs) {
+    btnExitFs.textContent = t('fullscreenExit');
+    btnExitFs.classList.toggle('hidden', !isFs);
+  }
+}
+
 function setDrawerOpen(open) {
   const drawer = document.getElementById('top-drawer');
   if (!drawer) return;
@@ -2708,6 +2722,7 @@ function setDrawerOpen(open) {
     toggleBtn.dataset.i18n = key;
     toggleBtn.textContent = t(key) || (open ? '▲ 收合' : '▼ 展開');
   }
+  syncRow1QuickActions();
   requestAnimationFrame(() => {
     if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
     if (typeof fitPromptToSingleLine === 'function') fitPromptToSingleLine();
@@ -2902,6 +2917,7 @@ function syncFullscreenButton() {
   btn.textContent = document.fullscreenElement ? t('fullscreenExit') : t('fullscreenEnter');
   // 進入全螢幕時自動收合選單專注練習；離開全螢幕自動恢復常駐選單
   setDrawerOpen(!document.fullscreenElement);
+  syncRow1QuickActions();
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
@@ -2914,6 +2930,7 @@ function switchTab(tabName) {
   if (tabName === 'reports' || tabName === 'options') {
     setDrawerOpen(true);
   }
+  syncRow1QuickActions();
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
     const active = btn.dataset.tab === tabName;
@@ -4181,10 +4198,16 @@ function init() {
   });
 
   // 換一行與關閉橫幅
-  document.getElementById('btn-new-line').addEventListener('click', (e) => {
+  const triggerNewLine = (e) => {
     e.target.blur();
     if (state.tab === 'lessons') generateLessonDrill();
     else if (state.tab === 'words') generateWordsDrill();
+  };
+  document.getElementById('btn-new-line').addEventListener('click', triggerNewLine);
+  document.getElementById('btn-row1-new-line')?.addEventListener('click', triggerNewLine);
+  document.getElementById('btn-row1-exit-fullscreen')?.addEventListener('click', (e) => {
+    toggleFullscreen();
+    e.target.blur();
   });
 
   document.getElementById('btn-dismiss-banner').addEventListener('click', () => {

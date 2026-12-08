@@ -191,7 +191,7 @@ function renderCertificateCard(ctx, W, H, isStory, p, font) {
 
   ctx.fillStyle = '#475569';
   ctx.font = `600 ${isStory ? 28 : 19}px ${font}`;
-  const subLine = `${p.studentName || 'Student'}${p.teacherName ? '  ·  ' + p.teacherName : ''}  ·  ${p.kbLabel || ''}  ·  ${p.dateStr || ''}`;
+  const subLine = `${p.studentName || 'Student'}${p.teacherName ? '  ·  ' + p.teacherName : ''}  ·  ${p.kbLabel || ''}  ·  ${p.dateStr || ''}${p.criteriaText ? '  ·  ' + p.criteriaText : ''}`;
   ctx.fillText(subLine, padX, isStory ? 248 : 174, headerMaxW);
 
   // 官方印章
@@ -342,7 +342,7 @@ function renderGamerCard(ctx, W, H, isStory, p, font) {
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = `600 ${isStory ? 28 : 18}px ${font}`;
-  ctx.fillText(`${p.hwTitle ? p.hwTitle + ' · ' : ''}${p.kbLabel || ''} · ${p.dateStr || ''}`, padX, isStory ? 242 : 162);
+  ctx.fillText(`${p.hwTitle ? p.hwTitle + ' · ' : ''}${p.kbLabel || ''} · ${p.dateStr || ''}${p.criteriaText ? ' · ' + p.criteriaText : ''}`, padX, isStory ? 242 : 162, isStory ? (W - padX * 2 - 230) : (W - padX * 2 - 170));
 
   // 右上發光段位大徽章 (S+ / S / A / B)
   const rankR = isStory ? 105 : 68;
@@ -518,8 +518,8 @@ function renderLiteraryCard(ctx, W, H, isStory, p, font) {
 
   ctx.fillStyle = '#475569';
   ctx.font = `600 ${isStory ? 28 : 18}px ${font}`;
-  const statSummary = `${p.lblAcc || 'Acc'} ${p.acc}%  ·  ${p.lblSpeed || 'Speed'} ${p.speed}${p.timeStr ? '  ·  ' + p.timeStr : ''}  ·  Grade ${p.grade || 'A'}`;
-  ctx.fillText(statSummary, padX, divY + (isStory ? 142 : 90));
+  const statSummary = `${p.lblAcc || 'Acc'} ${p.acc}%  ·  ${p.lblSpeed || 'Speed'} ${p.speed}${p.timeStr ? '  ·  ' + p.timeStr : ''}  ·  Grade ${p.grade || 'A'}${p.criteriaText ? '  ·  ' + p.criteriaText : ''}`;
+  ctx.fillText(statSummary, padX, divY + (isStory ? 142 : 90), W - padX * 2);
 
   // 右下簡約印記（直式 9:16 分兩行避免重疊）
   if (isStory) {

@@ -4471,7 +4471,14 @@ let _hwSavedOptionsBackup = null;
 let _lastGeneratedHw = null;
 let _lastGradedResult = null;
 let _lastHwSummary = null;
-let _shareCardState = { style: 'certificate', ratio: 'landscape', context: null };
+let _shareCardState = {
+  style: 'certificate',
+  ratio: 'landscape',
+  context: null,
+  sourceIdx: 'all',
+  passAcc: 90,
+  passSpeed: 40
+};
 
 function updateHomeworkHudPill() {
   const pill = document.getElementById('hud-hw-pill');
@@ -4672,7 +4679,15 @@ function buildShareCardPayload(hwSummary) {
   const gData = getGamifyData();
   const lvInfo = getGamifyLevelInfo(gData.xp || 0);
 
+  const formatCriteria = (pa, ps) => {
+    const pref = t('shareCriteriaPrefix') || 'Pass: ';
+    const unit = t('shareSpeedUnit') || 'kpm';
+    return ps > 0 ? `${pref}≥${pa}% · ≥${ps} ${unit}` : `${pref}≥${pa}%`;
+  };
+
   if (hwSummary) {
+    const hwPa = Number(hwSummary.hw.pa) || 90;
+    const hwPs = Number(hwSummary.hw.ps) || 0;
     return {
       style: _shareCardState.style,
       ratio: _shareCardState.ratio,
@@ -4682,6 +4697,7 @@ function buildShareCardPayload(hwSummary) {
       cardTitle: t('repCardTitle'),
       kbLabel: `${kbMeta.flag} ${kbMeta.nativeLabel}`,
       dateStr,
+      criteriaText: formatCriteria(hwPa, hwPs),
       acc: hwSummary.acc,
       speed: hwSummary.speed,
       timeStr: formatSecondsMMSS(hwSummary.timeSec),
@@ -4705,31 +4721,58 @@ function buildShareCardPayload(hwSummary) {
   }
 
   const kbStCard = getLayoutStats(layout);
-  const avgSpeed = kbStCard.history.length
-    ? Math.round(kbStCard.history.reduce((s, h) => s + h.speed, 0) / kbStCard.history.length) : 0;
-  const avgAcc = kbStCard.history.length
-    ? Math.round(kbStCard.history.reduce((s, h) => s + h.accuracy, 0) / kbStCard.history.length) : 100;
-  const grade = typeof computeTypingGrade === 'function' ? computeTypingGrade(avgAcc, avgSpeed, 90, 0) : 'A';
+  const hist = Array.isArray(kbStCard.history) ? kbStCard.history : [];
+  const pa = Math.max(50, Math.min(100, Number(_shareCardState.passAcc) || 90));
+  const ps = Math.max(0, Number(_shareCardState.passSpeed) || 0);
+
+  let avgSpeed = 0;
+  let avgAcc = 100;
+  let cardKeys = kbStCard.totalKeystrokes || 0;
+  let sessionTitle = '';
+  let sessionDateStr = dateStr;
+  let hwIdTag = 'REPORT';
+
+  if (_shareCardState.sourceIdx !== 'all') {
+    const idx = Number(_shareCardState.sourceIdx);
+    const rec = (!Number.isNaN(idx) && hist[idx]) ? hist[idx] : null;
+    if (rec) {
+      avgSpeed = Number(rec.speed) || 0;
+      avgAcc = Number(rec.accuracy) || 0;
+      cardKeys = Number(rec.keys) || 0;
+      sessionTitle = String(rec.mode || '').trim();
+      if (rec.date) sessionDateStr = String(rec.date).slice(0, 16);
+      hwIdTag = 'SESSION';
+    }
+  } else {
+    avgSpeed = hist.length
+      ? Math.round(hist.reduce((s, h) => s + (Number(h.speed) || 0), 0) / hist.length) : 0;
+    avgAcc = hist.length
+      ? Math.round(hist.reduce((s, h) => s + (Number(h.accuracy) || 0), 0) / hist.length) : 100;
+  }
+
+  const passed = avgAcc >= pa && avgSpeed >= ps;
+  const grade = typeof computeTypingGrade === 'function' ? computeTypingGrade(avgAcc, avgSpeed, pa, ps) : 'A';
   const stu = getSavedStudentLabel();
   const verifyCode = typeof generateSubmissionCode === 'function'
-    ? generateSubmissionCode({ studentName: stu, hwId: 'REPORT', acc: avgAcc, speed: avgSpeed, timeSec: Math.max(1, kbStCard.history.length * 30), passed: avgAcc >= 90 })
+    ? generateSubmissionCode({ studentName: stu, hwId: hwIdTag, acc: avgAcc, speed: avgSpeed, timeSec: Math.max(1, (_shareCardState.sourceIdx === 'all' ? hist.length * 30 : 30)), passed })
     : '';
 
   return {
     style: _shareCardState.style,
     ratio: _shareCardState.ratio,
     studentName: stu,
-    hwTitle: '',
+    hwTitle: sessionTitle,
     teacherName: '',
     cardTitle: t('repCardTitle'),
     kbLabel: `${kbMeta.flag} ${kbMeta.nativeLabel}`,
-    dateStr,
+    dateStr: sessionDateStr,
+    criteriaText: formatCriteria(pa, ps),
     acc: avgAcc,
     speed: avgSpeed,
     timeStr: '',
-    totalKeys: kbStCard.totalKeystrokes || 0,
+    totalKeys: cardKeys,
     grade,
-    passed: avgAcc >= 90,
+    passed,
     combo: gData.bestCombo || 0,
     rankTitle: lvInfo.title,
     passage: '',
@@ -4769,9 +4812,39 @@ function syncShareCardStudioUI() {
   redrawShareCardPreview();
 }
 
+function populateShareSourceSelect() {
+  const sel = document.getElementById('share-source-select');
+  if (!sel) return;
+  const kbSt = getLayoutStats(getActiveLayout());
+  const hist = Array.isArray(kbSt.history) ? kbSt.history : [];
+  const unit = t('shareSpeedUnit') || 'kpm';
+  let opts = `<option value="all">${escapeHtml(t('shareSourceAll') || 'Overall History Average')}</option>`;
+  // 最新紀錄排最前面，最多列 30 筆
+  const maxShow = Math.min(hist.length, 30);
+  for (let i = hist.length - 1; i >= hist.length - maxShow; i--) {
+    const h = hist[i];
+    if (!h) continue;
+    const modeLbl = String(h.mode || '').slice(0, 26);
+    const dt = h.date ? ` (${String(h.date).slice(5, 16)})` : '';
+    opts += `<option value="${i}">${escapeHtml(`${modeLbl} · ${h.accuracy}% · ${h.speed} ${unit}${dt}`)}</option>`;
+  }
+  sel.innerHTML = opts;
+  sel.value = 'all';
+}
+
 function openShareCardStudio(hwSummaryOrNull) {
   _shareCardState.context = hwSummaryOrNull || null;
+  _shareCardState.sourceIdx = 'all';
   _shareCardState.style = (hwSummaryOrNull && hwSummaryOrNull.passage) ? 'literary' : 'certificate';
+  const cfgBar = document.getElementById('share-card-config-bar');
+  if (cfgBar) cfgBar.classList.toggle('hidden', !!hwSummaryOrNull);
+  if (!hwSummaryOrNull) {
+    populateShareSourceSelect();
+    const accEl = document.getElementById('share-pass-acc');
+    const spdEl = document.getElementById('share-pass-speed');
+    if (accEl) accEl.value = _shareCardState.passAcc;
+    if (spdEl) spdEl.value = _shareCardState.passSpeed;
+  }
   const modal = document.getElementById('share-card-modal');
   if (!modal) return;
   modal.classList.remove('hidden');
@@ -5210,6 +5283,41 @@ function initTeacherAndShareStudio() {
       syncShareCardStudioUI();
     });
   });
+
+  // 成績來源與自訂評分標準即時重繪
+  document.getElementById('share-source-select')?.addEventListener('change', (e) => {
+    _shareCardState.sourceIdx = e.target.value;
+    redrawShareCardPreview();
+  });
+  const SHARE_PRESETS = {
+    beginner: { acc: 85, speed: 20 },
+    standard: { acc: 90, speed: 40 },
+    advanced: { acc: 95, speed: 80 },
+    acc_only: { acc: 90, speed: 0 }
+  };
+  document.getElementById('share-preset-select')?.addEventListener('change', (e) => {
+    const p = SHARE_PRESETS[e.target.value];
+    if (p) {
+      _shareCardState.passAcc = p.acc;
+      _shareCardState.passSpeed = p.speed;
+      const accEl = document.getElementById('share-pass-acc');
+      const spdEl = document.getElementById('share-pass-speed');
+      if (accEl) accEl.value = p.acc;
+      if (spdEl) spdEl.value = p.speed;
+      redrawShareCardPreview();
+    }
+  });
+  const onShareCriteriaInput = () => {
+    const accEl = document.getElementById('share-pass-acc');
+    const spdEl = document.getElementById('share-pass-speed');
+    const preEl = document.getElementById('share-preset-select');
+    _shareCardState.passAcc = Math.max(50, Math.min(100, Number(accEl?.value) || 90));
+    _shareCardState.passSpeed = Math.max(0, Number(spdEl?.value) || 0);
+    if (preEl) preEl.value = 'custom';
+    redrawShareCardPreview();
+  };
+  document.getElementById('share-pass-acc')?.addEventListener('input', onShareCriteriaInput);
+  document.getElementById('share-pass-speed')?.addEventListener('input', onShareCriteriaInput);
   document.getElementById('btn-share-download')?.addEventListener('click', () => {
     const canvas = document.getElementById('share-card-preview');
     if (!canvas) return;

@@ -1545,8 +1545,36 @@ body.projector-mode .word-zhuyin-sub {
         </div>
       </div>
 
+      <!-- 成績來源（指定課程／單次紀錄 vs 總平均）＋ 自訂評分標準（僅自由練習報告模式顯示） -->
+      <div id="share-card-config-bar" class="rounded-xl p-3 border border-slate-400/20 flex flex-wrap items-center gap-2.5 text-xs" style="background:var(--bg-surface-alt);">
+        <label class="flex items-center gap-1.5 flex-1 min-w-[200px]">
+          <span data-i18n="shareSourceLbl" class="font-bold shrink-0">📊 成績來源</span>
+          <select id="share-source-select" class="flex-1 min-w-0 rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent font-medium focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+        </label>
+        <label class="flex items-center gap-1.5">
+          <span data-i18n="shareCriteriaLbl" class="font-bold shrink-0">🎯 標準</span>
+          <select id="share-preset-select" class="rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent font-medium focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+            <option value="beginner" data-i18n="sharePresetBeginner">國小入門 (≥85% · ≥20)</option>
+            <option value="standard" data-i18n="sharePresetStandard" selected>一般標準 (≥90% · ≥40)</option>
+            <option value="advanced" data-i18n="sharePresetAdvanced">進階檢定 (≥95% · ≥80)</option>
+            <option value="acc_only" data-i18n="sharePresetAccOnly">純準確率 (≥90% · 不限速)</option>
+            <option value="custom" data-i18n="sharePresetCustom">自訂標準</option>
+          </select>
+        </label>
+        <label class="flex items-center gap-1">
+          <span class="opacity-70">≥</span>
+          <input id="share-pass-acc" type="number" min="50" max="100" value="90" class="w-14 rounded-lg px-1.5 py-1 border border-slate-400/30 bg-transparent font-bold text-center">
+          <span class="opacity-70">%</span>
+        </label>
+        <label class="flex items-center gap-1">
+          <span class="opacity-70">≥</span>
+          <input id="share-pass-speed" type="number" min="0" max="300" value="40" class="w-14 rounded-lg px-1.5 py-1 border border-slate-400/30 bg-transparent font-bold text-center">
+          <span data-i18n="shareSpeedUnit" class="opacity-70">鍵/分</span>
+        </label>
+      </div>
+
       <div class="rounded-xl p-3 border border-slate-400/20 flex items-center justify-center overflow-hidden" style="background:var(--bg-surface-alt);">
-        <canvas id="share-card-preview" class="max-w-full rounded-lg shadow-lg" style="max-height:52vh; width:auto; height:auto;"></canvas>
+        <canvas id="share-card-preview" class="max-w-full rounded-lg shadow-lg" style="max-height:48vh; width:auto; height:auto;"></canvas>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1800,6 +1828,16 @@ const I18N = {
     shareStyleLit: '📜 文青文章打卡',
     shareRatioLand: '🖥️ 橫式 16:9',
     shareRatioStory: '📱 直式 9:16',
+    shareSourceLbl: '📊 成績來源',
+    shareSourceAll: '全部歷史平均（總成績單）',
+    shareCriteriaLbl: '🎯 標準',
+    sharePresetBeginner: '國小入門 (≥85% · ≥20)',
+    sharePresetStandard: '一般標準 (≥90% · ≥40)',
+    sharePresetAdvanced: '進階檢定 (≥95% · ≥80)',
+    sharePresetAccOnly: '純準確率 (≥90% · 不限速)',
+    sharePresetCustom: '自訂標準',
+    shareSpeedUnit: '鍵/分',
+    shareCriteriaPrefix: '標準：',
     shareCopyImgBtn: '📋 複製圖片',
     shareDownloadBtn: '📥 下載高畫質 PNG',
     hoverHint: '選單',
@@ -2208,6 +2246,16 @@ const I18N = {
     shareStyleLit: '📜 Literary Card',
     shareRatioLand: '🖥️ Landscape 16:9',
     shareRatioStory: '📱 Story 9:16',
+    shareSourceLbl: '📊 Source',
+    shareSourceAll: 'Overall History Average',
+    shareCriteriaLbl: '🎯 Criteria',
+    sharePresetBeginner: 'Beginner (≥85% · ≥20)',
+    sharePresetStandard: 'Standard (≥90% · ≥40)',
+    sharePresetAdvanced: 'Advanced (≥95% · ≥80)',
+    sharePresetAccOnly: 'Accuracy Only (≥90%)',
+    sharePresetCustom: 'Custom',
+    shareSpeedUnit: 'kpm',
+    shareCriteriaPrefix: 'Pass: ',
     shareCopyImgBtn: '📋 Copy Image',
     shareDownloadBtn: '📥 Download HD PNG',
     hoverHint: 'Menu',
@@ -24228,6 +24276,16 @@ const GLOBAL_I18N_EXTRA = {
     hwCompatSwitchKb: '🔄 一键改用「{kb}」',
     hwCompatStripArticle: '🧹 移除打不出的字 ({n})',
     hwCompatStripWords: '🧹 移除不兼容词汇 ({n})',
+    shareSourceLbl: '📊 成绩来源',
+    shareSourceAll: '全部历史平均（总成绩单）',
+    shareCriteriaLbl: '🎯 标准',
+    sharePresetBeginner: '小学入门 (≥85% · ≥20)',
+    sharePresetStandard: '一般标准 (≥90% · ≥40)',
+    sharePresetAdvanced: '进阶检定 (≥95% · ≥80)',
+    sharePresetAccOnly: '纯准确率 (≥90% · 不限速)',
+    sharePresetCustom: '自定义标准',
+    shareSpeedUnit: '键/分',
+    shareCriteriaPrefix: '标准：',
     aboutModalTitle: 'ℹ️ 使用说明与关于 多语盲打入门',
     aboutModalSub: '免费、零广告、100% 离线可用 — 为全球学习者打造的多语盲打入门工具。',
     aboutTabGuide: '📖 完整使用说明',
@@ -34930,15 +34988,26 @@ function buildHomeworkShareUrl(code) {
 }
 
 /**
- * 計算等級評分 (S+ / S / A / B / C)
+ * 計算等級評分 (S+ / S / A / B / C)，完整依自訂準確率與速度門檻動態分級
  */
 function computeTypingGrade(acc, speed, passAcc = 90, passSpeed = 0) {
   const a = Number(acc) || 0;
   const s = Number(speed) || 0;
-  if (a >= 98 && s >= Math.max(120, passSpeed + 30)) return 'S+';
-  if (a >= 96 && s >= Math.max(85, passSpeed + 10)) return 'S';
-  if (a >= Math.max(90, passAcc)) return 'A';
-  if (a >= 80) return 'B';
+  const pa = Math.max(50, Math.min(100, Number(passAcc) || 90));
+  const ps = Math.max(0, Number(passSpeed) || 0);
+  if (ps > 0) {
+    const sPlusSpeed = Math.max(ps + 15, Math.round(ps * 1.5));
+    const sSpeed = Math.max(ps + 5, Math.round(ps * 1.2));
+    if (a >= Math.max(98, pa) && s >= sPlusSpeed) return 'S+';
+    if (a >= Math.max(95, pa) && s >= sSpeed) return 'S';
+    if (a >= pa && s >= ps) return 'A';
+    if (a >= Math.max(75, pa - 10) && s >= Math.round(ps * 0.7)) return 'B';
+    return 'C';
+  }
+  if (a >= 98 && s >= 80) return 'S+';
+  if (a >= 96 && s >= 50) return 'S';
+  if (a >= pa) return 'A';
+  if (a >= Math.max(75, pa - 10)) return 'B';
   return 'C';
 }
 
@@ -35851,7 +35920,7 @@ function renderCertificateCard(ctx, W, H, isStory, p, font) {
 
   ctx.fillStyle = '#475569';
   ctx.font = `600 ${isStory ? 28 : 19}px ${font}`;
-  const subLine = `${p.studentName || 'Student'}${p.teacherName ? '  ·  ' + p.teacherName : ''}  ·  ${p.kbLabel || ''}  ·  ${p.dateStr || ''}`;
+  const subLine = `${p.studentName || 'Student'}${p.teacherName ? '  ·  ' + p.teacherName : ''}  ·  ${p.kbLabel || ''}  ·  ${p.dateStr || ''}${p.criteriaText ? '  ·  ' + p.criteriaText : ''}`;
   ctx.fillText(subLine, padX, isStory ? 248 : 174, headerMaxW);
 
   // 官方印章
@@ -36002,7 +36071,7 @@ function renderGamerCard(ctx, W, H, isStory, p, font) {
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = `600 ${isStory ? 28 : 18}px ${font}`;
-  ctx.fillText(`${p.hwTitle ? p.hwTitle + ' · ' : ''}${p.kbLabel || ''} · ${p.dateStr || ''}`, padX, isStory ? 242 : 162);
+  ctx.fillText(`${p.hwTitle ? p.hwTitle + ' · ' : ''}${p.kbLabel || ''} · ${p.dateStr || ''}${p.criteriaText ? ' · ' + p.criteriaText : ''}`, padX, isStory ? 242 : 162, isStory ? (W - padX * 2 - 230) : (W - padX * 2 - 170));
 
   // 右上發光段位大徽章 (S+ / S / A / B)
   const rankR = isStory ? 105 : 68;
@@ -36178,8 +36247,8 @@ function renderLiteraryCard(ctx, W, H, isStory, p, font) {
 
   ctx.fillStyle = '#475569';
   ctx.font = `600 ${isStory ? 28 : 18}px ${font}`;
-  const statSummary = `${p.lblAcc || 'Acc'} ${p.acc}%  ·  ${p.lblSpeed || 'Speed'} ${p.speed}${p.timeStr ? '  ·  ' + p.timeStr : ''}  ·  Grade ${p.grade || 'A'}`;
-  ctx.fillText(statSummary, padX, divY + (isStory ? 142 : 90));
+  const statSummary = `${p.lblAcc || 'Acc'} ${p.acc}%  ·  ${p.lblSpeed || 'Speed'} ${p.speed}${p.timeStr ? '  ·  ' + p.timeStr : ''}  ·  Grade ${p.grade || 'A'}${p.criteriaText ? '  ·  ' + p.criteriaText : ''}`;
+  ctx.fillText(statSummary, padX, divY + (isStory ? 142 : 90), W - padX * 2);
 
   // 右下簡約印記（直式 9:16 分兩行避免重疊）
   if (isStory) {
@@ -40681,7 +40750,14 @@ let _hwSavedOptionsBackup = null;
 let _lastGeneratedHw = null;
 let _lastGradedResult = null;
 let _lastHwSummary = null;
-let _shareCardState = { style: 'certificate', ratio: 'landscape', context: null };
+let _shareCardState = {
+  style: 'certificate',
+  ratio: 'landscape',
+  context: null,
+  sourceIdx: 'all',
+  passAcc: 90,
+  passSpeed: 40
+};
 
 function updateHomeworkHudPill() {
   const pill = document.getElementById('hud-hw-pill');
@@ -40882,7 +40958,15 @@ function buildShareCardPayload(hwSummary) {
   const gData = getGamifyData();
   const lvInfo = getGamifyLevelInfo(gData.xp || 0);
 
+  const formatCriteria = (pa, ps) => {
+    const pref = t('shareCriteriaPrefix') || 'Pass: ';
+    const unit = t('shareSpeedUnit') || 'kpm';
+    return ps > 0 ? `${pref}≥${pa}% · ≥${ps} ${unit}` : `${pref}≥${pa}%`;
+  };
+
   if (hwSummary) {
+    const hwPa = Number(hwSummary.hw.pa) || 90;
+    const hwPs = Number(hwSummary.hw.ps) || 0;
     return {
       style: _shareCardState.style,
       ratio: _shareCardState.ratio,
@@ -40892,6 +40976,7 @@ function buildShareCardPayload(hwSummary) {
       cardTitle: t('repCardTitle'),
       kbLabel: `${kbMeta.flag} ${kbMeta.nativeLabel}`,
       dateStr,
+      criteriaText: formatCriteria(hwPa, hwPs),
       acc: hwSummary.acc,
       speed: hwSummary.speed,
       timeStr: formatSecondsMMSS(hwSummary.timeSec),
@@ -40915,31 +41000,58 @@ function buildShareCardPayload(hwSummary) {
   }
 
   const kbStCard = getLayoutStats(layout);
-  const avgSpeed = kbStCard.history.length
-    ? Math.round(kbStCard.history.reduce((s, h) => s + h.speed, 0) / kbStCard.history.length) : 0;
-  const avgAcc = kbStCard.history.length
-    ? Math.round(kbStCard.history.reduce((s, h) => s + h.accuracy, 0) / kbStCard.history.length) : 100;
-  const grade = typeof computeTypingGrade === 'function' ? computeTypingGrade(avgAcc, avgSpeed, 90, 0) : 'A';
+  const hist = Array.isArray(kbStCard.history) ? kbStCard.history : [];
+  const pa = Math.max(50, Math.min(100, Number(_shareCardState.passAcc) || 90));
+  const ps = Math.max(0, Number(_shareCardState.passSpeed) || 0);
+
+  let avgSpeed = 0;
+  let avgAcc = 100;
+  let cardKeys = kbStCard.totalKeystrokes || 0;
+  let sessionTitle = '';
+  let sessionDateStr = dateStr;
+  let hwIdTag = 'REPORT';
+
+  if (_shareCardState.sourceIdx !== 'all') {
+    const idx = Number(_shareCardState.sourceIdx);
+    const rec = (!Number.isNaN(idx) && hist[idx]) ? hist[idx] : null;
+    if (rec) {
+      avgSpeed = Number(rec.speed) || 0;
+      avgAcc = Number(rec.accuracy) || 0;
+      cardKeys = Number(rec.keys) || 0;
+      sessionTitle = String(rec.mode || '').trim();
+      if (rec.date) sessionDateStr = String(rec.date).slice(0, 16);
+      hwIdTag = 'SESSION';
+    }
+  } else {
+    avgSpeed = hist.length
+      ? Math.round(hist.reduce((s, h) => s + (Number(h.speed) || 0), 0) / hist.length) : 0;
+    avgAcc = hist.length
+      ? Math.round(hist.reduce((s, h) => s + (Number(h.accuracy) || 0), 0) / hist.length) : 100;
+  }
+
+  const passed = avgAcc >= pa && avgSpeed >= ps;
+  const grade = typeof computeTypingGrade === 'function' ? computeTypingGrade(avgAcc, avgSpeed, pa, ps) : 'A';
   const stu = getSavedStudentLabel();
   const verifyCode = typeof generateSubmissionCode === 'function'
-    ? generateSubmissionCode({ studentName: stu, hwId: 'REPORT', acc: avgAcc, speed: avgSpeed, timeSec: Math.max(1, kbStCard.history.length * 30), passed: avgAcc >= 90 })
+    ? generateSubmissionCode({ studentName: stu, hwId: hwIdTag, acc: avgAcc, speed: avgSpeed, timeSec: Math.max(1, (_shareCardState.sourceIdx === 'all' ? hist.length * 30 : 30)), passed })
     : '';
 
   return {
     style: _shareCardState.style,
     ratio: _shareCardState.ratio,
     studentName: stu,
-    hwTitle: '',
+    hwTitle: sessionTitle,
     teacherName: '',
     cardTitle: t('repCardTitle'),
     kbLabel: `${kbMeta.flag} ${kbMeta.nativeLabel}`,
-    dateStr,
+    dateStr: sessionDateStr,
+    criteriaText: formatCriteria(pa, ps),
     acc: avgAcc,
     speed: avgSpeed,
     timeStr: '',
-    totalKeys: kbStCard.totalKeystrokes || 0,
+    totalKeys: cardKeys,
     grade,
-    passed: avgAcc >= 90,
+    passed,
     combo: gData.bestCombo || 0,
     rankTitle: lvInfo.title,
     passage: '',
@@ -40979,9 +41091,39 @@ function syncShareCardStudioUI() {
   redrawShareCardPreview();
 }
 
+function populateShareSourceSelect() {
+  const sel = document.getElementById('share-source-select');
+  if (!sel) return;
+  const kbSt = getLayoutStats(getActiveLayout());
+  const hist = Array.isArray(kbSt.history) ? kbSt.history : [];
+  const unit = t('shareSpeedUnit') || 'kpm';
+  let opts = `<option value="all">${escapeHtml(t('shareSourceAll') || 'Overall History Average')}</option>`;
+  // 最新紀錄排最前面，最多列 30 筆
+  const maxShow = Math.min(hist.length, 30);
+  for (let i = hist.length - 1; i >= hist.length - maxShow; i--) {
+    const h = hist[i];
+    if (!h) continue;
+    const modeLbl = String(h.mode || '').slice(0, 26);
+    const dt = h.date ? ` (${String(h.date).slice(5, 16)})` : '';
+    opts += `<option value="${i}">${escapeHtml(`${modeLbl} · ${h.accuracy}% · ${h.speed} ${unit}${dt}`)}</option>`;
+  }
+  sel.innerHTML = opts;
+  sel.value = 'all';
+}
+
 function openShareCardStudio(hwSummaryOrNull) {
   _shareCardState.context = hwSummaryOrNull || null;
+  _shareCardState.sourceIdx = 'all';
   _shareCardState.style = (hwSummaryOrNull && hwSummaryOrNull.passage) ? 'literary' : 'certificate';
+  const cfgBar = document.getElementById('share-card-config-bar');
+  if (cfgBar) cfgBar.classList.toggle('hidden', !!hwSummaryOrNull);
+  if (!hwSummaryOrNull) {
+    populateShareSourceSelect();
+    const accEl = document.getElementById('share-pass-acc');
+    const spdEl = document.getElementById('share-pass-speed');
+    if (accEl) accEl.value = _shareCardState.passAcc;
+    if (spdEl) spdEl.value = _shareCardState.passSpeed;
+  }
   const modal = document.getElementById('share-card-modal');
   if (!modal) return;
   modal.classList.remove('hidden');
@@ -41420,6 +41562,41 @@ function initTeacherAndShareStudio() {
       syncShareCardStudioUI();
     });
   });
+
+  // 成績來源與自訂評分標準即時重繪
+  document.getElementById('share-source-select')?.addEventListener('change', (e) => {
+    _shareCardState.sourceIdx = e.target.value;
+    redrawShareCardPreview();
+  });
+  const SHARE_PRESETS = {
+    beginner: { acc: 85, speed: 20 },
+    standard: { acc: 90, speed: 40 },
+    advanced: { acc: 95, speed: 80 },
+    acc_only: { acc: 90, speed: 0 }
+  };
+  document.getElementById('share-preset-select')?.addEventListener('change', (e) => {
+    const p = SHARE_PRESETS[e.target.value];
+    if (p) {
+      _shareCardState.passAcc = p.acc;
+      _shareCardState.passSpeed = p.speed;
+      const accEl = document.getElementById('share-pass-acc');
+      const spdEl = document.getElementById('share-pass-speed');
+      if (accEl) accEl.value = p.acc;
+      if (spdEl) spdEl.value = p.speed;
+      redrawShareCardPreview();
+    }
+  });
+  const onShareCriteriaInput = () => {
+    const accEl = document.getElementById('share-pass-acc');
+    const spdEl = document.getElementById('share-pass-speed');
+    const preEl = document.getElementById('share-preset-select');
+    _shareCardState.passAcc = Math.max(50, Math.min(100, Number(accEl?.value) || 90));
+    _shareCardState.passSpeed = Math.max(0, Number(spdEl?.value) || 0);
+    if (preEl) preEl.value = 'custom';
+    redrawShareCardPreview();
+  };
+  document.getElementById('share-pass-acc')?.addEventListener('input', onShareCriteriaInput);
+  document.getElementById('share-pass-speed')?.addEventListener('input', onShareCriteriaInput);
   document.getElementById('btn-share-download')?.addEventListener('click', () => {
     const canvas = document.getElementById('share-card-preview');
     if (!canvas) return;

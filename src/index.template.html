@@ -1045,8 +1045,36 @@
         </div>
       </div>
 
+      <!-- 成績來源（指定課程／單次紀錄 vs 總平均）＋ 自訂評分標準（僅自由練習報告模式顯示） -->
+      <div id="share-card-config-bar" class="rounded-xl p-3 border border-slate-400/20 flex flex-wrap items-center gap-2.5 text-xs" style="background:var(--bg-surface-alt);">
+        <label class="flex items-center gap-1.5 flex-1 min-w-[200px]">
+          <span data-i18n="shareSourceLbl" class="font-bold shrink-0">📊 成績來源</span>
+          <select id="share-source-select" class="flex-1 min-w-0 rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent font-medium focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+        </label>
+        <label class="flex items-center gap-1.5">
+          <span data-i18n="shareCriteriaLbl" class="font-bold shrink-0">🎯 標準</span>
+          <select id="share-preset-select" class="rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent font-medium focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+            <option value="beginner" data-i18n="sharePresetBeginner">國小入門 (≥85% · ≥20)</option>
+            <option value="standard" data-i18n="sharePresetStandard" selected>一般標準 (≥90% · ≥40)</option>
+            <option value="advanced" data-i18n="sharePresetAdvanced">進階檢定 (≥95% · ≥80)</option>
+            <option value="acc_only" data-i18n="sharePresetAccOnly">純準確率 (≥90% · 不限速)</option>
+            <option value="custom" data-i18n="sharePresetCustom">自訂標準</option>
+          </select>
+        </label>
+        <label class="flex items-center gap-1">
+          <span class="opacity-70">≥</span>
+          <input id="share-pass-acc" type="number" min="50" max="100" value="90" class="w-14 rounded-lg px-1.5 py-1 border border-slate-400/30 bg-transparent font-bold text-center">
+          <span class="opacity-70">%</span>
+        </label>
+        <label class="flex items-center gap-1">
+          <span class="opacity-70">≥</span>
+          <input id="share-pass-speed" type="number" min="0" max="300" value="40" class="w-14 rounded-lg px-1.5 py-1 border border-slate-400/30 bg-transparent font-bold text-center">
+          <span data-i18n="shareSpeedUnit" class="opacity-70">鍵/分</span>
+        </label>
+      </div>
+
       <div class="rounded-xl p-3 border border-slate-400/20 flex items-center justify-center overflow-hidden" style="background:var(--bg-surface-alt);">
-        <canvas id="share-card-preview" class="max-w-full rounded-lg shadow-lg" style="max-height:52vh; width:auto; height:auto;"></canvas>
+        <canvas id="share-card-preview" class="max-w-full rounded-lg shadow-lg" style="max-height:48vh; width:auto; height:auto;"></canvas>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2">

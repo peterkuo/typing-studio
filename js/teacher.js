@@ -137,15 +137,26 @@ function buildHomeworkShareUrl(code) {
 }
 
 /**
- * 計算等級評分 (S+ / S / A / B / C)
+ * 計算等級評分 (S+ / S / A / B / C)，完整依自訂準確率與速度門檻動態分級
  */
 function computeTypingGrade(acc, speed, passAcc = 90, passSpeed = 0) {
   const a = Number(acc) || 0;
   const s = Number(speed) || 0;
-  if (a >= 98 && s >= Math.max(120, passSpeed + 30)) return 'S+';
-  if (a >= 96 && s >= Math.max(85, passSpeed + 10)) return 'S';
-  if (a >= Math.max(90, passAcc)) return 'A';
-  if (a >= 80) return 'B';
+  const pa = Math.max(50, Math.min(100, Number(passAcc) || 90));
+  const ps = Math.max(0, Number(passSpeed) || 0);
+  if (ps > 0) {
+    const sPlusSpeed = Math.max(ps + 15, Math.round(ps * 1.5));
+    const sSpeed = Math.max(ps + 5, Math.round(ps * 1.2));
+    if (a >= Math.max(98, pa) && s >= sPlusSpeed) return 'S+';
+    if (a >= Math.max(95, pa) && s >= sSpeed) return 'S';
+    if (a >= pa && s >= ps) return 'A';
+    if (a >= Math.max(75, pa - 10) && s >= Math.round(ps * 0.7)) return 'B';
+    return 'C';
+  }
+  if (a >= 98 && s >= 80) return 'S+';
+  if (a >= 96 && s >= 50) return 'S';
+  if (a >= pa) return 'A';
+  if (a >= Math.max(75, pa - 10)) return 'B';
   return 'C';
 }
 

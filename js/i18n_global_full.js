@@ -747,7 +747,7 @@ const GLOBAL_I18N_EXTRA = {
       guideCard5Title: '🎨 12 款护眼配色、全屏与专注收起', guideCard5Body: '提供浅色、深色护眼、高对比与色觉友善共 12 款主题；点“▲ 收起”或“⛶ 全屏”即可沉浸放大专注练习。',
       guideCard6Title: '👩‍🏫 老师出作业（Lv.1～4）与 10 秒批量批改', guideCard6Body: '免注册免后端！支持 Lv.1～Lv.4 完整文章抄打与实时兼容性检查，收回交卷码即可 10 秒批量批改并导出 Excel。',
       guideCard7Title: '📸 3 款成绩单分享图卡（16:9／9:16）', guideCard7Body: '支持学园奖状、游戏段位战报与文青文章卡，可选单次课程与自定义评分标准，横式 16:9 / 竖式 9:16 离线导出高清 PNG。',
-      guideCard8Title: '💾 Ctrl+S 离线单文件与多账号迁移', guideCard8Body: '按 Ctrl+S 即可存成 100% 离线单文件带进断网机房；导入的自定义词库会自动保存在本地，支持 .json 备份跨电脑迁移。',
+      guideCard8Title: '💾 Ctrl+S 离线单文件、网址参数与账号迁移', guideCard8Body: '按 Ctrl+S 即可存成 100% 离线单文件；在线版支持 ?lang=语系&kb=键盘（如 ?lang=zh-CN&kb=zh_pinyin）与 #hw=作业码直达链接；自定义词库与账号支持本地保存及 .json 迁移。',
       aboutPrivacyTitle: '🔒 100% 本机隐私・零追踪・零广告', aboutPrivacyBody: '所有进度、配色与账号均仅存储在浏览器本地 localStorage 中，绝不上传任何服务器。',
       aboutOpenSourceTitle: '🌟 开源项目与授权 (MIT License)', aboutCreditsTitle: '📚 开放语料与第三方致谢',
       optVisibleLangsTitle: '🌐 自定义显示的国家／语言（隐藏用不到的国家）', optVisibleLangsDesc: '勾选与你有关的国家，其余国家会自动从键盘、界面与释义菜单中隐藏。', optVisibleLangsAll: '全选 (15)', optVisibleLangsCurrent: '只留当前使用中', hwExitBtn: '退出', hwModalTitle: '👩‍🏫 作业派发与批量批改中心',

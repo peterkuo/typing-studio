@@ -1797,8 +1797,8 @@ body.is-fullscreen .key-en {
             <div data-i18n="guideCard7Body" class="opacity-80">支援「正式學園獎狀」、「遊戲段位戰報」與「文青文章打卡」，可一鍵切換橫式 16:9 或直式 9:16 限動版，100% 離線下載高畫質 PNG。</div>
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
-            <div data-i18n="guideCard8Title" class="font-bold text-sm">💾 Ctrl+S 離線單檔與多帳號移轉</div>
-            <div data-i18n="guideCard8Body" class="opacity-80">直接按 Ctrl+S 另存網頁即可存成 100% 離線單檔帶進無網路電腦教室；點右上角「👤 帳號」可建立多位學生檔案，並用 .json 備份跨電腦移轉。</div>
+            <div data-i18n="guideCard8Title" class="font-bold text-sm">💾 Ctrl+S 離線單檔、網址參數與帳號移轉</div>
+            <div data-i18n="guideCard8Body" class="opacity-80">按 Ctrl+S 可存成 100% 離線單檔；線上版支援網址直達參數 ?lang=介面語系&amp;kb=鍵盤（例：?lang=zh-TW&amp;kb=zhuyin、?lang=zh-TW&amp;kb=ja_romaji）與 #hw=作業碼；右上角「👤 帳號」支援多學生與 .json 移轉。</div>
           </div>
         </div>
       </div>
@@ -1900,8 +1900,8 @@ const I18N = {
     guideCard6Body: '免註冊、免後端！支援 Lv.1 基礎鍵位～Lv.4 完整文章抄打，一鍵產生分享連結或離線作業檔；收回學生防篡改交卷碼貼上即可 10 秒批次批改並匯出 Excel (.csv)。',
     guideCard7Title: '📸 3 款成績單分享圖卡（16:9／9:16）',
     guideCard7Body: '支援「正式學園獎狀」、「遊戲段位戰報」與「文青文章打卡」，可一鍵切換橫式 16:9 或直式 9:16 限動版，100% 離線下載高畫質 PNG。',
-    guideCard8Title: '💾 Ctrl+S 離線單檔與多帳號移轉',
-    guideCard8Body: '直接按 Ctrl+S 另存網頁即可存成 100% 離線單檔帶進無網路電腦教室；點右上角「👤 帳號」可建立多位學生檔案，並用 .json 備份跨電腦移轉。',
+    guideCard8Title: '💾 Ctrl+S 離線單檔、網址參數與帳號移轉',
+    guideCard8Body: '按 Ctrl+S 可存成 100% 離線單檔；線上版支援網址直達參數 ?lang=介面語系&kb=鍵盤（例：?lang=zh-TW&kb=zhuyin、?lang=zh-TW&kb=ja_romaji）與 #hw=作業碼；右上角「👤 帳號」支援多學生與 .json 移轉。',
     aboutPrivacyTitle: '🔒 100% 本機隱私・零追蹤・零廣告',
     aboutPrivacyBody: '所有練習紀錄、弱點統計、個人配色與學生帳號皆僅儲存在您瀏覽器本機的 localStorage 中，絕不上傳至任何外部伺服器，也不含任何廣告或第三方追蹤碼。',
     aboutOpenSourceTitle: '🌟 開源專案與授權 (MIT License)',
@@ -2327,8 +2327,8 @@ const I18N = {
     guideCard6Body: 'No login or server required! Create Lv.1–Lv.4 assignments (including full article typing), share a link or offline .hw.json file, and batch-grade tamper-evident student codes to Excel CSV in 10 seconds.',
     guideCard7Title: '📸 3 Share Card Themes (16:9 & 9:16)',
     guideCard7Body: 'Export Formal Certificates, Gamer Rank cards, or Literary Passage cards in Landscape (16:9) or Story (9:16) HD PNG — 100% offline.',
-    guideCard8Title: '💾 Ctrl+S Offline Single File & Profile Backups',
-    guideCard8Body: 'Press Ctrl+S to save this entire app as one self-contained offline HTML file for air-gapped classrooms, and create/export/import .json student profiles anytime.',
+    guideCard8Title: '💾 Offline File, Direct URL Params & Backups',
+    guideCard8Body: 'Press Ctrl+S for a 100% offline single file. Online URL supports ?lang=<ui>&kb=<keyboard> (e.g. ?lang=en&kb=zhuyin) and #hw=<code_id> for instant links, plus .json profile export/import.',
     aboutPrivacyTitle: '🔒 100% Local Privacy · Zero Ads · Zero Tracking',
     aboutPrivacyBody: 'All progress, stats, custom themes, and student profiles are stored strictly in your browser’s localStorage — never uploaded to any server.',
     aboutOpenSourceTitle: '🌟 Open Source (MIT License)',
@@ -25299,7 +25299,7 @@ const GLOBAL_I18N_EXTRA = {
       guideCard5Title: '🎨 12 款护眼配色、全屏与专注收起', guideCard5Body: '提供浅色、深色护眼、高对比与色觉友善共 12 款主题；点“▲ 收起”或“⛶ 全屏”即可沉浸放大专注练习。',
       guideCard6Title: '👩‍🏫 老师出作业（Lv.1～4）与 10 秒批量批改', guideCard6Body: '免注册免后端！支持 Lv.1～Lv.4 完整文章抄打与实时兼容性检查，收回交卷码即可 10 秒批量批改并导出 Excel。',
       guideCard7Title: '📸 3 款成绩单分享图卡（16:9／9:16）', guideCard7Body: '支持学园奖状、游戏段位战报与文青文章卡，可选单次课程与自定义评分标准，横式 16:9 / 竖式 9:16 离线导出高清 PNG。',
-      guideCard8Title: '💾 Ctrl+S 离线单文件与多账号迁移', guideCard8Body: '按 Ctrl+S 即可存成 100% 离线单文件带进断网机房；导入的自定义词库会自动保存在本地，支持 .json 备份跨电脑迁移。',
+      guideCard8Title: '💾 Ctrl+S 离线单文件、网址参数与账号迁移', guideCard8Body: '按 Ctrl+S 即可存成 100% 离线单文件；在线版支持 ?lang=语系&kb=键盘（如 ?lang=zh-CN&kb=zh_pinyin）与 #hw=作业码直达链接；自定义词库与账号支持本地保存及 .json 迁移。',
       aboutPrivacyTitle: '🔒 100% 本机隐私・零追踪・零广告', aboutPrivacyBody: '所有进度、配色与账号均仅存储在浏览器本地 localStorage 中，绝不上传任何服务器。',
       aboutOpenSourceTitle: '🌟 开源项目与授权 (MIT License)', aboutCreditsTitle: '📚 开放语料与第三方致谢',
       optVisibleLangsTitle: '🌐 自定义显示的国家／语言（隐藏用不到的国家）', optVisibleLangsDesc: '勾选与你有关的国家，其余国家会自动从键盘、界面与释义菜单中隐藏。', optVisibleLangsAll: '全选 (15)', optVisibleLangsCurrent: '只留当前使用中', hwExitBtn: '退出', hwModalTitle: '👩‍🏫 作业派发与批量批改中心',

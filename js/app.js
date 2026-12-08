@@ -2914,8 +2914,8 @@ function switchTab(tabName) {
   document.querySelectorAll('.nav-btn').forEach(btn => {
     const active = btn.dataset.tab === tabName;
     btn.className = active
-      ? 'nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white'
-      : 'nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100';
+      ? 'nav-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white'
+      : 'nav-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15';
   });
 
   const vPractice = document.getElementById('view-practice');

@@ -647,6 +647,8 @@ const state = {
   wordFreqMode: 'zipf',
   wordBands: [1, 2, 3, 4, 5, 6],
   recentWords: [],
+  prevWordLines: [],
+  prevWordLinesLayout: null,
 
   // 當前題目
   wordItems: [],
@@ -944,6 +946,17 @@ function getFilteredWordPool() {
 
 function generateWordsDrill() {
   const layout = getActiveLayout();
+  // 記憶最近 10 行詞彙實戰內容，讓 Backspace 可跨行退回上一行最後一個詞
+  if (state.prevWordLinesLayout !== layout) {
+    state.prevWordLines = [];
+    state.prevWordLinesLayout = layout;
+  } else if (!state.activeHomework && state.wordItems && state.wordItems.length > 0 && state.flatTargets && state.flatTargets.length > 0) {
+    state.prevWordLines.push({
+      wordItems: state.wordItems,
+      flatTargets: state.flatTargets
+    });
+    if (state.prevWordLines.length > 10) state.prevWordLines.shift();
+  }
   const basePool = getFilteredWordPool();
 
   const recentSet = new Set(state.recentWords);
@@ -2524,7 +2537,29 @@ function syncVoiceReplayKeysUI() {
 
 function triggerBackspacePrevWord() {
   if (state.tab !== 'words' && state.tab !== 'lessons') return false;
-  if (!state.flatTargets || state.flatTargets.length === 0 || state.cursor <= 0) return false;
+  if (!state.flatTargets || state.flatTargets.length === 0) return false;
+
+  // 若已在詞彙實戰本行第 1 鍵，且記憶有上一行 → 跨行退回上一行的最後一個詞！
+  if (state.tab === 'words' && !state.articleData && state.cursor <= 0) {
+    if (!state.activeHomework && state.prevWordLines && state.prevWordLines.length > 0) {
+      const prev = state.prevWordLines.pop();
+      state.wordItems = prev.wordItems;
+      state.flatTargets = prev.flatTargets;
+      const lastWordIdx = Math.max(0, state.wordItems.length - 1);
+      const lastStart = state.flatTargets.findIndex(t => t.wordIdx === lastWordIdx && !t.isWordSpace);
+      state.cursor = lastStart >= 0 ? lastStart : 0;
+      const bsEl = document.getElementById('key-Backspace');
+      if (bsEl) {
+        bsEl.classList.add('pressed-ok');
+        setTimeout(() => bsEl.classList.remove('pressed-ok'), 150);
+      }
+      renderPrompt();
+      updateUI();
+      return true;
+    }
+    return false;
+  }
+  if (state.cursor <= 0) return false;
 
   let newCursor = state.cursor;
   if (state.tab === 'words' && !state.articleData) {
@@ -2601,11 +2636,15 @@ function triggerVoiceReplay(keyCode) {
       if (keyCode === 'Enter') {
         textToSpeak = curWord;
       } else if (keyCode === 'Space') {
-        // 台灣注音：剛進新詞且還沒打任何符號前按 Space → 播前一個詞（第 0 詞開頭則播第 0 詞）
+        // 台灣注音：剛進新詞且還沒打任何符號前按 Space → 播前一個詞（新行第 0 鍵則播上一行最後一詞）
         if (isStartOfNewWord) {
           textToSpeak = state.wordItems[target.wordIdx - 1]?.word || curWord;
         } else if (state.cursor === 0 && target.code !== 'Space') {
-          textToSpeak = curWord;
+          const prevLine = (!state.activeHomework && state.prevWordLines && state.prevWordLines.length > 0)
+            ? state.prevWordLines[state.prevWordLines.length - 1] : null;
+          const prevLineLastWord = prevLine && prevLine.wordItems && prevLine.wordItems.length > 0
+            ? prevLine.wordItems[prevLine.wordItems.length - 1].word : '';
+          textToSpeak = prevLineLastWord || curWord;
         } else {
           return false; // 詞中保留給一聲或正常判錯
         }

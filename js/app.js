@@ -2344,7 +2344,7 @@ function handleKeyDown(e) {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
 
   // 若匯入、帳號、作業或分享彈窗開啟，或在輸入文字框內，放行正常打字
-  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-complete-modal', 'share-card-modal'];
+  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-complete-modal', 'share-card-modal', 'about-modal'];
   for (const mid of modalIds) {
     const mEl = document.getElementById(mid);
     if (mEl && !mEl.classList.contains('hidden')) return;
@@ -4873,6 +4873,29 @@ function initTeacherAndShareStudio() {
   });
 
   window.addEventListener('hashchange', checkHomeworkUrlHash);
+
+  // ℹ️ 使用說明與關於彈窗控制
+  const aboutModal = document.getElementById('about-modal');
+  const openAboutModal = (tab = 'guide') => {
+    if (!aboutModal) return;
+    ['guide', 'about'].forEach(name => {
+      document.getElementById(`about-pane-${name}`)?.classList.toggle('hidden', name !== tab);
+    });
+    document.querySelectorAll('.about-tab-btn').forEach(btn => {
+      const active = btn.dataset.aboutTab === tab;
+      btn.className = active
+        ? 'about-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition'
+        : 'about-tab-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-75 hover:opacity-100 transition';
+    });
+    aboutModal.classList.remove('hidden');
+  };
+  document.getElementById('btn-open-about')?.addEventListener('click', (e) => { openAboutModal('guide'); e.target.blur(); });
+  document.getElementById('btn-opt-open-about')?.addEventListener('click', (e) => { openAboutModal('about'); e.target.blur(); });
+  document.getElementById('btn-close-about')?.addEventListener('click', () => aboutModal?.classList.add('hidden'));
+  document.getElementById('btn-close-about-footer')?.addEventListener('click', () => aboutModal?.classList.add('hidden'));
+  document.querySelectorAll('.about-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => openAboutModal(btn.dataset.aboutTab));
+  });
 }
 
 window.addEventListener('DOMContentLoaded', init);

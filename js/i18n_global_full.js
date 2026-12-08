@@ -702,7 +702,18 @@ const GLOBAL_I18N_EXTRA = {
   }
   const teacherLabels = {
     'zh-CN': {
-      navTeacher: '👩‍🏫 作业／批改', hwExitBtn: '退出', hwModalTitle: '👩‍🏫 作业派发与批量批改中心',
+      navTeacher: '👩‍🏫 作业／批改', navAbout: 'ℹ️ 说明',
+      optAboutTitle: '使用说明、隐私与开源授权 (About & Guide)', optAboutDesc: '查看完整功能指南、离线使用方式、本机隐私保护与开放语料致谢。', optAboutBtn: 'ℹ️ 说明／关于',
+      aboutModalTitle: 'ℹ️ 使用说明与关于 Typing Studio', aboutModalSub: '免费、零广告、100% 离线可用 — 全方位多语言打字练习工具。',
+      aboutTabGuide: '📖 快速使用说明', aboutTabAbout: 'ℹ️ 关于、隐私与授权',
+      guideCard1Title: '🌐 15×15×15 全球自由混搭', guideCard1Body: '“练习键盘”、“界面语言”与“词汇释义”完全独立，边练盲打边记外语单词。',
+      guideCard2Title: '⌨️ 实体键位直读与输入法提醒', guideCard2Body: '直接读取物理键位；若系统输入法弹出选词框拦截，请切换回“英文／直接输入”模式。',
+      guideCard3Title: '🖐️ 个人指法自定义与 41 键热图', guideCard3Body: '可在“设置”中微调惯用指法，并在“学习报告”查看 41 键热图与弱点特训。',
+      guideCard4Title: '👩‍🏫 老师出作业与 10 秒批量批改', guideCard4Body: '免注册免后端！支持 Lv.1～Lv.4 完整文章抄打，收回交卷码即可批量批改并导出 Excel。',
+      guideCard5Title: '🎨 3 款战报奖状与 9:16 分享图', guideCard5Body: '支持学园奖状、游戏段位战报与文青文章卡，横式 16:9 / 竖式 9:16 离线导出高清 PNG。',
+      guideCard6Title: '💾 Ctrl+S 离线单文件与账号迁移', guideCard6Body: '按 Ctrl+S 即可存成 100% 离线单文件带进断网机房，支持 .json 备份跨电脑迁移。',
+      aboutPrivacyTitle: '🔒 100% 本机隐私・零追踪・零广告', aboutPrivacyBody: '所有进度、配色与账号均仅存储在浏览器本地 localStorage 中，绝不上传任何服务器。',
+      aboutOpenSourceTitle: '🌟 开源项目与授权 (MIT License)', aboutCreditsTitle: '📚 开放语料与第三方致谢', hwExitBtn: '退出', hwModalTitle: '👩‍🏫 作业派发与批量批改中心',
       hwModalSub: '免注册、免后端：30 秒出题生成专属链接，10 秒批量批改全班交卷码并导出 Excel。',
       hwTabCreate: '📝 老师出作业', hwTabGrade: '✅ 10 秒批量批改', hwTabJoin: '📥 学生领取作业',
       hwLv1: 'Lv.1 基础键位关卡', hwLv2: 'Lv.2 单词／词汇实战', hwLv3: 'Lv.3 盲打考试模式', hwLv4: 'Lv.4 完整文章抄打 🏆',
@@ -712,15 +723,15 @@ const GLOBAL_I18N_EXTRA = {
       shareModalTitle: '🎨 分享战报与奖状工作室', shareStyleCert: '🎓 正式学园奖状', shareStyleGamer: '🔥 游戏段位战报', shareStyleLit: '📜 文青文章打卡',
       shareRatioLand: '🖥️ 横式 16:9', shareRatioStory: '📱 竖式 9:16', shareCopyImgBtn: '📋 复制图片', shareDownloadBtn: '📥 下载高清 PNG'
     },
-    'pt': { navTeacher: '👩‍🏫 Tarefas', hwExitBtn: 'Sair', shareStyleCert: '🎓 Certificado', shareStyleGamer: '🔥 Rank Gamer', shareStyleLit: '📜 Cartão Literário' },
-    'id': { navTeacher: '👩‍🏫 Tugas', hwExitBtn: 'Keluar', shareStyleCert: '🎓 Sertifikat', shareStyleGamer: '🔥 Peringkat', shareStyleLit: '📜 Kartu Teks' },
-    'vi': { navTeacher: '👩‍🏫 Bài tập', hwExitBtn: 'Thoát', shareStyleCert: '🎓 Chứng nhận', shareStyleGamer: '🔥 Xếp hạng', shareStyleLit: '📜 Thẻ bài viết' },
-    'de': { navTeacher: '👩‍🏫 Aufgaben', hwExitBtn: 'Beenden', shareStyleCert: '🎓 Urkunde', shareStyleGamer: '🔥 Rang-Karte', shareStyleLit: '📜 Text-Karte' },
-    'it': { navTeacher: '👩‍🏫 Compiti', hwExitBtn: 'Esci', shareStyleCert: '🎓 Attestato', shareStyleGamer: '🔥 Grado Gamer', shareStyleLit: '📜 Card Letteraria' },
-    'fr': { navTeacher: '👩‍🏫 Devoirs', hwExitBtn: 'Quitter', shareStyleCert: '🎓 Certificat', shareStyleGamer: '🔥 Carte Rang', shareStyleLit: '📜 Carte Texte' },
-    'tr': { navTeacher: '👩‍🏫 Ödevler', hwExitBtn: 'Çıkış', shareStyleCert: '🎓 Sertifika', shareStyleGamer: '🔥 Rütbe Kartı', shareStyleLit: '📜 Metin Kartı' },
-    'ru': { navTeacher: '👩‍🏫 Задания', hwExitBtn: 'Выход', shareStyleCert: '🎓 Сертификат', shareStyleGamer: '🔥 Ранг-карта', shareStyleLit: '📜 Карточка текста' },
-    'ar': { navTeacher: '👩‍🏫 الواجبات', hwExitBtn: 'خروج', shareStyleCert: '🎓 شهادة', shareStyleGamer: '🔥 بطاقة تصنيف', shareStyleLit: '📜 بطاقة نص' }
+    'pt': { navTeacher: '👩‍🏫 Tarefas', navAbout: 'ℹ️ Ajuda', hwExitBtn: 'Sair', shareStyleCert: '🎓 Certificado', shareStyleGamer: '🔥 Rank Gamer', shareStyleLit: '📜 Cartão Literário' },
+    'id': { navTeacher: '👩‍🏫 Tugas', navAbout: 'ℹ️ Bantuan', hwExitBtn: 'Keluar', shareStyleCert: '🎓 Sertifikat', shareStyleGamer: '🔥 Peringkat', shareStyleLit: '📜 Kartu Teks' },
+    'vi': { navTeacher: '👩‍🏫 Bài tập', navAbout: 'ℹ️ Hướng dẫn', hwExitBtn: 'Thoát', shareStyleCert: '🎓 Chứng nhận', shareStyleGamer: '🔥 Xếp hạng', shareStyleLit: '📜 Thẻ bài viết' },
+    'de': { navTeacher: '👩‍🏫 Aufgaben', navAbout: 'ℹ️ Hilfe', hwExitBtn: 'Beenden', shareStyleCert: '🎓 Urkunde', shareStyleGamer: '🔥 Rang-Karte', shareStyleLit: '📜 Text-Karte' },
+    'it': { navTeacher: '👩‍🏫 Compiti', navAbout: 'ℹ️ Guida', hwExitBtn: 'Esci', shareStyleCert: '🎓 Attestato', shareStyleGamer: '🔥 Grado Gamer', shareStyleLit: '📜 Card Letteraria' },
+    'fr': { navTeacher: '👩‍🏫 Devoirs', navAbout: 'ℹ️ Aide', hwExitBtn: 'Quitter', shareStyleCert: '🎓 Certificat', shareStyleGamer: '🔥 Carte Rang', shareStyleLit: '📜 Carte Texte' },
+    'tr': { navTeacher: '👩‍🏫 Ödevler', navAbout: 'ℹ️ Yardım', hwExitBtn: 'Çıkış', shareStyleCert: '🎓 Sertifika', shareStyleGamer: '🔥 Rütbe Kartı', shareStyleLit: '📜 Metin Kartı' },
+    'ru': { navTeacher: '👩‍🏫 Задания', navAbout: 'ℹ️ Справка', hwExitBtn: 'Выход', shareStyleCert: '🎓 Сертификат', shareStyleGamer: '🔥 Ранг-карта', shareStyleLit: '📜 Карточка текста' },
+    'ar': { navTeacher: '👩‍🏫 الواجبات', navAbout: 'ℹ️ مساعدة', hwExitBtn: 'خروج', shareStyleCert: '🎓 شهادة', shareStyleGamer: '🔥 بطاقة تصنيف', shareStyleLit: '📜 بطاقة نص' }
   };
   for (const [lang, obj] of Object.entries(teacherLabels)) {
     if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);

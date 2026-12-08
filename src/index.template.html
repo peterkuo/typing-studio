@@ -47,6 +47,7 @@
             <button data-tab="reports" data-i18n="navReports" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">學習報告</button>
             <button data-tab="options" data-i18n="navOptions" class="nav-btn px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors opacity-70 hover:opacity-100">設定</button>
             <button id="btn-open-teacher" data-i18n="navTeacher" type="button" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 border border-violet-500/35">👩‍🏫 作業／批改</button>
+            <button id="btn-open-about" data-i18n="navAbout" type="button" class="px-2.5 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors border border-slate-400/30 opacity-80 hover:opacity-100 hover:border-sky-500">ℹ️ 說明</button>
           </nav>
         </div>
 
@@ -589,6 +590,16 @@
           </button>
         </div>
 
+        <div class="pt-4 border-t border-slate-400/20 flex items-center justify-between gap-4">
+          <div>
+            <div data-i18n="optAboutTitle" class="font-bold">使用說明、隱私與開源授權 (About &amp; Guide)</div>
+            <div data-i18n="optAboutDesc" class="text-xs opacity-65">查看完整功能指南、離線使用方式、本機隱私保護與開放語料致謝。</div>
+          </div>
+          <button id="btn-opt-open-about" data-i18n="optAboutBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 font-bold text-sm transition shrink-0">
+            ℹ️ 說明／關於
+          </button>
+        </div>
+
         <div class="pt-4 border-t border-slate-400/20 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <div>
@@ -986,6 +997,81 @@
           <button id="btn-share-copy-img" type="button" data-i18n="shareCopyImgBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">📋 複製圖片</button>
           <button id="btn-share-download" type="button" data-i18n="shareDownloadBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">📥 下載高畫質 PNG</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ℹ️ 使用說明與關於 (Help & About Modal) ==================== -->
+  <div id="about-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-2xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-400/20 pb-3 gap-2">
+        <div>
+          <h3 data-i18n="aboutModalTitle" class="text-lg font-black">ℹ️ 使用說明與關於 Typing Studio</h3>
+          <p data-i18n="aboutModalSub" class="text-xs opacity-65">免費、零廣告、100% 離線可用 — 為台灣與全球學習者打造的全方位打字練習工具。</p>
+        </div>
+        <button id="btn-close-about" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
+      </div>
+
+      <div class="flex items-center gap-2 border-b border-slate-400/15 pb-2.5 text-xs">
+        <button type="button" data-about-tab="guide" data-i18n="aboutTabGuide" class="about-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition">📖 快速使用說明</button>
+        <button type="button" data-about-tab="about" data-i18n="aboutTabAbout" class="about-tab-btn px-3 py-1.5 rounded-lg font-bold border border-slate-400/30 opacity-75 hover:opacity-100 transition">ℹ️ 關於、隱私與授權</button>
+      </div>
+
+      <!-- Tab 1: 使用說明 -->
+      <div id="about-pane-guide" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
+        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+          <div data-i18n="guideCard1Title" class="font-bold text-sm">🌐 15×15×15 全球自由混搭</div>
+          <div data-i18n="guideCard1Body" class="opacity-80">「練習鍵盤」、「介面語言」與「詞彙釋義」完全獨立！例如用繁體中文介面練德文或日文，底下自動對照中文釋義，邊練盲打邊記單字。</div>
+        </div>
+        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+          <div data-i18n="guideCard2Title" class="font-bold text-sm">⌨️ 實體鍵位直讀與輸入法提醒</div>
+          <div data-i18n="guideCard2Body" class="opacity-80">直接偵測實體按鍵位置，一般情況不需切換輸入法；若系統輸入法（如無蝦米或注音）仍跳出選字框攔截，切回「英文／直接輸入」模式即可順暢練習。</div>
+        </div>
+        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+          <div data-i18n="guideCard3Title" class="font-bold text-sm">🖐️ 個人指法自訂與 41 鍵熱圖</div>
+          <div data-i18n="guideCard3Body" class="opacity-80">在「設定」可調整大手／小手慣用指法，虛擬鍵盤分色與浮動雙手會即時同步；「學習報告」提供 41 鍵紅黃綠熟練度熱圖與弱點一鍵特訓。</div>
+        </div>
+        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+          <div data-i18n="guideCard4Title" class="font-bold text-sm">👩‍🏫 老師出作業與 10 秒批次批改</div>
+          <div data-i18n="guideCard4Body" class="opacity-80">免註冊、免後端！支援 Lv.1～Lv.4（含完整文章抄打），一鍵產生分享連結或離線作業檔；收回學生防篡改交卷碼貼上即可批次批改並匯出 Excel (.csv)。</div>
+        </div>
+        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+          <div data-i18n="guideCard5Title" class="font-bold text-sm">🎨 3 款戰報獎狀與 9:16 分享圖</div>
+          <div data-i18n="guideCard5Body" class="opacity-80">支援「正式學園獎狀」、「遊戲段位戰報」與「文青文章打卡」，並可一鍵切換橫式 16:9 或直式 9:16 限動版，100% 離線下載高畫質 PNG。</div>
+        </div>
+        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+          <div data-i18n="guideCard6Title" class="font-bold text-sm">💾 Ctrl+S 離線單檔與帳號移轉</div>
+          <div data-i18n="guideCard6Body" class="opacity-80">直接按 Ctrl+S 另存網頁即可存成 100% 離線單檔帶進無網路電腦教室；點右上角「帳號」可建立多位學生檔案，並用 .json 備份跨電腦移轉。</div>
+        </div>
+      </div>
+
+      <!-- Tab 2: 關於、隱私與授權 -->
+      <div id="about-pane-about" class="hidden flex flex-col gap-3 text-xs leading-relaxed">
+        <div class="rounded-xl p-3.5 border border-emerald-500/30 bg-emerald-500/10 flex flex-col gap-1">
+          <div data-i18n="aboutPrivacyTitle" class="font-bold text-sm text-emerald-700 dark:text-emerald-300">🔒 100% 本機隱私・零追蹤・零廣告</div>
+          <div data-i18n="aboutPrivacyBody" class="opacity-90">所有練習紀錄、弱點統計、個人配色與學生帳號皆僅儲存在您瀏覽器本機的 localStorage 中，絕不上傳至任何外部伺服器，也不含任何廣告或第三方追蹤碼。</div>
+        </div>
+        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1.5" style="background:var(--bg-surface-alt);">
+          <div data-i18n="aboutOpenSourceTitle" class="font-bold text-sm">🌟 開源專案與授權 (MIT License)</div>
+          <div class="opacity-85">
+            <b>Typing Studio</b> — Copyright © 2026 <b>peterkuo</b> · MIT License<br>
+            GitHub: <a href="https://github.com/peterkuo/typing-studio" target="_blank" rel="noopener noreferrer" class="text-sky-600 underline hover:opacity-80">https://github.com/peterkuo/typing-studio</a>
+          </div>
+        </div>
+        <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
+          <div data-i18n="aboutCreditsTitle" class="font-bold text-sm">📚 開放語料與第三方致謝</div>
+          <ul class="list-disc pl-4 space-y-0.5 opacity-80">
+            <li>NAER TBCL (國家教育研究院 臺灣華語文能力基準) &amp; Taiwan 108 6K Reference Vocabulary</li>
+            <li>libchewing-data (tsi.csv) — LGPL-2.1-or-later | CC-CEDICT — CC BY-SA 4.0</li>
+            <li>FrequencyWords (OpenSubtitles 2018) — CC BY-SA 4.0 | ECDICT — MIT License</li>
+            <li>Facebook Research MUSE Bilingual Dictionaries — CC BY-NC 4.0</li>
+            <li>Tailwind CSS — MIT License</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2 border-t border-slate-400/15">
+        <button id="btn-close-about-footer" data-i18n="bannerDismiss" type="button" class="px-4 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">知道了</button>
       </div>
     </div>
   </div>

@@ -3075,15 +3075,17 @@ function renderLangKeyboardWalls() {
   const lang = state.options.uiLang || 'zh-TW';
   const layout = getActiveLayout();
 
-  const renderUiPills = (containerId, syncKeyboardToo = false) => {
+  const renderUiPills = (containerId, syncKeyboardToo = false, largeMode = false) => {
     const el = document.getElementById(containerId);
     if (!el || typeof UI_LANGUAGES === 'undefined') return;
     el.innerHTML = UI_LANGUAGES.map(item => {
       const active = item.id === lang;
+      const sizeCls = largeMode ? 'px-3.5 py-1.5 text-sm gap-1.5' : 'px-3 py-1 text-xs gap-1';
+      const flagCls = largeMode ? 'text-lg leading-none' : 'text-sm leading-none';
       const cls = active
-        ? 'px-3 py-1 rounded-full text-xs font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer'
-        : 'px-3 py-1 rounded-full text-xs font-bold border border-slate-400/30 hover:border-sky-500 transition cursor-pointer';
-      return `<button type="button" data-ui-lang="${item.id}" class="${cls}">${item.flag} ${item.label}</button>`;
+        ? `inline-flex items-center ${sizeCls} rounded-full font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer`
+        : `inline-flex items-center ${sizeCls} rounded-full font-bold border border-slate-400/35 hover:border-sky-500 transition cursor-pointer`;
+      return `<button type="button" data-ui-lang="${item.id}" class="${cls}"><span class="${flagCls}">${item.flag}</span><span>${item.label}</span></button>`;
     }).join('');
     el.querySelectorAll('button[data-ui-lang]').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -3118,10 +3120,9 @@ function renderLangKeyboardWalls() {
     });
   };
 
-  // 在 15 秒新手引導彈窗點選「🌐 國家/語言」時，同步切換介面語言與該國預設鍵盤（下方 ⌨️ 仍可自由跨語系混搭）
-  renderUiPills('ob-uilang-pills', true);
-  renderKbPills('ob-keyboard-pills');
-  renderUiPills('pop-uilang-pills', false);
+  // 15 秒新手引導只顯示醒目的大型「國旗＋母語」按鈕（一鍵同步介面與該國預設鍵盤），避免兩排混淆
+  renderUiPills('ob-uilang-pills', true, true);
+  renderUiPills('pop-uilang-pills', false, false);
   renderKbPills('pop-keyboard-pills');
 }
 

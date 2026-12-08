@@ -194,7 +194,8 @@ function verifyAndParseSubmissionToken(token) {
  * 批次解析老師貼上的一整段 LINE / Google Classroom 交卷文字
  */
 function parseBatchSubmissions(rawText, dedupeBest = true) {
-  const matches = String(rawText || '').match(/TS1\|[^\s\r\n]+/g) || [];
+  // 允許學生姓名欄位（第 2 欄）包含空白，例如 "502-08 王小明"、"Ahmed Ali"、"Иван Петров"
+  const matches = String(rawText || '').match(/TS1\|[^\r\n|]+(?:\|[^\r\n|\s]+){6}\|[0-9A-Fa-f]{4}/g) || [];
   const parsed = matches.map(verifyAndParseSubmissionToken).filter(Boolean);
 
   let rows = parsed;
@@ -353,12 +354,35 @@ function zhuyinSylToCodes(syl) {
   return out;
 }
 
+function viCharToTelexSeq(ch) {
+  const low = String(ch || '').toLowerCase();
+  if (low === 'đ') return 'dd';
+  const VI_MAP = {
+    'á':'as','à':'af','ả':'ar','ã':'ax','ạ':'aj',
+    'ă':'aw','ắ':'aws','ằ':'awf','ẳ':'awr','ẵ':'awx','ặ':'awj',
+    'â':'aa','ấ':'aas','ầ':'aaf','ẩ':'aar','ẫ':'aax','ậ':'aaj',
+    'é':'es','è':'ef','ẻ':'er','ẽ':'ex','ẹ':'ej',
+    'ê':'ee','ế':'ees','ề':'eef','ể':'eer','ễ':'eex','ệ':'eej',
+    'í':'is','ì':'if','ỉ':'ir','ĩ':'ix','ị':'ij',
+    'ó':'os','ò':'of','ỏ':'or','õ':'ox','ọ':'oj',
+    'ô':'oo','ố':'oos','ồ':'oof','ổ':'oor','ỗ':'oox','ộ':'ooj',
+    'ơ':'ow','ớ':'ows','ờ':'owf','ở':'owr','ỡ':'owx','ợ':'owj',
+    'ú':'us','ù':'uf','ủ':'ur','ũ':'ux','ụ':'uj',
+    'ư':'uw','ứ':'uws','ừ':'uwf','ử':'uwr','ữ':'uwx','ự':'uwj',
+    'ý':'ys','ỳ':'yf','ỷ':'yr','ỹ':'yx','ỵ':'yj'
+  };
+  return VI_MAP[low] || low;
+}
+
 function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
   if (!ch || ch === '\r' || ch === '\n') return [];
   if (ch === ' ' || ch === '\t') {
-    // 非注音文章保留空白鍵；注音文章空白略過不當一聲
     if (layout === 'zhuyin') return [];
     return [{ code: 'Space', sym: '␣' }];
+  }
+  // 標點符號保留閱讀顯示但不要求敲擊，避免撞到被覆蓋的字母鍵（如 Ö/Ç/M/Ñ/ß）
+  if (/^[,.;:!?'"()\[\]{}«»—–…\-\/\\@#$%^&*_+=<>~`、。，．！？；：「」『』（）【】《》]+$/.test(ch)) {
+    return [];
   }
 
   if (layout === 'zhuyin') {
@@ -387,45 +411,33 @@ function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
   }
 
   if (layout === 'ja_romaji') {
-    if (/[\u3040-\u30ff]/.test(ch) && typeof kanaToRomaji === 'function') {
-      const rom = kanaToRomaji(ch, romajiStyle || 'hepburn');
-      if (rom) {
-        const mapped = [];
-        for (const rc of rom.toLowerCase()) {
-          const code = (typeof EN_CHAR_TO_CODE !== 'undefined') ? EN_CHAR_TO_CODE[rc] : null;
-          if (code) mapped.push({ code, sym: rc });
-        }
-        if (mapped.length) return mapped;
-      }
-    }
     const low = ch.toLowerCase();
     const code = (typeof EN_CHAR_TO_CODE !== 'undefined') ? EN_CHAR_TO_CODE[low] : null;
     return code ? [{ code, sym: low }] : [];
   }
 
   if (gPack) {
-    // 優先比對 keyOverrides（德語 ö/ß、法語 AZERTY、俄語、阿拉伯語、土語 ş/ö/ç、葡語 ç 等）
-    const low = ch.toLowerCase();
-    if (gPack.keyOverrides) {
-      for (const [code, sym] of Object.entries(gPack.keyOverrides)) {
-        if (String(sym).toLowerCase() === low) {
-          return [{ code, sym: ch }];
-        }
+    // 越南文 Telex：拆成真實 Telex 鍵位序列
+    if (gPack.layoutId === 'vi_telex') {
+      const seq = viCharToTelexSeq(ch);
+      const mapped = [];
+      for (const sc of seq) {
+        const code = (typeof EN_CHAR_TO_CODE !== 'undefined') ? EN_CHAR_TO_CODE[sc] : null;
+        if (code) mapped.push({ code, sym: sc });
       }
+      return mapped;
     }
-    // 簡中拼音文章：若是中文字則查注音／拼音表，否則直接比對英文字母
-    if (gPack.layoutId === 'zh_pinyin' && /[\u4e00-\u9fff]/.test(ch)) {
-      if (typeof BUILTIN_ZHUYIN_MAP !== 'undefined' && BUILTIN_ZHUYIN_MAP[ch]) {
-        // 以標準英數對照略過複雜轉換，若詞庫無拼音則回退
-      }
+
+    // 優先使用語系包專屬 charToCode（支援阿拉伯語 أ/إ/آ/ج/د/ط、俄語等）
+    if (typeof gPack.charToCode === 'function') {
+      const c = gPack.charToCode(ch);
+      if (c) return [{ code: c, sym: ch }];
     }
-    if (!gPack.nonLatinKeycaps) {
-      // 拉丁語系：先試原始字元，再試去除變音符號的基底字母（如 é -> e）
-      const base = low.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      const code = (typeof EN_CHAR_TO_CODE !== 'undefined')
-        ? (EN_CHAR_TO_CODE[low] || EN_CHAR_TO_CODE[base])
-        : null;
-      if (code) return [{ code, sym: ch }];
+
+    // 拉丁語系統一使用 mapLatinCharWithOverrides（確保去重音後仍重查 AZERTY/QWERTZ/TR-Q 覆蓋表）
+    if (!gPack.nonLatinKeycaps && typeof mapLatinCharWithOverrides === 'function') {
+      const c = mapLatinCharWithOverrides(ch, gPack.keyOverrides);
+      if (c) return [{ code: c, sym: ch }];
     }
     return [];
   }
@@ -501,6 +513,62 @@ function buildArticleTypingData(rawText, layout, romajiStyle = 'hepburn') {
       }
       // 非中文字（標點、換行、數字等）保留顯示但自動略過
       tokens.push({ ch, typable: false, codes: [], startTarget: -1, endTarget: -1 });
+      i++;
+    }
+  } else if (layout === 'ja_romaji' && typeof kanaToRomaji === 'function') {
+    // 日文模式以連續假名詞段送進 kanaToRomaji，完整保留拗音(きょう)與促音(っ)上下文
+    let i = 0;
+    while (i < chars.length) {
+      if (/[\u3040-\u30ff]/.test(chars[i])) {
+        let j = i;
+        while (j < chars.length && /[\u3040-\u30ff]/.test(chars[j])) j++;
+        const run = chars.slice(i, j).join('');
+        let k = 0;
+        const rChars = Array.from(run);
+        while (k < rChars.length) {
+          let segLen = 1;
+          if (rChars[k] === 'っ' || rChars[k] === 'ッ') {
+            segLen = (k + 2 < rChars.length && /[ゃゅょャュョ]/.test(rChars[k + 2])) ? 3 : Math.min(2, rChars.length - k);
+          } else if (k + 1 < rChars.length && /[ゃゅょぁぃぅぇぉャュョァィゥェォ]/.test(rChars[k + 1])) {
+            segLen = 2;
+          }
+          const seg = rChars.slice(k, k + segLen).join('');
+          const rom = kanaToRomaji(seg, romajiStyle || 'hepburn') || '';
+          const tokenIdx = tokens.length;
+          const startTarget = targets.length;
+          const codeList = [];
+          for (const rc of rom.toLowerCase()) {
+            const code = (typeof EN_CHAR_TO_CODE !== 'undefined') ? EN_CHAR_TO_CODE[rc] : null;
+            if (code) {
+              const targetIndex = targets.length;
+              targets.push({ code, displayZh: rc, tokenIdx, charIdx: codeList.length, isArticle: true });
+              codeList.push({ code, sym: rc, targetIndex });
+            }
+          }
+          tokens.push({ ch: seg, typable: codeList.length > 0, codes: codeList, startTarget, endTarget: targets.length - 1 });
+          k += segLen;
+        }
+        i = j;
+        continue;
+      }
+      const ch = chars[i];
+      if (ch === '\n') {
+        tokens.push({ ch: '\n', typable: false, codes: [], startTarget: -1, endTarget: -1 });
+      } else {
+        const mapped = mapArticleCharToCodes(ch, layout, gPack, romajiStyle);
+        const tokenIdx = tokens.length;
+        if (mapped.length > 0) {
+          const startTarget = targets.length;
+          const codeList = mapped.map((m, mIdx) => {
+            const targetIndex = targets.length;
+            targets.push({ code: m.code, displayZh: m.sym, tokenIdx, charIdx: mIdx, isArticle: true });
+            return { code: m.code, sym: m.sym, targetIndex };
+          });
+          tokens.push({ ch, typable: true, codes: codeList, startTarget, endTarget: targets.length - 1 });
+        } else {
+          tokens.push({ ch, typable: false, codes: [], startTarget: -1, endTarget: -1 });
+        }
+      }
       i++;
     }
   } else {

@@ -21,18 +21,21 @@ function wrapCanvasText(ctx, text, maxWidth, maxLines = 8) {
   const lines = [];
   for (const para of paragraphs) {
     if (!para.trim()) continue;
+    // 有空白分隔的語系（英／歐／俄／阿）優先依單字邊界斷行，不從單字中間腰斬
+    const hasSpaces = /\s/.test(para) && !/^[\u4e00-\u9fff\u3040-\u30ff]+$/.test(para.replace(/\s+/g, ''));
+    const units = hasSpaces ? para.split(/(\s+)/).filter(Boolean) : Array.from(para);
     let cur = '';
-    for (const ch of Array.from(para)) {
-      const next = cur + ch;
-      if (ctx.measureText(next).width > maxWidth && cur.length > 0) {
-        lines.push(cur);
-        cur = ch;
+    for (const unit of units) {
+      const next = cur + unit;
+      if (ctx.measureText(next).width > maxWidth && cur.trim().length > 0) {
+        lines.push(cur.trimEnd());
+        cur = unit.trimStart();
         if (lines.length >= maxLines) break;
       } else {
         cur = next;
       }
     }
-    if (cur && lines.length < maxLines) lines.push(cur);
+    if (cur.trim() && lines.length < maxLines) lines.push(cur.trimEnd());
     if (lines.length >= maxLines) break;
   }
   if (lines.length === maxLines && clean.length > lines.join('').length + 2) {
@@ -43,7 +46,7 @@ function wrapCanvasText(ctx, text, maxWidth, maxLines = 8) {
 
 function drawMiniHeatmapCanvas(ctx, { x, y, width, keyStats, layout, dark = false }) {
   if (typeof KEY_ROWS === 'undefined') return;
-  const rows = KEY_ROWS;
+  const rows = KEY_ROWS.slice(0, 4); // 前 4 排為 40 個字元鍵
   const gap = 6;
   const keyW = Math.floor((width - gap * 10) / 11.4);
   const keyH = Math.max(26, Math.round(keyW * 0.78));
@@ -141,6 +144,8 @@ function renderShareCardToCanvas(canvas, payload) {
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d');
+  // 鎖定 Canvas 預設方向為 LTR，避免阿拉伯語 <html dir="rtl"> 造成網址、驗證碼與標點錯亂
+  try { ctx.direction = 'ltr'; } catch (_) {}
   const style = payload.style || 'certificate';
   const fontStack = '"Noto Sans TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif';
 

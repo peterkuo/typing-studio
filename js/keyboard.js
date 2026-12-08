@@ -384,7 +384,9 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
             : k.en;
         const subHint = isJa && k.code === 'Minus'
           ? '<span class="text-[10px] sm:text-xs font-bold opacity-65 mt-0.5 leading-none">ー</span>'
-          : '';
+          : (labelChar.toLowerCase() !== k.en.toLowerCase()
+            ? `<span class="key-en text-[10px] sm:text-xs font-mono opacity-55 mt-0.5 leading-none">${k.en}</span>`
+            : '');
         keyEl.innerHTML = `
           <span class="key-zh text-lg sm:text-2xl font-mono font-bold leading-none">${labelChar}</span>${subHint}
         `;

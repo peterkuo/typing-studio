@@ -1270,6 +1270,13 @@ function renderPrompt() {
   const articleEl = document.getElementById('prompt-article');
   const articleProgWrap = document.getElementById('article-progress-wrap');
 
+  const curLayoutPrompt = getActiveLayout();
+  const curGPackPrompt = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(curLayoutPrompt) : null;
+  const promptDir = (curGPackPrompt && curGPackPrompt.rtl) ? 'rtl' : 'ltr';
+  if (lessonsEl) lessonsEl.dir = promptDir;
+  if (wordsEl) wordsEl.dir = promptDir;
+  if (articleEl) articleEl.dir = promptDir;
+
   // Lv.4 完整文章抄打模式（固定高度單行滑動視窗，絕不撐開鍵盤）
   if (state.articleData && articleEl) {
     lessonsEl.classList.add('hidden');
@@ -1322,7 +1329,8 @@ function renderPrompt() {
       } else {
         const c = tk.codes[0];
         const disp = tk.ch === ' ' ? '&nbsp;' : escapeHtml(tk.ch);
-        let cls = 'inline-block px-0.5 rounded font-mono-zh text-2xl sm:text-3xl font-bold ';
+        const spanDisp = (curGPackPrompt && curGPackPrompt.rtl) ? 'inline' : 'inline-block px-0.5';
+        let cls = `${spanDisp} rounded font-mono-zh text-2xl sm:text-3xl font-bold `;
         if (allDone) cls += 'opacity-30';
         else if (c && c.targetIndex === state.cursor) cls += 'bg-[#facc15] text-[#0f172a] shadow-sm';
         htmlParts.push(`<span id="pt-${c ? c.targetIndex : ''}" class="${cls}">${disp}</span>`);
@@ -1423,8 +1431,9 @@ function renderPrompt() {
     if (curLayout === 'en_qwerty' || curLayout === 'es_qwerty' || (curGPack && curGPack.mode === 'direct')) {
       wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
         const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
+        const isRtlWord = !!(curGPack && curGPack.rtl);
         const lettersHtml = wItem.letters.map(lt => {
-          let cls = 'inline-block px-0.5 rounded font-mono-zh ';
+          let cls = isRtlWord ? 'inline rounded font-mono-zh ' : 'inline-block px-0.5 rounded font-mono-zh ';
           if (lt.targetIndex < state.cursor) {
             cls += 'opacity-30';
           } else if (lt.targetIndex === state.cursor) {
@@ -1725,15 +1734,16 @@ function updateUI() {
     instEl.classList.toggle('hidden', !showTextHint);
     if (showTextHint && target && CODE_TO_KEY[target.code]) {
       const k = getEffectiveKeyInfo(target.code, state.options.fingerOverrides);
+      const sym = getKeyPrimarySymbol(k.code, layout);
       let keyLabel;
       if (k.code === 'Space') {
-        keyLabel = isLatin
-          ? t('spaceLabelEn')
-          : (state.options.enLegends ? t('spaceLabelZhFull') : t('spaceLabelZhPure'));
-      } else if (isLatin) {
-        keyLabel = k.en;
+        keyLabel = layout === 'zhuyin'
+          ? (state.options.enLegends ? t('spaceLabelZhFull') : t('spaceLabelZhPure'))
+          : t('spaceLabelEn');
+      } else if (sym.toLowerCase() !== k.en.toLowerCase() && state.options.enLegends) {
+        keyLabel = `${sym} (${k.en})`;
       } else {
-        keyLabel = state.options.enLegends ? `${k.zh} (${k.en})` : k.zh;
+        keyLabel = sym;
       }
       const accent = ZONE_ACCENT[k.zone] || ZONE_ACCENT.lp;
       const isDark = isDarkTheme();
@@ -1743,12 +1753,13 @@ function updateUI() {
     }
   }
 
-  // 在英文/日文鍵盤隱藏「英文鍵位」；在中文/日文顯示「英文釋義」；在英文顯示「中文釋義」
+  // 在純美式 QWERTY 鍵盤隱藏「英文鍵位」；在異位拉丁鍵盤 (AZERTY/QWERTZ/ES/PT/TR-Q) 與非拉丁鍵盤皆保留開關供新手對照
+  const hasSubLegend = !isLatin || layout === 'es_qwerty' || !!(gPack && gPack.keyOverrides && Object.keys(gPack.keyOverrides).length > 0);
   const wrapEn = document.getElementById('wrap-toggle-en-legends');
-  if (wrapEn) wrapEn.classList.toggle('hidden', isLatin);
+  if (wrapEn) wrapEn.classList.toggle('hidden', !hasSubLegend);
   const optEnEl = document.getElementById('opt-en-legends');
   const optEnLbl = optEnEl && (typeof optEnEl.closest === 'function' ? optEnEl.closest('label') : optEnEl.parentElement);
-  if (optEnLbl) optEnLbl.classList.toggle('hidden', isLatin);
+  if (optEnLbl) optEnLbl.classList.toggle('hidden', !hasSubLegend);
   const rankRangeEl = document.getElementById('word-rank-range');
   if (rankRangeEl) rankRangeEl.classList.toggle('hidden', layout !== 'zhuyin' && layout !== 'en_qwerty');
 
@@ -1756,7 +1767,20 @@ function updateUI() {
   if (footerHint) {
     const kbMeta = KEYBOARD_LAYOUTS.find(k => k.id === layout);
     const kbName = kbMeta ? `${kbMeta.flag} ${kbMeta.nativeLabel}` : layout;
-    footerHint.textContent = t('footerHintEn').replace('{kb}', kbName);
+    const baseHint = t('footerHintEn').replace('{kb}', kbName);
+    const microTips = {
+      zhuyin: '1st tone = Space (␣) · Tones = 6 / 3 / 4 / 7',
+      ko_2set: 'Left = Consonants · Right = Vowels',
+      ja_romaji: 'Final ん = nn · Small っ = double next consonant',
+      vi_telex: 'Telex: aa=â aw=ă ee=ê oo=ô ow=ơ uw=ư dd=đ · Tones: s/f/r/x/j',
+      de_qwertz: 'Y↔Z swapped · ;=Ö · -=ß',
+      fr_azerty: 'A↔Q · Z↔W · ;=M',
+      tr_q: ';=Ş · ,=Ö · .=Ç',
+      zh_pinyin: 'Use v for ü (e.g. lvse = 绿色)'
+    };
+    const isCrossLang = getLayoutNativeLang(layout) !== (state.options.uiLang || 'zh-TW');
+    const tip = (isCrossLang && microTips[layout]) ? `  |  ✨ ${microTips[layout]}` : '';
+    footerHint.textContent = baseHint + tip;
   }
 
   updateVoicePackHintUI();
@@ -1782,12 +1806,11 @@ function renderMasteryHeatmap() {
 
   const formatKeyLabel = (k) => {
     if (k.wide) return 'SPACE';
-    if (isKoLayout) {
-      const j = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[k.code]) || null;
-      return j ? (state.options.enLegends ? `${j} (${k.en})` : j) : k.en;
+    const sym = getKeyPrimarySymbol(k.code, layout);
+    if (sym.toLowerCase() !== k.en.toLowerCase() && state.options.enLegends) {
+      return `${sym} (${k.en})`;
     }
-    if (isEnLayout) return k.en;
-    return state.options.enLegends ? `${k.zh} (${k.en})` : k.zh;
+    return sym;
   };
 
   const showDetail = (k, hits, errs, acc) => {
@@ -2349,7 +2372,7 @@ function handleKeyDown(e) {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
 
   // 若匯入、帳號、作業或分享彈窗開啟，或在輸入文字框內，放行正常打字
-  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-complete-modal', 'share-card-modal', 'about-modal'];
+  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-briefing-modal', 'hw-complete-modal', 'share-card-modal', 'about-modal'];
   for (const mid of modalIds) {
     const mEl = document.getElementById(mid);
     if (mEl && !mEl.classList.contains('hidden')) return;
@@ -3102,7 +3125,7 @@ function buildFingerPrefsUI() {
 function getLocalizedLessonTitle(l) {
   const uiLang = state.options.uiLang || 'zh-TW';
   const gPack = (typeof getGlobalPackByUiLang === 'function') ? getGlobalPackByUiLang(uiLang) : null;
-  if (gPack && l.titleLocal) return l.titleLocal;
+  if (gPack && gPack.layoutId === getActiveLayout() && l.titleLocal) return l.titleLocal;
   if (uiLang === 'es' && l.titleEs) return l.titleEs;
   if (uiLang === 'ko' && l.titleKo) return l.titleKo;
   if (uiLang === 'ja' && l.titleJa) return l.titleJa;
@@ -3248,7 +3271,7 @@ function getLayoutNativeLang(layout) {
   if (layout === 'ko_2set') return 'ko';
   if (layout === 'es_qwerty') return 'es';
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
-  return gPack ? gPack.langId : 'en';
+  return gPack ? gPack.uiLang : 'en';
 }
 
 function getEffectiveGlossLang() {
@@ -4292,7 +4315,7 @@ const HW_SAMPLE_ARTICLES = {
   ja_romaji: 'きょうはとてもいいてんきです。まいにちすこしずつれんしゅうすれば、ゆびがしぜんにきーをおぼえます。',
   ko_2set: '오늘 날씨가 정말 좋습니다. 매일 조금씩 연습하면 손가락이 자연스럽게 자판을 기억합니다.',
   es_qwerty: 'Hoy hace un buen día para practicar mecanografía. Mantén los dedos en la fila guía y escribe con calma y precisión.',
-  pt_br: 'Hoje é um ótimo dia para praticar digitação. Mantenha os dedos na fileira guia e busque precisão antes da velocidade.',
+  pt_qwerty: 'Hoje é um ótimo dia para praticar digitação. Mantenha os dedos na fileira guia e busque precisão antes da velocidade.',
   zh_pinyin: 'jin tian tian qi hen hao wo men yi qi lian xi da zi mei tian shi fen zhong jiu neng kuai su jin bu',
   id_qwerty: 'Hari ini cuaca sangat cerah. Mari berlatih mengetik sepuluh jari dengan tenang dan akurat setiap hari.',
   vi_telex: 'Hôm nay thời tiết rất đẹp. Hãy luyện gõ mười ngón mỗi ngày để tăng tốc độ và độ chính xác.',
@@ -4369,7 +4392,7 @@ function startHomeworkAssignment(hw) {
   // 切換至作業指定鍵盤
   if (LESSONS_BY_LAYOUT[hw.kb] && getActiveLayout() !== hw.kb) {
     state.options.keyboardLayout = hw.kb;
-    buildKeyboardDOM();
+    buildKeyboardDOM(hw.kb);
     applyUiLanguage();
   }
 
@@ -4605,12 +4628,30 @@ function openShareCardStudio(hwSummaryOrNull) {
   redrawShareCardPreview();
 }
 
+let _pendingHashHw = null;
+
+function openHomeworkBriefingModal(hw) {
+  _pendingHashHw = hw;
+  const modal = document.getElementById('hw-briefing-modal');
+  if (!modal) {
+    startHomeworkAssignment(hw);
+    return;
+  }
+  const kbMeta = (typeof KEYBOARD_LAYOUTS !== 'undefined' && KEYBOARD_LAYOUTS.find(k => k.id === hw.kb)) || { flag: '', nativeLabel: hw.kb };
+  document.getElementById('hw-brief-title').textContent = hw.t || 'Typing Assignment';
+  document.getElementById('hw-brief-meta').textContent =
+    `${hw.by ? hw.by + ' · ' : ''}${kbMeta.flag} ${kbMeta.nativeLabel} · Lv.${hw.lv} · Pass ≥ ${hw.pa || 90}%`;
+  const stuInp = document.getElementById('hw-brief-student');
+  if (stuInp) stuInp.value = getSavedStudentLabel();
+  modal.classList.remove('hidden');
+}
+
 async function checkHomeworkUrlHash() {
   const hash = window.location.hash || '';
   if (!/#hw=/.test(hash) || typeof decodeHomeworkCode !== 'function') return;
   const hw = await decodeHomeworkCode(hash);
   if (hw) {
-    startHomeworkAssignment(hw);
+    openHomeworkBriefingModal(hw);
   }
 }
 
@@ -4755,9 +4796,12 @@ function initTeacherAndShareStudio() {
 
     if (res.rows.length === 0) {
       sumEl?.classList.add('hidden');
-      weakEl?.classList.add('hidden');
       tblWrap?.classList.add('hidden');
       csvBtn?.classList.add('hidden');
+      if (weakEl) {
+        weakEl.classList.remove('hidden');
+        weakEl.textContent = '⚠️ No valid TS1|... submission codes found. Please paste the full codes from students.';
+      }
       return;
     }
 
@@ -4831,6 +4875,18 @@ function initTeacherAndShareStudio() {
     if (msgEl) msgEl.textContent = '';
     startHomeworkAssignment(hw);
     e.target.value = '';
+  });
+
+  // 作業開場確認卡按鈕
+  document.getElementById('btn-hw-brief-start')?.addEventListener('click', () => {
+    const stu = document.getElementById('hw-brief-student')?.value.trim();
+    if (stu) saveStudentLabel(stu);
+    document.getElementById('hw-briefing-modal')?.classList.add('hidden');
+    if (_pendingHashHw) startHomeworkAssignment(_pendingHashHw);
+  });
+  document.getElementById('btn-hw-brief-cancel')?.addEventListener('click', () => {
+    document.getElementById('hw-briefing-modal')?.classList.add('hidden');
+    _pendingHashHw = null;
   });
 
   // 完賽結算彈窗按鈕

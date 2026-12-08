@@ -23,7 +23,8 @@ function mapLatinCharWithOverrides(ch, keyOverrides) {
       if (label.toLowerCase() === low) return code;
     }
   }
-  const base = low.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const extraBase = { 'ı': 'i', 'đ': 'd', 'ł': 'l', 'ø': 'o' };
+  const base = extraBase[low] || low.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   if (keyOverrides) {
     for (const [code, label] of Object.entries(keyOverrides)) {
       if (label.toLowerCase() === base) return code;
@@ -530,7 +531,7 @@ GLOBAL_PACKS.push({
         ['thư', 'thuw', 930, 'letter / library'], ['viện', 'vieenj', 930, 'institute'], ['vở', 'vowr', 930, 'notebook'],
         ['toán', 'toans', 935, 'math'], ['văn', 'vawn', 930, 'literature'], ['khoa', 'khoa', 930, 'science'],
         ['nhạc', 'nhacj', 935, 'music'], ['máy', 'mays', 950, 'machine / PC'], ['tính', 'tinhs', 945, 'compute'],
-        ['phím', 'phims', 945, 'key'], ['gõ', 'gox', 940, 'type'], ['chữ', 'chuwz', 945, 'letter / word'],
+        ['phím', 'phims', 945, 'key'], ['gõ', 'gox', 940, 'type'], ['chữ', 'chuwx', 945, 'letter / word'],
         ['tiếng', 'tieengs', 955, 'language / sound'], ['việt', 'vieetj', 960, 'Vietnamese'], ['thành', 'thanhf', 945, 'city'],
         ['phố', 'phoos', 945, 'street / city'], ['đường', 'dduwowngf', 945, 'road'], ['chợ', 'chowj', 930, 'market'],
         ['xe', 'xe', 950, 'vehicle'], ['tàu', 'tauf', 930, 'train / ship'], ['bay', 'bay', 930, 'fly'],

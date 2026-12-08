@@ -199,7 +199,7 @@ GLOBAL_PACKS.push({
 const AR_KEY_MAP = {
   KeyQ: 'ض', KeyW: 'ص', KeyE: 'ث', KeyR: 'ق', KeyT: 'ف', KeyY: 'غ', KeyU: 'ع', KeyI: 'ه', KeyO: 'خ', KeyP: 'ح',
   KeyA: 'ش', KeyS: 'س', KeyD: 'ي', KeyF: 'ب', KeyG: 'ل', KeyH: 'ا', KeyJ: 'ت', KeyK: 'ن', KeyL: 'م', Semicolon: 'ك',
-  KeyZ: 'ئ', KeyX: 'ء', KeyC: 'ؤ', KeyV: 'ر', KeyB: 'ل', KeyN: 'ى', KeyM: 'ة', Comma: 'و', Period: 'ز', Slash: 'ظ'
+  KeyZ: 'ئ', KeyX: 'ء', KeyC: 'ؤ', KeyV: 'ر', KeyB: 'لا', KeyN: 'ى', KeyM: 'ة', Comma: 'و', Period: 'ز', Slash: 'ظ'
 };
 
 GLOBAL_PACKS.push({
@@ -217,7 +217,7 @@ GLOBAL_PACKS.push({
   rtl: true,
   keyOverrides: AR_KEY_MAP,
   charToCode: (ch) => {
-    const map = { 'أ': 'KeyH', 'إ': 'KeyH', 'آ': 'KeyH' };
+    const map = { 'أ': 'KeyH', 'إ': 'KeyH', 'آ': 'KeyH', 'ج': 'Minus', 'د': 'Digit0', 'ط': 'Slash', 'ذ': 'Digit1' };
     if (map[ch]) return map[ch];
     for (const [code, label] of Object.entries(AR_KEY_MAP)) {
       if (label === ch) return code;

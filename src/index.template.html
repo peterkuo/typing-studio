@@ -241,7 +241,7 @@
       <!-- 固定高度題目區 (絕不隨內容撐開，單行雙向等比縮放) -->
       <div id="typing-display-box" class="rounded-2xl px-6 flex flex-col items-center justify-center gap-2.5 relative">
         <!-- 連擊浮動角標（僅開啟遊戲化激勵且連擊 >= 5 時顯示，不佔版面高度） -->
-        <div id="hud-hw-pill" class="hidden flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/35 text-[11px] font-bold">
+        <div id="hud-hw-pill" class="hidden absolute top-2 left-3.5 z-20 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/35 text-[11px] font-bold">
           <span id="hud-hw-title">📝 作業模式</span>
           <button id="btn-exit-hw" type="button" data-i18n="hwExitBtn" class="ml-1 px-1.5 py-0 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-600 dark:text-rose-300 text-[10px] font-bold transition">退出</button>
         </div>
@@ -910,6 +910,25 @@
           </label>
           <span id="hw-join-msg" class="text-xs font-bold text-rose-500"></span>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 📋 學生作業開場確認卡 (#hw= 連結直達) ==================== -->
+  <div id="hw-briefing-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-md w-full p-6 flex flex-col gap-4">
+      <div>
+        <div class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-violet-500/15 text-violet-600 border border-violet-500/35 mb-1">📝 ASSIGNMENT</div>
+        <h3 id="hw-brief-title" class="text-xl font-black">作業</h3>
+        <div id="hw-brief-meta" class="text-xs opacity-70 mt-1"></div>
+      </div>
+      <label class="flex flex-col gap-1 text-xs">
+        <span data-i18n="hwStudentNameLbl" class="font-bold">學生班級・座號・姓名</span>
+        <input id="hw-brief-student" type="text" data-i18n-placeholder="hwStudentNamePh" placeholder="例如：502-08 王小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500">
+      </label>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-400/15">
+        <button id="btn-hw-brief-cancel" type="button" data-i18n="hwExitBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 text-xs font-bold opacity-75 hover:opacity-100 transition">退出</button>
+        <button id="btn-hw-brief-start" type="button" data-i18n="hwStartJoinBtn" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-black shadow-sm transition">▶ 開始寫作業</button>
       </div>
     </div>
   </div>

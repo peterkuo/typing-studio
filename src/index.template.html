@@ -47,8 +47,8 @@
         </div>
 
         <!-- 中央：主題快選 · 設定 · ℹ️ 說明 -->
-        <div class="flex items-center justify-center gap-1.5 text-xs flex-wrap">
-          <select id="drawer-theme-select" class="px-2 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 font-medium transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
+        <div class="flex items-center justify-center gap-1.5 text-xs sm:text-sm flex-wrap">
+          <select id="drawer-theme-select" class="px-2.5 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 text-xs sm:text-sm font-bold transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
             <option value="light" data-i18n="theme_light">☀ 柔和米白</option>
             <option value="sage" data-i18n="theme_sage">🌿 護眼豆沙綠</option>
             <option value="sakura" data-i18n="theme_sakura">🌸 柔霧櫻粉</option>
@@ -68,14 +68,14 @@
         </div>
 
         <!-- 右側：⌨️ 鍵盤 ＋ 🌐 語系（相鄰並列＋清楚標示用途）· 👤 帳號 ＋ 對稱多語地球 Logo -->
-        <div class="flex items-center gap-1.5 text-xs shrink-0 flex-wrap justify-center">
-          <button id="header-kb-btn" type="button" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold hover:bg-slate-400/15 flex items-center gap-1 transition cursor-pointer">
-            <span>⌨️</span><span data-i18n="hudKbPrefix" class="opacity-65 font-medium">鍵盤</span><span id="header-kb-label" class="text-emerald-700 dark:text-emerald-300">🇹🇼 注音</span><span class="text-[10px] opacity-60">▾</span>
+        <div class="flex items-center gap-1.5 text-xs sm:text-sm shrink-0 flex-wrap justify-center">
+          <button id="header-kb-btn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs sm:text-sm font-bold hover:bg-slate-400/15 flex items-center gap-1 transition cursor-pointer">
+            <span>⌨️</span><span data-i18n="hudKbPrefix" class="opacity-65">鍵盤</span><span id="header-kb-label" class="text-emerald-700 dark:text-emerald-300">🇹🇼 注音</span><span class="text-[10px] opacity-60">▾</span>
           </button>
-          <button id="header-lang-btn" type="button" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold hover:bg-slate-400/15 flex items-center gap-1 transition cursor-pointer">
-            <span>🌐</span><span data-i18n="hudLangPrefix" class="opacity-65 font-medium">語系</span><span id="header-lang-label" class="text-sky-700 dark:text-sky-300">繁中</span><span class="text-[10px] opacity-60">▾</span>
+          <button id="header-lang-btn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs sm:text-sm font-bold hover:bg-slate-400/15 flex items-center gap-1 transition cursor-pointer">
+            <span>🌐</span><span data-i18n="hudLangPrefix" class="opacity-65">語系</span><span id="header-lang-label" class="text-sky-700 dark:text-sky-300">繁中</span><span class="text-[10px] opacity-60">▾</span>
           </button>
-          <button id="btn-open-account" type="button" class="px-2 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-80 hover:opacity-100 transition flex items-center gap-1 cursor-pointer">
+          <button id="btn-open-account" type="button" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 text-xs sm:text-sm font-bold opacity-80 hover:opacity-100 transition flex items-center gap-1 cursor-pointer">
             <span>👤</span><span id="drawer-user-name">預設使用者</span>
           </button>
           <svg class="hidden md:block w-7 h-7 shrink-0 text-emerald-600 dark:text-emerald-400 ml-1" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -92,7 +92,7 @@
 
         <!-- 課程選單常駐可見（不因切到詞彙實戰而消失，選課立即進入該課） -->
         <div id="lesson-controls" class="flex items-center justify-center gap-1.5">
-          <select id="lesson-select" class="text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="lesson-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <span id="weak-drill-badge" data-i18n="weakBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-600 border border-rose-500/30">弱點特訓中</span>
           <span id="lesson-new-keys-info" class="hidden xl:inline opacity-70 font-medium"></span>
         </div>
@@ -166,7 +166,7 @@
             <input type="checkbox" id="toggle-gamification" class="w-3.5 h-3.5 accent-amber-500 cursor-pointer">
             <span data-i18n="toggleGamification">遊戲激勵</span>
           </label>
-          <button id="btn-new-line" data-i18n="newLineBtn" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/15 font-bold opacity-80 hover:opacity-100 transition active:scale-95 cursor-pointer">
+          <button id="btn-new-line" data-i18n="newLineBtn" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/15 font-medium opacity-80 hover:opacity-100 transition active:scale-95 cursor-pointer">
             換一行
           </button>
           <button id="btn-fullscreen" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/15 font-medium opacity-80 hover:opacity-100 transition cursor-pointer">

@@ -1015,11 +1015,9 @@ function generateWordsDrill() {
         }
         return { ch, targetIndex };
       });
-      let spaceTargetIndex = null;
-      if (wIdx < chosen.length - 1) {
-        spaceTargetIndex = targets.length;
-        targets.push({ code: 'Space', displayZh: ' ', wordIdx: wIdx, isWordSpace: true });
-      }
+      // 每個詞尾皆加空白鍵目標（含行末最後一詞，維持手順一致且方便按 Enter 重聽最後一詞）
+      const spaceTargetIndex = targets.length;
+      targets.push({ code: 'Space', displayZh: ' ', wordIdx: wIdx, isWordSpace: true });
       return {
         word: item.word,
         romaji: isPhonetic ? item.typing : '',
@@ -1144,11 +1142,9 @@ function generateWordsDrill() {
         }
         return { ch, targetIndex };
       });
-      let spaceTargetIndex = null;
-      if (wIdx < chosen.length - 1) {
-        spaceTargetIndex = targets.length;
-        targets.push({ code: 'Space', displayZh: ' ', wordIdx: wIdx, isWordSpace: true });
-      }
+      // 每個詞尾皆加空白鍵目標（含行末最後一詞，維持手順一致）
+      const spaceTargetIndex = targets.length;
+      targets.push({ code: 'Space', displayZh: ' ', wordIdx: wIdx, isWordSpace: true });
       return {
         word: item.word,
         kana: item.kana,
@@ -1216,12 +1212,9 @@ function generateWordsDrill() {
         }
         return { ch, targetIndex };
       });
-      // 單字之間加入空白鍵目標（最後一個詞不加）
-      let spaceTargetIndex = null;
-      if (wIdx < chosen.length - 1) {
-        spaceTargetIndex = targets.length;
-        targets.push({ code: 'Space', displayZh: ' ', wordIdx: wIdx, charIdx: letters.length, isWordSpace: true });
-      }
+      // 每個單字結尾皆加入空白鍵目標（含行末最後一詞，維持手順節奏一致）
+      const spaceTargetIndex = targets.length;
+      targets.push({ code: 'Space', displayZh: ' ', wordIdx: wIdx, charIdx: letters.length, isWordSpace: true });
       return { word: item.word, rank: item.rank, freq: item.freq, zh: item.zh || '', letters, spaceTargetIndex, isEn: true };
     });
 

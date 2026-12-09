@@ -206,7 +206,9 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
     // 詞彙實戰模式：不發單鍵語音，僅在完成整個詞／單字時朗讀
     if (state.tab === 'words' && !force) {
       if (completedWord) {
-        const ttsLang = gPack ? gPack.ttsLang
+        const ttsLang = layout === 'zh_pinyin'
+          ? (getActiveZhPinyinScript() === 'trad' ? 'zh-TW' : 'zh-CN')
+          : gPack ? gPack.ttsLang
           : layout === 'en_qwerty' ? 'en-US'
           : layout === 'ja_romaji' ? 'ja-JP'
           : layout === 'ko_2set' ? 'ko-KR'
@@ -311,6 +313,7 @@ const defaultSavedData = {
     koDeckId: 'ko_daily_3000',
     esDeckId: 'es_daily_3000',
     globalDeckByLayout: {},
+    zhPinyinScript: 'auto', // 'auto' | 'trad' | 'simp'（僅用於 zh_pinyin 拼音鍵盤切換繁體字／简体字）
     showHands: true,
     strictMode: true,
     unlockAll: false,
@@ -1006,6 +1009,9 @@ function generateWordsDrill() {
 
     const targets = [];
     const wordItems = chosen.map((item, wIdx) => {
+      const displayWord = (layout === 'zh_pinyin' && typeof convertZhPinyinScript === 'function')
+        ? convertZhPinyinScript(item.word, getActiveZhPinyinScript())
+        : item.word;
       const keyStr = isPhonetic ? item.typing : item.word;
       const letters = Array.from(keyStr).map((ch, cIdx) => {
         const code = item.codes ? item.codes[cIdx] : mapLatinCharWithOverrides(ch, gPack.keyOverrides);
@@ -1019,7 +1025,8 @@ function generateWordsDrill() {
       const spaceTargetIndex = targets.length;
       targets.push({ code: 'Space', displayZh: ' ', wordIdx: wIdx, isWordSpace: true });
       return {
-        word: item.word,
+        word: displayWord,
+        rawWord: item.word,
         romaji: isPhonetic ? item.typing : '',
         rank: item.rank,
         freq: item.freq,
@@ -1714,6 +1721,7 @@ function updateKeyboardVisuals() {
 
 function getActiveTtsLang() {
   const layout = getActiveLayout();
+  if (layout === 'zh_pinyin') return getActiveZhPinyinScript() === 'trad' ? 'zh-TW' : 'zh-CN';
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
   if (gPack) return gPack.ttsLang;
   if (layout === 'en_qwerty') return 'en-US';
@@ -1883,6 +1891,9 @@ function updateUI() {
     }
   }
 
+  // 拼音鍵盤專屬：第 3 列最左側「繁體字 / 简体字」切換按鈕
+  updateZhPinyinScriptBtnUI();
+
   // 在純美式 QWERTY 鍵盤隱藏「英文鍵位」；在異位拉丁鍵盤 (AZERTY/QWERTZ/ES/PT/TR-Q) 與非拉丁鍵盤皆保留開關供新手對照
   const hasSubLegend = !isLatin || layout === 'es_qwerty' || !!(gPack && gPack.keyOverrides && Object.keys(gPack.keyOverrides).length > 0);
   const wrapEn = document.getElementById('wrap-toggle-en-legends');
@@ -1915,7 +1926,7 @@ function updateUI() {
       de_qwertz: 'Y↔Z swapped · ;=Ö · -=ß',
       fr_azerty: 'A↔Q · Z↔W · ;=M',
       tr_q: ';=Ş · ,=Ö · .=Ç',
-      zh_pinyin: 'Use v for ü (e.g. lvse = 绿色)'
+      zh_pinyin: getActiveZhPinyinScript() === 'trad' ? 'Use v for ü (e.g. lvse = 綠色)' : 'Use v for ü (e.g. lvse = 绿色)'
     };
     const isCrossLang = getLayoutNativeLang(layout) !== (state.options.uiLang || 'zh-TW');
     const tip = (isCrossLang && microTips[layout]) ? `  |  ✨ ${microTips[layout]}` : '';
@@ -2596,10 +2607,37 @@ function triggerBackspacePrevWord() {
   return true;
 }
 
+function getActiveZhPinyinScript() {
+  const pref = state && state.options ? state.options.zhPinyinScript : 'auto';
+  if (pref === 'trad' || pref === 'simp') return pref;
+  const ui = (state && state.options && state.options.uiLang) ? state.options.uiLang : 'zh-TW';
+  return ui === 'zh-TW' ? 'trad' : 'simp';
+}
+
+function updateZhPinyinScriptBtnUI() {
+  const btn = document.getElementById('btn-zh-pinyin-script');
+  if (!btn) return;
+  const isPinyin = getActiveLayout() === 'zh_pinyin';
+  btn.classList.toggle('hidden', !isPinyin);
+  if (!isPinyin) return;
+  const mode = getActiveZhPinyinScript();
+  const ui = (state.options && state.options.uiLang) || 'zh-TW';
+  const isZhUi = ui === 'zh-TW' || ui === 'zh-CN';
+  if (mode === 'trad') {
+    btn.textContent = isZhUi ? '繁體字 ⇄' : '繁體 Trad ⇄';
+    btn.title = isZhUi ? '目前顯示繁體字，點擊切換為简体字' : 'Traditional Chinese (click to switch to Simplified)';
+  } else {
+    btn.textContent = isZhUi ? '简体字 ⇄' : '简体 Simp ⇄';
+    btn.title = isZhUi ? '目前显示简体字，点击切换为繁體字' : 'Simplified Chinese (click to switch to Traditional)';
+  }
+}
+
 function speakWordForLayout(text, layout) {
   if (!text) return;
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
-  const ttsLang = gPack ? gPack.ttsLang
+  const ttsLang = layout === 'zh_pinyin'
+    ? (getActiveZhPinyinScript() === 'trad' ? 'zh-TW' : 'zh-CN')
+    : gPack ? gPack.ttsLang
     : layout === 'en_qwerty' ? 'en-US'
     : layout === 'ja_romaji' ? 'ja-JP'
     : layout === 'ko_2set' ? 'ko-KR'
@@ -4589,6 +4627,34 @@ function init() {
     state.recentWords = [];
     state.currentDrill = 1;
     generateWordsDrill();
+  });
+
+  // 拼音鍵盤：繁體字 / 简体字 即時切換（即時轉換當前題目與歷史行，不中斷練習進度）
+  document.getElementById('btn-zh-pinyin-script')?.addEventListener('click', (e) => {
+    const nextMode = getActiveZhPinyinScript() === 'trad' ? 'simp' : 'trad';
+    state.options.zhPinyinScript = nextMode;
+    saveData();
+    if (getActiveLayout() === 'zh_pinyin' && typeof convertZhPinyinScript === 'function') {
+      if (state.tab === 'words' && Array.isArray(state.wordItems) && state.wordItems.length > 0) {
+        state.wordItems.forEach(item => {
+          const src = item.rawWord || item.word;
+          item.word = convertZhPinyinScript(src, nextMode);
+        });
+        if (Array.isArray(state.prevWordLines)) {
+          state.prevWordLines.forEach(snap => {
+            if (Array.isArray(snap.wordItems)) {
+              snap.wordItems.forEach(item => {
+                const src = item.rawWord || item.word;
+                item.word = convertZhPinyinScript(src, nextMode);
+              });
+            }
+          });
+        }
+        renderPrompt();
+      }
+    }
+    updateUI();
+    e.target.blur();
   });
 
   // 換一行與關閉橫幅

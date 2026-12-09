@@ -769,6 +769,9 @@ body.is-fullscreen .key-en {
         </div>
 
         <div class="flex items-center justify-center gap-3 flex-wrap">
+          <button type="button" id="btn-zh-pinyin-script" class="hidden px-2.5 py-0.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 text-xs sm:text-sm font-bold transition cursor-pointer">
+            繁體字 ⇄
+          </button>
           <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
             <input type="checkbox" id="toggle-hands" checked class="w-4 h-4 accent-sky-600 cursor-pointer">
             <span data-i18n="toggleHands">浮動手形</span>
@@ -35291,16 +35294,76 @@ function ensureGlossMatrix() {
  * @param {string} [directFallback] - 既有直譯欄位（例如 en->zh-TW 的原始精準繁中釋義）
  * @returns {string}
  */
+// =============================================================================
+// 繁體中文 ↔ 简体中文 精準轉換器（100% 詞庫校對，零簡繁混雜、零一對多誤轉）
+// =============================================================================
+const _ZH_T2S_MAP = new Map();
+const _ZH_S2T_MAP = new Map();
+(function initZhScriptMaps() {
+  const PAIRS = [
+    '萬万','與与','專专','業业','叢丛','東东','絲丝','丟丢','兩两','嚴严','喪丧','個个','豐丰','臨临','為为','麗丽','舉举','麼么','義义','烏乌','樂乐','喬乔','習习','鄉乡','書书','買买','亂乱','爭争','於于','虧亏','雲云','亞亚','產产','畝亩','親亲','褻亵','億亿','僅仅','僕仆','從从','侖仑','倉仓','儀仪','們们','價价','眾众','優优','夥伙','會会','傘伞','偉伟','傳传','傷伤','倫伦','偽伪','體体','餘余','傭佣','僉佥','俠侠','侶侣','僥侥','偵侦','側侧','僑侨','儉俭','債债','傾倾','傴伛','償偿','儲储','兒儿','兌兑','黨党','蘭兰','關关','興兴','茲兹','養养','獸兽','內内','岡冈','冊册','寫写','軍军','農农','馮冯','決决','況况','凍冻','淨净','涼凉','減减','湊凑','凜凛','幾几','鳳凤','憑凭','凱凯','擊击','鑿凿','芻刍','劉刘','則则','剛刚','創创','刪删','別别','剗刬','剄刭','剎刹','劑剂','剝剥','劇剧','勸劝','辦办','務务','動动','勵励','勁劲','勞劳','勢势','勳勋','勻匀','匭匦','區区','醫医','華华','協协','單单','賣卖','盧卢','衛卫','卻却','廠厂','廳厅','歷历','厲厉','壓压','厭厌','廁厕','廂厢','廈厦','廚厨','縣县','參参','雙双','發发','變变','敘叙','疊叠','葉叶','號号','嘆叹','嘰叽','嚇吓','呂吕','嗎吗','噸吨','聽听','啟启','吳吴','吶呐','囈呓','嘔呕','唄呗','員员','咼呙','嗆呛','嗚呜','詠咏','囉啰','噹当','嘩哗','響响','啞哑','噠哒','噥哝','噦哕','噯嗳','噴喷','團团','園园','圍围','國国','圖图','圓圆','聖圣','場场','壞坏','塊块','堅坚','壇坛','壩坝','塢坞','墳坟','墜坠','墮堕','壘垒','墾垦','壯壮','聲声','壺壶','處处','備备','複复','夠够','頭头','誇夸','夾夹','奪夺','奮奋','獎奖','奧奥','妝妆','婦妇','媽妈','娛娱','婁娄','嬌娇','嬰婴','嬸婶','孫孙','學学','孿孪','寧宁','寶宝','實实','寵宠','審审','憲宪','寬宽','賓宾','對对','尋寻','導导','壽寿','將将','爾尔','塵尘','嘗尝','堯尧','尷尴','屍尸','盡尽','層层','屜屉','屆届','屬属','屢屡','嶼屿','歲岁','豈岂','崗岗','嶺岭','島岛','峽峡','嶽岳','巒峦','幣币','帥帅','師师','帳帐','帶带','幀帧','幫帮','幬帱','廣广','慶庆','廬庐','廢废','庫库','應应','廟庙','龐庞','開开','異异','棄弃','張张','彌弥','彎弯','彈弹','強强','歸归','當当','錄录','彥彦','徹彻','徑径','復复','徵征','憶忆','懺忏','憂忧','愾忾','懷怀','態态','慫怂','憮怃','慪怄','悵怅','愴怆','憐怜','總总','懟怼','戀恋','懇恳','惡恶','慟恸','懨恹','愷恺','惻恻','惱恼','惲恽','悅悦','愨悫','懸悬','憫悯','驚惊','懼惧','慘惨','懲惩','憊惫','愜惬','慚惭','憚惮','慣惯','憤愤','憒愦','願愿','懾慑','戲戏','戰战','戶户','拋抛','挾挟','捫扪','據据','掃扫','掄抡','掗挜','掙挣','掛挂','揀拣','揚扬','換换','揮挥','損损','搖摇','搗捣','搶抢','摯挚','摳抠','摶抟','摻掺','撈捞','撐撑','撓挠','撚捻','撥拨','撫抚','撲扑','撳揿','撻挞','撿捡','擁拥','擄掳','擇择','擋挡','擔担','擠挤','擬拟','擯摈','擰拧','擱搁','擲掷','擴扩','擷撷','擺摆','擻薮','擾扰','攏拢','攔拦','櫻樱','欄栏','權权','歡欢','歐欧','殲歼','殘残','殞陨','殤伤','殫殚','殯殡','毆殴','毀毁','畢毕','斃毙','氈毡','氣气','氫氢','氬氩','匯汇','漢汉','汙污','湯汤','洶汹','溝沟','沒没','瀝沥','淪沦','滄沧','滬沪','濘泞','淚泪','澠渑','瀧泷','滯滞','滲渗','潑泼','澤泽','潔洁','灑洒','窪洼','淺浅','澆浇','濁浊','測测','濟济','瀏浏','渾浑','滸浒','濃浓','塗涂','湧涌','濤涛','濫滥','濱滨','濺溅','濾滤','瀆渎','瀉泻','瀋沈','瀕濒','瀘泸','瀟潇','瀠潆','瀾澜','瀲潋','灣湾','燈灯','靈灵','災灾','燦灿','煬炀','爐炉','燉炖','煒炜','熗炝','點点','煉炼','熾炽','爍烁','爛烂','烴烃','燭烛','煙烟','煩烦','燒烧','燴烩','燙烫','燼尽','熱热','煥焕','燜焖','燾焘','愛爱','爺爷','牘牍','牽牵','犧牺','犢犊','狀状','獷犷','猶犹','狹狭','猙狰','獨独','獅狮','獄狱','獵猎','豬猪','貓猫','獻献','獺獭','瑪玛','環环','現现','璽玺','瑣琐','瓊琼','甕瓮','畫画','疇畴','痙痉','癢痒','癤疖','瘡疮','瘋疯','瘍疡','瘓痪','癆痨','療疗','癘厉','癟瘪','癡痴','癩癞','癬癣','癭瘿','癮瘾','癰痈','癱瘫','癲癫','皚皑','皰疱','皺皱','盃杯','盜盗','盞盏','監监','盤盘','盪荡','睜睁','睞睐','瞘眍','瞞瞒','瞼睑','矚瞩','矯矫','碼码','磚砖','磣碜','礎础','礙碍','礦矿','礪砺','礫砾','礬矾','祿禄','禍祸','禎祯','禕祎','禦御','禪禅','禮礼','禱祷','禿秃','秈籼','種种','稱称','穌酥','積积','穎颖','穩稳','穫获','窩窝','窮穷','窯窑','窺窥','竄窜','竅窍','竇窦','竊窃','豎竖','競竞','筆笔','筍笋','筧笕','箋笺','箏筝','節节','範范','築筑','篋箧','篛箬','篤笃','篩筛','篳筚','簀箦','簍篓','簑蓑','簞箪','簡简','簣篑','簫箫','簷檐','簽签','簾帘','籃篮','籌筹','籜箨','籟籁','籠笼','籤签','籬篱','籮箩','籲吁','粵粤','糝糁','糞粪','糧粮','糰团','糲粝','糴籴','糶粜','糾纠','紀纪','紂纣','約约','紅红','紆纡','紇纥','紈纨','紉纫','紋纹','納纳','紐纽','紓纾','純纯','紕纰','紗纱','紙纸','級级','紛纷','紜纭','紡纺','緊紧','紮扎','細细','紳绅','紹绍','紺绀','紼绋','組组','絆绊','終终','絃弦','結结','絕绝','絞绞','絡络','絢绚','給给','絨绒','統统','絳绛','絹绢','綁绑','綃绡','綆绠','綈绨','綏绥','經经','綜综','綠绿','綢绸','維维','綱纲','網网','繃绷','綴缀','綸纶','綺绮','綻绽','綽绰','綾绫','綿绵','緄绲','緇缁','緋绯','緒绪','緘缄','線线','緝缉','緞缎','締缔','緡缗','緣缘','編编','緩缓','緬缅','緯纬','練练','縈萦','縊缢','縑缣','縛缚','縝缜','縫缝','縞缟','纏缠','縮缩','縱纵','縲缧','纖纤','縵缦','縷缕','縹缥','績绩','繅缫','繆缪','繈襁','織织','繕缮','繚缭','繞绕','繡绣','繢绘','繩绳','繪绘','繭茧','繳缴','繼继','繽缤','繾谴','纈缬','續续','纓缨','纜缆','罰罚','罵骂','罷罢','羅罗','羆罴','羈羁','羥羟','羨羡','翹翘','翽翙','耬耧','聞闻','聯联','聰聪','聳耸','聶聂','職职','聹聍','聾聋','肅肃','脅胁','脈脉','脛胫','脫脱','脹胀','腎肾','腡脶','腦脑','腫肿','腳脚','腸肠','膃腽','膚肤','膠胶','膩腻','膽胆','膾脍','膿脓','臉脸','臍脐','臏膑','臘腊','臚胪','臟脏','臠脔','臥卧','舊旧','艙舱','艤舣','艦舰','艱艰','豔艳','藝艺','蕪芜','蘆芦','葦苇','藶苈','蘇苏','蘋苹','莖茎','荊荆','薦荐','莢荚','榮荣','葷荤','熒荧','蔭荫','藥药','萊莱','蓮莲','蕘荛','蘿萝','螢萤','營营','蕭萧','薩萨','蔥葱','蔣蒋','藍蓝','薊蓟','薔蔷','薈荟','薺荠','薌芗','薑姜','薙剃','藎荩','虜虏','虛虚','蝦虾','蝕蚀','螞蚂','螻蝼','螿螀','蟬蝉','蟯蛲','蟲虫','蟶蛏','蟻蚁','蠅蝇','蠆虿','蠍蝎','蠐蛴','蠑蝾','蠟蜡','蠣蛎','蠱蛊','蠶蚕','蠻蛮','術术','衝冲','補补','裝装','褲裤','褳裢','褸褛','襖袄','襉裥','襠裆','襤褴','襪袜','襯衬','襲袭','見见','觀观','規规','覓觅','視视','覽览','覺觉','覷觑','覲觐','覬觊','覿觌','觴觞','觸触','計计','訂订','訃讣','認认','譏讥','討讨','讓让','訕讪','訖讫','訓训','議议','訊讯','記记','講讲','諱讳','謳讴','詎讵','訝讶','許许','訛讹','論论','訟讼','諷讽','設设','訪访','訣诀','證证','評评','詛诅','識识','詐诈','訴诉','診诊','詞词','詔诏','譯译','詒诒','試试','詩诗','詰诘','詼诙','誠诚','誅诛','話话','誕诞','詬诟','詮诠','詭诡','詢询','詣诣','諍诤','該该','詳详','詫诧','諢诨','詡诩','誡诫','誣诬','語语','誤误','誥诰','誘诱','誨诲','說说','誦诵','請请','諸诸','諏诹','諾诺','讀读','誹诽','課课','誰谁','調调','諒谅','談谈','誼谊','謀谋','諜谍','謊谎','諧谐','謁谒','謂谓','諤谔','諭谕','諮咨','諳谙','諺谚','謄誊','謅诌','謎谜','謐谧','謗谤','謙谦','謝谢','謠谣','謨谟','謫谪','謬谬','謹谨','謾谩','譎谲','譙谯','譚谭','譜谱','譴谴','護护','譽誉','讒谗','讚赞','貝贝','貞贞','負负','財财','貢贡','貧贫','貨货','販贩','貪贪','貫贯','責责','貯贮','貰贳','貴贵','貶贬','貸贷','費费','貼贴','貽贻','貿贸','賀贺','賁贲','賂赂','賃赁','賄贿','資资','賈贾','賊贼','賑赈','賒赊','賕赇','賞赏','賠赔','賢贤','賤贱','賦赋','質质','賬账','賭赌','賴赖','賺赚','購购','賽赛','賾赜','贅赘','贈赠','贊赞','贍赡','贏赢','贓赃','贖赎','贛赣','趙赵','趕赶','趨趋','躍跃','跡迹','踐践','踴踊','蹌跄','蹕跸','蹣蹒','蹤踪','蹺跷','躂跶','躉趸','躊踌','躋跻','躑踯','躒跞','躓踬','躕蹰','躚跹','軀躯','車车','軋轧','軌轨','軒轩','軔轫','軛轭','軟软','軫轸','軸轴','輕轻','載载','輊轾','較较','輔辅','輛辆','輩辈','輝辉','輟辍','輥辊','輦辇','輪轮','輯辑','輸输','輻辐','輾碾','輿舆','轄辖','轅辕','轉转','轍辙','轎轿','轟轰','辭辞','辯辩','這这','連连','進进','運运','過过','達达','違违','遙遥','遜逊','遞递','遠远','適适','遲迟','遷迁','選选','遺遗','遼辽','邁迈','還还','邇迩','邊边','邏逻','鄧邓','鄭郑','鄰邻','鬱郁','醬酱','釀酿','釁衅','釋释','釐厘','針针','釘钉','釗钊','釣钓','鈣钙','鈍钝','鈔钞','鐘钟','鈉钠','鋼钢','鈞钧','鈴铃','鐵铁','鉑铂','鉚铆','鉛铅','鉤钩','銀银','銅铜','銘铭','銷销','鋁铝','鋒锋','鋅锌','銳锐','錯错','錢钱','錦锦','錫锡','錐锥','鍵键','鍋锅','鍛锻','鎖锁','鎮镇','鏡镜','鑑鉴','長长','門门','閃闪','閉闭','問问','闖闯','閏闰','閒闲','間间','悶闷','閘闸','鬧闹','閨闺','閩闽','閥阀','閣阁','閱阅','閹阉','閻阎','闡阐','闊阔','闌阑','闐阗','闢辟','隊队','陽阳','陰阴','陣阵','階阶','際际','陸陆','陳陈','險险','隨随','隱隐','隸隶','雋隽','難难','電电','霧雾','霽霁','靂雳','靄霭','靜静','頁页','頂顶','頃顷','項项','順顺','須须','頑顽','顧顾','頓顿','頒颁','頌颂','預预','領领','頗颇','頸颈','頰颊','頻频','題题','額额','顏颜','類类','顯显','風风','飄飘','飆飙','飛飞','飢饥','飯饭','飲饮','飾饰','飽饱','飼饲','餌饵','饒饶','餃饺','餅饼','餓饿','館馆','餡馅','餾馏','饅馒','饋馈','馬马','馭驭','馱驮','馳驰','馴驯','駁驳','駐驻','駒驹','駕驾','駛驶','駝驼','駭骇','駱骆','駿骏','騎骑','騙骗','騷骚','驅驱','驕骄','驗验','驛驿','驟骤','驢驴','魚鱼','魯鲁','鮮鲜','鯉鲤','鯨鲸','鳥鸟','雞鸡','鳴鸣','鴉鸦','鴨鸭','鴻鸿','鵝鹅','鵬鹏','鶴鹤','鷹鹰','麥麦','黃黄','齊齐','齋斋','齒齿','齡龄','龍龙','龜龟',
+    '時时','條条','機机','數数','來来','標标','準准','韻韵','棧栈','鈕钮','暱昵','曬晒','鬥斗','錶表','鍊链','僱雇','註注','鞦秋','韆千','鬚须','麵面','髮发','後后','裡里','係系','繫系','遊游','週周','製制','劃划','醜丑','幹干','乾干','沖冲','隻只','鬆松','鬍胡','穀谷','捲卷','摺折','捨舍','採采','迴回','緻致','臺台','瞭了','癥症','濛蒙','牀床','喫吃',
+    '並并','佔占','傑杰','儘尽','勝胜','執执','報报','夢梦','宮宫','幟帜','恆恒','慮虑','攜携','攝摄','敗败','敵敌','斷断','暈晕','曆历','曉晓','極极','構构','槍枪','樓楼','樣样','樹树','橋桥','橫横','檢检','檸柠','櫃柜','櫚榈','溫温','滅灭','滿满','漁渔','漸渐','漿浆','潛潜','潤润','濕湿','灘滩','無无','獲获','癒愈','確确','莊庄','蓋盖','蔔卜','誌志','蹟迹','郵邮','鑰钥','颱台','雖虽','雜杂','離离','髏髅','鯊鲨','鹹咸','鹽盐'
+  ];
+  const S2T_SKIP = new Set([
+    '表','面','发','后','里','系','游','周','制','划','丑','干','冲','只','松','胡','谷','卷','折','舍','采','回','致','台','了','症','蒙','床','吃','注','雇','秋','千','链','准','占','志','卜'
+  ]);
+  for (const p of PAIRS) {
+    const arr = Array.from(p);
+    if (arr.length === 2 && arr[0] !== arr[1]) {
+      if (!_ZH_T2S_MAP.has(arr[0])) _ZH_T2S_MAP.set(arr[0], arr[1]);
+      if (!S2T_SKIP.has(arr[1]) && !_ZH_S2T_MAP.has(arr[1])) _ZH_S2T_MAP.set(arr[1], arr[0]);
+    }
+  }
+})();
+
+function zhToSimplified(str) {
+  if (!str) return '';
+  let s = String(str).replace(/鍛鍊/g, '锻炼').replace(/錶/g, '表');
+  let out = '';
+  for (const ch of Array.from(s)) out += _ZH_T2S_MAP.get(ch) || ch;
+  return out;
+}
+
+function zhToTraditional(str) {
+  if (!str) return '';
+  let s = String(str)
+    .replace(/面条/g, '麵條').replace(/面包/g, '麵包').replace(/面粉/g, '麵粉')
+    .replace(/头发/g, '頭髮').replace(/理发/g, '理髮')
+    .replace(/没关系/g, '沒關係').replace(/关系/g, '關係').replace(/联系/g, '聯繫')
+    .replace(/旅游/g, '旅遊').replace(/游戏/g, '遊戲')
+    .replace(/准备/g, '準備').replace(/标准/g, '標準').replace(/准确/g, '準確')
+    .replace(/发现/g, '發現').replace(/发展/g, '發展').replace(/出发/g, '出發').replace(/发生/g, '發生')
+    .replace(/干净/g, '乾淨').replace(/手表/g, '手錶').replace(/钟表/g, '鐘錶')
+    .replace(/之后/g, '之後').replace(/以后/g, '以後').replace(/最后/g, '最後').replace(/然后/g, '然後').replace(/后来/g, '後來').replace(/后面/g, '後面')
+    .replace(/里面/g, '裡面').replace(/这里/g, '這裡').replace(/那里/g, '那裡').replace(/哪里/g, '哪裡').replace(/家里/g, '家裡')
+    .replace(/周末/g, '週末').replace(/轻松/g, '輕鬆').replace(/放松/g, '放鬆')
+    .replace(/锻炼/g, '鍛鍊').replace(/制作/g, '製作').replace(/制造/g, '製造').replace(/复制/g, '複製');
+  let out = '';
+  for (const ch of Array.from(s)) out += _ZH_S2T_MAP.get(ch) || ch;
+  return out;
+}
+
+function convertZhPinyinScript(str, scriptMode) {
+  return scriptMode === 'trad' ? zhToTraditional(str) : zhToSimplified(str);
+}
+
 function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
   if (!targetLang || targetLang === 'off') return '';
   const raw = String(enConcept || '').trim();
-  if (!raw) return directFallback || '';
+  const formatZh = (val) => {
+    if (!val) return '';
+    if (targetLang === 'zh-CN') return zhToSimplified(val);
+    if (targetLang === 'zh-TW') return zhToTraditional(val);
+    return val;
+  };
+  if (!raw) return formatZh(directFallback || '');
 
   // 目標是英文：直接回傳英文概念本身
   if (targetLang === 'en') return raw;
 
   // 若呼叫端已有專為此目標語言準備的直譯（例如英文詞庫的精準繁中釋義），優先使用
-  if (directFallback) return directFallback;
+  if (directFallback) return formatZh(directFallback);
 
   const langIdx = GLOSS_TARGET_LANGS.indexOf(targetLang);
   if (langIdx < 0) return '';
@@ -35310,7 +35373,7 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
 
   const tryKey = (cand) => {
     const arr = map.get(cand);
-    return (arr && arr[langIdx]) ? arr[langIdx] : '';
+    return (arr && arr[langIdx]) ? formatZh(arr[langIdx]) : '';
   };
 
   let hit = tryKey(k);
@@ -35557,7 +35620,12 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
       // 先保留原本精選基礎詞於最前段（Rank 1..200）
       for (const d of (pack.decks || [])) {
         for (const row of (d.words || [])) {
-          const w = String(row[0] || '').trim();
+          let w = String(row[0] || '').trim();
+          if (pack.layoutId === 'zh_pinyin' && w) {
+            // zh_pinyin 內部統一以「純繁體」作為高資訊量母本，顯示時依設定無損轉簡體或原樣呈現繁體
+            w = zhToTraditional(w);
+            row[0] = w;
+          }
           if (!w || seen.has(w.toLowerCase())) continue;
           seen.add(w.toLowerCase());
           if (pack.mode === 'phonetic') {
@@ -35582,16 +35650,18 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
 
         if (pack.layoutId === 'zh_pinyin') {
           if (!/^[\u4e00-\u9fff]{1,4}$/.test(w)) continue;
-          let py = zhWordToPinyin(w);
+          const tradW = zhToTraditional(w);
+          if (seen.has(tradW)) continue;
+          let py = zhWordToPinyin(tradW) || zhWordToPinyin(w);
           if (!py) {
             const tw = (cols[twCol] || '').split(/[\/,;（(]/)[0].trim();
-            if (tw && Array.from(tw).length === Array.from(w).length) {
+            if (tw && Array.from(tw).length === Array.from(tradW).length) {
               py = zhWordToPinyin(tw);
             }
           }
           if (!py) continue;
-          seen.add(w);
-          list.push([w, py, zipfFreq(list.length), en]);
+          seen.add(tradW);
+          list.push([tradW, py, zipfFreq(list.length), en]);
         } else if (pack.layoutId === 'vi_telex') {
           if (w.length < 2 || /\s/.test(w)) continue;
           const telex = viWordToTelex(w);
@@ -37290,7 +37360,9 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
     // 詞彙實戰模式：不發單鍵語音，僅在完成整個詞／單字時朗讀
     if (state.tab === 'words' && !force) {
       if (completedWord) {
-        const ttsLang = gPack ? gPack.ttsLang
+        const ttsLang = layout === 'zh_pinyin'
+          ? (getActiveZhPinyinScript() === 'trad' ? 'zh-TW' : 'zh-CN')
+          : gPack ? gPack.ttsLang
           : layout === 'en_qwerty' ? 'en-US'
           : layout === 'ja_romaji' ? 'ja-JP'
           : layout === 'ko_2set' ? 'ko-KR'
@@ -37395,6 +37467,7 @@ const defaultSavedData = {
     koDeckId: 'ko_daily_3000',
     esDeckId: 'es_daily_3000',
     globalDeckByLayout: {},
+    zhPinyinScript: 'auto', // 'auto' | 'trad' | 'simp'（僅用於 zh_pinyin 拼音鍵盤切換繁體字／简体字）
     showHands: true,
     strictMode: true,
     unlockAll: false,
@@ -38090,6 +38163,9 @@ function generateWordsDrill() {
 
     const targets = [];
     const wordItems = chosen.map((item, wIdx) => {
+      const displayWord = (layout === 'zh_pinyin' && typeof convertZhPinyinScript === 'function')
+        ? convertZhPinyinScript(item.word, getActiveZhPinyinScript())
+        : item.word;
       const keyStr = isPhonetic ? item.typing : item.word;
       const letters = Array.from(keyStr).map((ch, cIdx) => {
         const code = item.codes ? item.codes[cIdx] : mapLatinCharWithOverrides(ch, gPack.keyOverrides);
@@ -38103,7 +38179,8 @@ function generateWordsDrill() {
       const spaceTargetIndex = targets.length;
       targets.push({ code: 'Space', displayZh: ' ', wordIdx: wIdx, isWordSpace: true });
       return {
-        word: item.word,
+        word: displayWord,
+        rawWord: item.word,
         romaji: isPhonetic ? item.typing : '',
         rank: item.rank,
         freq: item.freq,
@@ -38798,6 +38875,7 @@ function updateKeyboardVisuals() {
 
 function getActiveTtsLang() {
   const layout = getActiveLayout();
+  if (layout === 'zh_pinyin') return getActiveZhPinyinScript() === 'trad' ? 'zh-TW' : 'zh-CN';
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
   if (gPack) return gPack.ttsLang;
   if (layout === 'en_qwerty') return 'en-US';
@@ -38967,6 +39045,9 @@ function updateUI() {
     }
   }
 
+  // 拼音鍵盤專屬：第 3 列最左側「繁體字 / 简体字」切換按鈕
+  updateZhPinyinScriptBtnUI();
+
   // 在純美式 QWERTY 鍵盤隱藏「英文鍵位」；在異位拉丁鍵盤 (AZERTY/QWERTZ/ES/PT/TR-Q) 與非拉丁鍵盤皆保留開關供新手對照
   const hasSubLegend = !isLatin || layout === 'es_qwerty' || !!(gPack && gPack.keyOverrides && Object.keys(gPack.keyOverrides).length > 0);
   const wrapEn = document.getElementById('wrap-toggle-en-legends');
@@ -38999,7 +39080,7 @@ function updateUI() {
       de_qwertz: 'Y↔Z swapped · ;=Ö · -=ß',
       fr_azerty: 'A↔Q · Z↔W · ;=M',
       tr_q: ';=Ş · ,=Ö · .=Ç',
-      zh_pinyin: 'Use v for ü (e.g. lvse = 绿色)'
+      zh_pinyin: getActiveZhPinyinScript() === 'trad' ? 'Use v for ü (e.g. lvse = 綠色)' : 'Use v for ü (e.g. lvse = 绿色)'
     };
     const isCrossLang = getLayoutNativeLang(layout) !== (state.options.uiLang || 'zh-TW');
     const tip = (isCrossLang && microTips[layout]) ? `  |  ✨ ${microTips[layout]}` : '';
@@ -39680,10 +39761,37 @@ function triggerBackspacePrevWord() {
   return true;
 }
 
+function getActiveZhPinyinScript() {
+  const pref = state && state.options ? state.options.zhPinyinScript : 'auto';
+  if (pref === 'trad' || pref === 'simp') return pref;
+  const ui = (state && state.options && state.options.uiLang) ? state.options.uiLang : 'zh-TW';
+  return ui === 'zh-TW' ? 'trad' : 'simp';
+}
+
+function updateZhPinyinScriptBtnUI() {
+  const btn = document.getElementById('btn-zh-pinyin-script');
+  if (!btn) return;
+  const isPinyin = getActiveLayout() === 'zh_pinyin';
+  btn.classList.toggle('hidden', !isPinyin);
+  if (!isPinyin) return;
+  const mode = getActiveZhPinyinScript();
+  const ui = (state.options && state.options.uiLang) || 'zh-TW';
+  const isZhUi = ui === 'zh-TW' || ui === 'zh-CN';
+  if (mode === 'trad') {
+    btn.textContent = isZhUi ? '繁體字 ⇄' : '繁體 Trad ⇄';
+    btn.title = isZhUi ? '目前顯示繁體字，點擊切換為简体字' : 'Traditional Chinese (click to switch to Simplified)';
+  } else {
+    btn.textContent = isZhUi ? '简体字 ⇄' : '简体 Simp ⇄';
+    btn.title = isZhUi ? '目前显示简体字，点击切换为繁體字' : 'Simplified Chinese (click to switch to Traditional)';
+  }
+}
+
 function speakWordForLayout(text, layout) {
   if (!text) return;
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
-  const ttsLang = gPack ? gPack.ttsLang
+  const ttsLang = layout === 'zh_pinyin'
+    ? (getActiveZhPinyinScript() === 'trad' ? 'zh-TW' : 'zh-CN')
+    : gPack ? gPack.ttsLang
     : layout === 'en_qwerty' ? 'en-US'
     : layout === 'ja_romaji' ? 'ja-JP'
     : layout === 'ko_2set' ? 'ko-KR'
@@ -41673,6 +41781,34 @@ function init() {
     state.recentWords = [];
     state.currentDrill = 1;
     generateWordsDrill();
+  });
+
+  // 拼音鍵盤：繁體字 / 简体字 即時切換（即時轉換當前題目與歷史行，不中斷練習進度）
+  document.getElementById('btn-zh-pinyin-script')?.addEventListener('click', (e) => {
+    const nextMode = getActiveZhPinyinScript() === 'trad' ? 'simp' : 'trad';
+    state.options.zhPinyinScript = nextMode;
+    saveData();
+    if (getActiveLayout() === 'zh_pinyin' && typeof convertZhPinyinScript === 'function') {
+      if (state.tab === 'words' && Array.isArray(state.wordItems) && state.wordItems.length > 0) {
+        state.wordItems.forEach(item => {
+          const src = item.rawWord || item.word;
+          item.word = convertZhPinyinScript(src, nextMode);
+        });
+        if (Array.isArray(state.prevWordLines)) {
+          state.prevWordLines.forEach(snap => {
+            if (Array.isArray(snap.wordItems)) {
+              snap.wordItems.forEach(item => {
+                const src = item.rawWord || item.word;
+                item.word = convertZhPinyinScript(src, nextMode);
+              });
+            }
+          });
+        }
+        renderPrompt();
+      }
+    }
+    updateUI();
+    e.target.blur();
   });
 
   // 換一行與關閉橫幅

@@ -67,8 +67,9 @@ c:\antigravityProject\
    node --check js/app.js
    node build.js
    ```
-4. **本機先 commit 驗證，確認穩定後才 push（重要！）**：
-   - 確認 `build.js` 輸出沒有多餘外部 `http(s)://` 資源連線後，**先只做本機 `git commit`（不要自動 `git push`）**，讓使用者直接開啟本機 `index.html` 秒速實測。
+4. **本機實測滿意後才統一 commit／發布（重要！）**：
+   - 每次修改並執行 `node build.js` 驗證無外部 CDN 連線後，**不要自動執行 `git commit` 或 `git push`**，讓使用者直接重新整理本機 `index.html` 快速實測。
+   - **僅在使用者明確指示「存檔／commit」時**，才執行本機 `git add` 與 `git commit`（並將兩條指令分開執行，不要用 `;` 串接）。
    - **僅在使用者明確指示「發布／推上 GitHub」後**，才執行 `git push origin main` 部署至 GitHub Pages（`https://peterkuo.github.io/typing-studio/`）。
 
 ---

@@ -41787,7 +41787,7 @@ function init() {
   document.getElementById('btn-zh-pinyin-script')?.addEventListener('click', (e) => {
     const nextMode = getActiveZhPinyinScript() === 'trad' ? 'simp' : 'trad';
     state.options.zhPinyinScript = nextMode;
-    saveData();
+    persistData();
     if (getActiveLayout() === 'zh_pinyin' && typeof convertZhPinyinScript === 'function') {
       if (state.tab === 'words' && Array.isArray(state.wordItems) && state.wordItems.length > 0) {
         state.wordItems.forEach(item => {

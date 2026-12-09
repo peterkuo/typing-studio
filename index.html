@@ -1756,7 +1756,7 @@ body.is-fullscreen .key-en {
           <div data-i18n="guideVoiceTitle" class="font-bold text-sm text-sky-700 dark:text-sky-300">🔊 語音朗讀與 15 國發音完整說明</div>
           <div data-i18n-html="guideVoiceBodyHtml" class="opacity-90 flex flex-col gap-1.5">
             <div><b>・三種音效模式</b>（第 3 列或「⚙️ 設定 → 音效回饋」可切換）：<b>語音朗讀</b>（課程念符號／字母；「詞彙實戰」不在逐鍵發音，而是<b>拼完整個字詞時自動朗讀母語發音</b>）、<b>鋼琴音階</b>（悅耳音高提示）、<b>輕快敲擊音</b>（零延遲專注；英文空白鍵一律靜音）。</div>
-            <div><b>・隨時重聽發音與退回上詞</b>：開啟「按鍵語音」時，虛擬鍵盤右側會出現 <b>ENTER 🔊</b>，空白鍵也會標示 🔊。<b>英／日／韓／歐等 14 國</b>打字中按 <b>Space</b> 聽目前單字、停在空白按 <b>Enter</b> 重聽剛打完的單字；<b>台灣注音</b>按 <b>Enter</b> 聽目前詞彙，進新詞尚未打注音前按 <b>Space</b> 重聽前一詞（不扣分）。詞彙實戰隨時按 <b>Backspace（⌫）</b>可退回上一個詞，並記憶最近 10 行可跨行回退！</div>
+            <div><b>・隨時重聽發音與退回上詞</b>：開啟「按鍵語音」時，虛擬鍵盤右側會出現 <b>ENTER 🔊</b>，空白鍵也會標示 🔊。<b>英／日／韓／歐等 14 國</b>打字中按 <b>Space</b> 聽「目前單字」、隨時按 <b>Enter</b> 重聽「上一個剛打完的單字」（就算已手快進到下一個詞或新行也能聽）；<b>台灣注音</b>兩鍵相反：按 <b>Enter</b> 聽「目前詞彙」、剛進新詞尚未打注音前按 <b>Space</b> 重聽「上一個詞」（不扣分）。詞彙實戰隨時按 <b>Backspace（⌫）</b>可退回上一個詞，並記憶最近 10 行可跨行回退！</div>
             <div><b>・為什麼某個語言沒發音？</b> 本工具 100% 純前端離線，發音使用瀏覽器與作業系統內建語音引擎；若本機尚未安裝該國語音包，程式會自動改回敲擊音提示。</div>
             <div><b>・啟用 15 國母語發音最快方法</b>：<br>
               &nbsp;&nbsp;1. <b>首推免安裝（連網）</b>：改用 Windows 內建 <b>Microsoft Edge</b> 開啟，免裝套件即內建全部 15 國自然雲端語音！<br>
@@ -1885,7 +1885,7 @@ const I18N = {
     aboutSpiritTitle: '🇹🇼 來自臺灣的善意・永久免費・歡迎自由魔改',
     aboutSpiritBody: '這套軟體永久免費、絕不收費、零廣告，程式碼完全開源，非常歡迎大家自由魔改、客製化給學校或孩子使用！本專案來自臺灣，希望大家能多多喜歡臺灣，也願我們一起多做善事、傳遞善念，把好用與溫暖分享給世界。',
     guideVoiceTitle: '🔊 語音朗讀與 15 國發音完整說明',
-    guideVoiceBodyHtml: '<div><b>・三種音效模式</b>（第 3 列或「⚙️ 設定 → 音效回饋」可切換）：<b>語音朗讀</b>（課程念符號／字母；「詞彙實戰」不在逐鍵發音，而是<b>拼完整個字詞時自動朗讀母語發音</b>）、<b>鋼琴音階</b>（悅耳音高提示）、<b>輕快敲擊音</b>（零延遲專注；英文空白鍵一律靜音）。</div><div><b>・隨時重聽發音與退回上詞</b>：開啟「按鍵語音」時，虛擬鍵盤右側會出現 <b>ENTER 🔊</b>，空白鍵也會標示 🔊。<b>英／日／韓／歐等 14 國</b>打字中按 <b>Space</b> 聽目前單字、停在空白按 <b>Enter</b> 重聽剛打完的單字；<b>台灣注音</b>按 <b>Enter</b> 聽目前詞彙，進新詞尚未打注音前按 <b>Space</b> 重聽前一詞（不扣分）。詞彙實戰隨時按 <b>Backspace（⌫）</b>可退回上一個詞，並記憶最近 10 行可跨行回退！</div><div><b>・為什麼某個語言沒發音？</b> 本工具 100% 純前端離線，發音使用瀏覽器與作業系統內建語音引擎；若本機尚未安裝該國語音包，程式會自動改回敲擊音提示。</div><div><b>・啟用 15 國母語發音最快方法</b>：<br>&nbsp;&nbsp;1. <b>首推免安裝（連網）</b>：改用 Windows 內建 <b>Microsoft Edge</b> 開啟，免裝套件即內建全部 15 國自然雲端語音！<br>&nbsp;&nbsp;2. <b>Windows 10/11 離線語音包</b>：按 <b>Win+I</b> → 時間與語言 → 語音 →「<b>管理語音</b>」→ 新增語音（安裝完完全重開瀏覽器）。<br>&nbsp;&nbsp;3. <b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音。</div><div><b>・立即測試</b>：點「⚙️ 設定」→ 音效回饋旁的「<b>🔊 試聽</b>」即可用該鍵盤語言念一句招呼語，確認發音是否就緒（亦內建防喇叭休眠保活，避免藍牙／HDMI 吃音）。</div>',
+    guideVoiceBodyHtml: '<div><b>・三種音效模式</b>（第 3 列或「⚙️ 設定 → 音效回饋」可切換）：<b>語音朗讀</b>（課程念符號／字母；「詞彙實戰」不在逐鍵發音，而是<b>拼完整個字詞時自動朗讀母語發音</b>）、<b>鋼琴音階</b>（悅耳音高提示）、<b>輕快敲擊音</b>（零延遲專注；英文空白鍵一律靜音）。</div><div><b>・隨時重聽發音與退回上詞</b>：開啟「按鍵語音」時，虛擬鍵盤右側會出現 <b>ENTER 🔊</b>，空白鍵也會標示 🔊。<b>英／日／韓／歐等 14 國</b>打字中按 <b>Space</b> 聽「目前單字」、隨時按 <b>Enter</b> 重聽「上一個剛打完的單字」（就算已手快進到下一個詞或新行也能聽）；<b>台灣注音</b>兩鍵相反：按 <b>Enter</b> 聽「目前詞彙」、剛進新詞尚未打注音前按 <b>Space</b> 重聽「上一個詞」（不扣分）。詞彙實戰隨時按 <b>Backspace（⌫）</b>可退回上一個詞，並記憶最近 10 行可跨行回退！</div><div><b>・為什麼某個語言沒發音？</b> 本工具 100% 純前端離線，發音使用瀏覽器與作業系統內建語音引擎；若本機尚未安裝該國語音包，程式會自動改回敲擊音提示。</div><div><b>・啟用 15 國母語發音最快方法</b>：<br>&nbsp;&nbsp;1. <b>首推免安裝（連網）</b>：改用 Windows 內建 <b>Microsoft Edge</b> 開啟，免裝套件即內建全部 15 國自然雲端語音！<br>&nbsp;&nbsp;2. <b>Windows 10/11 離線語音包</b>：按 <b>Win+I</b> → 時間與語言 → 語音 →「<b>管理語音</b>」→ 新增語音（安裝完完全重開瀏覽器）。<br>&nbsp;&nbsp;3. <b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音。</div><div><b>・立即測試</b>：點「⚙️ 設定」→ 音效回饋旁的「<b>🔊 試聽</b>」即可用該鍵盤語言念一句招呼語，確認發音是否就緒（亦內建防喇叭休眠保活，避免藍牙／HDMI 吃音）。</div>',
     guideCard1Title: '🎯 課程練習、詞彙實戰與自訂匯入',
     guideCard1Body: '「課程練習」從基準鍵 F／J 循序練完 41 鍵；「詞彙實戰」採用真實詞頻語料抽選，還可在詞庫選單點「＋自訂匯入」貼上自己的單字表（支援「apple,蘋果」或「圖書館,library」格式）。',
     guideCard2Title: '🌐 15×15×15 自由混搭與語言精簡',
@@ -2312,7 +2312,7 @@ const I18N = {
     aboutSpiritTitle: '🇹🇼 Made with Love in Taiwan · Free Forever · Fork & Mod Welcome',
     aboutSpiritBody: 'This app is 100% free forever with zero ads, and completely open source — feel free to fork, remix, and customize it for your classroom or community! Crafted in Taiwan; we hope you come to love Taiwan, and may we all do good deeds and pass kindness forward.',
     guideVoiceTitle: '🔊 Speech Pronunciation & 15-Language Audio Guide',
-    guideVoiceBodyHtml: '<div><b>• 3 Audio Modes</b> (switch in Row 3 or <b>⚙️ Options → Sound Feedback</b>): <b>Voice Readout</b> (speaks symbols/letters in Lessons; in Word Drills it stays silent per key and <b>pronounces the full word automatically upon completion</b>), <b>Piano Scale</b> (melodic pitch cues), and <b>Soft Click</b> (zero-latency focus; English Spacebar is always silent).</div><div><b>• Voice Replay &amp; Previous-Word Keys</b>: In Voice Readout mode, <b>ENTER 🔊</b> appears on the right of the home row and 🔊 appears on Spacebar. For <b>14 languages</b>, press <b>Space</b> mid-word to hear the current word and <b>Enter</b> on Space to replay the just-finished word; for <b>Taiwan Zhuyin</b>, press <b>Enter</b> for the current word or <b>Space</b> before starting a new word to replay the previous word (zero error penalty). In Word Drills, press <b>Backspace (⌫)</b> anytime to jump back to the previous word (remembers the last 10 lines!).</div><div><b>• Why is a language silent or falling back to clicks?</b> Because this app runs 100% client-side offline, speech uses your browser/OS built-in voice engine (Web Speech API). If a language pack is not installed yet, it automatically falls back to soft clicks.</div><div><b>• Fastest way to enable all 15 native voices</b>:<br>&nbsp;&nbsp;1. <b>Zero-install (online)</b>: Open in <b>Microsoft Edge</b> — built-in natural cloud voices work for all 15 languages out of the box!<br>&nbsp;&nbsp;2. <b>Windows 10/11 offline packs</b>: Press <b>Win+I</b> → Time &amp; language → Speech → <b>Manage voices</b> → Add voices, then restart your browser.<br>&nbsp;&nbsp;3. <b>macOS</b>: System Settings → Accessibility → Spoken Content → System Voice → Manage Voices.</div><div><b>• Test immediately</b>: Click <b>🔊 Test</b> in <b>⚙️ Options → Sound Feedback</b> to hear a native greeting in your active keyboard language (includes anti-sleep keep-alive for Bluetooth/HDMI speakers).</div>',
+    guideVoiceBodyHtml: '<div><b>• 3 Audio Modes</b> (switch in Row 3 or <b>⚙️ Options → Sound Feedback</b>): <b>Voice Readout</b> (speaks symbols/letters in Lessons; in Word Drills it stays silent per key and <b>pronounces the full word automatically upon completion</b>), <b>Piano Scale</b> (melodic pitch cues), and <b>Soft Click</b> (zero-latency focus; English Spacebar is always silent).</div><div><b>• Voice Replay &amp; Previous-Word Keys</b>: In Voice Readout mode, <b>ENTER 🔊</b> and <b>Space 🔊</b> appear. For <b>14 languages</b>, press <b>Space</b> mid-word to hear the <b>current word</b>, and press <b>Enter</b> anytime (on Space or even after moving into the next word/line) to replay the <b>previous word</b>. For <b>Taiwan Zhuyin</b>, the two keys swap: <b>Enter</b> speaks the current word, and <b>Space</b> before starting a new word replays the previous word (zero error penalty). Press <b>Backspace (⌫)</b> anytime in Word Drills to step back (remembers the last 10 lines!).</div><div><b>• Why is a language silent or falling back to clicks?</b> Because this app runs 100% client-side offline, speech uses your browser/OS built-in voice engine (Web Speech API). If a language pack is not installed yet, it automatically falls back to soft clicks.</div><div><b>• Fastest way to enable all 15 native voices</b>:<br>&nbsp;&nbsp;1. <b>Zero-install (online)</b>: Open in <b>Microsoft Edge</b> — built-in natural cloud voices work for all 15 languages out of the box!<br>&nbsp;&nbsp;2. <b>Windows 10/11 offline packs</b>: Press <b>Win+I</b> → Time &amp; language → Speech → <b>Manage voices</b> → Add voices, then restart your browser.<br>&nbsp;&nbsp;3. <b>macOS</b>: System Settings → Accessibility → Spoken Content → System Voice → Manage Voices.</div><div><b>• Test immediately</b>: Click <b>🔊 Test</b> in <b>⚙️ Options → Sound Feedback</b> to hear a native greeting in your active keyboard language (includes anti-sleep keep-alive for Bluetooth/HDMI speakers).</div>',
     guideCard1Title: '🎯 Lessons, Word Drills & Custom Import',
     guideCard1Body: 'Master all 41 keys step by step from home row (F / J), then practice real frequency-weighted vocabulary. Click “+ Custom Import” in Word Drills to paste your own lists (supports “apple,蘋果” or “圖書館,library”).',
     guideCard2Title: '🌐 15×15×15 Mix & Match + Language Filter',
@@ -24614,7 +24614,7 @@ const GLOBAL_I18N_EXTRA = {
     aboutModalSub: '免费、零广告、100% 离线可用 — 为全球学习者打造的多语盲打入门工具。',
     aboutTabGuide: '📖 完整使用说明',
     guideVoiceTitle: '🔊 语音朗读与 15 国发音完整说明',
-    guideVoiceBodyHtml: '<div><b>・三种音效模式</b>（第 3 列或「⚙️ 设置 → 音效反馈」可切换）：<b>语音朗读</b>（课程念符号／字母；「词汇实战」不在逐键发音，而是<b>拼完整个字词时自动朗读母语发音</b>）、<b>钢琴音阶</b>（悦耳音高提示）、<b>轻快敲击音</b>（零延迟专注；英文空格键一律静音）。</div><div><b>・随时重听发音与退回上词</b>：开启「按键语音」时，虚拟键盘右侧会出现 <b>ENTER 🔊</b>，空格键也会标示 🔊。打字中按 <b>Space</b> 听当前单词、停在空格按 <b>Enter</b> 重听刚打完的单词（台湾注音则按 <b>Enter</b> 听当前词、新词前按 <b>Space</b> 重听前一词，均不扣分）。词汇实战随时按 <b>Backspace（⌫）</b>可退回上一个词，并记忆最近 10 行可跨行回退！</div><div><b>・为什么某个语言没发音？</b> 本工具 100% 纯前端离线，发音使用浏览器与操作系统内置语音引擎；若本机尚未安装该国语音包，程序会自动改回敲击音提示。</div><div><b>・启用 15 国母语发音最快方法</b>：<br>&nbsp;&nbsp;1. <b>首推免安装（联网）</b>：改用 Windows 内置 <b>Microsoft Edge</b> 打开，免装套件即内置全部 15 国自然云端语音！<br>&nbsp;&nbsp;2. <b>Windows 10/11 离线语音包</b>：按 <b>Win+I</b> → 时间和语言 → 语音 →「<b>管理语音</b>」→ 添加语音（安装完完全重启浏览器）。<br>&nbsp;&nbsp;3. <b>macOS</b>：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音。</div><div><b>・立即测试</b>：点「⚙️ 设置」→ 音效反馈旁的「<b>🔊 试听</b>」即可用该键盘语言念一句招呼语，确认发音是否就绪。</div>',
+    guideVoiceBodyHtml: '<div><b>・三种音效模式</b>（第 3 列或「⚙️ 设置 → 音效反馈」可切换）：<b>语音朗读</b>（课程念符号／字母；「词汇实战」不在逐键发音，而是<b>拼完整个字词时自动朗读母语发音</b>）、<b>钢琴音阶</b>（悦耳音高提示）、<b>轻快敲击音</b>（零延迟专注；英文空格键一律静音）。</div><div><b>・随时重听发音与退回上词</b>：开启「按键语音」时，虚拟键盘右侧会出现 <b>ENTER 🔊</b>，空格键也会标示 🔊。打字中按 <b>Space</b> 听「当前单词」、随时按 <b>Enter</b> 重听「上一个刚打完的单词」（即使已进入下一个词或新行也可重听；台湾注音则两键相反：<b>Enter</b> 听当前词、新词前按 <b>Space</b> 重听前一词，均不扣分）。词汇实战随时按 <b>Backspace（⌫）</b>可退回上一个词，并记忆最近 10 行可跨行回退！</div><div><b>・为什么某个语言没发音？</b> 本工具 100% 纯前端离线，发音使用浏览器与操作系统内置语音引擎；若本机尚未安装该国语音包，程序会自动改回敲击音提示。</div><div><b>・启用 15 国母语发音最快方法</b>：<br>&nbsp;&nbsp;1. <b>首推免安装（联网）</b>：改用 Windows 内置 <b>Microsoft Edge</b> 打开，免装套件即内置全部 15 国自然云端语音！<br>&nbsp;&nbsp;2. <b>Windows 10/11 离线语音包</b>：按 <b>Win+I</b> → 时间和语言 → 语音 →「<b>管理语音</b>」→ 添加语音（安装完完全重启浏览器）。<br>&nbsp;&nbsp;3. <b>macOS</b>：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音。</div><div><b>・立即测试</b>：点「⚙️ 设置」→ 音效反馈旁的「<b>🔊 试听</b>」即可用该键盘语言念一句招呼语，确认发音是否就绪。</div>',
     theme_light: '☀ 柔和米白', theme_sage: '🌿 护眼豆沙绿', theme_sakura: '🌸 柔雾樱粉',
     theme_dark: '☾ 静谧深蓝', theme_forest: '🌲 深夜松林', theme_warmdark: '☕ 暖夜咖啡',
     theme_hc_dark: '♿ 高对比黑黄', theme_hc_light: '♿ 高对比白黑',
@@ -25347,7 +25347,7 @@ const GLOBAL_I18N_EXTRA = {
       headerCollapseBtn: '▲ 折りたたむ', headerExpandBtn: '▼ 展開',
       wordBandsLabel: '範囲:', wordBandsAll: 'すべて',
       guideVoiceTitle: '🔊 音声読み上げ・15か国発音ガイド',
-      guideVoiceBodyHtml: '<div><b>・3つの音声モード</b>：<b>音声読み上げ</b>（単語完了時にネイティブ発音）、<b>ピアノ音階</b>、<b>軽いクリック音</b>。</div><div><b>・発音リピート＆前の単語へ戻る</b>：音声モードでは <b>ENTER 🔊</b> と <b>Space 🔊</b> が表示され、入力中は <b>Space</b> で今の単語を発音、空白上で <b>Enter</b> で直前の単語を再発音（ミス扱いなし）。単語練習中は <b>Backspace（⌫）</b> で前の単語へ戻れ、直近10行をまたいで戻れます。</div><div><b>・発音が出ない場合</b>：本アプリは完全オフライン動作のため OS／ブラウザ内蔵音声を使います。<b>Microsoft Edge</b> で開くと追加インストール不要で15か国すべての自然な音声が利用でき、Windows は <b>Win+I → 時刻と言語 → 音声認識 → 音声の管理</b>、macOS は <b>システム設定 → アクセシビリティ → 読み上げコンテンツ</b> から音声を追加できます。</div><div><b>・テスト</b>：「⚙️ 設定」の <b>🔊 テスト</b> で今すぐ確認できます。</div>',
+      guideVoiceBodyHtml: '<div><b>・3つの音声モード</b>：<b>音声読み上げ</b>（単語完了時にネイティブ発音）、<b>ピアノ音階</b>、<b>軽いクリック音</b>。</div><div><b>・発音リピート＆前の単語へ戻る</b>：音声モードでは入力中に <b>Space</b> で「今の単語」、いつでも <b>Enter</b> で「前の単語」を再発音できます（ミス扱いなし）。単語練習中は <b>Backspace（⌫）</b> で前の単語へ戻れ、直近10行をまたいで戻れます。</div><div><b>・発音が出ない場合</b>：本アプリは完全オフライン動作のため OS／ブラウザ内蔵音声を使います。<b>Microsoft Edge</b> で開くと追加インストール不要で15か国すべての自然な音声が利用でき、Windows は <b>Win+I → 時刻と言語 → 音声認識 → 音声の管理</b>、macOS は <b>システム設定 → アクセシビリティ → 読み上げコンテンツ</b> から音声を追加できます。</div><div><b>・テスト</b>：「⚙️ 設定」の <b>🔊 テスト</b> で今すぐ確認できます。</div>',
       hwCreateGuideSummary: '💡 30秒ガイド：サーバー不要の課題配布・互換チェック・提出の流れ',
       hwGradeGuideTitle: '📖 一括採点と改ざん検知の仕組み',
       hwJoinGuideHtml: '<b>👋 生徒の3ステップ</b>：① クラス・氏名を入力 → ② 先生のリンク／コード（または <code>.hw.json</code>）を貼付 → ③ 完了後に提出コード（<code>TS1|...</code>）をコピーして提出！',
@@ -25360,7 +25360,7 @@ const GLOBAL_I18N_EXTRA = {
       headerCollapseBtn: '▲ 접기', headerExpandBtn: '▼ 펼치기',
       wordBandsLabel: '구간:', wordBandsAll: '전체',
       guideVoiceTitle: '🔊 음성 발음 및 15개국 오디오 가이드',
-      guideVoiceBodyHtml: '<div><b>• 3가지 사운드 모드</b>: <b>음성 읽기</b>(단어 완성 시 원어민 발음), <b>피아노 음계</b>, <b>경쾌한 클릭음</b>.</div><div><b>• 발음 다시 듣기 &amp; 이전 단어 이동</b>: 음성 모드에서 <b>ENTER 🔊</b>와 <b>Space 🔊</b>가 표시됩니다. 입력 중 <b>Space</b>로 현재 단어 발음 듣기, 공백에서 <b>Enter</b>로 방금 친 단어 다시 듣기(감점 없음). 단어 연습 중 <b>Backspace(⌫)</b>로 이전 단어 및 최근 10줄까지 되돌아갈 수 있습니다.</div><div><b>• 발음이 나오지 않을 때</b>: 100% 오프라인 웹앱이므로 OS/브라우저 내장 음성을 사용합니다. <b>Microsoft Edge</b>로 열면 설치 없이 15개국 자연스러운 음성을 바로 들을 수 있으며, Windows는 <b>Win+I → 시간 및 언어 → 음성 → 음성 관리</b>, macOS는 <b>손쉬운 사용 → 콘텐츠 말하기</b>에서 음성을 추가할 수 있습니다.</div><div><b>• 즉시 테스트</b>: ⚙️ 설정의 <b>🔊 테스트</b> 버튼으로 바로 확인하세요.</div>',
+      guideVoiceBodyHtml: '<div><b>• 3가지 사운드 모드</b>: <b>음성 읽기</b>(단어 완성 시 원어민 발음), <b>피아노 음계</b>, <b>경쾌한 클릭음</b>.</div><div><b>• 발음 다시 듣기 &amp; 이전 단어 이동</b>: 음성 모드에서 입력 중 <b>Space</b>로 「현재 단어」 듣기, 언제든 <b>Enter</b>로 「직전 단어」 다시 듣기(감점 없음). 단어 연습 중 <b>Backspace(⌫)</b>로 이전 단어 및 최근 10줄까지 되돌아갈 수 있습니다.</div><div><b>• 발음이 나오지 않을 때</b>: 100% 오프라인 웹앱이므로 OS/브라우저 내장 음성을 사용합니다. <b>Microsoft Edge</b>로 열면 설치 없이 15개국 자연스러운 음성을 바로 들을 수 있으며, Windows는 <b>Win+I → 시간 및 언어 → 음성 → 음성 관리</b>, macOS는 <b>손쉬운 사용 → 콘텐츠 말하기</b>에서 음성을 추가할 수 있습니다.</div><div><b>• 즉시 테스트</b>: ⚙️ 설정의 <b>🔊 테스트</b> 버튼으로 바로 확인하세요.</div>',
       hwCreateGuideSummary: '💡 30초 안내: 서버 없는 과제 배포·호환성 검사·제출 흐름',
       hwGradeGuideTitle: '📖 일괄 채점 및 위변조 검증 안내',
       hwJoinGuideHtml: '<b>👋 학생 3단계</b>: ① 학번·이름 입력 → ② 선생님 링크/코드(또는 <code>.hw.json</code>) 붙여넣기 → ③ 완료 후 제출 코드(<code>TS1|...</code>) 복사하여 제출!',
@@ -25373,7 +25373,7 @@ const GLOBAL_I18N_EXTRA = {
       headerCollapseBtn: '▲ Ocultar', headerExpandBtn: '▼ Menú',
       wordBandsLabel: 'Bloques:', wordBandsAll: 'Todo',
       guideVoiceTitle: '🔊 Pronunciación y guía de audio (15 idiomas)',
-      guideVoiceBodyHtml: '<div><b>• 3 modos de audio</b>: <b>Voz TTS</b> (pronuncia cada palabra al completarla), <b>Escala de piano</b> y <b>Clic suave</b>.</div><div><b>• Repetir voz y volver atrás</b>: en modo Voz aparecen <b>ENTER 🔊</b> y <b>Space 🔊</b>: pulsa <b>Space</b> mientras escribes para oír la palabra actual, <b>Enter</b> en el espacio para repetir la anterior, y <b>Backspace (⌫)</b> para volver a la palabra anterior (recuerda las últimas 10 líneas).</div><div><b>• ¿Sin voz en algún idioma?</b> Al ser 100 % sin conexión, usa las voces del navegador/sistema. Abre en <b>Microsoft Edge</b> para obtener las 15 voces al instante sin instalar nada, o añade paquetes en <b>Win+I → Hora e idioma → Voz</b> (Windows) / <b>Contenido leído</b> (macOS).</div>',
+      guideVoiceBodyHtml: '<div><b>• 3 modos de audio</b>: <b>Voz TTS</b> (pronuncia cada palabra al completarla), <b>Escala de piano</b> y <b>Clic suave</b>.</div><div><b>• Repetir voz y volver atrás</b>: en modo Voz, pulsa <b>Space</b> mientras escribes para oír la palabra actual, <b>Enter</b> en cualquier momento para repetir la palabra anterior, y <b>Backspace (⌫)</b> para volver atrás (recuerda las últimas 10 líneas).</div><div><b>• ¿Sin voz en algún idioma?</b> Al ser 100 % sin conexión, usa las voces del navegador/sistema. Abre en <b>Microsoft Edge</b> para obtener las 15 voces al instante sin instalar nada, o añade paquetes en <b>Win+I → Hora e idioma → Voz</b> (Windows) / <b>Contenido leído</b> (macOS).</div>',
       hwCreateGuideSummary: '💡 Guía rápida: tareas sin servidor, verificación y entrega',
       hwGradeGuideTitle: '📖 Corrección masiva y verificación antimanipulación',
       hwJoinGuideHtml: '<b>👋 3 pasos</b>: ① Escribe tu nombre → ② Pega el enlace o código del profesor → ③ Al terminar, copia el código <code>TS1|...</code> y entrégalo.',
@@ -25386,7 +25386,7 @@ const GLOBAL_I18N_EXTRA = {
       hudKbPrefix: 'Teclado', hudLangPrefix: 'Idioma', headerCollapseBtn: '▲ Ocultar', headerExpandBtn: '▼ Menu',
       wordBandsLabel: 'Faixas:', wordBandsAll: 'Tudo',
       guideVoiceTitle: '🔊 Pronúncia por voz e guia de áudio (15 idiomas)',
-      guideVoiceBodyHtml: '<div><b>• 3 modos de som</b>: <b>Voz TTS</b> (lê a palavra ao concluir), <b>Piano</b> e <b>Clique suave</b>.</div><div><b>• Repetir voz e voltar</b>: no modo Voz, <b>Space</b> lê a palavra atual durante a digitação, <b>Enter</b> repete a palavra anterior no espaço, e <b>Backspace (⌫)</b> volta à palavra anterior (até 10 linhas anteriores).</div><div><b>• Sem voz?</b> Use o <b>Microsoft Edge</b> para ouvir os 15 idiomas sem instalar nada, ou adicione vozes em <b>Win+I → Hora e idioma → Fala</b> / <b>macOS → Conteúdo Falado</b>.</div>',
+      guideVoiceBodyHtml: '<div><b>• 3 modos de som</b>: <b>Voz TTS</b> (lê a palavra ao concluir), <b>Piano</b> e <b>Clique suave</b>.</div><div><b>• Repetir voz e voltar</b>: no modo Voz, <b>Space</b> lê a palavra atual durante a digitação, <b>Enter</b> repete a palavra anterior a qualquer momento, e <b>Backspace (⌫)</b> volta à palavra anterior (até 10 linhas anteriores).</div><div><b>• Sem voz?</b> Use o <b>Microsoft Edge</b> para ouvir os 15 idiomas sem instalar nada, ou adicione vozes em <b>Win+I → Hora e idioma → Fala</b> / <b>macOS → Conteúdo Falado</b>.</div>',
       hwCreateGuideSummary: '💡 Guia rápido: tarefas sem servidor e verificação automática',
       hwGradeGuideTitle: '📖 Correção em lote e verificação de integridade',
       hwJoinGuideHtml: '<b>👋 3 passos</b>: ① Digite seu nome → ② Cole o link/código do professor → ③ Copie o código <code>TS1|...</code> ao concluir.',
@@ -25399,7 +25399,7 @@ const GLOBAL_I18N_EXTRA = {
       hudKbPrefix: 'Keyboard', hudLangPrefix: 'Bahasa', headerCollapseBtn: '▲ Tutup', headerExpandBtn: '▼ Menu',
       wordBandsLabel: 'Tahap:', wordBandsAll: 'Semua',
       guideVoiceTitle: '🔊 Panduan Suara & Pelafalan 15 Bahasa',
-      guideVoiceBodyHtml: '<div><b>• 3 Mode Suara</b>: <b>Suara TTS</b> (membacakan kata saat selesai), <b>Piano</b>, dan <b>Klik Halus</b>.</div><div><b>• Ulangi Suara &amp; Kembali</b>: di mode Suara, tekan <b>Space</b> saat mengetik untuk mendengar kata saat ini, <b>Enter</b> di spasi untuk mengulang kata sebelumnya, dan <b>Backspace (⌫)</b> untuk kembali ke kata sebelumnya (hingga 10 baris terakhir).</div><div><b>• Suara belum aktif?</b> Buka di <b>Microsoft Edge</b> untuk 15 bahasa langsung tanpa instal, atau tambah suara di <b>Win+I → Time &amp; language → Speech</b> / <b>macOS → Spoken Content</b>.</div>',
+      guideVoiceBodyHtml: '<div><b>• 3 Mode Suara</b>: <b>Suara TTS</b> (membacakan kata saat selesai), <b>Piano</b>, dan <b>Klik Halus</b>.</div><div><b>• Ulangi Suara &amp; Kembali</b>: di mode Suara, tekan <b>Space</b> saat mengetik untuk mendengar kata saat ini, <b>Enter</b> kapan saja untuk mengulang kata sebelumnya, dan <b>Backspace (⌫)</b> untuk kembali ke kata sebelumnya (hingga 10 baris terakhir).</div><div><b>• Suara belum aktif?</b> Buka di <b>Microsoft Edge</b> untuk 15 bahasa langsung tanpa instal, atau tambah suara di <b>Win+I → Time &amp; language → Speech</b> / <b>macOS → Spoken Content</b>.</div>',
       hwCreateGuideSummary: '💡 Panduan 30 detik: tugas tanpa server & cek kompatibilitas',
       hwGradeGuideTitle: '📖 Penilaian Massal & Verifikasi Anti-Ubah',
       hwJoinGuideHtml: '<b>👋 3 Langkah Siswa</b>: ① Isi nama → ② Tempel tautan/kode guru → ③ Salin kode <code>TS1|...</code> setelah selesai.',
@@ -25412,7 +25412,7 @@ const GLOBAL_I18N_EXTRA = {
       hudKbPrefix: 'Bàn phím', hudLangPrefix: 'Ngôn ngữ', headerCollapseBtn: '▲ Thu gọn', headerExpandBtn: '▼ Mở rộng',
       wordBandsLabel: 'Phần:', wordBandsAll: 'Tất cả',
       guideVoiceTitle: '🔊 Hướng dẫn Phát âm & Giọng đọc 15 Ngôn ngữ',
-      guideVoiceBodyHtml: '<div><b>• 3 chế độ âm thanh</b>: <b>Giọng đọc TTS</b> (đọc cả từ khi gõ xong), <b>Piano</b> và <b>Tiếng gõ nhẹ</b>.</div><div><b>• Nghe lại &amp; quay lại từ trước</b>: ở chế độ Giọng đọc, nhấn <b>Space</b> khi đang gõ để nghe từ hiện tại, <b>Enter</b> khi ở dấu cách để nghe lại từ vừa gõ, và <b>Backspace (⌫)</b> để quay lại từ trước (nhớ 10 dòng gần nhất).</div><div><b>• Chưa có giọng đọc?</b> Mở bằng <b>Microsoft Edge</b> để dùng ngay 15 giọng tự nhiên không cần cài, hoặc thêm gói giọng trong <b>Win+I → Speech</b> / <b>macOS → Spoken Content</b>.</div>',
+      guideVoiceBodyHtml: '<div><b>• 3 chế độ âm thanh</b>: <b>Giọng đọc TTS</b> (đọc cả từ khi gõ xong), <b>Piano</b> và <b>Tiếng gõ nhẹ</b>.</div><div><b>• Nghe lại &amp; quay lại từ trước</b>: ở chế độ Giọng đọc, nhấn <b>Space</b> khi đang gõ để nghe từ hiện tại, <b>Enter</b> bất cứ lúc nào để nghe lại từ trước đó, và <b>Backspace (⌫)</b> để quay lại từ trước (nhớ 10 dòng gần nhất).</div><div><b>• Chưa có giọng đọc?</b> Mở bằng <b>Microsoft Edge</b> để dùng ngay 15 giọng tự nhiên không cần cài, hoặc thêm gói giọng trong <b>Win+I → Speech</b> / <b>macOS → Spoken Content</b>.</div>',
       hwCreateGuideSummary: '💡 Hướng dẫn nhanh: giao bài không cần máy chủ & kiểm tra phím',
       hwGradeGuideTitle: '📖 Chấm bài hàng loạt & xác thực chống sửa điểm',
       hwJoinGuideHtml: '<b>👋 3 bước học sinh</b>: ① Nhập họ tên → ② Dán liên kết/mã bài tập → ③ Hoàn thành và sao chép mã <code>TS1|...</code> nộp thầy cô.',
@@ -25425,7 +25425,7 @@ const GLOBAL_I18N_EXTRA = {
       hudKbPrefix: 'Tastatur', hudLangPrefix: 'Sprache', headerCollapseBtn: '▲ Einklappen', headerExpandBtn: '▼ Menü',
       wordBandsLabel: 'Stufen:', wordBandsAll: 'Alle',
       guideVoiceTitle: '🔊 Sprachausgabe & 15-Sprachen-Audioleitfaden',
-      guideVoiceBodyHtml: '<div><b>• 3 Audiomodi</b>: <b>Sprachausgabe</b> (liest jedes fertige Wort vor), <b>Klavier</b> und <b>Sanfter Klick</b>.</div><div><b>• Vorlesen &amp; Zurück</b>: im Sprachmodus liest <b>Space</b> beim Tippen das aktuelle Wort vor, <b>Enter</b> auf dem Leerzeichen wiederholt das vorige Wort und <b>Backspace (⌫)</b> springt zum vorherigen Wort zurück (merkt sich die letzten 10 Zeilen).</div><div><b>• Keine Stimme?</b> In <b>Microsoft Edge</b> funktionieren alle 15 Stimmen sofort ohne Installation; offline unter <b>Win+I → Zeit &amp; Sprache → Spracherkennung</b> bzw. <b>macOS → Gesprochene Inhalte</b>.</div>',
+      guideVoiceBodyHtml: '<div><b>• 3 Audiomodi</b>: <b>Sprachausgabe</b> (liest jedes fertige Wort vor), <b>Klavier</b> und <b>Sanfter Klick</b>.</div><div><b>• Vorlesen &amp; Zurück</b>: im Sprachmodus liest <b>Space</b> beim Tippen das aktuelle Wort vor, <b>Enter</b> wiederholt jederzeit das vorherige Wort und <b>Backspace (⌫)</b> springt zurück (merkt sich die letzten 10 Zeilen).</div><div><b>• Keine Stimme?</b> In <b>Microsoft Edge</b> funktionieren alle 15 Stimmen sofort ohne Installation; offline unter <b>Win+I → Zeit &amp; Sprache → Spracherkennung</b> bzw. <b>macOS → Gesprochene Inhalte</b>.</div>',
       hwCreateGuideSummary: '💡 Kurzanleitung: Aufgaben ohne Server & Kompatibilitätsprüfung',
       hwGradeGuideTitle: '📖 Sammelbewertung & Manipulationsschutz',
       hwJoinGuideHtml: '<b>👋 3 Schritte</b>: ① Namen eingeben → ② Link/Code der Lehrkraft einfügen → ③ Abgabecode (<code>TS1|...</code>) kopieren.',
@@ -25438,7 +25438,7 @@ const GLOBAL_I18N_EXTRA = {
       hudKbPrefix: 'Tastiera', hudLangPrefix: 'Lingua', headerCollapseBtn: '▲ Riduci', headerExpandBtn: '▼ Menu',
       wordBandsLabel: 'Fasce:', wordBandsAll: 'Tutte',
       guideVoiceTitle: '🔊 Pronuncia vocale e guida audio (15 lingue)',
-      guideVoiceBodyHtml: '<div><b>• 3 modalità audio</b>: <b>Voce TTS</b> (legge la parola completata), <b>Pianoforte</b> e <b>Clic leggero</b>.</div><div><b>• Riascolta e torna indietro</b>: in modalità Voce, premi <b>Space</b> mentre digiti per ascoltare la parola corrente, <b>Enter</b> sullo spazio per riascoltare quella precedente e <b>Backspace (⌫)</b> per tornare alla parola precedente (ricorda le ultime 10 righe).</div><div><b>• Voce non disponibile?</b> Usa <b>Microsoft Edge</b> per avere subito tutte le 15 voci senza installazioni, oppure aggiungi le voci in <b>Win+I → Voce</b> / <b>macOS → Contenuto letto</b>.</div>',
+      guideVoiceBodyHtml: '<div><b>• 3 modalità audio</b>: <b>Voce TTS</b> (legge la parola completata), <b>Pianoforte</b> e <b>Clic leggero</b>.</div><div><b>• Riascolta e torna indietro</b>: in modalità Voce, premi <b>Space</b> mentre digiti per ascoltare la parola corrente, <b>Enter</b> in qualsiasi momento per riascoltare la parola precedente e <b>Backspace (⌫)</b> per tornare indietro (ricorda le ultime 10 righe).</div><div><b>• Voce non disponibile?</b> Usa <b>Microsoft Edge</b> per avere subito tutte le 15 voci senza installazioni, oppure aggiungi le voci in <b>Win+I → Voce</b> / <b>macOS → Contenuto letto</b>.</div>',
       hwCreateGuideSummary: '💡 Guida rapida: compiti senza server e verifica compatibilità',
       hwGradeGuideTitle: '📖 Correzione rapida e verifica anti-manomissione',
       hwJoinGuideHtml: '<b>👋 3 passaggi</b>: ① Inserisci il nome → ② Incolla link o codice → ③ Copia il codice <code>TS1|...</code> a fine prova.',
@@ -25451,7 +25451,7 @@ const GLOBAL_I18N_EXTRA = {
       hudKbPrefix: 'Clavier', hudLangPrefix: 'Langue', headerCollapseBtn: '▲ Réduire', headerExpandBtn: '▼ Menu',
       wordBandsLabel: 'Paliers:', wordBandsAll: 'Tout',
       guideVoiceTitle: '🔊 Prononciation vocale et guide audio (15 langues)',
-      guideVoiceBodyHtml: '<div><b>• 3 modes audio</b> : <b>Voix TTS</b> (prononce chaque mot terminé), <b>Piano</b> et <b>Clic discret</b>.</div><div><b>• Réécouter et revenir</b> : en mode Voix, appuyez sur <b>Space</b> pendant la saisie pour écouter le mot en cours, sur <b>Enter</b> à l’espace pour réécouter le mot précédent, et sur <b>Backspace (⌫)</b> pour revenir au mot précédent (mémorise les 10 dernières lignes).</div><div><b>• Pas de voix ?</b> Ouvrez dans <b>Microsoft Edge</b> pour profiter des 15 voix sans installation, ou ajoutez des voix dans <b>Win+I → Voix</b> / <b>macOS → Contenu énoncé</b>.</div>',
+      guideVoiceBodyHtml: '<div><b>• 3 modes audio</b> : <b>Voix TTS</b> (prononce chaque mot terminé), <b>Piano</b> et <b>Clic discret</b>.</div><div><b>• Réécouter et revenir</b> : en mode Voix, appuyez sur <b>Space</b> pendant la saisie pour écouter le mot en cours, sur <b>Enter</b> à tout moment pour réécouter le mot précédent, et sur <b>Backspace (⌫)</b> pour revenir en arrière (mémorise les 10 dernières lignes).</div><div><b>• Pas de voix ?</b> Ouvrez dans <b>Microsoft Edge</b> pour profiter des 15 voix sans installation, ou ajoutez des voix dans <b>Win+I → Voix</b> / <b>macOS → Contenu énoncé</b>.</div>',
       hwCreateGuideSummary: '💡 Guide 30s : devoirs sans serveur et contrôle clavier',
       hwGradeGuideTitle: '📖 Correction par lot et vérification anti-fraude',
       hwJoinGuideHtml: '<b>👋 3 étapes</b> : ① Entrez votre nom → ② Collez le lien/code du professeur → ③ Copiez le code <code>TS1|...</code> une fois terminé.',
@@ -25464,7 +25464,7 @@ const GLOBAL_I18N_EXTRA = {
       hudKbPrefix: 'Klavye', hudLangPrefix: 'Dil', headerCollapseBtn: '▲ Daralt', headerExpandBtn: '▼ Menü',
       wordBandsLabel: 'Bölüm:', wordBandsAll: 'Tümü',
       guideVoiceTitle: '🔊 Sesli Okuma ve 15 Dil Telaffuz Rehberi',
-      guideVoiceBodyHtml: '<div><b>• 3 Ses Modu</b>: <b>Sesli Okuma</b> (kelime bitince okur), <b>Piyano</b> ve <b>Hafif Tıklama</b>.</div><div><b>• Tekrar Dinle &amp; Geri Dön</b>: Ses modunda yazarken <b>Space</b> mevcut kelimeyi okur, boşlukta <b>Enter</b> önceki kelimeyi tekrarlar ve <b>Backspace (⌫)</b> önceki kelimeye döner (son 10 satırı hatırlar).</div><div><b>• Ses çıkmıyorsa?</b> <b>Microsoft Edge</b> ile kurulumsuz 15 dilde doğal ses kullanabilir veya <b>Win+I → Konuşma</b> / <b>macOS → Seslendirilen İçerik</b> bölümünden ses ekleyebilirsiniz.</div>',
+      guideVoiceBodyHtml: '<div><b>• 3 Ses Modu</b>: <b>Sesli Okuma</b> (kelime bitince okur), <b>Piyano</b> ve <b>Hafif Tıklama</b>.</div><div><b>• Tekrar Dinle &amp; Geri Dön</b>: Ses modunda yazarken <b>Space</b> mevcut kelimeyi okur, <b>Enter</b> her an önceki kelimeyi tekrarlar ve <b>Backspace (⌫)</b> önceki kelimeye döner (son 10 satırı hatırlar).</div><div><b>• Ses çıkmıyorsa?</b> <b>Microsoft Edge</b> ile kurulumsuz 15 dilde doğal ses kullanabilir veya <b>Win+I → Konuşma</b> / <b>macOS → Seslendirilen İçerik</b> bölümünden ses ekleyebilirsiniz.</div>',
       hwCreateGuideSummary: '💡 30 sn rehber: sunucusuz ödev, uyumluluk kontrolü ve teslim',
       hwGradeGuideTitle: '📖 Toplu Değerlendirme ve Güvenlik Doğrulaması',
       hwJoinGuideHtml: '<b>👋 3 Adım</b>: ① Adınızı yazın → ② Öğretmen bağlantısını/kodunu yapıştırın → ③ Bitince <code>TS1|...</code> kodunu kopyalayıp gönderin.',
@@ -25477,7 +25477,7 @@ const GLOBAL_I18N_EXTRA = {
       hudKbPrefix: 'Клавиатура', hudLangPrefix: 'Язык', headerCollapseBtn: '▲ Свернуть', headerExpandBtn: '▼ Меню',
       wordBandsLabel: 'Блоки:', wordBandsAll: 'Все',
       guideVoiceTitle: '🔊 Озвучка и руководство по произношению (15 языков)',
-      guideVoiceBodyHtml: '<div><b>• 3 режима звука</b>: <b>Голос TTS</b> (озвучивает слово после набора), <b>Пианино</b> и <b>Лёгкий клик</b>.</div><div><b>• Повтор озвучки и возврат</b>: в голосовом режиме <b>Space</b> во время ввода озвучивает текущее слово, <b>Enter</b> на пробеле повторяет предыдущее, а <b>Backspace (⌫)</b> возвращает к предыдущему слову (помнит последние 10 строк).</div><div><b>• Нет голоса?</b> Откройте в <b>Microsoft Edge</b> для мгновенной озвучки на всех 15 языках без установки, либо добавьте голоса в <b>Win+I → Речь</b> / <b>macOS → Устный контент</b>.</div>',
+      guideVoiceBodyHtml: '<div><b>• 3 режима звука</b>: <b>Голос TTS</b> (озвучивает слово после набора), <b>Пианино</b> и <b>Лёгкий клик</b>.</div><div><b>• Повтор озвучки и возврат</b>: в голосовом режиме <b>Space</b> во время ввода озвучивает текущее слово, <b>Enter</b> в любой момент повторяет предыдущее слово, а <b>Backspace (⌫)</b> возвращает назад (помнит последние 10 строк).</div><div><b>• Нет голоса?</b> Откройте в <b>Microsoft Edge</b> для мгновенной озвучки на всех 15 языках без установки, либо добавьте голоса в <b>Win+I → Речь</b> / <b>macOS → Устный контент</b>.</div>',
       hwCreateGuideSummary: '💡 Краткая инструкция: задания без сервера и проверка раскладки',
       hwGradeGuideTitle: '📖 Массовая проверка и защита от подделки',
       hwJoinGuideHtml: '<b>👋 3 шага ученика</b>: ① Введите имя → ② Вставьте ссылку/код учителя → ③ Скопируйте код <code>TS1|...</code> после завершения.',
@@ -25490,7 +25490,7 @@ const GLOBAL_I18N_EXTRA = {
       hudKbPrefix: 'لوحة', hudLangPrefix: 'اللغة', headerCollapseBtn: '▲ طيّ', headerExpandBtn: '▼ القائمة',
       wordBandsLabel: 'المجموعات:', wordBandsAll: 'الكل',
       guideVoiceTitle: '🔊 دليل النطق الصوتي لـ 15 لغة',
-      guideVoiceBodyHtml: '<div><b>• 3 أوضاع للصوت</b>: <b>النطق الصوتي</b> (ينطق الكلمة عند إكمالها)، <b>البيانو</b>، و<b>نقرة هادئة</b>.</div><div><b>• إعادة النطق والعودة للكلمة السابقة</b>: في وضع الصوت اضغط <b>Space</b> أثناء الكتابة لسماع الكلمة الحالية، و<b>Enter</b> عند المسافة لإعادة الكلمة السابقة، و<b>Backspace (⌫)</b> للعودة إلى الكلمة السابقة (يتذكر آخر 10 أسطر).</div><div><b>• لا يوجد صوت؟</b> افتح التطبيق في <b>Microsoft Edge</b> للحصول على جميع الأصوات الـ 15 مباشرة دون تثبيت، أو أضف حزم الصوت من <b>Win+I → الكلام</b> / <b>macOS → المحتوى المنطوق</b>.</div>',
+      guideVoiceBodyHtml: '<div><b>• 3 أوضاع للصوت</b>: <b>النطق الصوتي</b> (ينطق الكلمة عند إكمالها)، <b>البيانو</b>، و<b>نقرة هادئة</b>.</div><div><b>• إعادة النطق والعودة للكلمة السابقة</b>: في وضع الصوت اضغط <b>Space</b> أثناء الكتابة لسماع الكلمة الحالية، و<b>Enter</b> في أي وقت لإعادة نطق الكلمة السابقة، و<b>Backspace (⌫)</b> للعودة للخلف (يتذكر آخر 10 أسطر).</div><div><b>• لا يوجد صوت؟</b> افتح التطبيق في <b>Microsoft Edge</b> للحصول على جميع الأصوات الـ 15 مباشرة دون تثبيت، أو أضف حزم الصوت من <b>Win+I → الكلام</b> / <b>macOS → المحتوى المنطوق</b>.</div>',
       hwCreateGuideSummary: '💡 دليل سريع: إرسال الواجبات دون خادم وفحص توافق اللوحة',
       hwGradeGuideTitle: '📖 التصحيح الجماعي والتحقق من السلامة',
       hwJoinGuideHtml: '<b>👋 3 خطوات للطالب</b>: ① اكتب اسمك → ② الصق رابط أو رمز المعلم → ③ انسخ رمز التسليم <code>TS1|...</code> بعد الإكمال.',
@@ -39729,12 +39729,22 @@ function triggerVoiceReplay(keyCode) {
         return false;
       }
     } else {
-      // 非注音 14 國：打字中按 Space（或 Enter）念目前單字；游標在 Space 時按 Enter 重念剛打完的單字
+      // 非注音 14 國（含韓文）：Space＝打字中聽「目前詞」；Enter＝無論停在空白或已在詞中，一律聽「上一個剛打完的詞」
       if (keyCode === 'Space') {
         if (target.isWordSpace || target.code === 'Space') return false; // 放行進下一字
         textToSpeak = curWord;
       } else if (keyCode === 'Enter') {
-        textToSpeak = curWord;
+        if (target.isWordSpace) {
+          textToSpeak = curWord;
+        } else if (target.wordIdx > 0) {
+          textToSpeak = state.wordItems[target.wordIdx - 1]?.word || curWord;
+        } else {
+          const prevLine = (!state.activeHomework && state.prevWordLines && state.prevWordLines.length > 0)
+            ? state.prevWordLines[state.prevWordLines.length - 1] : null;
+          const prevLineLastWord = prevLine && prevLine.wordItems && prevLine.wordItems.length > 0
+            ? prevLine.wordItems[prevLine.wordItems.length - 1].word : '';
+          textToSpeak = prevLineLastWord || curWord;
+        }
       } else {
         return false;
       }

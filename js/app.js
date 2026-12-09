@@ -2645,12 +2645,22 @@ function triggerVoiceReplay(keyCode) {
         return false;
       }
     } else {
-      // 非注音 14 國：打字中按 Space（或 Enter）念目前單字；游標在 Space 時按 Enter 重念剛打完的單字
+      // 非注音 14 國（含韓文）：Space＝打字中聽「目前詞」；Enter＝無論停在空白或已在詞中，一律聽「上一個剛打完的詞」
       if (keyCode === 'Space') {
         if (target.isWordSpace || target.code === 'Space') return false; // 放行進下一字
         textToSpeak = curWord;
       } else if (keyCode === 'Enter') {
-        textToSpeak = curWord;
+        if (target.isWordSpace) {
+          textToSpeak = curWord;
+        } else if (target.wordIdx > 0) {
+          textToSpeak = state.wordItems[target.wordIdx - 1]?.word || curWord;
+        } else {
+          const prevLine = (!state.activeHomework && state.prevWordLines && state.prevWordLines.length > 0)
+            ? state.prevWordLines[state.prevWordLines.length - 1] : null;
+          const prevLineLastWord = prevLine && prevLine.wordItems && prevLine.wordItems.length > 0
+            ? prevLine.wordItems[prevLine.wordItems.length - 1].word : '';
+          textToSpeak = prevLineLastWord || curWord;
+        }
       } else {
         return false;
       }

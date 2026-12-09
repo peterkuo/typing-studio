@@ -1394,9 +1394,11 @@ function fitKeyboardToStage() {
   if (!card) return;
   const availW = Math.max(280, card.clientWidth - 40);
   const availH = Math.max(180, card.clientHeight - 62);
-  // 4 排字元鍵（當右側顯示「=＋BACK」或「'＋ENTER」時寬度約 14.2 倍鍵寬，否則約 12.15 倍鍵寬）
+  // 4 排字元鍵（當右側顯示「=＋BACK」或「'＋ENTER」時寬度約 14.2 倍鍵寬；含右翼 12 鍵的鍵盤約 13.4 倍鍵寬；其餘約 12.15 倍鍵寬）
+  const activeRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(getActiveLayout()) : KEY_ROWS;
+  const hasWideRow = activeRows.some(r => r.length >= 12);
   const hasRightAuxKeys = (state.tab === 'words') || isVoiceModeActive();
-  const maxByW = availW / (hasRightAuxKeys ? 14.2 : 12.15);
+  const maxByW = availW / (hasRightAuxKeys ? 14.2 : hasWideRow ? 13.4 : 12.15);
   const maxByH = availH / 5.65;
   const keyH = Math.max(30, Math.min(230, Math.floor(Math.min(maxByH, maxByW * 0.96))));
   const keyW = Math.max(30, Math.min(240, Math.floor(Math.min(maxByW, keyH * 1.08))));
@@ -1693,16 +1695,17 @@ function updateKeyboardVisuals() {
   }
   const palette = getActiveKeyboardPalette();
 
+  const layoutKeys = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(layout).flat() : KEY_ROWS.flat();
   const unlockedSet = new Set(
     (state.tab === 'words' || state.options.unlockAll)
-      ? KEY_ROWS.flat().map(k => k.code)
+      ? layoutKeys.map(k => k.code)
       : getUnlockedKeysForLesson(state.currentLesson, layout)
   );
   unlockedSet.add('Space');
 
   const targetCode = state.flatTargets[state.cursor]?.code;
 
-  KEY_ROWS.flat().forEach(k => {
+  layoutKeys.forEach(k => {
     const el = document.getElementById(`key-${k.code}`);
     if (!el) return;
 
@@ -1941,9 +1944,9 @@ function updateUI() {
       ko_2set: 'Left = Consonants · Right = Vowels',
       ja_romaji: 'Final ん = nn · Small っ = double next consonant',
       vi_telex: 'Telex: aa=â aw=ă ee=ê oo=ô ow=ơ uw=ư dd=đ · Tones: s/f/r/x/j',
-      de_qwertz: 'Y↔Z swapped · ;=Ö · -=ß',
+      de_qwertz: 'Y↔Z swapped · [=Ü · ;=Ö · \'=Ä · -=ß',
       fr_azerty: 'A↔Q · Z↔W · ;=M',
-      tr_q: ';=Ş · ,=Ö · .=Ç',
+      tr_q: '[=Ğ · ]=Ü · ;=Ş · \'=İ · ,=Ö · .=Ç',
       zh_pinyin: getActiveZhPinyinScript() === 'trad' ? 'Use v for ü (e.g. lvse = 綠色)' : 'Use v for ü (e.g. lvse = 绿色)'
     };
     const isCrossLang = getLayoutNativeLang(layout) !== (state.options.uiLang || 'zh-TW');
@@ -1968,7 +1971,7 @@ function renderMasteryHeatmap() {
   const kbStats = getLayoutStats(layout);
   const stats = kbStats.keyStats || {};
   const weaks = kbStats.weakKeys || {};
-  const offsets = ['pl-0', 'pl-5', 'pl-7', 'pl-10', 'justify-center'];
+  const offsets = ['pl-0', 'pl-5', 'pl-7', 'pl-10', 'w-full justify-center'];
 
   let masteredCount = 0;
   kbEl.innerHTML = '';
@@ -1996,7 +1999,9 @@ function renderMasteryHeatmap() {
     }
   };
 
-  KEY_ROWS.forEach((row, rIdx) => {
+  const activeHeatRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(layout) : KEY_ROWS;
+  const totalActiveKeys = activeHeatRows.flat().length;
+  activeHeatRows.forEach((row, rIdx) => {
     const rEl = document.createElement('div');
     rEl.className = `flex items-center gap-1.5 ${offsets[rIdx]}`;
 
@@ -2051,7 +2056,9 @@ function renderMasteryHeatmap() {
   });
 
   if (masteredEl) {
-    masteredEl.textContent = t('repHeatMastered').replace('{n}', String(masteredCount));
+    masteredEl.textContent = t('repHeatMastered')
+      .replace('{n}', String(masteredCount))
+      .replace('/ 41', `/ ${totalActiveKeys}`);
   }
   if (detailEl) {
     detailEl.textContent = t('repHeatHint');
@@ -2136,8 +2143,9 @@ function exportReportCardPNG() {
 
   const stats = kbStats.keyStats || {};
   const weaks = kbStats.weakKeys || {};
+  const activeCardRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(layout) : KEY_ROWS;
   let masteredCount = 0;
-  KEY_ROWS.flat().forEach(k => {
+  activeCardRows.flat().forEach(k => {
     const ks = stats[k.code] || {};
     const hits = Number(ks.hits) || 0;
     const errs = Math.max(Number(ks.errs) || 0, Number(weaks[k.code]) || 0);
@@ -2226,15 +2234,16 @@ function exportReportCardPNG() {
     lx += ctx.measureText(lg.txt).width + 44;
   });
 
-  // Draw 41 Keys
-  const keyW = 68;
+  // Draw Active Keys (41 / 43 / 44)
+  const maxRowLen = Math.max(11, ...activeCardRows.map(r => r.length));
+  const keyW = maxRowLen > 11 ? 61 : 68;
   const keyH = 52;
-  const kGap = 8;
-  const rowIndent = [0, 26, 44, 68, 0];
-  KEY_ROWS.forEach((row, rIdx) => {
+  const kGap = maxRowLen > 11 ? 7 : 8;
+  const rowIndent = [0, 22, 38, 60, 0];
+  activeCardRows.forEach((row, rIdx) => {
     const isSpaceRow = row.length === 1 && row[0].wide;
     const rowWidth = isSpaceRow ? 340 : (row.length * (keyW + kGap) - kGap);
-    const baseStartX = hmX + (hmW - (11 * (keyW + kGap) - kGap)) / 2;
+    const baseStartX = hmX + (hmW - (maxRowLen * (keyW + kGap) - kGap + 22)) / 2;
     const startX = isSpaceRow ? (hmX + (hmW - rowWidth) / 2) : (baseStartX + rowIndent[rIdx]);
     const y = hmY + 50 + rIdx * (keyH + 10);
 
@@ -3315,6 +3324,7 @@ function switchTab(tabName) {
   const vOptions = document.getElementById('view-options');
 
   const isPractice = tabName === 'lessons' || tabName === 'words';
+  if (isPractice) state.lastPracticeTab = tabName;
   vPractice.classList.toggle('hidden', !isPractice);
   vReports.classList.toggle('hidden', tabName !== 'reports');
   vReports.classList.toggle('flex', tabName === 'reports');
@@ -3423,7 +3433,8 @@ function syncFingerPrefsUI() {
       : t('optFingerMiniAllStd');
   }
 
-  KEY_ROWS.flat().forEach(k => {
+  const activeMiniKeys = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(getActiveLayout()).flat() : KEY_ROWS.flat();
+  activeMiniKeys.forEach(k => {
     const btn = document.getElementById(`mini-key-${k.code}`);
     if (!btn) return;
     const eff = getEffectiveKeyInfo(k.code, state.options.fingerOverrides);
@@ -3534,12 +3545,13 @@ function buildFingerPrefsUI() {
   renderQuickGroup('finger-prefs-common', FINGER_QUICK_GROUPS.common);
   renderQuickGroup('finger-prefs-large', FINGER_QUICK_GROUPS.largeHand);
 
-  // 建立 41 鍵互動迷你鍵盤
+  // 建立互動迷你鍵盤（依目前鍵盤動態呈現 41 / 43 / 44 鍵，含右翼自訂指法）
   const miniKb = document.getElementById('mini-keyboard');
   if (miniKb) {
-    const offsets = ['pl-0', 'pl-4', 'pl-6', 'pl-9', 'justify-center'];
+    const offsets = ['pl-0', 'pl-4', 'pl-6', 'pl-9', 'w-full justify-center'];
     miniKb.innerHTML = '';
-    KEY_ROWS.forEach((row, rIdx) => {
+    const activeMiniRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(activeLayout) : KEY_ROWS;
+    activeMiniRows.forEach((row, rIdx) => {
       const rEl = document.createElement('div');
       rEl.className = `flex items-center gap-1 ${offsets[rIdx]}`;
       row.forEach(k => {
@@ -3708,11 +3720,11 @@ function renderVisibleLangsPicker() {
 
   grid.innerHTML = UI_LANGUAGES.map(u => {
     const isChecked = !set || set.has(u.id);
-    const isLocked = (u.id === activeUi || u.id === activeKbLang);
+    const isOnlyOne = isChecked && visibleCount <= 1;
     const cls = isChecked
       ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer'
       : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border border-slate-400/35 opacity-55 hover:opacity-90 transition cursor-pointer';
-    return `<button type="button" lang="${u.id}" dir="ltr" data-vis-lang="${u.id}" class="${cls}" ${isLocked ? 'title="Currently active"' : ''}><span>${u.flag}</span><span>${u.label}</span>${isChecked ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
+    return `<button type="button" lang="${u.id}" dir="ltr" data-vis-lang="${u.id}" class="${cls}" ${isOnlyOne ? 'title="At least 1 language must remain"' : ''}><span>${u.flag}</span><span>${u.label}</span>${isChecked ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
   }).join('');
 
   grid.querySelectorAll('button[data-vis-lang]').forEach(btn => {
@@ -3720,14 +3732,24 @@ function renderVisibleLangsPicker() {
       const id = btn.dataset.visLang;
       const curSet = getVisibleLangSet() || new Set(UI_LANGUAGES.map(u => u.id));
       if (curSet.has(id)) {
-        if (id === activeUi || id === activeKbLang) return; // 不允許隱藏目前使用中的語言
+        if (curSet.size <= 1) return; // 至少保留 1 個語言
         curSet.delete(id);
+        const remaining = [...curSet];
+        const fallbackLang = remaining.includes(activeUi) ? activeUi : remaining[0];
+        if (id === activeUi) {
+          state.options.uiLang = remaining[0];
+        }
+        if (id === activeKbLang) {
+          state.options.keyboardLayout = getDefaultLayoutForUiLang(fallbackLang);
+          if (typeof buildKeyboardDOM === 'function') buildKeyboardDOM(state.options.keyboardLayout);
+        }
       } else {
         curSet.add(id);
       }
       state.options.visibleLangs = curSet.size >= UI_LANGUAGES.length ? [] : [...curSet];
       persistData();
       applyUiLanguage();
+      if (typeof buildFingerPrefsUI === 'function') buildFingerPrefsUI();
       e.target.blur();
     });
   });
@@ -4514,9 +4536,32 @@ function init() {
   // 分頁導覽
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
-      switchTab(btn.dataset.tab);
+      const targetTab = btn.dataset.tab;
+      if ((targetTab === 'options' || targetTab === 'reports') && state.tab === targetTab) {
+        switchTab(state.lastPracticeTab || 'lessons');
+      } else {
+        switchTab(targetTab);
+      }
       e.target.blur();
     });
+  });
+
+  document.getElementById('btn-close-options')?.addEventListener('click', (e) => {
+    switchTab(state.lastPracticeTab || 'lessons');
+    e.target.blur();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && (state.tab === 'options' || state.tab === 'reports')) {
+      const anyModalOpen = ['account-modal', 'guide-modal', 'import-modal', 'teacher-modal', 'share-card-modal', 'onboarding-modal', 'word-band-popover', 'lang-popover']
+        .some(id => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains('hidden');
+        });
+      if (!anyModalOpen) {
+        switchTab(state.lastPracticeTab || 'lessons');
+      }
+    }
   });
 
   // 課程切換

@@ -17,17 +17,26 @@ GLOBAL_PACKS.push({
   kbShort: '🇹🇷 TR-Q',
   ttsLang: 'tr-TR',
   mode: 'direct',
-  keyOverrides: { Semicolon: 'Ş', Comma: 'Ö', Period: 'Ç' },
+  keyOverrides: { Semicolon: 'Ş', Comma: 'Ö', Period: 'Ç', BracketLeft: 'Ğ', BracketRight: 'Ü', Quote: 'İ' },
+  charToCode: (ch) => {
+    const raw = String(ch || '');
+    if (raw === 'i' || raw === 'İ') return 'Quote';
+    if (raw === 'ı' || raw === 'I') return 'KeyI';
+    const low = raw.toLowerCase();
+    const special = { 'ğ': 'BracketLeft', 'ü': 'BracketRight', 'ş': 'Semicolon', 'ö': 'Comma', 'ç': 'Period' };
+    if (special[low]) return special[low];
+    return mapLatinCharWithOverrides(raw, { Semicolon: 'Ş', Comma: 'Ö', Period: 'Ç', BracketLeft: 'Ğ', BracketRight: 'Ü', Quote: 'İ' });
+  },
   lessons: [
     { id: 1, title: '第 1 課：基準排指法 (A S D F J K L Ş)', titleEn: 'Lesson 1: Home Row (A S D F J K L Ş)', titleLocal: 'Ders 1: Temel Sıra (A S D F J K L Ş)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
     { id: 2, title: '第 2 課：中段與上排食指 (G H R T Y U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Y U)', titleLocal: 'Ders 2: Orta ve Üst Sıra (G H R T Y U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
     { id: 3, title: '第 3 課：上排左右翼 (Q W E I O P)', titleEn: 'Lesson 3: Top Row Outer (Q W E I O P)', titleLocal: 'Ders 3: Üst Sıra Dış (Q W E I O P)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
     { id: 4, title: '第 4 課：下排左半與中段 (Z X C V B N)', titleEn: 'Lesson 4: Bottom Left (Z X C V B N)', titleLocal: 'Ders 4: Alt Sıra Sol (Z X C V B N)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN'] },
     { id: 5, title: '第 5 課：下排右半 (M Ö Ç .)', titleEn: 'Lesson 5: Bottom Right (M Ö Ç .)', titleLocal: 'Ders 5: Alt Sıra Sağ (M Ö Ç .)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
-    { id: 6, title: '第 6 課：土耳其語字母綜合複習', titleEn: 'Lesson 6: All Turkish Letters Review', titleLocal: 'Ders 6: Tüm Harfler Tekrarı', newKeys: [] },
+    { id: 6, title: '第 6 課：土耳其專屬右翼鍵 (Ğ Ü İ)', titleEn: 'Lesson 6: Turkish Right Keys (Ğ Ü İ)', titleLocal: 'Ders 6: Türkçe Özel Tuşlar (Ğ Ü İ)', newKeys: ['BracketLeft', 'BracketRight', 'Quote'] },
     { id: 7, title: '第 7 課：數字排左半 (1–5)', titleEn: 'Lesson 7: Numbers Left (1–5)', titleLocal: 'Ders 7: Sayılar Sol (1–5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
     { id: 8, title: '第 8 課：數字排右半 (6–0)', titleEn: 'Lesson 8: Numbers Right (6–0)', titleLocal: 'Ders 8: Sayılar Sağ (6–0)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
-    { id: 9, title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', titleLocal: 'Ders 9: Tüm 41 Tuş', newKeys: [] }
+    { id: 9, title: '第 9 課：全鍵位綜合挑戰 (44 鍵)', titleEn: 'Lesson 9: All 44 Keys Challenge', titleLocal: 'Ders 9: Tüm 44 Tuş', newKeys: [] }
   ],
   decks: [
     {
@@ -98,8 +107,8 @@ GLOBAL_PACKS.push({
 
 // ==================== 14. 🇷🇺 俄語 (ЙЦУКЕН 西里爾鍵盤) ====================
 const RU_KEY_MAP = {
-  KeyQ: 'Й', KeyW: 'Ц', KeyE: 'У', KeyR: 'К', KeyT: 'Е', KeyY: 'Н', KeyU: 'Г', KeyI: 'Ш', KeyO: 'Щ', KeyP: 'З',
-  KeyA: 'Ф', KeyS: 'Ы', KeyD: 'В', KeyF: 'А', KeyG: 'П', KeyH: 'Р', KeyJ: 'О', KeyK: 'Л', KeyL: 'Д', Semicolon: 'Ж',
+  KeyQ: 'Й', KeyW: 'Ц', KeyE: 'У', KeyR: 'К', KeyT: 'Е', KeyY: 'Н', KeyU: 'Г', KeyI: 'Ш', KeyO: 'Щ', KeyP: 'З', BracketLeft: 'Х', BracketRight: 'Ъ',
+  KeyA: 'Ф', KeyS: 'Ы', KeyD: 'В', KeyF: 'А', KeyG: 'П', KeyH: 'Р', KeyJ: 'О', KeyK: 'Л', KeyL: 'Д', Semicolon: 'Ж', Quote: 'Э',
   KeyZ: 'Я', KeyX: 'Ч', KeyC: 'С', KeyV: 'М', KeyB: 'И', KeyN: 'Т', KeyM: 'Ь', Comma: 'Б', Period: 'Ю'
 };
 
@@ -122,7 +131,7 @@ GLOBAL_PACKS.push({
     { id: 3, title: '第 3 課：上排左右翼 (ЙЦУ ШЩЗ)', titleEn: 'Lesson 3: Top Row Outer (ЙЦУ ШЩЗ)', titleLocal: 'Урок 3: Верхний ряд (ЙЦУ ШЩЗ)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
     { id: 4, title: '第 4 課：下排左半與中段 (ЯЧСМИТ)', titleEn: 'Lesson 4: Bottom Left (ЯЧСМИТ)', titleLocal: 'Урок 4: Нижний ряд слева (ЯЧСМИТ)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN'] },
     { id: 5, title: '第 5 課：下排右半 (Ь Б Ю)', titleEn: 'Lesson 5: Bottom Right (Ь Б Ю)', titleLocal: 'Урок 5: Нижний ряд справа (Ь Б Ю)', newKeys: ['KeyM', 'Comma', 'Period'] },
-    { id: 6, title: '第 6 課：俄語字母綜合複習', titleEn: 'Lesson 6: All Russian Letters Review', titleLocal: 'Урок 6: Повторение всех букв', newKeys: [] },
+    { id: 6, title: '第 6 課：俄語右翼字母 (Х Ъ Э)', titleEn: 'Lesson 6: Russian Right Keys (Х Ъ Э)', titleLocal: 'Урок 6: Правый край (Х Ъ Э)', newKeys: ['BracketLeft', 'BracketRight', 'Quote'] },
     { id: 7, title: '第 7 課：數字排左半 (1–5)', titleEn: 'Lesson 7: Numbers Left (1–5)', titleLocal: 'Урок 7: Цифры слева (1–5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
     { id: 8, title: '第 8 課：數字排右半 (6–0)', titleEn: 'Lesson 8: Numbers Right (6–0)', titleLocal: 'Урок 8: Цифры справа (6–0)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
     { id: 9, title: '第 9 課：全鍵位綜合挑戰', titleEn: 'Lesson 9: All Keys Challenge', titleLocal: 'Урок 9: Полный вызов', newKeys: [] }
@@ -197,8 +206,8 @@ GLOBAL_PACKS.push({
 
 // ==================== 15. 🇸🇦 阿拉伯語 (Arabic 101 + RTL 介面支援) ====================
 const AR_KEY_MAP = {
-  KeyQ: 'ض', KeyW: 'ص', KeyE: 'ث', KeyR: 'ق', KeyT: 'ف', KeyY: 'غ', KeyU: 'ع', KeyI: 'ه', KeyO: 'خ', KeyP: 'ح',
-  KeyA: 'ش', KeyS: 'س', KeyD: 'ي', KeyF: 'ب', KeyG: 'ل', KeyH: 'ا', KeyJ: 'ت', KeyK: 'ن', KeyL: 'م', Semicolon: 'ك',
+  KeyQ: 'ض', KeyW: 'ص', KeyE: 'ث', KeyR: 'ق', KeyT: 'ف', KeyY: 'غ', KeyU: 'ع', KeyI: 'ه', KeyO: 'خ', KeyP: 'ح', BracketLeft: 'ج', BracketRight: 'د',
+  KeyA: 'ش', KeyS: 'س', KeyD: 'ي', KeyF: 'ب', KeyG: 'ل', KeyH: 'ا', KeyJ: 'ت', KeyK: 'ن', KeyL: 'م', Semicolon: 'ك', Quote: 'ط',
   KeyZ: 'ئ', KeyX: 'ء', KeyC: 'ؤ', KeyV: 'ر', KeyB: 'لا', KeyN: 'ى', KeyM: 'ة', Comma: 'و', Period: 'ز', Slash: 'ظ'
 };
 
@@ -217,7 +226,7 @@ GLOBAL_PACKS.push({
   rtl: true,
   keyOverrides: AR_KEY_MAP,
   charToCode: (ch) => {
-    const map = { 'أ': 'KeyH', 'إ': 'KeyH', 'آ': 'KeyH', 'ج': 'Minus', 'د': 'Digit0', 'ط': 'Slash', 'ذ': 'Digit1' };
+    const map = { 'أ': 'KeyH', 'إ': 'KeyH', 'آ': 'KeyH', 'ذ': 'Digit1' };
     if (map[ch]) return map[ch];
     for (const [code, label] of Object.entries(AR_KEY_MAP)) {
       if (label === ch) return code;
@@ -230,7 +239,7 @@ GLOBAL_PACKS.push({
     { id: 3, title: '第 3 課：上排左右翼 (ضصث هخح)', titleEn: 'Lesson 3: Top Row Outer (ض ص ث ه خ ح)', titleLocal: 'الدرس 3: أطراف الصف العلوي (ض ص ث ه خ ح)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
     { id: 4, title: '第 4 課：下排左半與中段 (ئءؤرى)', titleEn: 'Lesson 4: Bottom Left (ئ ء ؤ ر ى)', titleLocal: 'الدرس 4: الصف السفلي يسار (ئ ء ؤ ر ى)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyN'] },
     { id: 5, title: '第 5 課：下排右半 (ة و ز ظ)', titleEn: 'Lesson 5: Bottom Right (ة و ز ظ)', titleLocal: 'الدرس 5: الصف السفلي يمين (ة و ز ظ)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
-    { id: 6, title: '第 6 課：阿拉伯字母綜合複習', titleEn: 'Lesson 6: All Arabic Letters Review', titleLocal: 'الدرس 6: مراجعة جميع الحروف', newKeys: [] },
+    { id: 6, title: '第 6 課：阿拉伯右翼字母 (ج د ط)', titleEn: 'Lesson 6: Arabic Right Keys (ج د ط)', titleLocal: 'الدرس 6: الحروف اليمنى (ج د ط)', newKeys: ['BracketLeft', 'BracketRight', 'Quote'] },
     { id: 7, title: '第 7 課：數字排左半 (1–5)', titleEn: 'Lesson 7: Numbers Left (1–5)', titleLocal: 'الدرس 7: الأرقام يسار (1–5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
     { id: 8, title: '第 8 課：數字排右半 (6–0)', titleEn: 'Lesson 8: Numbers Right (6–0)', titleLocal: 'الدرس 8: الأرقام يمين (6–0)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
     { id: 9, title: '第 9 課：全鍵位綜合挑戰', titleEn: 'Lesson 9: All Keys Challenge', titleLocal: 'الدرس 9: التحدي الشامل', newKeys: [] }

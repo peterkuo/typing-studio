@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>多語盲打入門 | Typing Studio — 15 國鍵盤盲打與跨語詞彙學習</title>
-  <meta name="description" content="免費、零廣告、100% 離線可用的全螢幕盲打入門練習工具。支援繁體中文大千注音與英文 QWERTY 鍵盤、浮動半透明雙手指法引導、6 款護眼主題與真實詞頻語料。">
+  <meta name="description" content="免費、零廣告、100% 離線可用的多語盲打入門工具。支援 15 國鍵盤與介面自由組合、浮動半透明雙手指法引導、6 款護眼主題與真實高頻詞庫。">
   <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://peterkuo.github.io/typing-studio/">
-  <meta property="og:title" content="Typing Studio — Your #1 First Step to Touch Typing (Zhuyin &amp; QWERTY)">
-  <meta property="og:description" content="免費、零廣告、100% 離線可用。專為新手打造的全螢幕盲打入門工具：注音與英文 QWERTY、浮動半透明雙手指法引導、護眼主題與真實詞頻實戰。">
+  <meta property="og:title" content="多語盲打入門 | Typing Studio — 15 Languages Touch Typing Tutor">
+  <meta property="og:description" content="免費、零廣告、100% 離線可用。支援 15 國鍵盤、浮動半透明雙手指法引導、15×15 跨語詞彙釋義與真實高頻詞庫。">
   <meta property="og:image" content="https://peterkuo.github.io/typing-studio/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -409,7 +409,7 @@
         </div>
 
         <div class="rounded-xl p-3 sm:p-4 border border-slate-400/20 overflow-x-auto" style="background:var(--bg-surface-alt);">
-          <div id="heatmap-keyboard" dir="ltr" class="flex flex-col gap-1.5 items-center min-w-[540px]"></div>
+          <div id="heatmap-keyboard" dir="ltr" class="flex flex-col gap-1.5 items-start mx-auto" style="width: fit-content;"></div>
         </div>
 
         <div id="heatmap-key-detail" data-i18n="repHeatHint" class="text-xs font-medium opacity-75 text-center min-h-[1.25rem]">
@@ -452,7 +452,10 @@
     <!-- ==================== 設定視圖 (Options) ==================== -->
     <section id="view-options" class="hidden flex-1 flex-col gap-4 max-w-2xl mx-auto w-full min-h-0 subview-scroll pb-4">
       <div class="surface-card rounded-2xl p-6 flex flex-col gap-5">
-        <h2 data-i18n="optTitle" class="text-xl font-bold border-b border-slate-400/20 pb-3">練習設定 (Options)</h2>
+        <div class="flex items-center justify-between border-b border-slate-400/20 pb-3">
+          <h2 data-i18n="optTitle" class="text-xl font-bold">練習設定 (Options)</h2>
+          <button type="button" id="btn-close-options" aria-label="Close" class="px-2.5 py-1 rounded-lg text-sm font-bold opacity-70 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">✕</button>
+        </div>
 
         <!-- 練習鍵盤與介面語言（彼此獨立設定） -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4 border-b border-slate-400/20">
@@ -636,7 +639,7 @@
               <span id="mini-kb-custom-count" class="text-[11px] opacity-65"></span>
             </div>
             <div class="rounded-xl p-3 border border-slate-400/20 overflow-x-auto" style="background:var(--bg-surface-alt);">
-              <div id="mini-keyboard" dir="ltr" class="flex flex-col gap-1 items-center min-w-[460px]"></div>
+              <div id="mini-keyboard" dir="ltr" class="flex flex-col gap-1 items-start mx-auto" style="width: fit-content;"></div>
             </div>
             <div id="mini-kb-picker" class="rounded-xl p-3 border border-slate-400/25 flex flex-col gap-2 text-xs">
               <div class="flex flex-wrap items-center justify-between gap-2">

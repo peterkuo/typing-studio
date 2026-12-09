@@ -30,7 +30,9 @@ const KEY_ROWS = [
     { code: 'KeyU', zh: 'ㄧ', en: 'U', finger: '右手食指', zone: 'ri' },
     { code: 'KeyI', zh: 'ㄛ', en: 'I', finger: '右手中指', zone: 'rm' },
     { code: 'KeyO', zh: 'ㄟ', en: 'O', finger: '右手無名指', zone: 'rr' },
-    { code: 'KeyP', zh: 'ㄣ', en: 'P', finger: '右手小指', zone: 'rp' }
+    { code: 'KeyP', zh: 'ㄣ', en: 'P', finger: '右手小指', zone: 'rp' },
+    { code: 'BracketLeft',  zh: '[', en: '[', finger: '右手小指', zone: 'rp', optional: true },
+    { code: 'BracketRight', zh: ']', en: ']', finger: '右手小指', zone: 'rp', optional: true }
   ],
   // Row 3: 基準排
   [
@@ -43,7 +45,8 @@ const KEY_ROWS = [
     { code: 'KeyJ', zh: 'ㄨ', en: 'J', finger: '右手食指', zone: 'ri', home: true },
     { code: 'KeyK', zh: 'ㄜ', en: 'K', finger: '右手中指', zone: 'rm' },
     { code: 'KeyL', zh: 'ㄠ', en: 'L', finger: '右手無名指', zone: 'rr' },
-    { code: 'Semicolon', zh: 'ㄤ', en: ';', finger: '右手小指', zone: 'rp' }
+    { code: 'Semicolon', zh: 'ㄤ', en: ';', finger: '右手小指', zone: 'rp' },
+    { code: 'Quote', zh: '\'', en: '\'', finger: '右手小指', zone: 'rp', optional: true }
   ],
   // Row 4: 下排
   [
@@ -330,6 +333,16 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   return isLatinLayout(layoutId) || layoutId === 'ko_2set' ? k.en : k.zh;
 }
 
+function isKeyActiveInLayout(k, layoutId) {
+  if (!k || !k.optional) return true;
+  const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
+  return !!(pack && pack.keyOverrides && pack.keyOverrides[k.code]);
+}
+
+function getKeyRowsForLayout(layoutId = 'zhuyin') {
+  return KEY_ROWS.map(row => row.filter(k => isKeyActiveInLayout(k, layoutId)));
+}
+
 function buildKeyboardDOM(layoutId = 'zhuyin') {
   const container = document.getElementById('virtual-keyboard');
   if (!container) return;
@@ -341,8 +354,10 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
   const isLatin = isLatinLayout(layoutId);
   const isJa = layoutId === 'ja_romaji';
   const isKo = layoutId === 'ko_2set';
+  const activeRows = getKeyRowsForLayout(layoutId);
+  const hasRealQuote = activeRows[2] && activeRows[2].some(k => k.code === 'Quote');
 
-  KEY_ROWS.forEach((row, rIdx) => {
+  activeRows.forEach((row, rIdx) => {
     const rowEl = document.createElement('div');
     rowEl.className = `flex items-center gap-1.5 sm:gap-2 ${rowOffsets[rIdx]}`;
 
@@ -426,18 +441,20 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
       rowEl.appendChild(bsEl);
     }
 
-    // 基準排（Row 2）最右側：先補實體鍵盤位置的「'」參考鍵，再接 ENTER 🔊 語音發音鍵（僅在語音模式顯示，避免誤記 Enter 緊貼「;」）
+    // 基準排（Row 2）最右側：若本鍵盤沒有啟用真實「'」字母鍵，才補虛線參考鍵，再接 ENTER 🔊 語音發音鍵
     if (rIdx === 2) {
-      const quoteEl = document.createElement('div');
-      quoteEl.id = 'key-Quote-spacer';
-      quoteEl.setAttribute('aria-hidden', 'true');
-      quoteEl.title = '\' (" / \')';
-      quoteEl.className = 'key-cap key-spacer-ref hidden relative rounded-xl border flex flex-col items-center justify-center select-none pointer-events-none';
-      quoteEl.innerHTML = `
-        <span class="text-xs sm:text-sm font-mono opacity-60 leading-none">"</span>
-        <span class="text-xs sm:text-sm font-mono opacity-80 leading-none mt-0.5">'</span>
-      `;
-      rowEl.appendChild(quoteEl);
+      if (!hasRealQuote) {
+        const quoteEl = document.createElement('div');
+        quoteEl.id = 'key-Quote-spacer';
+        quoteEl.setAttribute('aria-hidden', 'true');
+        quoteEl.title = '\' (" / \')';
+        quoteEl.className = 'key-cap key-spacer-ref hidden relative rounded-xl border flex flex-col items-center justify-center select-none pointer-events-none';
+        quoteEl.innerHTML = `
+          <span class="text-xs sm:text-sm font-mono opacity-60 leading-none">"</span>
+          <span class="text-xs sm:text-sm font-mono opacity-80 leading-none mt-0.5">'</span>
+        `;
+        rowEl.appendChild(quoteEl);
+      }
 
       const enterEl = document.createElement('div');
       enterEl.id = 'key-Enter';

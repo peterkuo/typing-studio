@@ -20,12 +20,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>多語盲打入門 | Typing Studio — 15 國鍵盤盲打與跨語詞彙學習</title>
-  <meta name="description" content="免費、零廣告、100% 離線可用的全螢幕盲打入門練習工具。支援繁體中文大千注音與英文 QWERTY 鍵盤、浮動半透明雙手指法引導、6 款護眼主題與真實詞頻語料。">
+  <meta name="description" content="免費、零廣告、100% 離線可用的多語盲打入門工具。支援 15 國鍵盤與介面自由組合、浮動半透明雙手指法引導、6 款護眼主題與真實高頻詞庫。">
   <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://peterkuo.github.io/typing-studio/">
-  <meta property="og:title" content="Typing Studio — Your #1 First Step to Touch Typing (Zhuyin &amp; QWERTY)">
-  <meta property="og:description" content="免費、零廣告、100% 離線可用。專為新手打造的全螢幕盲打入門工具：注音與英文 QWERTY、浮動半透明雙手指法引導、護眼主題與真實詞頻實戰。">
+  <meta property="og:title" content="多語盲打入門 | Typing Studio — 15 Languages Touch Typing Tutor">
+  <meta property="og:description" content="免費、零廣告、100% 離線可用。支援 15 國鍵盤、浮動半透明雙手指法引導、15×15 跨語詞彙釋義與真實高頻詞庫。">
   <meta property="og:image" content="https://peterkuo.github.io/typing-studio/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -1041,7 +1041,7 @@ body.is-fullscreen .key-en {
         </div>
 
         <div class="rounded-xl p-3 sm:p-4 border border-slate-400/20 overflow-x-auto" style="background:var(--bg-surface-alt);">
-          <div id="heatmap-keyboard" dir="ltr" class="flex flex-col gap-1.5 items-center min-w-[540px]"></div>
+          <div id="heatmap-keyboard" dir="ltr" class="flex flex-col gap-1.5 items-start mx-auto" style="width: fit-content;"></div>
         </div>
 
         <div id="heatmap-key-detail" data-i18n="repHeatHint" class="text-xs font-medium opacity-75 text-center min-h-[1.25rem]">
@@ -1084,7 +1084,10 @@ body.is-fullscreen .key-en {
     <!-- ==================== 設定視圖 (Options) ==================== -->
     <section id="view-options" class="hidden flex-1 flex-col gap-4 max-w-2xl mx-auto w-full min-h-0 subview-scroll pb-4">
       <div class="surface-card rounded-2xl p-6 flex flex-col gap-5">
-        <h2 data-i18n="optTitle" class="text-xl font-bold border-b border-slate-400/20 pb-3">練習設定 (Options)</h2>
+        <div class="flex items-center justify-between border-b border-slate-400/20 pb-3">
+          <h2 data-i18n="optTitle" class="text-xl font-bold">練習設定 (Options)</h2>
+          <button type="button" id="btn-close-options" aria-label="Close" class="px-2.5 py-1 rounded-lg text-sm font-bold opacity-70 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">✕</button>
+        </div>
 
         <!-- 練習鍵盤與介面語言（彼此獨立設定） -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4 border-b border-slate-400/20">
@@ -1268,7 +1271,7 @@ body.is-fullscreen .key-en {
               <span id="mini-kb-custom-count" class="text-[11px] opacity-65"></span>
             </div>
             <div class="rounded-xl p-3 border border-slate-400/20 overflow-x-auto" style="background:var(--bg-surface-alt);">
-              <div id="mini-keyboard" dir="ltr" class="flex flex-col gap-1 items-center min-w-[460px]"></div>
+              <div id="mini-keyboard" dir="ltr" class="flex flex-col gap-1 items-start mx-auto" style="width: fit-content;"></div>
             </div>
             <div id="mini-kb-picker" class="rounded-xl p-3 border border-slate-400/25 flex flex-col gap-2 text-xs">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1899,7 +1902,7 @@ const UI_LANGUAGES = [
 
 const I18N = {
   'zh-TW': {
-    docTitle: '全方位打字練習 — 注音／英文／日文羅馬字 盲打入門',
+    docTitle: '多語盲打入門 | Typing Studio — 15 國鍵盤盲打與跨語詞彙學習',
     appTitle: '多語盲打入門',
     kbZhuyin: '🇹🇼 注音打字 (大千)',
     kbEnQwerty: '🔤 英文打字 (QWERTY)',
@@ -3809,7 +3812,9 @@ const KEY_ROWS = [
     { code: 'KeyU', zh: 'ㄧ', en: 'U', finger: '右手食指', zone: 'ri' },
     { code: 'KeyI', zh: 'ㄛ', en: 'I', finger: '右手中指', zone: 'rm' },
     { code: 'KeyO', zh: 'ㄟ', en: 'O', finger: '右手無名指', zone: 'rr' },
-    { code: 'KeyP', zh: 'ㄣ', en: 'P', finger: '右手小指', zone: 'rp' }
+    { code: 'KeyP', zh: 'ㄣ', en: 'P', finger: '右手小指', zone: 'rp' },
+    { code: 'BracketLeft',  zh: '[', en: '[', finger: '右手小指', zone: 'rp', optional: true },
+    { code: 'BracketRight', zh: ']', en: ']', finger: '右手小指', zone: 'rp', optional: true }
   ],
   // Row 3: 基準排
   [
@@ -3822,7 +3827,8 @@ const KEY_ROWS = [
     { code: 'KeyJ', zh: 'ㄨ', en: 'J', finger: '右手食指', zone: 'ri', home: true },
     { code: 'KeyK', zh: 'ㄜ', en: 'K', finger: '右手中指', zone: 'rm' },
     { code: 'KeyL', zh: 'ㄠ', en: 'L', finger: '右手無名指', zone: 'rr' },
-    { code: 'Semicolon', zh: 'ㄤ', en: ';', finger: '右手小指', zone: 'rp' }
+    { code: 'Semicolon', zh: 'ㄤ', en: ';', finger: '右手小指', zone: 'rp' },
+    { code: 'Quote', zh: '\'', en: '\'', finger: '右手小指', zone: 'rp', optional: true }
   ],
   // Row 4: 下排
   [
@@ -4109,6 +4115,16 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   return isLatinLayout(layoutId) || layoutId === 'ko_2set' ? k.en : k.zh;
 }
 
+function isKeyActiveInLayout(k, layoutId) {
+  if (!k || !k.optional) return true;
+  const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
+  return !!(pack && pack.keyOverrides && pack.keyOverrides[k.code]);
+}
+
+function getKeyRowsForLayout(layoutId = 'zhuyin') {
+  return KEY_ROWS.map(row => row.filter(k => isKeyActiveInLayout(k, layoutId)));
+}
+
 function buildKeyboardDOM(layoutId = 'zhuyin') {
   const container = document.getElementById('virtual-keyboard');
   if (!container) return;
@@ -4120,8 +4136,10 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
   const isLatin = isLatinLayout(layoutId);
   const isJa = layoutId === 'ja_romaji';
   const isKo = layoutId === 'ko_2set';
+  const activeRows = getKeyRowsForLayout(layoutId);
+  const hasRealQuote = activeRows[2] && activeRows[2].some(k => k.code === 'Quote');
 
-  KEY_ROWS.forEach((row, rIdx) => {
+  activeRows.forEach((row, rIdx) => {
     const rowEl = document.createElement('div');
     rowEl.className = `flex items-center gap-1.5 sm:gap-2 ${rowOffsets[rIdx]}`;
 
@@ -4205,18 +4223,20 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
       rowEl.appendChild(bsEl);
     }
 
-    // 基準排（Row 2）最右側：先補實體鍵盤位置的「'」參考鍵，再接 ENTER 🔊 語音發音鍵（僅在語音模式顯示，避免誤記 Enter 緊貼「;」）
+    // 基準排（Row 2）最右側：若本鍵盤沒有啟用真實「'」字母鍵，才補虛線參考鍵，再接 ENTER 🔊 語音發音鍵
     if (rIdx === 2) {
-      const quoteEl = document.createElement('div');
-      quoteEl.id = 'key-Quote-spacer';
-      quoteEl.setAttribute('aria-hidden', 'true');
-      quoteEl.title = '\' (" / \')';
-      quoteEl.className = 'key-cap key-spacer-ref hidden relative rounded-xl border flex flex-col items-center justify-center select-none pointer-events-none';
-      quoteEl.innerHTML = `
-        <span class="text-xs sm:text-sm font-mono opacity-60 leading-none">"</span>
-        <span class="text-xs sm:text-sm font-mono opacity-80 leading-none mt-0.5">'</span>
-      `;
-      rowEl.appendChild(quoteEl);
+      if (!hasRealQuote) {
+        const quoteEl = document.createElement('div');
+        quoteEl.id = 'key-Quote-spacer';
+        quoteEl.setAttribute('aria-hidden', 'true');
+        quoteEl.title = '\' (" / \')';
+        quoteEl.className = 'key-cap key-spacer-ref hidden relative rounded-xl border flex flex-col items-center justify-center select-none pointer-events-none';
+        quoteEl.innerHTML = `
+          <span class="text-xs sm:text-sm font-mono opacity-60 leading-none">"</span>
+          <span class="text-xs sm:text-sm font-mono opacity-80 leading-none mt-0.5">'</span>
+        `;
+        rowEl.appendChild(quoteEl);
+      }
 
       const enterEl = document.createElement('div');
       enterEl.id = 'key-Enter';
@@ -23761,8 +23781,8 @@ GLOBAL_PACKS.push({
     }
   ],
   i18n: {
-    docTitle: 'Typing Studio — 免费无广告、100% 离线盲打入门工具',
-    appTitle: '全方位打字练习',
+    docTitle: '多语盲打入门 | Typing Studio — 15 国键盘盲打与跨语词汇学习',
+    appTitle: '多语盲打入门',
     navLessons: '课程练习', navWords: '词汇实战', navReports: '学习报告', navOptions: '设置',
     hoverHint: '鼠标上移打开设置',
     speedLabel: '速度', speedUnit: '键/分', accuracyLabel: '准确率', progressLabel: '进度',
@@ -24075,17 +24095,17 @@ GLOBAL_PACKS.push({
   kbShort: '🇩🇪 QWERTZ',
   ttsLang: 'de-DE',
   mode: 'direct',
-  keyOverrides: { KeyY: 'Z', KeyZ: 'Y', Semicolon: 'Ö', Minus: 'ß' },
+  keyOverrides: { KeyY: 'Z', KeyZ: 'Y', Semicolon: 'Ö', Minus: 'ß', BracketLeft: 'Ü', Quote: 'Ä' },
   lessons: [
     { id: 1, title: '第 1 課：基準排指法 (A S D F J K L Ö)', titleEn: 'Lesson 1: Home Row (A S D F J K L Ö)', titleLocal: 'Lektion 1: Grundreihe (A S D F J K L Ö)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
     { id: 2, title: '第 2 課：中段與上排食指 (G H R T Z U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Z U)', titleLocal: 'Lektion 2: Mitte & oben (G H R T Z U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
     { id: 3, title: '第 3 課：上排左右翼 (Q W E I O P)', titleEn: 'Lesson 3: Top Row Outer (Q W E I O P)', titleLocal: 'Lektion 3: Obere Reihe (Q W E I O P)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
     { id: 4, title: '第 4 課：下排左半與中段 (Y X C V B N)', titleEn: 'Lesson 4: Bottom Left (Y X C V B N)', titleLocal: 'Lektion 4: Untere Reihe links (Y X C V B N)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN'] },
     { id: 5, title: '第 5 課：下排右半 (M , . /)', titleEn: 'Lesson 5: Bottom Right (M , . /)', titleLocal: 'Lektion 5: Untere Reihe rechts (M , . /)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
-    { id: 6, title: '第 6 課：德語字母與 ß 複習', titleEn: 'Lesson 6: German Letters & ß Review', titleLocal: 'Lektion 6: Alle Buchstaben + Ö & ß', newKeys: ['Minus'] },
+    { id: 6, title: '第 6 課：德語變音與 ß (Ä Ö Ü ß)', titleEn: 'Lesson 6: German Umlauts & ß (Ä Ö Ü ß)', titleLocal: 'Lektion 6: Umlaute & ß (Ä Ö Ü ß)', newKeys: ['Minus', 'BracketLeft', 'Quote'] },
     { id: 7, title: '第 7 課：數字排左半 (1–5)', titleEn: 'Lesson 7: Numbers Left (1–5)', titleLocal: 'Lektion 7: Zahlen links (1–5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
     { id: 8, title: '第 8 課：數字排右半 (6–0)', titleEn: 'Lesson 8: Numbers Right (6–0)', titleLocal: 'Lektion 8: Zahlen rechts (6–0)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'] },
-    { id: 9, title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', titleLocal: 'Lektion 9: Alle 41 Tasten', newKeys: [] }
+    { id: 9, title: '第 9 課：全鍵位綜合挑戰 (43 鍵)', titleEn: 'Lesson 9: All 43 Keys Challenge', titleLocal: 'Lektion 9: Alle 43 Tasten', newKeys: [] }
   ],
   decks: [
     {
@@ -24368,17 +24388,26 @@ GLOBAL_PACKS.push({
   kbShort: '🇹🇷 TR-Q',
   ttsLang: 'tr-TR',
   mode: 'direct',
-  keyOverrides: { Semicolon: 'Ş', Comma: 'Ö', Period: 'Ç' },
+  keyOverrides: { Semicolon: 'Ş', Comma: 'Ö', Period: 'Ç', BracketLeft: 'Ğ', BracketRight: 'Ü', Quote: 'İ' },
+  charToCode: (ch) => {
+    const raw = String(ch || '');
+    if (raw === 'i' || raw === 'İ') return 'Quote';
+    if (raw === 'ı' || raw === 'I') return 'KeyI';
+    const low = raw.toLowerCase();
+    const special = { 'ğ': 'BracketLeft', 'ü': 'BracketRight', 'ş': 'Semicolon', 'ö': 'Comma', 'ç': 'Period' };
+    if (special[low]) return special[low];
+    return mapLatinCharWithOverrides(raw, { Semicolon: 'Ş', Comma: 'Ö', Period: 'Ç', BracketLeft: 'Ğ', BracketRight: 'Ü', Quote: 'İ' });
+  },
   lessons: [
     { id: 1, title: '第 1 課：基準排指法 (A S D F J K L Ş)', titleEn: 'Lesson 1: Home Row (A S D F J K L Ş)', titleLocal: 'Ders 1: Temel Sıra (A S D F J K L Ş)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
     { id: 2, title: '第 2 課：中段與上排食指 (G H R T Y U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Y U)', titleLocal: 'Ders 2: Orta ve Üst Sıra (G H R T Y U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
     { id: 3, title: '第 3 課：上排左右翼 (Q W E I O P)', titleEn: 'Lesson 3: Top Row Outer (Q W E I O P)', titleLocal: 'Ders 3: Üst Sıra Dış (Q W E I O P)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
     { id: 4, title: '第 4 課：下排左半與中段 (Z X C V B N)', titleEn: 'Lesson 4: Bottom Left (Z X C V B N)', titleLocal: 'Ders 4: Alt Sıra Sol (Z X C V B N)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN'] },
     { id: 5, title: '第 5 課：下排右半 (M Ö Ç .)', titleEn: 'Lesson 5: Bottom Right (M Ö Ç .)', titleLocal: 'Ders 5: Alt Sıra Sağ (M Ö Ç .)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
-    { id: 6, title: '第 6 課：土耳其語字母綜合複習', titleEn: 'Lesson 6: All Turkish Letters Review', titleLocal: 'Ders 6: Tüm Harfler Tekrarı', newKeys: [] },
+    { id: 6, title: '第 6 課：土耳其專屬右翼鍵 (Ğ Ü İ)', titleEn: 'Lesson 6: Turkish Right Keys (Ğ Ü İ)', titleLocal: 'Ders 6: Türkçe Özel Tuşlar (Ğ Ü İ)', newKeys: ['BracketLeft', 'BracketRight', 'Quote'] },
     { id: 7, title: '第 7 課：數字排左半 (1–5)', titleEn: 'Lesson 7: Numbers Left (1–5)', titleLocal: 'Ders 7: Sayılar Sol (1–5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
     { id: 8, title: '第 8 課：數字排右半 (6–0)', titleEn: 'Lesson 8: Numbers Right (6–0)', titleLocal: 'Ders 8: Sayılar Sağ (6–0)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
-    { id: 9, title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', titleLocal: 'Ders 9: Tüm 41 Tuş', newKeys: [] }
+    { id: 9, title: '第 9 課：全鍵位綜合挑戰 (44 鍵)', titleEn: 'Lesson 9: All 44 Keys Challenge', titleLocal: 'Ders 9: Tüm 44 Tuş', newKeys: [] }
   ],
   decks: [
     {
@@ -24449,8 +24478,8 @@ GLOBAL_PACKS.push({
 
 // ==================== 14. 🇷🇺 俄語 (ЙЦУКЕН 西里爾鍵盤) ====================
 const RU_KEY_MAP = {
-  KeyQ: 'Й', KeyW: 'Ц', KeyE: 'У', KeyR: 'К', KeyT: 'Е', KeyY: 'Н', KeyU: 'Г', KeyI: 'Ш', KeyO: 'Щ', KeyP: 'З',
-  KeyA: 'Ф', KeyS: 'Ы', KeyD: 'В', KeyF: 'А', KeyG: 'П', KeyH: 'Р', KeyJ: 'О', KeyK: 'Л', KeyL: 'Д', Semicolon: 'Ж',
+  KeyQ: 'Й', KeyW: 'Ц', KeyE: 'У', KeyR: 'К', KeyT: 'Е', KeyY: 'Н', KeyU: 'Г', KeyI: 'Ш', KeyO: 'Щ', KeyP: 'З', BracketLeft: 'Х', BracketRight: 'Ъ',
+  KeyA: 'Ф', KeyS: 'Ы', KeyD: 'В', KeyF: 'А', KeyG: 'П', KeyH: 'Р', KeyJ: 'О', KeyK: 'Л', KeyL: 'Д', Semicolon: 'Ж', Quote: 'Э',
   KeyZ: 'Я', KeyX: 'Ч', KeyC: 'С', KeyV: 'М', KeyB: 'И', KeyN: 'Т', KeyM: 'Ь', Comma: 'Б', Period: 'Ю'
 };
 
@@ -24473,7 +24502,7 @@ GLOBAL_PACKS.push({
     { id: 3, title: '第 3 課：上排左右翼 (ЙЦУ ШЩЗ)', titleEn: 'Lesson 3: Top Row Outer (ЙЦУ ШЩЗ)', titleLocal: 'Урок 3: Верхний ряд (ЙЦУ ШЩЗ)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
     { id: 4, title: '第 4 課：下排左半與中段 (ЯЧСМИТ)', titleEn: 'Lesson 4: Bottom Left (ЯЧСМИТ)', titleLocal: 'Урок 4: Нижний ряд слева (ЯЧСМИТ)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN'] },
     { id: 5, title: '第 5 課：下排右半 (Ь Б Ю)', titleEn: 'Lesson 5: Bottom Right (Ь Б Ю)', titleLocal: 'Урок 5: Нижний ряд справа (Ь Б Ю)', newKeys: ['KeyM', 'Comma', 'Period'] },
-    { id: 6, title: '第 6 課：俄語字母綜合複習', titleEn: 'Lesson 6: All Russian Letters Review', titleLocal: 'Урок 6: Повторение всех букв', newKeys: [] },
+    { id: 6, title: '第 6 課：俄語右翼字母 (Х Ъ Э)', titleEn: 'Lesson 6: Russian Right Keys (Х Ъ Э)', titleLocal: 'Урок 6: Правый край (Х Ъ Э)', newKeys: ['BracketLeft', 'BracketRight', 'Quote'] },
     { id: 7, title: '第 7 課：數字排左半 (1–5)', titleEn: 'Lesson 7: Numbers Left (1–5)', titleLocal: 'Урок 7: Цифры слева (1–5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
     { id: 8, title: '第 8 課：數字排右半 (6–0)', titleEn: 'Lesson 8: Numbers Right (6–0)', titleLocal: 'Урок 8: Цифры справа (6–0)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
     { id: 9, title: '第 9 課：全鍵位綜合挑戰', titleEn: 'Lesson 9: All Keys Challenge', titleLocal: 'Урок 9: Полный вызов', newKeys: [] }
@@ -24548,8 +24577,8 @@ GLOBAL_PACKS.push({
 
 // ==================== 15. 🇸🇦 阿拉伯語 (Arabic 101 + RTL 介面支援) ====================
 const AR_KEY_MAP = {
-  KeyQ: 'ض', KeyW: 'ص', KeyE: 'ث', KeyR: 'ق', KeyT: 'ف', KeyY: 'غ', KeyU: 'ع', KeyI: 'ه', KeyO: 'خ', KeyP: 'ح',
-  KeyA: 'ش', KeyS: 'س', KeyD: 'ي', KeyF: 'ب', KeyG: 'ل', KeyH: 'ا', KeyJ: 'ت', KeyK: 'ن', KeyL: 'م', Semicolon: 'ك',
+  KeyQ: 'ض', KeyW: 'ص', KeyE: 'ث', KeyR: 'ق', KeyT: 'ف', KeyY: 'غ', KeyU: 'ع', KeyI: 'ه', KeyO: 'خ', KeyP: 'ح', BracketLeft: 'ج', BracketRight: 'د',
+  KeyA: 'ش', KeyS: 'س', KeyD: 'ي', KeyF: 'ب', KeyG: 'ل', KeyH: 'ا', KeyJ: 'ت', KeyK: 'ن', KeyL: 'م', Semicolon: 'ك', Quote: 'ط',
   KeyZ: 'ئ', KeyX: 'ء', KeyC: 'ؤ', KeyV: 'ر', KeyB: 'لا', KeyN: 'ى', KeyM: 'ة', Comma: 'و', Period: 'ز', Slash: 'ظ'
 };
 
@@ -24568,7 +24597,7 @@ GLOBAL_PACKS.push({
   rtl: true,
   keyOverrides: AR_KEY_MAP,
   charToCode: (ch) => {
-    const map = { 'أ': 'KeyH', 'إ': 'KeyH', 'آ': 'KeyH', 'ج': 'Minus', 'د': 'Digit0', 'ط': 'Slash', 'ذ': 'Digit1' };
+    const map = { 'أ': 'KeyH', 'إ': 'KeyH', 'آ': 'KeyH', 'ذ': 'Digit1' };
     if (map[ch]) return map[ch];
     for (const [code, label] of Object.entries(AR_KEY_MAP)) {
       if (label === ch) return code;
@@ -24581,7 +24610,7 @@ GLOBAL_PACKS.push({
     { id: 3, title: '第 3 課：上排左右翼 (ضصث هخح)', titleEn: 'Lesson 3: Top Row Outer (ض ص ث ه خ ح)', titleLocal: 'الدرس 3: أطراف الصف العلوي (ض ص ث ه خ ح)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
     { id: 4, title: '第 4 課：下排左半與中段 (ئءؤرى)', titleEn: 'Lesson 4: Bottom Left (ئ ء ؤ ر ى)', titleLocal: 'الدرس 4: الصف السفلي يسار (ئ ء ؤ ر ى)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyN'] },
     { id: 5, title: '第 5 課：下排右半 (ة و ز ظ)', titleEn: 'Lesson 5: Bottom Right (ة و ز ظ)', titleLocal: 'الدرس 5: الصف السفلي يمين (ة و ز ظ)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
-    { id: 6, title: '第 6 課：阿拉伯字母綜合複習', titleEn: 'Lesson 6: All Arabic Letters Review', titleLocal: 'الدرس 6: مراجعة جميع الحروف', newKeys: [] },
+    { id: 6, title: '第 6 課：阿拉伯右翼字母 (ج د ط)', titleEn: 'Lesson 6: Arabic Right Keys (ج د ط)', titleLocal: 'الدرس 6: الحروف اليمنى (ج د ط)', newKeys: ['BracketLeft', 'BracketRight', 'Quote'] },
     { id: 7, title: '第 7 課：數字排左半 (1–5)', titleEn: 'Lesson 7: Numbers Left (1–5)', titleLocal: 'الدرس 7: الأرقام يسار (1–5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
     { id: 8, title: '第 8 課：數字排右半 (6–0)', titleEn: 'Lesson 8: Numbers Right (6–0)', titleLocal: 'الدرس 8: الأرقام يمين (6–0)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus'] },
     { id: 9, title: '第 9 課：全鍵位綜合挑戰', titleEn: 'Lesson 9: All Keys Challenge', titleLocal: 'الدرس 9: التحدي الشامل', newKeys: [] }
@@ -38688,9 +38717,11 @@ function fitKeyboardToStage() {
   if (!card) return;
   const availW = Math.max(280, card.clientWidth - 40);
   const availH = Math.max(180, card.clientHeight - 62);
-  // 4 排字元鍵（當右側顯示「=＋BACK」或「'＋ENTER」時寬度約 14.2 倍鍵寬，否則約 12.15 倍鍵寬）
+  // 4 排字元鍵（當右側顯示「=＋BACK」或「'＋ENTER」時寬度約 14.2 倍鍵寬；含右翼 12 鍵的鍵盤約 13.4 倍鍵寬；其餘約 12.15 倍鍵寬）
+  const activeRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(getActiveLayout()) : KEY_ROWS;
+  const hasWideRow = activeRows.some(r => r.length >= 12);
   const hasRightAuxKeys = (state.tab === 'words') || isVoiceModeActive();
-  const maxByW = availW / (hasRightAuxKeys ? 14.2 : 12.15);
+  const maxByW = availW / (hasRightAuxKeys ? 14.2 : hasWideRow ? 13.4 : 12.15);
   const maxByH = availH / 5.65;
   const keyH = Math.max(30, Math.min(230, Math.floor(Math.min(maxByH, maxByW * 0.96))));
   const keyW = Math.max(30, Math.min(240, Math.floor(Math.min(maxByW, keyH * 1.08))));
@@ -38987,16 +39018,17 @@ function updateKeyboardVisuals() {
   }
   const palette = getActiveKeyboardPalette();
 
+  const layoutKeys = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(layout).flat() : KEY_ROWS.flat();
   const unlockedSet = new Set(
     (state.tab === 'words' || state.options.unlockAll)
-      ? KEY_ROWS.flat().map(k => k.code)
+      ? layoutKeys.map(k => k.code)
       : getUnlockedKeysForLesson(state.currentLesson, layout)
   );
   unlockedSet.add('Space');
 
   const targetCode = state.flatTargets[state.cursor]?.code;
 
-  KEY_ROWS.flat().forEach(k => {
+  layoutKeys.forEach(k => {
     const el = document.getElementById(`key-${k.code}`);
     if (!el) return;
 
@@ -39235,9 +39267,9 @@ function updateUI() {
       ko_2set: 'Left = Consonants · Right = Vowels',
       ja_romaji: 'Final ん = nn · Small っ = double next consonant',
       vi_telex: 'Telex: aa=â aw=ă ee=ê oo=ô ow=ơ uw=ư dd=đ · Tones: s/f/r/x/j',
-      de_qwertz: 'Y↔Z swapped · ;=Ö · -=ß',
+      de_qwertz: 'Y↔Z swapped · [=Ü · ;=Ö · \'=Ä · -=ß',
       fr_azerty: 'A↔Q · Z↔W · ;=M',
-      tr_q: ';=Ş · ,=Ö · .=Ç',
+      tr_q: '[=Ğ · ]=Ü · ;=Ş · \'=İ · ,=Ö · .=Ç',
       zh_pinyin: getActiveZhPinyinScript() === 'trad' ? 'Use v for ü (e.g. lvse = 綠色)' : 'Use v for ü (e.g. lvse = 绿色)'
     };
     const isCrossLang = getLayoutNativeLang(layout) !== (state.options.uiLang || 'zh-TW');
@@ -39262,7 +39294,7 @@ function renderMasteryHeatmap() {
   const kbStats = getLayoutStats(layout);
   const stats = kbStats.keyStats || {};
   const weaks = kbStats.weakKeys || {};
-  const offsets = ['pl-0', 'pl-5', 'pl-7', 'pl-10', 'justify-center'];
+  const offsets = ['pl-0', 'pl-5', 'pl-7', 'pl-10', 'w-full justify-center'];
 
   let masteredCount = 0;
   kbEl.innerHTML = '';
@@ -39290,7 +39322,9 @@ function renderMasteryHeatmap() {
     }
   };
 
-  KEY_ROWS.forEach((row, rIdx) => {
+  const activeHeatRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(layout) : KEY_ROWS;
+  const totalActiveKeys = activeHeatRows.flat().length;
+  activeHeatRows.forEach((row, rIdx) => {
     const rEl = document.createElement('div');
     rEl.className = `flex items-center gap-1.5 ${offsets[rIdx]}`;
 
@@ -39345,7 +39379,9 @@ function renderMasteryHeatmap() {
   });
 
   if (masteredEl) {
-    masteredEl.textContent = t('repHeatMastered').replace('{n}', String(masteredCount));
+    masteredEl.textContent = t('repHeatMastered')
+      .replace('{n}', String(masteredCount))
+      .replace('/ 41', `/ ${totalActiveKeys}`);
   }
   if (detailEl) {
     detailEl.textContent = t('repHeatHint');
@@ -39430,8 +39466,9 @@ function exportReportCardPNG() {
 
   const stats = kbStats.keyStats || {};
   const weaks = kbStats.weakKeys || {};
+  const activeCardRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(layout) : KEY_ROWS;
   let masteredCount = 0;
-  KEY_ROWS.flat().forEach(k => {
+  activeCardRows.flat().forEach(k => {
     const ks = stats[k.code] || {};
     const hits = Number(ks.hits) || 0;
     const errs = Math.max(Number(ks.errs) || 0, Number(weaks[k.code]) || 0);
@@ -39520,15 +39557,16 @@ function exportReportCardPNG() {
     lx += ctx.measureText(lg.txt).width + 44;
   });
 
-  // Draw 41 Keys
-  const keyW = 68;
+  // Draw Active Keys (41 / 43 / 44)
+  const maxRowLen = Math.max(11, ...activeCardRows.map(r => r.length));
+  const keyW = maxRowLen > 11 ? 61 : 68;
   const keyH = 52;
-  const kGap = 8;
-  const rowIndent = [0, 26, 44, 68, 0];
-  KEY_ROWS.forEach((row, rIdx) => {
+  const kGap = maxRowLen > 11 ? 7 : 8;
+  const rowIndent = [0, 22, 38, 60, 0];
+  activeCardRows.forEach((row, rIdx) => {
     const isSpaceRow = row.length === 1 && row[0].wide;
     const rowWidth = isSpaceRow ? 340 : (row.length * (keyW + kGap) - kGap);
-    const baseStartX = hmX + (hmW - (11 * (keyW + kGap) - kGap)) / 2;
+    const baseStartX = hmX + (hmW - (maxRowLen * (keyW + kGap) - kGap + 22)) / 2;
     const startX = isSpaceRow ? (hmX + (hmW - rowWidth) / 2) : (baseStartX + rowIndent[rIdx]);
     const y = hmY + 50 + rIdx * (keyH + 10);
 
@@ -40609,6 +40647,7 @@ function switchTab(tabName) {
   const vOptions = document.getElementById('view-options');
 
   const isPractice = tabName === 'lessons' || tabName === 'words';
+  if (isPractice) state.lastPracticeTab = tabName;
   vPractice.classList.toggle('hidden', !isPractice);
   vReports.classList.toggle('hidden', tabName !== 'reports');
   vReports.classList.toggle('flex', tabName === 'reports');
@@ -40717,7 +40756,8 @@ function syncFingerPrefsUI() {
       : t('optFingerMiniAllStd');
   }
 
-  KEY_ROWS.flat().forEach(k => {
+  const activeMiniKeys = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(getActiveLayout()).flat() : KEY_ROWS.flat();
+  activeMiniKeys.forEach(k => {
     const btn = document.getElementById(`mini-key-${k.code}`);
     if (!btn) return;
     const eff = getEffectiveKeyInfo(k.code, state.options.fingerOverrides);
@@ -40828,12 +40868,13 @@ function buildFingerPrefsUI() {
   renderQuickGroup('finger-prefs-common', FINGER_QUICK_GROUPS.common);
   renderQuickGroup('finger-prefs-large', FINGER_QUICK_GROUPS.largeHand);
 
-  // 建立 41 鍵互動迷你鍵盤
+  // 建立互動迷你鍵盤（依目前鍵盤動態呈現 41 / 43 / 44 鍵，含右翼自訂指法）
   const miniKb = document.getElementById('mini-keyboard');
   if (miniKb) {
-    const offsets = ['pl-0', 'pl-4', 'pl-6', 'pl-9', 'justify-center'];
+    const offsets = ['pl-0', 'pl-4', 'pl-6', 'pl-9', 'w-full justify-center'];
     miniKb.innerHTML = '';
-    KEY_ROWS.forEach((row, rIdx) => {
+    const activeMiniRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(activeLayout) : KEY_ROWS;
+    activeMiniRows.forEach((row, rIdx) => {
       const rEl = document.createElement('div');
       rEl.className = `flex items-center gap-1 ${offsets[rIdx]}`;
       row.forEach(k => {
@@ -41002,11 +41043,11 @@ function renderVisibleLangsPicker() {
 
   grid.innerHTML = UI_LANGUAGES.map(u => {
     const isChecked = !set || set.has(u.id);
-    const isLocked = (u.id === activeUi || u.id === activeKbLang);
+    const isOnlyOne = isChecked && visibleCount <= 1;
     const cls = isChecked
       ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer'
       : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border border-slate-400/35 opacity-55 hover:opacity-90 transition cursor-pointer';
-    return `<button type="button" lang="${u.id}" dir="ltr" data-vis-lang="${u.id}" class="${cls}" ${isLocked ? 'title="Currently active"' : ''}><span>${u.flag}</span><span>${u.label}</span>${isChecked ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
+    return `<button type="button" lang="${u.id}" dir="ltr" data-vis-lang="${u.id}" class="${cls}" ${isOnlyOne ? 'title="At least 1 language must remain"' : ''}><span>${u.flag}</span><span>${u.label}</span>${isChecked ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
   }).join('');
 
   grid.querySelectorAll('button[data-vis-lang]').forEach(btn => {
@@ -41014,14 +41055,24 @@ function renderVisibleLangsPicker() {
       const id = btn.dataset.visLang;
       const curSet = getVisibleLangSet() || new Set(UI_LANGUAGES.map(u => u.id));
       if (curSet.has(id)) {
-        if (id === activeUi || id === activeKbLang) return; // 不允許隱藏目前使用中的語言
+        if (curSet.size <= 1) return; // 至少保留 1 個語言
         curSet.delete(id);
+        const remaining = [...curSet];
+        const fallbackLang = remaining.includes(activeUi) ? activeUi : remaining[0];
+        if (id === activeUi) {
+          state.options.uiLang = remaining[0];
+        }
+        if (id === activeKbLang) {
+          state.options.keyboardLayout = getDefaultLayoutForUiLang(fallbackLang);
+          if (typeof buildKeyboardDOM === 'function') buildKeyboardDOM(state.options.keyboardLayout);
+        }
       } else {
         curSet.add(id);
       }
       state.options.visibleLangs = curSet.size >= UI_LANGUAGES.length ? [] : [...curSet];
       persistData();
       applyUiLanguage();
+      if (typeof buildFingerPrefsUI === 'function') buildFingerPrefsUI();
       e.target.blur();
     });
   });
@@ -41808,9 +41859,32 @@ function init() {
   // 分頁導覽
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
-      switchTab(btn.dataset.tab);
+      const targetTab = btn.dataset.tab;
+      if ((targetTab === 'options' || targetTab === 'reports') && state.tab === targetTab) {
+        switchTab(state.lastPracticeTab || 'lessons');
+      } else {
+        switchTab(targetTab);
+      }
       e.target.blur();
     });
+  });
+
+  document.getElementById('btn-close-options')?.addEventListener('click', (e) => {
+    switchTab(state.lastPracticeTab || 'lessons');
+    e.target.blur();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && (state.tab === 'options' || state.tab === 'reports')) {
+      const anyModalOpen = ['account-modal', 'guide-modal', 'import-modal', 'teacher-modal', 'share-card-modal', 'onboarding-modal', 'word-band-popover', 'lang-popover']
+        .some(id => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains('hidden');
+        });
+      if (!anyModalOpen) {
+        switchTab(state.lastPracticeTab || 'lessons');
+      }
+    }
   });
 
   // 課程切換

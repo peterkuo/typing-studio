@@ -17,17 +17,17 @@ GLOBAL_PACKS.push({
   kbShort: '🇩🇪 QWERTZ',
   ttsLang: 'de-DE',
   mode: 'direct',
-  keyOverrides: { KeyY: 'Z', KeyZ: 'Y', Semicolon: 'Ö', Minus: 'ß' },
+  keyOverrides: { KeyY: 'Z', KeyZ: 'Y', Semicolon: 'Ö', Minus: 'ß', BracketLeft: 'Ü', Quote: 'Ä' },
   lessons: [
     { id: 1, title: '第 1 課：基準排指法 (A S D F J K L Ö)', titleEn: 'Lesson 1: Home Row (A S D F J K L Ö)', titleLocal: 'Lektion 1: Grundreihe (A S D F J K L Ö)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
     { id: 2, title: '第 2 課：中段與上排食指 (G H R T Z U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Z U)', titleLocal: 'Lektion 2: Mitte & oben (G H R T Z U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
     { id: 3, title: '第 3 課：上排左右翼 (Q W E I O P)', titleEn: 'Lesson 3: Top Row Outer (Q W E I O P)', titleLocal: 'Lektion 3: Obere Reihe (Q W E I O P)', newKeys: ['KeyQ', 'KeyW', 'KeyE', 'KeyI', 'KeyO', 'KeyP'] },
     { id: 4, title: '第 4 課：下排左半與中段 (Y X C V B N)', titleEn: 'Lesson 4: Bottom Left (Y X C V B N)', titleLocal: 'Lektion 4: Untere Reihe links (Y X C V B N)', newKeys: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN'] },
     { id: 5, title: '第 5 課：下排右半 (M , . /)', titleEn: 'Lesson 5: Bottom Right (M , . /)', titleLocal: 'Lektion 5: Untere Reihe rechts (M , . /)', newKeys: ['KeyM', 'Comma', 'Period', 'Slash'] },
-    { id: 6, title: '第 6 課：德語字母與 ß 複習', titleEn: 'Lesson 6: German Letters & ß Review', titleLocal: 'Lektion 6: Alle Buchstaben + Ö & ß', newKeys: ['Minus'] },
+    { id: 6, title: '第 6 課：德語變音與 ß (Ä Ö Ü ß)', titleEn: 'Lesson 6: German Umlauts & ß (Ä Ö Ü ß)', titleLocal: 'Lektion 6: Umlaute & ß (Ä Ö Ü ß)', newKeys: ['Minus', 'BracketLeft', 'Quote'] },
     { id: 7, title: '第 7 課：數字排左半 (1–5)', titleEn: 'Lesson 7: Numbers Left (1–5)', titleLocal: 'Lektion 7: Zahlen links (1–5)', newKeys: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] },
     { id: 8, title: '第 8 課：數字排右半 (6–0)', titleEn: 'Lesson 8: Numbers Right (6–0)', titleLocal: 'Lektion 8: Zahlen rechts (6–0)', newKeys: ['Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'] },
-    { id: 9, title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', titleLocal: 'Lektion 9: Alle 41 Tasten', newKeys: [] }
+    { id: 9, title: '第 9 課：全鍵位綜合挑戰 (43 鍵)', titleEn: 'Lesson 9: All 43 Keys Challenge', titleLocal: 'Lektion 9: Alle 43 Tasten', newKeys: [] }
   ],
   decks: [
     {

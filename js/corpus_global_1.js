@@ -281,8 +281,8 @@ GLOBAL_PACKS.push({
     }
   ],
   i18n: {
-    docTitle: 'Typing Studio — 免费无广告、100% 离线盲打入门工具',
-    appTitle: '全方位打字练习',
+    docTitle: '多语盲打入门 | Typing Studio — 15 国键盘盲打与跨语词汇学习',
+    appTitle: '多语盲打入门',
     navLessons: '课程练习', navWords: '词汇实战', navReports: '学习报告', navOptions: '设置',
     hoverHint: '鼠标上移打开设置',
     speedLabel: '速度', speedUnit: '键/分', accuracyLabel: '准确率', progressLabel: '进度',

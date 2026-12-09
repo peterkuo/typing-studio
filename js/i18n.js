@@ -15,7 +15,7 @@ const UI_LANGUAGES = [
 
 const I18N = {
   'zh-TW': {
-    docTitle: '全方位打字練習 — 注音／英文／日文羅馬字 盲打入門',
+    docTitle: '多語盲打入門 | Typing Studio — 15 國鍵盤盲打與跨語詞彙學習',
     appTitle: '多語盲打入門',
     kbZhuyin: '🇹🇼 注音打字 (大千)',
     kbEnQwerty: '🔤 英文打字 (QWERTY)',

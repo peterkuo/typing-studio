@@ -1394,8 +1394,9 @@ function fitKeyboardToStage() {
   if (!card) return;
   const availW = Math.max(280, card.clientWidth - 40);
   const availH = Math.max(180, card.clientHeight - 62);
-  // 4 排字元鍵（最多 11 鍵＋錯位約 12.15 倍鍵寬）＋空白鍵＋下方浮動手形空間（約 5.65 倍鍵高）
-  const maxByW = availW / 12.15;
+  // 4 排字元鍵（當右側顯示「=＋BACK」或「'＋ENTER」時寬度約 14.2 倍鍵寬，否則約 12.15 倍鍵寬）
+  const hasRightAuxKeys = (state.tab === 'words') || isVoiceModeActive();
+  const maxByW = availW / (hasRightAuxKeys ? 14.2 : 12.15);
   const maxByH = availH / 5.65;
   const keyH = Math.max(30, Math.min(230, Math.floor(Math.min(maxByH, maxByW * 0.96))));
   const keyW = Math.max(30, Math.min(240, Math.floor(Math.min(maxByW, keyH * 1.08))));
@@ -2539,17 +2540,22 @@ function isVoiceModeActive() {
 function syncVoiceReplayKeysUI() {
   const show = isVoiceModeActive();
   const showBs = (state.tab === 'words');
+  const quoteSpacerEl = document.getElementById('key-Quote-spacer');
   const enterEl = document.getElementById('key-Enter');
+  const eqSpacerEl = document.getElementById('key-Equal-spacer');
   const bsEl = document.getElementById('key-Backspace');
   const spaceIcon = document.getElementById('key-space-voice-icon');
   const prevEnterHidden = enterEl ? enterEl.classList.contains('hidden') : true;
   const prevBsHidden = bsEl ? bsEl.classList.contains('hidden') : true;
+  if (quoteSpacerEl) quoteSpacerEl.classList.toggle('hidden', !show);
   if (enterEl) enterEl.classList.toggle('hidden', !show);
+  if (eqSpacerEl) eqSpacerEl.classList.toggle('hidden', !showBs);
   if (bsEl) bsEl.classList.toggle('hidden', !showBs);
   if (spaceIcon) spaceIcon.classList.toggle('hidden', !show);
-  // 僅當右側功能鍵顯隱狀態切換時重算浮動雙手，確保十指精準對齊基準鍵
+  // 僅當右側功能鍵顯隱狀態切換時重算浮動雙手與全螢幕鍵帽尺寸，確保十指精準對齊基準鍵
   if ((enterEl && prevEnterHidden !== !show) || (bsEl && prevBsHidden !== !showBs)) {
     requestAnimationFrame(() => {
+      if (typeof fitKeyboardToStage === 'function') fitKeyboardToStage();
       if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
       if (typeof updateKeyboardVisuals === 'function') updateKeyboardVisuals();
     });

@@ -413,6 +413,16 @@ body.is-fullscreen .key-cap.key-enter-voice {
   height: var(--fs-key-h, 80px);
 }
 
+/* 實體鍵位參考鍵（如「-」與 Backspace 中間的「=」鍵，低存在感不搶焦點，避免誤記鍵距） */
+.key-cap.key-spacer-ref {
+  opacity: 0.38;
+  border-style: dashed;
+  background-color: transparent;
+  border-color: rgba(148, 163, 184, 0.45);
+  color: var(--text-main);
+  box-shadow: none;
+}
+
 /* 回到上一個詞：數字排右側 Backspace ⌫ 鍵（詞彙實戰顯示） */
 .key-cap.key-backspace-nav {
   width: clamp(54px, 6.6vw, 84px);

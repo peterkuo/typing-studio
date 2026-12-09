@@ -336,7 +336,7 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
   container.dataset.builtLayout = layoutId;
   container.innerHTML = '';
 
-  const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', 'pl-14 sm:pl-16', 'justify-center'];
+  const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', 'pl-14 sm:pl-16', 'justify-start'];
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
   const isLatin = isLatinLayout(layoutId);
   const isJa = layoutId === 'ja_romaji';
@@ -401,8 +401,19 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
       rowEl.appendChild(keyEl);
     });
 
-    // 數字排（Row 0）最右側附加 ⌫ Backspace 鍵（回到上一個詞，滑鼠亦可點擊）
+    // 數字排（Row 0）最右側：先補實體鍵盤位置的「=」參考鍵，再接 ⌫ Backspace 鍵（避免誤記 Backspace 緊貼「-」）
     if (rIdx === 0) {
+      const eqEl = document.createElement('div');
+      eqEl.id = 'key-Equal-spacer';
+      eqEl.setAttribute('aria-hidden', 'true');
+      eqEl.title = '= (+ / =)';
+      eqEl.className = 'key-cap key-spacer-ref hidden relative rounded-xl border flex flex-col items-center justify-center select-none pointer-events-none';
+      eqEl.innerHTML = `
+        <span class="text-xs sm:text-sm font-mono opacity-60 leading-none">+</span>
+        <span class="text-xs sm:text-sm font-mono opacity-80 leading-none mt-0.5">=</span>
+      `;
+      rowEl.appendChild(eqEl);
+
       const bsEl = document.createElement('div');
       bsEl.id = 'key-Backspace';
       bsEl.dataset.code = 'Backspace';
@@ -415,8 +426,19 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
       rowEl.appendChild(bsEl);
     }
 
-    // 基準排（Row 2）最右側附加 ENTER 🔊 語音發音鍵（僅在語音模式顯示，不影響 41 鍵座標）
+    // 基準排（Row 2）最右側：先補實體鍵盤位置的「'」參考鍵，再接 ENTER 🔊 語音發音鍵（僅在語音模式顯示，避免誤記 Enter 緊貼「;」）
     if (rIdx === 2) {
+      const quoteEl = document.createElement('div');
+      quoteEl.id = 'key-Quote-spacer';
+      quoteEl.setAttribute('aria-hidden', 'true');
+      quoteEl.title = '\' (" / \')';
+      quoteEl.className = 'key-cap key-spacer-ref hidden relative rounded-xl border flex flex-col items-center justify-center select-none pointer-events-none';
+      quoteEl.innerHTML = `
+        <span class="text-xs sm:text-sm font-mono opacity-60 leading-none">"</span>
+        <span class="text-xs sm:text-sm font-mono opacity-80 leading-none mt-0.5">'</span>
+      `;
+      rowEl.appendChild(quoteEl);
+
       const enterEl = document.createElement('div');
       enterEl.id = 'key-Enter';
       enterEl.dataset.code = 'Enter';
@@ -431,6 +453,9 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
 
     container.appendChild(rowEl);
   });
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(alignSpacebarToPhysicalSpan);
+  }
 }
 
 function getKeyCenterInWrapper(code) {
@@ -461,11 +486,29 @@ function makeFingerCapsulePath(tx, ty, bx, by, rTip, rBase) {
          `L ${(bx - nx * rBase).toFixed(1)} ${(by - ny * rBase).toFixed(1)} Z`;
 }
 
+function alignSpacebarToPhysicalSpan() {
+  const spaceEl = document.getElementById('key-Space');
+  const xEl = document.getElementById('key-KeyX');
+  const commaEl = document.getElementById('key-Comma');
+  if (!spaceEl || !xEl || !commaEl || !spaceEl.parentElement) return;
+  const rowR = spaceEl.parentElement.getBoundingClientRect();
+  const xR = xEl.getBoundingClientRect();
+  const cR = commaEl.getBoundingClientRect();
+  if (!rowR.width || !xR.width || !cR.width) return;
+  const startX = xR.left + xR.width / 2;
+  const endX = cR.left + cR.width / 2;
+  const spanW = Math.max(120, Math.round(endX - startX));
+  const leftOff = Math.max(0, Math.round(startX - rowR.left));
+  spaceEl.style.marginLeft = `${leftOff}px`;
+  spaceEl.style.width = `${spanW}px`;
+}
+
 /**
  * 依實體基準鍵 (A S D F / J K L ; / Space) DOM 座標動態繪製浮動半透明雙手，
  * 確保平常 10 根手指頭精準停駐在正確休息鍵位上，不因視窗縮放而偏移。
  */
 function buildFloatingHandsSVG() {
+  alignSpacebarToPhysicalSpan();
   const svg = document.getElementById('floating-hands-svg');
   if (!svg) return;
 
@@ -486,16 +529,23 @@ function buildFloatingHandsSVG() {
   const knuckleY = kA.y + kA.h * 1.24;
   const palmBotY = kSp.y + kSp.h * 0.68;
 
+  // 左右大拇指永遠自然朝內伸向空白鍵（保證絕不往手掌方向反折）
+  const lThumbBx = kF.x - kA.w * 0.30;
+  const lThumbTx = Math.max(lThumbBx + kA.w * 0.48, kSp.x - kSp.w * 0.17);
+  const rThumbBx = kJ.x + kA.w * 0.30;
+  const rThumbTx = Math.min(rThumbBx - kA.w * 0.48, kSp.x + kSp.w * 0.17);
+  const thumbBy = knuckleY + Math.round(kA.h * 0.56);
+
   const leftFingers = [
     { id: 'lp', tx: kA.x, ty: kA.y, bx: kA.x + 12, by: knuckleY + 8 },
     { id: 'lr', tx: kS.x, ty: kS.y, bx: kS.x + 7,  by: knuckleY },
     { id: 'lm', tx: kD.x, ty: kD.y, bx: kD.x - 1,  by: knuckleY - 2 },
     { id: 'li', tx: kF.x, ty: kF.y, bx: kF.x - 12, by: knuckleY + 5 },
-    { id: 'lthumb', tx: kSp.x - kSp.w * 0.20, ty: kSp.y + 1, bx: kF.x - 18, by: knuckleY + 34, rT: fingerR * 1.04, rB: baseR * 1.08 }
+    { id: 'lthumb', tx: lThumbTx, ty: kSp.y + 1, bx: lThumbBx, by: thumbBy, rT: fingerR * 1.04, rB: baseR * 1.08 }
   ];
 
   const rightFingers = [
-    { id: 'rthumb', tx: kSp.x + kSp.w * 0.20, ty: kSp.y + 1, bx: kJ.x + 18, by: knuckleY + 34, rT: fingerR * 1.04, rB: baseR * 1.08 },
+    { id: 'rthumb', tx: rThumbTx, ty: kSp.y + 1, bx: rThumbBx, by: thumbBy, rT: fingerR * 1.04, rB: baseR * 1.08 },
     { id: 'ri', tx: kJ.x, ty: kJ.y, bx: kJ.x + 12, by: knuckleY + 5 },
     { id: 'rm', tx: kK.x, ty: kK.y, bx: kK.x + 1,  by: knuckleY - 2 },
     { id: 'rr', tx: kL.x, ty: kL.y, bx: kL.x - 7,  by: knuckleY },

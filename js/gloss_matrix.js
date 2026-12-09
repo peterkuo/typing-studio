@@ -9934,7 +9934,8 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
     return init + fin;
   };
 
-  // 建立單字注音快取（僅供 zh_pinyin 轉換）
+  // 建立「詞級」與「單字級」注音快取（僅供 zh_pinyin 轉換；優先詞級讀音以避免多音字誤判）
+  const zhWordZy = new Map();
   const zhCharZy = new Map();
   if (typeof ZH_DECKS_RAW !== 'undefined') {
     for (const raw of Object.values(ZH_DECKS_RAW)) {
@@ -9946,6 +9947,7 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
         const cArr = Array.from(w);
         const sArr = z.split('|');
         if (cArr.length !== sArr.length) continue;
+        if (!zhWordZy.has(w)) zhWordZy.set(w, sArr);
         for (let i = 0; i < cArr.length; i++) {
           if (!zhCharZy.has(cArr[i])) zhCharZy.set(cArr[i], sArr[i]);
         }
@@ -9953,6 +9955,16 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
     }
   }
   const zhWordToPinyin = (word) => {
+    const exactSyls = zhWordZy.get(word);
+    if (exactSyls) {
+      let py = '';
+      for (const zy of exactSyls) {
+        const s = zhuyinSylToPinyin(zy);
+        if (!s) { py = ''; break; }
+        py += s;
+      }
+      if (/^[a-z]+$/.test(py)) return py;
+    }
     let py = '';
     for (const ch of Array.from(word)) {
       const zy = zhCharZy.get(ch);
@@ -10139,13 +10151,8 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
           if (!/^[\u4e00-\u9fff]{1,4}$/.test(w)) continue;
           const tradW = zhToTraditional(w);
           if (seen.has(tradW)) continue;
-          let py = zhWordToPinyin(tradW) || zhWordToPinyin(w);
-          if (!py) {
-            const tw = (cols[twCol] || '').split(/[\/,;（(]/)[0].trim();
-            if (tw && Array.from(tw).length === Array.from(tradW).length) {
-              py = zhWordToPinyin(tw);
-            }
-          }
+          // 嚴格僅用該詞本身的精準讀音（絕不借用同長度的不同同義詞讀音）
+          const py = zhWordToPinyin(tradW);
           if (!py) continue;
           seen.add(tradW);
           list.push([tradW, py, zipfFreq(list.length), en]);
@@ -10175,6 +10182,27 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
           if (pack.layoutId === 'ar_101' && !/[\u0600-\u06ff]/.test(w)) continue;
           seen.add(w.toLowerCase());
           list.push([w, zipfFreq(list.length), en]);
+        }
+      }
+
+      // 若 zh_pinyin 嚴格過濾後尚不足 TARGET_COUNT，從 TBCL／日常詞庫補足具精準詞級注音與英文釋義的真實詞彙
+      if (pack.layoutId === 'zh_pinyin' && list.length < TARGET_COUNT && typeof ZH_DECKS_RAW !== 'undefined') {
+        const srcKeys = ['tbcl_3000', 'daily_5000'];
+        for (const sk of srcKeys) {
+          if (list.length >= TARGET_COUNT) break;
+          const raw = ZH_DECKS_RAW[sk];
+          if (!raw) continue;
+          for (const l of String(raw).trim().split(/\r?\n/)) {
+            if (list.length >= TARGET_COUNT) break;
+            const p = l.split(',');
+            const tw = (p[0] || '').trim();
+            const en = (p[3] || '').trim();
+            if (!tw || !/^[\u4e00-\u9fff]{2,4}$/.test(tw) || seen.has(tw)) continue;
+            const py = zhWordToPinyin(tw);
+            if (!py) continue;
+            seen.add(tw);
+            list.push([tw, py, zipfFreq(list.length), en]);
+          }
         }
       }
 

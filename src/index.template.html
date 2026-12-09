@@ -128,15 +128,12 @@
             <option value="uniform" data-i18n="freqUniform">完全均等亂數</option>
             <option value="rare" data-i18n="freqRare">進階中低頻加強</option>
           </select>
-          <div id="word-band-picker" class="inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 border border-slate-400/30">
-            <span data-i18n="wordBandsLabel" class="opacity-70 px-0.5 text-xs">分段:</span>
-            <button type="button" data-band="1" title="1–500" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">1</button>
-            <button type="button" data-band="2" title="501–1,000" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">2</button>
-            <button type="button" data-band="3" title="1,001–1,500" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">3</button>
-            <button type="button" data-band="4" title="1,501–2,000" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">4</button>
-            <button type="button" data-band="5" title="2,001–2,500" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">5</button>
-            <button type="button" data-band="6" title="2,501–3,000+" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">6</button>
-            <button type="button" id="btn-word-bands-all" data-i18n="wordBandsAll" class="px-1.5 py-0 rounded text-xs font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">全部</button>
+          <div id="word-band-picker" class="inline-flex items-center">
+            <button type="button" id="btn-word-band-picker" class="px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:bg-slate-400/15 text-xs sm:text-sm font-bold flex items-center gap-1 transition cursor-pointer">
+              <span data-i18n="wordBandsLabel" class="opacity-75">分段：</span>
+              <span id="word-band-summary" class="text-sky-600 dark:text-sky-400">全部</span>
+              <span class="text-[10px] opacity-65">▾</span>
+            </button>
           </div>
           <span data-i18n="glossLabel" class="font-bold opacity-75">釋義：</span>
           <select id="words-gloss-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
@@ -233,6 +230,38 @@
           <span data-i18n="optKbLabel">練習鍵盤（Target Keyboard）</span>
         </div>
         <div id="pop-keyboard-pills" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 詞彙實戰分段彈出浮層（自訂每段詞數＋按實際詞庫精準切分＋單選／複選／往下一段） -->
+  <div id="word-band-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" style="top: 6.25rem;">
+    <div id="word-band-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 sm:p-5 shadow-2xl border border-sky-500/30 max-w-xl w-full flex flex-col gap-3" style="max-height: 78vh; overflow-y: auto;">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-1.5 text-sm font-black text-sky-600 dark:text-sky-400">
+          <span>📚</span>
+          <span data-i18n="wordBandPopTitle">詞庫分段練習</span>
+          <span id="word-band-pop-meta" class="text-xs font-semibold opacity-70 ml-1"></span>
+        </div>
+        <button type="button" id="btn-word-band-close" class="px-2 py-0.5 rounded-lg text-xs font-bold opacity-70 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">✕</button>
+      </div>
+      <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-400/20">
+        <span data-i18n="wordBandSizeLabel" class="text-xs font-bold opacity-75">每段詞數：</span>
+        <div id="word-band-size-pills" class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-size="100" class="word-band-size-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-400/30 hover:bg-slate-400/15 transition cursor-pointer">100</button>
+          <button type="button" data-size="200" class="word-band-size-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-400/30 hover:bg-slate-400/15 transition cursor-pointer">200</button>
+          <button type="button" data-size="500" class="word-band-size-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white border border-sky-600 transition cursor-pointer">500</button>
+          <button type="button" data-size="1000" class="word-band-size-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-400/30 hover:bg-slate-400/15 transition cursor-pointer">1000</button>
+        </div>
+      </div>
+      <div id="word-band-grid" class="grid gap-1.5 pt-1" style="grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); max-height: 44vh; overflow-y: auto;"></div>
+      <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-400/20">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" id="btn-word-bands-all" data-i18n="wordBandsAll" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-400/30 hover:bg-slate-400/15 transition cursor-pointer">全部</button>
+          <button type="button" id="btn-word-band-next" data-i18n="wordBandNext" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 transition cursor-pointer">▶ 往下一段</button>
+          <button type="button" id="btn-word-band-extend" data-i18n="wordBandExtend" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 border border-emerald-500/30 transition cursor-pointer">＋ 累積下一段</button>
+        </div>
+        <span id="word-band-hint" data-i18n="wordBandHint" class="text-[11px] opacity-65">可單選或複選多段</span>
       </div>
     </div>
   </div>

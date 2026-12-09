@@ -333,6 +333,7 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
 function buildKeyboardDOM(layoutId = 'zhuyin') {
   const container = document.getElementById('virtual-keyboard');
   if (!container) return;
+  container.dataset.builtLayout = layoutId;
   container.innerHTML = '';
 
   const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', 'pl-14 sm:pl-16', 'justify-center'];

@@ -10002,20 +10002,13 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
     return out;
   };
 
-  // 1. 🇯🇵 日文羅馬字 (ja_romaji) -> 3,000 詞
+  // 1. 🇯🇵 日文羅馬字 (ja_romaji) -> 3,000 詞（真實高頻優先排序）
   if (typeof JA_RAW_DECKS !== 'undefined' && typeof JA_DECKS_META !== 'undefined' && typeof kanaToRomaji === 'function') {
     const jaCol = GLOSS_TARGET_LANGS.indexOf('ja') + 1;
     const seen = new Set();
     const list = [];
-    for (const arr of Object.values(JA_RAW_DECKS)) {
-      for (const r of arr) {
-        const w = String(r[0] || '').trim();
-        if (!w || seen.has(w)) continue;
-        seen.add(w);
-        list.push([w, r[1], zipfFreq(list.length), r[3] || '']);
-      }
-    }
     const kanjiMap = (typeof JA_KANJI_READINGS !== 'undefined') ? JA_KANJI_READINGS : {};
+    // 優先依真實高頻詞表（GLOSS_MATRIX_RAW）順序收錄
     for (let i = 0; i < rows.length && list.length < TARGET_COUNT; i++) {
       const cols = rows[i].split('\t');
       const en = (cols[0] || '').trim();
@@ -10033,29 +10026,31 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
       seen.add(raw);
       list.push([raw, kana, zipfFreq(list.length), en]);
     }
+    // 不足 3,000 詞時再從內建核心／五十音詞庫補足
+    for (const arr of Object.values(JA_RAW_DECKS)) {
+      for (const r of arr) {
+        if (list.length >= TARGET_COUNT) break;
+        const w = String(r[0] || '').trim();
+        if (!w || seen.has(w)) continue;
+        seen.add(w);
+        list.push([w, r[1], zipfFreq(list.length), r[3] || '']);
+      }
+    }
     JA_RAW_DECKS.ja_daily_3000 = list;
     if (!JA_DECKS_META.some(m => m.id === 'ja_daily_3000')) {
       JA_DECKS_META.unshift({
         id: 'ja_daily_3000',
-        label: `🇯🇵 日常核心 ${list.length.toLocaleString()} 詞（6 段分級）`
+        label: `🇯🇵 日常高頻 ${list.length.toLocaleString()} 詞`
       });
     }
     if (typeof selectJaDeck === 'function') selectJaDeck('ja_daily_3000', currentJaRomajiStyle || 'hepburn');
   }
 
-  // 2. 🇰🇷 韓文 2-Set (ko_2set) -> 3,000 詞
+  // 2. 🇰🇷 韓文 2-Set (ko_2set) -> 3,000 詞（真實高頻優先排序）
   if (typeof KO_RAW_DECKS !== 'undefined' && typeof KO_DECKS_META !== 'undefined' && typeof hangulWordToSpec === 'function') {
     const koCol = GLOSS_TARGET_LANGS.indexOf('ko') + 1;
     const seen = new Set();
     const list = [];
-    for (const arr of Object.values(KO_RAW_DECKS)) {
-      for (const r of arr) {
-        const w = String(r[0] || '').trim();
-        if (!w || seen.has(w)) continue;
-        seen.add(w);
-        list.push([w, zipfFreq(list.length), r[2] || '']);
-      }
-    }
     for (let i = 0; i < rows.length && list.length < TARGET_COUNT; i++) {
       const cols = rows[i].split('\t');
       const en = (cols[0] || '').trim();
@@ -10065,29 +10060,30 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
       seen.add(w);
       list.push([w, zipfFreq(list.length), en]);
     }
+    for (const arr of Object.values(KO_RAW_DECKS)) {
+      for (const r of arr) {
+        if (list.length >= TARGET_COUNT) break;
+        const w = String(r[0] || '').trim();
+        if (!w || seen.has(w)) continue;
+        seen.add(w);
+        list.push([w, zipfFreq(list.length), r[2] || '']);
+      }
+    }
     KO_RAW_DECKS.ko_daily_3000 = list;
     if (!KO_DECKS_META.some(m => m.id === 'ko_daily_3000')) {
       KO_DECKS_META.unshift({
         id: 'ko_daily_3000',
-        label: `🇰🇷 일상 핵심 ${list.length.toLocaleString()} (6 段分級)`
+        label: `🇰🇷 일상 고빈도 ${list.length.toLocaleString()}`
       });
     }
     if (typeof selectKoDeck === 'function') selectKoDeck('ko_daily_3000');
   }
 
-  // 3. 🇪🇸 西班牙文 (es_qwerty) -> 3,000 詞
+  // 3. 🇪🇸 西班牙文 (es_qwerty) -> 3,000 詞（真實高頻優先排序）
   if (typeof ES_RAW_DECKS !== 'undefined' && typeof ES_DECKS_META !== 'undefined') {
     const esCol = GLOSS_TARGET_LANGS.indexOf('es') + 1;
     const seen = new Set();
     const list = [];
-    for (const arr of Object.values(ES_RAW_DECKS)) {
-      for (const r of arr) {
-        const w = String(r[0] || '').trim();
-        if (!w || seen.has(w.toLowerCase())) continue;
-        seen.add(w.toLowerCase());
-        list.push([w, zipfFreq(list.length), r[2] || '']);
-      }
-    }
     for (let i = 0; i < rows.length && list.length < TARGET_COUNT; i++) {
       const cols = rows[i].split('\t');
       const en = (cols[0] || '').trim();
@@ -10096,19 +10092,27 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
       seen.add(w.toLowerCase());
       list.push([w, zipfFreq(list.length), en]);
     }
+    for (const arr of Object.values(ES_RAW_DECKS)) {
+      for (const r of arr) {
+        if (list.length >= TARGET_COUNT) break;
+        const w = String(r[0] || '').trim();
+        if (!w || seen.has(w.toLowerCase())) continue;
+        seen.add(w.toLowerCase());
+        list.push([w, zipfFreq(list.length), r[2] || '']);
+      }
+    }
     ES_RAW_DECKS.es_daily_3000 = list;
     if (!ES_DECKS_META.some(m => m.id === 'es_daily_3000')) {
       ES_DECKS_META.unshift({
         id: 'es_daily_3000',
-        label: `🇪🇸 Vocabulario ${list.length.toLocaleString()} (6 段分級)`
+        label: `🇪🇸 Vocabulario ${list.length.toLocaleString()}`
       });
     }
     if (typeof selectEsDeck === 'function') selectEsDeck('es_daily_3000');
   }
 
-  // 4. 全部 10 個 GLOBAL_PACKS -> 每國皆達 3,000 詞
+  // 4. 全部 10 個 GLOBAL_PACKS -> 每國皆達 3,000 詞（真實高頻優先排序）
   if (typeof GLOBAL_PACKS !== 'undefined' && Array.isArray(GLOBAL_PACKS)) {
-    const twCol = GLOSS_TARGET_LANGS.indexOf('zh-TW') + 1;
     for (const pack of GLOBAL_PACKS) {
       const langIdx = GLOSS_TARGET_LANGS.indexOf(pack.uiLang);
       if (langIdx < 0) continue;
@@ -10116,21 +10120,12 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
       const seen = new Set();
       const list = [];
 
-      // 先保留原本精選基礎詞於最前段（Rank 1..200）
-      for (const d of (pack.decks || [])) {
-        for (const row of (d.words || [])) {
-          let w = String(row[0] || '').trim();
-          if (pack.layoutId === 'zh_pinyin' && w) {
-            // zh_pinyin 內部統一以「純繁體」作為高資訊量母本，顯示時依設定無損轉簡體或原樣呈現繁體
-            w = zhToTraditional(w);
-            row[0] = w;
-          }
-          if (!w || seen.has(w.toLowerCase())) continue;
-          seen.add(w.toLowerCase());
-          if (pack.mode === 'phonetic') {
-            list.push([w, row[1], zipfFreq(list.length), row[3] || '']);
-          } else {
-            list.push([w, zipfFreq(list.length), row[2] || '']);
+      // 先確保 zh_pinyin 原本手選詞庫本身也統一為純繁體母本
+      if (pack.layoutId === 'zh_pinyin') {
+        for (const d of (pack.decks || [])) {
+          for (const row of (d.words || [])) {
+            const w = String(row[0] || '').trim();
+            if (w) row[0] = zhToTraditional(w);
           }
         }
       }
@@ -10185,6 +10180,21 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
         }
       }
 
+      // 不足 3,000 詞時再從原本手選核心詞庫補足
+      for (const d of (pack.decks || [])) {
+        for (const row of (d.words || [])) {
+          if (list.length >= TARGET_COUNT) break;
+          const w = String(row[0] || '').trim();
+          if (!w || seen.has(w.toLowerCase())) continue;
+          seen.add(w.toLowerCase());
+          if (pack.mode === 'phonetic') {
+            list.push([w, row[1], zipfFreq(list.length), row[3] || '']);
+          } else {
+            list.push([w, zipfFreq(list.length), row[2] || '']);
+          }
+        }
+      }
+
       // 若 zh_pinyin 嚴格過濾後尚不足 TARGET_COUNT，從 TBCL／日常詞庫補足具精準詞級注音與英文釋義的真實詞彙
       if (pack.layoutId === 'zh_pinyin' && list.length < TARGET_COUNT && typeof ZH_DECKS_RAW !== 'undefined') {
         const srcKeys = ['tbcl_3000', 'daily_5000'];
@@ -10210,7 +10220,7 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
       if (!pack.decks.some(d => d.id === dailyId)) {
         pack.decks.unshift({
           id: dailyId,
-          label: `${pack.flag} ${pack.nativeName} ${list.length.toLocaleString()} (6×500)`,
+          label: `${pack.flag} ${pack.nativeName} ${list.length.toLocaleString()}`,
           words: list
         });
       }

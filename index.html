@@ -750,15 +750,12 @@ body.is-fullscreen .key-en {
             <option value="uniform" data-i18n="freqUniform">完全均等亂數</option>
             <option value="rare" data-i18n="freqRare">進階中低頻加強</option>
           </select>
-          <div id="word-band-picker" class="inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 border border-slate-400/30">
-            <span data-i18n="wordBandsLabel" class="opacity-70 px-0.5 text-xs">分段:</span>
-            <button type="button" data-band="1" title="1–500" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">1</button>
-            <button type="button" data-band="2" title="501–1,000" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">2</button>
-            <button type="button" data-band="3" title="1,001–1,500" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">3</button>
-            <button type="button" data-band="4" title="1,501–2,000" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">4</button>
-            <button type="button" data-band="5" title="2,001–2,500" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">5</button>
-            <button type="button" data-band="6" title="2,501–3,000+" class="word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer">6</button>
-            <button type="button" id="btn-word-bands-all" data-i18n="wordBandsAll" class="px-1.5 py-0 rounded text-xs font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">全部</button>
+          <div id="word-band-picker" class="inline-flex items-center">
+            <button type="button" id="btn-word-band-picker" class="px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:bg-slate-400/15 text-xs sm:text-sm font-bold flex items-center gap-1 transition cursor-pointer">
+              <span data-i18n="wordBandsLabel" class="opacity-75">分段：</span>
+              <span id="word-band-summary" class="text-sky-600 dark:text-sky-400">全部</span>
+              <span class="text-[10px] opacity-65">▾</span>
+            </button>
           </div>
           <span data-i18n="glossLabel" class="font-bold opacity-75">釋義：</span>
           <select id="words-gloss-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
@@ -855,6 +852,38 @@ body.is-fullscreen .key-en {
           <span data-i18n="optKbLabel">練習鍵盤（Target Keyboard）</span>
         </div>
         <div id="pop-keyboard-pills" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 詞彙實戰分段彈出浮層（自訂每段詞數＋按實際詞庫精準切分＋單選／複選／往下一段） -->
+  <div id="word-band-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" style="top: 6.25rem;">
+    <div id="word-band-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 sm:p-5 shadow-2xl border border-sky-500/30 max-w-xl w-full flex flex-col gap-3" style="max-height: 78vh; overflow-y: auto;">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-1.5 text-sm font-black text-sky-600 dark:text-sky-400">
+          <span>📚</span>
+          <span data-i18n="wordBandPopTitle">詞庫分段練習</span>
+          <span id="word-band-pop-meta" class="text-xs font-semibold opacity-70 ml-1"></span>
+        </div>
+        <button type="button" id="btn-word-band-close" class="px-2 py-0.5 rounded-lg text-xs font-bold opacity-70 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">✕</button>
+      </div>
+      <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-400/20">
+        <span data-i18n="wordBandSizeLabel" class="text-xs font-bold opacity-75">每段詞數：</span>
+        <div id="word-band-size-pills" class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-size="100" class="word-band-size-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-400/30 hover:bg-slate-400/15 transition cursor-pointer">100</button>
+          <button type="button" data-size="200" class="word-band-size-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-400/30 hover:bg-slate-400/15 transition cursor-pointer">200</button>
+          <button type="button" data-size="500" class="word-band-size-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white border border-sky-600 transition cursor-pointer">500</button>
+          <button type="button" data-size="1000" class="word-band-size-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-400/30 hover:bg-slate-400/15 transition cursor-pointer">1000</button>
+        </div>
+      </div>
+      <div id="word-band-grid" class="grid gap-1.5 pt-1" style="grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); max-height: 44vh; overflow-y: auto;"></div>
+      <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-400/20">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" id="btn-word-bands-all" data-i18n="wordBandsAll" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-400/30 hover:bg-slate-400/15 transition cursor-pointer">全部</button>
+          <button type="button" id="btn-word-band-next" data-i18n="wordBandNext" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 transition cursor-pointer">▶ 往下一段</button>
+          <button type="button" id="btn-word-band-extend" data-i18n="wordBandExtend" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 border border-emerald-500/30 transition cursor-pointer">＋ 累積下一段</button>
+        </div>
+        <span id="word-band-hint" data-i18n="wordBandHint" class="text-[11px] opacity-65">可單選或複選多段</span>
       </div>
     </div>
   </div>
@@ -2016,8 +2045,14 @@ const I18N = {
     freqUniform: '完全均等亂數',
     freqRare: '進階中低頻加強',
     rangeAll: '完整詞庫',
-    wordBandsLabel: '分段:',
+    wordBandsLabel: '分段：',
     wordBandsAll: '全部',
+    wordBandPopTitle: '詞庫分段練習',
+    wordBandSizeLabel: '每段詞數：',
+    wordBandUnit: '段',
+    wordBandNext: '▶ 往下一段',
+    wordBandExtend: '＋ 累積下一段',
+    wordBandHint: '可單選或複選多段',
     range500: '前 500 核心基礎詞',
     range1500: '前 1,500 常用詞',
     rangeTail: '第 1,001 名後進階詞',
@@ -2445,6 +2480,12 @@ const I18N = {
     rangeAll: 'Full Deck',
     wordBandsLabel: 'Bands:',
     wordBandsAll: 'All',
+    wordBandPopTitle: 'Word Deck Bands',
+    wordBandSizeLabel: 'Words per band:',
+    wordBandUnit: 'bands',
+    wordBandNext: '▶ Next Band',
+    wordBandExtend: '+ Add Next Band',
+    wordBandHint: 'Click to pick one or combine multiple bands',
     range500: 'Top 500 Core Words',
     range1500: 'Top 1,500 Common',
     rangeTail: 'Rank 1,001+ Advanced',
@@ -4061,6 +4102,7 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
 function buildKeyboardDOM(layoutId = 'zhuyin') {
   const container = document.getElementById('virtual-keyboard');
   if (!container) return;
+  container.dataset.builtLayout = layoutId;
   container.innerHTML = '';
 
   const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', 'pl-14 sm:pl-16', 'justify-center'];
@@ -35515,20 +35557,13 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
     return out;
   };
 
-  // 1. 🇯🇵 日文羅馬字 (ja_romaji) -> 3,000 詞
+  // 1. 🇯🇵 日文羅馬字 (ja_romaji) -> 3,000 詞（真實高頻優先排序）
   if (typeof JA_RAW_DECKS !== 'undefined' && typeof JA_DECKS_META !== 'undefined' && typeof kanaToRomaji === 'function') {
     const jaCol = GLOSS_TARGET_LANGS.indexOf('ja') + 1;
     const seen = new Set();
     const list = [];
-    for (const arr of Object.values(JA_RAW_DECKS)) {
-      for (const r of arr) {
-        const w = String(r[0] || '').trim();
-        if (!w || seen.has(w)) continue;
-        seen.add(w);
-        list.push([w, r[1], zipfFreq(list.length), r[3] || '']);
-      }
-    }
     const kanjiMap = (typeof JA_KANJI_READINGS !== 'undefined') ? JA_KANJI_READINGS : {};
+    // 優先依真實高頻詞表（GLOSS_MATRIX_RAW）順序收錄
     for (let i = 0; i < rows.length && list.length < TARGET_COUNT; i++) {
       const cols = rows[i].split('\t');
       const en = (cols[0] || '').trim();
@@ -35546,29 +35581,31 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
       seen.add(raw);
       list.push([raw, kana, zipfFreq(list.length), en]);
     }
+    // 不足 3,000 詞時再從內建核心／五十音詞庫補足
+    for (const arr of Object.values(JA_RAW_DECKS)) {
+      for (const r of arr) {
+        if (list.length >= TARGET_COUNT) break;
+        const w = String(r[0] || '').trim();
+        if (!w || seen.has(w)) continue;
+        seen.add(w);
+        list.push([w, r[1], zipfFreq(list.length), r[3] || '']);
+      }
+    }
     JA_RAW_DECKS.ja_daily_3000 = list;
     if (!JA_DECKS_META.some(m => m.id === 'ja_daily_3000')) {
       JA_DECKS_META.unshift({
         id: 'ja_daily_3000',
-        label: `🇯🇵 日常核心 ${list.length.toLocaleString()} 詞（6 段分級）`
+        label: `🇯🇵 日常高頻 ${list.length.toLocaleString()} 詞`
       });
     }
     if (typeof selectJaDeck === 'function') selectJaDeck('ja_daily_3000', currentJaRomajiStyle || 'hepburn');
   }
 
-  // 2. 🇰🇷 韓文 2-Set (ko_2set) -> 3,000 詞
+  // 2. 🇰🇷 韓文 2-Set (ko_2set) -> 3,000 詞（真實高頻優先排序）
   if (typeof KO_RAW_DECKS !== 'undefined' && typeof KO_DECKS_META !== 'undefined' && typeof hangulWordToSpec === 'function') {
     const koCol = GLOSS_TARGET_LANGS.indexOf('ko') + 1;
     const seen = new Set();
     const list = [];
-    for (const arr of Object.values(KO_RAW_DECKS)) {
-      for (const r of arr) {
-        const w = String(r[0] || '').trim();
-        if (!w || seen.has(w)) continue;
-        seen.add(w);
-        list.push([w, zipfFreq(list.length), r[2] || '']);
-      }
-    }
     for (let i = 0; i < rows.length && list.length < TARGET_COUNT; i++) {
       const cols = rows[i].split('\t');
       const en = (cols[0] || '').trim();
@@ -35578,29 +35615,30 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
       seen.add(w);
       list.push([w, zipfFreq(list.length), en]);
     }
+    for (const arr of Object.values(KO_RAW_DECKS)) {
+      for (const r of arr) {
+        if (list.length >= TARGET_COUNT) break;
+        const w = String(r[0] || '').trim();
+        if (!w || seen.has(w)) continue;
+        seen.add(w);
+        list.push([w, zipfFreq(list.length), r[2] || '']);
+      }
+    }
     KO_RAW_DECKS.ko_daily_3000 = list;
     if (!KO_DECKS_META.some(m => m.id === 'ko_daily_3000')) {
       KO_DECKS_META.unshift({
         id: 'ko_daily_3000',
-        label: `🇰🇷 일상 핵심 ${list.length.toLocaleString()} (6 段分級)`
+        label: `🇰🇷 일상 고빈도 ${list.length.toLocaleString()}`
       });
     }
     if (typeof selectKoDeck === 'function') selectKoDeck('ko_daily_3000');
   }
 
-  // 3. 🇪🇸 西班牙文 (es_qwerty) -> 3,000 詞
+  // 3. 🇪🇸 西班牙文 (es_qwerty) -> 3,000 詞（真實高頻優先排序）
   if (typeof ES_RAW_DECKS !== 'undefined' && typeof ES_DECKS_META !== 'undefined') {
     const esCol = GLOSS_TARGET_LANGS.indexOf('es') + 1;
     const seen = new Set();
     const list = [];
-    for (const arr of Object.values(ES_RAW_DECKS)) {
-      for (const r of arr) {
-        const w = String(r[0] || '').trim();
-        if (!w || seen.has(w.toLowerCase())) continue;
-        seen.add(w.toLowerCase());
-        list.push([w, zipfFreq(list.length), r[2] || '']);
-      }
-    }
     for (let i = 0; i < rows.length && list.length < TARGET_COUNT; i++) {
       const cols = rows[i].split('\t');
       const en = (cols[0] || '').trim();
@@ -35609,19 +35647,27 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
       seen.add(w.toLowerCase());
       list.push([w, zipfFreq(list.length), en]);
     }
+    for (const arr of Object.values(ES_RAW_DECKS)) {
+      for (const r of arr) {
+        if (list.length >= TARGET_COUNT) break;
+        const w = String(r[0] || '').trim();
+        if (!w || seen.has(w.toLowerCase())) continue;
+        seen.add(w.toLowerCase());
+        list.push([w, zipfFreq(list.length), r[2] || '']);
+      }
+    }
     ES_RAW_DECKS.es_daily_3000 = list;
     if (!ES_DECKS_META.some(m => m.id === 'es_daily_3000')) {
       ES_DECKS_META.unshift({
         id: 'es_daily_3000',
-        label: `🇪🇸 Vocabulario ${list.length.toLocaleString()} (6 段分級)`
+        label: `🇪🇸 Vocabulario ${list.length.toLocaleString()}`
       });
     }
     if (typeof selectEsDeck === 'function') selectEsDeck('es_daily_3000');
   }
 
-  // 4. 全部 10 個 GLOBAL_PACKS -> 每國皆達 3,000 詞
+  // 4. 全部 10 個 GLOBAL_PACKS -> 每國皆達 3,000 詞（真實高頻優先排序）
   if (typeof GLOBAL_PACKS !== 'undefined' && Array.isArray(GLOBAL_PACKS)) {
-    const twCol = GLOSS_TARGET_LANGS.indexOf('zh-TW') + 1;
     for (const pack of GLOBAL_PACKS) {
       const langIdx = GLOSS_TARGET_LANGS.indexOf(pack.uiLang);
       if (langIdx < 0) continue;
@@ -35629,21 +35675,12 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
       const seen = new Set();
       const list = [];
 
-      // 先保留原本精選基礎詞於最前段（Rank 1..200）
-      for (const d of (pack.decks || [])) {
-        for (const row of (d.words || [])) {
-          let w = String(row[0] || '').trim();
-          if (pack.layoutId === 'zh_pinyin' && w) {
-            // zh_pinyin 內部統一以「純繁體」作為高資訊量母本，顯示時依設定無損轉簡體或原樣呈現繁體
-            w = zhToTraditional(w);
-            row[0] = w;
-          }
-          if (!w || seen.has(w.toLowerCase())) continue;
-          seen.add(w.toLowerCase());
-          if (pack.mode === 'phonetic') {
-            list.push([w, row[1], zipfFreq(list.length), row[3] || '']);
-          } else {
-            list.push([w, zipfFreq(list.length), row[2] || '']);
+      // 先確保 zh_pinyin 原本手選詞庫本身也統一為純繁體母本
+      if (pack.layoutId === 'zh_pinyin') {
+        for (const d of (pack.decks || [])) {
+          for (const row of (d.words || [])) {
+            const w = String(row[0] || '').trim();
+            if (w) row[0] = zhToTraditional(w);
           }
         }
       }
@@ -35698,6 +35735,21 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
         }
       }
 
+      // 不足 3,000 詞時再從原本手選核心詞庫補足
+      for (const d of (pack.decks || [])) {
+        for (const row of (d.words || [])) {
+          if (list.length >= TARGET_COUNT) break;
+          const w = String(row[0] || '').trim();
+          if (!w || seen.has(w.toLowerCase())) continue;
+          seen.add(w.toLowerCase());
+          if (pack.mode === 'phonetic') {
+            list.push([w, row[1], zipfFreq(list.length), row[3] || '']);
+          } else {
+            list.push([w, zipfFreq(list.length), row[2] || '']);
+          }
+        }
+      }
+
       // 若 zh_pinyin 嚴格過濾後尚不足 TARGET_COUNT，從 TBCL／日常詞庫補足具精準詞級注音與英文釋義的真實詞彙
       if (pack.layoutId === 'zh_pinyin' && list.length < TARGET_COUNT && typeof ZH_DECKS_RAW !== 'undefined') {
         const srcKeys = ['tbcl_3000', 'daily_5000'];
@@ -35723,7 +35775,7 @@ function resolveCrossGloss(enConcept, targetLang, directFallback = '') {
       if (!pack.decks.some(d => d.id === dailyId)) {
         pack.decks.unshift({
           id: dailyId,
-          label: `${pack.flag} ${pack.nativeName} ${list.length.toLocaleString()} (6×500)`,
+          label: `${pack.flag} ${pack.nativeName} ${list.length.toLocaleString()}`,
           words: list
         });
       }
@@ -37496,6 +37548,7 @@ const defaultSavedData = {
     esDeckId: 'es_daily_3000',
     globalDeckByLayout: {},
     zhPinyinScript: 'auto', // 'auto' | 'trad' | 'simp'（僅用於 zh_pinyin 拼音鍵盤切換繁體字／简体字）
+    wordBandSize: 500, // 100 | 200 | 500 | 1000（詞彙實戰每段詞數）
     showHands: true,
     strictMode: true,
     unlockAll: false,
@@ -37828,9 +37881,9 @@ const state = {
   weakDrillMode: false,
   weakDrillKeys: [],
 
-  // 詞彙實戰（預設依詞頻機率抽選）
+  // 詞彙實戰（預設依詞頻機率抽選；wordBands === null 代表全部）
   wordFreqMode: 'zipf',
-  wordBands: [1, 2, 3, 4, 5, 6],
+  wordBands: null,
   recentWords: [],
   prevWordLines: [],
   prevWordLinesLayout: null,
@@ -38099,10 +38152,10 @@ function generateLessonDrill() {
   updateUI();
 }
 
-function getFilteredWordPool() {
+function getActiveWordSourcePool() {
   const layout = getActiveLayout();
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
-  const sourcePool = gPack
+  return gPack
     ? (globalWordPools[layout] || [])
     : layout === 'en_qwerty'
       ? activeEnWordPool
@@ -38113,18 +38166,32 @@ function getFilteredWordPool() {
           : layout === 'es_qwerty'
             ? activeEsWordPool
             : activeWordPool;
-  if (sourcePool.length <= 500) return sourcePool;
-  const activeBands = Array.isArray(state.wordBands) && state.wordBands.length > 0
-    ? [...state.wordBands].sort((a, b) => a - b)
-    : [1, 2, 3, 4, 5, 6];
-  if (activeBands.length === 6) return sourcePool;
-  const pool = [];
-  for (const b of activeBands) {
-    const start = (b - 1) * 500;
-    const end = (b === 6) ? sourcePool.length : Math.min(sourcePool.length, b * 500);
-    if (start < sourcePool.length) {
-      for (let i = start; i < end; i++) pool.push(sourcePool[i]);
+}
+
+function getWordBandMeta() {
+  const sourcePool = getActiveWordSourcePool();
+  const totalLen = sourcePool.length;
+  const rawSize = Number(state.options && state.options.wordBandSize);
+  const bandSize = [100, 200, 500, 1000].includes(rawSize) ? rawSize : 500;
+  const totalBands = Math.max(1, Math.ceil(totalLen / bandSize));
+  let selected = null; // null = 全部
+  if (Array.isArray(state.wordBands) && state.wordBands.length > 0) {
+    const valid = [...new Set(state.wordBands.map(Number).filter(b => Number.isInteger(b) && b >= 1 && b <= totalBands))].sort((a, b) => a - b);
+    if (valid.length > 0 && valid.length < totalBands) {
+      selected = valid;
     }
+  }
+  return { sourcePool, totalLen, bandSize, totalBands, selected };
+}
+
+function getFilteredWordPool() {
+  const { sourcePool, totalLen, bandSize, selected } = getWordBandMeta();
+  if (totalLen <= 100 || !selected) return sourcePool;
+  const pool = [];
+  for (const b of selected) {
+    const start = (b - 1) * bandSize;
+    const end = Math.min(totalLen, b * bandSize);
+    for (let i = start; i < end; i++) pool.push(sourcePool[i]);
   }
   return pool.length > 0 ? pool : sourcePool;
 }
@@ -38853,6 +38920,10 @@ function getActiveKeyboardPalette() {
 
 function updateKeyboardVisuals() {
   const layout = getActiveLayout();
+  const kbContainer = document.getElementById('virtual-keyboard');
+  if (kbContainer && kbContainer.dataset && kbContainer.dataset.builtLayout !== layout) {
+    buildKeyboardDOM(layout);
+  }
   const palette = getActiveKeyboardPalette();
 
   const unlockedSet = new Set(
@@ -39085,13 +39156,11 @@ function updateUI() {
   if (optEnLbl) optEnLbl.classList.toggle('hidden', !hasSubLegend);
   const bandPickerEl = document.getElementById('word-band-picker');
   if (bandPickerEl) {
-    const totalLen = (gPack ? (globalWordPools[layout] || []).length
-      : layout === 'en_qwerty' ? activeEnWordPool.length
-      : layout === 'ja_romaji' ? activeJaWordPool.length
-      : layout === 'ko_2set' ? activeKoWordPool.length
-      : layout === 'es_qwerty' ? activeEsWordPool.length
-      : activeWordPool.length);
-    bandPickerEl.classList.toggle('hidden', totalLen <= 500);
+    const { totalLen } = getWordBandMeta();
+    bandPickerEl.classList.toggle('hidden', totalLen <= 100);
+    if (totalLen <= 100) {
+      document.getElementById('word-band-popover')?.classList.add('hidden');
+    }
     if (typeof syncWordBandButtonsUI === 'function') syncWordBandButtonsUI();
   }
 
@@ -41459,6 +41528,21 @@ function importProfileFile(file) {
 
 // ==================== 8. 初始化與事件綁定 ====================
 function init() {
+  // 優先解析網址參數（?lang=...&kb=...），確保後續建置鍵盤 DOM 與指法介面一次就對準目標鍵盤
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qLang = params.get('lang');
+    const qKb = params.get('kb');
+    if (qLang && typeof I18N !== 'undefined' && I18N[qLang]) {
+      state.options.uiLang = qLang;
+    }
+    if (qKb && typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[qKb]) {
+      state.options.keyboardLayout = qKb;
+    }
+  } catch {
+    // 忽略不合法 URL 參數
+  }
+
   initWordCorpus(state.options.zhDeckId || 'tbcl_3000');
   initEnWordCorpus(state.options.enDeckId || 'tw_junior');
   if (typeof selectJaDeck === 'function') {
@@ -41701,54 +41785,186 @@ function init() {
     generateWordsDrill();
   });
 
-  // 6 段 × 500 詞複選課程分段（1~6 可單選、複選如 1+2、或一鍵全部 1~6）
+  // 動態詞庫分段彈出浮層（自選每段 100 / 200 / 500 / 1000 詞，依實際詞庫精準切分，零空格）
+  const wordBandPopover = document.getElementById('word-band-popover');
+  const wordBandPopoverCard = document.getElementById('word-band-popover-card');
+  const wordBandPickerBtn = document.getElementById('btn-word-band-picker');
+
+  const closeWordBandPopover = () => {
+    wordBandPopover?.classList.add('hidden');
+  };
+
+  const applyWordBandChange = () => {
+    state.recentWords = [];
+    state.currentDrill = 1;
+    syncWordBandButtonsUI();
+    generateWordsDrill();
+  };
+
   const syncWordBandButtonsUI = () => {
-    const active = new Set(Array.isArray(state.wordBands) && state.wordBands.length ? state.wordBands : [1, 2, 3, 4, 5, 6]);
-    document.querySelectorAll('.word-band-btn').forEach(btn => {
-      const b = Number(btn.dataset.band);
-      const on = active.has(b);
+    const { totalLen, bandSize, totalBands, selected } = getWordBandMeta();
+    const summaryEl = document.getElementById('word-band-summary');
+    if (summaryEl) {
+      if (!selected) {
+        summaryEl.textContent = `${t('wordBandsAll')} (${totalLen.toLocaleString()})`;
+      } else if (selected.length === 1) {
+        const b = selected[0];
+        const s = (b - 1) * bandSize + 1;
+        const e = Math.min(totalLen, b * bandSize);
+        summaryEl.textContent = `#${b} (${s}–${e})`;
+      } else {
+        const isContig = selected.every((v, i) => i === 0 || v === selected[i - 1] + 1);
+        const filteredCnt = getFilteredWordPool().length;
+        if (isContig) {
+          summaryEl.textContent = `#${selected[0]}–${selected[selected.length - 1]} (${filteredCnt.toLocaleString()})`;
+        } else {
+          const head = selected.slice(0, 3).join(',');
+          summaryEl.textContent = `#${head}${selected.length > 3 ? '…' : ''} (${filteredCnt.toLocaleString()})`;
+        }
+      }
+    }
+
+    const metaEl = document.getElementById('word-band-pop-meta');
+    if (metaEl) {
+      metaEl.textContent = `· ${totalLen.toLocaleString()} ${t('poolCountUnit')} / ${totalBands} ${t('wordBandUnit')}`;
+    }
+
+    // 更新「每段詞數」膠囊樣式
+    document.querySelectorAll('.word-band-size-btn').forEach(btn => {
+      const sz = Number(btn.dataset.size);
+      const on = sz === bandSize;
       btn.className = on
-        ? 'word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer'
-        : 'word-band-btn px-1.5 py-0 rounded text-xs font-bold opacity-55 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer';
+        ? 'word-band-size-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white border border-sky-600 transition cursor-pointer'
+        : 'word-band-size-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-400/30 hover:bg-slate-400/15 transition cursor-pointer';
     });
+
+    // 動態重繪實際段數方格（僅在浮層開啟或初始化時也保持最新）
+    const gridEl = document.getElementById('word-band-grid');
+    if (gridEl) {
+      const activeSet = selected ? new Set(selected) : null;
+      let html = '';
+      for (let b = 1; b <= totalBands; b++) {
+        const s = (b - 1) * bandSize + 1;
+        const e = Math.min(totalLen, b * bandSize);
+        const on = !activeSet || activeSet.has(b);
+        const cls = on
+          ? 'word-band-cell px-2 py-1.5 rounded-lg text-center border border-sky-500/60 bg-sky-600 text-white transition cursor-pointer flex flex-col items-center leading-tight'
+          : 'word-band-cell px-2 py-1.5 rounded-lg text-center border border-slate-400/25 opacity-65 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer flex flex-col items-center leading-tight';
+        html += `<button type="button" data-band="${b}" class="${cls}"><span class="text-xs font-black">#${b}</span><span class="text-[10px] opacity-85 tabular-nums">${s}–${e}</span></button>`;
+      }
+      gridEl.innerHTML = html;
+    }
+
     const allBtn = document.getElementById('btn-word-bands-all');
     if (allBtn) {
-      const isAll = active.size === 6;
+      const isAll = !selected;
       allBtn.className = isAll
-        ? 'px-1.5 py-0 rounded text-xs font-bold text-sky-600 dark:text-sky-400 opacity-100 transition cursor-pointer'
-        : 'px-1.5 py-0 rounded text-xs font-bold opacity-70 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer';
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white border border-sky-600 transition cursor-pointer'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-400/30 hover:bg-slate-400/15 transition cursor-pointer';
     }
   };
   window.syncWordBandButtonsUI = syncWordBandButtonsUI;
 
-  document.querySelectorAll('.word-band-btn').forEach(btn => {
+  wordBandPickerBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    document.getElementById('lang-popover')?.classList.add('hidden');
+    if (wordBandPopover) {
+      const willOpen = wordBandPopover.classList.contains('hidden');
+      wordBandPopover.classList.toggle('hidden', !willOpen);
+      if (willOpen) syncWordBandButtonsUI();
+    }
+    e.currentTarget.blur();
+  });
+
+  document.getElementById('btn-word-band-close')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeWordBandPopover();
+    e.target.blur();
+  });
+
+  // 防止浮層內部的點擊（即使重繪 grid 置換掉 button DOM）冒泡觸發外部關閉
+  wordBandPopoverCard?.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!wordBandPopover || wordBandPopover.classList.contains('hidden')) return;
+    if (wordBandPopoverCard && wordBandPopoverCard.contains(e.target)) return;
+    if (wordBandPickerBtn && wordBandPickerBtn.contains(e.target)) return;
+    closeWordBandPopover();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && wordBandPopover && !wordBandPopover.classList.contains('hidden')) {
+      closeWordBandPopover();
+    }
+  });
+
+  document.querySelectorAll('.word-band-size-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
-      const b = Number(btn.dataset.band);
-      const cur = Array.isArray(state.wordBands) ? [...state.wordBands] : [1, 2, 3, 4, 5, 6];
-      if (cur.length === 6) {
-        // 全部開啟時點單一段 → 立即單選該段（例如點 5 就單練第 5 段；再點 2 即變 2+5）
-        state.wordBands = [b];
-      } else if (cur.includes(b)) {
-        // 至少保留 1 段
-        if (cur.length > 1) state.wordBands = cur.filter(x => x !== b);
-      } else {
-        state.wordBands = [...cur, b].sort((x, y) => x - y);
-      }
-      state.recentWords = [];
-      state.currentDrill = 1;
-      syncWordBandButtonsUI();
+      const sz = Number(btn.dataset.size);
+      if (![100, 200, 500, 1000].includes(sz)) return;
+      state.options.wordBandSize = sz;
+      // 若原本為單段／複選，切段寬後貼心自動對準第 1 段；若原本為全部則維持全部
+      const wasAll = !Array.isArray(state.wordBands) || state.wordBands.length === 0;
+      state.wordBands = wasAll ? null : [1];
+      persistData();
+      applyWordBandChange();
       e.target.blur();
-      generateWordsDrill();
     });
   });
 
+  document.getElementById('word-band-grid')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.word-band-cell');
+    if (!btn) return;
+    const b = Number(btn.dataset.band);
+    const { totalBands, selected } = getWordBandMeta();
+    if (!selected) {
+      // 全部開啟時點單一段 → 立即單選該段（例如點 #1 就專心練第 1 段）
+      state.wordBands = [b];
+    } else if (selected.includes(b)) {
+      if (selected.length > 1) {
+        state.wordBands = selected.filter(x => x !== b);
+      }
+    } else {
+      const next = [...selected, b].sort((x, y) => x - y);
+      state.wordBands = next.length >= totalBands ? null : next;
+    }
+    applyWordBandChange();
+    btn.blur();
+  });
+
   document.getElementById('btn-word-bands-all')?.addEventListener('click', (e) => {
-    state.wordBands = [1, 2, 3, 4, 5, 6];
-    state.recentWords = [];
-    state.currentDrill = 1;
-    syncWordBandButtonsUI();
+    state.wordBands = null;
+    applyWordBandChange();
     e.target.blur();
-    generateWordsDrill();
+  });
+
+  document.getElementById('btn-word-band-next')?.addEventListener('click', (e) => {
+    const { totalBands, selected } = getWordBandMeta();
+    if (!selected) {
+      state.wordBands = [1];
+    } else {
+      const nextB = Math.min(totalBands, selected[selected.length - 1] + 1);
+      state.wordBands = [nextB];
+    }
+    applyWordBandChange();
+    e.target.blur();
+  });
+
+  document.getElementById('btn-word-band-extend')?.addEventListener('click', (e) => {
+    const { totalBands, selected } = getWordBandMeta();
+    if (!selected) {
+      state.wordBands = [1];
+    } else {
+      const nextB = selected[selected.length - 1] + 1;
+      if (nextB <= totalBands) {
+        const merged = [...selected, nextB];
+        state.wordBands = merged.length >= totalBands ? null : merged;
+      }
+    }
+    applyWordBandChange();
+    e.target.blur();
   });
   syncWordBandButtonsUI();
 
@@ -42062,9 +42278,11 @@ function init() {
     state.currentDrill = 1;
     state.weakDrillMode = false;
     persistData();
+    buildKeyboardDOM(getActiveLayout());
     syncOptionsUI();
     syncAccountUI();
     applyTheme();
+    applyUiLanguage();
     resetBox.classList.add('hidden');
     switchTab('lessons');
   });
@@ -42109,21 +42327,6 @@ function init() {
     e.preventDefault();
     handleOnboardingKey({ code: 'KeyJ', preventDefault() {} });
   });
-
-  // 支援網址參數直連特定語系與鍵盤（例如 ?lang=ja&kb=ja_romaji 或 ?lang=en&kb=zhuyin）
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const qLang = params.get('lang');
-    const qKb = params.get('kb');
-    if (qLang && typeof I18N !== 'undefined' && I18N[qLang]) {
-      state.options.uiLang = qLang;
-    }
-    if (qKb && typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[qKb]) {
-      state.options.keyboardLayout = qKb;
-    }
-  } catch {
-    // 忽略不合法 URL 參數
-  }
 
   state.currentLesson = Math.min(getLessonsForLayout(getActiveLayout()).length, getUnlockedLessonForActiveLayout());
   syncOptionsUI();

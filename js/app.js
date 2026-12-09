@@ -314,6 +314,7 @@ const defaultSavedData = {
     esDeckId: 'es_daily_3000',
     globalDeckByLayout: {},
     zhPinyinScript: 'auto', // 'auto' | 'trad' | 'simp'（僅用於 zh_pinyin 拼音鍵盤切換繁體字／简体字）
+    wordBandSize: 500, // 100 | 200 | 500 | 1000（詞彙實戰每段詞數）
     showHands: true,
     strictMode: true,
     unlockAll: false,
@@ -646,9 +647,9 @@ const state = {
   weakDrillMode: false,
   weakDrillKeys: [],
 
-  // 詞彙實戰（預設依詞頻機率抽選）
+  // 詞彙實戰（預設依詞頻機率抽選；wordBands === null 代表全部）
   wordFreqMode: 'zipf',
-  wordBands: [1, 2, 3, 4, 5, 6],
+  wordBands: null,
   recentWords: [],
   prevWordLines: [],
   prevWordLinesLayout: null,
@@ -917,10 +918,10 @@ function generateLessonDrill() {
   updateUI();
 }
 
-function getFilteredWordPool() {
+function getActiveWordSourcePool() {
   const layout = getActiveLayout();
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
-  const sourcePool = gPack
+  return gPack
     ? (globalWordPools[layout] || [])
     : layout === 'en_qwerty'
       ? activeEnWordPool
@@ -931,18 +932,32 @@ function getFilteredWordPool() {
           : layout === 'es_qwerty'
             ? activeEsWordPool
             : activeWordPool;
-  if (sourcePool.length <= 500) return sourcePool;
-  const activeBands = Array.isArray(state.wordBands) && state.wordBands.length > 0
-    ? [...state.wordBands].sort((a, b) => a - b)
-    : [1, 2, 3, 4, 5, 6];
-  if (activeBands.length === 6) return sourcePool;
-  const pool = [];
-  for (const b of activeBands) {
-    const start = (b - 1) * 500;
-    const end = (b === 6) ? sourcePool.length : Math.min(sourcePool.length, b * 500);
-    if (start < sourcePool.length) {
-      for (let i = start; i < end; i++) pool.push(sourcePool[i]);
+}
+
+function getWordBandMeta() {
+  const sourcePool = getActiveWordSourcePool();
+  const totalLen = sourcePool.length;
+  const rawSize = Number(state.options && state.options.wordBandSize);
+  const bandSize = [100, 200, 500, 1000].includes(rawSize) ? rawSize : 500;
+  const totalBands = Math.max(1, Math.ceil(totalLen / bandSize));
+  let selected = null; // null = 全部
+  if (Array.isArray(state.wordBands) && state.wordBands.length > 0) {
+    const valid = [...new Set(state.wordBands.map(Number).filter(b => Number.isInteger(b) && b >= 1 && b <= totalBands))].sort((a, b) => a - b);
+    if (valid.length > 0 && valid.length < totalBands) {
+      selected = valid;
     }
+  }
+  return { sourcePool, totalLen, bandSize, totalBands, selected };
+}
+
+function getFilteredWordPool() {
+  const { sourcePool, totalLen, bandSize, selected } = getWordBandMeta();
+  if (totalLen <= 100 || !selected) return sourcePool;
+  const pool = [];
+  for (const b of selected) {
+    const start = (b - 1) * bandSize;
+    const end = Math.min(totalLen, b * bandSize);
+    for (let i = start; i < end; i++) pool.push(sourcePool[i]);
   }
   return pool.length > 0 ? pool : sourcePool;
 }
@@ -1671,6 +1686,10 @@ function getActiveKeyboardPalette() {
 
 function updateKeyboardVisuals() {
   const layout = getActiveLayout();
+  const kbContainer = document.getElementById('virtual-keyboard');
+  if (kbContainer && kbContainer.dataset && kbContainer.dataset.builtLayout !== layout) {
+    buildKeyboardDOM(layout);
+  }
   const palette = getActiveKeyboardPalette();
 
   const unlockedSet = new Set(
@@ -1903,13 +1922,11 @@ function updateUI() {
   if (optEnLbl) optEnLbl.classList.toggle('hidden', !hasSubLegend);
   const bandPickerEl = document.getElementById('word-band-picker');
   if (bandPickerEl) {
-    const totalLen = (gPack ? (globalWordPools[layout] || []).length
-      : layout === 'en_qwerty' ? activeEnWordPool.length
-      : layout === 'ja_romaji' ? activeJaWordPool.length
-      : layout === 'ko_2set' ? activeKoWordPool.length
-      : layout === 'es_qwerty' ? activeEsWordPool.length
-      : activeWordPool.length);
-    bandPickerEl.classList.toggle('hidden', totalLen <= 500);
+    const { totalLen } = getWordBandMeta();
+    bandPickerEl.classList.toggle('hidden', totalLen <= 100);
+    if (totalLen <= 100) {
+      document.getElementById('word-band-popover')?.classList.add('hidden');
+    }
     if (typeof syncWordBandButtonsUI === 'function') syncWordBandButtonsUI();
   }
 
@@ -4277,6 +4294,21 @@ function importProfileFile(file) {
 
 // ==================== 8. 初始化與事件綁定 ====================
 function init() {
+  // 優先解析網址參數（?lang=...&kb=...），確保後續建置鍵盤 DOM 與指法介面一次就對準目標鍵盤
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qLang = params.get('lang');
+    const qKb = params.get('kb');
+    if (qLang && typeof I18N !== 'undefined' && I18N[qLang]) {
+      state.options.uiLang = qLang;
+    }
+    if (qKb && typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[qKb]) {
+      state.options.keyboardLayout = qKb;
+    }
+  } catch {
+    // 忽略不合法 URL 參數
+  }
+
   initWordCorpus(state.options.zhDeckId || 'tbcl_3000');
   initEnWordCorpus(state.options.enDeckId || 'tw_junior');
   if (typeof selectJaDeck === 'function') {
@@ -4519,54 +4551,186 @@ function init() {
     generateWordsDrill();
   });
 
-  // 6 段 × 500 詞複選課程分段（1~6 可單選、複選如 1+2、或一鍵全部 1~6）
+  // 動態詞庫分段彈出浮層（自選每段 100 / 200 / 500 / 1000 詞，依實際詞庫精準切分，零空格）
+  const wordBandPopover = document.getElementById('word-band-popover');
+  const wordBandPopoverCard = document.getElementById('word-band-popover-card');
+  const wordBandPickerBtn = document.getElementById('btn-word-band-picker');
+
+  const closeWordBandPopover = () => {
+    wordBandPopover?.classList.add('hidden');
+  };
+
+  const applyWordBandChange = () => {
+    state.recentWords = [];
+    state.currentDrill = 1;
+    syncWordBandButtonsUI();
+    generateWordsDrill();
+  };
+
   const syncWordBandButtonsUI = () => {
-    const active = new Set(Array.isArray(state.wordBands) && state.wordBands.length ? state.wordBands : [1, 2, 3, 4, 5, 6]);
-    document.querySelectorAll('.word-band-btn').forEach(btn => {
-      const b = Number(btn.dataset.band);
-      const on = active.has(b);
+    const { totalLen, bandSize, totalBands, selected } = getWordBandMeta();
+    const summaryEl = document.getElementById('word-band-summary');
+    if (summaryEl) {
+      if (!selected) {
+        summaryEl.textContent = `${t('wordBandsAll')} (${totalLen.toLocaleString()})`;
+      } else if (selected.length === 1) {
+        const b = selected[0];
+        const s = (b - 1) * bandSize + 1;
+        const e = Math.min(totalLen, b * bandSize);
+        summaryEl.textContent = `#${b} (${s}–${e})`;
+      } else {
+        const isContig = selected.every((v, i) => i === 0 || v === selected[i - 1] + 1);
+        const filteredCnt = getFilteredWordPool().length;
+        if (isContig) {
+          summaryEl.textContent = `#${selected[0]}–${selected[selected.length - 1]} (${filteredCnt.toLocaleString()})`;
+        } else {
+          const head = selected.slice(0, 3).join(',');
+          summaryEl.textContent = `#${head}${selected.length > 3 ? '…' : ''} (${filteredCnt.toLocaleString()})`;
+        }
+      }
+    }
+
+    const metaEl = document.getElementById('word-band-pop-meta');
+    if (metaEl) {
+      metaEl.textContent = `· ${totalLen.toLocaleString()} ${t('poolCountUnit')} / ${totalBands} ${t('wordBandUnit')}`;
+    }
+
+    // 更新「每段詞數」膠囊樣式
+    document.querySelectorAll('.word-band-size-btn').forEach(btn => {
+      const sz = Number(btn.dataset.size);
+      const on = sz === bandSize;
       btn.className = on
-        ? 'word-band-btn px-1.5 py-0 rounded text-xs font-bold bg-sky-600 text-white transition cursor-pointer'
-        : 'word-band-btn px-1.5 py-0 rounded text-xs font-bold opacity-55 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer';
+        ? 'word-band-size-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white border border-sky-600 transition cursor-pointer'
+        : 'word-band-size-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-400/30 hover:bg-slate-400/15 transition cursor-pointer';
     });
+
+    // 動態重繪實際段數方格（僅在浮層開啟或初始化時也保持最新）
+    const gridEl = document.getElementById('word-band-grid');
+    if (gridEl) {
+      const activeSet = selected ? new Set(selected) : null;
+      let html = '';
+      for (let b = 1; b <= totalBands; b++) {
+        const s = (b - 1) * bandSize + 1;
+        const e = Math.min(totalLen, b * bandSize);
+        const on = !activeSet || activeSet.has(b);
+        const cls = on
+          ? 'word-band-cell px-2 py-1.5 rounded-lg text-center border border-sky-500/60 bg-sky-600 text-white transition cursor-pointer flex flex-col items-center leading-tight'
+          : 'word-band-cell px-2 py-1.5 rounded-lg text-center border border-slate-400/25 opacity-65 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer flex flex-col items-center leading-tight';
+        html += `<button type="button" data-band="${b}" class="${cls}"><span class="text-xs font-black">#${b}</span><span class="text-[10px] opacity-85 tabular-nums">${s}–${e}</span></button>`;
+      }
+      gridEl.innerHTML = html;
+    }
+
     const allBtn = document.getElementById('btn-word-bands-all');
     if (allBtn) {
-      const isAll = active.size === 6;
+      const isAll = !selected;
       allBtn.className = isAll
-        ? 'px-1.5 py-0 rounded text-xs font-bold text-sky-600 dark:text-sky-400 opacity-100 transition cursor-pointer'
-        : 'px-1.5 py-0 rounded text-xs font-bold opacity-70 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer';
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white border border-sky-600 transition cursor-pointer'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-400/30 hover:bg-slate-400/15 transition cursor-pointer';
     }
   };
   window.syncWordBandButtonsUI = syncWordBandButtonsUI;
 
-  document.querySelectorAll('.word-band-btn').forEach(btn => {
+  wordBandPickerBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    document.getElementById('lang-popover')?.classList.add('hidden');
+    if (wordBandPopover) {
+      const willOpen = wordBandPopover.classList.contains('hidden');
+      wordBandPopover.classList.toggle('hidden', !willOpen);
+      if (willOpen) syncWordBandButtonsUI();
+    }
+    e.currentTarget.blur();
+  });
+
+  document.getElementById('btn-word-band-close')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeWordBandPopover();
+    e.target.blur();
+  });
+
+  // 防止浮層內部的點擊（即使重繪 grid 置換掉 button DOM）冒泡觸發外部關閉
+  wordBandPopoverCard?.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!wordBandPopover || wordBandPopover.classList.contains('hidden')) return;
+    if (wordBandPopoverCard && wordBandPopoverCard.contains(e.target)) return;
+    if (wordBandPickerBtn && wordBandPickerBtn.contains(e.target)) return;
+    closeWordBandPopover();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && wordBandPopover && !wordBandPopover.classList.contains('hidden')) {
+      closeWordBandPopover();
+    }
+  });
+
+  document.querySelectorAll('.word-band-size-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
-      const b = Number(btn.dataset.band);
-      const cur = Array.isArray(state.wordBands) ? [...state.wordBands] : [1, 2, 3, 4, 5, 6];
-      if (cur.length === 6) {
-        // 全部開啟時點單一段 → 立即單選該段（例如點 5 就單練第 5 段；再點 2 即變 2+5）
-        state.wordBands = [b];
-      } else if (cur.includes(b)) {
-        // 至少保留 1 段
-        if (cur.length > 1) state.wordBands = cur.filter(x => x !== b);
-      } else {
-        state.wordBands = [...cur, b].sort((x, y) => x - y);
-      }
-      state.recentWords = [];
-      state.currentDrill = 1;
-      syncWordBandButtonsUI();
+      const sz = Number(btn.dataset.size);
+      if (![100, 200, 500, 1000].includes(sz)) return;
+      state.options.wordBandSize = sz;
+      // 若原本為單段／複選，切段寬後貼心自動對準第 1 段；若原本為全部則維持全部
+      const wasAll = !Array.isArray(state.wordBands) || state.wordBands.length === 0;
+      state.wordBands = wasAll ? null : [1];
+      persistData();
+      applyWordBandChange();
       e.target.blur();
-      generateWordsDrill();
     });
   });
 
+  document.getElementById('word-band-grid')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.word-band-cell');
+    if (!btn) return;
+    const b = Number(btn.dataset.band);
+    const { totalBands, selected } = getWordBandMeta();
+    if (!selected) {
+      // 全部開啟時點單一段 → 立即單選該段（例如點 #1 就專心練第 1 段）
+      state.wordBands = [b];
+    } else if (selected.includes(b)) {
+      if (selected.length > 1) {
+        state.wordBands = selected.filter(x => x !== b);
+      }
+    } else {
+      const next = [...selected, b].sort((x, y) => x - y);
+      state.wordBands = next.length >= totalBands ? null : next;
+    }
+    applyWordBandChange();
+    btn.blur();
+  });
+
   document.getElementById('btn-word-bands-all')?.addEventListener('click', (e) => {
-    state.wordBands = [1, 2, 3, 4, 5, 6];
-    state.recentWords = [];
-    state.currentDrill = 1;
-    syncWordBandButtonsUI();
+    state.wordBands = null;
+    applyWordBandChange();
     e.target.blur();
-    generateWordsDrill();
+  });
+
+  document.getElementById('btn-word-band-next')?.addEventListener('click', (e) => {
+    const { totalBands, selected } = getWordBandMeta();
+    if (!selected) {
+      state.wordBands = [1];
+    } else {
+      const nextB = Math.min(totalBands, selected[selected.length - 1] + 1);
+      state.wordBands = [nextB];
+    }
+    applyWordBandChange();
+    e.target.blur();
+  });
+
+  document.getElementById('btn-word-band-extend')?.addEventListener('click', (e) => {
+    const { totalBands, selected } = getWordBandMeta();
+    if (!selected) {
+      state.wordBands = [1];
+    } else {
+      const nextB = selected[selected.length - 1] + 1;
+      if (nextB <= totalBands) {
+        const merged = [...selected, nextB];
+        state.wordBands = merged.length >= totalBands ? null : merged;
+      }
+    }
+    applyWordBandChange();
+    e.target.blur();
   });
   syncWordBandButtonsUI();
 
@@ -4880,9 +5044,11 @@ function init() {
     state.currentDrill = 1;
     state.weakDrillMode = false;
     persistData();
+    buildKeyboardDOM(getActiveLayout());
     syncOptionsUI();
     syncAccountUI();
     applyTheme();
+    applyUiLanguage();
     resetBox.classList.add('hidden');
     switchTab('lessons');
   });
@@ -4927,21 +5093,6 @@ function init() {
     e.preventDefault();
     handleOnboardingKey({ code: 'KeyJ', preventDefault() {} });
   });
-
-  // 支援網址參數直連特定語系與鍵盤（例如 ?lang=ja&kb=ja_romaji 或 ?lang=en&kb=zhuyin）
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const qLang = params.get('lang');
-    const qKb = params.get('kb');
-    if (qLang && typeof I18N !== 'undefined' && I18N[qLang]) {
-      state.options.uiLang = qLang;
-    }
-    if (qKb && typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[qKb]) {
-      state.options.keyboardLayout = qKb;
-    }
-  } catch {
-    // 忽略不合法 URL 參數
-  }
 
   state.currentLesson = Math.min(getLessonsForLayout(getActiveLayout()).length, getUnlockedLessonForActiveLayout());
   syncOptionsUI();

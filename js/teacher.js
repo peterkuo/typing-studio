@@ -485,6 +485,13 @@ function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
       return mapped;
     }
 
+    // 統一使用 resolveGlobalCharSpec（支援 Shift 層鍵盤如印地語 InScript、泰文 Kedmanee，以及俄/阿/法/德/土等）
+    if (typeof resolveGlobalCharSpec === 'function') {
+      const spec = resolveGlobalCharSpec(gPack, ch);
+      if (spec && spec.code) return [{ code: spec.code, sym: ch, shift: !!spec.shift }];
+      return [];
+    }
+
     // 優先使用語系包專屬 charToCode（支援阿拉伯語 أ/إ/آ/ج/د/ط、土耳其語 ı/İ 等）
     if (typeof gPack.charToCode === 'function') {
       const c = gPack.charToCode(ch);

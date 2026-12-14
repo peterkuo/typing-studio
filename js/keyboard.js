@@ -17,7 +17,8 @@ const KEY_ROWS = [
     { code: 'Digit8', zh: 'ㄚ', en: '8', finger: '右手中指', zone: 'rm' },
     { code: 'Digit9', zh: 'ㄞ', en: '9', finger: '右手無名指', zone: 'rr' },
     { code: 'Digit0', zh: 'ㄢ', en: '0', finger: '右手小指', zone: 'rp' },
-    { code: 'Minus',  zh: 'ㄦ', en: '-', finger: '右手小指', zone: 'rp' }
+    { code: 'Minus',  zh: 'ㄦ', en: '-', finger: '右手小指', zone: 'rp' },
+    { code: 'Equal',  zh: '=',  en: '=', finger: '右手小指', zone: 'rp', optional: true }
   ],
   // Row 2: 上排
   [
@@ -340,7 +341,9 @@ function getKeyboardBuildSignature(layoutId = 'zhuyin') {
 }
 
 function isShiftEnabledLayout(layoutId = 'zhuyin') {
-  return layoutId === 'ko_2set';
+  if (layoutId === 'ko_2set') return true;
+  const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
+  return !!(pack && pack.shiftKeyOverrides && Object.keys(pack.shiftKeyOverrides).length > 0);
 }
 
 function getRecommendedShiftCode(targetCode, fingerOverrides) {
@@ -356,7 +359,8 @@ function isKeyActiveInLayout(k, layoutId) {
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
   if (!pack) return false;
   const ov = (typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(pack) : pack.keyOverrides;
-  return !!(ov && ov[k.code]);
+  const sOv = pack.shiftKeyOverrides || null;
+  return !!((ov && ov[k.code]) || (sOv && sOv[k.code]));
 }
 
 function getKeyRowsForLayout(layoutId = 'zhuyin') {
@@ -379,6 +383,7 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
   const isKo = layoutId === 'ko_2set';
   const showShiftKeys = isShiftEnabledLayout(layoutId);
   const activeRows = getKeyRowsForLayout(layoutId);
+  const hasRealEqual = activeRows[0] && activeRows[0].some(k => k.code === 'Equal');
   const hasRealQuote = activeRows[2] && activeRows[2].some(k => k.code === 'Quote');
 
   activeRows.forEach((row, rIdx) => {
@@ -410,9 +415,11 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
       } else if (pack && pack.nonLatinKeycaps) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
         const nativeCh = packOverrides && packOverrides[k.code];
-        if (nativeCh) {
+        const shiftCh = pack.shiftKeyOverrides && pack.shiftKeyOverrides[k.code];
+        if (nativeCh || shiftCh) {
           keyEl.innerHTML = `
-            <span class="key-zh text-lg sm:text-xl font-bold leading-none">${nativeCh}</span>
+            ${shiftCh ? `<span class="key-shift-sub absolute top-0.5 right-1 text-[10px] sm:text-xs font-bold opacity-65 leading-none">${shiftCh}</span>` : ''}
+            <span class="key-zh text-lg sm:text-xl font-bold leading-none">${nativeCh || k.en}</span>
             <span class="key-en text-[10px] sm:text-xs font-mono opacity-65 mt-0.5 leading-none">${k.en}</span>
           `;
         } else {
@@ -456,18 +463,20 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
       rowEl.appendChild(keyEl);
     });
 
-    // 數字排（Row 0）最右側：先補實體鍵盤位置的「=」參考鍵，再接 ⌫ Backspace 鍵（避免誤記 Backspace 緊貼「-」）
+    // 數字排（Row 0）最右側：若該鍵盤未啟用真實 = 鍵，補上虛線參考鍵；再接 ⌫ Backspace 鍵
     if (rIdx === 0) {
-      const eqEl = document.createElement('div');
-      eqEl.id = 'key-Equal-spacer';
-      eqEl.setAttribute('aria-hidden', 'true');
-      eqEl.title = '= (+ / =)';
-      eqEl.className = 'key-cap key-spacer-ref hidden relative rounded-xl border flex flex-col items-center justify-center select-none pointer-events-none';
-      eqEl.innerHTML = `
-        <span class="text-xs sm:text-sm font-mono opacity-60 leading-none">+</span>
-        <span class="text-xs sm:text-sm font-mono opacity-80 leading-none mt-0.5">=</span>
-      `;
-      rowEl.appendChild(eqEl);
+      if (!hasRealEqual) {
+        const eqEl = document.createElement('div');
+        eqEl.id = 'key-Equal-spacer';
+        eqEl.setAttribute('aria-hidden', 'true');
+        eqEl.title = '= (+ / =)';
+        eqEl.className = 'key-cap key-spacer-ref hidden relative rounded-xl border flex flex-col items-center justify-center select-none pointer-events-none';
+        eqEl.innerHTML = `
+          <span class="text-xs sm:text-sm font-mono opacity-60 leading-none">+</span>
+          <span class="text-xs sm:text-sm font-mono opacity-80 leading-none mt-0.5">=</span>
+        `;
+        rowEl.appendChild(eqEl);
+      }
 
       const bsEl = document.createElement('div');
       bsEl.id = 'key-Backspace';

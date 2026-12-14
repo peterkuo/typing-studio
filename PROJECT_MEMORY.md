@@ -70,6 +70,12 @@
   - **越南文**：`Telex ⇄ VNI`（內建完整 VNI 轉換引擎 `1–5` 聲調、`6=â/ê/ô`、`7=ơ/ư`、`8=ă`、`9=đ`，3,114 詞與文章作業皆自動切換）。
   - **法文 / 德文**：`AZERTY / QWERTZ ⇄ 美式 QWERTY 簡化模式`（德文切至 QWERTY 時自動收合右翼 `[`/`'` 回復清爽 41 鍵，並將 `ß→s`、`ä/ö/ü→a/o/u`，3,100＋3,124 詞 0 失敗）。
 
+- **✅ 第四階段（已發布）**：🇮🇳 印地語 ＋ 🇹🇭 泰文 Kedmanee ＋ 17 國多語系 SEO 入口頁
+  - 泛化 `Shift` 組合鍵引擎（支援任意 `GLOBAL_PACKS` 透過 `shiftKeyOverrides` 與 `resolveGlobalCharSpec` 啟用 Shift 層）並新增動態可選 `Equal` 右翼鍵（不影響既有 15 國）。
+  - **🇮🇳 印地語（`hi_inscript` ＋ `hi` 全站介面）**：標準 BIS InScript 鍵盤（含 Shift 層與 `ृ/ऋ`）、9 課漸進指法、180 詞核心與校園詞庫、完整印地語 UI 與作業範例。
+  - **🇹🇭 泰文（`th_kedmanee` ＋ `th` 全站介面）**：標準 Kedmanee（เกษมณี）鍵盤（含 Shift 層與 `ช/๙`）、9 課漸進指法、184 詞核心與校園詞庫、完整泰語 UI 與作業範例。
+  - **🌐 17 國多語系 SEO 入口頁**：新增 `scripts/build_seo_pages.js`（已串接進 `build.js`），自動產出 `lang/<slug>/index.html`（17 國專屬母語標題／描述／雙向 `hreflang`／Open Graph／JSON-LD）、`sitemap.xml` 與 `robots.txt`。
+
 ---
 
 ## 五、關鍵技術防呆備忘（避免重踩雷）

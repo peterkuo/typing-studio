@@ -11,7 +11,7 @@ const twCss = fs.readFileSync(path.join(root, 'css/tailwind.min.css'), 'utf8');
 const customCss = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8')
   .replace(/@import\s+url\([^)]+\);\s*/g, ''); // 移除外部 Google Fonts 連線，離線零等待
 
-const jsFiles = ['js/i18n.js', 'js/keyboard.js', 'js/corpus.js', 'js/corpus_en.js', 'js/corpus_ja.js', 'js/corpus_ko.js', 'js/corpus_es.js', 'js/corpus_global_1.js', 'js/corpus_global_2.js', 'js/corpus_global_3.js', 'js/i18n_global_full.js', 'js/gloss_matrix.js', 'js/teacher.js', 'js/share_cards.js', 'js/app.js'];
+const jsFiles = ['js/i18n.js', 'js/keyboard.js', 'js/corpus.js', 'js/corpus_en.js', 'js/corpus_ja.js', 'js/corpus_ko.js', 'js/corpus_es.js', 'js/corpus_global_1.js', 'js/corpus_global_2.js', 'js/corpus_global_3.js', 'js/corpus_global_4.js', 'js/i18n_global_full.js', 'js/gloss_matrix.js', 'js/teacher.js', 'js/share_cards.js', 'js/app.js'];
 const combinedJs = jsFiles
   .map(f => `/* === ${f} === */\n` + fs.readFileSync(path.join(root, f), 'utf8'))
   .join('\n\n')
@@ -57,3 +57,7 @@ const extRefs = out.match(/https?:\/\/[^\s"'<>]+/g) || [];
 console.log('Built 100% offline index.html! Size (KB):', (Buffer.byteLength(out, 'utf8') / 1024).toFixed(1));
 console.log('External http(s) URLs remaining:', extRefs.length);
 if (extRefs.length > 0) console.log('Remaining URLs:', extRefs);
+
+// 同步產出 17 國多語系 SEO 入口頁 + sitemap.xml + robots.txt
+const { buildSeoAssets } = require('./scripts/build_seo_pages');
+buildSeoAssets(root);

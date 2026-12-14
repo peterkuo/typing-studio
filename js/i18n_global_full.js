@@ -946,10 +946,45 @@ const GLOBAL_I18N_EXTRA = {
       shareCriteriaLbl: '🎯 المعيار', sharePresetBeginner: 'مبتدئ (≥85% · ≥20)', sharePresetStandard: 'قياسي (≥90% · ≥40)',
       sharePresetAdvanced: 'متقدم (≥95% · ≥80)', sharePresetAccOnly: 'الدقة فقط (≥90%)', sharePresetCustom: 'مخصص',
       shareSpeedUnit: 'ح/د', shareCriteriaPrefix: 'المعيار: '
+    },
+    'hi': {
+      hudKbPrefix: 'कीबोर्ड', hudLangPrefix: 'भाषा', headerCollapseBtn: '▲ समेटें', headerExpandBtn: '▼ मेनू',
+      wordBandsLabel: 'भाग:', wordBandsAll: 'सभी',
+      theme_light: '☀ हल्का आइवरी', theme_sage: '🌿 सेज ग्रीन', theme_sakura: '🌸 सकुरा पिंक',
+      theme_dark: '☾ नाइट ब्लू', theme_forest: '🌲 डार्क फॉरेस्ट', theme_warmdark: '☕ वार्म कॉफ़ी',
+      theme_hc_dark: '♿ हाई कंट्रास्ट डार्क', theme_hc_light: '♿ हाई कंट्रास्ट लाइट',
+      theme_amber_dark: '🟡 एम्बर लो-ब्लू', theme_colorblind: '👁️ कलरब्लाइंड सेफ़', theme_custom: '🎨 कस्टम रंग',
+      glossLabel: 'अर्थ:', glossAuto: '✨ स्वतः (इंटरफ़ेस भाषा)', glossOff: '🚫 छिपाएँ',
+      guideVoiceTitle: '🔊 आवाज़ और उच्चारण गाइड (17 भाषाएँ)',
+      hwCreateGuideSummary: '💡 त्वरित गाइड: बिना सर्वर होमवर्क भेजें और कीबोर्ड जाँचें',
+      hwGradeGuideTitle: '📖 बैच ग्रेडिंग और छेड़छाड़-रोधी सत्यापन',
+      hwJoinGuideHtml: '<b>👋 छात्र के 3 चरण</b>: ① नाम लिखें → ② शिक्षक का लिंक/कोड पेस्ट करें → ③ पूरा होने पर <code>TS1|...</code> कोड कॉपी करें।',
+      shareSourceLbl: '📊 स्रोत', shareSourceAll: 'कुल औसत इतिहास',
+      shareCriteriaLbl: '🎯 मानदंड', sharePresetBeginner: 'शुरुआती (≥85% · ≥20)', sharePresetStandard: 'मानक (≥90% · ≥40)',
+      sharePresetAdvanced: 'उन्नत (≥95% · ≥80)', sharePresetAccOnly: 'केवल सटीकता (≥90%)', sharePresetCustom: 'कस्टम',
+      shareSpeedUnit: 'कुंजी/मि', shareCriteriaPrefix: 'मानक: '
+    },
+    'th': {
+      hudKbPrefix: 'แป้นพิมพ์', hudLangPrefix: 'ภาษา', headerCollapseBtn: '▲ ย่อ', headerExpandBtn: '▼ เมนู',
+      wordBandsLabel: 'ช่วงคำ:', wordBandsAll: 'ทั้งหมด',
+      theme_light: '☀ งาช้างสบายตา', theme_sage: '🌿 เขียวใบเสจ', theme_sakura: '🌸 ชมพูซากุระ',
+      theme_dark: '☾ น้ำเงินกลางคืน', theme_forest: '🌲 ป่ายามค่ำ', theme_warmdark: '☕ กาแฟอุ่น',
+      theme_hc_dark: '♿ คอนทราสต์สูง (มืด)', theme_hc_light: '♿ คอนทราสต์สูง (สว่าง)',
+      theme_amber_dark: '🟡 อำพันลดแสงสีฟ้า', theme_colorblind: '👁️ เป็นมิตรต่อตาบอดสี', theme_custom: '🎨 ปรับสีเอง',
+      glossLabel: 'คำแปล:', glossAuto: '✨ อัตโนมัติ (ภาษาหน้าจอ)', glossOff: '🚫 ซ่อน',
+      guideVoiceTitle: '🔊 คู่มือเสียงอ่าน 17 ภาษา',
+      hwCreateGuideSummary: '💡 คู่มือด่วน: สั่งการบ้านไม่ต้องใช้เซิร์ฟเวอร์และตรวจแป้นพิมพ์',
+      hwGradeGuideTitle: '📖 ตรวจงานแบบกลุ่มและตรวจสอบรหัสป้องกันการแก้ไข',
+      hwJoinGuideHtml: '<b>👋 3 ขั้นตอนสำหรับนักเรียน</b>: ① กรอกชื่อ → ② วางลิงก์/รหัสจากครู → ③ คัดลอกรหัสส่งงาน <code>TS1|...</code> เมื่อพิมพ์เสร็จ',
+      shareSourceLbl: '📊 แหล่งข้อมูล', shareSourceAll: 'ค่าเฉลี่ยทั้งหมด',
+      shareCriteriaLbl: '🎯 เกณฑ์', sharePresetBeginner: 'เริ่มต้น (≥85% · ≥20)', sharePresetStandard: 'มาตรฐาน (≥90% · ≥40)',
+      sharePresetAdvanced: 'ขั้นสูง (≥95% · ≥80)', sharePresetAccOnly: 'เน้นความแม่นยำ (≥90%)', sharePresetCustom: 'กำหนดเอง',
+      shareSpeedUnit: 'ตัว/นาที', shareCriteriaPrefix: 'เกณฑ์: '
     }
   };
   for (const [lang, obj] of Object.entries(latestUiAndGuides)) {
     if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
-    else if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+    else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();

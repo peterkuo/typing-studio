@@ -130,6 +130,37 @@ function mapLatinCharWithOverrides(ch, keyOverrides) {
   return EN_CHAR_TO_CODE[base] || null;
 }
 
+// 通用多國語系單字元轉實體鍵位（統一支援 keyOverrides、shiftKeyOverrides 與 charToKeySpec）
+function resolveGlobalCharSpec(pack, ch) {
+  if (!pack || !ch) return null;
+  if (typeof pack.charToKeySpec === 'function') {
+    return pack.charToKeySpec(ch);
+  }
+  const activeOv = (typeof getEffectiveKeyOverrides === 'function')
+    ? getEffectiveKeyOverrides(pack)
+    : (pack.keyOverrides || {});
+  if (typeof pack.charToCode === 'function') {
+    const c = pack.charToCode(ch);
+    return c ? { code: c, shift: false } : null;
+  }
+  if (pack.nonLatinKeycaps) {
+    const up = ch.toUpperCase() === 'Ё' ? 'Е' : ch.toUpperCase();
+    for (const [kCode, kLabel] of Object.entries(activeOv)) {
+      if (kLabel === ch || String(kLabel).toUpperCase() === up) {
+        return { code: kCode, shift: false };
+      }
+    }
+    if (pack.shiftKeyOverrides) {
+      for (const [kCode, kLabel] of Object.entries(pack.shiftKeyOverrides)) {
+        if (kLabel === ch) return { code: kCode, shift: true };
+      }
+    }
+    return null;
+  }
+  const c = mapLatinCharWithOverrides(ch, activeOv);
+  return c ? { code: c, shift: false } : null;
+}
+
 // ==================== 6. 🇧🇷 葡萄牙語 (PT-BR 含 Ç) ====================
 GLOBAL_PACKS.push({
   layoutId: 'pt_qwerty',

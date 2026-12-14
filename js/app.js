@@ -471,14 +471,25 @@ function buildGlobalPackPool(pack, deckId) {
       if (!word || seen.has(word)) continue;
       seen.add(word);
       const codes = [];
+      const shifts = [];
+      let hasAnyShift = false;
       let ok = true;
       for (const ch of Array.from(word)) {
-        const c = pack.charToCode ? pack.charToCode(ch) : mapLatinCharWithOverrides(ch, activeOv);
-        if (!c) { ok = false; break; }
-        codes.push(c);
+        const spec = (typeof resolveGlobalCharSpec === 'function')
+          ? resolveGlobalCharSpec(pack, ch)
+          : (() => {
+              const c = pack.charToCode ? pack.charToCode(ch) : mapLatinCharWithOverrides(ch, activeOv);
+              return c ? { code: c, shift: false } : null;
+            })();
+        if (!spec || !spec.code) { ok = false; break; }
+        codes.push(spec.code);
+        shifts.push(!!spec.shift);
+        if (spec.shift) hasAnyShift = true;
       }
       if (ok && codes.length > 0) {
-        out.push({ word, codes, freq: Number(freq) || 500, rank: out.length + 1, gloss: gloss || '' });
+        const entry = { word, codes, freq: Number(freq) || 500, rank: out.length + 1, gloss: gloss || '' };
+        if (hasAnyShift) entry.shifts = shifts;
+        out.push(entry);
       }
     }
   }
@@ -526,14 +537,25 @@ function parseCustomGlobalText(pack, rawText) {
       const word = parts[0];
       const gloss = parts.slice(1).join(', ');
       const codes = [];
+      const shifts = [];
+      let hasAnyShift = false;
       let ok = true;
       for (const ch of Array.from(word)) {
-        const c = pack.charToCode ? pack.charToCode(ch) : mapLatinCharWithOverrides(ch, activeOv);
-        if (!c) { ok = false; break; }
-        codes.push(c);
+        const spec = (typeof resolveGlobalCharSpec === 'function')
+          ? resolveGlobalCharSpec(pack, ch)
+          : (() => {
+              const c = pack.charToCode ? pack.charToCode(ch) : mapLatinCharWithOverrides(ch, activeOv);
+              return c ? { code: c, shift: false } : null;
+            })();
+        if (!spec || !spec.code) { ok = false; break; }
+        codes.push(spec.code);
+        shifts.push(!!spec.shift);
+        if (spec.shift) hasAnyShift = true;
       }
       if (ok && codes.length > 0) {
-        items.push({ word, codes, freq: 100, rank: items.length + 1, gloss });
+        const entry = { word, codes, freq: 100, rank: items.length + 1, gloss };
+        if (hasAnyShift) entry.shifts = shifts;
+        items.push(entry);
       }
     }
   }
@@ -1055,12 +1077,22 @@ function generateWordsDrill() {
       const keyStr = isPhonetic ? item.typing : item.word;
       const gOv = (typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(gPack) : gPack.keyOverrides;
       const letters = Array.from(keyStr).map((ch, cIdx) => {
-        const code = item.codes ? item.codes[cIdx] : mapLatinCharWithOverrides(ch, gOv);
+        let code = item.codes ? item.codes[cIdx] : null;
+        let needShift = Boolean(item.shifts && item.shifts[cIdx]);
+        if (!code) {
+          const spec = (typeof resolveGlobalCharSpec === 'function') ? resolveGlobalCharSpec(gPack, ch) : null;
+          if (spec && spec.code) {
+            code = spec.code;
+            needShift = !!spec.shift;
+          } else {
+            code = mapLatinCharWithOverrides(ch, gOv);
+          }
+        }
         const targetIndex = targets.length;
         if (code) {
-          targets.push({ code, displayZh: ch, wordIdx: wIdx, charIdx: cIdx, isGlobalWord: true });
+          targets.push({ code, displayZh: ch, shift: needShift, wordIdx: wIdx, charIdx: cIdx, isGlobalWord: true });
         }
-        return { ch, targetIndex };
+        return { ch, targetIndex, shift: needShift };
       });
       // 每個詞尾皆加空白鍵目標（含行末最後一詞，維持手順一致且方便按 Enter 重聽最後一詞）
       const spaceTargetIndex = targets.length;
@@ -2009,6 +2041,8 @@ function updateUI() {
         ? 'Phonetic (ЯВЕРТЫ): Q=Я W=В E=Е R=Р T=Т Y=Ы · [=Ш ]=Щ ;=Ч \'=Э'
         : 'ЙЦУКЕН: ФЫВА / ОЛДЖ · [=Х ]=Ъ \'=Э',
       tr_q: '[=Ğ · ]=Ü · ;=Ş · \'=İ · ,=Ö · .=Ç',
+      hi_inscript: 'InScript: Left = Vowels/Matras · Right = Consonants · Hold ⇧ Shift for top-right chars',
+      th_kedmanee: 'Kedmanee (เกษมณี): Home row ฟ ห ก ด / ่ า ส ว · Hold ⇧ Shift for top-right chars',
       zh_pinyin: getActiveZhPinyinScript() === 'trad' ? 'Use v for ü (e.g. lvse = 綠色)' : 'Use v for ü (e.g. lvse = 绿色)'
     };
     const isCrossLang = getLayoutNativeLang(layout) !== (state.options.uiLang || 'zh-TW');
@@ -5166,7 +5200,9 @@ function init() {
     fr_azerty: 'bonjour',
     tr_q: 'merhaba',
     ru_jcuken: 'привет',
-    ar_101: 'مرحبا'
+    ar_101: 'مرحبا',
+    hi_inscript: 'नमस्ते',
+    th_kedmanee: 'สวัสดี'
   };
 
   document.getElementById('btn-test-sound')?.addEventListener('click', (e) => {
@@ -5387,7 +5423,9 @@ const HW_SAMPLE_ARTICLES = {
   fr_azerty: 'Aujourd’hui est une belle journée pour pratiquer la dactylographie. Garde les doigts sur la rangée guide avec précision.',
   tr_q: 'Bugün on parmak yazma çalışmak için harika bir gün. Önce doğruluğa odaklan, hız kendiliğinden gelir.',
   ru_jcuken: 'Сегодня отличный день для тренировки слепой печати. Держите пальцы на основной строке и печатайте точно.',
-  ar_101: 'اليوم يوم جميل للتدرب على الطباعة باللمس. حافظ على أصابعك في صف الارتكاز وركز على الدقة أولا.'
+  ar_101: 'اليوم يوم جميل للتدرب على الطباعة باللمس. حافظ على أصابعك في صف الارتكاز وركز على الدقة أولا.',
+  hi_inscript: 'आज टच टाइपिंग का अभ्यास करने के लिए बहुत अच्छा दिन है। अपनी उँगलियाँ मुख्य पंक्ति पर रखें और सटीकता से लिखें।',
+  th_kedmanee: 'วันนี้เป็นวันที่ดีสำหรับการฝึกพิมพ์สัมผัส วางนิ้วบนแป้นเหย้าแล้วพิมพ์อย่างแม่นยำและผ่อนคลาย'
 };
 
 let _hwSavedOptionsBackup = null;

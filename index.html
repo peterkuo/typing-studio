@@ -1059,6 +1059,7 @@ body.fx-screen-shake {
 
         <button data-tab="reports" data-i18n="navReports" class="nav-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">學習報告</button>
         <button id="btn-open-teacher" data-i18n="navTeacher" type="button" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors text-violet-700 dark:text-violet-300 opacity-85 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">👩‍🏫 作業／批改</button>
+        <button id="btn-open-mp" data-i18n="navMp" type="button" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors text-rose-600 dark:text-rose-400 opacity-90 hover:opacity-100 hover:bg-rose-500/15 cursor-pointer">🏁 多人對戰</button>
       </div>
 
       <!-- 第 3 列（動作與練習選項列，僅練習頁顯示；詞彙詞庫設定在此獨立顯示，不推動第 2 列按鈕） -->
@@ -1310,6 +1311,15 @@ body.fx-screen-shake {
           <span class="absolute" style="right:-10px;top:50%;transform:translateY(-54%);font-size:22px;line-height:1;">🏁</span>
         </div>
         <span id="ghost-pace-label" class="shrink-0 tabular-nums font-extrabold px-2.5 py-0.5 rounded-full bg-slate-500/10">⏱️ 敲下第 1 鍵起跑</span>
+      </div>
+
+      <!-- 🏁 多人即時 F1 賽車賽道面板（對戰時顯示於題目與鍵盤之間，零遮擋） -->
+      <div id="mp-race-track" class="hidden surface-card shrink-0 rounded-xl px-4 py-2 flex flex-col gap-1 border border-rose-500/35">
+        <div class="flex items-center justify-between gap-2 text-xs font-black">
+          <span id="mp-track-room-label" class="text-rose-600 dark:text-rose-400">🏁 房號</span>
+          <button id="btn-mp-track-leave" type="button" data-i18n="mpLeaveBtn" class="px-2 py-0.5 rounded-lg bg-slate-500/15 hover:bg-rose-500/20 hover:text-rose-600 text-[11px] font-bold transition cursor-pointer">🚪 離開房間</button>
+        </div>
+        <div id="mp-race-lanes" class="flex flex-col gap-1"></div>
       </div>
 
       <!-- 最大化可見區域：互動式鍵盤 + 基準鍵對齊浮動半透明雙手 + 動態連線 -->
@@ -2280,6 +2290,123 @@ body.fx-screen-shake {
     </div>
   </div>
 
+  <!-- 🏁 多人即時對戰大廳彈窗 -->
+  <div id="mp-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-rose-500/35 flex flex-col gap-4" style="max-height: 86vh; overflow-y: auto;">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 data-i18n="mpTitle" class="text-xl font-black text-rose-600 dark:text-rose-400">🏁 多人即時賽車對戰</h3>
+          <p data-i18n="mpSubtitle" class="text-xs opacity-70 mt-0.5">免安裝、零伺服器！房主開房分享房號或連結，2～20 人即時同步 3-2-1 飆速對決。</p>
+        </div>
+        <button id="btn-close-mp" type="button" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+      </div>
+
+      <!-- 尚未連線：開房 / 加入房間 -->
+      <div id="mp-pane-entry" class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1 text-xs font-bold">
+          <span data-i18n="mpNickLbl">你的賽車手暱稱</span>
+          <input id="mp-nick-input" type="text" maxlength="16" placeholder="例如：502-08 小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold focus:outline-none focus:ring-2 focus:ring-rose-500">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="rounded-xl p-3.5 border border-rose-500/30 bg-rose-500/5 flex flex-col gap-2">
+            <div data-i18n="mpHostTitle" class="text-sm font-black">👑 我當房主開房</div>
+            <label class="flex items-center justify-between gap-2 text-xs font-bold">
+              <span data-i18n="mpRaceModeLbl">比賽題型</span>
+              <select id="mp-race-mode" class="rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent text-xs font-bold cursor-pointer">
+                <option value="top400" data-i18n="mpModeTop400">⚡ 高頻詞彙競速</option>
+                <option value="allpool" data-i18n="mpModeAllPool">🔥 全詞庫進階賽</option>
+                <option value="lesson" data-i18n="mpModeLesson">🔤 新手指法賽 (1–3 課)</option>
+                <option value="article" data-i18n="mpModeArticle">📜 自訂文章／短文飆速</option>
+              </select>
+            </label>
+            <label id="mp-lesson-wrap" class="hidden flex items-center justify-between gap-2 text-xs font-bold">
+              <span data-i18n="mpLessonPickLbl">指法範圍</span>
+              <select id="mp-lesson-id" class="rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent text-xs font-bold cursor-pointer">
+                <option value="1">第 1 課（基準排）</option>
+                <option value="2">第 1～2 課（基準＋中段）</option>
+                <option value="3">第 1～3 課（含上排）</option>
+              </select>
+            </label>
+            <label id="mp-word-count-wrap" class="flex items-center justify-between gap-2 text-xs font-bold">
+              <span data-i18n="mpWordCountLbl">比賽題數</span>
+              <select id="mp-word-count" class="rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent text-xs font-bold cursor-pointer">
+                <option value="12">12 題（極速短跑）</option>
+                <option value="20" selected>20 題（標準賽）</option>
+                <option value="32">32 題（耐力賽）</option>
+              </select>
+            </label>
+            <div id="mp-article-wrap" class="hidden flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-[11px] font-bold">
+                <span data-i18n="mpArticleHint">貼上課文或短文：</span>
+                <button id="btn-mp-fill-sample" type="button" data-i18n="mpFillSampleBtn" class="text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">📝 帶入範例短文</button>
+              </div>
+              <textarea id="mp-article-input" rows="3" placeholder="貼上任何文章、詩詞或英文短文..." class="w-full rounded-lg px-2.5 py-1.5 border border-slate-400/30 bg-transparent text-xs focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+            </div>
+            <button id="btn-mp-create" type="button" data-i18n="mpHostBtn" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-black shadow-sm transition cursor-pointer">🚀 建立對戰房間</button>
+          </div>
+
+          <div class="rounded-xl p-3.5 border border-sky-500/30 bg-sky-500/5 flex flex-col gap-2.5">
+            <div data-i18n="mpJoinTitle" class="text-sm font-black">🎮 加入朋友房間</div>
+            <input id="mp-room-input" type="text" maxlength="8" placeholder="輸入 6 碼房號" class="rounded-lg px-3 py-1.5 border border-slate-400/30 bg-transparent text-sm font-mono font-black uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <button id="btn-mp-join" type="button" data-i18n="mpJoinBtn" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-black shadow-sm transition cursor-pointer">⚡ 加入房間</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 已在房間大廳：房號、邀請連結、玩家列表、開始比賽 -->
+      <div id="mp-pane-lobby" class="hidden flex flex-col gap-3">
+        <div class="rounded-xl p-3.5 border border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold opacity-75">房號 (Room Code)</div>
+            <div id="mp-lobby-code" title="點擊複製房號" class="text-2xl font-mono font-black tracking-widest text-amber-600 dark:text-amber-400 select-all cursor-pointer">------</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-mp-copy-code" type="button" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition cursor-pointer">📋 複製房號</button>
+            <button id="btn-mp-copy-invite" type="button" data-i18n="mpCopyInviteBtn" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">🔗 複製邀請連結</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span data-i18n="mpPlayersLbl">已加入的賽車手</span>
+            <span id="mp-player-count" class="opacity-70">1 人</span>
+          </div>
+          <div id="mp-lobby-players" class="flex flex-col gap-1.5"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-400/20">
+          <button id="btn-mp-leave" type="button" data-i18n="mpLeaveBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:bg-slate-400/15 text-xs font-bold transition cursor-pointer">🚪 離開房間</button>
+          <button id="btn-mp-start-race" type="button" data-i18n="mpStartRaceBtn" class="hidden px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black shadow-sm transition cursor-pointer">🏁 開始比賽 (3-2-1)</button>
+          <span id="mp-wait-host-msg" data-i18n="mpWaitHostMsg" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400">⏳ 等待房主按下開始比賽...</span>
+        </div>
+      </div>
+
+      <div id="mp-status-msg" class="text-xs font-bold opacity-80 min-h-[1rem]"></div>
+    </div>
+  </div>
+
+  <!-- 🏁 3-2-1 同步起跑倒數全螢幕覆蓋層 -->
+  <div id="mp-countdown-overlay" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center pointer-events-none" style="z-index: 70;">
+    <div id="mp-countdown-num" class="text-white font-black drop-shadow-2xl" style="font-size: clamp(5rem, 16vw, 10rem);">3</div>
+  </div>
+
+  <!-- 🏆 多人即時對戰頒獎台彈窗 -->
+  <div id="mp-podium-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-amber-500/40 flex flex-col gap-4" style="max-height: 85vh; overflow-y: auto;">
+      <div class="flex items-center justify-between">
+        <h3 data-i18n="mpPodiumTitle" class="text-xl font-black text-amber-600 dark:text-amber-400">🏆 對戰即時頒獎台</h3>
+        <button id="btn-close-mp-podium" type="button" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+      </div>
+      <div id="mp-podium-top3" class="grid grid-cols-3 gap-2 items-end pt-2"></div>
+      <div id="mp-podium-rest" class="flex flex-col gap-1.5"></div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-400/20">
+        <button id="btn-mp-podium-leave" type="button" data-i18n="mpLeaveBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:bg-slate-400/15 text-xs font-bold transition cursor-pointer">🚪 離開房間</button>
+        <button id="btn-mp-rematch" type="button" data-i18n="mpRematchBtn" class="hidden px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-black shadow-sm transition cursor-pointer">🔄 再戰一局 (3-2-1)</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 班級英雄榜分享連結 (#lb=...) 頒獎彈窗 -->
   <div id="class-lb-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface-card rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-amber-500/40 flex flex-col gap-4" style="max-height: 86vh; overflow-y: auto;">
@@ -2624,6 +2751,30 @@ const I18N = {
     hwCopyLbLinkBtn: '🔗 複製英雄榜連結',
     hwCopyLbLinkDone: '✅ 已複製班級英雄榜連結！貼到 LINE／Google Classroom 全班點開即看排名。',
     classLbChallengeBtn: '🚀 我也要挑戰榜首！',
+    navMp: '🏁 多人對戰',
+    mpTitle: '🏁 多人即時賽車對戰',
+    mpSubtitle: '免安裝、零伺服器！房主開房分享房號或連結，2～20 人即時同步 3-2-1 飆速對決。',
+    mpNickLbl: '你的賽車手暱稱',
+    mpHostTitle: '👑 我當房主開房',
+    mpRaceModeLbl: '比賽題型',
+    mpModeTop400: '⚡ 高頻詞彙競速',
+    mpModeAllPool: '🔥 全詞庫進階賽',
+    mpModeLesson: '🔤 新手指法賽 (1–3 課)',
+    mpModeArticle: '📜 自訂文章／短文飆速',
+    mpLessonPickLbl: '指法範圍',
+    mpWordCountLbl: '比賽題數',
+    mpArticleHint: '貼上課文或短文：',
+    mpFillSampleBtn: '📝 帶入範例短文',
+    mpHostBtn: '🚀 建立對戰房間',
+    mpJoinTitle: '🎮 加入朋友房間',
+    mpJoinBtn: '⚡ 加入房間',
+    mpCopyInviteBtn: '🔗 複製邀請連結',
+    mpPlayersLbl: '已加入的賽車手',
+    mpLeaveBtn: '🚪 離開房間',
+    mpStartRaceBtn: '🏁 開始比賽 (3-2-1)',
+    mpWaitHostMsg: '⏳ 等待房主按下開始比賽...',
+    mpPodiumTitle: '🏆 對戰即時頒獎台',
+    mpRematchBtn: '🔄 再戰一局 (3-2-1)',
 
     // 學習報告頁
     repTotalKeys: '累計總擊鍵數',
@@ -3094,6 +3245,30 @@ const I18N = {
     hwCopyLbLinkBtn: '🔗 Copy Leaderboard Link',
     hwCopyLbLinkDone: '✅ Leaderboard link copied! Share it so the whole class can view the podium.',
     classLbChallengeBtn: '🚀 Challenge the Top Spot!',
+    navMp: '🏁 Multiplayer',
+    mpTitle: '🏁 Live Multiplayer Typing Race',
+    mpSubtitle: 'Zero setup! Host a room, share the 6-char code or link, and race 2–20 players live.',
+    mpNickLbl: 'Your Racer Nickname',
+    mpHostTitle: '👑 Host a Room',
+    mpRaceModeLbl: 'Race Mode',
+    mpModeTop400: '⚡ High-Freq Words',
+    mpModeAllPool: '🔥 Full-Deck Pro Race',
+    mpModeLesson: '🔤 Beginner Home-Row (L1–3)',
+    mpModeArticle: '📜 Custom Article Sprint',
+    mpLessonPickLbl: 'Lesson Scope',
+    mpWordCountLbl: 'Race Length',
+    mpArticleHint: 'Paste text or article:',
+    mpFillSampleBtn: '📝 Load Sample Text',
+    mpHostBtn: '🚀 Create Room',
+    mpJoinTitle: '🎮 Join a Room',
+    mpJoinBtn: '⚡ Join Room',
+    mpCopyInviteBtn: '🔗 Copy Invite Link',
+    mpPlayersLbl: 'Racers in Lobby',
+    mpLeaveBtn: '🚪 Leave Room',
+    mpStartRaceBtn: '🏁 Start Race (3-2-1)',
+    mpWaitHostMsg: '⏳ Waiting for host to start...',
+    mpPodiumTitle: '🏆 Live Race Podium',
+    mpRematchBtn: '🔄 Rematch (3-2-1)',
 
     // Reports
     repTotalKeys: 'Total Keystrokes',
@@ -4119,6 +4294,30 @@ const I18N = {
     hwCopyLbLinkBtn: '🔗 Copy Leaderboard Link',
     hwCopyLbLinkDone: '✅ Leaderboard link copied! Share it so the whole class can view the podium.',
     classLbChallengeBtn: '🚀 Challenge the Top Spot!',
+    navMp: '🏁 Multiplayer',
+    mpTitle: '🏁 Live Multiplayer Typing Race',
+    mpSubtitle: 'Zero setup! Host a room, share the 6-char code or link, and race 2–20 players live.',
+    mpNickLbl: 'Your Racer Nickname',
+    mpHostTitle: '👑 Host a Room',
+    mpRaceModeLbl: 'Race Mode',
+    mpModeTop400: '⚡ High-Freq Words',
+    mpModeAllPool: '🔥 Full-Deck Pro Race',
+    mpModeLesson: '🔤 Beginner Home-Row (L1–3)',
+    mpModeArticle: '📜 Custom Article Sprint',
+    mpLessonPickLbl: 'Lesson Scope',
+    mpWordCountLbl: 'Race Length',
+    mpArticleHint: 'Paste text or article:',
+    mpFillSampleBtn: '📝 Load Sample Text',
+    mpHostBtn: '🚀 Create Room',
+    mpJoinTitle: '🎮 Join a Room',
+    mpJoinBtn: '⚡ Join Room',
+    mpCopyInviteBtn: '🔗 Copy Invite Link',
+    mpPlayersLbl: 'Racers in Lobby',
+    mpLeaveBtn: '🚪 Leave Room',
+    mpStartRaceBtn: '🏁 Start Race (3-2-1)',
+    mpWaitHostMsg: '⏳ Waiting for host to start...',
+    mpPodiumTitle: '🏆 Live Race Podium',
+    mpRematchBtn: '🔄 Rematch (3-2-1)',
 
     repTotalKeys: 'Pulsaciones totales',
     repAvgSpeed: 'Velocidad media',
@@ -39457,7 +39656,7 @@ function computeLocalLeaderboardRows(layout) {
   if (typeof profilesStore === 'undefined' || !profilesStore || !profilesStore.profiles) {
     return { mode: 'personal', rows };
   }
-  const activeId = profilesStore.activeId;
+  const activeId = profilesStore.activeProfileId || profilesStore.activeId;
   const allProfs = Object.entries(profilesStore.profiles);
   const multiRows = [];
 
@@ -40280,6 +40479,588 @@ if (typeof TypingEventBus !== 'undefined') {
   TypingEventBus.on('correct', ({ combo }) => {
     if (combo > 0 && combo % 15 === 0) PetEngine.reactToTyping('excited');
   });
+}
+
+
+/* === js/multiplayer.js === */
+/**
+ * ============================================================
+ * Typing Studio — 多人即時賽車對戰引擎 (js/multiplayer.js)
+ * 100% 零外部 JS CDN 依賴：內建輕量純原生 WebSocket MQTT 3.1.1 客戶端
+ * 平常練習零網路連線；僅於點選「開房 / 加入房間」時連上公開 WSS (443) 節點
+ * 支援 2～20+ 人同房、同題同步 3-2-1 倒數、即時多車競速與頒獎台
+ * ============================================================
+ */
+
+const MP_BROKERS = [
+  'wss://broker.emqx.io:8084/mqtt',
+  'wss://broker.hivemq.com:8884/mqtt'
+];
+
+const MP_CAR_COLORS = [
+  { body: '#ef4444', dark: '#991b1b', stripe: '#facc15' }, // 紅
+  { body: '#0ea5e9', dark: '#0369a1', stripe: '#fde047' }, // 藍
+  { body: '#10b981', dark: '#047857', stripe: '#fef08a' }, // 綠
+  { body: '#a855f7', dark: '#6b21a8', stripe: '#facc15' }, // 紫
+  { body: '#f97316', dark: '#9a3412', stripe: '#fef9c3' }, // 橘
+  { body: '#ec4899', dark: '#9d174d', stripe: '#fde047' }, // 粉
+  { body: '#14b8a6', dark: '#115e59', stripe: '#fef08a' }, // 青
+  { body: '#eab308', dark: '#854d0e', stripe: '#ffffff' }  // 黃
+];
+
+// ==================== 輕量純 JS MQTT 3.1.1 over WebSocket 編解碼 ====================
+const MiniMqtt = {
+  encodeUtf8(str) {
+    const bytes = new TextEncoder().encode(String(str || ''));
+    const out = new Uint8Array(2 + bytes.length);
+    out[0] = (bytes.length >> 8) & 0xff;
+    out[1] = bytes.length & 0xff;
+    out.set(bytes, 2);
+    return out;
+  },
+  encodeRemLen(len) {
+    const out = [];
+    let x = len;
+    do {
+      let b = x % 128;
+      x = Math.floor(x / 128);
+      if (x > 0) b |= 0x80;
+      out.push(b);
+    } while (x > 0);
+    return new Uint8Array(out);
+  },
+  concat(parts) {
+    const total = parts.reduce((s, p) => s + p.length, 0);
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (const p of parts) { out.set(p, off); off += p.length; }
+    return out;
+  },
+  buildConnect(clientId) {
+    const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x3c]);
+    const pl = this.encodeUtf8(clientId);
+    return this.concat([new Uint8Array([0x10]), this.encodeRemLen(vh.length + pl.length), vh, pl]);
+  },
+  buildSubscribe(packetId, topic) {
+    const vh = new Uint8Array([(packetId >> 8) & 0xff, packetId & 0xff]);
+    const t = this.encodeUtf8(topic);
+    const qos = new Uint8Array([0x00]);
+    return this.concat([new Uint8Array([0x82]), this.encodeRemLen(vh.length + t.length + 1), vh, t, qos]);
+  },
+  buildPublish(topic, textPayload) {
+    const t = this.encodeUtf8(topic);
+    const pl = new TextEncoder().encode(String(textPayload || ''));
+    return this.concat([new Uint8Array([0x30]), this.encodeRemLen(t.length + pl.length), t, pl]);
+  },
+  buildPing() {
+    return new Uint8Array([0xc0, 0x00]);
+  },
+  parsePackets(buf) {
+    const packets = [];
+    let off = 0;
+    while (off < buf.length) {
+      if (off + 2 > buf.length) break;
+      const header = buf[off];
+      let mult = 1, remLen = 0, idx = off + 1, ok = false;
+      while (idx < buf.length) {
+        const b = buf[idx++];
+        remLen += (b & 0x7f) * mult;
+        mult *= 128;
+        if ((b & 0x80) === 0) { ok = true; break; }
+        if (mult > 128 * 128 * 128) return { packets, rest: new Uint8Array(0) };
+      }
+      if (!ok || idx + remLen > buf.length) break;
+      const type = header >> 4;
+      const body = buf.subarray(idx, idx + remLen);
+      if (type === 2) {
+        packets.push({ type: 'CONNACK' });
+      } else if (type === 3) {
+        const qos = (header >> 1) & 0x03;
+        const tLen = (body[0] << 8) | body[1];
+        const topic = new TextDecoder().decode(body.subarray(2, 2 + tLen));
+        const pStart = 2 + tLen + (qos > 0 ? 2 : 0);
+        const payload = new TextDecoder().decode(body.subarray(pStart));
+        packets.push({ type: 'PUBLISH', topic, payload });
+      }
+      off = idx + remLen;
+    }
+    return { packets, rest: buf.subarray(off) };
+  }
+};
+
+// ==================== 多人對戰狀態機 ====================
+const MpState = {
+  ws: null,
+  recvBuf: new Uint8Array(0),
+  pingTimer: null,
+  heartbeatTimer: null,
+  connected: false,
+  brokerIdx: 0,
+
+  roomCode: '',
+  isHost: false,
+  myId: 'p_' + Math.random().toString(36).slice(2, 9),
+  myName: 'Player',
+  myColorIdx: 0,
+  status: 'idle', // 'idle' | 'lobby' | 'countdown' | 'racing' | 'finished'
+
+  players: {}, // { [id]: { id, name, colorIdx, isHost, pct, speed, acc, finished, finishMs, rank, lastSeen } }
+  raceConfig: null, // { kb, wordsCount, wordSpecs: [...] }
+  raceStartAt: 0,
+  lastProgressSentAt: 0,
+  countdownTimer: null
+};
+
+function generateRoomCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = '';
+  for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+
+function isMultiplayerActive() {
+  return MpState.status === 'countdown' || MpState.status === 'racing';
+}
+
+function mpTopicPrefix() {
+  return `typing-studio/v1/r/${MpState.roomCode}`;
+}
+
+function mpSend(eventName, obj) {
+  if (!MpState.ws || MpState.ws.readyState !== 1 || !MpState.connected) return;
+  const pkt = MiniMqtt.buildPublish(`${mpTopicPrefix()}/${eventName}`, JSON.stringify(obj));
+  MpState.ws.send(pkt);
+}
+
+function mpDisconnect(silent = false) {
+  clearInterval(MpState.pingTimer);
+  clearInterval(MpState.heartbeatTimer);
+  clearInterval(MpState.countdownTimer);
+  MpState.pingTimer = null;
+  MpState.heartbeatTimer = null;
+  MpState.countdownTimer = null;
+  if (MpState.connected && MpState.ws && MpState.ws.readyState === 1) {
+    try { mpSend('leave', { id: MpState.myId }); } catch {}
+  }
+  if (MpState.ws) {
+    try { MpState.ws.close(); } catch {}
+    MpState.ws = null;
+  }
+  MpState.connected = false;
+  MpState.status = 'idle';
+  MpState.roomCode = '';
+  MpState.isHost = false;
+  MpState.players = {};
+  MpState.raceConfig = null;
+  MpState.recvBuf = new Uint8Array(0);
+  if (!silent) {
+    document.getElementById('mp-race-track')?.classList.add('hidden');
+    document.getElementById('mp-countdown-overlay')?.classList.add('hidden');
+    document.getElementById('mp-podium-modal')?.classList.add('hidden');
+    if (typeof updateMpModalUI === 'function') updateMpModalUI();
+  }
+}
+
+function mpConnectAndJoin({ roomCode, isHost, playerName, brokerIdx = 0 }) {
+  mpDisconnect(true);
+  MpState.roomCode = String(roomCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  MpState.isHost = !!isHost;
+  MpState.myName = String(playerName || 'Player').trim().slice(0, 16) || 'Player';
+  MpState.myColorIdx = Math.floor(Math.random() * MP_CAR_COLORS.length);
+  MpState.status = 'lobby';
+  MpState.brokerIdx = brokerIdx;
+  MpState.players = {
+    [MpState.myId]: {
+      id: MpState.myId,
+      name: MpState.myName,
+      colorIdx: MpState.myColorIdx,
+      isHost: MpState.isHost,
+      pct: 0, speed: 0, acc: 100, finished: false, finishMs: 0,
+      lastSeen: Date.now()
+    }
+  };
+
+  if (typeof setMpStatusMsg === 'function') setMpStatusMsg('🔄 正在連線至即時對戰房間...');
+  if (typeof updateMpModalUI === 'function') updateMpModalUI();
+
+  const url = MP_BROKERS[brokerIdx] || MP_BROKERS[0];
+  let ws;
+  try {
+    ws = new WebSocket(url, 'mqtt');
+    ws.binaryType = 'arraybuffer';
+  } catch {
+    if (typeof setMpStatusMsg === 'function') setMpStatusMsg('❌ 無法建立連線，請檢查網路狀態。');
+    return;
+  }
+  MpState.ws = ws;
+
+  let opened = false;
+  const fallbackTimer = setTimeout(() => {
+    if (!opened && brokerIdx + 1 < MP_BROKERS.length) {
+      try { ws.close(); } catch {}
+      mpConnectAndJoin({ roomCode: MpState.roomCode, isHost: MpState.isHost, playerName: MpState.myName, brokerIdx: brokerIdx + 1 });
+    }
+  }, 4500);
+
+  ws.onopen = () => {
+    opened = true;
+    clearTimeout(fallbackTimer);
+    ws.send(MiniMqtt.buildConnect(`ts_${MpState.myId}_${Date.now().toString(36)}`));
+  };
+
+  ws.onmessage = (ev) => {
+    const chunk = new Uint8Array(ev.data);
+    MpState.recvBuf = MiniMqtt.concat([MpState.recvBuf, chunk]);
+    const { packets, rest } = MiniMqtt.parsePackets(MpState.recvBuf);
+    MpState.recvBuf = rest;
+
+    for (const pkt of packets) {
+      if (pkt.type === 'CONNACK') {
+        MpState.connected = true;
+        ws.send(MiniMqtt.buildSubscribe(1, `${mpTopicPrefix()}/#`));
+        if (typeof setMpStatusMsg === 'function') setMpStatusMsg(`✅ 已連線！房號：${MpState.roomCode}`);
+        mpBroadcastPresence();
+        MpState.pingTimer = setInterval(() => {
+          if (ws.readyState === 1) ws.send(MiniMqtt.buildPing());
+        }, 25000);
+        MpState.heartbeatTimer = setInterval(() => {
+          if (MpState.status === 'lobby') mpBroadcastPresence();
+          pruneStaleMpPlayers();
+        }, 3500);
+        if (typeof updateMpModalUI === 'function') updateMpModalUI();
+      } else if (pkt.type === 'PUBLISH') {
+        const sub = pkt.topic.slice(mpTopicPrefix().length + 1);
+        try {
+          const data = JSON.parse(pkt.payload);
+          mpHandleMessage(sub, data);
+        } catch { /* ignore malformed */ }
+      }
+    }
+  };
+
+  ws.onerror = () => {
+    if (!opened && brokerIdx + 1 < MP_BROKERS.length) {
+      clearTimeout(fallbackTimer);
+      mpConnectAndJoin({ roomCode: MpState.roomCode, isHost: MpState.isHost, playerName: MpState.myName, brokerIdx: brokerIdx + 1 });
+    } else if (typeof setMpStatusMsg === 'function') {
+      setMpStatusMsg('⚠️ 連線中斷或被網路防火牆阻擋，請重試。');
+    }
+  };
+
+  ws.onclose = () => {
+    clearTimeout(fallbackTimer);
+    MpState.connected = false;
+  };
+}
+
+function mpBroadcastPresence() {
+  const me = MpState.players[MpState.myId];
+  if (!me) return;
+  me.lastSeen = Date.now();
+  mpSend('join', {
+    id: me.id,
+    name: me.name,
+    colorIdx: me.colorIdx,
+    isHost: me.isHost
+  });
+}
+
+function pruneStaleMpPlayers() {
+  const now = Date.now();
+  let changed = false;
+  for (const [pid, p] of Object.entries(MpState.players)) {
+    if (pid === MpState.myId) continue;
+    if (MpState.status === 'lobby' && now - (p.lastSeen || 0) > 12000) {
+      delete MpState.players[pid];
+      changed = true;
+    }
+  }
+  if (changed && typeof updateMpModalUI === 'function') updateMpModalUI();
+}
+
+function mpHandleMessage(type, data) {
+  if (!data || typeof data !== 'object') return;
+  const now = Date.now();
+
+  if (type === 'join') {
+    if (!data.id) return;
+    const isNew = !MpState.players[data.id];
+    const existing = MpState.players[data.id] || {};
+    MpState.players[data.id] = {
+      id: data.id,
+      name: String(data.name || 'Player').slice(0, 16),
+      colorIdx: Number(data.colorIdx) || 0,
+      isHost: !!data.isHost,
+      pct: existing.pct || 0,
+      speed: existing.speed || 0,
+      acc: existing.acc ?? 100,
+      finished: !!existing.finished,
+      finishMs: existing.finishMs || 0,
+      lastSeen: now
+    };
+    // 新玩家加入時，自己回報一次存在讓對方立刻看到我
+    if (isNew && data.id !== MpState.myId && MpState.status === 'lobby') {
+      mpBroadcastPresence();
+    }
+    if (typeof updateMpModalUI === 'function') updateMpModalUI();
+    if (MpState.status === 'racing') renderMpRaceTrack();
+  } else if (type === 'leave') {
+    if (data.id && data.id !== MpState.myId && MpState.players[data.id]) {
+      delete MpState.players[data.id];
+      if (typeof updateMpModalUI === 'function') updateMpModalUI();
+      if (MpState.status === 'racing') renderMpRaceTrack();
+    }
+  } else if (type === 'start') {
+    // 房主廣播開賽！支援 4 種題型（top400 / allpool / lesson / article）
+    if (!data.kb) return;
+    const hasContent = (Array.isArray(data.words) && data.words.length > 0)
+      || (Array.isArray(data.lessonCodes) && data.lessonCodes.length > 0)
+      || (typeof data.text === 'string' && data.text.trim().length > 0);
+    if (!hasContent) return;
+    MpState.raceConfig = data;
+    Object.values(MpState.players).forEach(p => {
+      p.pct = 0; p.speed = 0; p.acc = 100; p.finished = false; p.finishMs = 0;
+    });
+    startMpCountdownAndRace(data);
+  } else if (type === 'prog') {
+    if (!data.id || data.id === MpState.myId) return;
+    const p = MpState.players[data.id] || {
+      id: data.id, name: data.name || 'Player', colorIdx: data.colorIdx || 0, isHost: false
+    };
+    p.pct = Math.max(0, Math.min(100, Number(data.pct) || 0));
+    p.speed = Math.round(Number(data.speed) || 0);
+    p.acc = Math.round(Number(data.acc) ?? 100);
+    p.lastSeen = now;
+    MpState.players[data.id] = p;
+    renderMpRaceTrack();
+  } else if (type === 'finish') {
+    if (!data.id) return;
+    const p = MpState.players[data.id] || {
+      id: data.id, name: data.name || 'Player', colorIdx: data.colorIdx || 0, isHost: false
+    };
+    p.pct = 100;
+    p.speed = Math.round(Number(data.speed) || 0);
+    p.acc = Math.round(Number(data.acc) ?? 100);
+    p.finished = true;
+    p.finishMs = Number(data.finishMs) || 1;
+    p.lastSeen = now;
+    MpState.players[data.id] = p;
+    renderMpRaceTrack();
+    if (MpState.players[MpState.myId]?.finished) {
+      renderMpPodiumModal();
+    }
+  }
+}
+
+// ==================== 房主抽取同一份公平題組並廣播開賽（支援 4 種題型） ====================
+function mpHostStartRace(opts = {}) {
+  if (!MpState.isHost || !MpState.connected) return;
+  const kb = (typeof getActiveLayout === 'function') ? getActiveLayout() : 'zhuyin';
+  const mode = String(opts.mode || 'top400');
+  const count = Math.max(8, Math.min(40, Number(opts.wordCount) || 20));
+  const lessonId = Math.max(1, Math.min(3, Number(opts.lessonId) || 1));
+  const customText = String(opts.customText || '').trim();
+
+  let payload = { kb, mode, startedBy: MpState.myId, ts: Date.now() };
+  if (mode === 'article') {
+    const fallbackSample = (typeof TEACHER_SAMPLE_ARTICLES !== 'undefined' && TEACHER_SAMPLE_ARTICLES[kb])
+      ? TEACHER_SAMPLE_ARTICLES[kb]
+      : 'Typing Studio multiplayer race is ready to go.';
+    payload.text = (customText || fallbackSample).slice(0, 600);
+  } else if (mode === 'lesson') {
+    const codes = (typeof pickMultiplayerLessonCodes === 'function')
+      ? pickMultiplayerLessonCodes(kb, lessonId, count)
+      : [];
+    if (!codes.length) return;
+    payload.lessonId = lessonId;
+    payload.lessonCodes = codes;
+  } else {
+    const words = (typeof pickMultiplayerRaceWords === 'function')
+      ? pickMultiplayerRaceWords(kb, count, mode === 'allpool')
+      : [];
+    if (!words || words.length === 0) return;
+    payload.words = words;
+  }
+  mpSend('start', payload);
+}
+
+function startMpCountdownAndRace(raceData) {
+  MpState.status = 'countdown';
+  document.getElementById('mp-modal')?.classList.add('hidden');
+  document.getElementById('mp-podium-modal')?.classList.add('hidden');
+
+  if (typeof applyMultiplayerRacePrompt === 'function') {
+    applyMultiplayerRacePrompt(raceData);
+  }
+  renderMpRaceTrack();
+
+  const overlay = document.getElementById('mp-countdown-overlay');
+  const numEl = document.getElementById('mp-countdown-num');
+  if (overlay && numEl) {
+    overlay.classList.remove('hidden');
+    let sec = 3;
+    numEl.textContent = String(sec);
+    if (typeof playGamifySynth === 'function') playGamifySynth('inflate', { stage: 2, preview: true });
+    clearInterval(MpState.countdownTimer);
+    MpState.countdownTimer = setInterval(() => {
+      sec--;
+      if (sec > 0) {
+        numEl.textContent = String(sec);
+        if (typeof playGamifySynth === 'function') playGamifySynth('inflate', { stage: 4 - sec, preview: true });
+      } else {
+        clearInterval(MpState.countdownTimer);
+        numEl.textContent = 'GO! 🏁';
+        if (typeof playGamifySynth === 'function') playGamifySynth('firework', { preview: true });
+        MpState.status = 'racing';
+        MpState.raceStartAt = Date.now();
+        if (typeof state !== 'undefined') state.startTime = MpState.raceStartAt;
+        setTimeout(() => overlay.classList.add('hidden'), 520);
+      }
+    }, 850);
+  } else {
+    MpState.status = 'racing';
+    MpState.raceStartAt = Date.now();
+  }
+}
+
+function mpReportMyProgress(cursor, total, speed, acc) {
+  if (MpState.status !== 'racing') return;
+  const pct = total > 0 ? Math.min(100, Math.round((cursor / total) * 100)) : 0;
+  const me = MpState.players[MpState.myId];
+  if (me) {
+    me.pct = pct;
+    me.speed = Math.round(speed || 0);
+    me.acc = Math.round(acc ?? 100);
+  }
+  renderMpRaceTrack();
+  const now = Date.now();
+  if (now - MpState.lastProgressSentAt >= 220 || pct >= 100) {
+    MpState.lastProgressSentAt = now;
+    mpSend('prog', {
+      id: MpState.myId,
+      name: MpState.myName,
+      colorIdx: MpState.myColorIdx,
+      pct,
+      speed: Math.round(speed || 0),
+      acc: Math.round(acc ?? 100)
+    });
+  }
+}
+
+function mpReportMyFinish(speed, acc) {
+  if (MpState.status !== 'racing') return;
+  const finishMs = Math.max(100, Date.now() - (MpState.raceStartAt || Date.now()));
+  const me = MpState.players[MpState.myId];
+  if (me) {
+    me.pct = 100;
+    me.speed = Math.round(speed || 0);
+    me.acc = Math.round(acc ?? 100);
+    me.finished = true;
+    me.finishMs = finishMs;
+  }
+  MpState.status = 'finished';
+  mpSend('finish', {
+    id: MpState.myId,
+    name: MpState.myName,
+    colorIdx: MpState.myColorIdx,
+    speed: Math.round(speed || 0),
+    acc: Math.round(acc ?? 100),
+    finishMs
+  });
+  renderMpRaceTrack();
+  renderMpPodiumModal();
+}
+
+function buildMiniF1CarSvg(colorIdx) {
+  const c = MP_CAR_COLORS[Math.abs(Number(colorIdx) || 0) % MP_CAR_COLORS.length];
+  return `<svg width="42" height="22" viewBox="0 0 58 30">
+    <polygon points="0,18 9,14 7,18 9,21" fill="#facc15"/>
+    <path d="M8 8 L15 8 L16 15 L11 15 Z" fill="${c.body}" stroke="${c.dark}" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M10 15 L22 13 L29 10 L39 14 L54 17 L55 21 L10 21 Z" fill="${c.body}" stroke="${c.dark}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="25" cy="11" r="4" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+    <path d="M13 18 L51 19" stroke="${c.stripe}" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="17" cy="21" r="5.5" fill="#1e293b" stroke="#f8fafc" stroke-width="2"/>
+    <circle cx="43" cy="21" r="5" fill="#1e293b" stroke="#f8fafc" stroke-width="2"/>
+  </svg>`;
+}
+
+function renderMpRaceTrack() {
+  const wrap = document.getElementById('mp-race-track');
+  const lanesEl = document.getElementById('mp-race-lanes');
+  const roomLbl = document.getElementById('mp-track-room-label');
+  if (!wrap || !lanesEl) return;
+  const active = MpState.status === 'countdown' || MpState.status === 'racing' || MpState.status === 'finished';
+  wrap.classList.toggle('hidden', !active);
+  if (!active) return;
+
+  if (roomLbl) roomLbl.textContent = `🏁 房號 ${MpState.roomCode}`;
+  const list = Object.values(MpState.players).sort((a, b) => {
+    if (a.finished && b.finished) return a.finishMs - b.finishMs;
+    if (a.finished !== b.finished) return a.finished ? -1 : 1;
+    return (b.pct - a.pct) || (b.speed - a.speed);
+  });
+
+  lanesEl.innerHTML = list.slice(0, 6).map((p, idx) => {
+    const isMe = p.id === MpState.myId;
+    const c = MP_CAR_COLORS[Math.abs(p.colorIdx || 0) % MP_CAR_COLORS.length];
+    const rankTag = p.finished ? (idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`) : `#${idx + 1}`;
+    const unit = (typeof t === 'function') ? t('speedUnit') : '鍵/分';
+    return `
+      <div class="flex items-center gap-2.5 text-xs font-bold py-0.5">
+        <span class="w-6 text-center shrink-0">${rankTag}</span>
+        <span class="w-24 truncate shrink-0 ${isMe ? 'text-sky-600 dark:text-sky-400 font-black' : 'opacity-85'}">${escapeHtml(p.name)}</span>
+        <div class="relative flex-1 rounded-full bg-slate-400/20 overflow-visible mx-2" style="height:10px;">
+          <div class="h-full rounded-full transition-all" style="width:${p.pct}%;background:${c.body};opacity:0.75;"></div>
+          <span class="absolute flex items-center" style="left:${p.pct}%;top:50%;transform:translate(-50%,-54%);transition:left 0.2s linear;">${buildMiniF1CarSvg(p.colorIdx)}</span>
+          <span class="absolute" style="right:-8px;top:50%;transform:translateY(-54%);font-size:16px;">🏁</span>
+        </div>
+        <span class="shrink-0 tabular-nums text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-slate-500/10" style="min-width:118px;text-align:right;">${p.speed} ${unit} · ${p.acc}%</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderMpPodiumModal() {
+  const modal = document.getElementById('mp-podium-modal');
+  const podEl = document.getElementById('mp-podium-top3');
+  const restEl = document.getElementById('mp-podium-rest');
+  const rematchBtn = document.getElementById('btn-mp-rematch');
+  if (!modal || !podEl || !restEl) return;
+
+  const list = Object.values(MpState.players).sort((a, b) => {
+    if (a.finished && b.finished) return a.finishMs - b.finishMs;
+    if (a.finished !== b.finished) return a.finished ? -1 : 1;
+    return (b.pct - a.pct) || (b.speed - a.speed);
+  });
+
+  const podOrder = [
+    { idx: 1, medal: '🥈 #2', cls: 'py-3 border-slate-400/40 bg-slate-400/10' },
+    { idx: 0, medal: '🥇 #1', cls: 'py-5 border-amber-400/70 bg-amber-500/15' },
+    { idx: 2, medal: '🥉 #3', cls: 'py-2.5 border-orange-400/40 bg-orange-500/10' }
+  ];
+  podEl.innerHTML = podOrder.map(o => {
+    const p = list[o.idx];
+    if (!p) return '<div></div>';
+    return `
+      <div class="rounded-xl border ${o.cls} px-2 text-center flex flex-col items-center gap-1">
+        <div class="text-sm font-black">${o.medal}</div>
+        <div>${buildMiniF1CarSvg(p.colorIdx)}</div>
+        <div class="text-xs sm:text-sm font-bold truncate w-full">${escapeHtml(p.name)}</div>
+        <div class="text-sm font-black text-sky-600 dark:text-sky-400 tabular-nums">${p.finished ? `${p.speed} 鍵/分` : `${p.pct}%`}</div>
+        <div class="text-[11px] opacity-75">${p.finished ? `${(p.finishMs / 1000).toFixed(1)}s · ${p.acc}%` : '競速中...'}</div>
+      </div>
+    `;
+  }).join('');
+
+  restEl.innerHTML = list.slice(3).map((p, i) => `
+    <div class="flex items-center justify-between px-3 py-1.5 rounded-xl border border-slate-400/20 text-xs font-bold">
+      <span>#${i + 4} ${escapeHtml(p.name)}</span>
+      <span class="tabular-nums">${p.finished ? `${p.speed} 鍵/分 · ${(p.finishMs / 1000).toFixed(1)}s · ${p.acc}%` : `${p.pct}% 競速中...`}</span>
+    </div>
+  `).join('');
+
+  if (rematchBtn) rematchBtn.classList.toggle('hidden', !MpState.isHost);
+  modal.classList.remove('hidden');
 }
 
 
@@ -41929,7 +42710,8 @@ function renderPrompt() {
     wordsEl.classList.remove('flex');
     articleEl.classList.remove('hidden');
     articleEl.classList.add('flex');
-    if (articleProgWrap) articleProgWrap.classList.remove('hidden');
+    const isMpRace = (typeof isMultiplayerActive === 'function' && isMultiplayerActive()) || (typeof MpState !== 'undefined' && MpState.status === 'finished');
+    if (articleProgWrap) articleProgWrap.classList.toggle('hidden', isMpRace);
 
     const { tokens } = state.articleData;
     const totalTargets = state.flatTargets.length || 1;
@@ -43403,8 +44185,14 @@ function handleKeyDown(e) {
   // 單獨按下 Shift 修飾鍵時不視為打錯，等待下一個主鍵一起觸發
   if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') return;
 
+  // 倒數起跑期間鎖定鍵盤輸入（防止偷跑）
+  if (typeof MpState !== 'undefined' && MpState.status === 'countdown') {
+    e.preventDefault();
+    return;
+  }
+
   // 若匯入、帳號、作業或分享彈窗開啟，或在輸入文字框內，放行正常打字
-  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-briefing-modal', 'hw-complete-modal', 'share-card-modal', 'about-modal', 'class-lb-modal'];
+  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-briefing-modal', 'hw-complete-modal', 'share-card-modal', 'about-modal', 'class-lb-modal', 'mp-modal', 'mp-podium-modal'];
   for (const mid of modalIds) {
     const mEl = document.getElementById(mid);
     if (mEl && !mEl.classList.contains('hidden')) return;
@@ -43505,6 +44293,13 @@ function handleKeyDown(e) {
         TypingEventBus.emit('wordComplete', { word: completedWord, combo: state.combo, now: nowMs });
       }
     }
+    if (typeof MpState !== 'undefined' && MpState.status === 'racing' && typeof mpReportMyProgress === 'function') {
+      const minsMp = Math.max((Date.now() - (state.startTime || Date.now())) / 60000, 0.01);
+      const liveSpeedMp = Math.round(state.typedCount / minsMp);
+      const totMp = state.typedCount + state.errorCount;
+      const liveAccMp = totMp > 0 ? Math.round((state.typedCount / totMp) * 100) : 100;
+      mpReportMyProgress(state.cursor, state.flatTargets.length, liveSpeedMp, liveAccMp);
+    }
 
     if (pressedEl) {
       pressedEl.classList.add('pressed-ok');
@@ -43585,6 +44380,14 @@ function onDrillComplete() {
   const kbStDone = getLayoutStats(layout);
   kbStDone.history.unshift({ time: nowStr, label, speed, accuracy, keys: state.typedCount });
   if (kbStDone.history.length > 50) kbStDone.history.pop();
+
+  // 多人即時賽車對戰完賽：廣播完賽時間與成績並顯示即時頒獎台
+  if (typeof MpState !== 'undefined' && MpState.status === 'racing' && typeof mpReportMyFinish === 'function') {
+    state.articleData = null;
+    persistData();
+    mpReportMyFinish(speed, accuracy);
+    return;
+  }
 
   // 更新每日打卡與 XP 獎勵
   updateDailyStreak();
@@ -47010,6 +47813,225 @@ function initTeacherAndShareStudio() {
   });
   openClassLeaderboardFromHash();
   window.addEventListener('hashchange', openClassLeaderboardFromHash);
+
+  // ==================== 🏁 多人即時賽車對戰 UI 綁定與詞組橋接 ====================
+  window.setMpStatusMsg = (msg) => {
+    const el = document.getElementById('mp-status-msg');
+    if (el) el.textContent = msg || '';
+  };
+
+  window.updateMpModalUI = () => {
+    if (typeof MpState === 'undefined') return;
+    const inLobby = MpState.status !== 'idle';
+    document.getElementById('mp-pane-entry')?.classList.toggle('hidden', inLobby);
+    document.getElementById('mp-pane-lobby')?.classList.toggle('hidden', !inLobby);
+    if (!inLobby) return;
+
+    const codeEl = document.getElementById('mp-lobby-code');
+    if (codeEl) codeEl.textContent = MpState.roomCode || '------';
+    const list = Object.values(MpState.players || {});
+    const cntEl = document.getElementById('mp-player-count');
+    if (cntEl) cntEl.textContent = `${list.length} 人`;
+    const playersEl = document.getElementById('mp-lobby-players');
+    if (playersEl) {
+      playersEl.innerHTML = list.map(p => `
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-xl border ${p.id === MpState.myId ? 'border-sky-500/50 bg-sky-500/10' : 'border-slate-400/20'} text-xs font-bold">
+          <div class="flex items-center gap-2 min-w-0">
+            <span>${typeof buildMiniF1CarSvg === 'function' ? buildMiniF1CarSvg(p.colorIdx) : '🏎️'}</span>
+            <span class="truncate">${escapeHtml(p.name)}</span>
+          </div>
+          <span class="text-[11px] opacity-75 shrink-0">${p.isHost ? '👑 房主' : '🎮 挑戰者'}</span>
+        </div>
+      `).join('');
+    }
+    document.getElementById('btn-mp-start-race')?.classList.toggle('hidden', !MpState.isHost);
+    document.getElementById('mp-wait-host-msg')?.classList.toggle('hidden', MpState.isHost);
+  };
+
+  window.pickMultiplayerRaceWords = (kb, count = 20, useFullPool = false) => {
+    let pool = [];
+    if (kb === 'zhuyin' && typeof wordPool !== 'undefined') pool = wordPool.map(w => w.word);
+    else if (kb === 'en_qwerty' && typeof enWordPool !== 'undefined') pool = enWordPool.map(w => w.word);
+    else if (kb === 'ja_romaji' && typeof jaWordPool !== 'undefined') pool = jaWordPool.map(w => w.word);
+    else if (kb === 'ko_2set' && typeof koWordPool !== 'undefined') pool = koWordPool.map(w => w.word);
+    else if (kb === 'es_qwerty' && typeof esWordPool !== 'undefined') pool = esWordPool.map(w => w.word);
+    else if (typeof globalWordPools !== 'undefined' && Array.isArray(globalWordPools[kb])) {
+      pool = globalWordPools[kb].map(w => w.word);
+    }
+    if (!pool.length) return ['typing', 'studio', 'speed', 'race', 'winner'];
+    const slicePool = useFullPool ? pool : pool.slice(0, Math.min(pool.length, 400));
+    const out = [];
+    const used = new Set();
+    let guard = 0;
+    while (out.length < count && guard < count * 8) {
+      guard++;
+      const w = slicePool[Math.floor(Math.random() * slicePool.length)];
+      if (!w || used.has(w)) continue;
+      used.add(w);
+      out.push(w);
+    }
+    return out;
+  };
+
+  window.pickMultiplayerLessonCodes = (kb, lessonId = 1, groupsCount = 20) => {
+    const unlocked = (typeof getUnlockedKeysForLesson === 'function')
+      ? getUnlockedKeysForLesson(lessonId, kb).filter(c => c !== 'Space')
+      : ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL'];
+    const pool = unlocked.length > 0 ? unlocked : ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL'];
+    const seq = [];
+    for (let g = 0; g < groupsCount; g++) {
+      for (let i = 0; i < 3; i++) {
+        seq.push(pool[Math.floor(Math.random() * pool.length)]);
+      }
+      if (g < groupsCount - 1) seq.push('Space');
+    }
+    return seq;
+  };
+
+  window.applyMultiplayerRacePrompt = (raceData) => {
+    const kb = raceData.kb;
+    if (typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[kb] && getActiveLayout() !== kb) {
+      switchKeyboardLayout(kb);
+    }
+    document.getElementById('view-practice')?.classList.remove('hidden');
+    document.getElementById('view-reports')?.classList.add('hidden');
+    document.getElementById('view-options')?.classList.add('hidden');
+
+    if (raceData.mode === 'lesson' && Array.isArray(raceData.lessonCodes)) {
+      state.tab = 'words';
+      const tokens = [];
+      const targets = [];
+      raceData.lessonCodes.forEach((code, idx) => {
+        const disp = code === 'Space' ? ' ' : (typeof getKeyPrimarySymbol === 'function' ? getKeyPrimarySymbol(code, kb) : (CODE_TO_KEY[code]?.en || ''));
+        const tIdx = targets.length;
+        targets.push({ code, displayZh: disp, tokenIdx: idx, charIdx: 0, isArticle: true, shift: false });
+        tokens.push({ ch: disp, typable: true, codes: [{ code, sym: disp, targetIndex: tIdx }], startTarget: tIdx, endTarget: tIdx });
+      });
+      state.articleData = { tokens, targets };
+      state.flatTargets = targets;
+      state.wordItems = [];
+      resetRoundStats();
+      renderPrompt();
+      updateUI();
+      return;
+    }
+
+    state.tab = 'words';
+    const text = (raceData.mode === 'article' && raceData.text)
+      ? raceData.text
+      : (raceData.words || []).join(' ');
+    const art = buildArticleTypingData(text, kb, state.options.jaRomajiStyle || 'hepburn');
+    state.articleData = art;
+    state.flatTargets = art.targets;
+    state.wordItems = [];
+    resetRoundStats();
+    renderPrompt();
+    updateUI();
+  };
+
+  const openMpModal = (prefillRoom = '') => {
+    const modal = document.getElementById('mp-modal');
+    if (!modal) return;
+    const nickEl = document.getElementById('mp-nick-input');
+    if (nickEl && !nickEl.value.trim()) {
+      nickEl.value = (getActiveProfile() && getActiveProfile().name) || 'Player';
+    }
+    const roomEl = document.getElementById('mp-room-input');
+    if (roomEl && prefillRoom) roomEl.value = prefillRoom.toUpperCase();
+    updateMpModalUI();
+    modal.classList.remove('hidden');
+  };
+
+  document.getElementById('btn-open-mp')?.addEventListener('click', (e) => {
+    openMpModal();
+    e.currentTarget.blur();
+  });
+  document.getElementById('btn-close-mp')?.addEventListener('click', () => {
+    document.getElementById('mp-modal')?.classList.add('hidden');
+  });
+  document.getElementById('btn-mp-create')?.addEventListener('click', () => {
+    const nick = document.getElementById('mp-nick-input')?.value?.trim() || (getActiveProfile() && getActiveProfile().name) || 'Host';
+    const code = generateRoomCode();
+    mpConnectAndJoin({ roomCode: code, isHost: true, playerName: nick });
+  });
+  document.getElementById('btn-mp-join')?.addEventListener('click', () => {
+    const nick = document.getElementById('mp-nick-input')?.value?.trim() || (getActiveProfile() && getActiveProfile().name) || 'Player';
+    const code = (document.getElementById('mp-room-input')?.value || '').trim().toUpperCase();
+    if (!code || code.length < 4) {
+      setMpStatusMsg('⚠️ 請輸入正確的 6 碼房號！');
+      return;
+    }
+    mpConnectAndJoin({ roomCode: code, isHost: false, playerName: nick });
+  });
+  const copyRoomCodeOnly = async () => {
+    if (!MpState.roomCode) return;
+    try { await navigator.clipboard.writeText(MpState.roomCode); } catch (_) {}
+    const btn = document.getElementById('btn-mp-copy-code');
+    if (btn) {
+      const orig = btn.textContent;
+      btn.textContent = '✅ 已複製房號';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    }
+  };
+  document.getElementById('btn-mp-copy-code')?.addEventListener('click', copyRoomCodeOnly);
+  document.getElementById('mp-lobby-code')?.addEventListener('click', copyRoomCodeOnly);
+  document.getElementById('btn-mp-copy-invite')?.addEventListener('click', async (e) => {
+    if (!MpState.roomCode) return;
+    const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const base = isLocal ? 'https://peterkuo.github.io/typing-studio/' : `${location.origin}${location.pathname}`;
+    const url = `${base}?room=${encodeURIComponent(MpState.roomCode)}`;
+    try { await navigator.clipboard.writeText(url); } catch (_) {}
+    const orig = e.currentTarget.textContent;
+    e.currentTarget.textContent = '✅ 已複製邀請連結';
+    setTimeout(() => { e.currentTarget.textContent = orig; }, 1800);
+  });
+  const doMpLeave = () => {
+    mpDisconnect();
+    state.articleData = null;
+    document.getElementById('mp-modal')?.classList.add('hidden');
+    if (state.tab === 'words') generateWordsDrill();
+    else generateLessonDrill();
+    updateUI();
+  };
+  document.getElementById('btn-mp-leave')?.addEventListener('click', doMpLeave);
+  document.getElementById('btn-mp-track-leave')?.addEventListener('click', doMpLeave);
+  document.getElementById('btn-mp-podium-leave')?.addEventListener('click', doMpLeave);
+  document.getElementById('btn-close-mp-podium')?.addEventListener('click', () => {
+    document.getElementById('mp-podium-modal')?.classList.add('hidden');
+  });
+  const syncMpModeControlsUI = () => {
+    const mode = document.getElementById('mp-race-mode')?.value || 'top400';
+    document.getElementById('mp-lesson-wrap')?.classList.toggle('hidden', mode !== 'lesson');
+    document.getElementById('mp-article-wrap')?.classList.toggle('hidden', mode !== 'article');
+    document.getElementById('mp-word-count-wrap')?.classList.toggle('hidden', mode === 'article');
+  };
+  document.getElementById('mp-race-mode')?.addEventListener('change', syncMpModeControlsUI);
+  document.getElementById('btn-mp-fill-sample')?.addEventListener('click', () => {
+    const ta = document.getElementById('mp-article-input');
+    const kb = getActiveLayout();
+    if (ta && typeof TEACHER_SAMPLE_ARTICLES !== 'undefined') {
+      ta.value = TEACHER_SAMPLE_ARTICLES[kb] || TEACHER_SAMPLE_ARTICLES.en_qwerty || '';
+    }
+  });
+  syncMpModeControlsUI();
+
+  const doHostStart = () => {
+    const mode = document.getElementById('mp-race-mode')?.value || 'top400';
+    const wordCount = Number(document.getElementById('mp-word-count')?.value) || 20;
+    const lessonId = Number(document.getElementById('mp-lesson-id')?.value) || 1;
+    const customText = document.getElementById('mp-article-input')?.value || '';
+    mpHostStartRace({ mode, wordCount, lessonId, customText });
+  };
+  document.getElementById('btn-mp-start-race')?.addEventListener('click', doHostStart);
+  document.getElementById('btn-mp-rematch')?.addEventListener('click', doHostStart);
+
+  // 若網址帶有 ?room=XXXXXX 邀請參數，自動開啟多人對戰大廳並預填房號
+  try {
+    const mpRoomParam = new URLSearchParams(window.location.search).get('room');
+    if (mpRoomParam && /^[A-Za-z0-9]{4,8}$/.test(mpRoomParam.trim())) {
+      openMpModal(mpRoomParam.trim());
+    }
+  } catch (_) {}
 }
 
 window.addEventListener('DOMContentLoaded', init);

@@ -987,7 +987,7 @@ function computeLocalLeaderboardRows(layout) {
   if (typeof profilesStore === 'undefined' || !profilesStore || !profilesStore.profiles) {
     return { mode: 'personal', rows };
   }
-  const activeId = profilesStore.activeId;
+  const activeId = profilesStore.activeProfileId || profilesStore.activeId;
   const allProfs = Object.entries(profilesStore.profiles);
   const multiRows = [];
 

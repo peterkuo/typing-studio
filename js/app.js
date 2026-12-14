@@ -1643,7 +1643,8 @@ function renderPrompt() {
     wordsEl.classList.remove('flex');
     articleEl.classList.remove('hidden');
     articleEl.classList.add('flex');
-    if (articleProgWrap) articleProgWrap.classList.remove('hidden');
+    const isMpRace = (typeof isMultiplayerActive === 'function' && isMultiplayerActive()) || (typeof MpState !== 'undefined' && MpState.status === 'finished');
+    if (articleProgWrap) articleProgWrap.classList.toggle('hidden', isMpRace);
 
     const { tokens } = state.articleData;
     const totalTargets = state.flatTargets.length || 1;
@@ -3117,8 +3118,14 @@ function handleKeyDown(e) {
   // 單獨按下 Shift 修飾鍵時不視為打錯，等待下一個主鍵一起觸發
   if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') return;
 
+  // 倒數起跑期間鎖定鍵盤輸入（防止偷跑）
+  if (typeof MpState !== 'undefined' && MpState.status === 'countdown') {
+    e.preventDefault();
+    return;
+  }
+
   // 若匯入、帳號、作業或分享彈窗開啟，或在輸入文字框內，放行正常打字
-  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-briefing-modal', 'hw-complete-modal', 'share-card-modal', 'about-modal', 'class-lb-modal'];
+  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-briefing-modal', 'hw-complete-modal', 'share-card-modal', 'about-modal', 'class-lb-modal', 'mp-modal', 'mp-podium-modal'];
   for (const mid of modalIds) {
     const mEl = document.getElementById(mid);
     if (mEl && !mEl.classList.contains('hidden')) return;
@@ -3219,6 +3226,13 @@ function handleKeyDown(e) {
         TypingEventBus.emit('wordComplete', { word: completedWord, combo: state.combo, now: nowMs });
       }
     }
+    if (typeof MpState !== 'undefined' && MpState.status === 'racing' && typeof mpReportMyProgress === 'function') {
+      const minsMp = Math.max((Date.now() - (state.startTime || Date.now())) / 60000, 0.01);
+      const liveSpeedMp = Math.round(state.typedCount / minsMp);
+      const totMp = state.typedCount + state.errorCount;
+      const liveAccMp = totMp > 0 ? Math.round((state.typedCount / totMp) * 100) : 100;
+      mpReportMyProgress(state.cursor, state.flatTargets.length, liveSpeedMp, liveAccMp);
+    }
 
     if (pressedEl) {
       pressedEl.classList.add('pressed-ok');
@@ -3299,6 +3313,14 @@ function onDrillComplete() {
   const kbStDone = getLayoutStats(layout);
   kbStDone.history.unshift({ time: nowStr, label, speed, accuracy, keys: state.typedCount });
   if (kbStDone.history.length > 50) kbStDone.history.pop();
+
+  // 多人即時賽車對戰完賽：廣播完賽時間與成績並顯示即時頒獎台
+  if (typeof MpState !== 'undefined' && MpState.status === 'racing' && typeof mpReportMyFinish === 'function') {
+    state.articleData = null;
+    persistData();
+    mpReportMyFinish(speed, accuracy);
+    return;
+  }
 
   // 更新每日打卡與 XP 獎勵
   updateDailyStreak();
@@ -6724,6 +6746,225 @@ function initTeacherAndShareStudio() {
   });
   openClassLeaderboardFromHash();
   window.addEventListener('hashchange', openClassLeaderboardFromHash);
+
+  // ==================== 🏁 多人即時賽車對戰 UI 綁定與詞組橋接 ====================
+  window.setMpStatusMsg = (msg) => {
+    const el = document.getElementById('mp-status-msg');
+    if (el) el.textContent = msg || '';
+  };
+
+  window.updateMpModalUI = () => {
+    if (typeof MpState === 'undefined') return;
+    const inLobby = MpState.status !== 'idle';
+    document.getElementById('mp-pane-entry')?.classList.toggle('hidden', inLobby);
+    document.getElementById('mp-pane-lobby')?.classList.toggle('hidden', !inLobby);
+    if (!inLobby) return;
+
+    const codeEl = document.getElementById('mp-lobby-code');
+    if (codeEl) codeEl.textContent = MpState.roomCode || '------';
+    const list = Object.values(MpState.players || {});
+    const cntEl = document.getElementById('mp-player-count');
+    if (cntEl) cntEl.textContent = `${list.length} 人`;
+    const playersEl = document.getElementById('mp-lobby-players');
+    if (playersEl) {
+      playersEl.innerHTML = list.map(p => `
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-xl border ${p.id === MpState.myId ? 'border-sky-500/50 bg-sky-500/10' : 'border-slate-400/20'} text-xs font-bold">
+          <div class="flex items-center gap-2 min-w-0">
+            <span>${typeof buildMiniF1CarSvg === 'function' ? buildMiniF1CarSvg(p.colorIdx) : '🏎️'}</span>
+            <span class="truncate">${escapeHtml(p.name)}</span>
+          </div>
+          <span class="text-[11px] opacity-75 shrink-0">${p.isHost ? '👑 房主' : '🎮 挑戰者'}</span>
+        </div>
+      `).join('');
+    }
+    document.getElementById('btn-mp-start-race')?.classList.toggle('hidden', !MpState.isHost);
+    document.getElementById('mp-wait-host-msg')?.classList.toggle('hidden', MpState.isHost);
+  };
+
+  window.pickMultiplayerRaceWords = (kb, count = 20, useFullPool = false) => {
+    let pool = [];
+    if (kb === 'zhuyin' && typeof wordPool !== 'undefined') pool = wordPool.map(w => w.word);
+    else if (kb === 'en_qwerty' && typeof enWordPool !== 'undefined') pool = enWordPool.map(w => w.word);
+    else if (kb === 'ja_romaji' && typeof jaWordPool !== 'undefined') pool = jaWordPool.map(w => w.word);
+    else if (kb === 'ko_2set' && typeof koWordPool !== 'undefined') pool = koWordPool.map(w => w.word);
+    else if (kb === 'es_qwerty' && typeof esWordPool !== 'undefined') pool = esWordPool.map(w => w.word);
+    else if (typeof globalWordPools !== 'undefined' && Array.isArray(globalWordPools[kb])) {
+      pool = globalWordPools[kb].map(w => w.word);
+    }
+    if (!pool.length) return ['typing', 'studio', 'speed', 'race', 'winner'];
+    const slicePool = useFullPool ? pool : pool.slice(0, Math.min(pool.length, 400));
+    const out = [];
+    const used = new Set();
+    let guard = 0;
+    while (out.length < count && guard < count * 8) {
+      guard++;
+      const w = slicePool[Math.floor(Math.random() * slicePool.length)];
+      if (!w || used.has(w)) continue;
+      used.add(w);
+      out.push(w);
+    }
+    return out;
+  };
+
+  window.pickMultiplayerLessonCodes = (kb, lessonId = 1, groupsCount = 20) => {
+    const unlocked = (typeof getUnlockedKeysForLesson === 'function')
+      ? getUnlockedKeysForLesson(lessonId, kb).filter(c => c !== 'Space')
+      : ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL'];
+    const pool = unlocked.length > 0 ? unlocked : ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL'];
+    const seq = [];
+    for (let g = 0; g < groupsCount; g++) {
+      for (let i = 0; i < 3; i++) {
+        seq.push(pool[Math.floor(Math.random() * pool.length)]);
+      }
+      if (g < groupsCount - 1) seq.push('Space');
+    }
+    return seq;
+  };
+
+  window.applyMultiplayerRacePrompt = (raceData) => {
+    const kb = raceData.kb;
+    if (typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[kb] && getActiveLayout() !== kb) {
+      switchKeyboardLayout(kb);
+    }
+    document.getElementById('view-practice')?.classList.remove('hidden');
+    document.getElementById('view-reports')?.classList.add('hidden');
+    document.getElementById('view-options')?.classList.add('hidden');
+
+    if (raceData.mode === 'lesson' && Array.isArray(raceData.lessonCodes)) {
+      state.tab = 'words';
+      const tokens = [];
+      const targets = [];
+      raceData.lessonCodes.forEach((code, idx) => {
+        const disp = code === 'Space' ? ' ' : (typeof getKeyPrimarySymbol === 'function' ? getKeyPrimarySymbol(code, kb) : (CODE_TO_KEY[code]?.en || ''));
+        const tIdx = targets.length;
+        targets.push({ code, displayZh: disp, tokenIdx: idx, charIdx: 0, isArticle: true, shift: false });
+        tokens.push({ ch: disp, typable: true, codes: [{ code, sym: disp, targetIndex: tIdx }], startTarget: tIdx, endTarget: tIdx });
+      });
+      state.articleData = { tokens, targets };
+      state.flatTargets = targets;
+      state.wordItems = [];
+      resetRoundStats();
+      renderPrompt();
+      updateUI();
+      return;
+    }
+
+    state.tab = 'words';
+    const text = (raceData.mode === 'article' && raceData.text)
+      ? raceData.text
+      : (raceData.words || []).join(' ');
+    const art = buildArticleTypingData(text, kb, state.options.jaRomajiStyle || 'hepburn');
+    state.articleData = art;
+    state.flatTargets = art.targets;
+    state.wordItems = [];
+    resetRoundStats();
+    renderPrompt();
+    updateUI();
+  };
+
+  const openMpModal = (prefillRoom = '') => {
+    const modal = document.getElementById('mp-modal');
+    if (!modal) return;
+    const nickEl = document.getElementById('mp-nick-input');
+    if (nickEl && !nickEl.value.trim()) {
+      nickEl.value = (getActiveProfile() && getActiveProfile().name) || 'Player';
+    }
+    const roomEl = document.getElementById('mp-room-input');
+    if (roomEl && prefillRoom) roomEl.value = prefillRoom.toUpperCase();
+    updateMpModalUI();
+    modal.classList.remove('hidden');
+  };
+
+  document.getElementById('btn-open-mp')?.addEventListener('click', (e) => {
+    openMpModal();
+    e.currentTarget.blur();
+  });
+  document.getElementById('btn-close-mp')?.addEventListener('click', () => {
+    document.getElementById('mp-modal')?.classList.add('hidden');
+  });
+  document.getElementById('btn-mp-create')?.addEventListener('click', () => {
+    const nick = document.getElementById('mp-nick-input')?.value?.trim() || (getActiveProfile() && getActiveProfile().name) || 'Host';
+    const code = generateRoomCode();
+    mpConnectAndJoin({ roomCode: code, isHost: true, playerName: nick });
+  });
+  document.getElementById('btn-mp-join')?.addEventListener('click', () => {
+    const nick = document.getElementById('mp-nick-input')?.value?.trim() || (getActiveProfile() && getActiveProfile().name) || 'Player';
+    const code = (document.getElementById('mp-room-input')?.value || '').trim().toUpperCase();
+    if (!code || code.length < 4) {
+      setMpStatusMsg('⚠️ 請輸入正確的 6 碼房號！');
+      return;
+    }
+    mpConnectAndJoin({ roomCode: code, isHost: false, playerName: nick });
+  });
+  const copyRoomCodeOnly = async () => {
+    if (!MpState.roomCode) return;
+    try { await navigator.clipboard.writeText(MpState.roomCode); } catch (_) {}
+    const btn = document.getElementById('btn-mp-copy-code');
+    if (btn) {
+      const orig = btn.textContent;
+      btn.textContent = '✅ 已複製房號';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    }
+  };
+  document.getElementById('btn-mp-copy-code')?.addEventListener('click', copyRoomCodeOnly);
+  document.getElementById('mp-lobby-code')?.addEventListener('click', copyRoomCodeOnly);
+  document.getElementById('btn-mp-copy-invite')?.addEventListener('click', async (e) => {
+    if (!MpState.roomCode) return;
+    const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const base = isLocal ? 'https://peterkuo.github.io/typing-studio/' : `${location.origin}${location.pathname}`;
+    const url = `${base}?room=${encodeURIComponent(MpState.roomCode)}`;
+    try { await navigator.clipboard.writeText(url); } catch (_) {}
+    const orig = e.currentTarget.textContent;
+    e.currentTarget.textContent = '✅ 已複製邀請連結';
+    setTimeout(() => { e.currentTarget.textContent = orig; }, 1800);
+  });
+  const doMpLeave = () => {
+    mpDisconnect();
+    state.articleData = null;
+    document.getElementById('mp-modal')?.classList.add('hidden');
+    if (state.tab === 'words') generateWordsDrill();
+    else generateLessonDrill();
+    updateUI();
+  };
+  document.getElementById('btn-mp-leave')?.addEventListener('click', doMpLeave);
+  document.getElementById('btn-mp-track-leave')?.addEventListener('click', doMpLeave);
+  document.getElementById('btn-mp-podium-leave')?.addEventListener('click', doMpLeave);
+  document.getElementById('btn-close-mp-podium')?.addEventListener('click', () => {
+    document.getElementById('mp-podium-modal')?.classList.add('hidden');
+  });
+  const syncMpModeControlsUI = () => {
+    const mode = document.getElementById('mp-race-mode')?.value || 'top400';
+    document.getElementById('mp-lesson-wrap')?.classList.toggle('hidden', mode !== 'lesson');
+    document.getElementById('mp-article-wrap')?.classList.toggle('hidden', mode !== 'article');
+    document.getElementById('mp-word-count-wrap')?.classList.toggle('hidden', mode === 'article');
+  };
+  document.getElementById('mp-race-mode')?.addEventListener('change', syncMpModeControlsUI);
+  document.getElementById('btn-mp-fill-sample')?.addEventListener('click', () => {
+    const ta = document.getElementById('mp-article-input');
+    const kb = getActiveLayout();
+    if (ta && typeof TEACHER_SAMPLE_ARTICLES !== 'undefined') {
+      ta.value = TEACHER_SAMPLE_ARTICLES[kb] || TEACHER_SAMPLE_ARTICLES.en_qwerty || '';
+    }
+  });
+  syncMpModeControlsUI();
+
+  const doHostStart = () => {
+    const mode = document.getElementById('mp-race-mode')?.value || 'top400';
+    const wordCount = Number(document.getElementById('mp-word-count')?.value) || 20;
+    const lessonId = Number(document.getElementById('mp-lesson-id')?.value) || 1;
+    const customText = document.getElementById('mp-article-input')?.value || '';
+    mpHostStartRace({ mode, wordCount, lessonId, customText });
+  };
+  document.getElementById('btn-mp-start-race')?.addEventListener('click', doHostStart);
+  document.getElementById('btn-mp-rematch')?.addEventListener('click', doHostStart);
+
+  // 若網址帶有 ?room=XXXXXX 邀請參數，自動開啟多人對戰大廳並預填房號
+  try {
+    const mpRoomParam = new URLSearchParams(window.location.search).get('room');
+    if (mpRoomParam && /^[A-Za-z0-9]{4,8}$/.test(mpRoomParam.trim())) {
+      openMpModal(mpRoomParam.trim());
+    }
+  } catch (_) {}
 }
 
 window.addEventListener('DOMContentLoaded', init);

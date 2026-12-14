@@ -333,6 +333,18 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   return isLatinLayout(layoutId) || layoutId === 'ko_2set' ? k.en : k.zh;
 }
 
+function isShiftEnabledLayout(layoutId = 'zhuyin') {
+  return layoutId === 'ko_2set';
+}
+
+function getRecommendedShiftCode(targetCode, fingerOverrides) {
+  const info = getEffectiveKeyInfo(targetCode, fingerOverrides);
+  const z = info ? info.zone : 'li';
+  // 左手鍵位 → 按右手小指 Right Shift；右手鍵位 → 按左手小指 Left Shift
+  const isLeftHand = (z === 'lp' || z === 'lr' || z === 'lm' || z === 'li' || z === 'lthumb');
+  return isLeftHand ? 'ShiftRight' : 'ShiftLeft';
+}
+
 function isKeyActiveInLayout(k, layoutId) {
   if (!k || !k.optional) return true;
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
@@ -349,17 +361,32 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
   container.dataset.builtLayout = layoutId;
   container.innerHTML = '';
 
-  const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', 'pl-14 sm:pl-16', 'justify-start'];
+  const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', isShiftEnabledLayout(layoutId) ? 'pl-0' : 'pl-14 sm:pl-16', 'justify-start'];
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
   const isLatin = isLatinLayout(layoutId);
   const isJa = layoutId === 'ja_romaji';
   const isKo = layoutId === 'ko_2set';
+  const showShiftKeys = isShiftEnabledLayout(layoutId);
   const activeRows = getKeyRowsForLayout(layoutId);
   const hasRealQuote = activeRows[2] && activeRows[2].some(k => k.code === 'Quote');
 
   activeRows.forEach((row, rIdx) => {
     const rowEl = document.createElement('div');
     rowEl.className = `flex items-center gap-1.5 sm:gap-2 ${rowOffsets[rIdx]}`;
+
+    // 下排（Row 3）左側：支援 Shift 的鍵盤（如韓文 2-Set）顯示左 Shift 鍵
+    if (rIdx === 3 && showShiftKeys) {
+      const lShift = document.createElement('div');
+      lShift.id = 'key-ShiftLeft';
+      lShift.dataset.code = 'ShiftLeft';
+      lShift.title = 'Left Shift — ⇧';
+      lShift.className = 'key-cap key-shift-mod relative rounded-xl border flex flex-col items-center justify-center select-none cursor-pointer';
+      lShift.innerHTML = `
+        <span class="text-xs sm:text-sm font-bold leading-none">⇧</span>
+        <span class="text-[9px] sm:text-[10px] font-bold opacity-75 leading-none mt-0.5">SHIFT</span>
+      `;
+      rowEl.appendChild(lShift);
+    }
 
     row.forEach(k => {
       const keyEl = document.createElement('div');
@@ -383,8 +410,10 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
       } else if (isKo) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
         const jamo = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[k.code]) || null;
+        const shiftJamo = (typeof KO_CODE_TO_SHIFT_JAMO !== 'undefined' && KO_CODE_TO_SHIFT_JAMO[k.code]) || null;
         if (jamo) {
           keyEl.innerHTML = `
+            ${shiftJamo ? `<span class="key-shift-sub absolute top-0.5 right-1 text-[10px] sm:text-xs font-bold opacity-65 leading-none">${shiftJamo}</span>` : ''}
             <span class="key-zh text-lg sm:text-xl font-bold leading-none">${jamo}</span>
             <span class="key-en text-[10px] sm:text-xs font-mono opacity-65 mt-0.5 leading-none">${k.en}</span>
           `;
@@ -466,6 +495,20 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
         <span class="text-xs sm:text-sm leading-none mt-0.5">🔊</span>
       `;
       rowEl.appendChild(enterEl);
+    }
+
+    // 下排（Row 3）右側：支援 Shift 的鍵盤顯示右 Shift 鍵
+    if (rIdx === 3 && showShiftKeys) {
+      const rShift = document.createElement('div');
+      rShift.id = 'key-ShiftRight';
+      rShift.dataset.code = 'ShiftRight';
+      rShift.title = 'Right Shift — ⇧';
+      rShift.className = 'key-cap key-shift-mod relative rounded-xl border flex flex-col items-center justify-center select-none cursor-pointer';
+      rShift.innerHTML = `
+        <span class="text-xs sm:text-sm font-bold leading-none">⇧</span>
+        <span class="text-[9px] sm:text-[10px] font-bold opacity-75 leading-none mt-0.5">SHIFT</span>
+      `;
+      rowEl.appendChild(rShift);
     }
 
     container.appendChild(rowEl);
@@ -596,7 +639,7 @@ function buildFloatingHandsSVG() {
   svg.innerHTML = renderHand(lPalmD, leftFingers) + renderHand(rPalmD, rightFingers);
 }
 
-function updateHandAndGuideLine(targetCode, showHands, fingerOverrides) {
+function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShift = false) {
   const handsSvg = document.getElementById('floating-hands-svg');
   const overlaySvg = document.getElementById('guide-overlay-svg');
   const curveEl = document.getElementById('guide-curve');
@@ -657,19 +700,27 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides) {
     ? ['lthumb', 'rthumb']
     : [zone];
   const primaryFinger = zone === 'thumb' ? 'rthumb' : zone;
+  // 若目標鍵需要按 Shift，同步亮起對側小指（左手鍵→右手小指 rp；右手鍵→左手小指 lp）
+  let shiftFinger = null;
+  if (needShift && zone !== 'thumb') {
+    const recShift = getRecommendedShiftCode(targetCode, fingerOverrides);
+    shiftFinger = (recShift === 'ShiftRight') ? 'rp' : 'lp';
+    if (!activeFingers.includes(shiftFinger)) activeFingers.push(shiftFinger);
+  }
 
   activeFingers.forEach(fId => {
     const g = handsSvg.querySelector(`g[data-finger="${fId}"]`);
     if (!g) return;
+    const fAccent = (fId === shiftFinger) ? (ZONE_ACCENT[shiftFinger] || accent) : accent;
     const shape = g.querySelector('.finger-shape');
     const dot = g.querySelector('.fingertip-dot');
     if (shape) {
-      shape.setAttribute('fill', accent.fill);
-      shape.setAttribute('stroke', accent.stroke);
+      shape.setAttribute('fill', fAccent.fill);
+      shape.setAttribute('stroke', fAccent.stroke);
       shape.setAttribute('stroke-width', '2.8');
     }
     if (dot) {
-      dot.setAttribute('fill', accent.stroke);
+      dot.setAttribute('fill', fAccent.stroke);
       dot.setAttribute('stroke', '#ffffff');
       dot.classList.add('fingertip-active');
     }

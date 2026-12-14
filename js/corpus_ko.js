@@ -28,16 +28,25 @@ const KO_CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ
 const KO_JUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
 const KO_JONG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 
-// 複合母音與複合終聲拆解為單鍵序列（免 Shift）
+// 複合母音與複合終聲拆解為單鍵序列
+// （雙子音／雙母音改由 KO_SHIFT_JAMO 以「Shift + 基礎鍵」真實輸入，不再用基礎鍵替代）
 const KO_COMPOUND_MAP = {
   'ㅘ': ['ㅗ','ㅏ'], 'ㅙ': ['ㅗ','ㅐ'], 'ㅚ': ['ㅗ','ㅣ'],
   'ㅝ': ['ㅜ','ㅓ'], 'ㅞ': ['ㅜ','ㅔ'], 'ㅟ': ['ㅜ','ㅣ'], 'ㅢ': ['ㅡ','ㅣ'],
   'ㄳ': ['ㄱ','ㅅ'], 'ㄵ': ['ㄴ','ㅈ'], 'ㄶ': ['ㄴ','ㅎ'],
   'ㄺ': ['ㄹ','ㄱ'], 'ㄻ': ['ㄹ','ㅁ'], 'ㄼ': ['ㄹ','ㅂ'], 'ㄽ': ['ㄹ','ㅅ'],
-  'ㄾ': ['ㄹ','ㅌ'], 'ㄿ': ['ㄹ','ㅍ'], 'ㅀ': ['ㄹ','ㅎ'], 'ㅄ': ['ㅂ','ㅅ'],
-  // 雙子音／雙母音（41 鍵無 Shift 基礎層：對應其標準實體鍵位）
-  'ㄲ': ['ㄱ'], 'ㄸ': ['ㄷ'], 'ㅃ': ['ㅂ'], 'ㅆ': ['ㅅ'], 'ㅉ': ['ㅈ'], 'ㅒ': ['ㅐ'], 'ㅖ': ['ㅔ']
+  'ㄾ': ['ㄹ','ㅌ'], 'ㄿ': ['ㄹ','ㅍ'], 'ㅀ': ['ㄹ','ㅎ'], 'ㅄ': ['ㅂ','ㅅ']
 };
+
+// 2-Set 標準 Shift 層：雙子音 ㄲㄸㅃㅆㅉ（左手→按右 Shift）、雙母音 ㅒㅖ（右手→按左 Shift）
+const KO_SHIFT_JAMO = {
+  'ㅃ': 'KeyQ', 'ㅉ': 'KeyW', 'ㄸ': 'KeyE', 'ㄲ': 'KeyR', 'ㅆ': 'KeyT',
+  'ㅒ': 'KeyO', 'ㅖ': 'KeyP'
+};
+const KO_CODE_TO_SHIFT_JAMO = {};
+Object.entries(KO_SHIFT_JAMO).forEach(([jamo, code]) => {
+  KO_CODE_TO_SHIFT_JAMO[code] = jamo;
+});
 
 function hangulCharToJamos(ch) {
   const cp = ch.charCodeAt(0);
@@ -52,15 +61,15 @@ function hangulCharToJamos(ch) {
     for (const p of parts) {
       if (KO_COMPOUND_MAP[p]) {
         expanded.push(...KO_COMPOUND_MAP[p]);
-      } else if (KO_JAMO_TO_CODE[p]) {
+      } else if (KO_JAMO_TO_CODE[p] || KO_SHIFT_JAMO[p]) {
         expanded.push(p);
       } else {
-        return null; // 含 Shift 雙子音/雙母音，入門模式略過
+        return null;
       }
     }
     return expanded;
   }
-  if (KO_JAMO_TO_CODE[ch]) return [ch];
+  if (KO_JAMO_TO_CODE[ch] || KO_SHIFT_JAMO[ch]) return [ch];
   return null;
 }
 
@@ -69,7 +78,9 @@ function hangulWordToSpec(word) {
   for (const ch of Array.from(word)) {
     const jamos = hangulCharToJamos(ch);
     if (!jamos || jamos.length === 0) return null;
-    const codes = jamos.map(j => ({ sym: j, code: KO_JAMO_TO_CODE[j] }));
+    const codes = jamos.map(j => KO_SHIFT_JAMO[j]
+      ? { sym: j, code: KO_SHIFT_JAMO[j], shift: true }
+      : { sym: j, code: KO_JAMO_TO_CODE[j], shift: false });
     if (codes.some(c => !c.code)) return null;
     chars.push({ c: ch, codes });
   }

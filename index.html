@@ -471,6 +471,24 @@ body.is-fullscreen .key-cap.key-backspace-nav {
   height: var(--fs-key-h, 80px);
 }
 
+/* Shift 修飾鍵（韓文 2-Set 雙子音／雙母音等需要 Shift 的鍵盤顯示） */
+.key-cap.key-shift-mod {
+  width: clamp(54px, 6.2vw, 76px);
+  background-color: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.42);
+  color: var(--text-main);
+}
+.key-cap.key-shift-mod.shift-latched {
+  background-color: #38bdf8 !important;
+  color: #0f172a !important;
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.5) !important;
+}
+body.is-fullscreen .key-cap.key-shift-mod {
+  width: calc(var(--fs-key-w, 80px) * 1.18);
+  height: var(--fs-key-h, 80px);
+}
+
 .key-cap.active-target {
   background-color: #facc15 !important;
   color: #0f172a !important;
@@ -4115,6 +4133,18 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   return isLatinLayout(layoutId) || layoutId === 'ko_2set' ? k.en : k.zh;
 }
 
+function isShiftEnabledLayout(layoutId = 'zhuyin') {
+  return layoutId === 'ko_2set';
+}
+
+function getRecommendedShiftCode(targetCode, fingerOverrides) {
+  const info = getEffectiveKeyInfo(targetCode, fingerOverrides);
+  const z = info ? info.zone : 'li';
+  // 左手鍵位 → 按右手小指 Right Shift；右手鍵位 → 按左手小指 Left Shift
+  const isLeftHand = (z === 'lp' || z === 'lr' || z === 'lm' || z === 'li' || z === 'lthumb');
+  return isLeftHand ? 'ShiftRight' : 'ShiftLeft';
+}
+
 function isKeyActiveInLayout(k, layoutId) {
   if (!k || !k.optional) return true;
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
@@ -4131,17 +4161,32 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
   container.dataset.builtLayout = layoutId;
   container.innerHTML = '';
 
-  const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', 'pl-14 sm:pl-16', 'justify-start'];
+  const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', isShiftEnabledLayout(layoutId) ? 'pl-0' : 'pl-14 sm:pl-16', 'justify-start'];
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
   const isLatin = isLatinLayout(layoutId);
   const isJa = layoutId === 'ja_romaji';
   const isKo = layoutId === 'ko_2set';
+  const showShiftKeys = isShiftEnabledLayout(layoutId);
   const activeRows = getKeyRowsForLayout(layoutId);
   const hasRealQuote = activeRows[2] && activeRows[2].some(k => k.code === 'Quote');
 
   activeRows.forEach((row, rIdx) => {
     const rowEl = document.createElement('div');
     rowEl.className = `flex items-center gap-1.5 sm:gap-2 ${rowOffsets[rIdx]}`;
+
+    // 下排（Row 3）左側：支援 Shift 的鍵盤（如韓文 2-Set）顯示左 Shift 鍵
+    if (rIdx === 3 && showShiftKeys) {
+      const lShift = document.createElement('div');
+      lShift.id = 'key-ShiftLeft';
+      lShift.dataset.code = 'ShiftLeft';
+      lShift.title = 'Left Shift — ⇧';
+      lShift.className = 'key-cap key-shift-mod relative rounded-xl border flex flex-col items-center justify-center select-none cursor-pointer';
+      lShift.innerHTML = `
+        <span class="text-xs sm:text-sm font-bold leading-none">⇧</span>
+        <span class="text-[9px] sm:text-[10px] font-bold opacity-75 leading-none mt-0.5">SHIFT</span>
+      `;
+      rowEl.appendChild(lShift);
+    }
 
     row.forEach(k => {
       const keyEl = document.createElement('div');
@@ -4165,8 +4210,10 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
       } else if (isKo) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
         const jamo = (typeof KO_CODE_TO_JAMO !== 'undefined' && KO_CODE_TO_JAMO[k.code]) || null;
+        const shiftJamo = (typeof KO_CODE_TO_SHIFT_JAMO !== 'undefined' && KO_CODE_TO_SHIFT_JAMO[k.code]) || null;
         if (jamo) {
           keyEl.innerHTML = `
+            ${shiftJamo ? `<span class="key-shift-sub absolute top-0.5 right-1 text-[10px] sm:text-xs font-bold opacity-65 leading-none">${shiftJamo}</span>` : ''}
             <span class="key-zh text-lg sm:text-xl font-bold leading-none">${jamo}</span>
             <span class="key-en text-[10px] sm:text-xs font-mono opacity-65 mt-0.5 leading-none">${k.en}</span>
           `;
@@ -4248,6 +4295,20 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
         <span class="text-xs sm:text-sm leading-none mt-0.5">🔊</span>
       `;
       rowEl.appendChild(enterEl);
+    }
+
+    // 下排（Row 3）右側：支援 Shift 的鍵盤顯示右 Shift 鍵
+    if (rIdx === 3 && showShiftKeys) {
+      const rShift = document.createElement('div');
+      rShift.id = 'key-ShiftRight';
+      rShift.dataset.code = 'ShiftRight';
+      rShift.title = 'Right Shift — ⇧';
+      rShift.className = 'key-cap key-shift-mod relative rounded-xl border flex flex-col items-center justify-center select-none cursor-pointer';
+      rShift.innerHTML = `
+        <span class="text-xs sm:text-sm font-bold leading-none">⇧</span>
+        <span class="text-[9px] sm:text-[10px] font-bold opacity-75 leading-none mt-0.5">SHIFT</span>
+      `;
+      rowEl.appendChild(rShift);
     }
 
     container.appendChild(rowEl);
@@ -4378,7 +4439,7 @@ function buildFloatingHandsSVG() {
   svg.innerHTML = renderHand(lPalmD, leftFingers) + renderHand(rPalmD, rightFingers);
 }
 
-function updateHandAndGuideLine(targetCode, showHands, fingerOverrides) {
+function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShift = false) {
   const handsSvg = document.getElementById('floating-hands-svg');
   const overlaySvg = document.getElementById('guide-overlay-svg');
   const curveEl = document.getElementById('guide-curve');
@@ -4439,19 +4500,27 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides) {
     ? ['lthumb', 'rthumb']
     : [zone];
   const primaryFinger = zone === 'thumb' ? 'rthumb' : zone;
+  // 若目標鍵需要按 Shift，同步亮起對側小指（左手鍵→右手小指 rp；右手鍵→左手小指 lp）
+  let shiftFinger = null;
+  if (needShift && zone !== 'thumb') {
+    const recShift = getRecommendedShiftCode(targetCode, fingerOverrides);
+    shiftFinger = (recShift === 'ShiftRight') ? 'rp' : 'lp';
+    if (!activeFingers.includes(shiftFinger)) activeFingers.push(shiftFinger);
+  }
 
   activeFingers.forEach(fId => {
     const g = handsSvg.querySelector(`g[data-finger="${fId}"]`);
     if (!g) return;
+    const fAccent = (fId === shiftFinger) ? (ZONE_ACCENT[shiftFinger] || accent) : accent;
     const shape = g.querySelector('.finger-shape');
     const dot = g.querySelector('.fingertip-dot');
     if (shape) {
-      shape.setAttribute('fill', accent.fill);
-      shape.setAttribute('stroke', accent.stroke);
+      shape.setAttribute('fill', fAccent.fill);
+      shape.setAttribute('stroke', fAccent.stroke);
       shape.setAttribute('stroke-width', '2.8');
     }
     if (dot) {
-      dot.setAttribute('fill', accent.stroke);
+      dot.setAttribute('fill', fAccent.stroke);
       dot.setAttribute('stroke', '#ffffff');
       dot.classList.add('fingertip-active');
     }
@@ -23200,16 +23269,25 @@ const KO_CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ
 const KO_JUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
 const KO_JONG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 
-// 複合母音與複合終聲拆解為單鍵序列（免 Shift）
+// 複合母音與複合終聲拆解為單鍵序列
+// （雙子音／雙母音改由 KO_SHIFT_JAMO 以「Shift + 基礎鍵」真實輸入，不再用基礎鍵替代）
 const KO_COMPOUND_MAP = {
   'ㅘ': ['ㅗ','ㅏ'], 'ㅙ': ['ㅗ','ㅐ'], 'ㅚ': ['ㅗ','ㅣ'],
   'ㅝ': ['ㅜ','ㅓ'], 'ㅞ': ['ㅜ','ㅔ'], 'ㅟ': ['ㅜ','ㅣ'], 'ㅢ': ['ㅡ','ㅣ'],
   'ㄳ': ['ㄱ','ㅅ'], 'ㄵ': ['ㄴ','ㅈ'], 'ㄶ': ['ㄴ','ㅎ'],
   'ㄺ': ['ㄹ','ㄱ'], 'ㄻ': ['ㄹ','ㅁ'], 'ㄼ': ['ㄹ','ㅂ'], 'ㄽ': ['ㄹ','ㅅ'],
-  'ㄾ': ['ㄹ','ㅌ'], 'ㄿ': ['ㄹ','ㅍ'], 'ㅀ': ['ㄹ','ㅎ'], 'ㅄ': ['ㅂ','ㅅ'],
-  // 雙子音／雙母音（41 鍵無 Shift 基礎層：對應其標準實體鍵位）
-  'ㄲ': ['ㄱ'], 'ㄸ': ['ㄷ'], 'ㅃ': ['ㅂ'], 'ㅆ': ['ㅅ'], 'ㅉ': ['ㅈ'], 'ㅒ': ['ㅐ'], 'ㅖ': ['ㅔ']
+  'ㄾ': ['ㄹ','ㅌ'], 'ㄿ': ['ㄹ','ㅍ'], 'ㅀ': ['ㄹ','ㅎ'], 'ㅄ': ['ㅂ','ㅅ']
 };
+
+// 2-Set 標準 Shift 層：雙子音 ㄲㄸㅃㅆㅉ（左手→按右 Shift）、雙母音 ㅒㅖ（右手→按左 Shift）
+const KO_SHIFT_JAMO = {
+  'ㅃ': 'KeyQ', 'ㅉ': 'KeyW', 'ㄸ': 'KeyE', 'ㄲ': 'KeyR', 'ㅆ': 'KeyT',
+  'ㅒ': 'KeyO', 'ㅖ': 'KeyP'
+};
+const KO_CODE_TO_SHIFT_JAMO = {};
+Object.entries(KO_SHIFT_JAMO).forEach(([jamo, code]) => {
+  KO_CODE_TO_SHIFT_JAMO[code] = jamo;
+});
 
 function hangulCharToJamos(ch) {
   const cp = ch.charCodeAt(0);
@@ -23224,15 +23302,15 @@ function hangulCharToJamos(ch) {
     for (const p of parts) {
       if (KO_COMPOUND_MAP[p]) {
         expanded.push(...KO_COMPOUND_MAP[p]);
-      } else if (KO_JAMO_TO_CODE[p]) {
+      } else if (KO_JAMO_TO_CODE[p] || KO_SHIFT_JAMO[p]) {
         expanded.push(p);
       } else {
-        return null; // 含 Shift 雙子音/雙母音，入門模式略過
+        return null;
       }
     }
     return expanded;
   }
-  if (KO_JAMO_TO_CODE[ch]) return [ch];
+  if (KO_JAMO_TO_CODE[ch] || KO_SHIFT_JAMO[ch]) return [ch];
   return null;
 }
 
@@ -23241,7 +23319,9 @@ function hangulWordToSpec(word) {
   for (const ch of Array.from(word)) {
     const jamos = hangulCharToJamos(ch);
     if (!jamos || jamos.length === 0) return null;
-    const codes = jamos.map(j => ({ sym: j, code: KO_JAMO_TO_CODE[j] }));
+    const codes = jamos.map(j => KO_SHIFT_JAMO[j]
+      ? { sym: j, code: KO_SHIFT_JAMO[j], shift: true }
+      : { sym: j, code: KO_JAMO_TO_CODE[j], shift: false });
     if (codes.some(c => !c.code)) return null;
     chars.push({ c: ch, codes });
   }
@@ -36331,6 +36411,8 @@ function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
       if (jamos && jamos.length) {
         const mapped = [];
         for (const j of jamos) {
+          const shiftCode = (typeof KO_SHIFT_JAMO !== 'undefined') ? KO_SHIFT_JAMO[j] : null;
+          if (shiftCode) { mapped.push({ code: shiftCode, sym: j, shift: true }); continue; }
           const code = KO_JAMO_TO_CODE[j];
           if (code) mapped.push({ code, sym: j });
         }
@@ -36437,7 +36519,7 @@ function buildArticleTypingData(rawText, layout, romajiStyle = 'hepburn') {
             const startTarget = targets.length;
             const codeList = rawCodes.map(c => {
               const targetIndex = targets.length;
-              targets.push({ code: c.code, displayZh: c.sym, tokenIdx, charIdx: j, isArticle: true });
+              targets.push({ code: c.code, displayZh: c.sym, tokenIdx, charIdx: j, isArticle: true, shift: !!c.shift });
               return { code: c.code, sym: c.sym, targetIndex };
             });
             tokens.push({
@@ -36502,7 +36584,7 @@ function buildArticleTypingData(rawText, layout, romajiStyle = 'hepburn') {
           const startTarget = targets.length;
           const codeList = mapped.map((m, mIdx) => {
             const targetIndex = targets.length;
-            targets.push({ code: m.code, displayZh: m.sym, tokenIdx, charIdx: mIdx, isArticle: true });
+            targets.push({ code: m.code, displayZh: m.sym, tokenIdx, charIdx: mIdx, isArticle: true, shift: !!m.shift });
             return { code: m.code, sym: m.sym, targetIndex };
           });
           tokens.push({ ch, typable: true, codes: codeList, startTarget, endTarget: targets.length - 1 });
@@ -36535,7 +36617,7 @@ function buildArticleTypingData(rawText, layout, romajiStyle = 'hepburn') {
         const startTarget = targets.length;
         const codeList = mapped.map((m, mIdx) => {
           const targetIndex = targets.length;
-          targets.push({ code: m.code, displayZh: m.sym, tokenIdx, charIdx: mIdx, isArticle: true });
+          targets.push({ code: m.code, displayZh: m.sym, tokenIdx, charIdx: mIdx, isArticle: true, shift: !!m.shift });
           return { code: m.code, sym: m.sym, targetIndex };
         });
         tokens.push({
@@ -37981,6 +38063,7 @@ const state = {
   wordItems: [],
   flatTargets: [],
   cursor: 0,
+  virtualShift: false,
 
   // 本回合統計
   startTime: null,
@@ -38425,8 +38508,8 @@ function generateWordsDrill() {
       const chars = item.chars.map((ch, cIdx) => {
         const codes = ch.codes.map(ck => {
           const targetIndex = targets.length;
-          targets.push({ code: ck.code, displayZh: ck.sym, wordIdx: wIdx, charIdx: cIdx });
-          return { sym: ck.sym, code: ck.code, targetIndex };
+          targets.push({ code: ck.code, displayZh: ck.sym, shift: !!ck.shift, wordIdx: wIdx, charIdx: cIdx });
+          return { sym: ck.sym, code: ck.code, shift: !!ck.shift, targetIndex };
         });
         return { c: ch.c, codes };
       });
@@ -38717,10 +38800,11 @@ function fitKeyboardToStage() {
   if (!card) return;
   const availW = Math.max(280, card.clientWidth - 40);
   const availH = Math.max(180, card.clientHeight - 62);
-  // 4 排字元鍵（當右側顯示「=＋BACK」或「'＋ENTER」時寬度約 14.2 倍鍵寬；含右翼 12 鍵的鍵盤約 13.4 倍鍵寬；其餘約 12.15 倍鍵寬）
-  const activeRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(getActiveLayout()) : KEY_ROWS;
+  // 4 排字元鍵（當右側顯示「=＋BACK」或「'＋ENTER」或左右 Shift 時寬度約 14.2 倍鍵寬；含右翼 12 鍵的鍵盤約 13.4 倍鍵寬；其餘約 12.15 倍鍵寬）
+  const activeLayoutFs = getActiveLayout();
+  const activeRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(activeLayoutFs) : KEY_ROWS;
   const hasWideRow = activeRows.some(r => r.length >= 12);
-  const hasRightAuxKeys = (state.tab === 'words') || isVoiceModeActive();
+  const hasRightAuxKeys = (state.tab === 'words') || isVoiceModeActive() || (typeof isShiftEnabledLayout === 'function' && isShiftEnabledLayout(activeLayoutFs));
   const maxByW = availW / (hasRightAuxKeys ? 14.2 : hasWideRow ? 13.4 : 12.15);
   const maxByH = availH / 5.65;
   const keyH = Math.max(30, Math.min(230, Math.floor(Math.min(maxByH, maxByW * 0.96))));
@@ -38969,7 +39053,8 @@ function renderPrompt() {
           } else {
             subCls += 'opacity-60';
           }
-          return `<span id="pt-${c.targetIndex}" class="${subCls}">${c.sym}</span>`;
+          const shiftPrefix = (c.shift && c.targetIndex === state.cursor) ? '⇧' : '';
+          return `<span id="pt-${c.targetIndex}" class="${subCls}">${shiftPrefix}${c.sym}</span>`;
         }).join('');
 
         return `
@@ -39026,7 +39111,12 @@ function updateKeyboardVisuals() {
   );
   unlockedSet.add('Space');
 
-  const targetCode = state.flatTargets[state.cursor]?.code;
+  const curTargetObj = state.flatTargets[state.cursor];
+  const targetCode = curTargetObj?.code;
+  const needShift = !!(curTargetObj && curTargetObj.shift);
+  const recShiftCode = (needShift && targetCode && typeof getRecommendedShiftCode === 'function')
+    ? getRecommendedShiftCode(targetCode, state.options.fingerOverrides)
+    : null;
 
   layoutKeys.forEach(k => {
     const el = document.getElementById(`key-${k.code}`);
@@ -39061,8 +39151,15 @@ function updateKeyboardVisuals() {
     }
   });
 
+  ['ShiftLeft', 'ShiftRight'].forEach(sCode => {
+    const sEl = document.getElementById(`key-${sCode}`);
+    if (!sEl) return;
+    sEl.classList.toggle('active-target', sCode === recShiftCode);
+    sEl.classList.toggle('shift-latched', !!state.virtualShift);
+  });
+
   const showHands = state.options.showHands && (state.tab === 'lessons' || state.tab === 'words');
-  requestAnimationFrame(() => updateHandAndGuideLine(targetCode, showHands, state.options.fingerOverrides));
+  requestAnimationFrame(() => updateHandAndGuideLine(targetCode, showHands, state.options.fingerOverrides, needShift));
 }
 
 function getActiveTtsLang() {
@@ -39233,7 +39330,14 @@ function updateUI() {
       const isDark = isDarkTheme();
       instEl.style.backgroundColor = accent.pillBg;
       instEl.style.color = isDark ? accent.darkText : accent.pillText;
-      instEl.textContent = `${t('nextKeyPrefix')}[${keyLabel}] ${t('useFingerPrefix')}${getFingerNameLocalized(k.zone)}${t('useFingerSuffix')}`;
+      if (target.shift) {
+        const recShift = (typeof getRecommendedShiftCode === 'function') ? getRecommendedShiftCode(k.code, state.options.fingerOverrides) : 'ShiftRight';
+        const shiftZone = recShift === 'ShiftRight' ? 'rp' : 'lp';
+        const shiftedDisp = target.displayZh || sym;
+        instEl.textContent = `${t('nextKeyPrefix')}[⇧ Shift + ${keyLabel} → ${shiftedDisp}] ${t('useFingerPrefix')}${getFingerNameLocalized(shiftZone)} + ${getFingerNameLocalized(k.zone)}${t('useFingerSuffix')}`;
+      } else {
+        instEl.textContent = `${t('nextKeyPrefix')}[${keyLabel}] ${t('useFingerPrefix')}${getFingerNameLocalized(k.zone)}${t('useFingerSuffix')}`;
+      }
     }
   }
 
@@ -40107,6 +40211,8 @@ function handleKeyDown(e) {
 
   if (state.tab !== 'lessons' && state.tab !== 'words') return;
   if (e.ctrlKey || e.altKey || e.metaKey) return;
+  // 單獨按下 Shift 修飾鍵時不視為打錯，等待下一個主鍵一起觸發
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') return;
 
   // 若匯入、帳號、作業或分享彈窗開啟，或在輸入文字框內，放行正常打字
   const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-briefing-modal', 'hw-complete-modal', 'share-card-modal', 'about-modal'];
@@ -40168,8 +40274,11 @@ function handleKeyDown(e) {
   }
 
   const pressedEl = document.getElementById(`key-${e.code}`);
+  const needShift = !!target.shift;
+  const hasShift = !!(e.shiftKey || state.virtualShift);
+  state.virtualShift = false;
 
-  if (e.code === target.code) {
+  if (e.code === target.code && (!needShift || hasShift)) {
     // 若在詞彙實戰模式剛好拼完某個詞的最後一鍵，朗讀整個詞彙（中文或英文單字）
     let completedWord = null;
     if (state.tab === 'words' && target.wordIdx !== undefined && !target.isWordSpace) {
@@ -42449,8 +42558,14 @@ function init() {
       if (!code) return;
       e.preventDefault();
       if (typeof unlockAudioOnce === 'function') unlockAudioOnce();
+      if (code === 'ShiftLeft' || code === 'ShiftRight') {
+        state.virtualShift = !state.virtualShift;
+        updateKeyboardVisuals();
+        return;
+      }
       handleKeyDown({
         code,
+        shiftKey: !!state.virtualShift,
         ctrlKey: false,
         altKey: false,
         metaKey: false,

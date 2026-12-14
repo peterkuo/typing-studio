@@ -455,6 +455,8 @@ function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
       if (jamos && jamos.length) {
         const mapped = [];
         for (const j of jamos) {
+          const shiftCode = (typeof KO_SHIFT_JAMO !== 'undefined') ? KO_SHIFT_JAMO[j] : null;
+          if (shiftCode) { mapped.push({ code: shiftCode, sym: j, shift: true }); continue; }
           const code = KO_JAMO_TO_CODE[j];
           if (code) mapped.push({ code, sym: j });
         }
@@ -561,7 +563,7 @@ function buildArticleTypingData(rawText, layout, romajiStyle = 'hepburn') {
             const startTarget = targets.length;
             const codeList = rawCodes.map(c => {
               const targetIndex = targets.length;
-              targets.push({ code: c.code, displayZh: c.sym, tokenIdx, charIdx: j, isArticle: true });
+              targets.push({ code: c.code, displayZh: c.sym, tokenIdx, charIdx: j, isArticle: true, shift: !!c.shift });
               return { code: c.code, sym: c.sym, targetIndex };
             });
             tokens.push({
@@ -626,7 +628,7 @@ function buildArticleTypingData(rawText, layout, romajiStyle = 'hepburn') {
           const startTarget = targets.length;
           const codeList = mapped.map((m, mIdx) => {
             const targetIndex = targets.length;
-            targets.push({ code: m.code, displayZh: m.sym, tokenIdx, charIdx: mIdx, isArticle: true });
+            targets.push({ code: m.code, displayZh: m.sym, tokenIdx, charIdx: mIdx, isArticle: true, shift: !!m.shift });
             return { code: m.code, sym: m.sym, targetIndex };
           });
           tokens.push({ ch, typable: true, codes: codeList, startTarget, endTarget: targets.length - 1 });
@@ -659,7 +661,7 @@ function buildArticleTypingData(rawText, layout, romajiStyle = 'hepburn') {
         const startTarget = targets.length;
         const codeList = mapped.map((m, mIdx) => {
           const targetIndex = targets.length;
-          targets.push({ code: m.code, displayZh: m.sym, tokenIdx, charIdx: mIdx, isArticle: true });
+          targets.push({ code: m.code, displayZh: m.sym, tokenIdx, charIdx: mIdx, isArticle: true, shift: !!m.shift });
           return { code: m.code, sym: m.sym, targetIndex };
         });
         tokens.push({

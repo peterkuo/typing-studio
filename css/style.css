@@ -435,6 +435,24 @@ body.is-fullscreen .key-cap.key-backspace-nav {
   height: var(--fs-key-h, 80px);
 }
 
+/* Shift 修飾鍵（韓文 2-Set 雙子音／雙母音等需要 Shift 的鍵盤顯示） */
+.key-cap.key-shift-mod {
+  width: clamp(54px, 6.2vw, 76px);
+  background-color: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.42);
+  color: var(--text-main);
+}
+.key-cap.key-shift-mod.shift-latched {
+  background-color: #38bdf8 !important;
+  color: #0f172a !important;
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.5) !important;
+}
+body.is-fullscreen .key-cap.key-shift-mod {
+  width: calc(var(--fs-key-w, 80px) * 1.18);
+  height: var(--fs-key-h, 80px);
+}
+
 .key-cap.active-target {
   background-color: #facc15 !important;
   color: #0f172a !important;

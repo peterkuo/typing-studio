@@ -658,6 +658,7 @@ const state = {
   wordItems: [],
   flatTargets: [],
   cursor: 0,
+  virtualShift: false,
 
   // 本回合統計
   startTime: null,
@@ -1102,8 +1103,8 @@ function generateWordsDrill() {
       const chars = item.chars.map((ch, cIdx) => {
         const codes = ch.codes.map(ck => {
           const targetIndex = targets.length;
-          targets.push({ code: ck.code, displayZh: ck.sym, wordIdx: wIdx, charIdx: cIdx });
-          return { sym: ck.sym, code: ck.code, targetIndex };
+          targets.push({ code: ck.code, displayZh: ck.sym, shift: !!ck.shift, wordIdx: wIdx, charIdx: cIdx });
+          return { sym: ck.sym, code: ck.code, shift: !!ck.shift, targetIndex };
         });
         return { c: ch.c, codes };
       });
@@ -1394,10 +1395,11 @@ function fitKeyboardToStage() {
   if (!card) return;
   const availW = Math.max(280, card.clientWidth - 40);
   const availH = Math.max(180, card.clientHeight - 62);
-  // 4 排字元鍵（當右側顯示「=＋BACK」或「'＋ENTER」時寬度約 14.2 倍鍵寬；含右翼 12 鍵的鍵盤約 13.4 倍鍵寬；其餘約 12.15 倍鍵寬）
-  const activeRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(getActiveLayout()) : KEY_ROWS;
+  // 4 排字元鍵（當右側顯示「=＋BACK」或「'＋ENTER」或左右 Shift 時寬度約 14.2 倍鍵寬；含右翼 12 鍵的鍵盤約 13.4 倍鍵寬；其餘約 12.15 倍鍵寬）
+  const activeLayoutFs = getActiveLayout();
+  const activeRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(activeLayoutFs) : KEY_ROWS;
   const hasWideRow = activeRows.some(r => r.length >= 12);
-  const hasRightAuxKeys = (state.tab === 'words') || isVoiceModeActive();
+  const hasRightAuxKeys = (state.tab === 'words') || isVoiceModeActive() || (typeof isShiftEnabledLayout === 'function' && isShiftEnabledLayout(activeLayoutFs));
   const maxByW = availW / (hasRightAuxKeys ? 14.2 : hasWideRow ? 13.4 : 12.15);
   const maxByH = availH / 5.65;
   const keyH = Math.max(30, Math.min(230, Math.floor(Math.min(maxByH, maxByW * 0.96))));
@@ -1646,7 +1648,8 @@ function renderPrompt() {
           } else {
             subCls += 'opacity-60';
           }
-          return `<span id="pt-${c.targetIndex}" class="${subCls}">${c.sym}</span>`;
+          const shiftPrefix = (c.shift && c.targetIndex === state.cursor) ? '⇧' : '';
+          return `<span id="pt-${c.targetIndex}" class="${subCls}">${shiftPrefix}${c.sym}</span>`;
         }).join('');
 
         return `
@@ -1703,7 +1706,12 @@ function updateKeyboardVisuals() {
   );
   unlockedSet.add('Space');
 
-  const targetCode = state.flatTargets[state.cursor]?.code;
+  const curTargetObj = state.flatTargets[state.cursor];
+  const targetCode = curTargetObj?.code;
+  const needShift = !!(curTargetObj && curTargetObj.shift);
+  const recShiftCode = (needShift && targetCode && typeof getRecommendedShiftCode === 'function')
+    ? getRecommendedShiftCode(targetCode, state.options.fingerOverrides)
+    : null;
 
   layoutKeys.forEach(k => {
     const el = document.getElementById(`key-${k.code}`);
@@ -1738,8 +1746,15 @@ function updateKeyboardVisuals() {
     }
   });
 
+  ['ShiftLeft', 'ShiftRight'].forEach(sCode => {
+    const sEl = document.getElementById(`key-${sCode}`);
+    if (!sEl) return;
+    sEl.classList.toggle('active-target', sCode === recShiftCode);
+    sEl.classList.toggle('shift-latched', !!state.virtualShift);
+  });
+
   const showHands = state.options.showHands && (state.tab === 'lessons' || state.tab === 'words');
-  requestAnimationFrame(() => updateHandAndGuideLine(targetCode, showHands, state.options.fingerOverrides));
+  requestAnimationFrame(() => updateHandAndGuideLine(targetCode, showHands, state.options.fingerOverrides, needShift));
 }
 
 function getActiveTtsLang() {
@@ -1910,7 +1925,14 @@ function updateUI() {
       const isDark = isDarkTheme();
       instEl.style.backgroundColor = accent.pillBg;
       instEl.style.color = isDark ? accent.darkText : accent.pillText;
-      instEl.textContent = `${t('nextKeyPrefix')}[${keyLabel}] ${t('useFingerPrefix')}${getFingerNameLocalized(k.zone)}${t('useFingerSuffix')}`;
+      if (target.shift) {
+        const recShift = (typeof getRecommendedShiftCode === 'function') ? getRecommendedShiftCode(k.code, state.options.fingerOverrides) : 'ShiftRight';
+        const shiftZone = recShift === 'ShiftRight' ? 'rp' : 'lp';
+        const shiftedDisp = target.displayZh || sym;
+        instEl.textContent = `${t('nextKeyPrefix')}[⇧ Shift + ${keyLabel} → ${shiftedDisp}] ${t('useFingerPrefix')}${getFingerNameLocalized(shiftZone)} + ${getFingerNameLocalized(k.zone)}${t('useFingerSuffix')}`;
+      } else {
+        instEl.textContent = `${t('nextKeyPrefix')}[${keyLabel}] ${t('useFingerPrefix')}${getFingerNameLocalized(k.zone)}${t('useFingerSuffix')}`;
+      }
     }
   }
 
@@ -2784,6 +2806,8 @@ function handleKeyDown(e) {
 
   if (state.tab !== 'lessons' && state.tab !== 'words') return;
   if (e.ctrlKey || e.altKey || e.metaKey) return;
+  // 單獨按下 Shift 修飾鍵時不視為打錯，等待下一個主鍵一起觸發
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') return;
 
   // 若匯入、帳號、作業或分享彈窗開啟，或在輸入文字框內，放行正常打字
   const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-briefing-modal', 'hw-complete-modal', 'share-card-modal', 'about-modal'];
@@ -2845,8 +2869,11 @@ function handleKeyDown(e) {
   }
 
   const pressedEl = document.getElementById(`key-${e.code}`);
+  const needShift = !!target.shift;
+  const hasShift = !!(e.shiftKey || state.virtualShift);
+  state.virtualShift = false;
 
-  if (e.code === target.code) {
+  if (e.code === target.code && (!needShift || hasShift)) {
     // 若在詞彙實戰模式剛好拼完某個詞的最後一鍵，朗讀整個詞彙（中文或英文單字）
     let completedWord = null;
     if (state.tab === 'words' && target.wordIdx !== undefined && !target.isWordSpace) {
@@ -5126,8 +5153,14 @@ function init() {
       if (!code) return;
       e.preventDefault();
       if (typeof unlockAudioOnce === 'function') unlockAudioOnce();
+      if (code === 'ShiftLeft' || code === 'ShiftRight') {
+        state.virtualShift = !state.virtualShift;
+        updateKeyboardVisuals();
+        return;
+      }
       handleKeyDown({
         code,
+        shiftKey: !!state.virtualShift,
         ctrlKey: false,
         altKey: false,
         metaKey: false,

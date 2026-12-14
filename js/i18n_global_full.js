@@ -17,7 +17,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportBtn: '📸 Baixar cartão (.png)', repExportDone: '📸 Cartão de progresso baixado (.png)!',
     repCardTitle: 'Certificado de Digitação',
     glossLabel: 'Glosa:', glossAuto: '✨ Automático (idioma da interface)', glossOff: '🚫 Ocultar',
-    optGlossTitle: 'Idioma das glosas (15×15)', optGlossDesc: 'Automático: oculto no mesmo idioma; mostra o idioma da interface ao praticar outro idioma.',
+    optGlossTitle: 'Idioma das glosas (17×17)', optGlossDesc: 'Automático: oculto no mesmo idioma; mostra o idioma da interface ao praticar outro idioma.',
     footerHintEn: '💡 {kb} — Olhe para a tela; detecta teclas físicas diretamente sem trocar o idioma do sistema',
     gamifyCardTitle: '🏆 Nível e conquistas', gamifyStreakUnit: 'dias seguidos', gamifyBestCombo: 'Melhor combo',
     gamifyNextLv: 'Faltam {n} XP para o próximo nível',
@@ -78,7 +78,7 @@ const GLOBAL_I18N_EXTRA = {
     optVoiceCopyBtn: '📋 复制脚本',
     optVoiceCopiedBtn: '✅ 已复制！',
     glossLabel: '释义：', glossAuto: '✨ 自动（跨语言显示界面语）', glossOff: '🚫 关闭释义',
-    optGlossTitle: '词汇释义语言（15×15 跨语对照）', optGlossDesc: '自动模式：键盘与界面同语言时默认关闭、不同语言时自动显示界面语言；亦可手动指定任意语言或关闭。',
+    optGlossTitle: '词汇释义语言（17×17 跨语对照）', optGlossDesc: '自动模式：键盘与界面同语言时默认关闭、不同语言时自动显示界面语言；亦可手动指定任意语言或关闭。',
     footerHintEn: '💡 {kb} — 读取物理键位练习；若系统输入法弹出选词框，请先切换至“英文/直接输入”模式',
     gamifyCardTitle: '🏆 学习等级与成就徽章', gamifyStreakUnit: '天连续', gamifyBestCombo: '最高连击',
     gamifyNextLv: '距离下一级还差 {n} XP',
@@ -100,7 +100,7 @@ const GLOBAL_I18N_EXTRA = {
     optSoundTitle: 'Umpan Balik Suara', optSoundDesc: 'Pilih suara TTS, nada piano, atau klik tombol.', optSoundTest: '🔊 Tes',
     soundVoiceFull: 'Suara (membacakan kata)', soundPianoFull: 'Tangga nada piano', soundClickFull: 'Klik tombol ringan',
     glossLabel: 'Arti:', glossAuto: '✨ Otomatis (bahasa antarmuka)', glossOff: '🚫 Nonaktif',
-    optGlossTitle: 'Bahasa Arti Kata (15×15)', optGlossDesc: 'Otomatis: disembunyikan jika bahasa sama, menampilkan bahasa antarmuka saat berlatih bahasa lain.',
+    optGlossTitle: 'Bahasa Arti Kata (17×17)', optGlossDesc: 'Otomatis: disembunyikan jika bahasa sama, menampilkan bahasa antarmuka saat berlatih bahasa lain.',
     optEnLegendsTitle: 'Tampilkan Huruf Panduan', optEnLegendsDesc: 'Nonaktifkan untuk latihan buta murni.',
     optZhEnTitle: 'Tampilkan Arti Bahasa Inggris', optZhEnDesc: 'Menampilkan arti singkat di bawah kata.',
     optEnZhTitle: 'Tampilkan Arti Kata', optEnZhDesc: 'Menampilkan arti singkat di bawah kata bahasa Inggris.',
@@ -161,7 +161,7 @@ const GLOBAL_I18N_EXTRA = {
     optSoundTitle: 'Âm thanh phản hồi', optSoundDesc: 'Chọn giọng đọc, đàn piano hoặc tiếng gõ phím.', optSoundTest: '🔊 Thử',
     soundVoiceFull: 'Giọng đọc (đọc từ khi hoàn thành)', soundPianoFull: 'Âm giai piano', soundClickFull: 'Tiếng gõ phím nhẹ',
     glossLabel: 'Nghĩa:', glossAuto: '✨ Tự động (ngôn ngữ giao diện)', glossOff: '🚫 Tắt nghĩa',
-    optGlossTitle: 'Ngôn ngữ nghĩa từ (15×15)', optGlossDesc: 'Tự động: ẩn khi cùng ngôn ngữ, hiện ngôn ngữ giao diện khi luyện ngôn ngữ khác; hoặc chọn thủ công.',
+    optGlossTitle: 'Ngôn ngữ nghĩa từ (17×17)', optGlossDesc: 'Tự động: ẩn khi cùng ngôn ngữ, hiện ngôn ngữ giao diện khi luyện ngôn ngữ khác; hoặc chọn thủ công.',
     optEnLegendsTitle: 'Hiện chữ gợi ý trên phím', optEnLegendsDesc: 'Tắt để luyện gõ mù hoàn toàn.',
     optZhEnTitle: 'Hiện nghĩa tiếng Anh', optZhEnDesc: 'Hiển thị nghĩa ngắn bên dưới mỗi từ.',
     optEnZhTitle: 'Hiện nghĩa của từ', optEnZhDesc: 'Hiển thị nghĩa ngắn bên dưới từ tiếng Anh.',
@@ -223,7 +223,7 @@ const GLOBAL_I18N_EXTRA = {
     optSoundTitle: 'Audio-Feedback', optSoundDesc: 'Sprachausgabe, Klaviertöne oder Tastenklick.', optSoundTest: '🔊 Test',
     soundVoiceFull: 'Sprache (liest fertige Wörter vor)', soundPianoFull: 'Klavier-Tonleiter', soundClickFull: 'Sanfter Tastenklick',
     glossLabel: 'Glosse:', glossAuto: '✨ Auto (Oberflächensprache)', glossOff: '🚫 Aus',
-    optGlossTitle: 'Wortbedeutungen (15×15)', optGlossDesc: 'Auto: bei gleicher Sprache ausgeblendet, bei Fremdsprachen in der Oberflächensprache angezeigt.',
+    optGlossTitle: 'Wortbedeutungen (17×17)', optGlossDesc: 'Auto: bei gleicher Sprache ausgeblendet, bei Fremdsprachen in der Oberflächensprache angezeigt.',
     optEnLegendsTitle: 'Zusatzbeschriftung zeigen', optEnLegendsDesc: 'Ausblenden für reines Blindschreiben.',
     optZhEnTitle: 'Englische Übersetzung zeigen', optZhEnDesc: 'Zeigt die kurze Bedeutung unter jedem Wort.',
     optEnZhTitle: 'Übersetzung zeigen', optEnZhDesc: 'Zeigt die kurze Bedeutung unter englischen Wörtern.',
@@ -285,7 +285,7 @@ const GLOBAL_I18N_EXTRA = {
     optSoundTitle: 'Feedback audio', optSoundDesc: 'Voce, scala di piano o clic meccanico.', optSoundTest: '🔊 Prova',
     soundVoiceFull: 'Voce (pronuncia la parola completa)', soundPianoFull: 'Scala di piano', soundClickFull: 'Clic leggero dei tasti',
     glossLabel: 'Glossa:', glossAuto: '✨ Auto (lingua interfaccia)', glossOff: '🚫 Disattiva',
-    optGlossTitle: 'Lingua traduzioni (15×15)', optGlossDesc: 'Auto: nascosta nella stessa lingua, mostra la lingua dell’interfaccia quando pratichi un’altra lingua.',
+    optGlossTitle: 'Lingua traduzioni (17×17)', optGlossDesc: 'Auto: nascosta nella stessa lingua, mostra la lingua dell’interfaccia quando pratichi un’altra lingua.',
     optEnLegendsTitle: 'Mostra lettere guida', optEnLegendsDesc: 'Nascondi per esercitarti alla cieca.',
     optZhEnTitle: 'Mostra traduzione inglese', optZhEnDesc: 'Mostra il significato breve sotto ogni parola.',
     optEnZhTitle: 'Mostra traduzione', optEnZhDesc: 'Mostra il significato breve sotto le parole inglesi.',
@@ -347,7 +347,7 @@ const GLOBAL_I18N_EXTRA = {
     optSoundTitle: 'Retour sonore', optSoundDesc: 'Synthèse vocale, piano ou clic de touche.', optSoundTest: '🔊 Tester',
     soundVoiceFull: 'Voix (lit chaque mot terminé)', soundPianoFull: 'Gamme de piano', soundClickFull: 'Clic léger de touche',
     glossLabel: 'Glose :', glossAuto: '✨ Auto (langue d’interface)', glossOff: '🚫 Désactivé',
-    optGlossTitle: 'Langue des traductions (15×15)', optGlossDesc: 'Auto : masquée si même langue, affiche la langue d’interface en pratiquant une autre langue.',
+    optGlossTitle: 'Langue des traductions (17×17)', optGlossDesc: 'Auto : masquée si même langue, affiche la langue d’interface en pratiquant une autre langue.',
     optEnLegendsTitle: 'Afficher les lettres guides', optEnLegendsDesc: 'Masquez-les pour une frappe 100 % à l’aveugle.',
     optZhEnTitle: 'Afficher la traduction anglaise', optZhEnDesc: 'Affiche le sens court sous chaque mot.',
     optEnZhTitle: 'Afficher la traduction', optEnZhDesc: 'Affiche le sens court sous les mots anglais.',
@@ -409,7 +409,7 @@ const GLOBAL_I18N_EXTRA = {
     optSoundTitle: 'Ses Geri Bildirimi', optSoundDesc: 'Sesli okuma, piyano notası veya tuş sesi.', optSoundTest: '🔊 Test',
     soundVoiceFull: 'Sesli okuma (tamamlanan kelimeyi okur)', soundPianoFull: 'Piyano gamı', soundClickFull: 'Hafif tuş sesi',
     glossLabel: 'Anlam:', glossAuto: '✨ Otomatik (arayüz dili)', glossOff: '🚫 Kapalı',
-    optGlossTitle: 'Kelime Anlam Dili (15×15)', optGlossDesc: 'Otomatik: aynı dilde gizlenir, başka bir dil çalışırken arayüz dilinde gösterilir.',
+    optGlossTitle: 'Kelime Anlam Dili (17×17)', optGlossDesc: 'Otomatik: aynı dilde gizlenir, başka bir dil çalışırken arayüz dilinde gösterilir.',
     optEnLegendsTitle: 'Yardımcı Harfleri Göster', optEnLegendsDesc: 'Tam kör yazma için kapatın.',
     optZhEnTitle: 'İngilizce Anlamı Göster', optZhEnDesc: 'Her kelimenin altında kısa anlamı gösterir.',
     optEnZhTitle: 'Anlamı Göster', optEnZhDesc: 'İngilizce kelimelerin altında anlamı gösterir.',
@@ -471,7 +471,7 @@ const GLOBAL_I18N_EXTRA = {
     optSoundTitle: 'Звуковой отклик', optSoundDesc: 'Озвучка, пианино или клик клавиш.', optSoundTest: '🔊 Тест',
     soundVoiceFull: 'Озвучка (произносит слово целиком)', soundPianoFull: 'Ноты пианино', soundClickFull: 'Мягкий щелчок клавиш',
     glossLabel: 'Перевод:', glossAuto: '✨ Авто (язык интерфейса)', glossOff: '🚫 Выкл.',
-    optGlossTitle: 'Язык перевода слов (15×15)', optGlossDesc: 'Авто: скрыт при совпадении языков, показывает язык интерфейса при изучении другого языка.',
+    optGlossTitle: 'Язык перевода слов (17×17)', optGlossDesc: 'Авто: скрыт при совпадении языков, показывает язык интерфейса при изучении другого языка.',
     optEnLegendsTitle: 'Показывать латинские подсказки', optEnLegendsDesc: 'Отключите для полностью слепой печати.',
     optZhEnTitle: 'Показывать английский перевод', optZhEnDesc: 'Показывает краткий перевод под словом.',
     optEnZhTitle: 'Показывать перевод', optEnZhDesc: 'Показывает краткий перевод под английскими словами.',
@@ -533,7 +533,7 @@ const GLOBAL_I18N_EXTRA = {
     optSoundTitle: 'المؤثرات الصوتية', optSoundDesc: 'نطق الكلمات أو نغمات البيانو أو نقرة المفاتيح.', optSoundTest: '🔊 تجربة',
     soundVoiceFull: 'نطق صوتي (عند إكمال الكلمة)', soundPianoFull: 'سلم موسيقي (بيانو)', soundClickFull: 'نقرة مفاتيح هادئة',
     glossLabel: 'المعنى:', glossAuto: '✨ تلقائي (لغة الواجهة)', glossOff: '🚫 إيقاف',
-    optGlossTitle: 'لغة معاني الكلمات (15×15)', optGlossDesc: 'تلقائي: مخفي عند تطابق اللغة، ويعرض لغة الواجهة عند التدرب على لغة أخرى.',
+    optGlossTitle: 'لغة معاني الكلمات (17×17)', optGlossDesc: 'تلقائي: مخفي عند تطابق اللغة، ويعرض لغة الواجهة عند التدرب على لغة أخرى.',
     optEnLegendsTitle: 'إظهار الحروف اللاتينية', optEnLegendsDesc: 'أخفها للتدريب باللمس الكامل.',
     optZhEnTitle: 'إظهار الترجمة الإنجليزية', optZhEnDesc: 'يعرض المعنى المختصر أسفل كل كلمة.',
     optEnZhTitle: 'إظهار الترجمة', optEnZhDesc: 'يعرض المعنى المختصر أسفل الكلمات الإنجليزية.',
@@ -586,7 +586,7 @@ const GLOBAL_I18N_EXTRA = {
   }
 };
 
-// 補齊 10 國語系的語音包提示、PowerShell 疑難排解、HUD 標籤、橫幅與匯入／帳號提示，達成 15×15 零遺漏
+// 補齊 10 國語系的語音包提示、PowerShell 疑難排解、HUD 標籤、橫幅與匯入／帳號提示，達成 17×17 零遺漏
 (function mergeCompleteGlobalI18n() {
   const patches = {
     'zh-CN': {
@@ -741,7 +741,10 @@ const GLOBAL_I18N_EXTRA = {
       aboutTabGuide: '📖 快速使用说明', aboutTabAbout: 'ℹ️ 关于、隐私与授权',
       aboutSpiritTitle: '🇹🇼 来自台湾的善意・永久免费・欢迎自由魔改', aboutSpiritBody: '这套软件永久免费、绝不收费、零广告，代码完全开源，非常欢迎大家自由魔改、定制给学校或孩子使用！本项目来自台湾，希望大家多多喜欢台湾，也愿我们一起多做善事、传递善念。',
       guideCard1Title: '🎯 课程练习、词汇实战与自定义导入', guideCard1Body: '“课程练习”从基准键 F／J 循序练完 41 键；“词汇实战”内置 15 国各 3,000+ 词并支持 6 段自由复选，亦可导入自定义词表（支持「apple,苹果」）。',
-      guideCard2Title: '🌐 15×15×15 自由混搭与语言精简', guideCard2Body: '第 1 列“⌨️ 键盘”与“🌐 语系”完全独立，可自由混搭 15 国键盘、界面与词汇释义；也可在“设置”精简只显示常用语言。',
+      guideCard2Title: '🌐 17×17×15 自由混搭与语言精简', guideCard2Body: '第 1 列“⌨️ 键盘”与“🌐 语系”完全独立，可自由混搭 17 国键盘、界面与词汇释义；也可在“设置”精简只显示常用语言。',
+      gamifyModsBtn: '🧩 外挂模组', modGhostRacer: '幽灵对手赛跑',
+      modPetCat: '捣蛋橘猫', modPetDog: '呆萌柴犬', modPetDino: '暴走小恐龙',
+      localLbTitle: '🏆 本机电脑 Top 10 龙虎榜', navMp: '🏁 多人对战', mpTitle: '🏁 多人实时赛车对战',
       guideCard3Title: '⌨️ 实体键位直读与输入法提醒', guideCard3Body: '直接读取物理键位；若系统输入法弹出选词框拦截，请切换回“英文／直接输入”模式即可顺畅练习。',
       guideCard4Title: '🖐️ 个人指法自定义与分键盘独立热图', guideCard4Body: '可在“设置”中微调大手／小手指法或点击 41 键迷你键盘改键，并在“学习报告”查看 15 国各自独立的 41 键热图与弱点特训。',
       guideCard5Title: '🎨 12 款护眼配色、全屏与专注收起', guideCard5Body: '提供浅色、深色护眼、高对比与色觉友善共 12 款主题；点“▲ 收起”或“⛶ 全屏”即可沉浸放大专注练习。',
@@ -962,7 +965,10 @@ const GLOBAL_I18N_EXTRA = {
       shareSourceLbl: '📊 स्रोत', shareSourceAll: 'कुल औसत इतिहास',
       shareCriteriaLbl: '🎯 मानदंड', sharePresetBeginner: 'शुरुआती (≥85% · ≥20)', sharePresetStandard: 'मानक (≥90% · ≥40)',
       sharePresetAdvanced: 'उन्नत (≥95% · ≥80)', sharePresetAccOnly: 'केवल सटीकता (≥90%)', sharePresetCustom: 'कस्टम',
-      shareSpeedUnit: 'कुंजी/मि', shareCriteriaPrefix: 'मानक: '
+      shareSpeedUnit: 'कुंजी/मि', shareCriteriaPrefix: 'मानक: ',
+      gamifyModsBtn: '🧩 मॉड्स', modGhostRacer: 'घोस्ट रेसर ट्रैक',
+      modPetCat: 'शरारती बिल्ली', modPetDog: 'प्यारा पिल्ला', modPetDino: 'नटखट डायनो',
+      localLbTitle: '🏆 लोकल टॉप 10 लीडरबोर्ड', navMp: '🏁 मल्टीप्लेयर', mpTitle: '🏁 लाइव मल्टीप्लेयर टाइपिंग रेस'
     },
     'th': {
       hudKbPrefix: 'แป้นพิมพ์', hudLangPrefix: 'ภาษา', headerCollapseBtn: '▲ ย่อ', headerExpandBtn: '▼ เมนู',
@@ -979,7 +985,10 @@ const GLOBAL_I18N_EXTRA = {
       shareSourceLbl: '📊 แหล่งข้อมูล', shareSourceAll: 'ค่าเฉลี่ยทั้งหมด',
       shareCriteriaLbl: '🎯 เกณฑ์', sharePresetBeginner: 'เริ่มต้น (≥85% · ≥20)', sharePresetStandard: 'มาตรฐาน (≥90% · ≥40)',
       sharePresetAdvanced: 'ขั้นสูง (≥95% · ≥80)', sharePresetAccOnly: 'เน้นความแม่นยำ (≥90%)', sharePresetCustom: 'กำหนดเอง',
-      shareSpeedUnit: 'ตัว/นาที', shareCriteriaPrefix: 'เกณฑ์: '
+      shareSpeedUnit: 'ตัว/นาที', shareCriteriaPrefix: 'เกณฑ์: ',
+      gamifyModsBtn: '🧩 ม็อดเสริม', modGhostRacer: 'สนามแข่งผีคู่แข่ง',
+      modPetCat: 'แมวส้มจอมซน', modPetDog: 'น้องหมาชิบะ', modPetDino: 'ไดโนเสาร์ตัวป่วน',
+      localLbTitle: '🏆 อันดับท็อป 10 ของเครื่องนี้', navMp: '🏁 แข่งหลายคน', mpTitle: '🏁 แข่งพิมพ์ดีดเรียลไทม์หลายคน'
     }
   };
   for (const [lang, obj] of Object.entries(latestUiAndGuides)) {

@@ -112,6 +112,13 @@ const RU_KEY_MAP = {
   KeyZ: 'Я', KeyX: 'Ч', KeyC: 'С', KeyV: 'М', KeyB: 'И', KeyN: 'Т', KeyM: 'Ь', Comma: 'Б', Period: 'Ю'
 };
 
+// 俄語 Phonetic (ЯВЕРТЫ) 外國人友善音譯排列（完整對應 32 個西里爾字母，與 ЙЦУКЕН 共享同 32 鍵）
+const RU_PHONETIC_KEY_MAP = {
+  KeyQ: 'Я', KeyW: 'В', KeyE: 'Е', KeyR: 'Р', KeyT: 'Т', KeyY: 'Ы', KeyU: 'У', KeyI: 'И', KeyO: 'О', KeyP: 'П', BracketLeft: 'Ш', BracketRight: 'Щ',
+  KeyA: 'А', KeyS: 'С', KeyD: 'Д', KeyF: 'Ф', KeyG: 'Г', KeyH: 'Х', KeyJ: 'Й', KeyK: 'К', KeyL: 'Л', Semicolon: 'Ч', Quote: 'Э',
+  KeyZ: 'З', KeyX: 'Ь', KeyC: 'Ц', KeyV: 'Ж', KeyB: 'Б', KeyN: 'Н', KeyM: 'М', Comma: 'Ю', Period: 'Ъ'
+};
+
 GLOBAL_PACKS.push({
   layoutId: 'ru_jcuken',
   uiLang: 'ru',
@@ -125,6 +132,10 @@ GLOBAL_PACKS.push({
   mode: 'direct',
   nonLatinKeycaps: true,
   keyOverrides: RU_KEY_MAP,
+  variantKeyOverrides: {
+    standard: RU_KEY_MAP,
+    phonetic: RU_PHONETIC_KEY_MAP
+  },
   lessons: [
     { id: 1, title: '第 1 課：基準排指法 (ФЫВА ОЛДЖ)', titleEn: 'Lesson 1: Home Row (ФЫВА ОЛДЖ)', titleLocal: 'Урок 1: Основной ряд (ФЫВА ОЛДЖ)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
     { id: 2, title: '第 2 課：中段與上排食指 (ПР КЕ НГ)', titleEn: 'Lesson 2: Center & Top Index (ПР КЕ НГ)', titleLocal: 'Урок 2: Центр и верх (ПР КЕ НГ)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },

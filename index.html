@@ -797,6 +797,8 @@ body.is-fullscreen .key-en {
           <button type="button" id="btn-zh-pinyin-script" class="hidden px-2.5 py-0.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 text-xs sm:text-sm font-bold transition cursor-pointer">
             繁體字 ⇄
           </button>
+          <button type="button" id="btn-kb-variant" class="hidden px-2.5 py-0.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 text-xs sm:text-sm font-bold transition cursor-pointer">
+          </button>
           <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
             <input type="checkbox" id="toggle-hands" checked class="w-4 h-4 accent-sky-600 cursor-pointer">
             <span data-i18n="toggleHands">浮動手形</span>
@@ -2176,6 +2178,7 @@ const I18N = {
     esDeck_es_daily: '🏫 西班牙語日常・學校核心詞',
     romajiStyleHepburn: '赫本式 (shi/chi/tsu)',
     romajiStyleKunrei: '訓令式 (si/ti/tu)',
+    kbVariantToggleHint: '點擊切換：本國標準鍵盤 ⇄ 外國人友善／簡化模式',
 
     // 學習報告頁
     repTotalKeys: '累計總擊鍵數',
@@ -2609,6 +2612,7 @@ const I18N = {
     esDeck_es_daily: '🏫 Daily & School Core Spanish',
     romajiStyleHepburn: 'Hepburn (shi/chi/tsu)',
     romajiStyleKunrei: 'Kunrei-shiki (si/ti/tu)',
+    kbVariantToggleHint: 'Click to switch: Native standard ⇄ Learner-friendly mode',
 
     // Reports
     repTotalKeys: 'Total Keystrokes',
@@ -2943,6 +2947,7 @@ const I18N = {
     esDeck_es_daily: '🏫 日常・学校のスペイン語',
     romajiStyleHepburn: 'ヘボン式 (shi/chi/tsu)',
     romajiStyleKunrei: '訓令式 (si/ti/tu)',
+    kbVariantToggleHint: 'クリックで切替：標準配列 ⇄ 学習者向けモード',
 
     repTotalKeys: '累計タイプ数',
     repAvgSpeed: '平均速度',
@@ -3269,6 +3274,7 @@ const I18N = {
     esDeck_es_daily: '🏫 일상·학교 스페인어',
     romajiStyleHepburn: '헵번식 (shi/chi/tsu)',
     romajiStyleKunrei: '훈령식 (si/ti/tu)',
+    kbVariantToggleHint: '클릭하여 전환: 현지 표준 배열 ⇄ 학습자 친화 모드',
 
     repTotalKeys: '누적 타수',
     repAvgSpeed: '평균 속도',
@@ -3595,6 +3601,7 @@ const I18N = {
     esDeck_es_daily: '🏫 Vida Diaria y Escuela',
     romajiStyleHepburn: 'Hepburn (shi/chi/tsu)',
     romajiStyleKunrei: 'Kunrei-shiki (si/ti/tu)',
+    kbVariantToggleHint: 'Click to switch: Native standard ⇄ Learner-friendly mode',
 
     repTotalKeys: 'Pulsaciones totales',
     repAvgSpeed: 'Velocidad media',
@@ -4112,7 +4119,7 @@ function getUnlockedKeysForLesson(lessonId, layoutId = 'zhuyin') {
       keys.push(...lesson.newKeys);
     }
   }
-  return keys;
+  return keys.filter(c => isKeyActiveInLayout(CODE_TO_KEY[c], layoutId));
 }
 
 function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
@@ -4126,11 +4133,17 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   if (typeof getGlobalPackByLayout === 'function') {
     const pack = getGlobalPackByLayout(layoutId);
     if (pack) {
-      if (pack.keyOverrides && pack.keyOverrides[code]) return pack.keyOverrides[code];
+      const ov = (typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(pack) : pack.keyOverrides;
+      if (ov && ov[code]) return ov[code];
       return k.en;
     }
   }
   return isLatinLayout(layoutId) || layoutId === 'ko_2set' ? k.en : k.zh;
+}
+
+function getKeyboardBuildSignature(layoutId = 'zhuyin') {
+  const v = (typeof getActiveKbVariant === 'function') ? getActiveKbVariant(layoutId) : '';
+  return v ? `${layoutId}:${v}` : layoutId;
 }
 
 function isShiftEnabledLayout(layoutId = 'zhuyin') {
@@ -4148,7 +4161,9 @@ function getRecommendedShiftCode(targetCode, fingerOverrides) {
 function isKeyActiveInLayout(k, layoutId) {
   if (!k || !k.optional) return true;
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
-  return !!(pack && pack.keyOverrides && pack.keyOverrides[k.code]);
+  if (!pack) return false;
+  const ov = (typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(pack) : pack.keyOverrides;
+  return !!(ov && ov[k.code]);
 }
 
 function getKeyRowsForLayout(layoutId = 'zhuyin') {
@@ -4158,11 +4173,14 @@ function getKeyRowsForLayout(layoutId = 'zhuyin') {
 function buildKeyboardDOM(layoutId = 'zhuyin') {
   const container = document.getElementById('virtual-keyboard');
   if (!container) return;
-  container.dataset.builtLayout = layoutId;
+  container.dataset.builtLayout = getKeyboardBuildSignature(layoutId);
   container.innerHTML = '';
 
   const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', isShiftEnabledLayout(layoutId) ? 'pl-0' : 'pl-14 sm:pl-16', 'justify-start'];
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
+  const packOverrides = pack
+    ? ((typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(pack) : pack.keyOverrides)
+    : null;
   const isLatin = isLatinLayout(layoutId);
   const isJa = layoutId === 'ja_romaji';
   const isKo = layoutId === 'ko_2set';
@@ -4198,7 +4216,7 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
         keyEl.innerHTML = `<span>${(isLatin || isKo || pack) ? 'SPACE' : k.label}</span><span id="key-space-voice-icon" class="hidden ml-1.5 text-xs opacity-80">🔊</span>`;
       } else if (pack && pack.nonLatinKeycaps) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
-        const nativeCh = pack.keyOverrides && pack.keyOverrides[k.code];
+        const nativeCh = packOverrides && packOverrides[k.code];
         if (nativeCh) {
           keyEl.innerHTML = `
             <span class="key-zh text-lg sm:text-xl font-bold leading-none">${nativeCh}</span>
@@ -4222,8 +4240,8 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
         }
       } else if (isLatin) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
-        const labelChar = (pack && pack.keyOverrides && pack.keyOverrides[k.code])
-          ? pack.keyOverrides[k.code]
+        const labelChar = (packOverrides && packOverrides[k.code])
+          ? packOverrides[k.code]
           : (layoutId === 'es_qwerty' && k.code === 'Semicolon')
             ? 'Ñ'
             : k.en;
@@ -23587,6 +23605,103 @@ function parseCustomEsText(rawText) {
 
 const GLOBAL_PACKS = [];
 
+// 第三階段：本國標準 ⇄ 外國人友善模式切換註冊表
+const KB_VARIANT_CONFIG = {
+  ru_jcuken: {
+    defaultId: 'standard',
+    options: [
+      { id: 'standard', label: 'ЙЦУКЕН' },
+      { id: 'phonetic', label: 'Phonetic (ЯВЕРТЫ)' }
+    ]
+  },
+  vi_telex: {
+    defaultId: 'telex',
+    options: [
+      { id: 'telex', label: 'Telex' },
+      { id: 'vni', label: 'VNI' }
+    ]
+  },
+  fr_azerty: {
+    defaultId: 'standard',
+    options: [
+      { id: 'standard', label: 'AZERTY' },
+      { id: 'qwerty', label: 'QWERTY' }
+    ]
+  },
+  de_qwertz: {
+    defaultId: 'standard',
+    options: [
+      { id: 'standard', label: 'QWERTZ' },
+      { id: 'qwerty', label: 'QWERTY' }
+    ]
+  }
+};
+
+const ACTIVE_KB_VARIANTS = {};
+
+function getActiveKbVariant(layoutId) {
+  const cfg = KB_VARIANT_CONFIG[layoutId];
+  if (!cfg) return 'standard';
+  const cur = ACTIVE_KB_VARIANTS[layoutId];
+  if (cur && cfg.options.some(o => o.id === cur)) return cur;
+  return cfg.defaultId;
+}
+
+function setActiveKbVariant(layoutId, variantId) {
+  const cfg = KB_VARIANT_CONFIG[layoutId];
+  if (!cfg) return;
+  const valid = cfg.options.some(o => o.id === variantId) ? variantId : cfg.defaultId;
+  ACTIVE_KB_VARIANTS[layoutId] = valid;
+}
+
+function getEffectiveKeyOverrides(packOrLayoutId) {
+  const pack = (typeof packOrLayoutId === 'string')
+    ? getGlobalPackByLayout(packOrLayoutId)
+    : packOrLayoutId;
+  if (!pack) return {};
+  if (pack.variantKeyOverrides) {
+    const v = getActiveKbVariant(pack.layoutId);
+    if (Object.prototype.hasOwnProperty.call(pack.variantKeyOverrides, v)) {
+      return pack.variantKeyOverrides[v] || {};
+    }
+  }
+  return pack.keyOverrides || {};
+}
+
+// 越南文 VNI 轉換表（1=sắc, 2=huyền, 3=hỏi, 4=ngã, 5=nặng, 6=â/ê/ô, 7=ơ/ư, 8=ă, 9=đ）
+const VI_VNI_MAP = {
+  'đ': 'd9',
+  'á': 'a1', 'à': 'a2', 'ả': 'a3', 'ã': 'a4', 'ạ': 'a5',
+  'ă': 'a8', 'ắ': 'a81', 'ằ': 'a82', 'ẳ': 'a83', 'ẵ': 'a84', 'ặ': 'a85',
+  'â': 'a6', 'ấ': 'a61', 'ầ': 'a62', 'ẩ': 'a63', 'ẫ': 'a64', 'ậ': 'a65',
+  'é': 'e1', 'è': 'e2', 'ẻ': 'e3', 'ẽ': 'e4', 'ẹ': 'e5',
+  'ê': 'e6', 'ế': 'e61', 'ề': 'e62', 'ể': 'e63', 'ễ': 'e64', 'ệ': 'e65',
+  'í': 'i1', 'ì': 'i2', 'ỉ': 'i3', 'ĩ': 'i4', 'ị': 'i5',
+  'ó': 'o1', 'ò': 'o2', 'ỏ': 'o3', 'õ': 'o4', 'ọ': 'o5',
+  'ô': 'o6', 'ố': 'o61', 'ồ': 'o62', 'ổ': 'o63', 'ỗ': 'o64', 'ộ': 'o65',
+  'ơ': 'o7', 'ớ': 'o71', 'ờ': 'o72', 'ở': 'o73', 'ỡ': 'o74', 'ợ': 'o75',
+  'ú': 'u1', 'ù': 'u2', 'ủ': 'u3', 'ũ': 'u4', 'ụ': 'u5',
+  'ư': 'u7', 'ứ': 'u71', 'ừ': 'u72', 'ử': 'u73', 'ữ': 'u74', 'ự': 'u75',
+  'ý': 'y1', 'ỳ': 'y2', 'ỷ': 'y3', 'ỹ': 'y4', 'ỵ': 'y5'
+};
+
+function viCharToVniSeq(ch) {
+  const low = String(ch || '').toLowerCase();
+  if (VI_VNI_MAP[low]) return VI_VNI_MAP[low];
+  return /^[a-z0-9]$/.test(low) ? low : '';
+}
+
+function viWordToVni(word) {
+  let out = '';
+  for (const ch of Array.from(String(word || '').toLowerCase())) {
+    if (ch === ' ') continue;
+    const seq = viCharToVniSeq(ch);
+    if (!seq) return '';
+    out += seq;
+  }
+  return out;
+}
+
 function getGlobalPackByLayout(layoutId) {
   return GLOBAL_PACKS.find(p => p.layoutId === layoutId) || null;
 }
@@ -23603,7 +23718,7 @@ function mapLatinCharWithOverrides(ch, keyOverrides) {
       if (label.toLowerCase() === low) return code;
     }
   }
-  const extraBase = { 'ı': 'i', 'đ': 'd', 'ł': 'l', 'ø': 'o' };
+  const extraBase = { 'ı': 'i', 'đ': 'd', 'ł': 'l', 'ø': 'o', 'ß': 's' };
   const base = extraBase[low] || low.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   if (keyOverrides) {
     for (const [code, label] of Object.entries(keyOverrides)) {
@@ -24176,6 +24291,10 @@ GLOBAL_PACKS.push({
   ttsLang: 'de-DE',
   mode: 'direct',
   keyOverrides: { KeyY: 'Z', KeyZ: 'Y', Semicolon: 'Ö', Minus: 'ß', BracketLeft: 'Ü', Quote: 'Ä' },
+  variantKeyOverrides: {
+    standard: { KeyY: 'Z', KeyZ: 'Y', Semicolon: 'Ö', Minus: 'ß', BracketLeft: 'Ü', Quote: 'Ä' },
+    qwerty: {}
+  },
   lessons: [
     { id: 1, title: '第 1 課：基準排指法 (A S D F J K L Ö)', titleEn: 'Lesson 1: Home Row (A S D F J K L Ö)', titleLocal: 'Lektion 1: Grundreihe (A S D F J K L Ö)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
     { id: 2, title: '第 2 課：中段與上排食指 (G H R T Z U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Z U)', titleLocal: 'Lektion 2: Mitte & oben (G H R T Z U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
@@ -24367,6 +24486,10 @@ GLOBAL_PACKS.push({
   ttsLang: 'fr-FR',
   mode: 'direct',
   keyOverrides: { KeyQ: 'A', KeyA: 'Q', KeyW: 'Z', KeyZ: 'W', Semicolon: 'M', KeyM: ',' },
+  variantKeyOverrides: {
+    standard: { KeyQ: 'A', KeyA: 'Q', KeyW: 'Z', KeyZ: 'W', Semicolon: 'M', KeyM: ',' },
+    qwerty: {}
+  },
   lessons: [
     { id: 1, title: '第 1 課：基準排指法 (Q S D F J K L M)', titleEn: 'Lesson 1: Home Row (Q S D F J K L M)', titleLocal: 'Leçon 1 : Rangée guide (Q S D F J K L M)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
     { id: 2, title: '第 2 課：中段與上排食指 (G H R T Y U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Y U)', titleLocal: 'Leçon 2 : Centre et haut (G H R T Y U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
@@ -24563,6 +24686,13 @@ const RU_KEY_MAP = {
   KeyZ: 'Я', KeyX: 'Ч', KeyC: 'С', KeyV: 'М', KeyB: 'И', KeyN: 'Т', KeyM: 'Ь', Comma: 'Б', Period: 'Ю'
 };
 
+// 俄語 Phonetic (ЯВЕРТЫ) 外國人友善音譯排列（完整對應 32 個西里爾字母，與 ЙЦУКЕН 共享同 32 鍵）
+const RU_PHONETIC_KEY_MAP = {
+  KeyQ: 'Я', KeyW: 'В', KeyE: 'Е', KeyR: 'Р', KeyT: 'Т', KeyY: 'Ы', KeyU: 'У', KeyI: 'И', KeyO: 'О', KeyP: 'П', BracketLeft: 'Ш', BracketRight: 'Щ',
+  KeyA: 'А', KeyS: 'С', KeyD: 'Д', KeyF: 'Ф', KeyG: 'Г', KeyH: 'Х', KeyJ: 'Й', KeyK: 'К', KeyL: 'Л', Semicolon: 'Ч', Quote: 'Э',
+  KeyZ: 'З', KeyX: 'Ь', KeyC: 'Ц', KeyV: 'Ж', KeyB: 'Б', KeyN: 'Н', KeyM: 'М', Comma: 'Ю', Period: 'Ъ'
+};
+
 GLOBAL_PACKS.push({
   layoutId: 'ru_jcuken',
   uiLang: 'ru',
@@ -24576,6 +24706,10 @@ GLOBAL_PACKS.push({
   mode: 'direct',
   nonLatinKeycaps: true,
   keyOverrides: RU_KEY_MAP,
+  variantKeyOverrides: {
+    standard: RU_KEY_MAP,
+    phonetic: RU_PHONETIC_KEY_MAP
+  },
   lessons: [
     { id: 1, title: '第 1 課：基準排指法 (ФЫВА ОЛДЖ)', titleEn: 'Lesson 1: Home Row (ФЫВА ОЛДЖ)', titleLocal: 'Урок 1: Основной ряд (ФЫВА ОЛДЖ)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
     { id: 2, title: '第 2 課：中段與上排食指 (ПР КЕ НГ)', titleEn: 'Lesson 2: Center & Top Index (ПР КЕ НГ)', titleLocal: 'Урок 2: Центр и верх (ПР КЕ НГ)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
@@ -36429,9 +36563,10 @@ function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
   }
 
   if (gPack) {
-    // 越南文 Telex：拆成真實 Telex 鍵位序列
+    // 越南文：依目前模式拆成真實 Telex 或 VNI 鍵位序列
     if (gPack.layoutId === 'vi_telex') {
-      const seq = viCharToTelexSeq(ch);
+      const isVni = (typeof getActiveKbVariant === 'function') && getActiveKbVariant('vi_telex') === 'vni';
+      const seq = (isVni && typeof viCharToVniSeq === 'function') ? viCharToVniSeq(ch) : viCharToTelexSeq(ch);
       const mapped = [];
       for (const sc of seq) {
         const code = (typeof EN_CHAR_TO_CODE !== 'undefined') ? EN_CHAR_TO_CODE[sc] : null;
@@ -36440,16 +36575,20 @@ function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
       return mapped;
     }
 
-    // 優先使用語系包專屬 charToCode（支援阿拉伯語 أ/إ/آ/ج/د/ط、俄語等）
+    // 優先使用語系包專屬 charToCode（支援阿拉伯語 أ/إ/آ/ج/د/ط、土耳其語 ı/İ 等）
     if (typeof gPack.charToCode === 'function') {
       const c = gPack.charToCode(ch);
       if (c) return [{ code: c, sym: ch }];
     }
 
-    // 非拉丁語系（如俄文 ЙЦУКЕН）：直接反查 keyOverrides（不分大小寫，並相容 Ё→Е）
-    if (gPack.nonLatinKeycaps && gPack.keyOverrides) {
+    const activeOv = (typeof getEffectiveKeyOverrides === 'function')
+      ? getEffectiveKeyOverrides(gPack)
+      : (gPack.keyOverrides || {});
+
+    // 非拉丁語系（如俄文 ЙЦУКЕН / Phonetic ЯВЕРТЫ）：直接反查覆蓋表（不分大小寫，並相容 Ё→Е）
+    if (gPack.nonLatinKeycaps && activeOv) {
       const up = ch.toUpperCase() === 'Ё' ? 'Е' : ch.toUpperCase();
-      for (const [kCode, kLabel] of Object.entries(gPack.keyOverrides)) {
+      for (const [kCode, kLabel] of Object.entries(activeOv)) {
         if (String(kLabel).toUpperCase() === up) {
           return [{ code: kCode, sym: ch }];
         }
@@ -36457,9 +36596,9 @@ function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
       return [];
     }
 
-    // 拉丁語系統一使用 mapLatinCharWithOverrides（確保去重音後仍重查 AZERTY/QWERTZ/TR-Q 覆蓋表）
+    // 拉丁語系統一使用 mapLatinCharWithOverrides（確保去重音後仍重查 AZERTY/QWERTZ/QWERTY 覆蓋表）
     if (!gPack.nonLatinKeycaps && typeof mapLatinCharWithOverrides === 'function') {
-      const c = mapLatinCharWithOverrides(ch, gPack.keyOverrides);
+      const c = mapLatinCharWithOverrides(ch, activeOv);
       if (c) return [{ code: c, sym: ch }];
     }
     return [];
@@ -37642,8 +37781,11 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
         // 英文／日文羅馬字／多國鍵盤的 Space 不發音
         if (keyCode === 'Space') return;
         const kInfo = keyCode ? CODE_TO_KEY[keyCode] : null;
-        const spokenEn = (gPack && gPack.keyOverrides && gPack.keyOverrides[keyCode])
-          ? gPack.keyOverrides[keyCode].toLowerCase()
+        const gOv = gPack
+          ? ((typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(gPack) : gPack.keyOverrides)
+          : null;
+        const spokenEn = (gOv && gOv[keyCode])
+          ? gOv[keyCode].toLowerCase()
           : (keyCode && EN_KEY_SPEECH_MAP[keyCode]
             ? EN_KEY_SPEECH_MAP[keyCode]
             : (kInfo ? kInfo.en.toLowerCase() : 'a'));
@@ -37718,6 +37860,7 @@ const defaultSavedData = {
     koDeckId: 'ko_daily_3000',
     esDeckId: 'es_daily_3000',
     globalDeckByLayout: {},
+    kbVariantByLayout: {}, // { ru_jcuken: 'standard'|'phonetic', vi_telex: 'telex'|'vni', fr_azerty: 'standard'|'qwerty', de_qwertz: 'standard'|'qwerty' }
     zhPinyinScript: 'auto', // 'auto' | 'trad' | 'simp'（僅用於 zh_pinyin 拼音鍵盤切換繁體字／简体字）
     wordBandSize: 500, // 100 | 200 | 500 | 1000（詞彙實戰每段詞數）
     showHands: true,
@@ -37810,6 +37953,9 @@ function normalizeUserData(parsed) {
       globalDeckByLayout: {
         ...((parsed.options && parsed.options.globalDeckByLayout) || {})
       },
+      kbVariantByLayout: {
+        ...((parsed.options && parsed.options.kbVariantByLayout) || {})
+      },
       visibleLangs: Array.isArray(parsed.options && parsed.options.visibleLangs)
         ? [...parsed.options.visibleLangs]
         : [],
@@ -37842,17 +37988,22 @@ const defaultGlobalWordPools = {};
 function buildGlobalPackPool(pack, deckId) {
   const deck = pack.decks.find(d => d.id === deckId) || pack.decks[0];
   if (!deck) return [];
+  const activeOv = (typeof getEffectiveKeyOverrides === 'function')
+    ? getEffectiveKeyOverrides(pack)
+    : (pack.keyOverrides || {});
+  const isViVni = pack.layoutId === 'vi_telex' && (typeof getActiveKbVariant === 'function') && getActiveKbVariant('vi_telex') === 'vni';
   const seen = new Set();
   const out = [];
   for (const row of deck.words) {
     if (pack.mode === 'phonetic') {
-      const [word, typing, freq, gloss] = row;
+      const [word, rawTyping, freq, gloss] = row;
+      const typing = (isViVni && typeof viWordToVni === 'function') ? viWordToVni(word) : rawTyping;
       if (!word || !typing || seen.has(word)) continue;
       seen.add(word);
       const codes = [];
       let ok = true;
       for (const ch of Array.from(typing)) {
-        const c = mapLatinCharWithOverrides(ch, pack.keyOverrides);
+        const c = mapLatinCharWithOverrides(ch, activeOv);
         if (!c) { ok = false; break; }
         codes.push(c);
       }
@@ -37866,7 +38017,7 @@ function buildGlobalPackPool(pack, deckId) {
       const codes = [];
       let ok = true;
       for (const ch of Array.from(word)) {
-        const c = pack.charToCode ? pack.charToCode(ch) : mapLatinCharWithOverrides(ch, pack.keyOverrides);
+        const c = pack.charToCode ? pack.charToCode(ch) : mapLatinCharWithOverrides(ch, activeOv);
         if (!c) { ok = false; break; }
         codes.push(c);
       }
@@ -37889,18 +38040,26 @@ function selectGlobalDeck(layoutId, deckId) {
 
 function parseCustomGlobalText(pack, rawText) {
   const lines = String(rawText || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const activeOv = (typeof getEffectiveKeyOverrides === 'function')
+    ? getEffectiveKeyOverrides(pack)
+    : (pack.keyOverrides || {});
+  const isViVni = pack.layoutId === 'vi_telex' && (typeof getActiveKbVariant === 'function') && getActiveKbVariant('vi_telex') === 'vni';
   const items = [];
   for (const line of lines) {
     const parts = line.split(/[,\t]+/).map(s => s.trim()).filter(Boolean);
     if (!parts[0]) continue;
     if (pack.mode === 'phonetic') {
       const word = parts[0];
-      const typing = parts[1] || parts[0];
+      let typing = parts[1] || parts[0];
+      if (isViVni && typeof viWordToVni === 'function') {
+        const autoVni = viWordToVni(word);
+        if (autoVni) typing = autoVni;
+      }
       const gloss = parts.slice(2).join(', ');
       const codes = [];
       let ok = true;
       for (const ch of Array.from(typing)) {
-        const c = mapLatinCharWithOverrides(ch, pack.keyOverrides);
+        const c = mapLatinCharWithOverrides(ch, activeOv);
         if (!c) { ok = false; break; }
         codes.push(c);
       }
@@ -37913,7 +38072,7 @@ function parseCustomGlobalText(pack, rawText) {
       const codes = [];
       let ok = true;
       for (const ch of Array.from(word)) {
-        const c = pack.charToCode ? pack.charToCode(ch) : mapLatinCharWithOverrides(ch, pack.keyOverrides);
+        const c = pack.charToCode ? pack.charToCode(ch) : mapLatinCharWithOverrides(ch, activeOv);
         if (!c) { ok = false; break; }
         codes.push(c);
       }
@@ -38279,8 +38438,12 @@ function generateLessonDrill() {
   const layout = getActiveLayout();
   const lessonsList = getLessonsForLayout(layout);
   const lesson = lessonsList.find(l => l.id === state.currentLesson) || lessonsList[0];
-  const allUnlocked = getUnlockedKeysForLesson(state.currentLesson, layout);
-  let primaryPool = lesson.newKeys.length > 0 ? lesson.newKeys : allUnlocked;
+  const activeLayoutCodes = new Set(
+    ((typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(layout).flat() : KEY_ROWS.flat()).map(k => k.code)
+  );
+  const allUnlocked = getUnlockedKeysForLesson(state.currentLesson, layout).filter(c => activeLayoutCodes.has(c));
+  const lessonNewActive = lesson.newKeys.filter(c => activeLayoutCodes.has(c));
+  let primaryPool = lessonNewActive.length > 0 ? lessonNewActive : allUnlocked;
   let secondaryPool = allUnlocked.filter(k => !primaryPool.includes(k));
 
   if (state.weakDrillMode && state.weakDrillKeys.length > 0) {
@@ -38434,8 +38597,9 @@ function generateWordsDrill() {
         ? convertZhPinyinScript(item.word, getActiveZhPinyinScript())
         : item.word;
       const keyStr = isPhonetic ? item.typing : item.word;
+      const gOv = (typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(gPack) : gPack.keyOverrides;
       const letters = Array.from(keyStr).map((ch, cIdx) => {
-        const code = item.codes ? item.codes[cIdx] : mapLatinCharWithOverrides(ch, gPack.keyOverrides);
+        const code = item.codes ? item.codes[cIdx] : mapLatinCharWithOverrides(ch, gOv);
         const targetIndex = targets.length;
         if (code) {
           targets.push({ code, displayZh: ch, wordIdx: wIdx, charIdx: cIdx, isGlobalWord: true });
@@ -39098,7 +39262,8 @@ function getActiveKeyboardPalette() {
 function updateKeyboardVisuals() {
   const layout = getActiveLayout();
   const kbContainer = document.getElementById('virtual-keyboard');
-  if (kbContainer && kbContainer.dataset && kbContainer.dataset.builtLayout !== layout) {
+  const expectedSig = (typeof getKeyboardBuildSignature === 'function') ? getKeyboardBuildSignature(layout) : layout;
+  if (kbContainer && kbContainer.dataset && kbContainer.dataset.builtLayout !== expectedSig) {
     buildKeyboardDOM(layout);
   }
   const palette = getActiveKeyboardPalette();
@@ -39341,11 +39506,15 @@ function updateUI() {
     }
   }
 
-  // 拼音鍵盤專屬：第 3 列最左側「繁體字 / 简体字」切換按鈕
+  // 拼音鍵盤專屬：第 3 列最左側「繁體字 / 简体字」切換按鈕；俄／越／法／德專屬：本國標準 ⇄ 外國人友善模式切換按鈕
   updateZhPinyinScriptBtnUI();
+  updateKbVariantBtnUI();
 
   // 在純美式 QWERTY 鍵盤隱藏「英文鍵位」；在異位拉丁鍵盤 (AZERTY/QWERTZ/ES/PT/TR-Q) 與非拉丁鍵盤皆保留開關供新手對照
-  const hasSubLegend = !isLatin || layout === 'es_qwerty' || !!(gPack && gPack.keyOverrides && Object.keys(gPack.keyOverrides).length > 0);
+  const activePackOv = gPack
+    ? ((typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(gPack) : gPack.keyOverrides)
+    : null;
+  const hasSubLegend = !isLatin || layout === 'es_qwerty' || !!(activePackOv && Object.keys(activePackOv).length > 0);
   const wrapEn = document.getElementById('wrap-toggle-en-legends');
   if (wrapEn) wrapEn.classList.toggle('hidden', !hasSubLegend);
   const optEnEl = document.getElementById('opt-en-legends');
@@ -39366,18 +39535,29 @@ function updateUI() {
     const kbMeta = KEYBOARD_LAYOUTS.find(k => k.id === layout);
     const kbName = kbMeta ? `${kbMeta.flag} ${kbMeta.nativeLabel}` : layout;
     const baseHint = t('footerHintEn').replace('{kb}', kbName);
+    const curVar = (typeof getActiveKbVariant === 'function') ? getActiveKbVariant(layout) : 'standard';
     const microTips = {
       zhuyin: '1st tone = Space (␣) · Tones = 6 / 3 / 4 / 7',
-      ko_2set: 'Left = Consonants · Right = Vowels',
+      ko_2set: 'Left = Consonants · Right = Vowels · ⇧ Shift = ㅃㅉㄸㄲㅆㅒㅖ',
       ja_romaji: 'Final ん = nn · Small っ = double next consonant',
-      vi_telex: 'Telex: aa=â aw=ă ee=ê oo=ô ow=ơ uw=ư dd=đ · Tones: s/f/r/x/j',
-      de_qwertz: 'Y↔Z swapped · [=Ü · ;=Ö · \'=Ä · -=ß',
-      fr_azerty: 'A↔Q · Z↔W · ;=M',
+      vi_telex: curVar === 'vni'
+        ? 'VNI: 6=â/ê/ô 7=ơ/ư 8=ă 9=đ · Tones: 1=sắc 2=huyền 3=hỏi 4=ngã 5=nặng'
+        : 'Telex: aa=â aw=ă ee=ê oo=ô ow=ơ uw=ư dd=đ · Tones: s/f/r/x/j',
+      de_qwertz: curVar === 'qwerty'
+        ? 'US QWERTY: Standard A–Z (ä→a, ö→o, ü→u, ß→s)'
+        : 'QWERTZ: Y↔Z swapped · [=Ü · ;=Ö · \'=Ä · -=ß',
+      fr_azerty: curVar === 'qwerty'
+        ? 'US QWERTY: Standard A–Z (accents mapped to base keys)'
+        : 'AZERTY: A↔Q · Z↔W · ;=M',
+      ru_jcuken: curVar === 'phonetic'
+        ? 'Phonetic (ЯВЕРТЫ): Q=Я W=В E=Е R=Р T=Т Y=Ы · [=Ш ]=Щ ;=Ч \'=Э'
+        : 'ЙЦУКЕН: ФЫВА / ОЛДЖ · [=Х ]=Ъ \'=Э',
       tr_q: '[=Ğ · ]=Ü · ;=Ş · \'=İ · ,=Ö · .=Ç',
       zh_pinyin: getActiveZhPinyinScript() === 'trad' ? 'Use v for ü (e.g. lvse = 綠色)' : 'Use v for ü (e.g. lvse = 绿色)'
     };
     const isCrossLang = getLayoutNativeLang(layout) !== (state.options.uiLang || 'zh-TW');
-    const tip = (isCrossLang && microTips[layout]) ? `  |  ✨ ${microTips[layout]}` : '';
+    const showVariantTip = (typeof KB_VARIANT_CONFIG !== 'undefined') && Boolean(KB_VARIANT_CONFIG[layout]) && curVar !== KB_VARIANT_CONFIG[layout].defaultId;
+    const tip = ((isCrossLang || showVariantTip) && microTips[layout]) ? `  |  ✨ ${microTips[layout]}` : '';
     footerHint.textContent = baseHint + tip;
   }
 
@@ -39861,12 +40041,13 @@ function updateOnboardingUI() {
   const fSub = document.getElementById('ob-key-f-sub');
   const jSub = document.getElementById('ob-key-j-sub');
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
+  const gOvOb = gPack ? ((typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(gPack) : gPack.keyOverrides) : null;
   const subF = layout === 'zhuyin' ? 'ㄑ'
     : layout === 'ko_2set' ? 'ㄹ'
-    : (gPack && gPack.nonLatinKeycaps && gPack.keyOverrides && gPack.keyOverrides.KeyF) || '';
+    : (gPack && gPack.nonLatinKeycaps && gOvOb && gOvOb.KeyF) || '';
   const subJ = layout === 'zhuyin' ? 'ㄨ'
     : layout === 'ko_2set' ? 'ㅓ'
-    : (gPack && gPack.nonLatinKeycaps && gPack.keyOverrides && gPack.keyOverrides.KeyJ) || '';
+    : (gPack && gPack.nonLatinKeycaps && gOvOb && gOvOb.KeyJ) || '';
   if (fSub) {
     fSub.textContent = subF;
     fSub.classList.toggle('hidden', !subF);
@@ -40071,6 +40252,37 @@ function getActiveZhPinyinScript() {
   if (pref === 'trad' || pref === 'simp') return pref;
   const ui = (state && state.options && state.options.uiLang) ? state.options.uiLang : 'zh-TW';
   return ui === 'zh-TW' ? 'trad' : 'simp';
+}
+
+function syncActiveKbVariantsFromOptions() {
+  if (typeof KB_VARIANT_CONFIG === 'undefined' || typeof setActiveKbVariant !== 'function') return;
+  const savedMap = (state.options && state.options.kbVariantByLayout) || {};
+  Object.keys(KB_VARIANT_CONFIG).forEach(lid => {
+    setActiveKbVariant(lid, savedMap[lid] || KB_VARIANT_CONFIG[lid].defaultId);
+  });
+}
+
+function rebuildVariantGlobalPools() {
+  if (typeof GLOBAL_PACKS === 'undefined' || typeof KB_VARIANT_CONFIG === 'undefined') return;
+  GLOBAL_PACKS.forEach(p => {
+    if (!KB_VARIANT_CONFIG[p.layoutId]) return;
+    const deckId = (state.options.globalDeckByLayout && state.options.globalDeckByLayout[p.layoutId])
+      || (p.decks[0] && p.decks[0].id);
+    if (deckId) selectGlobalDeck(p.layoutId, deckId);
+  });
+}
+
+function updateKbVariantBtnUI() {
+  const btn = document.getElementById('btn-kb-variant');
+  if (!btn) return;
+  const layout = getActiveLayout();
+  const cfg = (typeof KB_VARIANT_CONFIG !== 'undefined') ? KB_VARIANT_CONFIG[layout] : null;
+  btn.classList.toggle('hidden', !cfg);
+  if (!cfg) return;
+  const curId = (typeof getActiveKbVariant === 'function') ? getActiveKbVariant(layout) : cfg.defaultId;
+  const curOpt = cfg.options.find(o => o.id === curId) || cfg.options[0];
+  btn.textContent = `${curOpt.label} ⇄`;
+  btn.title = t('kbVariantToggleHint');
 }
 
 function updateZhPinyinScriptBtnUI() {
@@ -41026,6 +41238,48 @@ function buildFingerPrefsUI() {
     updateUI();
     e.target.blur();
   });
+
+  // 俄文／越南文／法文／德文：本國標準 ⇄ 外國人友善模式切換按鈕
+  document.getElementById('btn-kb-variant')?.addEventListener('click', (e) => {
+    const layout = getActiveLayout();
+    const cfg = (typeof KB_VARIANT_CONFIG !== 'undefined') ? KB_VARIANT_CONFIG[layout] : null;
+    if (!cfg) return;
+    const curId = (typeof getActiveKbVariant === 'function') ? getActiveKbVariant(layout) : cfg.defaultId;
+    const curIdx = cfg.options.findIndex(o => o.id === curId);
+    const nextOpt = cfg.options[(curIdx + 1) % cfg.options.length];
+    if (!state.options.kbVariantByLayout) state.options.kbVariantByLayout = {};
+    state.options.kbVariantByLayout[layout] = nextOpt.id;
+    setActiveKbVariant(layout, nextOpt.id);
+    persistData();
+
+    const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
+    if (gPack) {
+      const deckId = (state.options.globalDeckByLayout && state.options.globalDeckByLayout[layout])
+        || (gPack.decks[0] && gPack.decks[0].id);
+      if (deckId) selectGlobalDeck(layout, deckId);
+      restoreSavedCustomDeckForLayout(layout);
+    }
+
+    buildKeyboardDOM(layout);
+    buildFingerPrefsUI();
+    state.prevWordLines = [];
+    if (state.activeHomework && state.activeHomework.md === 'article' && typeof buildArticleTypingData === 'function') {
+      const art = buildArticleTypingData(state.activeHomework.tx, layout, state.options.jaRomajiStyle || 'hepburn');
+      state.articleTokens = art.tokens;
+      state.flatTargets = art.targets;
+      state.cursor = 0;
+      renderPrompt();
+    } else if (state.tab === 'lessons') {
+      generateLessonDrill();
+    } else if (state.tab === 'words') {
+      generateWordsDrill();
+    }
+    updateUI();
+    if (document.body.classList.contains('is-fullscreen')) {
+      requestAnimationFrame(() => fitKeyboardToStage());
+    }
+    e.target.blur();
+  });
 }
 
 function getLocalizedLessonTitle(l) {
@@ -41651,6 +41905,7 @@ function switchProfile(profileId) {
   state.selectedMiniKeyCode = null;
 
   persistData();
+  syncActiveKbVariantsFromOptions();
   selectZhDeck(state.options.zhDeckId || 'tbcl_3000');
   selectEnDeck(state.options.enDeckId || 'tw_junior');
   if (typeof selectJaDeck === 'function') {
@@ -41662,6 +41917,7 @@ function switchProfile(profileId) {
   if (typeof selectEsDeck === 'function') {
     selectEsDeck(state.options.esDeckId || 'es_daily_3000');
   }
+  rebuildVariantGlobalPools();
   restoreAllSavedCustomDecks();
   buildKeyboardDOM(layout);
   syncOptionsUI();
@@ -41765,10 +42021,19 @@ function init() {
     if (qKb && typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[qKb]) {
       state.options.keyboardLayout = qKb;
     }
+    const qVar = params.get('variant');
+    const activeKbForUrl = state.options.keyboardLayout;
+    if (qVar && typeof KB_VARIANT_CONFIG !== 'undefined' && KB_VARIANT_CONFIG[activeKbForUrl]) {
+      if (KB_VARIANT_CONFIG[activeKbForUrl].options.some(o => o.id === qVar)) {
+        if (!state.options.kbVariantByLayout) state.options.kbVariantByLayout = {};
+        state.options.kbVariantByLayout[activeKbForUrl] = qVar;
+      }
+    }
   } catch {
     // 忽略不合法 URL 參數
   }
 
+  syncActiveKbVariantsFromOptions();
   initWordCorpus(state.options.zhDeckId || 'tbcl_3000');
   initEnWordCorpus(state.options.enDeckId || 'tw_junior');
   if (typeof selectJaDeck === 'function') {
@@ -41780,6 +42045,7 @@ function init() {
   if (typeof selectEsDeck === 'function') {
     selectEsDeck(state.options.esDeckId || 'es_daily_3000');
   }
+  rebuildVariantGlobalPools();
   restoreAllSavedCustomDecks();
   buildKeyboardDOM(getActiveLayout());
   buildThemeSwatchesUI();
@@ -42301,6 +42567,48 @@ function init() {
       }
     }
     updateUI();
+    e.target.blur();
+  });
+
+  // 俄文／越南文／法文／德文：本國標準 ⇄ 外國人友善模式切換按鈕
+  document.getElementById('btn-kb-variant')?.addEventListener('click', (e) => {
+    const layout = getActiveLayout();
+    const cfg = (typeof KB_VARIANT_CONFIG !== 'undefined') ? KB_VARIANT_CONFIG[layout] : null;
+    if (!cfg) return;
+    const curId = (typeof getActiveKbVariant === 'function') ? getActiveKbVariant(layout) : cfg.defaultId;
+    const curIdx = cfg.options.findIndex(o => o.id === curId);
+    const nextOpt = cfg.options[(curIdx + 1) % cfg.options.length];
+    if (!state.options.kbVariantByLayout) state.options.kbVariantByLayout = {};
+    state.options.kbVariantByLayout[layout] = nextOpt.id;
+    setActiveKbVariant(layout, nextOpt.id);
+    persistData();
+
+    const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
+    if (gPack) {
+      const deckId = (state.options.globalDeckByLayout && state.options.globalDeckByLayout[layout])
+        || (gPack.decks[0] && gPack.decks[0].id);
+      if (deckId) selectGlobalDeck(layout, deckId);
+      restoreSavedCustomDeckForLayout(layout);
+    }
+
+    buildKeyboardDOM(layout);
+    buildFingerPrefsUI();
+    state.prevWordLines = [];
+    if (state.activeHomework && state.activeHomework.md === 'article' && typeof buildArticleTypingData === 'function') {
+      const art = buildArticleTypingData(state.activeHomework.tx, layout, state.options.jaRomajiStyle || 'hepburn');
+      state.articleTokens = art.tokens;
+      state.flatTargets = art.targets;
+      state.cursor = 0;
+      renderPrompt();
+    } else if (state.tab === 'lessons') {
+      generateLessonDrill();
+    } else if (state.tab === 'words') {
+      generateWordsDrill();
+    }
+    updateUI();
+    if (document.body.classList.contains('is-fullscreen')) {
+      requestAnimationFrame(() => fitKeyboardToStage());
+    }
     e.target.blur();
   });
 

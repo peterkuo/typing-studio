@@ -312,7 +312,7 @@ function getUnlockedKeysForLesson(lessonId, layoutId = 'zhuyin') {
       keys.push(...lesson.newKeys);
     }
   }
-  return keys;
+  return keys.filter(c => isKeyActiveInLayout(CODE_TO_KEY[c], layoutId));
 }
 
 function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
@@ -326,11 +326,17 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   if (typeof getGlobalPackByLayout === 'function') {
     const pack = getGlobalPackByLayout(layoutId);
     if (pack) {
-      if (pack.keyOverrides && pack.keyOverrides[code]) return pack.keyOverrides[code];
+      const ov = (typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(pack) : pack.keyOverrides;
+      if (ov && ov[code]) return ov[code];
       return k.en;
     }
   }
   return isLatinLayout(layoutId) || layoutId === 'ko_2set' ? k.en : k.zh;
+}
+
+function getKeyboardBuildSignature(layoutId = 'zhuyin') {
+  const v = (typeof getActiveKbVariant === 'function') ? getActiveKbVariant(layoutId) : '';
+  return v ? `${layoutId}:${v}` : layoutId;
 }
 
 function isShiftEnabledLayout(layoutId = 'zhuyin') {
@@ -348,7 +354,9 @@ function getRecommendedShiftCode(targetCode, fingerOverrides) {
 function isKeyActiveInLayout(k, layoutId) {
   if (!k || !k.optional) return true;
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
-  return !!(pack && pack.keyOverrides && pack.keyOverrides[k.code]);
+  if (!pack) return false;
+  const ov = (typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(pack) : pack.keyOverrides;
+  return !!(ov && ov[k.code]);
 }
 
 function getKeyRowsForLayout(layoutId = 'zhuyin') {
@@ -358,11 +366,14 @@ function getKeyRowsForLayout(layoutId = 'zhuyin') {
 function buildKeyboardDOM(layoutId = 'zhuyin') {
   const container = document.getElementById('virtual-keyboard');
   if (!container) return;
-  container.dataset.builtLayout = layoutId;
+  container.dataset.builtLayout = getKeyboardBuildSignature(layoutId);
   container.innerHTML = '';
 
   const rowOffsets = ['pl-0', 'pl-6 sm:pl-7', 'pl-9 sm:pl-11', isShiftEnabledLayout(layoutId) ? 'pl-0' : 'pl-14 sm:pl-16', 'justify-start'];
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
+  const packOverrides = pack
+    ? ((typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(pack) : pack.keyOverrides)
+    : null;
   const isLatin = isLatinLayout(layoutId);
   const isJa = layoutId === 'ja_romaji';
   const isKo = layoutId === 'ko_2set';
@@ -398,7 +409,7 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
         keyEl.innerHTML = `<span>${(isLatin || isKo || pack) ? 'SPACE' : k.label}</span><span id="key-space-voice-icon" class="hidden ml-1.5 text-xs opacity-80">🔊</span>`;
       } else if (pack && pack.nonLatinKeycaps) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
-        const nativeCh = pack.keyOverrides && pack.keyOverrides[k.code];
+        const nativeCh = packOverrides && packOverrides[k.code];
         if (nativeCh) {
           keyEl.innerHTML = `
             <span class="key-zh text-lg sm:text-xl font-bold leading-none">${nativeCh}</span>
@@ -422,8 +433,8 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
         }
       } else if (isLatin) {
         keyEl.className = `key-cap relative rounded-xl border flex flex-col items-center justify-center select-none ${k.home ? 'home-bump' : ''}`;
-        const labelChar = (pack && pack.keyOverrides && pack.keyOverrides[k.code])
-          ? pack.keyOverrides[k.code]
+        const labelChar = (packOverrides && packOverrides[k.code])
+          ? packOverrides[k.code]
           : (layoutId === 'es_qwerty' && k.code === 'Semicolon')
             ? 'Ñ'
             : k.en;

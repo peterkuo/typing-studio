@@ -473,9 +473,10 @@ function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
   }
 
   if (gPack) {
-    // 越南文 Telex：拆成真實 Telex 鍵位序列
+    // 越南文：依目前模式拆成真實 Telex 或 VNI 鍵位序列
     if (gPack.layoutId === 'vi_telex') {
-      const seq = viCharToTelexSeq(ch);
+      const isVni = (typeof getActiveKbVariant === 'function') && getActiveKbVariant('vi_telex') === 'vni';
+      const seq = (isVni && typeof viCharToVniSeq === 'function') ? viCharToVniSeq(ch) : viCharToTelexSeq(ch);
       const mapped = [];
       for (const sc of seq) {
         const code = (typeof EN_CHAR_TO_CODE !== 'undefined') ? EN_CHAR_TO_CODE[sc] : null;
@@ -484,16 +485,20 @@ function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
       return mapped;
     }
 
-    // 優先使用語系包專屬 charToCode（支援阿拉伯語 أ/إ/آ/ج/د/ط、俄語等）
+    // 優先使用語系包專屬 charToCode（支援阿拉伯語 أ/إ/آ/ج/د/ط、土耳其語 ı/İ 等）
     if (typeof gPack.charToCode === 'function') {
       const c = gPack.charToCode(ch);
       if (c) return [{ code: c, sym: ch }];
     }
 
-    // 非拉丁語系（如俄文 ЙЦУКЕН）：直接反查 keyOverrides（不分大小寫，並相容 Ё→Е）
-    if (gPack.nonLatinKeycaps && gPack.keyOverrides) {
+    const activeOv = (typeof getEffectiveKeyOverrides === 'function')
+      ? getEffectiveKeyOverrides(gPack)
+      : (gPack.keyOverrides || {});
+
+    // 非拉丁語系（如俄文 ЙЦУКЕН / Phonetic ЯВЕРТЫ）：直接反查覆蓋表（不分大小寫，並相容 Ё→Е）
+    if (gPack.nonLatinKeycaps && activeOv) {
       const up = ch.toUpperCase() === 'Ё' ? 'Е' : ch.toUpperCase();
-      for (const [kCode, kLabel] of Object.entries(gPack.keyOverrides)) {
+      for (const [kCode, kLabel] of Object.entries(activeOv)) {
         if (String(kLabel).toUpperCase() === up) {
           return [{ code: kCode, sym: ch }];
         }
@@ -501,9 +506,9 @@ function mapArticleCharToCodes(ch, layout, gPack, romajiStyle) {
       return [];
     }
 
-    // 拉丁語系統一使用 mapLatinCharWithOverrides（確保去重音後仍重查 AZERTY/QWERTZ/TR-Q 覆蓋表）
+    // 拉丁語系統一使用 mapLatinCharWithOverrides（確保去重音後仍重查 AZERTY/QWERTZ/QWERTY 覆蓋表）
     if (!gPack.nonLatinKeycaps && typeof mapLatinCharWithOverrides === 'function') {
-      const c = mapLatinCharWithOverrides(ch, gPack.keyOverrides);
+      const c = mapLatinCharWithOverrides(ch, activeOv);
       if (c) return [{ code: c, sym: ch }];
     }
     return [];

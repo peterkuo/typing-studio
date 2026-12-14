@@ -7,6 +7,103 @@
 
 const GLOBAL_PACKS = [];
 
+// 第三階段：本國標準 ⇄ 外國人友善模式切換註冊表
+const KB_VARIANT_CONFIG = {
+  ru_jcuken: {
+    defaultId: 'standard',
+    options: [
+      { id: 'standard', label: 'ЙЦУКЕН' },
+      { id: 'phonetic', label: 'Phonetic (ЯВЕРТЫ)' }
+    ]
+  },
+  vi_telex: {
+    defaultId: 'telex',
+    options: [
+      { id: 'telex', label: 'Telex' },
+      { id: 'vni', label: 'VNI' }
+    ]
+  },
+  fr_azerty: {
+    defaultId: 'standard',
+    options: [
+      { id: 'standard', label: 'AZERTY' },
+      { id: 'qwerty', label: 'QWERTY' }
+    ]
+  },
+  de_qwertz: {
+    defaultId: 'standard',
+    options: [
+      { id: 'standard', label: 'QWERTZ' },
+      { id: 'qwerty', label: 'QWERTY' }
+    ]
+  }
+};
+
+const ACTIVE_KB_VARIANTS = {};
+
+function getActiveKbVariant(layoutId) {
+  const cfg = KB_VARIANT_CONFIG[layoutId];
+  if (!cfg) return 'standard';
+  const cur = ACTIVE_KB_VARIANTS[layoutId];
+  if (cur && cfg.options.some(o => o.id === cur)) return cur;
+  return cfg.defaultId;
+}
+
+function setActiveKbVariant(layoutId, variantId) {
+  const cfg = KB_VARIANT_CONFIG[layoutId];
+  if (!cfg) return;
+  const valid = cfg.options.some(o => o.id === variantId) ? variantId : cfg.defaultId;
+  ACTIVE_KB_VARIANTS[layoutId] = valid;
+}
+
+function getEffectiveKeyOverrides(packOrLayoutId) {
+  const pack = (typeof packOrLayoutId === 'string')
+    ? getGlobalPackByLayout(packOrLayoutId)
+    : packOrLayoutId;
+  if (!pack) return {};
+  if (pack.variantKeyOverrides) {
+    const v = getActiveKbVariant(pack.layoutId);
+    if (Object.prototype.hasOwnProperty.call(pack.variantKeyOverrides, v)) {
+      return pack.variantKeyOverrides[v] || {};
+    }
+  }
+  return pack.keyOverrides || {};
+}
+
+// 越南文 VNI 轉換表（1=sắc, 2=huyền, 3=hỏi, 4=ngã, 5=nặng, 6=â/ê/ô, 7=ơ/ư, 8=ă, 9=đ）
+const VI_VNI_MAP = {
+  'đ': 'd9',
+  'á': 'a1', 'à': 'a2', 'ả': 'a3', 'ã': 'a4', 'ạ': 'a5',
+  'ă': 'a8', 'ắ': 'a81', 'ằ': 'a82', 'ẳ': 'a83', 'ẵ': 'a84', 'ặ': 'a85',
+  'â': 'a6', 'ấ': 'a61', 'ầ': 'a62', 'ẩ': 'a63', 'ẫ': 'a64', 'ậ': 'a65',
+  'é': 'e1', 'è': 'e2', 'ẻ': 'e3', 'ẽ': 'e4', 'ẹ': 'e5',
+  'ê': 'e6', 'ế': 'e61', 'ề': 'e62', 'ể': 'e63', 'ễ': 'e64', 'ệ': 'e65',
+  'í': 'i1', 'ì': 'i2', 'ỉ': 'i3', 'ĩ': 'i4', 'ị': 'i5',
+  'ó': 'o1', 'ò': 'o2', 'ỏ': 'o3', 'õ': 'o4', 'ọ': 'o5',
+  'ô': 'o6', 'ố': 'o61', 'ồ': 'o62', 'ổ': 'o63', 'ỗ': 'o64', 'ộ': 'o65',
+  'ơ': 'o7', 'ớ': 'o71', 'ờ': 'o72', 'ở': 'o73', 'ỡ': 'o74', 'ợ': 'o75',
+  'ú': 'u1', 'ù': 'u2', 'ủ': 'u3', 'ũ': 'u4', 'ụ': 'u5',
+  'ư': 'u7', 'ứ': 'u71', 'ừ': 'u72', 'ử': 'u73', 'ữ': 'u74', 'ự': 'u75',
+  'ý': 'y1', 'ỳ': 'y2', 'ỷ': 'y3', 'ỹ': 'y4', 'ỵ': 'y5'
+};
+
+function viCharToVniSeq(ch) {
+  const low = String(ch || '').toLowerCase();
+  if (VI_VNI_MAP[low]) return VI_VNI_MAP[low];
+  return /^[a-z0-9]$/.test(low) ? low : '';
+}
+
+function viWordToVni(word) {
+  let out = '';
+  for (const ch of Array.from(String(word || '').toLowerCase())) {
+    if (ch === ' ') continue;
+    const seq = viCharToVniSeq(ch);
+    if (!seq) return '';
+    out += seq;
+  }
+  return out;
+}
+
 function getGlobalPackByLayout(layoutId) {
   return GLOBAL_PACKS.find(p => p.layoutId === layoutId) || null;
 }
@@ -23,7 +120,7 @@ function mapLatinCharWithOverrides(ch, keyOverrides) {
       if (label.toLowerCase() === low) return code;
     }
   }
-  const extraBase = { 'ı': 'i', 'đ': 'd', 'ł': 'l', 'ø': 'o' };
+  const extraBase = { 'ı': 'i', 'đ': 'd', 'ł': 'l', 'ø': 'o', 'ß': 's' };
   const base = extraBase[low] || low.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   if (keyOverrides) {
     for (const [code, label] of Object.entries(keyOverrides)) {

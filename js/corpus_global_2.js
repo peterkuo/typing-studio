@@ -18,6 +18,10 @@ GLOBAL_PACKS.push({
   ttsLang: 'de-DE',
   mode: 'direct',
   keyOverrides: { KeyY: 'Z', KeyZ: 'Y', Semicolon: 'Ö', Minus: 'ß', BracketLeft: 'Ü', Quote: 'Ä' },
+  variantKeyOverrides: {
+    standard: { KeyY: 'Z', KeyZ: 'Y', Semicolon: 'Ö', Minus: 'ß', BracketLeft: 'Ü', Quote: 'Ä' },
+    qwerty: {}
+  },
   lessons: [
     { id: 1, title: '第 1 課：基準排指法 (A S D F J K L Ö)', titleEn: 'Lesson 1: Home Row (A S D F J K L Ö)', titleLocal: 'Lektion 1: Grundreihe (A S D F J K L Ö)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
     { id: 2, title: '第 2 課：中段與上排食指 (G H R T Z U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Z U)', titleLocal: 'Lektion 2: Mitte & oben (G H R T Z U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },
@@ -209,6 +213,10 @@ GLOBAL_PACKS.push({
   ttsLang: 'fr-FR',
   mode: 'direct',
   keyOverrides: { KeyQ: 'A', KeyA: 'Q', KeyW: 'Z', KeyZ: 'W', Semicolon: 'M', KeyM: ',' },
+  variantKeyOverrides: {
+    standard: { KeyQ: 'A', KeyA: 'Q', KeyW: 'Z', KeyZ: 'W', Semicolon: 'M', KeyM: ',' },
+    qwerty: {}
+  },
   lessons: [
     { id: 1, title: '第 1 課：基準排指法 (Q S D F J K L M)', titleEn: 'Lesson 1: Home Row (Q S D F J K L M)', titleLocal: 'Leçon 1 : Rangée guide (Q S D F J K L M)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
     { id: 2, title: '第 2 課：中段與上排食指 (G H R T Y U)', titleEn: 'Lesson 2: Center & Top Index (G H R T Y U)', titleLocal: 'Leçon 2 : Centre et haut (G H R T Y U)', newKeys: ['KeyG', 'KeyH', 'KeyR', 'KeyT', 'KeyY', 'KeyU'] },

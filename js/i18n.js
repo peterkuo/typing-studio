@@ -271,6 +271,7 @@ const I18N = {
     esDeck_es_daily: '🏫 西班牙語日常・學校核心詞',
     romajiStyleHepburn: '赫本式 (shi/chi/tsu)',
     romajiStyleKunrei: '訓令式 (si/ti/tu)',
+    kbVariantToggleHint: '點擊切換：本國標準鍵盤 ⇄ 外國人友善／簡化模式',
 
     // 學習報告頁
     repTotalKeys: '累計總擊鍵數',
@@ -704,6 +705,7 @@ const I18N = {
     esDeck_es_daily: '🏫 Daily & School Core Spanish',
     romajiStyleHepburn: 'Hepburn (shi/chi/tsu)',
     romajiStyleKunrei: 'Kunrei-shiki (si/ti/tu)',
+    kbVariantToggleHint: 'Click to switch: Native standard ⇄ Learner-friendly mode',
 
     // Reports
     repTotalKeys: 'Total Keystrokes',
@@ -1038,6 +1040,7 @@ const I18N = {
     esDeck_es_daily: '🏫 日常・学校のスペイン語',
     romajiStyleHepburn: 'ヘボン式 (shi/chi/tsu)',
     romajiStyleKunrei: '訓令式 (si/ti/tu)',
+    kbVariantToggleHint: 'クリックで切替：標準配列 ⇄ 学習者向けモード',
 
     repTotalKeys: '累計タイプ数',
     repAvgSpeed: '平均速度',
@@ -1364,6 +1367,7 @@ const I18N = {
     esDeck_es_daily: '🏫 일상·학교 스페인어',
     romajiStyleHepburn: '헵번식 (shi/chi/tsu)',
     romajiStyleKunrei: '훈령식 (si/ti/tu)',
+    kbVariantToggleHint: '클릭하여 전환: 현지 표준 배열 ⇄ 학습자 친화 모드',
 
     repTotalKeys: '누적 타수',
     repAvgSpeed: '평균 속도',
@@ -1690,6 +1694,7 @@ const I18N = {
     esDeck_es_daily: '🏫 Vida Diaria y Escuela',
     romajiStyleHepburn: 'Hepburn (shi/chi/tsu)',
     romajiStyleKunrei: 'Kunrei-shiki (si/ti/tu)',
+    kbVariantToggleHint: 'Click to switch: Native standard ⇄ Learner-friendly mode',
 
     repTotalKeys: 'Pulsaciones totales',
     repAvgSpeed: 'Velocidad media',

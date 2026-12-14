@@ -5737,7 +5737,7 @@ let _lastGeneratedHw = null;
 let _lastGradedResult = null;
 let _lastHwSummary = null;
 let _shareCardState = {
-  style: 'certificate',
+  style: 'holo',
   ratio: 'landscape',
   context: null,
   sourceIdx: 'all',
@@ -6100,7 +6100,11 @@ function populateShareSourceSelect() {
 function openShareCardStudio(hwSummaryOrNull) {
   _shareCardState.context = hwSummaryOrNull || null;
   _shareCardState.sourceIdx = 'all';
-  _shareCardState.style = (hwSummaryOrNull && hwSummaryOrNull.passage) ? 'literary' : 'certificate';
+  _shareCardState.style = (hwSummaryOrNull && hwSummaryOrNull.preferredStyle)
+    ? hwSummaryOrNull.preferredStyle
+    : (hwSummaryOrNull && hwSummaryOrNull.passage)
+      ? 'literary'
+      : (hwSummaryOrNull ? 'certificate' : 'holo');
   const cfgBar = document.getElementById('share-card-config-bar');
   if (cfgBar) cfgBar.classList.toggle('hidden', !!hwSummaryOrNull);
   if (!hwSummaryOrNull) {
@@ -6615,6 +6619,49 @@ function initTeacherAndShareStudio() {
   };
   document.getElementById('share-pass-acc')?.addEventListener('input', onShareCriteriaInput);
   document.getElementById('share-pass-speed')?.addEventListener('input', onShareCriteriaInput);
+  const copyShareCanvasToClipboard = () => new Promise((resolve) => {
+    const canvas = document.getElementById('share-card-preview');
+    if (!canvas || !navigator.clipboard || typeof ClipboardItem === 'undefined') {
+      resolve(false);
+      return;
+    }
+    canvas.toBlob(async (blob) => {
+      if (!blob) { resolve(false); return; }
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        resolve(true);
+      } catch (_) {
+        resolve(false);
+      }
+    }, 'image/png');
+  });
+
+  const getSharePublicUrl = () => {
+    const kb = getActiveLayout();
+    const langSlugMap = {
+      zh_zhuyin: 'zh-tw', en_qwerty: 'en', hi_inscript: 'hi', th_kedmanee: 'th',
+      pt_br: 'pt', es_qwerty: 'es', id_qwerty: 'id', ja_romaji: 'ja',
+      ko_2set: 'ko', zh_pinyin: 'zh-cn', vi_telex: 'vi', de_qwertz: 'de',
+      fr_azerty: 'fr', it_qwerty: 'it', tr_q: 'tr', ru_jcuken: 'ru', ar_101: 'ar'
+    };
+    const slug = langSlugMap[kb];
+    return slug ? `https://peterkuo.github.io/typing-studio/lang/${slug}/` : 'https://peterkuo.github.io/typing-studio/';
+  };
+
+  const buildSocialShareText = () => {
+    const p = buildShareCardPayload(_shareCardState.context);
+    const unit = t('shareSpeedUnit') || 'kpm';
+    const url = getSharePublicUrl();
+    const tmpl = t('shareSocialCaption') || '🏆 I reached Rank {grade} on Typing Studio! {acc}% Acc · {speed} {unit} ({kb}) 🔥 Free 17-language touch typing — come challenge me!';
+    const text = tmpl
+      .replace('{grade}', p.grade || 'A')
+      .replace('{acc}', String(p.acc ?? 0))
+      .replace('{speed}', String(p.speed ?? 0))
+      .replace('{unit}', unit)
+      .replace('{kb}', p.kbLabel || '');
+    return { text, url, fullText: `${text}\n${url}`, payload: p };
+  };
+
   document.getElementById('btn-share-download')?.addEventListener('click', () => {
     const canvas = document.getElementById('share-card-preview');
     if (!canvas) return;
@@ -6624,21 +6671,87 @@ function initTeacherAndShareStudio() {
     a.click();
     document.getElementById('share-card-status').textContent = t('repExportDone');
   });
-  document.getElementById('btn-share-copy-img')?.addEventListener('click', () => {
-    const canvas = document.getElementById('share-card-preview');
-    if (!canvas || !navigator.clipboard || typeof ClipboardItem === 'undefined') {
-      document.getElementById('share-card-status').textContent = '💡 Please use Download PNG.';
-      return;
+  document.getElementById('btn-share-copy-img')?.addEventListener('click', async () => {
+    const ok = await copyShareCanvasToClipboard();
+    document.getElementById('share-card-status').textContent = ok
+      ? (t('shareCopyImgOk') || '✅ Image copied to clipboard!')
+      : (t('shareCopyImgFallback') || '💡 Please use Download PNG.');
+  });
+  document.getElementById('btn-share-copy-text')?.addEventListener('click', async () => {
+    const { fullText } = buildSocialShareText();
+    try {
+      await navigator.clipboard.writeText(fullText);
+      document.getElementById('share-card-status').textContent = t('shareCopyTextOk') || '✅ Share caption copied!';
+    } catch (_) {
+      document.getElementById('share-card-status').textContent = fullText;
     }
+  });
+  document.getElementById('btn-share-native')?.addEventListener('click', () => {
+    const canvas = document.getElementById('share-card-preview');
+    if (!canvas) return;
+    const { text, url, fullText } = buildSocialShareText();
+    const statusEl = document.getElementById('share-card-status');
     canvas.toBlob(async (blob) => {
       if (!blob) return;
-      try {
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-        document.getElementById('share-card-status').textContent = '✅ Image copied to clipboard!';
-      } catch (_) {
-        document.getElementById('share-card-status').textContent = '💡 Please use Download PNG.';
+      const filename = `TypingStudio_${_shareCardState.style}_${new Date().toISOString().slice(0, 10)}.png`;
+      const file = new File([blob], filename, { type: 'image/png' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'Typing Studio', text: fullText });
+          if (statusEl) statusEl.textContent = t('shareNativeDone') || '✅ Shared!';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      } else if (navigator.share) {
+        try {
+          await copyShareCanvasToClipboard();
+          await navigator.share({ title: 'Typing Studio', text, url });
+          if (statusEl) statusEl.textContent = t('shareNativeDone') || '✅ Shared!';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
       }
+      // 桌面不支援 Web Share 傳檔時：自動下載高畫質 PNG＋複製文案
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = filename;
+      a.click();
+      try { await navigator.clipboard.writeText(fullText); } catch (_) {}
+      if (statusEl) statusEl.textContent = t('shareNativeFallback') || '📥 PNG downloaded & caption copied — ready to upload to IG / Stories!';
     }, 'image/png');
+  });
+
+  document.querySelectorAll('.social-share-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const platform = btn.dataset.socialShare;
+      const { text, url, fullText } = buildSocialShareText();
+      const copied = await copyShareCanvasToClipboard();
+      let shareUrl = '';
+      if (platform === 'line') {
+        shareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+      } else if (platform === 'x') {
+        shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}&hashtags=TypingStudio,TouchTyping`;
+      } else if (platform === 'threads') {
+        shareUrl = `https://www.threads.net/intent/post?text=${encodeURIComponent(fullText)}`;
+      } else if (platform === 'facebook') {
+        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`;
+      } else if (platform === 'whatsapp') {
+        shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(fullText)}`;
+      } else if (platform === 'telegram') {
+        shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+      } else if (platform === 'reddit') {
+        shareUrl = `https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(text)}`;
+      }
+      if (shareUrl) window.open(shareUrl, '_blank', 'noopener,noreferrer');
+      const statusEl = document.getElementById('share-card-status');
+      if (statusEl) {
+        statusEl.textContent = copied
+          ? (t('shareSocialImgCopied') || '✅ Image copied! Press Ctrl+V in the share window to attach your card.')
+          : (t('shareSocialOpened') || '🚀 Share window opened! Download PNG to attach your card.');
+      }
+    });
   });
 
   window.addEventListener('hashchange', checkHomeworkUrlHash);
@@ -6931,6 +7044,40 @@ function initTeacherAndShareStudio() {
   document.getElementById('btn-mp-podium-leave')?.addEventListener('click', doMpLeave);
   document.getElementById('btn-close-mp-podium')?.addEventListener('click', () => {
     document.getElementById('mp-podium-modal')?.classList.add('hidden');
+  });
+  document.getElementById('btn-mp-open-share')?.addEventListener('click', () => {
+    document.getElementById('mp-podium-modal')?.classList.add('hidden');
+    const mp = (typeof _mp !== 'undefined') ? _mp : null;
+    if (mp && mp.players && mp.myId && mp.players[mp.myId]) {
+      const me = mp.players[mp.myId];
+      const ranked = Object.values(mp.players).sort((a, b) => {
+        if (a.finished && !b.finished) return -1;
+        if (!a.finished && b.finished) return 1;
+        if (a.finished && b.finished) return (a.finishTime || 9999) - (b.finishTime || 9999);
+        return (b.progress || 0) - (a.progress || 0);
+      });
+      const myRank = Math.max(1, ranked.findIndex(p => p.id === mp.myId) + 1);
+      const totalPlayers = Math.max(1, ranked.length);
+      const speed = Math.round(me.kpm || 0);
+      const acc = Math.round(me.acc || 100);
+      const grade = (myRank === 1 && acc >= 95) ? 'S+' : (myRank === 1 || acc >= 95 ? 'S' : (acc >= 90 ? 'A' : 'B'));
+      const timeSec = Math.round(me.finishTime || 0);
+      openShareCardStudio({
+        preferredStyle: 'holo',
+        studentName: me.name || 'Player',
+        hwTitle: `🏁 F1 Race #${myRank} / ${totalPlayers}`,
+        teacherName: mp.roomCode ? `Room ${mp.roomCode}` : '',
+        kb: getActiveLayout(),
+        acc,
+        speed,
+        timeSec,
+        grade,
+        passed: true,
+        verifyCode: mp.roomCode ? `RACE-${mp.roomCode}-#${myRank}` : ''
+      });
+    } else {
+      openShareCardStudio(null);
+    }
   });
   const syncMpModeControlsUI = () => {
     const mode = document.getElementById('mp-race-mode')?.value || 'top400';

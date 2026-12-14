@@ -1,29 +1,47 @@
-# ⌨️ Typing Studio — 無料・広告なし・完全オフラインのタッチタイピング入門
+# Typing Studio — 17言語対応・無料・広告なし・完全オフラインのタッチタイピング練習ツール
 
-<p align="center">
-  <a href="README.md">English</a> | <a href="README.zh-TW.md">繁體中文</a> | <strong>日本語</strong> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a>
-</p>
+> **日本語** | [English](./README.md) | [繁體中文](./README.zh-TW.md) | [한국어](./README.ko.md) | [Español](./README.es.md)
 
-![Typing Studio Preview](og-preview.jpg)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-今すぐ練習する-0ea5e9?style=for-the-badge)](https://peterkuo.github.io/typing-studio/lang/ja/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
 
-> **タッチタイピングと語学を同時にマスター！**  
-> **GIGAスクール・小中学生・初心者のための、無料・広告なし・100%オフライン対応タイピング練習ツール。**
-
-👉 **日本語ローマ字版を今すぐ開く**：**[https://peterkuo.github.io/typing-studio/?lang=ja&kb=ja_romaji](https://peterkuo.github.io/typing-studio/?lang=ja&kb=ja_romaji)**
+**Typing Studio** は、**無料・広告なし・100% オフライン動作**の多言語タッチタイピング＆語彙学習 Web アプリです。
+日本語（ローマ字 / JIS かな）・英語・中国語（台湾注音 / 拼音）・韓国語・ヒンディー語・タイ語・ヨーロッパ各国語・ロシア語・アラビア語まで、**17言語のキーボード × 17言語の UI × 17×17 クロス言語語彙解説**を自由に組み合わせて練習できます。
 
 ---
 
 ## ✨ 主な特長
 
-- **👋 15秒 F / J ホームポジションガイド**：初めての方でも「キーボードを見ずに画面を見る」基本を15秒で体感。
-- **🖐️ 半透明の手＆指ガイド**：ホームポジション（`A S D F` / `J K L ;`）に手を重ね、次に押すキーへ矢印で案内。手の大きさに応じた指づかいカスタマイズにも対応。
-- **🇯🇵 ヘボン式・訓令式ワンクリック切替**：小学校で習う訓令式（`si / ti / tu`）と中学・日常のヘボン式（`shi / chi / tsu`）を自由に切替可能。ひらがな・カタカナ文章の貼り付け練習にも対応。
-- **🗺️ 41キー習熟度ヒートマップ**：緑・黄・赤で苦手なキーが一目で分かり、ワンクリックで特訓できます。
-- **♿ 視覚バリアフリー配色（全10種＋カスタム配色）**：目に優しい配色に加え、弱視・光過敏の方向けの**ハイコントラスト黒黄／白黒**、**色覚バリアフリー（Okabe-Ito）**、リアルタイム WCAG コントラスト比チェック付きカスタム配色を搭載。
-- **🌐 5キーボード × 5言語 = 25通りの学習組み合わせ**：日本語画面のまま英語・韓国語・スペイン語・台湾注音のタッチタイピングと単語発音（TTS）を練習可能。
-- **🏫 完全オフライン単一ファイル（`Ctrl + S`）**：外部通信・広告・アカウント登録一切不要。`Ctrl + S` で1つの `.html` ファイル（約 922 KB）として保存し、ネット環境のない学校のPCでもそのまま使えます。
+- **🌍 17言語キーボード × 17言語 UI × 17×17 クロス言語語彙解説**
+  - 日本語 UI のまま英語や韓国語を練習したり、英語 UI で日本語（ローマ字・かな）を練習したりできます。
+  - **全17言語のメイン単語帳が 3,000 語以上（合計 62,800 語以上）**の実データ頻度ベースで統一されています。
+  - どの組み合わせでも、練習中の単語の下に自分の UI 言語で意味（Gloss）を表示可能。
+- **👐 人間工学に基づく半透明フローティング両手＆カスタム運指**
+  - 実際の画面キーボード座標に追従して 10 本の指がホームポジションに配置され、次に押すキーへ滑らかにガイド曲線を表示。
+  - **左右 Shift・Backspace・Enter を含む全キー**の色分け・Shift 同時押しガイド・好みの指へのカスタマイズに対応（韓国語 2-Set 濃音、ヒンディー語 InScript、タイ語 Kedmanee など完全対応）。
+  - **ネイティブ標準 ⇄ 学習者向け配列切替**：日本語（ローマ字 / かな）、ロシア語（ЙЦУКЕН / Phonetic）、ベトナム語（Telex / VNI）、フランス語（AZERTY / QWERTY）、ドイツ語（QWERTZ / QWERTY）をワンクリック切替。
+- **🏁 リアルタイム・マルチプレイヤー F1 対戦（サーバー構築不要）**
+  - ホストが 6 桁のルーム番号または招待リンクを発行するだけで、同じ教室でも海外の友達同士でもリアルタイムに F1 サーキット競争ができます。
+  - 4 つの出題モード（上位 400 頻出語・全単語ランダム・レッスン L1〜3・短文マラソン）と 3-2-1 カウントダウン、リアルタイム順位表＆表彰台を搭載。
+- **🎮 オプトイン式ゲーミフィケーション＆デスクトップペット（初期状態は OFF）**
+  - 普段は目に優しいミニマル画面（6 種類の低グレア配色）。設定から好みで ON にできます：
+    - 直近 10 秒リアルタイム WPM / 正確度ゲージ
+    - 30 コンボ全画面クラッカー＆花火、プレッシャー風船（5 回ミスで破裂）、成績連動ツッコミ＆応援メッセージ
+    - **60fps 適応型 F1 ゴーストレーサー**＆ローカル Top 10 / クラス表彰台ポスター画像出力
+    - **Q 版デスクトップペット**（気まぐれ猫・柴犬・ちび恐竜が画面上で遊んだり応援したりします）
+- **🏫 先生・学校向け機能＆完全オフライン（`Ctrl + S` / PWA）**
+  - サーバー不要の課題リンク作成＆10 秒一括採点機能。
+  - ブラウザで `Ctrl + S` するだけで約 2.8 MB の**単一 HTML ファイル**として保存でき、ネット未接続の学校 PC でもそのまま動作。Chrome / Edge からは **PWA デスクトップアプリ**としてインストールも可能です。
 
 ---
 
-## 📄 ライセンス
-オリジナルソースコードは **[MIT License](LICENSE)**、同梱オープンデータについては **[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)** をご参照ください。
+## 🔗 言語別クイック起動（SEO ランディングページ）
+
+- 🇯🇵 **日本語（ローマ字 / かな）**: https://peterkuo.github.io/typing-studio/lang/ja/
+- 🇺🇸 **English (QWERTY)**: https://peterkuo.github.io/typing-studio/lang/en/
+- 🇹🇼 **繁體中文（台灣注音）**: https://peterkuo.github.io/typing-studio/lang/zh-tw/
+- 🇰🇷 **한국어 (2-Set 韓文)**: https://peterkuo.github.io/typing-studio/lang/ko/
+- 🇮🇳 **हिन्दी (InScript)** / 🇹🇭 **ไทย (Kedmanee)**: [Hindi](https://peterkuo.github.io/typing-studio/lang/hi/) | [Thai](https://peterkuo.github.io/typing-studio/lang/th/)
+- 🌐 **トップページ（全17言語対応）**: https://peterkuo.github.io/typing-studio/
+
+詳細は英語版 [README.md](./README.md) または [KEYBOARD_NOTES.md](./KEYBOARD_NOTES.md) をご覧ください。

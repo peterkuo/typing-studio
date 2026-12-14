@@ -1,29 +1,47 @@
-# ⌨️ Typing Studio — Mecanografía gratis, sin anuncios y 100% sin conexión
+# Typing Studio — Mecanografía Multilingüe (17 Idiomas · Gratis · Sin Anuncios · 100% Offline)
 
-<p align="center">
-  <a href="README.md">English</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <strong>Español</strong>
-</p>
+> **Español** | [English](./README.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md)
 
-![Typing Studio Preview](og-preview.jpg)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Practicar_ahora-0ea5e9?style=for-the-badge)](https://peterkuo.github.io/typing-studio/lang/es/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
 
-> **¡Aprende mecanografía a ciegas e idiomas al mismo tiempo!**  
-> **El primer paso gratuito, sin anuncios y 100% sin conexión para estudiantes y principiantes de todo el mundo.**
-
-👉 **Abrir directamente en Español (ES-QWERTY con Ñ)**: **[https://peterkuo.github.io/typing-studio/?lang=es&kb=es_qwerty](https://peterkuo.github.io/typing-studio/?lang=es&kb=es_qwerty)**
+**Typing Studio** es una aplicación web de mecanografía al tacto y aprendizaje de vocabulario **gratuita, sin anuncios y 100% utilizable sin conexión**.
+Combina libremente **17 teclados × 17 idiomas de interfaz × matriz de traducciones 17×17** (español, inglés, portugués, francés, alemán, italiano, turco, ruso, árabe, chino Zhuyin/Pinyin, japonés, coreano, vietnamita, indonesio, hindi y tailandés).
 
 ---
 
-## ✨ Características principales
+## ✨ Características Principales
 
-- **👋 Guía táctil de 15 segundos (`F / J`)**: Ayuda a los principiantes a ubicar la fila guía sin mirar el teclado desde el primer minuto.
-- **🖐️ Manos translúcidas y flechas guía**: 10 dedos semitransparentes alineados con la fila guía (`A S D F` / `J K L Ñ`) con personalización ergonómica para manos pequeñas o grandes.
-- **🇪🇸 Teclado ES-QWERTY con `Ñ` en la fila guía**: 9 lecciones progresivas + vocabulario básico y escolar con pronunciación en voz alta (`es-ES`) e importación de listas propias.
-- **🗺️ Mapa de calor de dominio (41 teclas)**: Visualiza de un vistazo qué teclas dominas (verde) y cuáles debes reforzar (rojo).
-- **♿ Accesibilidad visual (10 temas + paleta personalizada)**: Incluye **Alto contraste oscuro (negro/amarillo)**, **Alto contraste claro**, **Ámbar bajo brillo**, **Apto para daltonismo (Okabe-Ito)** y un selector de 4 colores con verificación de contraste **WCAG 2.1** en tiempo real.
-- **🌐 5 teclados × 5 idiomas = 25 combinaciones**: Practica español, inglés, japonés, coreano o zhuyin desde tu propio idioma.
-- **🏫 100% sin conexión en un solo archivo (`Ctrl + S`)**: Sin anuncios, sin registro y sin rastreo. Pulsa `Ctrl + S` para guardar un único archivo `.html` (~922 KB) listo para escuelas sin internet.
+- **🌍 17 Teclados × 17 Interfaces × Matriz de Vocabulario 17×17**
+  - Practica mecanografía en inglés, francés o japonés manteniendo la interfaz en español (o viceversa).
+  - **Más de 62.800 palabras reales** basadas en corpus de frecuencia, con **≥ 3.000 palabras en el mazo principal de cada uno de los 17 idiomas**.
+  - Muestra traducciones breves (glosas) en el idioma de tu interfaz debajo de cada palabra que escribes.
+- **👐 Manos Flotantes Ergonómicas y Personalización Completa de Dedos**
+  - Dos manos translúcidas se alinean dinámicamente con el teclado en pantalla y dibujan curvas guía hacia cada tecla.
+  - Soporte completo para **Shift izquierdo/derecho, Backspace y Enter** (con guía dual para teclas combinadas con Shift en coreano 2-Set, hindi InScript, tailandés Kedmanee, etc.) y personalización por tecla.
+  - **Selector de distribución Nativa ⇄ Aprendiz**: cambia con un clic entre layouts nativos y amigables para estudiantes en ruso (ЙЦУКЕН / Fonético), vietnamita (Telex / VNI), francés (AZERTY / QWERTY), alemán (QWERTZ / QWERTY) y japonés (Romaji / Kana).
+- **🏁 Carrera Multijugador F1 en Tiempo Real (Sin Servidor Propio)**
+  - Crea una sala con un **código de 6 caracteres** o enlace de invitación y compite en tiempo real con compañeros de clase o amigos de cualquier país.
+  - 4 modos de carrera (Top 400 frecuentes · Diccionario completo · Lecciones L1–3 · Maratón de frases), cuenta regresiva 3-2-1, carriles F1 en vivo y podio final.
+- **🎮 Gamificación Modular y Mascotas de Escritorio (Desactivadas por Defecto)**
+  - Diseño minimalista y descansado para la vista (6 temas de bajo deslumbramiento); activa solo los módulos que quieras:
+    - Medidor en vivo de velocidad y precisión de los últimos 10 segundos
+    - Fuegos artificiales al llegar a 30 combos, globo de presión (explota tras 5 errores) y mensajes dinámicos de ánimo o pique
+    - **Corredor Fantasma F1 a 60fps** adaptativo, Top 10 local y póster PNG de podio para la clase
+    - **Mascotas Chibi en pantalla** (gato, cachorro shiba y pequeño dinosaurio)
+- **🏫 Modo Aula y 100% Offline (`Ctrl + S` / PWA)**
+  - Creación de tareas por enlace sin servidor y corrección masiva en 10 segundos.
+  - Pulsa `Ctrl + S` para guardar un **único archivo HTML (~2,8 MB)** que funciona sin Internet en cualquier aula de informática, o instálalo como **aplicación de escritorio PWA** desde Chrome/Edge.
 
 ---
 
-## 📄 Licencia
-Código fuente original bajo **[MIT License](LICENSE)**. Consulta **[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)** para los avisos de vocabularios abiertos incluidos.
+## 🔗 Acceso Rápido por Idioma
+
+- 🇪🇸 **Español (QWERTY)**: https://peterkuo.github.io/typing-studio/lang/es/
+- 🇺🇸 **English (QWERTY)**: https://peterkuo.github.io/typing-studio/lang/en/
+- 🇧🇷 **Português**: https://peterkuo.github.io/typing-studio/lang/pt/
+- 🇫🇷 **Français** / 🇩🇪 **Deutsch** / 🇮🇹 **Italiano**: [FR](https://peterkuo.github.io/typing-studio/lang/fr/) | [DE](https://peterkuo.github.io/typing-studio/lang/de/) | [IT](https://peterkuo.github.io/typing-studio/lang/it/)
+- 🇹🇼 **繁體中文（台灣注音）**: https://peterkuo.github.io/typing-studio/lang/zh-tw/
+- 🌐 **Página principal (17 idiomas)**: https://peterkuo.github.io/typing-studio/
+
+Consulta [README.md](./README.md) y [KEYBOARD_NOTES.md](./KEYBOARD_NOTES.md) para más detalles técnicos y fuentes de corpus.

@@ -229,6 +229,9 @@ ${buildHreflangLinks()}
   <meta name="twitter:title" content="${escapeHtml(page.title)}">
   <meta name="twitter:description" content="${escapeHtml(page.desc)}">
   <meta name="twitter:image" content="${OG_IMAGE}">
+  <link rel="icon" type="image/svg+xml" href="../../icon.svg">
+  <link rel="manifest" href="../../manifest.json">
+  <meta name="theme-color" content="#0284c7">
   <script type="application/ld+json">${jsonLd}</script>
   <style>
     :root { --bg:#f8f7f3; --card:#ffffff; --text:#1e293b; --muted:#475569; --accent:#0284c7; --accent-h:#0369a1; --border:#e2e8f0; }

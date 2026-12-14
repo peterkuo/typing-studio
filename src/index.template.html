@@ -33,9 +33,16 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Typing Studio — Your #1 First Step to Touch Typing">
-  <meta name="twitter:description" content="Free, ad-free, 100% offline touch typing tutor with floating translucent hands, Zhuyin &amp; English QWERTY, and real-frequency word drills.">
+  <meta name="twitter:title" content="Typing Studio — 17 Languages Touch Typing &amp; Multiplayer Race">
+  <meta name="twitter:description" content="Free, ad-free, 100% offline touch typing tutor with 17 keyboards, floating translucent hands, 17×17 vocabulary glosses, gamification, and live multiplayer races.">
   <meta name="twitter:image" content="https://peterkuo.github.io/typing-studio/og-preview.jpg">
+  <!-- PWA & App Icon (gracefully ignored on local file:// offline copies) -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="theme-color" content="#0284c7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Typing Studio">
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- 支援繁體中文破音字與詞彙自動注音轉換 -->
   <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
@@ -1193,14 +1200,16 @@
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-3">
         <div>
           <h3 data-i18n="shareModalTitle" class="text-lg font-black">🎨 分享戰報與獎狀工作室</h3>
-          <p data-i18n="shareModalSub" class="text-xs opacity-65">3 款精美風格 × 橫式／直式 9:16 限動版，100% 離線產生高畫質 PNG。</p>
+          <p data-i18n="shareModalSub" class="text-xs opacity-65">5 款炫彩風格 × 橫式／直式 9:16 限動版，支援高畫質 PNG 與一鍵分享各大社群。</p>
         </div>
         <button id="btn-close-share" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs">
         <div class="flex items-center gap-1 flex-wrap">
-          <button type="button" data-card-style="certificate" data-i18n="shareStyleCert" class="share-style-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition cursor-pointer">🎓 正式學園獎狀</button>
+          <button type="button" data-card-style="holo" data-i18n="shareStyleHolo" class="share-style-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition cursor-pointer">✨ 炫彩雷射卡</button>
+          <button type="button" data-card-style="cyber" data-i18n="shareStyleCyber" class="share-style-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">⚡ 賽博霓虹</button>
+          <button type="button" data-card-style="certificate" data-i18n="shareStyleCert" class="share-style-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">🎓 正式學園獎狀</button>
           <button type="button" data-card-style="gamer" data-i18n="shareStyleGamer" class="share-style-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">🔥 遊戲段位戰報</button>
           <button type="button" data-card-style="literary" data-i18n="shareStyleLit" class="share-style-btn px-3 py-1.5 rounded-lg font-bold opacity-75 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">📜 文青文章打卡</button>
         </div>
@@ -1239,14 +1248,32 @@
       </div>
 
       <div class="rounded-xl p-3 border border-slate-400/20 flex items-center justify-center overflow-hidden" style="background:var(--bg-surface-alt);">
-        <canvas id="share-card-preview" class="max-w-full rounded-lg shadow-lg" style="max-height:48vh; width:auto; height:auto;"></canvas>
+        <canvas id="share-card-preview" class="max-w-full rounded-lg shadow-lg" style="max-height:44vh; width:auto; height:auto;"></canvas>
+      </div>
+
+      <!-- 🚀 社群媒體一鍵分享列 -->
+      <div id="share-social-bar" class="rounded-xl p-3 border border-slate-400/20 flex flex-col gap-2" style="background:var(--bg-surface-alt);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span data-i18n="shareSocialTitle" class="text-xs font-black opacity-80">🚀 一鍵分享到社群媒體（自動複製圖片，貼上即可發圖）</span>
+          <button id="btn-share-copy-text" type="button" data-i18n="shareCopyTextBtn" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition cursor-pointer">📝 複製戰報文案</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-share-native" type="button" data-i18n="shareNativeBtn" class="px-3 py-1.5 rounded-xl text-xs font-black text-white shadow-sm transition cursor-pointer" style="background:linear-gradient(135deg,#0ea5e9,#8b5cf6,#ec4899);">📱 系統直接傳圖 (IG/限動)</button>
+          <button type="button" data-social-share="line" class="social-share-btn px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-sm transition cursor-pointer" style="background:#06C755;">💬 LINE</button>
+          <button type="button" data-social-share="x" class="social-share-btn px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-sm transition cursor-pointer" style="background:#0f172a;">𝕏 X / Twitter</button>
+          <button type="button" data-social-share="threads" class="social-share-btn px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-sm transition cursor-pointer" style="background:#27272a;">🧵 Threads</button>
+          <button type="button" data-social-share="facebook" class="social-share-btn px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-sm transition cursor-pointer" style="background:#1877F2;">📘 Facebook</button>
+          <button type="button" data-social-share="whatsapp" class="social-share-btn px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-sm transition cursor-pointer" style="background:#16a34a;">💚 WhatsApp</button>
+          <button type="button" data-social-share="telegram" class="social-share-btn px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-sm transition cursor-pointer" style="background:#0284c7;">✈️ Telegram</button>
+          <button type="button" data-social-share="reddit" class="social-share-btn px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-sm transition cursor-pointer" style="background:#ea580c;">🤖 Reddit</button>
+        </div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span id="share-card-status" class="text-xs font-bold text-emerald-600 dark:text-emerald-300"></span>
         <div class="flex items-center gap-2">
-          <button id="btn-share-copy-img" type="button" data-i18n="shareCopyImgBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">📋 複製圖片</button>
-          <button id="btn-share-download" type="button" data-i18n="shareDownloadBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">📥 下載高畫質 PNG</button>
+          <button id="btn-share-copy-img" type="button" data-i18n="shareCopyImgBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition cursor-pointer">📋 複製圖片</button>
+          <button id="btn-share-download" type="button" data-i18n="shareDownloadBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">📥 下載高畫質 PNG</button>
         </div>
       </div>
     </div>
@@ -1467,9 +1494,12 @@
       </div>
       <div id="mp-podium-top3" class="grid grid-cols-3 gap-2 items-end pt-2"></div>
       <div id="mp-podium-rest" class="flex flex-col gap-1.5"></div>
-      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-400/20">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-400/20">
         <button id="btn-mp-podium-leave" type="button" data-i18n="mpLeaveBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:bg-slate-400/15 text-xs font-bold transition cursor-pointer">🚪 離開房間</button>
-        <button id="btn-mp-rematch" type="button" data-i18n="mpRematchBtn" class="hidden px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-black shadow-sm transition cursor-pointer">🔄 再戰一局 (3-2-1)</button>
+        <div class="flex items-center gap-2">
+          <button id="btn-mp-open-share" type="button" data-i18n="mpShareCardBtn" class="px-3.5 py-2 rounded-xl text-white text-xs font-black shadow-sm transition cursor-pointer" style="background:linear-gradient(135deg,#0ea5e9,#8b5cf6,#ec4899);">✨ 炫彩戰報分享</button>
+          <button id="btn-mp-rematch" type="button" data-i18n="mpRematchBtn" class="hidden px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-black shadow-sm transition cursor-pointer">🔄 再戰一局 (3-2-1)</button>
+        </div>
       </div>
     </div>
   </div>

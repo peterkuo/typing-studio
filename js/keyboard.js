@@ -82,6 +82,17 @@ KEY_ROWS.flat().forEach(k => {
 });
 ZH_TO_CODE[' '] = 'Space';
 
+// 功能鍵指法定義（支援鍵帽指法分色、浮動手形連線與設定頁自訂慣用手指）
+const FUNC_KEYS = {
+  ShiftLeft:  { code: 'ShiftLeft',  zh: '⇧', en: 'L-SHIFT', label: 'Left Shift (⇧)',  finger: '左手小指', zone: 'lp', isFunc: true },
+  ShiftRight: { code: 'ShiftRight', zh: '⇧', en: 'R-SHIFT', label: 'Right Shift (⇧)', finger: '右手小指', zone: 'rp', isFunc: true },
+  Backspace:  { code: 'Backspace',  zh: '⌫', en: 'BACK',    label: 'Backspace (⌫)',   finger: '右手小指', zone: 'rp', isFunc: true },
+  Enter:      { code: 'Enter',      zh: '↵', en: 'ENTER',   label: 'Enter (↵)',       finger: '右手小指', zone: 'rp', isFunc: true }
+};
+Object.values(FUNC_KEYS).forEach(fk => {
+  CODE_TO_KEY[fk.code] = fk;
+});
+
 // 低疲勞柔和配色（支援柔和米白淺色與靜謐深藍護眼主題）
 const ZONE_PALETTES = {
   light: {
@@ -317,6 +328,7 @@ function getUnlockedKeysForLesson(lessonId, layoutId = 'zhuyin') {
 }
 
 function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
+  if (FUNC_KEYS[code]) return FUNC_KEYS[code].label;
   const k = CODE_TO_KEY[code];
   if (!k) return '';
   if (k.code === 'Space') return '␣';
@@ -665,6 +677,9 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
   const curveEl = document.getElementById('guide-curve');
   const startDot = document.getElementById('guide-start-dot');
   const arrowPath = document.getElementById('guide-arrow-path');
+  const shiftCurveEl = document.getElementById('guide-curve-shift');
+  const shiftStartDot = document.getElementById('guide-start-dot-shift');
+  const shiftArrowPath = document.getElementById('guide-arrow-shift-path');
   const homeRing = document.getElementById('guide-home-ring');
 
   if (!handsSvg || !overlaySvg) return;
@@ -709,6 +724,8 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
   if (!keyInfo) {
     curveEl.classList.add('opacity-0');
     startDot.classList.add('opacity-0');
+    if (shiftCurveEl) shiftCurveEl.classList.add('opacity-0');
+    if (shiftStartDot) shiftStartDot.classList.add('opacity-0');
     homeRing.classList.add('opacity-0');
     return;
   }
@@ -720,11 +737,14 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
     ? ['lthumb', 'rthumb']
     : [zone];
   const primaryFinger = zone === 'thumb' ? 'rthumb' : zone;
-  // 若目標鍵需要按 Shift，同步亮起對側小指（左手鍵→右手小指 rp；右手鍵→左手小指 lp）
+  // 若目標鍵需要按 Shift，依使用者對 ShiftLeft / ShiftRight 的慣用指設定亮起對應手指並繪製第二條指尖連線
   let shiftFinger = null;
+  let recShiftCode = null;
   if (needShift && zone !== 'thumb') {
-    const recShift = getRecommendedShiftCode(targetCode, fingerOverrides);
-    shiftFinger = (recShift === 'ShiftRight') ? 'rp' : 'lp';
+    recShiftCode = getRecommendedShiftCode(targetCode, fingerOverrides);
+    const shiftKeyInfo = getEffectiveKeyInfo(recShiftCode, fingerOverrides);
+    shiftFinger = (shiftKeyInfo && shiftKeyInfo.zone) ? shiftKeyInfo.zone : (recShiftCode === 'ShiftRight' ? 'rp' : 'lp');
+    if (shiftFinger === 'thumb') shiftFinger = (recShiftCode === 'ShiftRight' ? 'rthumb' : 'lthumb');
     if (!activeFingers.includes(shiftFinger)) activeFingers.push(shiftFinger);
   }
 
@@ -784,5 +804,39 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
     startDot.setAttribute('cy', y1.toFixed(1));
     startDot.setAttribute('fill', accent.stroke);
     startDot.classList.remove('opacity-0');
+  }
+
+  // 若需要 Shift，同步繪製「Shift 慣用指尖 → ShiftLeft / ShiftRight 鍵帽」的獨立引導曲線箭頭
+  if (shiftCurveEl && shiftStartDot && shiftArrowPath) {
+    const sTipEl = shiftFinger ? handsSvg.querySelector(`circle[data-tip="${shiftFinger}"]`) : null;
+    const sKeyEl = recShiftCode ? document.getElementById(`key-${recShiftCode}`) : null;
+    if (needShift && shiftFinger && sTipEl && sKeyEl) {
+      const stRect = sTipEl.getBoundingClientRect();
+      const skRect = sKeyEl.getBoundingClientRect();
+      if (stRect.width && skRect.width) {
+        const sx1 = stRect.left + stRect.width / 2 - wRect.left;
+        const sy1 = stRect.top + stRect.height / 2 - wRect.top;
+        const sx2 = skRect.left + skRect.width / 2 - wRect.left;
+        const sy2 = skRect.top + skRect.height / 2 - wRect.top;
+        const sDist = Math.hypot(sx2 - sx1, sy2 - sy1);
+        const sMidX = (sx1 + sx2) / 2;
+        const sMidY = (sy1 + sy2) / 2 - Math.min(24, sDist * 0.2);
+        const sAccent = ZONE_ACCENT[shiftFinger] || ZONE_ACCENT.rp;
+        shiftCurveEl.setAttribute('d', `M ${sx1.toFixed(1)} ${sy1.toFixed(1)} Q ${sMidX.toFixed(1)} ${sMidY.toFixed(1)} ${sx2.toFixed(1)} ${sy2.toFixed(1)}`);
+        shiftCurveEl.setAttribute('stroke', sAccent.stroke);
+        shiftArrowPath.setAttribute('fill', sAccent.stroke);
+        shiftCurveEl.classList.remove('opacity-0');
+        shiftStartDot.setAttribute('cx', sx1.toFixed(1));
+        shiftStartDot.setAttribute('cy', sy1.toFixed(1));
+        shiftStartDot.setAttribute('fill', sAccent.stroke);
+        shiftStartDot.classList.remove('opacity-0');
+      } else {
+        shiftCurveEl.classList.add('opacity-0');
+        shiftStartDot.classList.add('opacity-0');
+      }
+    } else {
+      shiftCurveEl.classList.add('opacity-0');
+      shiftStartDot.classList.add('opacity-0');
+    }
   }
 }

@@ -1804,11 +1804,20 @@ function updateKeyboardVisuals() {
     }
   });
 
-  ['ShiftLeft', 'ShiftRight'].forEach(sCode => {
-    const sEl = document.getElementById(`key-${sCode}`);
-    if (!sEl) return;
-    sEl.classList.toggle('active-target', sCode === recShiftCode);
-    sEl.classList.toggle('shift-latched', !!state.virtualShift);
+  ['ShiftLeft', 'ShiftRight', 'Backspace', 'Enter'].forEach(fCode => {
+    const fEl = document.getElementById(`key-${fCode}`);
+    if (!fEl) return;
+    const eff = getEffectiveKeyInfo(fCode, state.options.fingerOverrides);
+    const style = (eff && palette[eff.zone]) ? palette[eff.zone] : null;
+    if (style) {
+      fEl.style.backgroundColor = style.bg;
+      fEl.style.borderColor = style.border;
+      fEl.style.color = style.text;
+    }
+    if (fCode === 'ShiftLeft' || fCode === 'ShiftRight') {
+      fEl.classList.toggle('active-target', fCode === recShiftCode);
+      fEl.classList.toggle('shift-latched', !!state.virtualShift);
+    }
   });
 
   const showHands = state.options.showHands && (state.tab === 'lessons' || state.tab === 'words');
@@ -1985,7 +1994,8 @@ function updateUI() {
       instEl.style.color = isDark ? accent.darkText : accent.pillText;
       if (target.shift) {
         const recShift = (typeof getRecommendedShiftCode === 'function') ? getRecommendedShiftCode(k.code, state.options.fingerOverrides) : 'ShiftRight';
-        const shiftZone = recShift === 'ShiftRight' ? 'rp' : 'lp';
+        const shiftKeyEff = getEffectiveKeyInfo(recShift, state.options.fingerOverrides);
+        const shiftZone = (shiftKeyEff && shiftKeyEff.zone) ? shiftKeyEff.zone : (recShift === 'ShiftRight' ? 'rp' : 'lp');
         const shiftedDisp = target.displayZh || sym;
         instEl.textContent = `${t('nextKeyPrefix')}[⇧ Shift + ${keyLabel} → ${shiftedDisp}] ${t('useFingerPrefix')}${getFingerNameLocalized(shiftZone)} + ${getFingerNameLocalized(k.zone)}${t('useFingerSuffix')}`;
       } else {
@@ -3567,7 +3577,10 @@ function syncFingerPrefsUI() {
       : t('optFingerMiniAllStd');
   }
 
-  const activeMiniKeys = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(getActiveLayout()).flat() : KEY_ROWS.flat();
+  const activeMiniKeys = [
+    ...((typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(getActiveLayout()).flat() : KEY_ROWS.flat()),
+    ...((typeof FUNC_KEYS !== 'undefined') ? Object.values(FUNC_KEYS) : [])
+  ];
   activeMiniKeys.forEach(k => {
     const btn = document.getElementById(`mini-key-${k.code}`);
     if (!btn) return;
@@ -3615,7 +3628,9 @@ function renderMiniKeyPicker() {
   const primarySym = getKeyPrimarySymbol(code, activeLayout);
   const keyTitle = code === 'Space'
     ? (activeLayout === 'zhuyin' ? t('spaceLabelZhFull') : 'SPACE')
-    : (isLatinLayout(activeLayout) || primarySym === base.en ? primarySym : `${primarySym} (${base.en})`);
+    : base.isFunc
+      ? base.label
+      : (isLatinLayout(activeLayout) || primarySym === base.en ? primarySym : `${primarySym} (${base.en})`);
   const isCustom = eff.zone !== base.zone;
 
   labelEl.innerHTML = `${t('optFingerCurrent')}<span class="text-sky-600">${keyTitle}</span>　→　${t('optFingerAssign')}<span>${getFingerNameLocalized(eff.zone)}</span>${isCustom ? ` <span class="text-amber-600">${t('optFingerCustomTag')}</span>` : ` <span class="opacity-60">${t('optFingerStdTag')}</span>`}`;
@@ -3679,15 +3694,36 @@ function buildFingerPrefsUI() {
   renderQuickGroup('finger-prefs-common', FINGER_QUICK_GROUPS.common);
   renderQuickGroup('finger-prefs-large', FINGER_QUICK_GROUPS.largeHand);
 
-  // 建立互動迷你鍵盤（依目前鍵盤動態呈現 41 / 43 / 44 鍵，含右翼自訂指法）
+  // 建立互動迷你鍵盤（依目前鍵盤動態呈現字元鍵＋左右 Shift / Backspace / Enter 功能鍵，全部皆可自訂慣用手指）
   const miniKb = document.getElementById('mini-keyboard');
   if (miniKb) {
-    const offsets = ['pl-0', 'pl-4', 'pl-6', 'pl-9', 'w-full justify-center'];
+    const offsets = ['pl-0', 'pl-4', 'pl-6', 'pl-0', 'w-full justify-center'];
     miniKb.innerHTML = '';
     const activeMiniRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(activeLayout) : KEY_ROWS;
+    const makeMiniFuncBtn = (fCode, shortTop, shortSub, widthCls) => {
+      const fk = (typeof FUNC_KEYS !== 'undefined') ? FUNC_KEYS[fCode] : null;
+      if (!fk) return null;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = `mini-key-${fCode}`;
+      btn.title = fk.label;
+      btn.className = 'relative h-8 rounded-md border flex flex-col items-center justify-center leading-none transition cursor-pointer shrink-0';
+      btn.style.width = '48px';
+      btn.innerHTML = `<span class="text-[10px] font-bold">${shortTop}</span><span class="font-mono opacity-75 mt-0.5" style="font-size:8px">${shortSub}</span><span class="mini-custom-dot hidden absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500"></span>`;
+      btn.addEventListener('click', (e) => {
+        state.selectedMiniKeyCode = fCode;
+        syncFingerPrefsUI();
+        e.target.blur();
+      });
+      return btn;
+    };
     activeMiniRows.forEach((row, rIdx) => {
       const rEl = document.createElement('div');
       rEl.className = `flex items-center gap-1 ${offsets[rIdx]}`;
+      if (rIdx === 3) {
+        const lsBtn = makeMiniFuncBtn('ShiftLeft', '⇧', 'SHIFT', 'w-12');
+        if (lsBtn) rEl.appendChild(lsBtn);
+      }
       row.forEach(k => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -3710,6 +3746,16 @@ function buildFingerPrefsUI() {
         });
         rEl.appendChild(btn);
       });
+      if (rIdx === 0) {
+        const bsBtn = makeMiniFuncBtn('Backspace', '⌫', 'BACK', 'w-12');
+        if (bsBtn) rEl.appendChild(bsBtn);
+      } else if (rIdx === 2) {
+        const entBtn = makeMiniFuncBtn('Enter', '↵', 'ENTER', 'w-12');
+        if (entBtn) rEl.appendChild(entBtn);
+      } else if (rIdx === 3) {
+        const rsBtn = makeMiniFuncBtn('ShiftRight', '⇧', 'SHIFT', 'w-12');
+        if (rsBtn) rEl.appendChild(rsBtn);
+      }
       miniKb.appendChild(rEl);
     });
   }

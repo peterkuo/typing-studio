@@ -989,9 +989,14 @@ body.is-fullscreen .key-en {
               <marker id="guide-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path id="guide-arrow-path" d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"></path>
               </marker>
+              <marker id="guide-arrow-shift" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path id="guide-arrow-shift-path" d="M 0 1 L 10 5 L 0 9 z" fill="#9333ea"></path>
+              </marker>
             </defs>
             <path id="guide-curve" d="" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" marker-end="url(#guide-arrow)" class="guide-curve-anim opacity-0 transition-opacity duration-150"></path>
             <circle id="guide-start-dot" cx="0" cy="0" r="4.5" fill="#f59e0b" class="opacity-0"></circle>
+            <path id="guide-curve-shift" d="" fill="none" stroke="#9333ea" stroke-width="3" stroke-linecap="round" marker-end="url(#guide-arrow-shift)" class="guide-curve-anim opacity-0 transition-opacity duration-150"></path>
+            <circle id="guide-start-dot-shift" cx="0" cy="0" r="4.5" fill="#9333ea" class="opacity-0"></circle>
             <circle id="guide-home-ring" cx="0" cy="0" r="18" fill="none" stroke="#f59e0b" stroke-width="2.6" class="opacity-0"></circle>
           </svg>
         </div>
@@ -3908,6 +3913,17 @@ KEY_ROWS.flat().forEach(k => {
 });
 ZH_TO_CODE[' '] = 'Space';
 
+// 功能鍵指法定義（支援鍵帽指法分色、浮動手形連線與設定頁自訂慣用手指）
+const FUNC_KEYS = {
+  ShiftLeft:  { code: 'ShiftLeft',  zh: '⇧', en: 'L-SHIFT', label: 'Left Shift (⇧)',  finger: '左手小指', zone: 'lp', isFunc: true },
+  ShiftRight: { code: 'ShiftRight', zh: '⇧', en: 'R-SHIFT', label: 'Right Shift (⇧)', finger: '右手小指', zone: 'rp', isFunc: true },
+  Backspace:  { code: 'Backspace',  zh: '⌫', en: 'BACK',    label: 'Backspace (⌫)',   finger: '右手小指', zone: 'rp', isFunc: true },
+  Enter:      { code: 'Enter',      zh: '↵', en: 'ENTER',   label: 'Enter (↵)',       finger: '右手小指', zone: 'rp', isFunc: true }
+};
+Object.values(FUNC_KEYS).forEach(fk => {
+  CODE_TO_KEY[fk.code] = fk;
+});
+
 // 低疲勞柔和配色（支援柔和米白淺色與靜謐深藍護眼主題）
 const ZONE_PALETTES = {
   light: {
@@ -4143,6 +4159,7 @@ function getUnlockedKeysForLesson(lessonId, layoutId = 'zhuyin') {
 }
 
 function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
+  if (FUNC_KEYS[code]) return FUNC_KEYS[code].label;
   const k = CODE_TO_KEY[code];
   if (!k) return '';
   if (k.code === 'Space') return '␣';
@@ -4491,6 +4508,9 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
   const curveEl = document.getElementById('guide-curve');
   const startDot = document.getElementById('guide-start-dot');
   const arrowPath = document.getElementById('guide-arrow-path');
+  const shiftCurveEl = document.getElementById('guide-curve-shift');
+  const shiftStartDot = document.getElementById('guide-start-dot-shift');
+  const shiftArrowPath = document.getElementById('guide-arrow-shift-path');
   const homeRing = document.getElementById('guide-home-ring');
 
   if (!handsSvg || !overlaySvg) return;
@@ -4535,6 +4555,8 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
   if (!keyInfo) {
     curveEl.classList.add('opacity-0');
     startDot.classList.add('opacity-0');
+    if (shiftCurveEl) shiftCurveEl.classList.add('opacity-0');
+    if (shiftStartDot) shiftStartDot.classList.add('opacity-0');
     homeRing.classList.add('opacity-0');
     return;
   }
@@ -4546,11 +4568,14 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
     ? ['lthumb', 'rthumb']
     : [zone];
   const primaryFinger = zone === 'thumb' ? 'rthumb' : zone;
-  // 若目標鍵需要按 Shift，同步亮起對側小指（左手鍵→右手小指 rp；右手鍵→左手小指 lp）
+  // 若目標鍵需要按 Shift，依使用者對 ShiftLeft / ShiftRight 的慣用指設定亮起對應手指並繪製第二條指尖連線
   let shiftFinger = null;
+  let recShiftCode = null;
   if (needShift && zone !== 'thumb') {
-    const recShift = getRecommendedShiftCode(targetCode, fingerOverrides);
-    shiftFinger = (recShift === 'ShiftRight') ? 'rp' : 'lp';
+    recShiftCode = getRecommendedShiftCode(targetCode, fingerOverrides);
+    const shiftKeyInfo = getEffectiveKeyInfo(recShiftCode, fingerOverrides);
+    shiftFinger = (shiftKeyInfo && shiftKeyInfo.zone) ? shiftKeyInfo.zone : (recShiftCode === 'ShiftRight' ? 'rp' : 'lp');
+    if (shiftFinger === 'thumb') shiftFinger = (recShiftCode === 'ShiftRight' ? 'rthumb' : 'lthumb');
     if (!activeFingers.includes(shiftFinger)) activeFingers.push(shiftFinger);
   }
 
@@ -4610,6 +4635,40 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
     startDot.setAttribute('cy', y1.toFixed(1));
     startDot.setAttribute('fill', accent.stroke);
     startDot.classList.remove('opacity-0');
+  }
+
+  // 若需要 Shift，同步繪製「Shift 慣用指尖 → ShiftLeft / ShiftRight 鍵帽」的獨立引導曲線箭頭
+  if (shiftCurveEl && shiftStartDot && shiftArrowPath) {
+    const sTipEl = shiftFinger ? handsSvg.querySelector(`circle[data-tip="${shiftFinger}"]`) : null;
+    const sKeyEl = recShiftCode ? document.getElementById(`key-${recShiftCode}`) : null;
+    if (needShift && shiftFinger && sTipEl && sKeyEl) {
+      const stRect = sTipEl.getBoundingClientRect();
+      const skRect = sKeyEl.getBoundingClientRect();
+      if (stRect.width && skRect.width) {
+        const sx1 = stRect.left + stRect.width / 2 - wRect.left;
+        const sy1 = stRect.top + stRect.height / 2 - wRect.top;
+        const sx2 = skRect.left + skRect.width / 2 - wRect.left;
+        const sy2 = skRect.top + skRect.height / 2 - wRect.top;
+        const sDist = Math.hypot(sx2 - sx1, sy2 - sy1);
+        const sMidX = (sx1 + sx2) / 2;
+        const sMidY = (sy1 + sy2) / 2 - Math.min(24, sDist * 0.2);
+        const sAccent = ZONE_ACCENT[shiftFinger] || ZONE_ACCENT.rp;
+        shiftCurveEl.setAttribute('d', `M ${sx1.toFixed(1)} ${sy1.toFixed(1)} Q ${sMidX.toFixed(1)} ${sMidY.toFixed(1)} ${sx2.toFixed(1)} ${sy2.toFixed(1)}`);
+        shiftCurveEl.setAttribute('stroke', sAccent.stroke);
+        shiftArrowPath.setAttribute('fill', sAccent.stroke);
+        shiftCurveEl.classList.remove('opacity-0');
+        shiftStartDot.setAttribute('cx', sx1.toFixed(1));
+        shiftStartDot.setAttribute('cy', sy1.toFixed(1));
+        shiftStartDot.setAttribute('fill', sAccent.stroke);
+        shiftStartDot.classList.remove('opacity-0');
+      } else {
+        shiftCurveEl.classList.add('opacity-0');
+        shiftStartDot.classList.add('opacity-0');
+      }
+    } else {
+      shiftCurveEl.classList.add('opacity-0');
+      shiftStartDot.classList.add('opacity-0');
+    }
   }
 }
 
@@ -39722,11 +39781,20 @@ function updateKeyboardVisuals() {
     }
   });
 
-  ['ShiftLeft', 'ShiftRight'].forEach(sCode => {
-    const sEl = document.getElementById(`key-${sCode}`);
-    if (!sEl) return;
-    sEl.classList.toggle('active-target', sCode === recShiftCode);
-    sEl.classList.toggle('shift-latched', !!state.virtualShift);
+  ['ShiftLeft', 'ShiftRight', 'Backspace', 'Enter'].forEach(fCode => {
+    const fEl = document.getElementById(`key-${fCode}`);
+    if (!fEl) return;
+    const eff = getEffectiveKeyInfo(fCode, state.options.fingerOverrides);
+    const style = (eff && palette[eff.zone]) ? palette[eff.zone] : null;
+    if (style) {
+      fEl.style.backgroundColor = style.bg;
+      fEl.style.borderColor = style.border;
+      fEl.style.color = style.text;
+    }
+    if (fCode === 'ShiftLeft' || fCode === 'ShiftRight') {
+      fEl.classList.toggle('active-target', fCode === recShiftCode);
+      fEl.classList.toggle('shift-latched', !!state.virtualShift);
+    }
   });
 
   const showHands = state.options.showHands && (state.tab === 'lessons' || state.tab === 'words');
@@ -39903,7 +39971,8 @@ function updateUI() {
       instEl.style.color = isDark ? accent.darkText : accent.pillText;
       if (target.shift) {
         const recShift = (typeof getRecommendedShiftCode === 'function') ? getRecommendedShiftCode(k.code, state.options.fingerOverrides) : 'ShiftRight';
-        const shiftZone = recShift === 'ShiftRight' ? 'rp' : 'lp';
+        const shiftKeyEff = getEffectiveKeyInfo(recShift, state.options.fingerOverrides);
+        const shiftZone = (shiftKeyEff && shiftKeyEff.zone) ? shiftKeyEff.zone : (recShift === 'ShiftRight' ? 'rp' : 'lp');
         const shiftedDisp = target.displayZh || sym;
         instEl.textContent = `${t('nextKeyPrefix')}[⇧ Shift + ${keyLabel} → ${shiftedDisp}] ${t('useFingerPrefix')}${getFingerNameLocalized(shiftZone)} + ${getFingerNameLocalized(k.zone)}${t('useFingerSuffix')}`;
       } else {
@@ -41485,7 +41554,10 @@ function syncFingerPrefsUI() {
       : t('optFingerMiniAllStd');
   }
 
-  const activeMiniKeys = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(getActiveLayout()).flat() : KEY_ROWS.flat();
+  const activeMiniKeys = [
+    ...((typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(getActiveLayout()).flat() : KEY_ROWS.flat()),
+    ...((typeof FUNC_KEYS !== 'undefined') ? Object.values(FUNC_KEYS) : [])
+  ];
   activeMiniKeys.forEach(k => {
     const btn = document.getElementById(`mini-key-${k.code}`);
     if (!btn) return;
@@ -41533,7 +41605,9 @@ function renderMiniKeyPicker() {
   const primarySym = getKeyPrimarySymbol(code, activeLayout);
   const keyTitle = code === 'Space'
     ? (activeLayout === 'zhuyin' ? t('spaceLabelZhFull') : 'SPACE')
-    : (isLatinLayout(activeLayout) || primarySym === base.en ? primarySym : `${primarySym} (${base.en})`);
+    : base.isFunc
+      ? base.label
+      : (isLatinLayout(activeLayout) || primarySym === base.en ? primarySym : `${primarySym} (${base.en})`);
   const isCustom = eff.zone !== base.zone;
 
   labelEl.innerHTML = `${t('optFingerCurrent')}<span class="text-sky-600">${keyTitle}</span>　→　${t('optFingerAssign')}<span>${getFingerNameLocalized(eff.zone)}</span>${isCustom ? ` <span class="text-amber-600">${t('optFingerCustomTag')}</span>` : ` <span class="opacity-60">${t('optFingerStdTag')}</span>`}`;
@@ -41597,15 +41671,36 @@ function buildFingerPrefsUI() {
   renderQuickGroup('finger-prefs-common', FINGER_QUICK_GROUPS.common);
   renderQuickGroup('finger-prefs-large', FINGER_QUICK_GROUPS.largeHand);
 
-  // 建立互動迷你鍵盤（依目前鍵盤動態呈現 41 / 43 / 44 鍵，含右翼自訂指法）
+  // 建立互動迷你鍵盤（依目前鍵盤動態呈現字元鍵＋左右 Shift / Backspace / Enter 功能鍵，全部皆可自訂慣用手指）
   const miniKb = document.getElementById('mini-keyboard');
   if (miniKb) {
-    const offsets = ['pl-0', 'pl-4', 'pl-6', 'pl-9', 'w-full justify-center'];
+    const offsets = ['pl-0', 'pl-4', 'pl-6', 'pl-0', 'w-full justify-center'];
     miniKb.innerHTML = '';
     const activeMiniRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(activeLayout) : KEY_ROWS;
+    const makeMiniFuncBtn = (fCode, shortTop, shortSub, widthCls) => {
+      const fk = (typeof FUNC_KEYS !== 'undefined') ? FUNC_KEYS[fCode] : null;
+      if (!fk) return null;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = `mini-key-${fCode}`;
+      btn.title = fk.label;
+      btn.className = 'relative h-8 rounded-md border flex flex-col items-center justify-center leading-none transition cursor-pointer shrink-0';
+      btn.style.width = '48px';
+      btn.innerHTML = `<span class="text-[10px] font-bold">${shortTop}</span><span class="font-mono opacity-75 mt-0.5" style="font-size:8px">${shortSub}</span><span class="mini-custom-dot hidden absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500"></span>`;
+      btn.addEventListener('click', (e) => {
+        state.selectedMiniKeyCode = fCode;
+        syncFingerPrefsUI();
+        e.target.blur();
+      });
+      return btn;
+    };
     activeMiniRows.forEach((row, rIdx) => {
       const rEl = document.createElement('div');
       rEl.className = `flex items-center gap-1 ${offsets[rIdx]}`;
+      if (rIdx === 3) {
+        const lsBtn = makeMiniFuncBtn('ShiftLeft', '⇧', 'SHIFT', 'w-12');
+        if (lsBtn) rEl.appendChild(lsBtn);
+      }
       row.forEach(k => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -41628,6 +41723,16 @@ function buildFingerPrefsUI() {
         });
         rEl.appendChild(btn);
       });
+      if (rIdx === 0) {
+        const bsBtn = makeMiniFuncBtn('Backspace', '⌫', 'BACK', 'w-12');
+        if (bsBtn) rEl.appendChild(bsBtn);
+      } else if (rIdx === 2) {
+        const entBtn = makeMiniFuncBtn('Enter', '↵', 'ENTER', 'w-12');
+        if (entBtn) rEl.appendChild(entBtn);
+      } else if (rIdx === 3) {
+        const rsBtn = makeMiniFuncBtn('ShiftRight', '⇧', 'SHIFT', 'w-12');
+        if (rsBtn) rEl.appendChild(rsBtn);
+      }
       miniKb.appendChild(rEl);
     });
   }

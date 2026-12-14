@@ -24,7 +24,7 @@
 1. **平常修改只改程式＋執行 `node build.js` 打包**，**不要自動 `git commit` 或 `git push`**，讓使用者直接重新整理本機 `index.html` 快速實測。
 2. **僅在使用者明確說「存檔」或「存檔並發布」時**，才執行 `git add`、`git commit`（兩條指令必須拆開執行，不可用 `;` 串接）。
 3. **僅在使用者明確說「發布」時**，才執行推送至 `origin/main`。
-4. **Windows HTTPS 推送備忘**：若 `git push origin main` 遇到 `schannel: SEC_E_UNTRUSTED_ROOT`，改用 `git -c http.sslBackend=openssl push origin main`（維持完整 TLS 驗證，切勿關閉 SSL 驗證）。
+4. **Windows HTTPS 推送備忘**：本機已設定 `git config --global http.sslBackend openssl`，直接執行標準 `git push origin main` 即可（若換新電腦遇到 `schannel: SEC_E_UNTRUSTED_ROOT`，再補上 `-c http.sslBackend=openssl`，切勿關閉 SSL 驗證）。
 5. **切勿直接手動編輯根目錄 `index.html`**，一律改 `src/index.template.html`、`css/style.css`、`js/*.js` 後跑 `node build.js`。
 
 ---
@@ -78,6 +78,12 @@
 - **✅ 第四階段擴充（已發布）**：印地語／泰文 3,000 詞大詞庫＋17×17 跨語釋義矩陣
   - 採用官方 Facebook Research MUSE 公開雙語詞典（`en-hi.txt`、`en-th.txt`，CC BY-NC 4.0）對齊 `GLOSS_MATRIX_RAW` 9,749 個真實高頻英文樞紐詞，將跨語釋義矩陣從 15×15 升級為 **17×17**（新增 `hi` 5,514 條、`th` 3,658 條）。
   - 動態詞庫引擎升級支援 `resolveGlobalCharSpec`（含 Shift 層與 Devanagari nukta NFD 正規化），自動產出 `hi_inscript_daily_3000`（3,000 詞，印地語總詞量 3,180）與 `th_kedmanee_daily_3000`（2,891 詞，泰文總詞量 3,075），全 17 國詞庫 0 失敗。
+- **✅ 第五階段（已發布）**：功能鍵指法自訂 ＋ 模組化遊戲激勵外掛系統（`js/gamify_plugins.js`）
+  - 左右 `Shift`、`Backspace`、`Enter` 全面支援主鍵盤指法分色、`Shift` 雙指同步引導箭頭，以及設定頁迷你鍵盤慣用手指自訂。
+  - 新增 `TypingEventBus` 事件匯流排與分組單選外掛面板（預設維持關閉，支援 `?mods=` 參數與 `localStorage` 記憶）：
+    - **視覺特效（單選）**：`🎆 30 連擊滿屏雙側拉炮＋60fps 光軌煙花` / `🎈 壓力氣球挑戰（單顆慢速升空，錯 1～4 次膨脹變紅顫抖，第 5 次爆炸＋全畫面震動）`。
+    - **表現連動彈幕（單選）**：`💬 陽光加油語` / `😈 可愛垃圾話`（40+ 句情境台詞，依近 10 秒爆發破紀錄、高速狂飆、零失誤連擊、高連擊中斷、連續失誤與停頓動態連動）。
+    - **獨立工具**：`⚡ 過去 10 秒正確鍵擊數與正確率`（達標觸發 Fever 光暈）＋ `🔊 特效合成音效`（附 `▶ 試聽` 按鈕）。
 
 ---
 

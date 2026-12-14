@@ -324,6 +324,12 @@ const defaultSavedData = {
     unlockAll: false,
     projector: false,
     gamification: false, // 預設關閉，可於設定或頂部快捷列開啟
+    gamifyPlugins: {
+      visualFx: 'fireworks', // 'off' | 'fireworks' | 'balloons'
+      voiceFx: 'cheers',     // 'off' | 'cheers' | 'taunts'
+      rolling10s: true,
+      fxSound: true
+    },
     onboardingDone: false, // 首次進入顯示 15 秒 F/J 盲打新手引導
     theme: 'light', // 'light' | 'sage' | 'sakura' | 'dark' | 'forest' | 'warmdark' | 'hc_dark' | 'hc_light' | 'amber_dark' | 'colorblind' | 'custom'
     customTheme: { bg: '#0f172a', card: '#162033', fg: '#ffea00', accent: '#facc15' },
@@ -417,7 +423,13 @@ function normalizeUserData(parsed) {
         : [],
       fingerOverrides: {
         ...((parsed.options && parsed.options.fingerOverrides) || {})
-      }
+      },
+      gamifyPlugins: (typeof normalizeGamifyPlugins === 'function')
+        ? normalizeGamifyPlugins(parsed.options && parsed.options.gamifyPlugins)
+        : {
+            ...defaultSavedData.options.gamifyPlugins,
+            ...((parsed.options && parsed.options.gamifyPlugins) || {})
+          }
     }
   };
 }
@@ -842,6 +854,128 @@ function updateGamificationHUD() {
       if (stEl) stEl.textContent = g.streakDays > 0 ? `🔥${g.streakDays}` : '';
     }
   }
+
+  const modsBtn = document.getElementById('btn-gamify-mods-pop');
+  if (modsBtn) modsBtn.classList.toggle('hidden', !enabled);
+  const modsPanel = document.getElementById('opt-gamify-plugins-panel');
+  if (modsPanel) modsPanel.classList.toggle('hidden', !enabled);
+  if (!enabled) {
+    document.getElementById('gamify-mods-popover')?.classList.add('hidden');
+  }
+  if (typeof updateRolling10sHUD === 'function') {
+    updateRolling10sHUD();
+  }
+  if (typeof syncGamifyVisualRuntime === 'function') {
+    syncGamifyVisualRuntime();
+  }
+}
+
+function renderGamifyPluginsUI() {
+  if (typeof normalizeGamifyPlugins !== 'function') return;
+  state.options.gamifyPlugins = normalizeGamifyPlugins(state.options.gamifyPlugins);
+  const cfg = state.options.gamifyPlugins;
+
+  const renderGroupHtml = (prefix, compact) => {
+    const pad = compact ? 'px-2.5 py-1.5' : 'px-3 py-2';
+    const radioOpt = (groupKey, value, icon, titleKey, descKey) => {
+      const checked = cfg[groupKey] === value ? 'checked' : '';
+      const activeCls = checked ? 'border-amber-500/60 bg-amber-500/10' : 'border-slate-400/20 hover:border-amber-500/40';
+      return `
+        <label class="flex items-start justify-between gap-2 ${pad} rounded-xl border ${activeCls} cursor-pointer transition">
+          <div class="min-w-0">
+            <div class="text-xs font-bold leading-snug">${icon ? icon + ' ' : ''}${t(titleKey)}</div>
+            ${descKey ? `<div class="text-[11px] opacity-65 leading-snug mt-0.5">${t(descKey)}</div>` : ''}
+          </div>
+          <input type="radio" name="${prefix}-${groupKey}" data-gamify-group="${groupKey}" value="${value}" ${checked} class="w-4 h-4 mt-0.5 accent-amber-500 cursor-pointer shrink-0">
+        </label>
+      `;
+    };
+    const checkOpt = (key, icon, titleKey, descKey, extraBtnHtml = '') => {
+      const checked = cfg[key] ? 'checked' : '';
+      return `
+        <div class="flex items-start justify-between gap-2 ${pad} rounded-xl border border-slate-400/20 hover:border-amber-500/40 transition">
+          <label class="flex-1 flex items-start gap-2 cursor-pointer min-w-0">
+            <input type="checkbox" data-gamify-toggle="${key}" ${checked} class="w-4 h-4 mt-0.5 accent-amber-500 cursor-pointer shrink-0">
+            <div class="min-w-0">
+              <div class="text-xs font-bold leading-snug">${icon} ${t(titleKey)}</div>
+              <div class="text-[11px] opacity-65 leading-snug mt-0.5">${t(descKey)}</div>
+            </div>
+          </label>
+          ${extraBtnHtml}
+        </div>
+      `;
+    };
+    const testBtn = `<button type="button" data-test-gamify-sfx="1" class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-[11px] font-bold shrink-0 cursor-pointer transition">${t('modTestSfx')}</button>`;
+
+    return `
+      <div class="flex flex-col gap-1.5">
+        <div class="text-[11px] font-black opacity-75">${t('modGroupVisual')}</div>
+        ${radioOpt('visualFx', 'off', '', 'modOff', '')}
+        ${radioOpt('visualFx', 'fireworks', '🎆', 'modFireworks', 'modFireworksDesc')}
+        ${radioOpt('visualFx', 'balloons', '🎈', 'modBalloons', 'modBalloonsDesc')}
+      </div>
+      <div class="flex flex-col gap-1.5 mt-2">
+        <div class="text-[11px] font-black opacity-75">${t('modGroupVoice')}</div>
+        ${radioOpt('voiceFx', 'off', '', 'modOff', '')}
+        ${radioOpt('voiceFx', 'cheers', '💬', 'modCheers', 'modCheersDesc')}
+        ${radioOpt('voiceFx', 'taunts', '😈', 'modTaunts', 'modTauntsDesc')}
+      </div>
+      <div class="flex flex-col gap-1.5 mt-2">
+        <div class="text-[11px] font-black opacity-75">${t('modGroupTools')}</div>
+        ${checkOpt('rolling10s', '⚡', 'modRolling10s', 'modRolling10sDesc')}
+        ${checkOpt('fxSound', '🔊', 'modFxSound', 'modFxSoundDesc', testBtn)}
+      </div>
+    `;
+  };
+
+  const bindContainer = (containerId, prefix, compact) => {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.className = 'flex flex-col gap-1';
+    el.innerHTML = renderGroupHtml(prefix, compact);
+
+    el.querySelectorAll('input[data-gamify-group]').forEach(rb => {
+      rb.addEventListener('change', (e) => {
+        const gKey = e.target.dataset.gamifyGroup;
+        state.options.gamifyPlugins[gKey] = e.target.value;
+        persistData();
+        renderGamifyPluginsUI();
+        updateGamificationHUD();
+        e.target.blur();
+      });
+    });
+    el.querySelectorAll('input[data-gamify-toggle]').forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        const k = e.target.dataset.gamifyToggle;
+        state.options.gamifyPlugins[k] = !!e.target.checked;
+        persistData();
+        renderGamifyPluginsUI();
+        updateGamificationHUD();
+        e.target.blur();
+      });
+    });
+    el.querySelectorAll('button[data-test-gamify-sfx]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (typeof playGamifySynth === 'function') {
+          const vfx = state.options.gamifyPlugins.visualFx;
+          const vox = state.options.gamifyPlugins.voiceFx;
+          if (vfx === 'balloons') {
+            playGamifySynth('inflate', { stage: 2, preview: true });
+            setTimeout(() => playGamifySynth('boom', { preview: true }), 260);
+          } else if (vox === 'taunts') {
+            playGamifySynth('taunt', { preview: true });
+          } else {
+            playGamifySynth('firework', { preview: true });
+          }
+        }
+        e.currentTarget.blur();
+      });
+    });
+  };
+
+  bindContainer('opt-gamify-plugins-list', 'opt', false);
+  bindContainer('pop-gamify-plugins-list', 'pop', true);
 }
 
 function fireConfetti() {
@@ -3021,6 +3155,13 @@ function handleKeyDown(e) {
         cEl.classList.add('animate-combo-pop');
       }
     }
+    if (typeof TypingEventBus !== 'undefined') {
+      const nowMs = Date.now();
+      TypingEventBus.emit('correct', { combo: state.combo, code: e.code, completedWord, now: nowMs });
+      if (completedWord) {
+        TypingEventBus.emit('wordComplete', { word: completedWord, combo: state.combo, now: nowMs });
+      }
+    }
 
     if (pressedEl) {
       pressedEl.classList.add('pressed-ok');
@@ -3036,7 +3177,11 @@ function handleKeyDown(e) {
   } else {
     playTone(false);
     state.errorCount++;
+    const prevCombo = state.combo;
     state.combo = 0;
+    if (typeof TypingEventBus !== 'undefined') {
+      TypingEventBus.emit('mistake', { prevCombo, expectedCode: target.code, pressedCode: e.code, now: Date.now() });
+    }
     if (state.activeHomework) {
       state.hwAgg.weakCounts[target.code] = (state.hwAgg.weakCounts[target.code] || 0) + 1;
     }
@@ -3528,6 +3673,7 @@ function syncOptionsUI() {
   const oGam = document.getElementById('opt-gamification');
   if (tGam) tGam.checked = !!state.options.gamification;
   if (oGam) oGam.checked = !!state.options.gamification;
+  renderGamifyPluginsUI();
 
   syncFingerPrefsUI();
 }
@@ -4565,6 +4711,17 @@ function init() {
         state.options.kbVariantByLayout[activeKbForUrl] = qVar;
       }
     }
+    const qMods = params.get('mods');
+    if (qMods && typeof normalizeGamifyPlugins === 'function') {
+      const req = new Set(qMods.split(',').map(s => s.trim()).filter(Boolean));
+      state.options.gamification = true;
+      state.options.gamifyPlugins = normalizeGamifyPlugins({
+        visualFx: req.has('balloons') ? 'balloons' : req.has('fireworks') ? 'fireworks' : 'off',
+        voiceFx: req.has('taunts') ? 'taunts' : req.has('cheers') ? 'cheers' : 'off',
+        rolling10s: req.has('rolling10s'),
+        fxSound: !req.has('muteFx')
+      });
+    }
   } catch {
     // 忽略不合法 URL 參數
   }
@@ -5299,6 +5456,26 @@ function init() {
   };
   bindToggle('toggle-gamification', 'gamification', onGamifyToggle);
   bindToggle('opt-gamification', 'gamification', onGamifyToggle);
+
+  const gamModsPop = document.getElementById('gamify-mods-popover');
+  const gamModsCard = document.getElementById('gamify-mods-popover-card');
+  document.getElementById('btn-gamify-mods-pop')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    renderGamifyPluginsUI();
+    gamModsPop?.classList.toggle('hidden');
+    e.currentTarget.blur();
+  });
+  document.getElementById('btn-close-gamify-mods')?.addEventListener('click', (e) => {
+    gamModsPop?.classList.add('hidden');
+    e.currentTarget.blur();
+  });
+  gamModsCard?.addEventListener('click', (e) => e.stopPropagation());
+  document.addEventListener('click', (e) => {
+    if (!gamModsPop || gamModsPop.classList.contains('hidden')) return;
+    if (gamModsCard && gamModsCard.contains(e.target)) return;
+    if (e.target.closest && e.target.closest('#btn-gamify-mods-pop')) return;
+    gamModsPop.classList.add('hidden');
+  });
 
   // 15 秒 F/J 新手盲打引導彈窗
   const bindCustomColor = (id, key) => {

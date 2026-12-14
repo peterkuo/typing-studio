@@ -689,6 +689,148 @@ body.is-fullscreen .key-en {
   font-size: var(--fs-key-en, clamp(0.85rem, 1.5vh, 1.25rem)) !important;
 }
 
+/* ==================== 遊戲化外掛模組特效動畫（純浮層零位移） ==================== */
+#typing-display-box.fever-active {
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55), 0 0 24px rgba(245, 158, 11, 0.25);
+  transition: box-shadow 0.25s ease;
+}
+.rolling-10s-fever {
+  background-color: rgba(245, 158, 11, 0.22) !important;
+  color: #d97706 !important;
+  border-color: rgba(245, 158, 11, 0.55) !important;
+}
+.fx-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: fxExplode 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes fxExplode {
+  0%   { opacity: 1; transform: translate(0, 0) scale(1.1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.35); }
+}
+.fx-bubble {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+  pointer-events: none;
+  animation: fxFloatUp 1.4s ease-out forwards;
+}
+.fx-bubble-cheer {
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  color: #ffffff;
+}
+.fx-bubble-taunt {
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  color: #ffffff;
+}
+@keyframes fxFloatUp {
+  0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.85); }
+  18%  { opacity: 1; transform: translate(-50%, 0px) scale(1.04); }
+  80%  { opacity: 1; transform: translate(-50%, -34px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+}
+/* 壓力氣球（單顆慢速升空，錯誤 1~4 次逐步膨脹顫抖，第 5 次爆炸＋全畫面震動） */
+.fx-pressure-balloon {
+  position: fixed;
+  right: 22px;
+  bottom: -120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.25s linear;
+}
+.fx-pressure-balloon-icon {
+  font-size: 74px;
+  line-height: 1;
+  display: inline-block;
+  filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.24));
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease;
+}
+.fx-pressure-balloon-badge {
+  margin-top: 2px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 900;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+.fx-pressure-balloon.stage-1 .fx-pressure-balloon-icon { transform: scale(1.24); }
+.fx-pressure-balloon.stage-2 .fx-pressure-balloon-icon { transform: scale(1.52); filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.55)); }
+.fx-pressure-balloon.stage-3 .fx-pressure-balloon-icon { transform: scale(1.84); filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.75)); animation: fxBalloonTremble 0.26s infinite; }
+.fx-pressure-balloon.stage-4 .fx-pressure-balloon-icon { transform: scale(2.18); filter: drop-shadow(0 0 26px rgba(220, 38, 38, 0.95)); animation: fxBalloonTremble 0.14s infinite; }
+.fx-pressure-balloon.stage-3 .fx-pressure-balloon-badge,
+.fx-pressure-balloon.stage-4 .fx-pressure-balloon-badge {
+  background: #dc2626;
+}
+.fx-pressure-balloon.is-popping .fx-pressure-balloon-icon {
+  font-size: 140px;
+  animation: fxPopOut 0.36s ease-out forwards !important;
+}
+@keyframes fxBalloonTremble {
+  0%, 100% { transform: scale(var(--b-scale, 1.85)) rotate(-4deg); }
+  50%      { transform: scale(var(--b-scale, 1.85)) rotate(4deg); }
+}
+.fx-pressure-balloon.stage-3 .fx-pressure-balloon-icon { --b-scale: 1.84; }
+.fx-pressure-balloon.stage-4 .fx-pressure-balloon-icon { --b-scale: 2.18; }
+
+/* 全畫面震動特效（氣球爆炸時觸發，不改變版面尺寸） */
+body.fx-screen-shake {
+  animation: fxScreenShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes fxScreenShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  12% { transform: translate3d(-10px, -6px, 0) rotate(-0.4deg); }
+  25% { transform: translate3d(10px, 7px, 0) rotate(0.4deg); }
+  38% { transform: translate3d(-8px, 5px, 0) rotate(-0.3deg); }
+  52% { transform: translate3d(8px, -5px, 0) rotate(0.3deg); }
+  66% { transform: translate3d(-5px, 3px, 0); }
+  82% { transform: translate3d(4px, -2px, 0); }
+}
+.fx-popper-cannon {
+  position: absolute;
+  bottom: 14px;
+  font-size: 78px;
+  line-height: 1;
+  filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.28));
+  pointer-events: none;
+  animation: fxPopperRecoil 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.fx-popper-cannon.is-right {
+  transform-origin: center;
+  animation: fxPopperRecoilRight 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes fxPopOut {
+  0%   { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+@keyframes fxPopperRecoil {
+  0%   { opacity: 0; transform: translate(-20px, 30px) scale(0.5) rotate(-18deg); }
+  22%  { opacity: 1; transform: translate(8px, -10px) scale(1.22) rotate(8deg); }
+  45%  { opacity: 1; transform: translate(0px, 0px) scale(1.05) rotate(0deg); }
+  80%  { opacity: 1; transform: translate(0px, 0px) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-10px, 24px) scale(0.8) rotate(-12deg); }
+}
+@keyframes fxPopperRecoilRight {
+  0%   { opacity: 0; transform: scaleX(-1) translate(-20px, 30px) scale(0.5) rotate(-18deg); }
+  22%  { opacity: 1; transform: scaleX(-1) translate(8px, -10px) scale(1.22) rotate(8deg); }
+  45%  { opacity: 1; transform: scaleX(-1) translate(0px, 0px) scale(1.05) rotate(0deg); }
+  80%  { opacity: 1; transform: scaleX(-1) translate(0px, 0px) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scaleX(-1) translate(-10px, 24px) scale(0.8) rotate(-12deg); }
+}
+
 </style>
 </head>
 <body class="h-screen w-screen overflow-hidden flex flex-col relative">
@@ -843,6 +985,9 @@ body.is-fullscreen .key-en {
             <input type="checkbox" id="toggle-gamification" class="w-4 h-4 accent-amber-500 cursor-pointer">
             <span data-i18n="toggleGamification">遊戲激勵</span>
           </label>
+          <button type="button" id="btn-gamify-mods-pop" class="hidden px-2 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/35 text-xs font-bold transition cursor-pointer">
+            <span data-i18n="gamifyModsBtn">🧩 外掛模組</span>
+          </button>
           <button id="btn-new-line" data-i18n="newLineBtn" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/15 text-xs sm:text-sm font-bold opacity-85 hover:opacity-100 transition active:scale-95 cursor-pointer">
             換一行
           </button>
@@ -962,8 +1107,13 @@ body.is-fullscreen .key-en {
           <span id="hud-hw-title">📝 作業模式</span>
           <button id="btn-exit-hw" type="button" data-i18n="hwExitBtn" class="ml-1 px-1.5 py-0 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-600 dark:text-rose-300 text-[10px] font-bold transition">退出</button>
         </div>
-        <div id="combo-badge" class="hidden absolute top-2.5 right-3.5 z-20 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black bg-amber-500/15 text-amber-600 border border-amber-500/35 tabular-nums pointer-events-none">
-          🔥 0 Combo
+        <div class="absolute top-2 right-3.5 z-20 flex items-center gap-1.5 pointer-events-none">
+          <div id="rolling-10s-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/35 tabular-nums">
+            ⚡ 近10秒: 0 鍵 · 100%
+          </div>
+          <div id="combo-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black bg-amber-500/15 text-amber-600 border border-amber-500/35 tabular-nums">
+            🔥 0 Combo
+          </div>
         </div>
         <!-- Lv.4 文章抄打精巧進度條（浮動於題目區最下緣，與上方作業膠囊和中央文字零重疊） -->
         <div id="article-progress-wrap" class="hidden absolute bottom-1.5 left-4 right-4 z-10 flex items-center gap-3 text-[11px] font-bold opacity-80 pointer-events-none">
@@ -1286,6 +1436,14 @@ body.is-fullscreen .key-en {
           </div>
           <input type="checkbox" id="opt-gamification" class="w-5 h-5 accent-amber-500 cursor-pointer">
         </label>
+
+        <!-- 可自由加掛的遊戲化外掛模組（開啟遊戲化激勵後可個別勾選） -->
+        <div id="opt-gamify-plugins-panel" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/5 p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div data-i18n="gamifyModsPanelTitle" class="text-xs font-black text-amber-700 dark:text-amber-300">🧩 可選加掛遊戲化模組（自由開關，支援 ?mods= 分享）</div>
+          </div>
+          <div id="opt-gamify-plugins-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
 
         <!-- 個人慣用指法設定 (三層：一鍵標準 / 常見順手與大手逐鍵微調 / 迷你鍵盤任意自訂) -->
         <div class="pt-4 border-t border-slate-400/20 flex flex-col gap-4">
@@ -1927,6 +2085,20 @@ body.is-fullscreen .key-en {
     </div>
   </div>
 
+  <!-- 遊戲化外掛模組浮動快捷選單 -->
+  <div id="gamify-mods-popover" class="hidden fixed inset-0 z-50 flex items-start justify-center px-4 pointer-events-none" style="padding-top: 7.5rem;">
+    <div id="gamify-mods-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 shadow-2xl border border-amber-500/35 max-w-md w-full flex flex-col gap-2.5" style="max-height: 75vh; overflow-y: auto;">
+      <div class="flex items-center justify-between gap-2">
+        <div data-i18n="gamifyModsPanelTitle" class="text-xs font-black text-amber-700 dark:text-amber-300">🧩 可選加掛遊戲化模組</div>
+        <button type="button" id="btn-close-gamify-mods" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/15 text-xs font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+      </div>
+      <div id="pop-gamify-plugins-list" class="flex flex-col gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- 遊戲化特效固定浮層（純視覺不攔截滑鼠、絕不推動排版） -->
+  <div id="fx-layer" class="pointer-events-none fixed inset-0 overflow-hidden" style="z-index: 60;"></div>
+
   <script>
 /* === js/i18n.js === */
 /**
@@ -2203,6 +2375,25 @@ const I18N = {
     romajiStyleHepburn: '赫本式 (shi/chi/tsu)',
     romajiStyleKunrei: '訓令式 (si/ti/tu)',
     kbVariantToggleHint: '點擊切換：本國標準鍵盤 ⇄ 外國人友善／簡化模式',
+    gamifyModsBtn: '🧩 外掛模組',
+    gamifyModsPanelTitle: '🧩 遊戲化外掛模組（分組單選，避免眼花）',
+    modGroupVisual: '🎨 視覺特效（單選）',
+    modGroupVoice: '💬 表現連動彈幕（單選）',
+    modGroupTools: '🛠️ 獨立工具',
+    modOff: '⚪ 關閉',
+    modRolling10s: '過去 10 秒即時爆發儀表',
+    modRolling10sDesc: '即時顯示過去 10 秒正確鍵擊數與正確率，達標亮起 Fever 光暈',
+    modFireworks: '滿屏拉炮＋煙花（每 30 連擊）',
+    modFireworksDesc: '每達 30 連擊或高分過關時，雙側大拉炮＋多點煙花滿屏慶祝',
+    modCheers: '陽光加油語（表現連動）',
+    modCheersDesc: '依近 10 秒速度、破紀錄、連擊與失誤情境給予專屬鼓勵',
+    modTaunts: '可愛垃圾話（表現連動）',
+    modTauntsDesc: '依停頓、連錯、斷連擊或超高速給予適齡搞笑挑釁',
+    modBalloons: '壓力氣球挑戰（錯 5 次爆炸）',
+    modBalloonsDesc: '氣球慢速升空，期間累積錯誤會膨脹，錯滿 5 次爆炸＋全畫面震動',
+    modFxSound: '特效合成音效',
+    modFxSoundDesc: '煙花星芒、氣球膨脹爆破與嘴砲號角合成音',
+    modTestSfx: '▶ 試聽',
 
     // 學習報告頁
     repTotalKeys: '累計總擊鍵數',
@@ -2637,6 +2828,25 @@ const I18N = {
     romajiStyleHepburn: 'Hepburn (shi/chi/tsu)',
     romajiStyleKunrei: 'Kunrei-shiki (si/ti/tu)',
     kbVariantToggleHint: 'Click to switch: Native standard ⇄ Learner-friendly mode',
+    gamifyModsBtn: '🧩 Mods',
+    gamifyModsPanelTitle: '🧩 Gamification Plugins (Grouped for Clean Focus)',
+    modGroupVisual: '🎨 Visual Effect (Pick 1)',
+    modGroupVoice: '💬 Performance Commentary (Pick 1)',
+    modGroupTools: '🛠️ Utilities',
+    modOff: '⚪ Off',
+    modRolling10s: 'Last 10s Live Burst Meter',
+    modRolling10sDesc: 'Shows correct keystrokes & accuracy over the last 10 seconds with Fever glow',
+    modFireworks: 'Full-Screen Poppers & Fireworks (30 Combo)',
+    modFireworksDesc: 'Launches twin poppers and fireworks on every 30-combo milestone',
+    modCheers: 'Smart Cheers (Performance-Linked)',
+    modCheersDesc: 'Dynamic encouragement reacting to 10s speed, records, and streaks',
+    modTaunts: 'Playful Trash-Talk (Performance-Linked)',
+    modTauntsDesc: 'Kid-friendly teasing reacting to misses, broken combos, and pauses',
+    modBalloons: 'Pressure Balloon (5 Misses = BOOM!)',
+    modBalloonsDesc: 'Balloon rises slowly, inflates on errors, and explodes with screen shake on the 5th miss',
+    modFxSound: 'Synthesized FX Sounds',
+    modFxSoundDesc: 'Web Audio fireworks, balloon stretch/boom, and playful horn SFX',
+    modTestSfx: '▶ Test',
 
     // Reports
     repTotalKeys: 'Total Keystrokes',
@@ -3626,6 +3836,25 @@ const I18N = {
     romajiStyleHepburn: 'Hepburn (shi/chi/tsu)',
     romajiStyleKunrei: 'Kunrei-shiki (si/ti/tu)',
     kbVariantToggleHint: 'Click to switch: Native standard ⇄ Learner-friendly mode',
+    gamifyModsBtn: '🧩 Mods',
+    gamifyModsPanelTitle: '🧩 Gamification Plugins (Grouped for Clean Focus)',
+    modGroupVisual: '🎨 Visual Effect (Pick 1)',
+    modGroupVoice: '💬 Performance Commentary (Pick 1)',
+    modGroupTools: '🛠️ Utilities',
+    modOff: '⚪ Off',
+    modRolling10s: 'Last 10s Live Burst Meter',
+    modRolling10sDesc: 'Shows correct keystrokes & accuracy over the last 10 seconds with Fever glow',
+    modFireworks: 'Full-Screen Poppers & Fireworks (30 Combo)',
+    modFireworksDesc: 'Launches twin poppers and fireworks on every 30-combo milestone',
+    modCheers: 'Smart Cheers (Performance-Linked)',
+    modCheersDesc: 'Dynamic encouragement reacting to 10s speed, records, and streaks',
+    modTaunts: 'Playful Trash-Talk (Performance-Linked)',
+    modTauntsDesc: 'Kid-friendly teasing reacting to misses, broken combos, and pauses',
+    modBalloons: 'Pressure Balloon (5 Misses = BOOM!)',
+    modBalloonsDesc: 'Balloon rises slowly, inflates on errors, and explodes with screen shake on the 5th miss',
+    modFxSound: 'Synthesized FX Sounds',
+    modFxSoundDesc: 'Web Audio fireworks, balloon stretch/boom, and playful horn SFX',
+    modTestSfx: '▶ Test',
 
     repTotalKeys: 'Pulsaciones totales',
     repAvgSpeed: 'Velocidad media',
@@ -37974,6 +38203,824 @@ function renderLiteraryCard(ctx, W, H, isStory, p, font) {
 }
 
 
+/* === js/gamify_plugins.js === */
+/**
+ * ============================================================
+ * Typing Studio — 模組化遊戲激勵外掛系統 (Event Bus + 分組單選外掛)
+ * 100% 純前端離線（零外部 CDN、Web Audio 即時合成音效）
+ * 分組設計（避免畫面過花）：
+ *   - 視覺特效組 (visualFx, 單選)：'off' | 'fireworks' (每30連擊滿屏拉炮煙花) | 'balloons' (壓力氣球：慢速升空、錯5次爆炸震屏)
+ *   - 語氣彈幕組 (voiceFx,  單選)：'off' | 'cheers' (表現連動陽光加油) | 'taunts' (表現連動可愛垃圾話)
+ *   - 獨立開關：rolling10s (過去10秒即時爆發儀表)、fxSound (特效合成音效)
+ * ============================================================
+ */
+
+const DEFAULT_GAMIFY_PLUGINS = {
+  visualFx: 'fireworks', // 'off' | 'fireworks' | 'balloons'
+  voiceFx: 'cheers',     // 'off' | 'cheers' | 'taunts'
+  rolling10s: true,
+  fxSound: true
+};
+
+// 向下相容舊版布林格式 ({ fireworks, balloons, cheers, taunts }) → 分組格式
+function normalizeGamifyPlugins(raw) {
+  const base = { ...DEFAULT_GAMIFY_PLUGINS };
+  if (!raw || typeof raw !== 'object') return base;
+  if (typeof raw.visualFx === 'string' && ['off', 'fireworks', 'balloons'].includes(raw.visualFx)) {
+    base.visualFx = raw.visualFx;
+  } else if (raw.balloons) {
+    base.visualFx = 'balloons';
+  } else if (raw.fireworks === false) {
+    base.visualFx = 'off';
+  }
+  if (typeof raw.voiceFx === 'string' && ['off', 'cheers', 'taunts'].includes(raw.voiceFx)) {
+    base.voiceFx = raw.voiceFx;
+  } else if (raw.taunts) {
+    base.voiceFx = 'taunts';
+  } else if (raw.cheers === false) {
+    base.voiceFx = 'off';
+  }
+  if (typeof raw.rolling10s === 'boolean') base.rolling10s = raw.rolling10s;
+  if (typeof raw.fxSound === 'boolean') base.fxSound = raw.fxSound;
+  return base;
+}
+
+const TypingEventBus = {
+  listeners: {},
+  on(event, fn) {
+    if (!this.listeners[event]) this.listeners[event] = [];
+    this.listeners[event].push(fn);
+  },
+  emit(event, data) {
+    const list = this.listeners[event];
+    if (!list) return;
+    for (let i = 0; i < list.length; i++) {
+      try { list[i](data || {}); } catch { /* 單一外掛錯誤不影響核心打字 */ }
+    }
+  }
+};
+
+const GamifyRuntime = {
+  events10s: [], // { t: ms, ok: boolean }
+  peak10sHits: 0,
+  mistakeStreak: 0,
+  lastVoiceAt: 0,
+  lastBubbleText: '',
+  lastKeyAt: 0,
+  tickTimer: null,
+  // 單顆壓力氣球狀態
+  balloon: {
+    el: null,
+    yRatio: 0,      // 0 = 底部, 1 = 頂部飛走
+    mistakes: 0,    // 0..5（達 5 爆炸震屏）
+    popping: false,
+    respawnAt: 0,
+    side: 'right'
+  }
+};
+
+function getGamifyPluginsState() {
+  if (typeof state === 'undefined' || !state.options) return { ...DEFAULT_GAMIFY_PLUGINS };
+  return normalizeGamifyPlugins(state.options.gamifyPlugins);
+}
+
+function isGamifyMasterOn() {
+  return typeof state !== 'undefined' && Boolean(state.options && state.options.gamification);
+}
+
+function getActiveVisualFx() {
+  return isGamifyMasterOn() ? getGamifyPluginsState().visualFx : 'off';
+}
+
+function getActiveVoiceFx() {
+  return isGamifyMasterOn() ? getGamifyPluginsState().voiceFx : 'off';
+}
+
+function isGamifyPluginEnabled(pluginId) {
+  if (!isGamifyMasterOn()) return false;
+  const p = getGamifyPluginsState();
+  if (pluginId === 'fireworks') return p.visualFx === 'fireworks';
+  if (pluginId === 'balloons') return p.visualFx === 'balloons';
+  if (pluginId === 'cheers') return p.voiceFx === 'cheers';
+  if (pluginId === 'taunts') return p.voiceFx === 'taunts';
+  return Boolean(p[pluginId]);
+}
+
+function getGamifyUiGroup() {
+  const ui = (typeof state !== 'undefined' && state.options && state.options.uiLang) || 'zh-TW';
+  if (ui === 'zh-TW') return 'zh-TW';
+  if (ui === 'zh-CN') return 'zh-CN';
+  return 'en';
+}
+
+// ==================== 強化版 Web Audio 特效合成音效（高清晰度＋自動喚醒） ====================
+function playGamifySynth(kind, opts = {}) {
+  const forcePreview = Boolean(opts && opts.preview);
+  if (!forcePreview) {
+    if (!isGamifyPluginEnabled('fxSound')) return;
+  }
+  if (typeof ensureAudioContext !== 'function') return;
+  const ctx = ensureAudioContext();
+  if (!ctx) return;
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
+  const now = ctx.currentTime + 0.01;
+
+  if (kind === 'firework') {
+    // 升空哨音 ＋ 璀璨大九和弦星芒音
+    const freqs = [523.25, 659.25, 783.99, 987.77, 1174.66];
+    freqs.forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      const t0 = now + idx * 0.055;
+      osc.frequency.setValueAtTime(f, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.24, t0 + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.36);
+    });
+  } else if (kind === 'cheer') {
+    // 明亮雙音鼓勵提示音
+    [659.25, 880].forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      const t0 = now + idx * 0.07;
+      osc.frequency.setValueAtTime(f, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.18, t0 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.22);
+    });
+  } else if (kind === 'inflate') {
+    // 氣球膨脹橡皮拉扯音（隨錯誤次數 1..4 音高遞增，越撐越緊繃！）
+    const stage = Math.max(1, Math.min(4, Number(opts.stage) || 1));
+    const baseF = 240 + stage * 95;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(baseF, now);
+    osc.frequency.exponentialRampToValueAtTime(baseF * 1.48, now + 0.14);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.26, now + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.19);
+  } else if (kind === 'boom') {
+    // 氣球第 5 次大爆炸：白噪音爆破 ＋ 低頻重擊
+    const bufSize = Math.floor(ctx.sampleRate * 0.28);
+    const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 1.8);
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const nGain = ctx.createGain();
+    nGain.gain.setValueAtTime(0.36, now);
+    nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+    noise.connect(nGain);
+    nGain.connect(ctx.destination);
+    noise.start(now);
+
+    const osc = ctx.createOscillator();
+    const oGain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(155, now);
+    osc.frequency.exponentialRampToValueAtTime(34, now + 0.26);
+    oGain.gain.setValueAtTime(0.42, now);
+    oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+    osc.connect(oGain);
+    oGain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.3);
+  } else if (kind === 'taunt') {
+    // 卡通雙音搞笑「哇-嗚」下滑號角
+    [[340, 295, 0], [275, 190, 0.14]].forEach(([f1, f2, delay]) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      const t0 = now + delay;
+      osc.frequency.setValueAtTime(f1, t0);
+      osc.frequency.exponentialRampToValueAtTime(f2, t0 + 0.13);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.17);
+    });
+  }
+}
+
+function getFxLayer() {
+  return document.getElementById('fx-layer');
+}
+
+function pickSideXPercent() {
+  return Math.random() < 0.5
+    ? (8 + Math.random() * 14)
+    : (76 + Math.random() * 14);
+}
+
+// ==================== 模組 1：⚡ 過去 10 秒即時爆發儀表 ====================
+function computeRolling10sStats(nowMs = Date.now()) {
+  const cutoff = nowMs - 10000;
+  while (GamifyRuntime.events10s.length > 0 && GamifyRuntime.events10s[0].t < cutoff) {
+    GamifyRuntime.events10s.shift();
+  }
+  const total = GamifyRuntime.events10s.length;
+  let hits = 0;
+  for (let i = 0; i < total; i++) {
+    if (GamifyRuntime.events10s[i].ok) hits++;
+  }
+  const acc = total > 0 ? Math.round((hits / total) * 100) : 100;
+  const isNewPeak = hits >= 15 && hits > GamifyRuntime.peak10sHits;
+  if (hits > GamifyRuntime.peak10sHits) GamifyRuntime.peak10sHits = hits;
+  return { hits, total, acc, peak: GamifyRuntime.peak10sHits, isNewPeak };
+}
+
+function updateRolling10sHUD() {
+  const badge = document.getElementById('rolling-10s-badge');
+  const displayBox = document.getElementById('typing-display-box');
+  const show = isGamifyPluginEnabled('rolling10s')
+    && typeof state !== 'undefined'
+    && (state.tab === 'lessons' || state.tab === 'words');
+
+  if (!badge) return;
+  badge.classList.toggle('hidden', !show);
+  if (!show) {
+    if (displayBox) displayBox.classList.remove('fever-active');
+    return;
+  }
+
+  const { hits, total, acc } = computeRolling10sStats();
+  const grp = getGamifyUiGroup();
+  const unit = grp === 'en' ? 'keys' : '鍵';
+  const prefix = grp === 'en' ? '10s' : '近10秒';
+  const isFever = hits >= 22 && acc >= 95;
+  badge.textContent = `${isFever ? '🔥' : '⚡'} ${prefix}: ${hits} ${unit} · ${acc}%`;
+  badge.classList.toggle('rolling-10s-fever', isFever);
+  if (displayBox) {
+    displayBox.classList.toggle('fever-active', isFever && total >= 10);
+  }
+}
+
+// ==================== 模組 2：🎆 30 連擊滿屏雙側拉炮＋多點煙花秀 ====================
+const FxCanvasEngine = {
+  canvas: null,
+  ctx: null,
+  particles: [],
+  rafId: null,
+  ensure() {
+    const layer = getFxLayer();
+    if (!layer) return null;
+    if (!this.canvas || !this.canvas.isConnected) {
+      const c = document.createElement('canvas');
+      c.id = 'fx-canvas';
+      c.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;';
+      layer.appendChild(c);
+      this.canvas = c;
+      this.ctx = c.getContext('2d');
+    }
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (this.canvas.width !== w || this.canvas.height !== h) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+    }
+    return this.ctx;
+  },
+  addParticles(list) {
+    if (!this.ensure()) return;
+    this.particles.push(...list);
+    if (this.particles.length > 420) {
+      this.particles.splice(0, this.particles.length - 420);
+    }
+    if (!this.rafId) this.loop();
+  },
+  loop() {
+    const ctx = this.ctx;
+    if (!ctx || !this.canvas) { this.rafId = null; return; }
+    const w = this.canvas.width;
+    const h = this.canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const alive = [];
+    for (let i = 0; i < this.particles.length; i++) {
+      const p = this.particles[i];
+      p.age++;
+      if (p.age >= p.life) continue;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= p.drag;
+      p.vy = p.vy * p.drag + p.gravity;
+      p.rot += p.vRot;
+      const alpha = Math.max(0, Math.min(1, 1 - Math.pow(p.age / p.life, 1.8)));
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+
+      if (p.shape === 'ribbon') {
+        const flip = Math.cos(p.age * p.flipSpeed);
+        ctx.scale(1, Math.max(0.22, Math.abs(flip)));
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      } else if (p.shape === 'spark') {
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.size;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-p.vx * 2.4, -p.vy * 2.4);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      alive.push(p);
+    }
+    this.particles = alive;
+    if (this.particles.length > 0) {
+      this.rafId = requestAnimationFrame(() => this.loop());
+    } else {
+      ctx.clearRect(0, 0, w, h);
+      this.rafId = null;
+    }
+  }
+};
+
+function spawnPopperCannonIcons() {
+  const layer = getFxLayer();
+  if (!layer) return;
+  const left = document.createElement('div');
+  left.className = 'fx-popper-cannon';
+  left.style.left = '18px';
+  left.textContent = '🎉';
+  const right = document.createElement('div');
+  right.className = 'fx-popper-cannon is-right';
+  right.style.right = '18px';
+  right.textContent = '🎉';
+  layer.appendChild(left);
+  layer.appendChild(right);
+  setTimeout(() => { left.remove(); right.remove(); }, 980);
+}
+
+function spawnFullScreenPoppers() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const colors = ['#facc15', '#38bdf8', '#4ade80', '#fb7185', '#c084fc', '#fb923c', '#f43f5e', '#2dd4bf'];
+  const batch = [];
+  const origins = [
+    { x: 46, y: h - 46, baseAngle: -Math.PI * 0.32 },
+    { x: w - 46, y: h - 46, baseAngle: -Math.PI * 0.68 }
+  ];
+  origins.forEach(orig => {
+    for (let i = 0; i < 38; i++) {
+      const ang = orig.baseAngle + (Math.random() - 0.5) * 0.92;
+      const spd = 12 + Math.random() * 15;
+      batch.push({
+        x: orig.x, y: orig.y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - (2 + Math.random() * 4),
+        drag: 0.975, gravity: 0.26 + Math.random() * 0.1,
+        w: 9 + Math.random() * 8, h: 15 + Math.random() * 11,
+        size: 5 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.28,
+        flipSpeed: 0.18 + Math.random() * 0.18,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        shape: i % 5 === 0 ? 'circle' : 'ribbon',
+        age: 0, life: 85 + Math.floor(Math.random() * 45)
+      });
+    }
+  });
+  spawnPopperCannonIcons();
+  FxCanvasEngine.addParticles(batch);
+}
+
+function spawnFireworkShell(cx, cy) {
+  const colors = ['#facc15', '#38bdf8', '#4ade80', '#fb7185', '#c084fc', '#fb923c', '#f472b6'];
+  const mainColor = colors[Math.floor(Math.random() * colors.length)];
+  const batch = [];
+  const count = 34;
+  for (let i = 0; i < count; i++) {
+    const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+    const spd = 4.5 + Math.random() * 7.5;
+    batch.push({
+      x: cx, y: cy,
+      vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+      drag: 0.955, gravity: 0.11,
+      size: 3 + Math.random() * 2.5,
+      rot: 0, vRot: 0, flipSpeed: 0,
+      color: i % 3 === 0 ? colors[Math.floor(Math.random() * colors.length)] : mainColor,
+      shape: 'spark', age: 0, life: 44 + Math.floor(Math.random() * 20)
+    });
+  }
+  FxCanvasEngine.addParticles(batch);
+}
+
+function spawnFireworkBurst() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  spawnFullScreenPoppers();
+  spawnFireworkShell(w * (0.18 + Math.random() * 0.18), h * (0.18 + Math.random() * 0.18));
+  setTimeout(() => spawnFireworkShell(w * (0.64 + Math.random() * 0.18), h * (0.16 + Math.random() * 0.2)), 160);
+  setTimeout(() => spawnFireworkShell(w * (0.38 + Math.random() * 0.24), h * (0.14 + Math.random() * 0.14)), 320);
+}
+
+// ==================== 模組 3：🎈 壓力氣球挑戰（固定氣球形狀・慢速升空・錯 5 次爆炸震屏） ====================
+function removePressureBalloon() {
+  const b = GamifyRuntime.balloon;
+  if (b.el) {
+    b.el.remove();
+    b.el = null;
+  }
+  b.yRatio = 0;
+  b.mistakes = 0;
+  b.popping = false;
+}
+
+function spawnPressureBalloon() {
+  const layer = getFxLayer();
+  if (!layer) return;
+  removePressureBalloon();
+  const b = GamifyRuntime.balloon;
+  b.side = (b.side === 'right') ? 'left' : 'right';
+  const el = document.createElement('div');
+  el.className = 'fx-pressure-balloon';
+  if (b.side === 'left') {
+    el.style.left = '26px';
+    el.style.right = 'auto';
+  } else {
+    el.style.right = '26px';
+    el.style.left = 'auto';
+  }
+  el.innerHTML = `<span class="fx-pressure-balloon-icon">🎈</span><span class="fx-pressure-balloon-badge">0 / 5</span>`;
+  layer.appendChild(el);
+  b.el = el;
+  b.yRatio = 0.04;
+  b.mistakes = 0;
+  b.popping = false;
+  updatePressureBalloonPosition();
+}
+
+function updatePressureBalloonPosition() {
+  const b = GamifyRuntime.balloon;
+  if (!b.el || b.popping) return;
+  const travelPx = (window.innerHeight + 160) * b.yRatio;
+  const swayPx = Math.sin(b.yRatio * Math.PI * 5) * 14;
+  b.el.style.transform = `translate3d(${swayPx.toFixed(1)}px, -${travelPx.toFixed(1)}px, 0)`;
+}
+
+function triggerScreenShake() {
+  document.body.classList.remove('fx-screen-shake');
+  void document.body.offsetWidth;
+  document.body.classList.add('fx-screen-shake');
+  setTimeout(() => document.body.classList.remove('fx-screen-shake'), 520);
+}
+
+function handlePressureBalloonMistake() {
+  if (getActiveVisualFx() !== 'balloons') return;
+  const b = GamifyRuntime.balloon;
+  if (!b.el || b.popping) return;
+
+  b.mistakes++;
+  const badge = b.el.querySelector('.fx-pressure-balloon-badge');
+  if (b.mistakes < 5) {
+    b.el.classList.remove('stage-1', 'stage-2', 'stage-3', 'stage-4');
+    b.el.classList.add(`stage-${b.mistakes}`);
+    if (badge) badge.textContent = `${b.mistakes} / 5`;
+    playGamifySynth('inflate', { stage: b.mistakes });
+  } else {
+    // 第 5 次錯誤：大爆炸＋碎屑四散＋全畫面震動！
+    b.popping = true;
+    const r = b.el.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const colors = ['#ef4444', '#f97316', '#facc15', '#fb7185', '#ffffff'];
+    const shards = [];
+    for (let i = 0; i < 30; i++) {
+      const ang = (Math.PI * 2 * i) / 30 + (Math.random() - 0.5) * 0.25;
+      const spd = 6 + Math.random() * 11;
+      shards.push({
+        x: cx, y: cy,
+        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 2,
+        drag: 0.94, gravity: 0.24,
+        w: 8 + Math.random() * 6, h: 12 + Math.random() * 8,
+        size: 5 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.35,
+        flipSpeed: 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        shape: i % 2 === 0 ? 'ribbon' : 'circle',
+        age: 0, life: 42 + Math.floor(Math.random() * 18)
+      });
+    }
+    FxCanvasEngine.addParticles(shards);
+    const icon = b.el.querySelector('.fx-pressure-balloon-icon');
+    if (icon) icon.textContent = '💥';
+    if (badge) badge.textContent = 'BOOM!';
+    b.el.classList.add('is-popping');
+    playGamifySynth('boom');
+    triggerScreenShake();
+    const deadEl = b.el;
+    setTimeout(() => {
+      deadEl.remove();
+      if (GamifyRuntime.balloon.el === deadEl) GamifyRuntime.balloon.el = null;
+      GamifyRuntime.balloon.popping = false;
+      GamifyRuntime.balloon.respawnAt = Date.now() + 1200;
+    }, 380);
+  }
+}
+
+function tickPressureBalloon(now) {
+  const active = getActiveVisualFx() === 'balloons'
+    && typeof state !== 'undefined'
+    && (state.tab === 'lessons' || state.tab === 'words');
+  if (!active) {
+    if (GamifyRuntime.balloon.el) removePressureBalloon();
+    return;
+  }
+  const b = GamifyRuntime.balloon;
+  if (b.popping) return;
+  if (!b.el) {
+    if (now >= b.respawnAt) spawnPressureBalloon();
+    return;
+  }
+  // 慢速升空：每 250ms 推進約 1.75%（完整升空約 14 秒）
+  b.yRatio += 0.0175;
+  if (b.yRatio >= 1.05) {
+    // 安全升空飛走，準備放下一顆新氣球！
+    removePressureBalloon();
+    b.respawnAt = now + 700;
+  } else {
+    updatePressureBalloonPosition();
+  }
+}
+
+// ==================== 模組 4：表現連動智慧語錄（陽光加油 / 可愛垃圾話） ====================
+const SMART_VOICE_BANKS = {
+  cheers: {
+    newPeak: {
+      'zh-TW': ['🏆 破紀錄啦！近 10 秒狂按 {hits} 鍵！', '⚡ 手速進化！10 秒 {hits} 鍵創下個人新高！', '🚀 超越自己！剛剛 10 秒飆出 {hits} 鍵！'],
+      'zh-CN': ['🏆 破纪录啦！近 10 秒狂按 {hits} 键！', '⚡ 手速进化！10 秒 {hits} 键创下个人新高！', '🚀 超越自己！刚刚 10 秒飙出 {hits} 键！'],
+      'en':    ['🏆 New 10s Peak: {hits} keys! Unstoppable!', '⚡ Personal Best! {hits} keys in 10 seconds!', '🚀 Level Up! {hits} keys in the last 10s!']
+    },
+    fever: {
+      'zh-TW': ['🔥 進入神域！10 秒 {hits} 鍵又 {acc}% 超準！', '💎 職業選手手速！近 10 秒 {hits} 鍵零破綻！', '⚡ 鍵盤要冒煙啦！10 秒 {hits} 鍵太神了！', '🌟 又快又穩！{acc}% 準確率全班第一！'],
+      'zh-CN': ['🔥 进入神域！10 秒 {hits} 键又 {acc}% 超准！', '💎 职业选手手速！近 10 秒 {hits} 键零破绽！', '⚡ 键盘要冒烟啦！10 秒 {hits} 键太神了！'],
+      'en':    ['🔥 God Mode! {hits} keys in 10s at {acc}%!', '💎 Pro-level speed & {acc}% precision!', '⚡ Blazing fast! {hits} keys in 10 seconds!']
+    },
+    accurate: {
+      'zh-TW': ['🎯 連續 {combo} 鍵 100% 零失誤，神射手！', '✨ 穩如泰山！{combo} 連擊完全沒手滑！', '🏅 精準度滿分！這個節奏太漂亮了！', '👏 {combo} 連擊超順手，繼續保持！'],
+      'zh-CN': ['🎯 连续 {combo} 键 100% 零失误，神射手！', '✨ 稳如泰山！{combo} 连击完全没手滑！', '🏅 精准度满分！这个节奏太漂亮了！'],
+      'en':    ['🎯 {combo} Combo with 100% accuracy! Sharpshooter!', '✨ Rock solid! {combo} keys without a single miss!', '🏅 Flawless rhythm! Keep that streak alive!']
+    },
+    steadySlow: {
+      'zh-TW': ['🌱 很穩喔！近 10 秒 {acc}% 準確率，試著稍微加速吧！', '👍 準確度超棒，節奏抓穩就會越來越快！', '💡 先求準再求快，你的方向完全正確！'],
+      'zh-CN': ['🌱 很稳哦！近 10 秒 {acc}% 准确率，试着稍微加速吧！', '👍 准确度超棒，节奏抓稳就会越来越快！'],
+      'en':    ['🌱 Super steady ({acc}% accuracy)! Try picking up the pace!', '👍 Great accuracy — speed will follow naturally!']
+    },
+    comboBreak: {
+      'zh-TW': ['💪 沒關係！剛剛可是 {prevCombo} 連擊，深呼吸再衝一波！', '✨ {prevCombo} 連擊已經超強了，這輪一定破紀錄！', '🌟 失誤一下沒事，你剛剛的 {prevCombo} 連擊超帥！'],
+      'zh-CN': ['💪 没关系！刚刚可是 {prevCombo} 连击，深呼吸再冲一波！', '✨ {prevCombo} 连击已经超强了，这轮一定破纪录！'],
+      'en':    ['💪 No worries! That {prevCombo} combo was awesome — go again!', '✨ Shake it off! You already proved you can hit {prevCombo}!']
+    },
+    multiMiss: {
+      'zh-TW': ['🧘 放慢一點沒關係，先把準確率拉回 100%！', '👀 眼睛看螢幕、手指回基準鍵，馬上就順了！', '💚 穩住節奏，慢慢按比急著按更快喔！'],
+      'zh-CN': ['🧘 放慢一点没关系，先把准确率拉回 100%！', '👀 眼睛看屏幕、手指回基准键，马上就顺了！'],
+      'en':    ['🧘 Slow down a tiny bit — accuracy first!', '💚 Reset fingers on home row and nail the next one!']
+    },
+    idle: {
+      'zh-TW': ['👋 休息一下嗎？準備好就繼續出發囉！', '💡 瞄一眼浮動手形箭頭，找到下一顆鍵！'],
+      'zh-CN': ['👋 休息一下吗？准备好就继续出发咯！', '💡 瞄一眼浮动手形箭头，找到下一颗键！'],
+      'en':    ['👋 Quick breather? Ready whenever you are!', '💡 Follow the glowing finger arrow for the next key!']
+    }
+  },
+  taunts: {
+    newPeak: {
+      'zh-TW': ['😲 哇破紀錄了（10 秒 {hits} 鍵）！好啦勉強算你厲害 😏', '⚡ 10 秒 {hits} 鍵？你是不是偷偷喝了能量飲料！', '🤨 居然創下 {hits} 鍵新高…我收回剛剛說你慢的話！'],
+      'zh-CN': ['😲 哇破纪录了（10 秒 {hits} 键）！好啦勉强算你厉害 😏', '⚡ 10 秒 {hits} 键？你是不是偷偷喝了能量饮料！'],
+      'en':    ['😲 New 10s record ({hits} keys)? Okay, I take it back! 😏', '⚡ {hits} keys in 10s?! Did you drink rocket fuel?']
+    },
+    fever: {
+      'zh-TW': ['🔥 慢一點啦！鍵盤快被你敲到報警了 🚒', '💨 10 秒 {hits} 鍵？隔壁同學已經看傻眼了 😵', '⚡ 這手速太犯規了吧！你真的只有十根手指嗎？'],
+      'zh-CN': ['🔥 慢一点啦！键盘快被你敲到报警了 🚒', '💨 10 秒 {hits} 键？隔壁同学已经看傻眼了 😵'],
+      'en':    ['🔥 Slow down! The keyboard is calling the fire dept! 🚒', '💨 {hits} keys in 10s?! Are you sure you only have 10 fingers?']
+    },
+    accurate: {
+      'zh-TW': ['🎯 {combo} 連擊 100% 沒錯？你是不是偷開外掛 🤨', '😏 哇 {combo} 連擊零失誤，看你等下會不會手滑！', '🧐 這麼穩喔？我就不信你能撐到 30 連擊！'],
+      'zh-CN': ['🎯 {combo} 连击 100% 没错？你是不是偷开外挂 🤨', '😏 哇 {combo} 连击零失误，看你等下会不会手滑！'],
+      'en':    ['🎯 {combo} combo at 100%? Are you secretly a robot? 🤨', '😏 Bet you can’t keep that streak to 30 without slipping!']
+    },
+    steadySlow: {
+      'zh-TW': ['🐢 很準啦（{acc}%），但蝸牛都快超車囉～催油門！', '💤 按得超準，可是鍵盤等下一鍵等到快睡著啦 😏', '🚲 近 10 秒才 {hits} 鍵，腳踏車都比你快喔！'],
+      'zh-CN': ['🐢 很准啦（{acc}%），但蜗牛都快超车啦～催油门！', '💤 按得超准，可是键盘等下一键等到快睡着啦 😏'],
+      'en':    ['🐢 Very accurate ({acc}%), but a snail just overtook you!', '💤 Only {hits} keys in 10s? Wake up and hit the gas! 😏']
+    },
+    comboBreak: {
+      'zh-TW': ['😱 啊！{prevCombo} 連擊就這樣飛走了～好可惜喔 😜', '💔 {prevCombo} 連擊斷線！手指剛剛是不是突然打結了？', '🙈 差一點就稱霸了，{prevCombo} 連擊歸零重練吧 😏'],
+      'zh-CN': ['😱 啊！{prevCombo} 连击就这样飞走了～好可惜哦 😜', '💔 {prevCombo} 连击断线！手指刚刚是不是突然打结了？'],
+      'en':    ['😱 Ouch! Your {prevCombo} combo just vanished! 😜', '💔 RIP {prevCombo} combo — did your fingers just tangle?']
+    },
+    multiMiss: {
+      'zh-TW': ['🚨 連錯 {streak} 鍵囉！手指緊急煞車，別跟鍵盤吵架 😜', '🙈 連錯 {streak} 次！你的小指剛去放暑假了嗎？🏖️', '🐢 慢就是快！連錯 {streak} 鍵，手指太急著下課囉？', '💥 咚咚咚！連錯 {streak} 顆，鍵盤頭都暈了 😵'],
+      'zh-CN': ['🚨 连错 {streak} 键咯！手指紧急刹车，别跟键盘吵架 😜', '🙈 连错 {streak} 次！你的小指刚去放暑假了吗？🏖️'],
+      'en':    ['🚨 {streak} misses in a row! Hit the brakes! 😜', '🙈 {streak} errors! Did your pinky go on vacation? 🏖️']
+    },
+    singleMiss: {
+      'zh-TW': ['手滑囉～隔壁同學快超車了 😏', '哎呀！這顆鍵不是你的菜啦 😜', '鍵盤嚇一跳！再瞄準一次 🎯', '小失誤！手指快醒醒 ⚡'],
+      'zh-CN': ['手滑啦～隔壁同学快超车了 😏', '哎呀！这颗键不是你的菜啦 😜', '键盘吓一跳！再瞄准一次 🎯'],
+      'en':    ['Slippery fingers! Watch out for rivals 😏', 'Oops! Wrong key — aim again! 😜', 'Miss! Wake up those fingers! ⚡']
+    },
+    idle: {
+      'zh-TW': ['🐢 鍵盤：救命你按太慢了，快打下一個字！', '💤 哈囉～手指睡著了嗎？鍵盤開始打呼囉！', '⏰ 時間在走喔～蝸牛已經繞你兩圈了 🐌'],
+      'zh-CN': ['🐢 键盘：救命你按太慢了，快打下一个字！', '💤 哈啰～手指睡着了吗？键盘开始打呼咯！'],
+      'en':    ['🐢 Keyboard: Hello? Anybody home?', '💤 Fingers asleep? Even the snail passed you! 🐌']
+    }
+  }
+};
+
+function pickContextualMessage(mode, category, vars = {}) {
+  const grp = getGamifyUiGroup();
+  const bank = SMART_VOICE_BANKS[mode] && SMART_VOICE_BANKS[mode][category];
+  if (!bank) return '';
+  const list = bank[grp] || bank.en || [];
+  if (!list.length) return '';
+  // 避免連續兩次出現相同台詞
+  const candidates = list.length > 1 ? list.filter(s => s !== GamifyRuntime.lastBubbleText) : list;
+  const tpl = candidates[Math.floor(Math.random() * candidates.length)] || list[0];
+  const msg = tpl
+    .replace(/\{hits\}/g, String(vars.hits ?? 0))
+    .replace(/\{acc\}/g, String(vars.acc ?? 100))
+    .replace(/\{combo\}/g, String(vars.combo ?? 0))
+    .replace(/\{prevCombo\}/g, String(vars.prevCombo ?? 0))
+    .replace(/\{streak\}/g, String(vars.streak ?? 1));
+  GamifyRuntime.lastBubbleText = tpl;
+  return msg;
+}
+
+function spawnFloatingBubble(text, styleType) {
+  const layer = getFxLayer();
+  if (!layer || !text) return;
+  const el = document.createElement('div');
+  el.className = `fx-bubble ${styleType === 'taunt' ? 'fx-bubble-taunt' : 'fx-bubble-cheer'}`;
+  el.textContent = text;
+  el.style.left = `${pickSideXPercent()}vw`;
+  el.style.top = `${22 + Math.random() * 18}vh`;
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), 1450);
+}
+
+function maybeEmitVoiceComment(category, vars, minCooldownMs, playKind) {
+  const voiceMode = getActiveVoiceFx();
+  if (voiceMode === 'off') return;
+  const now = Date.now();
+  if (now - GamifyRuntime.lastVoiceAt < minCooldownMs) return;
+  const msg = pickContextualMessage(voiceMode, category, vars);
+  if (!msg) return;
+  GamifyRuntime.lastVoiceAt = now;
+  spawnFloatingBubble(msg, voiceMode === 'taunts' ? 'taunt' : 'cheer');
+  if (playKind) playGamifySynth(playKind);
+}
+
+// ==================== 定時器（10 秒儀表 + 壓力氣球升空 + 停頓偵測） ====================
+function ensureGamifyTimers() {
+  if (!GamifyRuntime.tickTimer) {
+    GamifyRuntime.tickTimer = setInterval(() => {
+      const now = Date.now();
+      if (isGamifyPluginEnabled('rolling10s')) {
+        updateRolling10sHUD();
+      }
+      tickPressureBalloon(now);
+
+      // 停頓超過 4.5 秒：依目前選擇的語氣模組給予加油或俏皮催促
+      if (
+        getActiveVoiceFx() !== 'off'
+        && typeof state !== 'undefined'
+        && (state.tab === 'lessons' || state.tab === 'words')
+        && state.startTime
+        && state.cursor > 0
+        && state.cursor < state.flatTargets.length
+      ) {
+        if (GamifyRuntime.lastKeyAt > 0 && now - GamifyRuntime.lastKeyAt > 4500 && now - GamifyRuntime.lastVoiceAt > 6500) {
+          maybeEmitVoiceComment('idle', {}, 0, getActiveVoiceFx() === 'taunts' ? 'taunt' : null);
+        }
+      }
+    }, 250);
+  }
+}
+
+function syncGamifyVisualRuntime() {
+  if (getActiveVisualFx() === 'balloons') {
+    ensureGamifyTimers();
+    if (!GamifyRuntime.balloon.el && !GamifyRuntime.balloon.popping) {
+      spawnPressureBalloon();
+    }
+  } else if (GamifyRuntime.balloon.el) {
+    removePressureBalloon();
+  }
+}
+
+// ==================== 註冊所有核心事件監聽 ====================
+TypingEventBus.on('correct', ({ combo, now }) => {
+  const ts = now || Date.now();
+  GamifyRuntime.lastKeyAt = ts;
+  GamifyRuntime.mistakeStreak = 0;
+  GamifyRuntime.events10s.push({ t: ts, ok: true });
+  ensureGamifyTimers();
+  syncGamifyVisualRuntime();
+
+  const stats10s = computeRolling10sStats(ts);
+  if (isGamifyPluginEnabled('rolling10s')) updateRolling10sHUD();
+
+  // 🎆 30 連擊大里程碑（每 30 鍵一次，不再過度頻繁）
+  if (getActiveVisualFx() === 'fireworks' && combo > 0 && combo % 30 === 0) {
+    spawnFireworkBurst();
+    playGamifySynth('firework');
+  }
+
+  // 💬 表現連動語錄（依即時 10 秒爆發／破紀錄／零失誤連擊觸發）
+  if (getActiveVoiceFx() !== 'off') {
+    if (stats10s.isNewPeak && stats10s.hits >= 18) {
+      maybeEmitVoiceComment('newPeak', { hits: stats10s.hits, acc: stats10s.acc, combo }, 5000, 'cheer');
+    } else if (stats10s.hits >= 22 && stats10s.acc >= 95 && combo % 15 === 0) {
+      maybeEmitVoiceComment('fever', { hits: stats10s.hits, acc: stats10s.acc, combo }, 4200, 'cheer');
+    } else if (combo > 0 && combo % 15 === 0 && stats10s.acc === 100) {
+      maybeEmitVoiceComment('accurate', { hits: stats10s.hits, acc: stats10s.acc, combo }, 3800, 'cheer');
+    }
+  }
+});
+
+TypingEventBus.on('wordComplete', ({ combo, now }) => {
+  const ts = now || Date.now();
+  if (getActiveVoiceFx() === 'off') return;
+  const stats10s = computeRolling10sStats(ts);
+  if (stats10s.total >= 6 && stats10s.hits <= 10 && stats10s.acc >= 95) {
+    maybeEmitVoiceComment('steadySlow', { hits: stats10s.hits, acc: stats10s.acc, combo }, 5500, null);
+  } else if (stats10s.hits >= 20 && stats10s.acc >= 95) {
+    maybeEmitVoiceComment('fever', { hits: stats10s.hits, acc: stats10s.acc, combo }, 4500, null);
+  }
+});
+
+TypingEventBus.on('mistake', ({ prevCombo, now }) => {
+  const ts = now || Date.now();
+  GamifyRuntime.lastKeyAt = ts;
+  GamifyRuntime.mistakeStreak++;
+  GamifyRuntime.events10s.push({ t: ts, ok: false });
+  ensureGamifyTimers();
+
+  const stats10s = computeRolling10sStats(ts);
+  if (isGamifyPluginEnabled('rolling10s')) updateRolling10sHUD();
+
+  // 🎈 壓力氣球：累積錯誤膨脹，第 5 次爆炸＋全畫面震動
+  if (getActiveVisualFx() === 'balloons') {
+    handlePressureBalloonMistake();
+  }
+
+  // 💬 表現連動語錄（區分高連擊中斷 / 連續失誤 / 一般單次失誤）
+  if (getActiveVoiceFx() !== 'off') {
+    const soundKind = getActiveVoiceFx() === 'taunts' ? 'taunt' : null;
+    if (prevCombo >= 15) {
+      maybeEmitVoiceComment('comboBreak', { prevCombo, hits: stats10s.hits, acc: stats10s.acc }, 1600, soundKind);
+    } else if (GamifyRuntime.mistakeStreak >= 2) {
+      maybeEmitVoiceComment('multiMiss', { streak: GamifyRuntime.mistakeStreak, hits: stats10s.hits, acc: stats10s.acc }, 2200, soundKind);
+    } else if (getActiveVoiceFx() === 'taunts') {
+      maybeEmitVoiceComment('singleMiss', { hits: stats10s.hits, acc: stats10s.acc }, 2800, soundKind);
+    }
+  }
+});
+
+TypingEventBus.on('roundComplete', ({ accuracy }) => {
+  if (getActiveVisualFx() === 'fireworks' && accuracy >= 95) {
+    spawnFireworkBurst();
+    playGamifySynth('firework');
+  }
+});
+
+TypingEventBus.on('reset', () => {
+  GamifyRuntime.lastKeyAt = 0;
+  GamifyRuntime.mistakeStreak = 0;
+  if (isGamifyPluginEnabled('rolling10s')) updateRolling10sHUD();
+  syncGamifyVisualRuntime();
+});
+
+
 /* === js/app.js === */
 /**
  * ============================================================
@@ -38301,6 +39348,12 @@ const defaultSavedData = {
     unlockAll: false,
     projector: false,
     gamification: false, // 預設關閉，可於設定或頂部快捷列開啟
+    gamifyPlugins: {
+      visualFx: 'fireworks', // 'off' | 'fireworks' | 'balloons'
+      voiceFx: 'cheers',     // 'off' | 'cheers' | 'taunts'
+      rolling10s: true,
+      fxSound: true
+    },
     onboardingDone: false, // 首次進入顯示 15 秒 F/J 盲打新手引導
     theme: 'light', // 'light' | 'sage' | 'sakura' | 'dark' | 'forest' | 'warmdark' | 'hc_dark' | 'hc_light' | 'amber_dark' | 'colorblind' | 'custom'
     customTheme: { bg: '#0f172a', card: '#162033', fg: '#ffea00', accent: '#facc15' },
@@ -38394,7 +39447,13 @@ function normalizeUserData(parsed) {
         : [],
       fingerOverrides: {
         ...((parsed.options && parsed.options.fingerOverrides) || {})
-      }
+      },
+      gamifyPlugins: (typeof normalizeGamifyPlugins === 'function')
+        ? normalizeGamifyPlugins(parsed.options && parsed.options.gamifyPlugins)
+        : {
+            ...defaultSavedData.options.gamifyPlugins,
+            ...((parsed.options && parsed.options.gamifyPlugins) || {})
+          }
     }
   };
 }
@@ -38819,6 +39878,128 @@ function updateGamificationHUD() {
       if (stEl) stEl.textContent = g.streakDays > 0 ? `🔥${g.streakDays}` : '';
     }
   }
+
+  const modsBtn = document.getElementById('btn-gamify-mods-pop');
+  if (modsBtn) modsBtn.classList.toggle('hidden', !enabled);
+  const modsPanel = document.getElementById('opt-gamify-plugins-panel');
+  if (modsPanel) modsPanel.classList.toggle('hidden', !enabled);
+  if (!enabled) {
+    document.getElementById('gamify-mods-popover')?.classList.add('hidden');
+  }
+  if (typeof updateRolling10sHUD === 'function') {
+    updateRolling10sHUD();
+  }
+  if (typeof syncGamifyVisualRuntime === 'function') {
+    syncGamifyVisualRuntime();
+  }
+}
+
+function renderGamifyPluginsUI() {
+  if (typeof normalizeGamifyPlugins !== 'function') return;
+  state.options.gamifyPlugins = normalizeGamifyPlugins(state.options.gamifyPlugins);
+  const cfg = state.options.gamifyPlugins;
+
+  const renderGroupHtml = (prefix, compact) => {
+    const pad = compact ? 'px-2.5 py-1.5' : 'px-3 py-2';
+    const radioOpt = (groupKey, value, icon, titleKey, descKey) => {
+      const checked = cfg[groupKey] === value ? 'checked' : '';
+      const activeCls = checked ? 'border-amber-500/60 bg-amber-500/10' : 'border-slate-400/20 hover:border-amber-500/40';
+      return `
+        <label class="flex items-start justify-between gap-2 ${pad} rounded-xl border ${activeCls} cursor-pointer transition">
+          <div class="min-w-0">
+            <div class="text-xs font-bold leading-snug">${icon ? icon + ' ' : ''}${t(titleKey)}</div>
+            ${descKey ? `<div class="text-[11px] opacity-65 leading-snug mt-0.5">${t(descKey)}</div>` : ''}
+          </div>
+          <input type="radio" name="${prefix}-${groupKey}" data-gamify-group="${groupKey}" value="${value}" ${checked} class="w-4 h-4 mt-0.5 accent-amber-500 cursor-pointer shrink-0">
+        </label>
+      `;
+    };
+    const checkOpt = (key, icon, titleKey, descKey, extraBtnHtml = '') => {
+      const checked = cfg[key] ? 'checked' : '';
+      return `
+        <div class="flex items-start justify-between gap-2 ${pad} rounded-xl border border-slate-400/20 hover:border-amber-500/40 transition">
+          <label class="flex-1 flex items-start gap-2 cursor-pointer min-w-0">
+            <input type="checkbox" data-gamify-toggle="${key}" ${checked} class="w-4 h-4 mt-0.5 accent-amber-500 cursor-pointer shrink-0">
+            <div class="min-w-0">
+              <div class="text-xs font-bold leading-snug">${icon} ${t(titleKey)}</div>
+              <div class="text-[11px] opacity-65 leading-snug mt-0.5">${t(descKey)}</div>
+            </div>
+          </label>
+          ${extraBtnHtml}
+        </div>
+      `;
+    };
+    const testBtn = `<button type="button" data-test-gamify-sfx="1" class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-[11px] font-bold shrink-0 cursor-pointer transition">${t('modTestSfx')}</button>`;
+
+    return `
+      <div class="flex flex-col gap-1.5">
+        <div class="text-[11px] font-black opacity-75">${t('modGroupVisual')}</div>
+        ${radioOpt('visualFx', 'off', '', 'modOff', '')}
+        ${radioOpt('visualFx', 'fireworks', '🎆', 'modFireworks', 'modFireworksDesc')}
+        ${radioOpt('visualFx', 'balloons', '🎈', 'modBalloons', 'modBalloonsDesc')}
+      </div>
+      <div class="flex flex-col gap-1.5 mt-2">
+        <div class="text-[11px] font-black opacity-75">${t('modGroupVoice')}</div>
+        ${radioOpt('voiceFx', 'off', '', 'modOff', '')}
+        ${radioOpt('voiceFx', 'cheers', '💬', 'modCheers', 'modCheersDesc')}
+        ${radioOpt('voiceFx', 'taunts', '😈', 'modTaunts', 'modTauntsDesc')}
+      </div>
+      <div class="flex flex-col gap-1.5 mt-2">
+        <div class="text-[11px] font-black opacity-75">${t('modGroupTools')}</div>
+        ${checkOpt('rolling10s', '⚡', 'modRolling10s', 'modRolling10sDesc')}
+        ${checkOpt('fxSound', '🔊', 'modFxSound', 'modFxSoundDesc', testBtn)}
+      </div>
+    `;
+  };
+
+  const bindContainer = (containerId, prefix, compact) => {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.className = 'flex flex-col gap-1';
+    el.innerHTML = renderGroupHtml(prefix, compact);
+
+    el.querySelectorAll('input[data-gamify-group]').forEach(rb => {
+      rb.addEventListener('change', (e) => {
+        const gKey = e.target.dataset.gamifyGroup;
+        state.options.gamifyPlugins[gKey] = e.target.value;
+        persistData();
+        renderGamifyPluginsUI();
+        updateGamificationHUD();
+        e.target.blur();
+      });
+    });
+    el.querySelectorAll('input[data-gamify-toggle]').forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        const k = e.target.dataset.gamifyToggle;
+        state.options.gamifyPlugins[k] = !!e.target.checked;
+        persistData();
+        renderGamifyPluginsUI();
+        updateGamificationHUD();
+        e.target.blur();
+      });
+    });
+    el.querySelectorAll('button[data-test-gamify-sfx]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (typeof playGamifySynth === 'function') {
+          const vfx = state.options.gamifyPlugins.visualFx;
+          const vox = state.options.gamifyPlugins.voiceFx;
+          if (vfx === 'balloons') {
+            playGamifySynth('inflate', { stage: 2, preview: true });
+            setTimeout(() => playGamifySynth('boom', { preview: true }), 260);
+          } else if (vox === 'taunts') {
+            playGamifySynth('taunt', { preview: true });
+          } else {
+            playGamifySynth('firework', { preview: true });
+          }
+        }
+        e.currentTarget.blur();
+      });
+    });
+  };
+
+  bindContainer('opt-gamify-plugins-list', 'opt', false);
+  bindContainer('pop-gamify-plugins-list', 'pop', true);
 }
 
 function fireConfetti() {
@@ -40998,6 +42179,13 @@ function handleKeyDown(e) {
         cEl.classList.add('animate-combo-pop');
       }
     }
+    if (typeof TypingEventBus !== 'undefined') {
+      const nowMs = Date.now();
+      TypingEventBus.emit('correct', { combo: state.combo, code: e.code, completedWord, now: nowMs });
+      if (completedWord) {
+        TypingEventBus.emit('wordComplete', { word: completedWord, combo: state.combo, now: nowMs });
+      }
+    }
 
     if (pressedEl) {
       pressedEl.classList.add('pressed-ok');
@@ -41013,7 +42201,11 @@ function handleKeyDown(e) {
   } else {
     playTone(false);
     state.errorCount++;
+    const prevCombo = state.combo;
     state.combo = 0;
+    if (typeof TypingEventBus !== 'undefined') {
+      TypingEventBus.emit('mistake', { prevCombo, expectedCode: target.code, pressedCode: e.code, now: Date.now() });
+    }
     if (state.activeHomework) {
       state.hwAgg.weakCounts[target.code] = (state.hwAgg.weakCounts[target.code] || 0) + 1;
     }
@@ -41505,6 +42697,7 @@ function syncOptionsUI() {
   const oGam = document.getElementById('opt-gamification');
   if (tGam) tGam.checked = !!state.options.gamification;
   if (oGam) oGam.checked = !!state.options.gamification;
+  renderGamifyPluginsUI();
 
   syncFingerPrefsUI();
 }
@@ -42542,6 +43735,17 @@ function init() {
         state.options.kbVariantByLayout[activeKbForUrl] = qVar;
       }
     }
+    const qMods = params.get('mods');
+    if (qMods && typeof normalizeGamifyPlugins === 'function') {
+      const req = new Set(qMods.split(',').map(s => s.trim()).filter(Boolean));
+      state.options.gamification = true;
+      state.options.gamifyPlugins = normalizeGamifyPlugins({
+        visualFx: req.has('balloons') ? 'balloons' : req.has('fireworks') ? 'fireworks' : 'off',
+        voiceFx: req.has('taunts') ? 'taunts' : req.has('cheers') ? 'cheers' : 'off',
+        rolling10s: req.has('rolling10s'),
+        fxSound: !req.has('muteFx')
+      });
+    }
   } catch {
     // 忽略不合法 URL 參數
   }
@@ -43276,6 +44480,26 @@ function init() {
   };
   bindToggle('toggle-gamification', 'gamification', onGamifyToggle);
   bindToggle('opt-gamification', 'gamification', onGamifyToggle);
+
+  const gamModsPop = document.getElementById('gamify-mods-popover');
+  const gamModsCard = document.getElementById('gamify-mods-popover-card');
+  document.getElementById('btn-gamify-mods-pop')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    renderGamifyPluginsUI();
+    gamModsPop?.classList.toggle('hidden');
+    e.currentTarget.blur();
+  });
+  document.getElementById('btn-close-gamify-mods')?.addEventListener('click', (e) => {
+    gamModsPop?.classList.add('hidden');
+    e.currentTarget.blur();
+  });
+  gamModsCard?.addEventListener('click', (e) => e.stopPropagation());
+  document.addEventListener('click', (e) => {
+    if (!gamModsPop || gamModsPop.classList.contains('hidden')) return;
+    if (gamModsCard && gamModsCard.contains(e.target)) return;
+    if (e.target.closest && e.target.closest('#btn-gamify-mods-pop')) return;
+    gamModsPop.classList.add('hidden');
+  });
 
   // 15 秒 F/J 新手盲打引導彈窗
   const bindCustomColor = (id, key) => {

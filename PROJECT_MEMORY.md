@@ -75,6 +75,9 @@
   - **🇮🇳 印地語（`hi_inscript` ＋ `hi` 全站介面）**：標準 BIS InScript 鍵盤（含 Shift 層與 `ृ/ऋ`）、9 課漸進指法、180 詞核心與校園詞庫、完整印地語 UI 與作業範例。
   - **🇹🇭 泰文（`th_kedmanee` ＋ `th` 全站介面）**：標準 Kedmanee（เกษมณี）鍵盤（含 Shift 層與 `ช/๙`）、9 課漸進指法、184 詞核心與校園詞庫、完整泰語 UI 與作業範例。
   - **🌐 17 國多語系 SEO 入口頁**：新增 `scripts/build_seo_pages.js`（已串接進 `build.js`），自動產出 `lang/<slug>/index.html`（17 國專屬母語標題／描述／雙向 `hreflang`／Open Graph／JSON-LD）、`sitemap.xml` 與 `robots.txt`。
+- **✅ 第四階段擴充（已發布）**：印地語／泰文 3,000 詞大詞庫＋17×17 跨語釋義矩陣
+  - 採用官方 Facebook Research MUSE 公開雙語詞典（`en-hi.txt`、`en-th.txt`，CC BY-NC 4.0）對齊 `GLOSS_MATRIX_RAW` 9,749 個真實高頻英文樞紐詞，將跨語釋義矩陣從 15×15 升級為 **17×17**（新增 `hi` 5,514 條、`th` 3,658 條）。
+  - 動態詞庫引擎升級支援 `resolveGlobalCharSpec`（含 Shift 層與 Devanagari nukta NFD 正規化），自動產出 `hi_inscript_daily_3000`（3,000 詞，印地語總詞量 3,180）與 `th_kedmanee_daily_3000`（2,891 詞，泰文總詞量 3,075），全 17 國詞庫 0 失敗。
 
 ---
 

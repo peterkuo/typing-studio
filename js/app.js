@@ -327,7 +327,9 @@ const defaultSavedData = {
     gamifyPlugins: {
       visualFx: 'fireworks', // 'off' | 'fireworks' | 'balloons'
       voiceFx: 'cheers',     // 'off' | 'cheers' | 'taunts'
+      petFx: 'off',          // 'off' | 'cat' | 'dog' | 'dino'
       rolling10s: true,
+      ghostRacer: false,
       fxSound: true
     },
     onboardingDone: false, // 首次進入顯示 15 秒 F/J 盲打新手引導
@@ -865,8 +867,14 @@ function updateGamificationHUD() {
   if (typeof updateRolling10sHUD === 'function') {
     updateRolling10sHUD();
   }
+  if (typeof updateGhostRacerTrack === 'function') {
+    updateGhostRacerTrack();
+  }
   if (typeof syncGamifyVisualRuntime === 'function') {
     syncGamifyVisualRuntime();
+  }
+  if (typeof syncGamifyPetRuntime === 'function') {
+    syncGamifyPetRuntime();
   }
 }
 
@@ -921,8 +929,16 @@ function renderGamifyPluginsUI() {
         ${radioOpt('voiceFx', 'taunts', '😈', 'modTaunts', 'modTauntsDesc')}
       </div>
       <div class="flex flex-col gap-1.5 mt-2">
+        <div class="text-[11px] font-black opacity-75">${t('modGroupPet')}</div>
+        ${radioOpt('petFx', 'off', '', 'modOff', '')}
+        ${radioOpt('petFx', 'cat', '🐱', 'modPetCat', 'modPetCatDesc')}
+        ${radioOpt('petFx', 'dog', '🐶', 'modPetDog', 'modPetDogDesc')}
+        ${radioOpt('petFx', 'dino', '🦖', 'modPetDino', 'modPetDinoDesc')}
+      </div>
+      <div class="flex flex-col gap-1.5 mt-2">
         <div class="text-[11px] font-black opacity-75">${t('modGroupTools')}</div>
         ${checkOpt('rolling10s', '⚡', 'modRolling10s', 'modRolling10sDesc')}
+        ${checkOpt('ghostRacer', '👻', 'modGhostRacer', 'modGhostRacerDesc')}
         ${checkOpt('fxSound', '🔊', 'modFxSound', 'modFxSoundDesc', testBtn)}
       </div>
     `;
@@ -1044,6 +1060,9 @@ function resetRoundStats() {
   state.startTime = null;
   state.typedCount = 0;
   state.errorCount = 0;
+  if (typeof TypingEventBus !== 'undefined') {
+    TypingEventBus.emit('reset', {});
+  }
 }
 
 function generateLessonDrill() {
@@ -2561,6 +2580,43 @@ function exportReportCardPNG() {
   showBanner(t('repExportDone'));
 }
 
+function renderLocalLeaderboard(layout) {
+  const bodyEl = document.getElementById('local-lb-body');
+  const titleEl = document.getElementById('local-lb-title');
+  if (!bodyEl || typeof computeLocalLeaderboardRows !== 'function') return;
+  const { mode, rows } = computeLocalLeaderboardRows(layout);
+  if (titleEl) {
+    titleEl.textContent = mode === 'multi' ? t('localLbTitle') : t('localLbTitlePersonal');
+  }
+  if (!rows || rows.length === 0) {
+    bodyEl.innerHTML = `<div class="text-xs opacity-65 py-3 text-center">${escapeHtml(t('localLbEmpty'))}</div>`;
+    return;
+  }
+  const medals = ['🥇', '🥈', '🥉'];
+  bodyEl.innerHTML = rows.map((r, idx) => {
+    const rankStr = idx < 3 ? medals[idx] : `#${idx + 1}`;
+    const meCls = (mode === 'multi' && r.isMe)
+      ? 'border-sky-500/50 bg-sky-500/10'
+      : 'border-slate-400/20';
+    const subInfo = mode === 'multi'
+      ? `${r.totalKeys.toLocaleString()} ${t('repColKeys')}`
+      : (r.time || '');
+    return `
+      <div class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl border ${meCls} text-xs sm:text-sm">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-7 text-center font-black shrink-0">${rankStr}</span>
+          <span class="font-bold truncate">${escapeHtml(r.name)}</span>
+          ${subInfo ? `<span class="text-[11px] opacity-60 hidden sm:inline">${escapeHtml(subInfo)}</span>` : ''}
+        </div>
+        <div class="flex items-center gap-3 shrink-0 tabular-nums">
+          <span class="font-black text-sky-600 dark:text-sky-400">${r.speed} <span class="text-[11px] font-semibold opacity-75">${t('speedUnit')}</span></span>
+          <span class="font-bold ${r.acc === 100 ? 'text-emerald-600 dark:text-emerald-400' : 'opacity-80'}">${r.acc === 100 ? '🎯 100%' : `${r.acc}%`}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
 function renderReports() {
   const activeKbLayout = getActiveLayout();
   const kbStats = getLayoutStats(activeKbLayout);
@@ -2569,6 +2625,7 @@ function renderReports() {
   if (kbBadgeEl) kbBadgeEl.textContent = `${kbMetaRep.flag} ${kbMetaRep.nativeLabel}`;
   document.getElementById('rep-total-keys').textContent = (kbStats.totalKeystrokes || 0).toLocaleString();
   renderMasteryHeatmap();
+  renderLocalLeaderboard(activeKbLayout);
 
   // 遊戲化等級與徽章卡片（僅在開啟遊戲化激勵時顯示）
   const gCard = document.getElementById('reports-gamification-card');
@@ -3061,7 +3118,7 @@ function handleKeyDown(e) {
   if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') return;
 
   // 若匯入、帳號、作業或分享彈窗開啟，或在輸入文字框內，放行正常打字
-  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-briefing-modal', 'hw-complete-modal', 'share-card-modal', 'about-modal'];
+  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-briefing-modal', 'hw-complete-modal', 'share-card-modal', 'about-modal', 'class-lb-modal'];
   for (const mid of modalIds) {
     const mEl = document.getElementById(mid);
     if (mEl && !mEl.classList.contains('hidden')) return;
@@ -4718,7 +4775,9 @@ function init() {
       state.options.gamifyPlugins = normalizeGamifyPlugins({
         visualFx: req.has('balloons') ? 'balloons' : req.has('fireworks') ? 'fireworks' : 'off',
         voiceFx: req.has('taunts') ? 'taunts' : req.has('cheers') ? 'cheers' : 'off',
+        petFx: req.has('dino') ? 'dino' : req.has('dog') ? 'dog' : req.has('cat') ? 'cat' : 'off',
         rolling10s: req.has('rolling10s'),
+        ghostRacer: req.has('ghostRacer'),
         fxSound: !req.has('muteFx')
       });
     }
@@ -6328,17 +6387,24 @@ function initTeacherAndShareStudio() {
     const tblWrap = document.getElementById('hw-grade-table-wrap');
     const tbody = document.getElementById('hw-grade-tbody');
     const csvBtn = document.getElementById('btn-hw-export-csv');
+    const lbPngBtn = document.getElementById('btn-hw-export-lb-png');
+    const lbLinkBtn = document.getElementById('btn-hw-copy-lb-link');
 
     if (res.rows.length === 0) {
       sumEl?.classList.add('hidden');
       tblWrap?.classList.add('hidden');
       csvBtn?.classList.add('hidden');
+      lbPngBtn?.classList.add('hidden');
+      lbLinkBtn?.classList.add('hidden');
       if (weakEl) {
         weakEl.classList.remove('hidden');
         weakEl.textContent = '⚠️ No valid TS1|... submission codes found. Please paste the full codes from students.';
       }
       return;
     }
+
+    lbPngBtn?.classList.remove('hidden');
+    lbLinkBtn?.classList.remove('hidden');
 
     if (sumEl) {
       sumEl.classList.remove('hidden');
@@ -6379,6 +6445,31 @@ function initTeacherAndShareStudio() {
   document.getElementById('btn-hw-export-csv')?.addEventListener('click', () => {
     if (_lastGradedResult && _lastGradedResult.rows.length) {
       exportGradedRowsToCSV(_lastGradedResult.rows, 'TypingStudio_ClassGrades');
+    }
+  });
+
+  document.getElementById('btn-hw-export-lb-png')?.addEventListener('click', () => {
+    if (_lastGradedResult && _lastGradedResult.rows.length && typeof exportClassLeaderboardPNG === 'function') {
+      const titleInput = document.getElementById('hw-title-input')?.value?.trim() || '班級打字英雄榜';
+      exportClassLeaderboardPNG(_lastGradedResult.rows, titleInput);
+    }
+  });
+
+  document.getElementById('btn-hw-copy-lb-link')?.addEventListener('click', async (e) => {
+    if (!_lastGradedResult || !_lastGradedResult.rows.length || typeof encodeClassLeaderboardHash !== 'function') return;
+    const titleInput = document.getElementById('hw-title-input')?.value?.trim() || '班級打字英雄榜';
+    const hash = encodeClassLeaderboardHash(_lastGradedResult.rows, titleInput);
+    const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const base = isLocal ? 'https://peterkuo.github.io/typing-studio/' : `${location.origin}${location.pathname}`;
+    const fullUrl = `${base}${hash}`;
+    try { await navigator.clipboard.writeText(fullUrl); } catch (_) {}
+    const orig = e.currentTarget.textContent;
+    e.currentTarget.textContent = '✅ 已複製連結';
+    setTimeout(() => { e.currentTarget.textContent = orig; }, 1800);
+    const weakEl = document.getElementById('hw-grade-weak-bar');
+    if (weakEl) {
+      weakEl.classList.remove('hidden');
+      weakEl.textContent = t('hwCopyLbLinkDone');
     }
   });
 
@@ -6566,6 +6657,73 @@ function initTeacherAndShareStudio() {
   document.querySelectorAll('.about-tab-btn').forEach(btn => {
     btn.addEventListener('click', () => openAboutModal(btn.dataset.aboutTab));
   });
+
+  // 🏆 班級英雄榜分享連結 (#lb=...) 頒獎彈窗控制
+  let _activeSharedLbKb = null;
+  const openClassLeaderboardFromHash = () => {
+    if (typeof decodeClassLeaderboardHash !== 'function') return;
+    const lb = decodeClassLeaderboardHash(location.hash || '');
+    if (!lb || !lb.rows.length) return;
+    _activeSharedLbKb = lb.kb;
+    const modal = document.getElementById('class-lb-modal');
+    const titleEl = document.getElementById('class-lb-modal-title');
+    const metaEl = document.getElementById('class-lb-modal-meta');
+    const podEl = document.getElementById('class-lb-podium');
+    const restEl = document.getElementById('class-lb-rest');
+    if (!modal || !podEl || !restEl) return;
+
+    if (titleEl) titleEl.textContent = `🏆 ${lb.title}`;
+    const kbMeta = (typeof KEYBOARD_LAYOUTS !== 'undefined' && KEYBOARD_LAYOUTS.find(k => k.id === lb.kb)) || { flag: '', nativeLabel: lb.kb };
+    if (metaEl) metaEl.textContent = `${kbMeta.flag} ${kbMeta.nativeLabel}${lb.date ? ` · ${lb.date}` : ''}`;
+
+    const podOrder = [
+      { idx: 1, medal: '🥈 #2', cls: 'py-3 border-slate-400/40 bg-slate-400/10' },
+      { idx: 0, medal: '🥇 #1', cls: 'py-5 border-amber-400/70 bg-amber-500/15' },
+      { idx: 2, medal: '🥉 #3', cls: 'py-2.5 border-orange-400/40 bg-orange-500/10' }
+    ];
+    podEl.innerHTML = podOrder.map(p => {
+      const r = lb.rows[p.idx];
+      if (!r) return '<div></div>';
+      return `
+        <div class="rounded-xl border ${p.cls} px-2 text-center flex flex-col items-center gap-0.5">
+          <div class="text-sm font-black">${p.medal}</div>
+          <div class="text-xs sm:text-sm font-bold truncate w-full">${escapeHtml(r.student)}</div>
+          <div class="text-base sm:text-lg font-black text-sky-600 dark:text-sky-400 tabular-nums">${r.speed}</div>
+          <div class="text-[11px] font-bold ${r.acc === 100 ? 'text-emerald-600 dark:text-emerald-400' : 'opacity-75'}">${r.acc === 100 ? '🎯 100%' : `${r.acc}%`}</div>
+        </div>
+      `;
+    }).join('');
+
+    const restRows = lb.rows.slice(3, 15);
+    restEl.innerHTML = restRows.map((r, i) => `
+      <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border border-slate-400/20 text-xs sm:text-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 font-black opacity-65">#${i + 4}</span>
+          <span class="font-bold truncate">${escapeHtml(r.student)}</span>
+        </div>
+        <div class="font-bold tabular-nums shrink-0">
+          <span class="text-sky-600 dark:text-sky-400">${r.speed} ${t('speedUnit')}</span>
+          <span class="mx-1 opacity-40">·</span>
+          <span>${r.acc}%</span>
+        </div>
+      </div>
+    `).join('');
+
+    modal.classList.remove('hidden');
+  };
+
+  document.getElementById('btn-close-class-lb')?.addEventListener('click', () => {
+    document.getElementById('class-lb-modal')?.classList.add('hidden');
+  });
+  document.getElementById('btn-class-lb-challenge')?.addEventListener('click', () => {
+    document.getElementById('class-lb-modal')?.classList.add('hidden');
+    if (_activeSharedLbKb && typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[_activeSharedLbKb]) {
+      switchKeyboardLayout(_activeSharedLbKb);
+    }
+    switchTab('words');
+  });
+  openClassLeaderboardFromHash();
+  window.addEventListener('hashchange', openClassLeaderboardFromHash);
 }
 
 window.addEventListener('DOMContentLoaded', init);

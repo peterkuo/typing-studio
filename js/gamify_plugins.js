@@ -12,7 +12,9 @@
 const DEFAULT_GAMIFY_PLUGINS = {
   visualFx: 'fireworks', // 'off' | 'fireworks' | 'balloons'
   voiceFx: 'cheers',     // 'off' | 'cheers' | 'taunts'
+  petFx: 'off',          // 'off' | 'cat' | 'dog' | 'dino'
   rolling10s: true,
+  ghostRacer: false,
   fxSound: true
 };
 
@@ -34,7 +36,11 @@ function normalizeGamifyPlugins(raw) {
   } else if (raw.cheers === false) {
     base.voiceFx = 'off';
   }
+  if (typeof raw.petFx === 'string' && ['off', 'cat', 'dog', 'dino'].includes(raw.petFx)) {
+    base.petFx = raw.petFx;
+  }
   if (typeof raw.rolling10s === 'boolean') base.rolling10s = raw.rolling10s;
+  if (typeof raw.ghostRacer === 'boolean') base.ghostRacer = raw.ghostRacer;
   if (typeof raw.fxSound === 'boolean') base.fxSound = raw.fxSound;
   return base;
 }
@@ -70,6 +76,15 @@ const GamifyRuntime = {
     popping: false,
     respawnAt: 0,
     side: 'right'
+  },
+  // 幽靈對手賽跑狀態
+  ghost: {
+    passed: false,
+    wasBehind: false,
+    progressKeys: 0,
+    lastTickAt: 0,
+    displayKpm: 35,
+    rafId: null
   }
 };
 
@@ -604,6 +619,11 @@ const SMART_VOICE_BANKS = {
       'zh-TW': ['👋 休息一下嗎？準備好就繼續出發囉！', '💡 瞄一眼浮動手形箭頭，找到下一顆鍵！'],
       'zh-CN': ['👋 休息一下吗？准备好就继续出发咯！', '💡 瞄一眼浮动手形箭头，找到下一颗键！'],
       'en':    ['👋 Quick breather? Ready whenever you are!', '💡 Follow the glowing finger arrow for the next key!']
+    },
+    overtake: {
+      'zh-TW': ['🏎️ 超車成功！把幽靈對手甩在後面啦！', '⚡ 漂亮超車！你比紀錄保持人還快！'],
+      'zh-CN': ['🏎️ 超车成功！把幽灵对手甩在后面啦！', '⚡ 漂亮超车！你比纪录保持人还快！'],
+      'en':    ['🏎️ Overtake! You just passed the Ghost Racer!', '⚡ Faster than the ghost car! Keep flying!']
     }
   },
   taunts: {
@@ -646,6 +666,11 @@ const SMART_VOICE_BANKS = {
       'zh-TW': ['🐢 鍵盤：救命你按太慢了，快打下一個字！', '💤 哈囉～手指睡著了嗎？鍵盤開始打呼囉！', '⏰ 時間在走喔～蝸牛已經繞你兩圈了 🐌'],
       'zh-CN': ['🐢 键盘：救命你按太慢了，快打下一个字！', '💤 哈啰～手指睡着了吗？键盘开始打呼咯！'],
       'en':    ['🐢 Keyboard: Hello? Anybody home?', '💤 Fingers asleep? Even the snail passed you! 🐌']
+    },
+    overtake: {
+      'zh-TW': ['😎 哈哈！把幽靈對手甩在後面吃灰塵啦！', '👻 幽靈對手：等等我啊你跑太快了！'],
+      'zh-CN': ['😎 哈哈！把幽灵对手甩在后面吃灰尘啦！', '👻 幽灵对手：等等我啊你跑太快了！'],
+      'en':    ['😎 Boom! Left the ghost eating your dust!', '👻 Ghost: Hey wait up, too fast!']
     }
   }
 };
@@ -701,6 +726,9 @@ function ensureGamifyTimers() {
       if (isGamifyPluginEnabled('rolling10s')) {
         updateRolling10sHUD();
       }
+      if (isGamifyPluginEnabled('ghostRacer')) {
+        updateGhostRacerTrack();
+      }
       tickPressureBalloon(now);
 
       // 停頓超過 4.5 秒：依目前選擇的語氣模組給予加油或俏皮催促
@@ -742,6 +770,7 @@ TypingEventBus.on('correct', ({ combo, now }) => {
 
   const stats10s = computeRolling10sStats(ts);
   if (isGamifyPluginEnabled('rolling10s')) updateRolling10sHUD();
+  if (isGamifyPluginEnabled('ghostRacer')) updateGhostRacerTrack();
 
   // 🎆 30 連擊大里程碑（每 30 鍵一次，不再過度頻繁）
   if (getActiveVisualFx() === 'fireworks' && combo > 0 && combo % 30 === 0) {
@@ -781,6 +810,7 @@ TypingEventBus.on('mistake', ({ prevCombo, now }) => {
 
   const stats10s = computeRolling10sStats(ts);
   if (isGamifyPluginEnabled('rolling10s')) updateRolling10sHUD();
+  if (isGamifyPluginEnabled('ghostRacer')) updateGhostRacerTrack();
 
   // 🎈 壓力氣球：累積錯誤膨脹，第 5 次爆炸＋全畫面震動
   if (getActiveVisualFx() === 'balloons') {
@@ -810,6 +840,372 @@ TypingEventBus.on('roundComplete', ({ accuracy }) => {
 TypingEventBus.on('reset', () => {
   GamifyRuntime.lastKeyAt = 0;
   GamifyRuntime.mistakeStreak = 0;
+  GamifyRuntime.ghost.passed = false;
+  GamifyRuntime.ghost.wasBehind = false;
+  GamifyRuntime.ghost.progressKeys = 0;
+  GamifyRuntime.ghost.lastTickAt = 0;
+  GamifyRuntime.ghost.displayKpm = getGhostBaseKpm();
+  if (GamifyRuntime.ghost.rafId) {
+    cancelAnimationFrame(GamifyRuntime.ghost.rafId);
+    GamifyRuntime.ghost.rafId = null;
+  }
   if (isGamifyPluginEnabled('rolling10s')) updateRolling10sHUD();
+  updateGhostRacerTrack();
   syncGamifyVisualRuntime();
 });
+
+// ==================== 模組 5：👻 幽靈對手賽跑 (60fps 動態配速陪跑 Ghost Racer) ====================
+function getGhostBaseKpm() {
+  try {
+    const layout = (typeof getActiveLayout === 'function') ? getActiveLayout() : 'zhuyin';
+    const kbSt = (typeof getLayoutStats === 'function') ? getLayoutStats(layout) : null;
+    const hist = (kbSt && Array.isArray(kbSt.history)) ? kbSt.history : [];
+    const recent = hist.slice(-5).map(h => Number(h.speed) || 0).filter(v => v >= 15);
+    if (recent.length > 0) {
+      const avg = recent.reduce((a, b) => a + b, 0) / recent.length;
+      return Math.max(20, Math.round(avg * 1.06));
+    }
+  } catch { /* ignore */ }
+  return 35;
+}
+
+function ensureGhostRafLoop() {
+  if (GamifyRuntime.ghost.rafId) return;
+  const step = () => {
+    if (
+      !isGamifyPluginEnabled('ghostRacer')
+      || typeof state === 'undefined'
+      || !state.startTime
+      || (state.tab !== 'lessons' && state.tab !== 'words')
+      || state.articleData
+    ) {
+      GamifyRuntime.ghost.rafId = null;
+      return;
+    }
+    updateGhostRacerTrack();
+    GamifyRuntime.ghost.rafId = requestAnimationFrame(step);
+  };
+  GamifyRuntime.ghost.rafId = requestAnimationFrame(step);
+}
+
+function updateGhostRacerTrack() {
+  const wrap = document.getElementById('ghost-racer-wrap');
+  if (!wrap) return;
+  const show = isGamifyPluginEnabled('ghostRacer')
+    && typeof state !== 'undefined'
+    && (state.tab === 'lessons' || state.tab === 'words')
+    && !state.articleData
+    && Array.isArray(state.flatTargets)
+    && state.flatTargets.length > 0;
+
+  wrap.classList.toggle('hidden', !show);
+  if (!show) {
+    if (GamifyRuntime.ghost.rafId) {
+      cancelAnimationFrame(GamifyRuntime.ghost.rafId);
+      GamifyRuntime.ghost.rafId = null;
+    }
+    return;
+  }
+
+  const total = state.flatTargets.length;
+  const playerPct = Math.max(0, Math.min(100, (state.cursor / total) * 100));
+  const now = Date.now();
+  const baseKpm = getGhostBaseKpm();
+  let targetKpm = baseKpm;
+
+  if (state.startTime && state.cursor > 0) {
+    ensureGhostRafLoop();
+    const elapsedSec = Math.max(0.1, (now - state.startTime) / 1000);
+    // 超過 2 秒且已打滿 3 鍵後，平滑融合目前即時手速（+5% 挑戰配速），永遠與打字者勢均力敵
+    if (elapsedSec >= 2.0 && state.cursor >= 3) {
+      const liveKpm = (state.cursor / elapsedSec) * 60;
+      targetKpm = Math.max(20, Math.round(baseKpm * 0.55 + (liveKpm * 1.05) * 0.45));
+    }
+    const lastT = GamifyRuntime.ghost.lastTickAt || state.startTime;
+    const dtMin = Math.max(0, Math.min(0.5, (now - lastT) / 1000)) / 60;
+    GamifyRuntime.ghost.progressKeys = Math.min(total, GamifyRuntime.ghost.progressKeys + targetKpm * dtMin);
+    GamifyRuntime.ghost.lastTickAt = now;
+  } else {
+    GamifyRuntime.ghost.progressKeys = 0;
+    GamifyRuntime.ghost.lastTickAt = 0;
+  }
+  GamifyRuntime.ghost.displayKpm = targetKpm;
+
+  const ghostKeys = GamifyRuntime.ghost.progressKeys;
+  const ghostPct = Math.max(0, Math.min(100, (ghostKeys / total) * 100));
+
+  const pEl = document.getElementById('ghost-player-marker');
+  const gEl = document.getElementById('ghost-rival-marker');
+  const pBar = document.getElementById('ghost-player-bar');
+  const gBar = document.getElementById('ghost-rival-bar');
+  const lbl = document.getElementById('ghost-pace-label');
+  const titleEl = document.getElementById('ghost-track-title');
+  const grp = getGamifyUiGroup();
+  if (titleEl) titleEl.textContent = grp === 'en' ? '🏁 Ghost Race' : '🏁 競速賽道';
+  if (pEl) pEl.style.left = `${playerPct.toFixed(2)}%`;
+  if (gEl) gEl.style.left = `${ghostPct.toFixed(2)}%`;
+  if (pBar) pBar.style.width = `${playerPct.toFixed(2)}%`;
+  if (gBar) gBar.style.width = `${ghostPct.toFixed(2)}%`;
+
+  if (lbl) {
+    const diffKeys = Math.round(state.cursor - ghostKeys);
+    if (!state.startTime || state.cursor === 0) {
+      lbl.textContent = grp === 'en'
+        ? `⏱️ Type 1st key to race! (👻 ${targetKpm} KPM)`
+        : `⏱️ 敲下第 1 鍵一起起跑！(👻 ${targetKpm} 鍵/分)`;
+      lbl.style.color = '';
+    } else if (ghostPct >= 100 && playerPct < 100) {
+      lbl.textContent = grp === 'en' ? '👻 Ghost finished first! Push!' : '👻 幽靈先到終點！下一行討回來！';
+      lbl.style.color = '#e11d48';
+    } else if (diffKeys >= 0) {
+      lbl.textContent = grp === 'en'
+        ? `🔥 Ahead +${diffKeys} keys (👻 ${targetKpm})`
+        : `🔥 領先對手 +${diffKeys} 鍵 (👻 ${targetKpm} 鍵/分)`;
+      lbl.style.color = '#059669';
+    } else {
+      lbl.textContent = grp === 'en'
+        ? `⚡ Behind ${diffKeys} keys! Chase! (👻 ${targetKpm})`
+        : `⚡ 落後 ${diffKeys} 鍵！快追！(👻 ${targetKpm} 鍵/分)`;
+      lbl.style.color = '#ea580c';
+    }
+  }
+
+  // 偵測超車瞬間（先落後或並排，接著在 20% 進度後領先幽靈 ≥ 4%）
+  if (ghostPct > 5 && playerPct < ghostPct) {
+    GamifyRuntime.ghost.wasBehind = true;
+  }
+  if (!GamifyRuntime.ghost.passed && GamifyRuntime.ghost.wasBehind && playerPct >= 20 && playerPct > ghostPct + 4) {
+    GamifyRuntime.ghost.passed = true;
+    playGamifySynth('cheer');
+    maybeEmitVoiceComment('overtake', {}, 1500, null);
+  }
+}
+
+// ==================== 模組 6：🏆 本機 Top 10 龍虎榜 + 班級英雄榜海報 / #lb= 連結 ====================
+function computeLocalLeaderboardRows(layout) {
+  const rows = [];
+  if (typeof profilesStore === 'undefined' || !profilesStore || !profilesStore.profiles) {
+    return { mode: 'personal', rows };
+  }
+  const activeId = profilesStore.activeId;
+  const allProfs = Object.entries(profilesStore.profiles);
+  const multiRows = [];
+
+  for (const [pid, prof] of allProfs) {
+    const d = prof && prof.data;
+    if (!d) continue;
+    const st = (d.statsByLayout && d.statsByLayout[layout]) || null;
+    const hist = (st && Array.isArray(st.history)) ? st.history : [];
+    if (hist.length === 0) continue;
+    let bestSpeed = 0;
+    let bestAccAtSpeed = 0;
+    let avgAccSum = 0;
+    for (const h of hist) {
+      const sp = Number(h.speed) || 0;
+      const ac = Number(h.accuracy) || 0;
+      avgAccSum += ac;
+      if (sp > bestSpeed || (sp === bestSpeed && ac > bestAccAtSpeed)) {
+        bestSpeed = sp;
+        bestAccAtSpeed = ac;
+      }
+    }
+    multiRows.push({
+      id: pid,
+      name: prof.name || 'Guest',
+      isMe: pid === activeId,
+      speed: Math.round(bestSpeed),
+      acc: Math.round(bestAccAtSpeed || (avgAccSum / hist.length)),
+      bestCombo: Number(d.gamificationData && d.gamificationData.bestCombo) || 0,
+      totalKeys: Number(st.totalKeystrokes) || 0
+    });
+  }
+
+  // 若本機有 2 位以上學生／帳號在此鍵盤有紀錄 → 顯示「本機電腦教室 Top 10 龍虎榜」
+  if (multiRows.length >= 2) {
+    multiRows.sort((a, b) => (b.speed - a.speed) || (b.acc - a.acc) || (b.totalKeys - a.totalKeys));
+    return { mode: 'multi', rows: multiRows.slice(0, 10) };
+  }
+
+  // 單機單人時 → 顯示「個人最佳 Top 10 榮譽紀錄」
+  const curProf = profilesStore.profiles[activeId];
+  const curHist = (curProf && curProf.data && curProf.data.statsByLayout && curProf.data.statsByLayout[layout] && curProf.data.statsByLayout[layout].history) || [];
+  const personal = curHist.map(h => ({
+    name: h.mode || curProf.name || 'Me',
+    isMe: true,
+    speed: Math.round(Number(h.speed) || 0),
+    acc: Math.round(Number(h.accuracy) || 0),
+    bestCombo: Number(h.keys) || 0,
+    time: h.time || ''
+  }));
+  personal.sort((a, b) => (b.speed - a.speed) || (b.acc - a.acc));
+  return { mode: 'personal', rows: personal.slice(0, 10) };
+}
+
+function encodeClassLeaderboardHash(gradedRows, titleText) {
+  const valid = (gradedRows || [])
+    .filter(r => r && r.valid !== false)
+    .sort((a, b) => (b.speed - a.speed) || (b.acc - a.acc))
+    .slice(0, 15);
+  const payload = {
+    v: 1,
+    t: String(titleText || 'Class Typing Leaderboard').slice(0, 48),
+    kb: (typeof getActiveLayout === 'function') ? getActiveLayout() : 'zhuyin',
+    d: new Date().toISOString().slice(0, 10),
+    r: valid.map(r => [
+      String(r.student || 'Student').slice(0, 20),
+      Math.round(Number(r.speed) || 0),
+      Math.round(Number(r.acc) || 0),
+      String(r.grade || '')
+    ])
+  };
+  const json = JSON.stringify(payload);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `#lb=${b64}`;
+}
+
+function decodeClassLeaderboardHash(hashStr) {
+  try {
+    const raw = String(hashStr || '').trim();
+    const idx = raw.indexOf('#lb=');
+    if (idx < 0) return null;
+    let b64 = raw.slice(idx + 4).replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const obj = JSON.parse(new TextDecoder().decode(bytes));
+    if (!obj || !Array.isArray(obj.r)) return null;
+    return {
+      title: String(obj.t || 'Class Typing Leaderboard'),
+      kb: String(obj.kb || 'zhuyin'),
+      date: String(obj.d || ''),
+      rows: obj.r.map(a => ({
+        student: String(a[0] || 'Student'),
+        speed: Number(a[1]) || 0,
+        acc: Number(a[2]) || 0,
+        grade: String(a[3] || '')
+      }))
+    };
+  } catch {
+    return null;
+  }
+}
+
+function exportClassLeaderboardPNG(gradedRows, titleText) {
+  const valid = (gradedRows || [])
+    .filter(r => r && r.valid !== false)
+    .sort((a, b) => (b.speed - a.speed) || (b.acc - a.acc))
+    .slice(0, 10);
+  if (valid.length === 0) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 820;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  // 深邃星夜頒獎背景
+  const bg = ctx.createLinearGradient(0, 0, 1200, 820);
+  bg.addColorStop(0, '#0f172a');
+  bg.addColorStop(0.5, '#1e1b4b');
+  bg.addColorStop(1, '#0f172a');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 1200, 820);
+
+  // 柔和金色光暈裝飾
+  ctx.fillStyle = 'rgba(250, 204, 21, 0.08)';
+  ctx.beginPath();
+  ctx.arc(600, 190, 320, 0, Math.PI * 2);
+  ctx.fill();
+
+  const fontFam = '"Microsoft JhengHei", "PingFang TC", system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#facc15';
+  ctx.font = `900 40px ${fontFam}`;
+  ctx.fillText(`🏆 ${titleText || '班級打字英雄榜'}`, 600, 74);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = `600 18px ${fontFam}`;
+  ctx.fillText(`${new Date().toISOString().slice(0, 10)}  ·  Typing Studio`, 600, 108);
+
+  // 冠亞季軍頒獎台 (Top 3)
+  const podiumCfg = [
+    { idx: 1, x: 300, y: 245, h: 120, color: '#cbd5e1', medal: '🥈 #2' },
+    { idx: 0, x: 600, y: 205, h: 160, color: '#facc15', medal: '🥇 #1' },
+    { idx: 2, x: 900, y: 270, h: 95,  color: '#fb923c', medal: '🥉 #3' }
+  ];
+  podiumCfg.forEach(p => {
+    const row = valid[p.idx];
+    if (!row) return;
+    // 頒獎柱
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = p.color;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(p.x - 118, p.y, 236, p.h, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = p.color;
+    ctx.font = `900 24px ${fontFam}`;
+    ctx.fillText(p.medal, p.x, p.y - 46);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `800 24px ${fontFam}`;
+    ctx.fillText(String(row.student).slice(0, 14), p.x, p.y - 14);
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = `900 30px ${fontFam}`;
+    ctx.fillText(`${row.speed} 鍵/分`, p.x, p.y + 48);
+
+    ctx.fillStyle = row.acc === 100 ? '#4ade80' : '#e2e8f0';
+    ctx.font = `700 18px ${fontFam}`;
+    ctx.fillText(row.acc === 100 ? `🎯 100% 神射手` : `準確率 ${row.acc}%`, p.x, p.y + 82);
+  });
+
+  // 第 4～10 名榮譽榜
+  const rest = valid.slice(3, 10);
+  if (rest.length > 0) {
+    ctx.textAlign = 'left';
+    rest.forEach((row, i) => {
+      const col = i < 4 ? 0 : 1;
+      const rowInCol = i < 4 ? i : i - 4;
+      const bx = col === 0 ? 110 : 625;
+      const by = 415 + rowInCol * 78;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, 465, 62, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = `900 22px ${fontFam}`;
+      ctx.fillText(`#${i + 4}`, bx + 20, by + 39);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = `700 21px ${fontFam}`;
+      ctx.fillText(String(row.student).slice(0, 14), bx + 74, by + 39);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = `800 20px ${fontFam}`;
+      ctx.fillText(`${row.speed} 鍵/分  ·  ${row.acc}%`, bx + 445, by + 39);
+      ctx.textAlign = 'left';
+    });
+  }
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
+  ctx.font = `600 15px ${fontFam}`;
+  ctx.fillText('Typing Studio — 100% Free & Offline Touch Typing  ·  https://peterkuo.github.io/typing-studio/', 600, 788);
+
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = `TypingStudio_ClassLeaderboard_${new Date().toISOString().slice(0, 10)}.png`;
+  a.click();
+}

@@ -337,6 +337,48 @@
         <div id="finger-instruction" class="text-sm sm:text-base font-bold px-4 py-1 rounded-full shrink-0 transition-colors"></div>
       </div>
 
+      <!-- 👻 幽靈對手獨立競速賽道條（位於題目區與鍵盤區之間，100% 不遮擋題目與按鍵） -->
+      <div id="ghost-racer-wrap" class="hidden surface-card shrink-0 rounded-xl px-4 py-2.5 flex items-center gap-3 text-xs font-bold border border-purple-500/30 pointer-events-none">
+        <span id="ghost-track-title" class="shrink-0 font-black text-purple-600 dark:text-purple-400">🏁 競速賽道</span>
+        <div class="relative flex-1 rounded-full bg-slate-400/20 overflow-visible mx-3" style="height:14px;">
+          <div id="ghost-rival-bar" class="absolute inset-y-0 left-0 rounded-full" style="width:0%;background:rgba(168,85,247,0.42);"></div>
+          <div id="ghost-player-bar" class="relative h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-500" style="width:0%;"></div>
+          <!-- 可愛紫幽靈對手（SVG 精準置中對齊賽道中線） -->
+          <span id="ghost-rival-marker" class="ghost-bob absolute flex items-center justify-center" style="left:0%;top:50%;transform:translate(-50%,-54%);filter:drop-shadow(0 2px 6px rgba(168,85,247,0.5));">
+            <svg width="32" height="32" viewBox="0 0 36 36">
+              <path d="M6 28 V16 C6 9 11 4 18 4 C25 4 30 9 30 16 V28 L26 24 L22 28 L18 24 L14 28 L10 24 Z" fill="#c084fc" stroke="#6b21a8" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="15" cy="15" r="2.4" fill="#1e1b4b"/><circle cx="23" cy="15" r="2.4" fill="#1e1b4b"/>
+              <circle cx="15.8" cy="14.2" r="0.8" fill="#ffffff"/><circle cx="23.8" cy="14.2" r="0.8" fill="#ffffff"/>
+              <path d="M16 20 Q19 22.5 22 20" stroke="#6b21a8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <!-- 流線 F1 賽車（左高尾翼＋排氣焰 → 右長尖車頭朝右衝刺） -->
+          <span id="ghost-player-marker" class="rocket-thrust absolute flex items-center justify-center" style="left:0%;top:50%;transform:translate(-50%,-52%);filter:drop-shadow(0 3px 6px rgba(14,165,233,0.45));">
+            <svg width="54" height="28" viewBox="0 0 58 30">
+              <!-- 左側排氣火焰 -->
+              <polygon points="0,18 9,14 7,18 9,21" fill="#facc15"/>
+              <!-- 左側高尾翼 (Rear Spoiler) -->
+              <path d="M8 8 L15 8 L16 15 L11 15 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6" stroke-linejoin="round"/>
+              <!-- 車身主體：後高前低、右方長尖流線車頭 -->
+              <path d="M10 15 L22 13 L29 10 L39 14 L54 17 L55 21 L10 21 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- 駕駛頭盔與前傾擋風罩 -->
+              <circle cx="25" cy="11" r="4" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+              <path d="M26 9.5 L29.5 11.5 L26 12.5 Z" fill="#f8fafc"/>
+              <!-- 黃色賽車流線條紋＋右前導流翼 -->
+              <path d="M13 18 L51 19" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="49" y="19" width="7" height="3" rx="1.5" fill="#facc15" stroke="#991b1b" stroke-width="1"/>
+              <!-- 後輪 (大) 與前輪 -->
+              <circle cx="17" cy="21" r="5.5" fill="#1e293b" stroke="#f8fafc" stroke-width="2"/>
+              <circle cx="17" cy="21" r="2.2" fill="#94a3b8"/>
+              <circle cx="43" cy="21" r="5" fill="#1e293b" stroke="#f8fafc" stroke-width="2"/>
+              <circle cx="43" cy="21" r="2" fill="#94a3b8"/>
+            </svg>
+          </span>
+          <span class="absolute" style="right:-10px;top:50%;transform:translateY(-54%);font-size:22px;line-height:1;">🏁</span>
+        </div>
+        <span id="ghost-pace-label" class="shrink-0 tabular-nums font-extrabold px-2.5 py-0.5 rounded-full bg-slate-500/10">⏱️ 敲下第 1 鍵起跑</span>
+      </div>
+
       <!-- 最大化可見區域：互動式鍵盤 + 基準鍵對齊浮動半透明雙手 + 動態連線 -->
       <div class="surface-card flex-1 min-h-0 rounded-2xl px-4 py-3 flex flex-col items-center justify-center relative overflow-hidden">
         <div id="keyboard-hands-wrapper" dir="ltr" class="relative flex flex-col items-center justify-center pb-7">
@@ -462,6 +504,16 @@
           </button>
         </div>
         <div id="weak-keys-chart" class="flex flex-col gap-2.5"></div>
+      </div>
+
+      <div id="local-leaderboard-card" class="surface-card rounded-2xl p-5 shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 id="local-lb-title" data-i18n="localLbTitle" class="text-lg font-bold">🏆 本機電腦 Top 10 龍虎榜</h2>
+            <p id="local-lb-desc" data-i18n="localLbDesc" class="text-xs opacity-65">零網路即時統計本機各帳號（或個人）在此鍵盤的最佳打字速度與準確率。</p>
+          </div>
+        </div>
+        <div id="local-lb-body" class="flex flex-col gap-1.5"></div>
       </div>
 
       <div class="surface-card rounded-2xl p-5 shrink-0">
@@ -999,9 +1051,11 @@
         </div>
         <textarea id="hw-grade-input" dir="ltr" rows="4" placeholder="TS1|502-08-王小明|HW3F8A|98.5|142|108|PASS|KeyP|9C4E" class="w-full rounded-xl p-3 border border-slate-400/30 bg-transparent font-mono text-xs focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button id="btn-hw-parse-grades" type="button" data-i18n="hwParseBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-sm transition">⚡ 一鍵批次批改</button>
             <button id="btn-hw-export-csv" type="button" data-i18n="hwExportCsvBtn" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm transition">📊 匯出 Excel (.csv)</button>
+            <button id="btn-hw-export-lb-png" type="button" data-i18n="hwExportLbPngBtn" class="hidden px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-sm transition">🏆 班級英雄榜海報 (.png)</button>
+            <button id="btn-hw-copy-lb-link" type="button" data-i18n="hwCopyLbLinkBtn" class="hidden px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold shadow-sm transition">🔗 複製英雄榜連結</button>
           </div>
           <label class="flex items-center gap-1.5 cursor-pointer">
             <input id="hw-grade-dedupe" type="checkbox" checked class="w-4 h-4 accent-sky-600 cursor-pointer">
@@ -1293,6 +1347,24 @@
     </div>
   </div>
 
+  <!-- 班級英雄榜分享連結 (#lb=...) 頒獎彈窗 -->
+  <div id="class-lb-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-amber-500/40 flex flex-col gap-4" style="max-height: 86vh; overflow-y: auto;">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="class-lb-modal-title" class="text-xl font-black text-amber-600 dark:text-amber-400">🏆 班級打字英雄榜</h3>
+          <p id="class-lb-modal-meta" class="text-xs opacity-70 mt-0.5"></p>
+        </div>
+        <button id="btn-close-class-lb" type="button" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+      </div>
+      <div id="class-lb-podium" class="grid grid-cols-3 gap-2 items-end pt-2"></div>
+      <div id="class-lb-rest" class="flex flex-col gap-1.5"></div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-400/20">
+        <button id="btn-class-lb-challenge" type="button" data-i18n="classLbChallengeBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-sm transition cursor-pointer">🚀 我也要挑戰榜首！</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 遊戲化外掛模組浮動快捷選單 -->
   <div id="gamify-mods-popover" class="hidden fixed inset-0 z-50 flex items-start justify-center px-4 pointer-events-none" style="padding-top: 7.5rem;">
     <div id="gamify-mods-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 shadow-2xl border border-amber-500/35 max-w-md w-full flex flex-col gap-2.5" style="max-height: 75vh; overflow-y: auto;">
@@ -1323,6 +1395,7 @@
   <script src="js/teacher.js"></script>
   <script src="js/share_cards.js"></script>
   <script src="js/gamify_plugins.js"></script>
+  <script src="js/gamify_pets.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

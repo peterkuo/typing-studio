@@ -25,7 +25,10 @@ IMPORTANT NOTICE REGARDING THIRD-PARTY DATA & CORPORA:
 
 The MIT License above applies strictly to the original source code of Typing
 Studio (`src/`, `css/style.css`, `js/app.js`, `js/keyboard.js`, `js/i18n.js`,
-and `build.js`).
+`js/i18n_global_full.js`, `js/teacher.js`, `js/share_cards.js`,
+`js/gamify_plugins.js`, `js/gamify_pets.js`, `js/multiplayer.js`,
+`js/travel_phrases.js`, `js/corpus_ja.js`, `js/corpus_ko.js`,
+`js/corpus_es.js`, `js/corpus_global_*.js`, `scripts/`, and `build.js`).
 
 Bundled vocabulary lists, frequency statistics, Zhuyin readings, and bilingual
 glosses contained in `js/corpus.js`, `js/corpus_en.js`, and the compiled

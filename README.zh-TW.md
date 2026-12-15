@@ -51,7 +51,11 @@
 
 ---
 
-## 🛠️ 本機開發與打包
+## 🛠️ 本機開發、打包與 AI 友善魔改
+
+> 🎉 **MIT 開源授權・非常歡迎自由 Fork 與魔改！**  
+> 想幫孩子或班級加入專屬單字表、畫一隻新桌面小寵物、或擴充第 18 種語言嗎？本專案內建完整的 AI 接手文件，直接丟給 **Antigravity、Claude Code、Cursor、GitHub Copilot、Codex** 就能無痛擴充！  
+> 請參閱 **[CONTRIBUTING.md](CONTRIBUTING.md)**（內附可直接複製的 AI 魔改指令範本）、**[AGENTS.md](AGENTS.md)** 與 **[CLAUDE.md](CLAUDE.md)**。
 
 ```bash
 # 修改 src/index.template.html、css/style.css 或 js/*.js 後執行打包：

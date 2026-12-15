@@ -34,43 +34,55 @@
 ## 二、專案結構與建置規則（務必遵守！）
 
 ```text
-c:\antigravityProject\
+typingStudio/
 ├── src/
-│   └── index.template.html   # HTML 原始碼模板（修改頁面結構改這裡！）
+│   └── index.template.html      # HTML 原始碼模板（修改頁面結構一律改這裡！）
 ├── css/
-│   ├── tailwind.min.css      # 本地編譯好的純靜態 Tailwind CSS
-│   └── style.css             # 6 款護眼主題變數、固定高度與動畫樣式
+│   ├── tailwind.min.css         # 本地編譯好的純靜態 Tailwind CSS（零 CDN）
+│   └── style.css                # 12 款護眼／深色／高對比／WCAG AAA 色覺友善主題與動畫
 ├── js/
-│   ├── i18n.js               # 全站多語系字典（data-i18n / t()）
-│   ├── keyboard.js           # 41 鍵定義、多鍵盤課程、浮動雙手與指尖連線
-│   ├── corpus.js             # 5 套台灣中文詞庫（真實詞頻＋標準注音＋英文釋義）
-│   ├── corpus_en.js          # 5 套英文詞庫（真實詞頻＋簡短繁中釋義）
-│   └── app.js                # 打字引擎、音效、多帳號、遊戲化、自訂匯入
-├── build.js                  # 單檔打包腳本：產出 100% 離線版 index.html
-├── index.html                # 【自動產出物】GitHub Pages 與 Ctrl+S 離線單檔
-├── README.md                 # 專案對外介紹（中英雙語）
-└── AGENTS.md                 # 本文件
+│   ├── i18n.js                  # 主多語系字典（zh-TW / en / ja / ko / es）與 t()
+│   ├── i18n_global_full.js      # 全 17 國介面 100% 翻譯補丁（578+ keys）
+│   ├── keyboard.js              # 17 國鍵盤定義、Shift 層、缺指自適應雙手與對稱手掌 SVG
+│   ├── corpus.js / corpus_en.js # 台灣注音（7,505 詞）與英文（10,274 詞＋程式符號）
+│   ├── corpus_ja.js / ko / es   # 日文、韓文、西班牙文主詞庫（各 3,000+ 詞）
+│   ├── corpus_global_1..4.js    # 葡／簡中／印尼／越／德／法／義／土／俄／阿／印地／泰主詞庫
+│   ├── gloss_matrix.js          # 17×17 跨語言詞彙釋義矩陣
+│   ├── travel_phrases.js        # 17 國 × 6 大情境 × 100 句（共 10,200 句實境短句引擎）
+│   ├── teacher.js               # 免後端作業系統（Lv.1–4）、10 秒批次批改、中文破音／拼音拆解
+│   ├── share_cards.js           # 5 款離線 Canvas 炫彩戰報卡與社群分享
+│   ├── gamify_plugins.js        # 可選遊戲化模組（預設 OFF：10 秒儀表／壓力氣球／F1 幽靈車）
+│   ├── gamify_pets.js           # 13 隻 LINE 貼圖級桌面小寵物與世界文化吉祥物
+│   ├── multiplayer.js           # 免部署多人即時 F1 賽車對戰（6 碼房號）
+│   └── app.js                   # 核心打字引擎、聽寫、ASMR 音效、多帳號、熱力牆與延遲分析
+├── scripts/
+│   └── build_seo_pages.js       # 自動產出 17 國 SEO 入口頁（lang/*/）＋ sitemap.xml ＋ robots.txt
+├── build.js                     # 單檔打包腳本：產出 100% 離線 index.html（含 vm.Script 驗證）
+├── index.html                   # 【自動產出物】GitHub Pages 與 Ctrl+S 離線單檔（切勿手改！）
+├── CONTRIBUTING.md              # 歡迎魔改＆AI 協作開發指南（含可直接複製的 AI Prompt）
+├── CLAUDE.md                    # 給 Claude Code / Codex / Cursor 等 AI 的快速接手入口
+├── KEYBOARD_NOTES.md            # 各國鍵盤設計與字元拆解備忘
+├── PROJECT_MEMORY.md            # 歷次重大功能演進與技術備忘
+├── LICENSE / THIRD_PARTY_LICENSES.md
+└── AGENTS.md                    # 本文件
 ```
 
 ### ⚠️ 建置與發布流程
 1. **切勿直接手動編輯根目錄 `index.html`**：請一律修改 `src/index.template.html`、`css/style.css` 或 `js/*.js`。
-2. 若在 HTML/JS 中**新增了原本沒用過的 Tailwind utility class**，需先重新編譯 `css/tailwind.min.css`：
+2. **Tailwind 注意事項**：本專案使用靜態 `css/tailwind.min.css`。新增樣式若用到原本沒出現過的 Tailwind utility class（例如特殊 `max-w-xs` 或任意值 `gap-[3px]`），請優先寫在 `css/style.css` 或 inline `style="..."`，或重新編譯 `css/tailwind.min.css`：
    ```bash
    npx tailwindcss@3.4.17 -i tw-input.css -o css/tailwind.min.css --minify
    ```
-3. 執行打包並驗證語法：
+3. **打包與驗證（每次修改後必跑）**：
+   - `build.js` 已使用箭頭函式 replacer（防止 JS 內 `$'` 字串破壞打包）並內建 `new vm.Script(...)` 語法驗證，同時自動重生 17 國 `lang/*/index.html`。
    ```bash
-   node --check js/i18n.js
-   node --check js/keyboard.js
-   node --check js/corpus.js
-   node --check js/corpus_en.js
    node --check js/app.js
    node build.js
    ```
-4. **本機實測滿意後才統一 commit／發布（重要！）**：
+4. **線上統計保護鎖**：GoatCounter 統計僅限 `location.hostname === 'peterkuo.github.io'` 載入，離線 `Ctrl + S` 單檔維持 0 外部請求。
+5. **本機實測滿意後才統一 commit／發布（重要！）**：
    - 每次修改並執行 `node build.js` 驗證無外部 CDN 連線後，**不要自動執行 `git commit` 或 `git push`**，讓使用者直接重新整理本機 `index.html` 快速實測。
-   - **僅在使用者明確指示「存檔／commit」時**，才執行本機 `git add` 與 `git commit`（並將兩條指令分開執行，不要用 `;` 串接）。
-   - **僅在使用者明確指示「發布／推上 GitHub」後**，才執行 `git push origin main` 部署至 GitHub Pages（`https://peterkuo.github.io/typing-studio/`）。
+   - **僅在使用者明確指示「存檔／commit」或「發布」時**，才分開執行 `git add`、`git commit` 與 `git push origin main`。
 
 ---
 

@@ -60,7 +60,11 @@
 
 ---
 
-## 🛠️ Local Development & Build
+## 🛠️ Local Development, Build & AI-Friendly Remixing
+
+> 🎉 **MIT Licensed — Fork & Remix Welcome!**  
+> Want to add a custom school wordlist, a new desktop pet, or an 18th language with your favorite AI coding assistant (**Antigravity, Claude Code, Cursor, GitHub Copilot, Codex**)?  
+> Read **[CONTRIBUTING.md](CONTRIBUTING.md)** (includes ready-to-paste AI remix prompts!), **[AGENTS.md](AGENTS.md)**, and **[CLAUDE.md](CLAUDE.md)**.
 
 ```bash
 # Edit src/index.template.html, css/style.css, or js/*.js, then rebuild the 100% offline index.html:

@@ -4544,3 +4544,32 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
+
+
+// === ADAPTIVE_FINGERS_I18N ===
+(function () {
+  const adaptivePatch = {
+    'zh-CN': { optActiveFingersTitle: '🖐️ 可用手指设置（支持缺指／单手自定义）', optActiveFingersDesc: '点击任意手指即可停用并自动将其按键分配给最近可用手指；未指派按键的手指与空手掌会自动隐藏。' },
+    'ja':    { optActiveFingersTitle: '🖐️ 使用する指の設定（欠損指・片手対応）', optActiveFingersDesc: '指をクリックして無効化するとキーが最寄りの指へ自動再配置され、未使用の指や手のひらは自動的に非表示になります。' },
+    'ko':    { optActiveFingersTitle: '🖐️ 사용 가능한 손가락 설정 (한손·맞춤 지원)', optActiveFingersDesc: '손가락을 클릭해 비활성화하면 해당 키가 가장 가까운 손가락으로 자동 재배치되며, 미사용 손가락과 손바닥은 숨겨집니다.' },
+    'es':    { optActiveFingersTitle: '🖐️ Dedos activos (adaptable / una mano)', optActiveFingersDesc: 'Haz clic en cualquier dedo para desactivarlo y reasignar sus teclas al dedo más cercano. Los dedos y palmas sin uso se ocultan.' },
+    'pt':    { optActiveFingersTitle: '🖐️ Dedos ativos (adaptável / uma mão)', optActiveFingersDesc: 'Clique em qualquer dedo para desativá-lo e redistribuir suas teclas para o dedo mais próximo. Dedos e palmas sem uso ficam ocultos.' },
+    'fr':    { optActiveFingersTitle: '🖐️ Doigts actifs (adaptatif / une main)', optActiveFingersDesc: 'Cliquez sur un doigt pour le désactiver et réattribuer ses touches au doigt le plus proche. Les doigts et paumes inutilisés sont masqués.' },
+    'de':    { optActiveFingersTitle: '🖐️ Aktive Finger (adaptiv / einhändig)', optActiveFingersDesc: 'Klicke auf einen Finger, um ihn zu deaktivieren und seine Tasten dem nächsten Finger zuzuweisen. Ungenutzte Finger & Handflächen werden ausgeblendet.' },
+    'it':    { optActiveFingersTitle: '🖐️ Dita attive (adattivo / una mano)', optActiveFingersDesc: 'Clicca su un dito per disattivarlo e riassegnare i tasti al dito più vicino. Le dita e i palmi inutilizzati vengono nascosti.' },
+    'tr':    { optActiveFingersTitle: '🖐️ Aktif Parmaklar (uyarlanabilir / tek el)', optActiveFingersDesc: 'Bir parmağı devre dışı bırakmak ve tuşlarını en yakın parmağa aktarmak için tıklayın. Kullanılmayan parmak ve avuçlar gizlenir.' },
+    'id':    { optActiveFingersTitle: '🖐️ Jari Aktif (adaptif / satu tangan)', optActiveFingersDesc: 'Klik jari mana saja untuk menonaktifkan dan memindahkan tombolnya ke jari terdekat. Jari dan telapak tangan tak terpakai otomatis disembunyikan.' },
+    'vi':    { optActiveFingersTitle: '🖐️ Ngón tay sử dụng (hỗ trợ thiếu ngón / một tay)', optActiveFingersDesc: 'Nhấn vào ngón tay bất kỳ để tắt và tự động chuyển phím sang ngón gần nhất. Ngón tay và bàn tay không dùng sẽ tự ẩn.' },
+    'ru':    { optActiveFingersTitle: '🖐️ Активные пальцы (адаптивный / одной рукой)', optActiveFingersDesc: 'Нажмите на любой палец, чтобы отключить его и переназначить клавиши ближайшему пальцу. Неиспользуемые пальцы и ладонь скрываются.' },
+    'ar':    { optActiveFingersTitle: '🖐️ الأصابع النشطة (دعم مخصص / يد واحدة)', optActiveFingersDesc: 'انقر على أي إصبع لتعطيله وإعادة توزيع مفاتيحه لأقرب إصبع متاح. يتم إخفاء الأصابع والكف غير المستخدمة تلقائياً.' },
+    'hi':    { optActiveFingersTitle: '🖐️ सक्रिय उंगलियाँ (अनुकूलित / एक हाथ समर्थन)', optActiveFingersDesc: 'किसी भी उंगली को बंद करने और उसकी कुंजियों को निकटतम सक्रिय उंगली में सौंपने के लिए क्लिक करें। अप्रयुक्त उंगलियाँ और हथेली स्वतः छिप जाएँगी।' },
+    'th':    { optActiveFingersTitle: '🖐️ ตั้งค่านิ้วที่ใช้งานได้ (รองรับนิ้วไม่ครบ / มือเดียว)', optActiveFingersDesc: 'คลิกที่นิ้วใดก็ได้เพื่อปิดใช้งานและย้ายปุ่มไปยังนิ้วที่ใกล้ที่สุดอัตโนมัติ นิ้วและฝ่ามือที่ไม่ได้ใช้งานจะถูกซ่อนอัตโนมัติ' }
+  };
+  for (const [lang, obj] of Object.entries(adaptivePatch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();

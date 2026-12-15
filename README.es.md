@@ -32,9 +32,12 @@ Combina libremente **17 teclados × 17 idiomas de interfaz × matriz de traducci
 - **🎨 Estudio de 5 Tarjetas de Resultados + Compartir en Redes y 12 Temas (WCAG 1.4.1 AAA)**
   - Genera tarjetas PNG HD (16:9 y 9:16) en 5 estilos (**Carta Holo**, **Neón Cyber**, **Diploma**, **Rango Gamer**, **Tarjeta Literaria**) y compártelas en 1 clic en **IG/Stories, LINE, X, Threads, Facebook, WhatsApp, Telegram y Reddit**.
   - **12 temas bien diferenciados (4 Claros / 4 Oscuros / 4 Alto Contraste y Accesibilidad)**: el modo para daltonismo aplica **triple codificación WCAG 1.4.1 AAA (paleta Okabe-Ito × alternancia de luminosidad × símbolos geométricos y bordes)**, totalmente legible para protanopía, deuteranopía, tritanopía y acromatopsia.
+- **⏱️ Tests de 30s / 60s / 3m, WPM, Código y 🖐️ Modo Adaptativo de Una Mano / Dedos Activos**
+  - Lectura en vivo **WPM + kpm**, mazo **💻 Números, Puntuación y Código**, **🔥 Meta Diaria (300 teclas)** y **📖 Cuaderno de Errores** para repasar palabras falladas.
+  - **Preajustes de Solo Mano Izquierda / Derecha y selector de 10 dedos activos**: los dedos y palmas sin teclas asignadas se ocultan automáticamente y los dedos activos descansan en el centro ergonómico de sus teclas asignadas.
 - **🏫 Modo Aula y 100% Offline (`Ctrl + S` / PWA)**
-  - **100% de la interfaz traducida de forma nativa en los 17 idiomas**. Creación de tareas por enlace sin servidor y corrección masiva en 10 segundos.
-  - Pulsa `Ctrl + S` para guardar un **único archivo HTML (~3,2 MB)** que funciona sin Internet en cualquier aula de informática, o instálalo como **aplicación de escritorio PWA** desde Chrome/Edge.
+  - **100% de la interfaz traducida de forma nativa en los 17 idiomas (518/518 claves)**. Creación de tareas por enlace sin servidor y corrección masiva en 10 segundos.
+  - Pulsa `Ctrl + S` para guardar un **único archivo HTML (~3,3 MB)** que funciona sin Internet en cualquier aula de informática, o instálalo como **aplicación de escritorio PWA** desde Chrome/Edge.
 
 ---
 

@@ -671,11 +671,121 @@ function alignSpacebarToPhysicalSpan() {
   spaceEl.style.width = `${spanW}px`;
 }
 
+const ALL_10_FINGERS = ['lp', 'lr', 'lm', 'li', 'lthumb', 'rthumb', 'ri', 'rm', 'rr', 'rp'];
+const STD_HOME_KEY_BY_FINGER = {
+  lp: 'KeyA', lr: 'KeyS', lm: 'KeyD', li: 'KeyF',
+  ri: 'KeyJ', rm: 'KeyK', rr: 'KeyL', rp: 'Semicolon'
+};
+const HOME_ROW_CODES = new Set(['KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK','KeyL','Semicolon','Quote']);
+
+function getAssignedCodesByFinger(fingerOverrides) {
+  const map = {};
+  ALL_10_FINGERS.forEach(f => { map[f] = []; });
+  const allCodes = [
+    ...KEY_ROWS.flat().map(k => k.code),
+    'ShiftLeft', 'ShiftRight', 'Backspace', 'Enter'
+  ];
+  let spaceShared = false;
+  allCodes.forEach(code => {
+    const eff = getEffectiveKeyInfo(code, fingerOverrides);
+    if (!eff) return;
+    if (eff.zone === 'thumb') {
+      spaceShared = true;
+    } else if (map[eff.zone]) {
+      map[eff.zone].push(code);
+    }
+  });
+  const leftHasNonThumb = ['lp', 'lr', 'lm', 'li'].some(f => map[f].length > 0);
+  const rightHasNonThumb = ['ri', 'rm', 'rr', 'rp'].some(f => map[f].length > 0);
+  if (spaceShared) {
+    if (leftHasNonThumb || !rightHasNonThumb) map.lthumb.push('Space');
+    if (rightHasNonThumb || !leftHasNonThumb) map.rthumb.push('Space');
+  }
+  return map;
+}
+
 /**
- * 依實體基準鍵 (A S D F / J K L ; / Space) DOM 座標動態繪製浮動半透明雙手，
- * 確保平常 10 根手指頭精準停駐在正確休息鍵位上，不因視窗縮放而偏移。
+ * 依停用的缺指清單，將原本屬於缺指的按鍵自動重配給實體距離最近的可用手指
  */
-function buildFloatingHandsSVG() {
+function buildOverridesForActiveFingers(activeFingerIds, currentOverrides) {
+  const activeSet = new Set(activeFingerIds);
+  if (activeSet.size === 0) return currentOverrides || {};
+
+  // 預先定義各手指在鍵盤上的水平重心參考 X（0..11）
+  const fingerAnchorX = {
+    lp: 0.4, lr: 1.4, lm: 2.4, li: 3.8, lthumb: 4.3,
+    rthumb: 6.2, ri: 6.7, rm: 8.1, rr: 9.1, rp: 10.4
+  };
+  const activeNonThumb = ALL_10_FINGERS.filter(f => activeSet.has(f) && f !== 'lthumb' && f !== 'rthumb');
+  const activeList = ALL_10_FINGERS.filter(f => activeSet.has(f));
+
+  // 建立每個按鍵的大約水平位置 X
+  const codeX = { ShiftLeft: 0.0, ShiftRight: 10.6, Backspace: 11.2, Enter: 10.8, Space: 5.2 };
+  KEY_ROWS.forEach((row) => {
+    row.forEach((k, cIdx) => {
+      if (k.code !== 'Space') codeX[k.code] = cIdx + 0.4;
+    });
+  });
+
+  const pickNearest = (code, allowThumb) => {
+    const pool = (!allowThumb && activeNonThumb.length > 0) ? activeNonThumb : activeList;
+    const tx = codeX[code] !== undefined ? codeX[code] : 5;
+    let best = pool[0];
+    let bestDist = Infinity;
+    pool.forEach(f => {
+      const d = Math.abs((fingerAnchorX[f] ?? 5) - tx);
+      if (d < bestDist) { bestDist = d; best = f; }
+    });
+    return best;
+  };
+
+  const nextOv = { ...(currentOverrides || {}) };
+  const allCodes = [
+    ...KEY_ROWS.flat().map(k => k.code),
+    'ShiftLeft', 'ShiftRight', 'Backspace', 'Enter'
+  ];
+
+  allCodes.forEach(code => {
+    const eff = getEffectiveKeyInfo(code, nextOv);
+    if (!eff) return;
+    if (code === 'Space') {
+      const hasL = activeSet.has('lthumb');
+      const hasR = activeSet.has('rthumb');
+      if (hasL && hasR) {
+        delete nextOv.Space; // 雙拇指皆可用，恢復預設共用
+      } else if (hasL) {
+        nextOv.Space = 'lthumb';
+      } else if (hasR) {
+        nextOv.Space = 'rthumb';
+      } else {
+        nextOv.Space = pickNearest('Space', false);
+      }
+      return;
+    }
+    if (!activeSet.has(eff.zone)) {
+      nextOv[code] = pickNearest(code, false);
+    }
+  });
+
+  // 清除與標準相同者保持精簡
+  Object.keys(nextOv).forEach(c => {
+    const base = CODE_TO_KEY[c];
+    if (base && nextOv[c] === base.zone) delete nextOv[c];
+  });
+  return nextOv;
+}
+
+/**
+ * 依實體鍵盤 DOM 座標與使用者的個人指法設定動態繪製浮動半透明雙手：
+ * 1. 標準 10 指時精準停在 A S D F / J K L ; / Space
+ * 2. 若某根手指沒有分配到任何鍵位，完全不繪製該手指
+ * 3. 若整隻手都沒有任何用到的手指，完全不繪製該手掌
+ * 4. 若手指的按鍵已重新分配（如單手／缺指），自動將手指停在所負責基準排鍵位的幾何中心
+ */
+function buildFloatingHandsSVG(fingerOverrides) {
+  const effOverrides = (fingerOverrides !== undefined)
+    ? fingerOverrides
+    : ((typeof state !== 'undefined' && state.options && state.options.fingerOverrides) || {});
   alignSpacebarToPhysicalSpan();
   const svg = document.getElementById('floating-hands-svg');
   if (!svg) return;
@@ -696,43 +806,83 @@ function buildFloatingHandsSVG() {
   const baseR = fingerR * 1.12;
   const knuckleY = kA.y + kA.h * 1.24;
   const palmBotY = kSp.y + kSp.h * 0.68;
-
-  // 左右大拇指永遠自然朝內伸向空白鍵（保證絕不往手掌方向反折）
-  const lThumbBx = kF.x - kA.w * 0.30;
-  const lThumbTx = Math.max(lThumbBx + kA.w * 0.48, kSp.x - kSp.w * 0.17);
-  const rThumbBx = kJ.x + kA.w * 0.30;
-  const rThumbTx = Math.min(rThumbBx - kA.w * 0.48, kSp.x + kSp.w * 0.17);
   const thumbBy = knuckleY + Math.round(kA.h * 0.56);
 
-  const leftFingers = [
-    { id: 'lp', tx: kA.x, ty: kA.y, bx: kA.x + 12, by: knuckleY + 8 },
-    { id: 'lr', tx: kS.x, ty: kS.y, bx: kS.x + 7,  by: knuckleY },
-    { id: 'lm', tx: kD.x, ty: kD.y, bx: kD.x - 1,  by: knuckleY - 2 },
-    { id: 'li', tx: kF.x, ty: kF.y, bx: kF.x - 12, by: knuckleY + 5 },
-    { id: 'lthumb', tx: lThumbTx, ty: kSp.y + 1, bx: lThumbBx, by: thumbBy, rT: fingerR * 1.04, rB: baseR * 1.08 }
-  ];
+  const assigned = getAssignedCodesByFinger(effOverrides);
+  const hasAnyCustom = !!(effOverrides && Object.keys(effOverrides).length > 0);
+  const stdPos = { lp: kA, lr: kS, lm: kD, li: kF, ri: kJ, rm: kK, rr: kL, rp: kSemi };
+  const bxOffMap = { lp: 12, lr: 7, lm: -1, li: -12, ri: 12, rm: 1, rr: -7, rp: -12 };
+  const byOffMap = { lp: 8, lr: 0, lm: -2, li: 5, ri: 5, rm: -2, rr: 0, rp: 8 };
 
-  const rightFingers = [
-    { id: 'rthumb', tx: rThumbTx, ty: kSp.y + 1, bx: rThumbBx, by: thumbBy, rT: fingerR * 1.04, rB: baseR * 1.08 },
-    { id: 'ri', tx: kJ.x, ty: kJ.y, bx: kJ.x + 12, by: knuckleY + 5 },
-    { id: 'rm', tx: kK.x, ty: kK.y, bx: kK.x + 1,  by: knuckleY - 2 },
-    { id: 'rr', tx: kL.x, ty: kL.y, bx: kL.x - 7,  by: knuckleY },
-    { id: 'rp', tx: kSemi.x, ty: kSemi.y, bx: kSemi.x - 12, by: knuckleY + 8 }
-  ];
+  const computeFingerRestPos = (fid) => {
+    const codes = assigned[fid] || [];
+    if (codes.length === 0) return null;
+    const stdKey = STD_HOME_KEY_BY_FINGER[fid];
+    // 若未自訂，或該指仍負責自己的標準基準鍵且鍵數未大幅擴張（<=6 鍵），維持經典基準鍵位
+    if (stdPos[fid] && (!hasAnyCustom || (codes.includes(stdKey) && codes.length <= 6))) {
+      return { x: stdPos[fid].x, y: stdPos[fid].y };
+    }
+    // 優先取該指負責的「基準排 (Home Row)」按鍵中心，若無則取全部負責按鍵中心
+    const homeCodes = codes.filter(c => HOME_ROW_CODES.has(c));
+    const sample = homeCodes.length > 0 ? homeCodes : codes;
+    const pts = sample.map(c => getKeyCenterInWrapper(c)).filter(Boolean);
+    if (pts.length === 0) return stdPos[fid] ? { x: stdPos[fid].x, y: stdPos[fid].y } : null;
+    const avgX = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+    const avgY = homeCodes.length > 0
+      ? kA.y
+      : Math.min(kSp.y - kA.h * 0.3, Math.max(kA.y - kA.h * 0.9, pts.reduce((s, p) => s + p.y, 0) / pts.length));
+    return { x: avgX, y: avgY };
+  };
 
-  const lPalmD = `M ${(kA.x + 2).toFixed(1)} ${(knuckleY + 6).toFixed(1)} ` +
-                 `Q ${(kD.x - 10).toFixed(1)} ${(knuckleY - 8).toFixed(1)} ${(kF.x - 3).toFixed(1)} ${(knuckleY + 3).toFixed(1)} ` +
-                 `L ${(kF.x + 8).toFixed(1)} ${(knuckleY + 34).toFixed(1)} ` +
-                 `Q ${(kD.x + 10).toFixed(1)} ${(palmBotY + 12).toFixed(1)} ${(kS.x + 10).toFixed(1)} ${(palmBotY + 10).toFixed(1)} ` +
-                 `Q ${(kA.x - 5).toFixed(1)} ${(palmBotY - 2).toFixed(1)} ${(kA.x + 2).toFixed(1)} ${(knuckleY + 6).toFixed(1)} Z`;
+  const buildHandData = (side) => {
+    const isLeft = side === 'left';
+    const fingerIds = isLeft ? ['lp', 'lr', 'lm', 'li'] : ['ri', 'rm', 'rr', 'rp'];
+    const thumbId = isLeft ? 'lthumb' : 'rthumb';
+    const fingers = [];
 
-  const rPalmD = `M ${(kSemi.x - 2).toFixed(1)} ${(knuckleY + 6).toFixed(1)} ` +
-                 `Q ${(kK.x + 10).toFixed(1)} ${(knuckleY - 8).toFixed(1)} ${(kJ.x + 3).toFixed(1)} ${(knuckleY + 3).toFixed(1)} ` +
-                 `L ${(kJ.x - 8).toFixed(1)} ${(knuckleY + 34).toFixed(1)} ` +
-                 `Q ${(kK.x - 10).toFixed(1)} ${(palmBotY + 12).toFixed(1)} ${(kL.x - 10).toFixed(1)} ${(palmBotY + 10).toFixed(1)} ` +
-                 `Q ${(kSemi.x + 5).toFixed(1)} ${(palmBotY - 2).toFixed(1)} ${(kSemi.x - 2).toFixed(1)} ${(knuckleY + 6).toFixed(1)} Z`;
+    fingerIds.forEach(fid => {
+      const pos = computeFingerRestPos(fid);
+      if (!pos) return;
+      fingers.push({
+        id: fid,
+        tx: pos.x,
+        ty: pos.y,
+        bx: pos.x + (bxOffMap[fid] || 0),
+        by: knuckleY + (byOffMap[fid] || 0)
+      });
+    });
 
-  const renderHand = (palmD, fingers, handSide) => {
+    const hasThumb = (assigned[thumbId] || []).length > 0;
+    if (fingers.length === 0 && !hasThumb) return '';
+
+    // 計算手掌左右邊界（完全貼合實際存在的可用手指）
+    const xs = fingers.map(f => f.bx);
+    const fallbackX = isLeft ? (kSp.x - kSp.w * 0.25) : (kSp.x + kSp.w * 0.25);
+    let minX = xs.length ? Math.min(...xs) - 10 : fallbackX - kA.w * 0.7;
+    let maxX = xs.length ? Math.max(...xs) + 10 : fallbackX + kA.w * 0.7;
+    const minSpan = kA.w * 1.45;
+    if (maxX - minX < minSpan) {
+      const mid = (minX + maxX) / 2;
+      minX = mid - minSpan / 2;
+      maxX = mid + minSpan / 2;
+    }
+    const midX = (minX + maxX) / 2;
+
+    if (hasThumb) {
+      const tBx = isLeft ? (maxX - kA.w * 0.22) : (minX + kA.w * 0.22);
+      const tTx = isLeft
+        ? Math.max(tBx + kA.w * 0.42, kSp.x - kSp.w * 0.17)
+        : Math.min(tBx - kA.w * 0.42, kSp.x + kSp.w * 0.17);
+      const thumbObj = { id: thumbId, tx: tTx, ty: kSp.y + 1, bx: tBx, by: thumbBy, rT: fingerR * 1.04, rB: baseR * 1.08 };
+      if (isLeft) fingers.push(thumbObj);
+      else fingers.unshift(thumbObj);
+    }
+
+    const palmD = `M ${minX.toFixed(1)} ${(knuckleY + 6).toFixed(1)} ` +
+                  `Q ${midX.toFixed(1)} ${(knuckleY - 8).toFixed(1)} ${maxX.toFixed(1)} ${(knuckleY + 4).toFixed(1)} ` +
+                  `L ${(maxX + (isLeft ? 6 : 2)).toFixed(1)} ${(knuckleY + 34).toFixed(1)} ` +
+                  `Q ${midX.toFixed(1)} ${(palmBotY + 12).toFixed(1)} ${(minX - (isLeft ? 2 : 6)).toFixed(1)} ${(palmBotY - 2).toFixed(1)} Z`;
+
     const fHtml = fingers.map(f => {
       const d = makeFingerCapsulePath(f.tx, f.ty, f.bx, f.by, f.rT || fingerR, f.rB || baseR);
       return `
@@ -741,10 +891,11 @@ function buildFloatingHandsSVG() {
           <circle class="fingertip-dot" data-tip="${f.id}" cx="${f.tx.toFixed(1)}" cy="${f.ty.toFixed(1)}" r="4.2" stroke="#ffffff" stroke-width="1.4" />
         </g>`;
     }).join('');
-    return `<g data-hand="${handSide}" opacity="0.92"><path class="palm-shape" d="${palmD}" stroke-width="1.8" stroke-linejoin="round" />${fHtml}</g>`;
+    return `<g data-hand="${side}" opacity="0.92"><path class="palm-shape" d="${palmD}" stroke-width="1.8" stroke-linejoin="round" />${fHtml}</g>`;
   };
 
-  svg.innerHTML = renderHand(lPalmD, leftFingers, 'left') + renderHand(rPalmD, rightFingers, 'right');
+  svg.dataset.handSig = JSON.stringify(effOverrides || {});
+  svg.innerHTML = buildHandData('left') + buildHandData('right');
 }
 
 function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShift = false) {
@@ -765,15 +916,10 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
 
   if (!showHands) return;
 
-  if (!handsSvg.querySelector('g[data-finger]')) {
-    buildFloatingHandsSVG();
+  const sig = JSON.stringify(fingerOverrides || {});
+  if (!handsSvg.querySelector('g[data-finger]') || handsSvg.dataset.handSig !== sig) {
+    buildFloatingHandsSVG(fingerOverrides);
   }
-
-  const oneHand = getOneHandMode(fingerOverrides);
-  const leftHandG = handsSvg.querySelector('g[data-hand="left"]');
-  const rightHandG = handsSvg.querySelector('g[data-hand="right"]');
-  if (leftHandG) leftHandG.style.display = (oneHand === 'right') ? 'none' : '';
-  if (rightHandG) rightHandG.style.display = (oneHand === 'left') ? 'none' : '';
 
   const cs = getComputedStyle(document.documentElement);
   const palmFill = cs.getPropertyValue('--palm-fill').trim();

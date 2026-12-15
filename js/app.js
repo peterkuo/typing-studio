@@ -3836,6 +3836,7 @@ function setKeyFingerPreference(code, chosenZone) {
 }
 
 function syncFingerPrefsUI() {
+  if (typeof renderActiveFingersStrip === 'function') renderActiveFingersStrip();
   const allQuick = [...FINGER_QUICK_GROUPS.common, ...FINGER_QUICK_GROUPS.largeHand];
   allQuick.forEach(item => {
     const sel = document.getElementById(`fp-${item.code}`);
@@ -7362,6 +7363,57 @@ function renderDailyGoalAndMistakeBook(layoutId) {
       `<span class="px-2 py-0.5 rounded-lg text-xs font-bold border border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-300">${escapeHtml(w)} <span class="opacity-65">×${cnt}</span></span>`
     ).join('');
   }
+}
+
+function renderActiveFingersStrip() {
+  const strip = document.getElementById('active-fingers-strip');
+  if (!strip || typeof getAssignedCodesByFinger !== 'function' || typeof ALL_10_FINGERS === 'undefined') return;
+  const assigned = getAssignedCodesByFinger(state.options.fingerOverrides);
+  const activeFingers = ALL_10_FINGERS.filter(f => (assigned[f] || []).length > 0);
+  const palette = (typeof getActiveKeyboardPalette === 'function') ? getActiveKeyboardPalette() : {};
+
+  strip.innerHTML = ALL_10_FINGERS.map(fid => {
+    const cnt = (assigned[fid] || []).length;
+    const isOn = cnt > 0;
+    const label = (typeof getFingerName === 'function') ? getFingerName(fid) : fid;
+    const pStyle = palette[fid] || { bg: 'transparent', border: 'rgba(148,163,184,0.4)' };
+    return `
+      <button type="button" data-toggle-finger="${fid}"
+              class="px-2 py-1.5 rounded-lg border text-left text-[11px] font-bold flex items-center justify-between gap-1 transition cursor-pointer ${isOn ? '' : 'opacity-45 line-through'}"
+              style="${isOn ? `border-color:${pStyle.border}; background:${pStyle.bg}; color:${pStyle.text || 'inherit'};` : 'border-color:rgba(148,163,184,0.35);'}">
+        <span class="truncate">${isOn ? '✓' : '✕'} ${escapeHtml(label)}</span>
+        <span class="tabular-nums text-[10px] opacity-80 shrink-0">${cnt}</span>
+      </button>
+    `;
+  }).join('');
+
+  strip.querySelectorAll('button[data-toggle-finger]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const fid = btn.dataset.toggleFinger;
+      const curSet = new Set(activeFingers);
+      if (curSet.has(fid)) {
+        if (curSet.size <= 1) return; // 至少保留 1 根可用手指
+        curSet.delete(fid);
+        state.options.fingerOverrides = buildOverridesForActiveFingers([...curSet], state.options.fingerOverrides);
+      } else {
+        // 重新啟用該手指：將原本標準屬於該指的按鍵還原回來
+        const ov = { ...(state.options.fingerOverrides || {}) };
+        if (fid === 'lthumb' || fid === 'rthumb') {
+          if (curSet.has('lthumb') || curSet.has('rthumb')) delete ov.Space;
+          else ov.Space = fid;
+        } else {
+          Object.keys(CODE_TO_KEY).forEach(code => {
+            if (CODE_TO_KEY[code] && CODE_TO_KEY[code].zone === fid) delete ov[code];
+          });
+        }
+        state.options.fingerOverrides = ov;
+      }
+      persistData();
+      syncFingerPrefsUI();
+      updateUI();
+      e.target.blur();
+    });
+  });
 }
 
 function initPhase2AccessibilityAndLearning() {

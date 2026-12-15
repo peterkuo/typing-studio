@@ -795,6 +795,15 @@
             </div>
           </div>
 
+          <!-- 🖐️ 10 指可用開關（支援缺指／單手：取消勾選自動重配鍵位，並自動隱藏該手指或整隻手掌） -->
+          <div id="active-fingers-box" class="rounded-xl p-3 border border-slate-400/25 flex flex-col gap-2" style="background:var(--bg-surface-alt);">
+            <div>
+              <div data-i18n="optActiveFingersTitle" class="text-xs font-bold">🖐️ 可用手指設定（支援缺指／單手自訂）</div>
+              <div data-i18n="optActiveFingersDesc" class="text-[11px] opacity-70">點按任一手指即可停用並自動將其按鍵分配給最近可用手指；未指派到鍵位的手指與空手掌會自動隱藏。</div>
+            </div>
+            <div id="active-fingers-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
+          </div>
+
           <div class="flex flex-col gap-2">
             <div data-i18n="optFingerCommon" class="text-xs font-bold opacity-75">常見順手 / 小手微調（逐鍵選擇）</div>
             <div id="finger-prefs-common" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>

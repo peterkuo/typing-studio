@@ -1053,6 +1053,11 @@ function renderGamifyPluginsUI() {
         ${radioOpt('petFx', 'penguin', '🐧', 'modPetPenguin', 'modPetPenguinDesc')}
         ${radioOpt('petFx', 'panda', '🐼', 'modPetPanda', 'modPetPandaDesc')}
         ${radioOpt('petFx', 'ufo', '🛸', 'modPetUfo', 'modPetUfoDesc')}
+        ${radioOpt('petFx', 'ninja', '🥷', 'modPetNinja', 'modPetNinjaDesc')}
+        ${radioOpt('petFx', 'boba', '🧋', 'modPetBoba', 'modPetBobaDesc')}
+        ${radioOpt('petFx', 'taekwondo', '🥋', 'modPetTaekwondo', 'modPetTaekwondoDesc')}
+        ${radioOpt('petFx', 'elephant', '🐘', 'modPetElephant', 'modPetElephantDesc')}
+        ${radioOpt('petFx', 'cowboy', '🤠', 'modPetCowboy', 'modPetCowboyDesc')}
       </div>
       <div class="flex flex-col gap-1.5 mt-2">
         <div class="text-[11px] font-black opacity-75">${t('modGroupTools')}</div>

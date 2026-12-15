@@ -36,7 +36,7 @@ function normalizeGamifyPlugins(raw) {
   } else if (raw.cheers === false) {
     base.voiceFx = 'off';
   }
-  if (typeof raw.petFx === 'string' && ['off', 'cat', 'dog', 'dino', 'hamster', 'capybara', 'penguin', 'panda', 'ufo'].includes(raw.petFx)) {
+  if (typeof raw.petFx === 'string' && ['off', 'cat', 'dog', 'dino', 'hamster', 'capybara', 'penguin', 'panda', 'ufo', 'ninja', 'boba', 'taekwondo', 'elephant', 'cowboy'].includes(raw.petFx)) {
     base.petFx = raw.petFx;
   }
   if (typeof raw.rolling10s === 'boolean') base.rolling10s = raw.rolling10s;

@@ -57,7 +57,7 @@ const PetEngine = {
   },
 
   setType(petType) {
-    const valid = ['off', 'cat', 'dog', 'dino', 'hamster', 'capybara', 'penguin', 'panda', 'ufo'].includes(petType) ? petType : 'off';
+    const valid = ['off', 'cat', 'dog', 'dino', 'hamster', 'capybara', 'penguin', 'panda', 'ufo', 'ninja', 'boba', 'taekwondo', 'elephant', 'cowboy'].includes(petType) ? petType : 'off';
     const shouldShow = valid !== 'off'
       && typeof isGamifyMasterOn === 'function' && isGamifyMasterOn()
       && typeof state !== 'undefined' && (state.tab === 'lessons' || state.tab === 'words');
@@ -212,6 +212,46 @@ const PetEngine = {
       if (nextState === 'beam') this.say(isEn ? 'Scanning typing pro... 🛸' : '掃描地球打字高手中 🛸', 2300);
       else if (nextState === 'turbo') this.say(isEn ? 'Warp Drive ON!! 🌈' : '曲速引擎全開！！🌈', 1800);
       else if (nextState === 'wobble') this.say(isEn ? 'Signal glitch!! ⚡' : '訊號干擾晃一下！⚡', 1400);
+    } else if (this.activeType === 'ninja') {
+      if (nextState === 'sprint') this.say(isEn ? 'Shadow Clone Dash!! 💨' : '忍法・影分身暴衝！💨', 1800);
+      else if (nextState === 'shuriken') {
+        this.say(isEn ? 'Shuriken Barrage!! 🥷✨' : '手裏劍連發！🥷✨', 1800);
+        this.spawnProp(
+          `<svg width="42" height="42" viewBox="0 0 42 42" class="pet-wheel-spin" style="transform-origin:21px 21px;"><polygon points="21,2 26,16 40,21 26,26 21,40 16,26 2,21 16,16" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.4"/><circle cx="21" cy="21" r="4.5" fill="#0f172a"/></svg>`,
+          this.x + (this.dir > 0 ? 96 : -30), 46, 950, 'fx-pet-dust'
+        );
+      } else if (nextState === 'smoke') {
+        this.say(isEn ? 'Smoke Bomb! Poof!! ☁️' : '忍法・煙霧遁逃！☁️', 1500);
+        this.spawnDust(this.x + 36);
+      }
+    } else if (this.activeType === 'boba') {
+      if (nextState === 'shake') this.say(isEn ? 'Shake it up! Boba Power! 🧋✨' : '手搖加速！全糖珍珠起飛！🧋✨', 2000);
+      else if (nextState === 'spill') {
+        this.say(isEn ? 'Oops! Pearls bounced out! ⚫' : '哎呀！珍珠彈出來啦！⚫', 1600);
+        this.spawnProp(
+          `<svg width="56" height="28" viewBox="0 0 56 28"><circle cx="12" cy="18" r="6" fill="#271204"/><circle cx="10" cy="16" r="1.8" fill="#fff" opacity="0.6"/><circle cx="28" cy="21" r="6" fill="#271204"/><circle cx="44" cy="17" r="6" fill="#271204"/></svg>`,
+          this.x + 28, 8, 1600, 'fx-pet-puddle'
+        );
+      }
+    } else if (this.activeType === 'taekwondo') {
+      if (nextState === 'kick') {
+        this.say(isEn ? 'Tae-Kwon!! Board Break!! 💥' : '태권！迴旋踢破板！💥', 1800);
+        this.spawnProp(
+          `<svg width="58" height="46" viewBox="0 0 58 46"><polygon points="6,14 26,10 24,36 4,38" fill="#d97706" stroke="#431407" stroke-width="2.4" transform="rotate(-16 16 24)"/><polygon points="32,10 52,14 54,38 34,36" fill="#f59e0b" stroke="#431407" stroke-width="2.4" transform="rotate(18 42 24)"/><text x="18" y="28" font-size="18">💥</text></svg>`,
+          this.x + (this.dir > 0 ? 84 : -32), 34, 1100, 'fx-pet-bonk-star'
+        );
+      } else if (nextState === 'bow') this.say(isEn ? 'Focus & breathe! 🥋' : '調整呼吸再來一回合！🥋', 1600);
+    } else if (this.activeType === 'elephant') {
+      if (nextState === 'spray') {
+        this.say(isEn ? 'Namaste Rainbow Splash! 🌈' : '印度節慶彩虹噴泉！🌈', 2000);
+        this.spawnProp(
+          `<svg width="64" height="54" viewBox="0 0 64 54"><circle cx="16" cy="36" r="5" fill="#38bdf8"/><circle cx="32" cy="18" r="6" fill="#facc15"/><circle cx="48" cy="28" r="5.5" fill="#f472b6"/><circle cx="24" cy="12" r="4" fill="#4ade80"/></svg>`,
+          this.x + (this.dir > 0 ? 78 : -20), 62, 1300, 'fx-pet-dust'
+        );
+      } else if (nextState === 'trumpet') this.say(isEn ? 'Toot-toot! Keep going! 🐘' : '叭噗！沒關係繼續加油！🐘', 1600);
+    } else if (this.activeType === 'cowboy') {
+      if (nextState === 'lasso') this.say(isEn ? 'Yeehaw!! Quick Draw!! 🤠⚡' : 'Yeehaw！神速套索連擊！🤠⚡', 1900);
+      else if (nextState === 'hatflip') this.say(isEn ? 'Whoa! Hold onto my hat! 🎩' : '哇！牛仔帽差點飛走！🎩', 1500);
     }
   },
 
@@ -284,6 +324,33 @@ const PetEngine = {
         this.enterState('walk', 2600 + Math.random() * 1800);
       } else if (r < 0.55) this.enterState('beam', 2600);
       else this.enterState('turbo', 2000);
+    } else if (this.activeType === 'ninja') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2200 + Math.random() * 1800);
+      } else if (r < 0.50) this.enterState('sprint', 2100);
+      else this.enterState('shuriken', 1900);
+    } else if (this.activeType === 'boba') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2400 + Math.random() * 1800);
+      } else this.enterState('shake', 2200);
+    } else if (this.activeType === 'taekwondo') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2400 + Math.random() * 1800);
+      } else if (r < 0.62) this.enterState('kick', 1900);
+      else this.enterState('bow', 1800);
+    } else if (this.activeType === 'elephant') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2600 + Math.random() * 1800);
+      } else this.enterState('spray', 2300);
+    } else if (this.activeType === 'cowboy') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2400 + Math.random() * 1800);
+      } else this.enterState('lasso', 2200);
     }
   },
 
@@ -298,6 +365,11 @@ const PetEngine = {
       else if (this.activeType === 'penguin' && this.state !== 'slip') this.enterState('slip', 1450);
       else if (this.activeType === 'panda' && this.state !== 'roll') this.enterState('roll', 1700);
       else if (this.activeType === 'ufo' && this.state !== 'wobble') this.enterState('wobble', 1350);
+      else if (this.activeType === 'ninja' && this.state !== 'smoke') this.enterState('smoke', 1450);
+      else if (this.activeType === 'boba' && this.state !== 'spill') this.enterState('spill', 1550);
+      else if (this.activeType === 'taekwondo' && this.state !== 'bow') this.enterState('bow', 1500);
+      else if (this.activeType === 'elephant' && this.state !== 'trumpet') this.enterState('trumpet', 1550);
+      else if (this.activeType === 'cowboy' && this.state !== 'hatflip') this.enterState('hatflip', 1500);
     } else if (eventType === 'excited') {
       if (this.activeType === 'dog' && this.state !== 'spin') this.enterState('spin', 2200);
       else if (this.activeType === 'dino' && this.state === 'walk') this.enterState('sprint', 2500);
@@ -306,6 +378,11 @@ const PetEngine = {
       else if (this.activeType === 'penguin') this.enterState('slide', 2400);
       else if (this.activeType === 'panda') this.enterState('cheer', 2400);
       else if (this.activeType === 'ufo') this.enterState('turbo', 2300);
+      else if (this.activeType === 'ninja') this.enterState(Math.random() < 0.5 ? 'shuriken' : 'sprint', 2200);
+      else if (this.activeType === 'boba') this.enterState('shake', 2300);
+      else if (this.activeType === 'taekwondo') this.enterState('kick', 2100);
+      else if (this.activeType === 'elephant') this.enterState('spray', 2300);
+      else if (this.activeType === 'cowboy') this.enterState('lasso', 2200);
     }
   },
 
@@ -572,199 +649,462 @@ const PetEngine = {
           </svg>`;
       }
     } else if (t === 'hamster') {
+      const defs = `<defs>
+        <radialGradient id="gHamFur" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="55%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient>
+        <radialGradient id="gHamBelly" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#fef3c7"/></radialGradient>
+        <radialGradient id="gWheel" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.55"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0.22"/></radialGradient>
+      </defs>`;
       if (s === 'munch') {
-        // 🐹 雙頰塞滿瓜子的圓滾滾倉鼠
+        // 🐹 LINE 貼圖級：雙頰塞爆瓜子的軟萌倉鼠
         this.bodyEl.innerHTML = `
-          <svg width="92" height="82" viewBox="0 0 92 82">
-            <ellipse cx="46" cy="74" rx="28" ry="5" fill="rgba(15,23,42,0.14)"/>
-            <ellipse cx="46" cy="54" rx="24" ry="20" fill="#fde68a" stroke="#92400e" stroke-width="2.6"/>
-            <ellipse cx="46" cy="57" rx="15" ry="14" fill="#fffbeb"/>
-            <circle cx="28" cy="24" r="7" fill="#fcd34d" stroke="#92400e" stroke-width="2.4"/><circle cx="28" cy="24" r="3.5" fill="#fda4af"/>
-            <circle cx="64" cy="24" r="7" fill="#fcd34d" stroke="#92400e" stroke-width="2.4"/><circle cx="64" cy="24" r="3.5" fill="#fda4af"/>
-            <circle cx="46" cy="36" r="21" fill="#fde68a" stroke="#92400e" stroke-width="2.6"/>
-            <ellipse cx="29" cy="43" rx="9" ry="7" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
-            <ellipse cx="63" cy="43" rx="9" ry="7" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
-            <ellipse cx="29" cy="44" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
-            <ellipse cx="63" cy="44" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
-            <circle cx="38" cy="33" r="3.4" fill="#1e293b"/><circle cx="37" cy="32" r="1.2" fill="#fff"/>
-            <circle cx="54" cy="33" r="3.4" fill="#1e293b"/><circle cx="53" cy="32" r="1.2" fill="#fff"/>
-            <polygon points="44,39 48,39 46,41.5" fill="#fb7185"/>
-            <!-- 手捧大葵花瓜子 -->
-            <ellipse cx="46" cy="54" rx="6" ry="9" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
-            <path d="M46 46 V62 M43 49 Q46 54 43 60 M49 49 Q46 54 49 60" stroke="#e2e8f0" stroke-width="1.4" fill="none"/>
+          <svg width="112" height="102" viewBox="0 0 112 102">${defs}
+            <ellipse cx="56" cy="94" rx="34" ry="5.5" fill="rgba(15,23,42,0.16)"/>
+            <!-- 圓潤麻糬身體＋立體陰影 -->
+            <path d="M24 72 C20 46 34 36 56 36 C78 36 92 46 88 72 C86 89 72 93 56 93 C40 93 26 89 24 72 Z" fill="url(#gHamFur)" stroke="#431407" stroke-width="3.2" stroke-linejoin="round"/>
+            <ellipse cx="56" cy="72" rx="20" ry="16" fill="url(#gHamBelly)"/>
+            <!-- 粉紅小肉球腳丫 -->
+            <ellipse cx="38" cy="91" rx="8" ry="4.5" fill="#fda4af" stroke="#431407" stroke-width="2.6"/>
+            <ellipse cx="74" cy="91" rx="8" ry="4.5" fill="#fda4af" stroke="#431407" stroke-width="2.6"/>
+            <!-- 圓耳朵＋內耳粉 -->
+            <circle cx="32" cy="24" r="10.5" fill="url(#gHamFur)" stroke="#431407" stroke-width="3"/>
+            <circle cx="32" cy="25" r="5.5" fill="#fda4af"/>
+            <circle cx="80" cy="24" r="10.5" fill="url(#gHamFur)" stroke="#431407" stroke-width="3"/>
+            <circle cx="80" cy="25" r="5.5" fill="#fda4af"/>
+            <!-- 澎澎大臉＋鼓爆雙頰 -->
+            <path d="M22 46 C22 24 38 18 56 18 C74 18 90 24 90 46 C94 60 80 68 56 68 C32 68 18 60 22 46 Z" fill="url(#gHamFur)" stroke="#431407" stroke-width="3.2"/>
+            <!-- 頭頂光澤＋額頭三條萌毛 -->
+            <ellipse cx="46" cy="25" rx="11" ry="4" fill="#ffffff" opacity="0.55" transform="rotate(-12 46 25)"/>
+            <path d="M56 18 Q54 11 58 10 M59 18 Q63 13 66 15" stroke="#431407" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- 塞滿瓜子的澎澎白腮幫子 -->
+            <ellipse cx="31" cy="54" rx="12" ry="9.5" fill="#fffbeb" stroke="#92400e" stroke-width="2"/>
+            <ellipse cx="81" cy="54" rx="12" ry="9.5" fill="#fffbeb" stroke="#92400e" stroke-width="2"/>
+            <!-- 漫畫風斜線腮紅 -->
+            <ellipse cx="32" cy="54" rx="7" ry="4" fill="#fb7185" opacity="0.5"/>
+            <ellipse cx="80" cy="54" rx="7" ry="4" fill="#fb7185" opacity="0.5"/>
+            <!-- 雙星光水汪汪大眼 -->
+            <circle cx="43" cy="41" r="5.2" fill="#271204"/><circle cx="41" cy="39" r="2" fill="#ffffff"/><circle cx="45" cy="43" r="1" fill="#ffffff"/>
+            <circle cx="69" cy="41" r="5.2" fill="#271204"/><circle cx="67" cy="39" r="2" fill="#ffffff"/><circle cx="71" cy="43" r="1" fill="#ffffff"/>
+            <!-- 粉紅小鼻＋ω 滿足嘴 -->
+            <ellipse cx="56" cy="48" rx="3.2" ry="2.2" fill="#fb7185"/>
+            <path d="M50 52 Q53 56 56 52 Q59 56 62 52" stroke="#431407" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <!-- 雙手抱著條紋大葵花瓜子 -->
+            <path d="M56 57 C62 59 64 71 56 77 C48 71 50 59 56 57 Z" fill="#334155" stroke="#0f172a" stroke-width="2.4"/>
+            <path d="M56 59 V75 M52.5 62 Q56 67 53 73 M59.5 62 Q56 67 59 73" stroke="#f8fafc" stroke-width="1.6" fill="none"/>
+            <ellipse cx="47" cy="67" rx="6" ry="4.5" fill="#fde68a" stroke="#431407" stroke-width="2.4"/>
+            <ellipse cx="65" cy="67" rx="6" ry="4.5" fill="#fde68a" stroke="#431407" stroke-width="2.4"/>
           </svg>`;
       } else if (s === 'tumble') {
-        // 🐹 滾輪煞車過猛翻肚暈頭轉向
+        // 🐹 LINE 貼圖級：煞車過猛在滾輪裡四腳朝天蚊香眼
         this.bodyEl.innerHTML = `
-          <svg width="96" height="84" viewBox="0 0 96 84">
-            <circle cx="48" cy="44" r="34" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="4" stroke-dasharray="10 6"/>
-            <g transform="rotate(150 48 46)">
-              <ellipse cx="48" cy="48" rx="19" ry="15" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
-              <circle cx="56" cy="36" r="15" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
-              <path d="M50 32 L54 36 M54 32 L50 36 M60 32 L64 36 M64 32 L60 36" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+          <svg width="114" height="104" viewBox="0 0 114 104">${defs}
+            <circle cx="58" cy="54" r="42" fill="url(#gWheel)" stroke="#0284c7" stroke-width="4.5"/>
+            <circle cx="58" cy="54" r="37" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 8" opacity="0.8"/>
+            <g transform="rotate(155 58 56)">
+              <ellipse cx="56" cy="60" rx="22" ry="17" fill="url(#gHamFur)" stroke="#431407" stroke-width="3"/>
+              <ellipse cx="56" cy="63" rx="14" ry="11" fill="url(#gHamBelly)"/>
+              <circle cx="68" cy="43" r="18" fill="url(#gHamFur)" stroke="#431407" stroke-width="3"/>
+              <circle cx="58" cy="29" r="6" fill="#fcd34d" stroke="#431407" stroke-width="2.4"/>
+              <circle cx="77" cy="30" r="6" fill="#fcd34d" stroke="#431407" stroke-width="2.4"/>
+              <path d="M60 40 L66 46 M66 40 L60 46 M72 40 L78 46 M78 40 L72 46" stroke="#431407" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="69" cy="51" rx="4" ry="2.5" fill="#fb7185"/>
             </g>
-            <text x="16" y="18" font-size="14">💫</text><text x="72" y="22" font-size="13">⭐</text>
+            <path d="M18 22 L22 14 L26 22 L34 26 L26 30 L22 38 L18 30 L10 26 Z" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+            <path d="M88 16 L91 10 L94 16 L100 19 L94 22 L91 28 L88 22 L82 19 Z" fill="#fb7185" stroke="#be123c" stroke-width="1.8"/>
           </svg>`;
       } else {
-        // 🐹 透明滾輪奔跑（walk / sprint 渦輪加速）
+        // 🐹 LINE 貼圖級：透明滾輪旋轉狂奔（支援高速渦輪殘影）
         const isFast = s === 'sprint';
         this.bodyEl.innerHTML = `
-          <svg width="96" height="86" viewBox="0 0 96 86">
-            <ellipse cx="48" cy="79" rx="30" ry="5" fill="rgba(15,23,42,0.15)"/>
-            <circle cx="48" cy="43" r="35" fill="rgba(56,189,248,0.13)" stroke="${isFast ? '#f59e0b' : '#38bdf8'}" stroke-width="4"/>
-            <path d="M48 8 V78 M13 43 H83" stroke="${isFast ? '#fbbf24' : '#7dd3fc'}" stroke-width="1.8" opacity="0.65"/>
-            <ellipse cx="45" cy="52" rx="18" ry="13" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
-            <ellipse cx="46" cy="55" rx="12" ry="8" fill="#fffbeb"/>
-            <circle cx="58" cy="38" r="15" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
-            <circle cx="52" cy="25" r="5" fill="#fcd34d" stroke="#92400e" stroke-width="2"/>
-            <circle cx="65" cy="26" r="5" fill="#fcd34d" stroke="#92400e" stroke-width="2"/>
-            <circle cx="63" cy="36" r="3.2" fill="#1e293b"/><circle cx="62" cy="35" r="1.1" fill="#fff"/>
-            <ellipse cx="59" cy="43" rx="4.5" ry="3" fill="#fda4af" opacity="0.88"/>
-            <circle cx="72" cy="39" r="2.2" fill="#fb7185"/>
-            ${isFast ? '<path d="M6 34 H20 M4 44 H16 M8 54 H22" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>' : ''}
+          <svg width="116" height="104" viewBox="0 0 116 104">${defs}
+            <ellipse cx="58" cy="97" rx="36" ry="5" fill="rgba(15,23,42,0.18)"/>
+            <!-- 旋轉滾輪輻條 -->
+            <circle cx="58" cy="54" r="42" fill="url(#gWheel)" stroke="${isFast ? '#f59e0b' : '#0284c7'}" stroke-width="4.8"/>
+            <g class="pet-wheel-spin">
+              <line x1="58" y1="14" x2="58" y2="94" stroke="${isFast ? '#fbbf24' : '#38bdf8'}" stroke-width="2.4" opacity="0.65"/>
+              <line x1="18" y1="54" x2="98" y2="54" stroke="${isFast ? '#fbbf24' : '#38bdf8'}" stroke-width="2.4" opacity="0.65"/>
+              <line x1="30" y1="26" x2="86" y2="82" stroke="${isFast ? '#fbbf24' : '#38bdf8'}" stroke-width="2" opacity="0.45"/>
+              <line x1="86" y1="26" x2="30" y2="82" stroke="${isFast ? '#fbbf24' : '#38bdf8'}" stroke-width="2" opacity="0.45"/>
+            </g>
+            <!-- 奔跑倉鼠身體 -->
+            <path d="M32 68 C32 48 52 44 68 50 C82 56 80 76 62 79 C42 82 32 76 32 68 Z" fill="url(#gHamFur)" stroke="#431407" stroke-width="3"/>
+            <ellipse cx="56" cy="70" rx="15" ry="9" fill="url(#gHamBelly)"/>
+            <ellipse cx="42" cy="79" rx="6.5" ry="4" fill="#fda4af" stroke="#431407" stroke-width="2.2" class="pet-leg-a"/>
+            <ellipse cx="66" cy="79" rx="6.5" ry="4" fill="#fda4af" stroke="#431407" stroke-width="2.2" class="pet-leg-b"/>
+            <!-- 圓萌大頭 -->
+            <circle cx="64" cy="31" r="6.5" fill="url(#gHamFur)" stroke="#431407" stroke-width="2.6"/><circle cx="64" cy="31" r="3" fill="#fda4af"/>
+            <circle cx="80" cy="33" r="6.5" fill="url(#gHamFur)" stroke="#431407" stroke-width="2.6"/><circle cx="80" cy="33" r="3" fill="#fda4af"/>
+            <ellipse cx="72" cy="48" rx="19" ry="17" fill="url(#gHamFur)" stroke="#431407" stroke-width="3"/>
+            <ellipse cx="68" cy="37" rx="7" ry="3" fill="#ffffff" opacity="0.5"/>
+            <circle cx="79" cy="45" r="4.4" fill="#271204"/><circle cx="77.5" cy="43.5" r="1.7" fill="#ffffff"/>
+            <ellipse cx="73" cy="54" rx="6" ry="3.8" fill="#fb7185" opacity="0.58"/>
+            <ellipse cx="90" cy="49" rx="2.8" ry="2.2" fill="#fb7185"/>
+            <path d="M82 54 Q86 58 89 54" stroke="#431407" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            ${isFast ? '<path d="M4 38 H22 M2 50 H18 M6 62 H24" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>' : ''}
           </svg>`;
       }
     } else if (t === 'capybara') {
+      const defs = `<defs>
+        <linearGradient id="gCapFur" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#c28446"/><stop offset="65%" stop-color="#9a6332"/><stop offset="100%" stop-color="#7c4a21"/></linearGradient>
+        <radialGradient id="gOrg" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fed7aa"/><stop offset="45%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></radialGradient>
+        <linearGradient id="gTub" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+      </defs>`;
       if (s === 'spa') {
-        // 🦫 迷你木桶溫泉泡湯水豚君
+        // 🦫 LINE 貼圖級：檜木溫泉桶泡湯水豚君
         this.bodyEl.innerHTML = `
-          <svg width="98" height="84" viewBox="0 0 98 84">
-            <ellipse cx="49" cy="76" rx="34" ry="5" fill="rgba(15,23,42,0.16)"/>
-            <!-- 圓滾滾水豚頭 -->
-            <ellipse cx="52" cy="38" rx="22" ry="17" fill="#a16207" stroke="#451a03" stroke-width="2.5"/>
-            <ellipse cx="64" cy="40" rx="10" ry="8" fill="#b45309"/>
-            <circle cx="38" cy="24" r="5" fill="#854d0e" stroke="#451a03" stroke-width="2.2"/>
-            <!-- 頭頂小橘子 -->
-            <circle cx="49" cy="18" r="8" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
-            <path d="M49 10 Q54 6 57 10" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <!-- 淡定閉眼 -->
-            <path d="M46 37 H55" stroke="#271204" stroke-width="2.6" stroke-linecap="round"/>
-            <ellipse cx="52" cy="43" rx="4" ry="2.2" fill="#fda4af" opacity="0.7"/>
-            <!-- 溫泉水面與木桶 -->
-            <rect x="14" y="48" width="70" height="26" rx="10" fill="#d97706" stroke="#78350f" stroke-width="2.6"/>
-            <ellipse cx="49" cy="50" rx="33" ry="6" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/>
-            <line x1="16" y1="62" x2="82" y2="62" stroke="#78350f" stroke-width="2.4"/>
+          <svg width="116" height="102" viewBox="0 0 116 102">${defs}
+            <ellipse cx="58" cy="94" rx="40" ry="5.5" fill="rgba(15,23,42,0.18)"/>
+            <!-- 圓呼呼水豚大頭 -->
+            <path d="M30 56 C28 32 42 22 62 22 C82 22 92 32 90 56 Z" fill="url(#gCapFur)" stroke="#431407" stroke-width="3.2" stroke-linejoin="round"/>
+            <ellipse cx="75" cy="45" rx="13" ry="10" fill="#b4743c" opacity="0.6"/>
+            <ellipse cx="42" cy="25" rx="6" ry="7" transform="rotate(-18 42 25)" fill="#854d0e" stroke="#431407" stroke-width="2.6"/>
+            <!-- 頭頂光亮小橘子 -->
+            <circle cx="58" cy="18" r="10" fill="url(#gOrg)" stroke="#7c2d12" stroke-width="2.6"/>
+            <ellipse cx="54" cy="14" rx="3.2" ry="1.8" fill="#ffffff" opacity="0.65" transform="rotate(-25 54 14)"/>
+            <path d="M58 8 Q65 2 69 7 Q64 11 58 8 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.8"/>
+            <!-- 佛系閉眼＋粉紅腮紅 -->
+            <path d="M50 41 Q56 44 62 41" stroke="#271204" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="56" cy="48" rx="6.5" ry="3.4" fill="#fb7185" opacity="0.55"/>
+            <!-- 溫泉水面與檜木桶 -->
+            <rect x="16" y="56" width="84" height="36" rx="12" fill="url(#gTub)" stroke="#431407" stroke-width="3.2"/>
+            <ellipse cx="58" cy="58" rx="40" ry="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2.4"/>
+            <ellipse cx="44" cy="58" rx="10" ry="2.6" fill="#ffffff" opacity="0.65"/>
+            <line x1="18" y1="71" x2="98" y2="71" stroke="#431407" stroke-width="2.6"/>
+            <line x1="18" y1="82" x2="98" y2="82" stroke="#431407" stroke-width="2.6"/>
+            <!-- 溫泉標誌 -->
+            <text x="86" y="24" font-size="16">♨️</text>
           </svg>`;
       } else {
-        // 🦫 頭頂橘子淡定慢走 / 橘子彈跳 (bounce) / 雙橘疊疊樂 (cheer)
-        const orangeY = s === 'bounce' ? 4 : 16;
+        // 🦫 LINE 貼圖級：頭頂橘子淡定慢走 / 橘子彈跳 (bounce) / 雙橘疊疊樂 (cheer)
+        const orangeCls = s === 'bounce' ? 'pet-tangerine-hop' : '';
         const extraOrange = s === 'cheer'
-          ? `<circle cx="62" cy="8" r="6.5" fill="#f97316" stroke="#c2410c" stroke-width="1.8"/><path d="M62 2 Q66 -1 69 2" stroke="#16a34a" stroke-width="2" fill="none"/>`
+          ? `<circle cx="74" cy="8" r="8" fill="url(#gOrg)" stroke="#7c2d12" stroke-width="2.4"/><path d="M74 0 Q80 -5 84 0 Q79 3 74 0 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.6"/>`
           : '';
         this.bodyEl.innerHTML = `
-          <svg width="98" height="84" viewBox="0 0 98 84">
-            <ellipse cx="48" cy="76" rx="34" ry="5" fill="rgba(15,23,42,0.15)"/>
-            <ellipse cx="42" cy="56" rx="28" ry="18" fill="#a16207" stroke="#451a03" stroke-width="2.6"/>
-            <rect x="22" y="66" width="9" height="10" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
-            <rect x="54" y="66" width="9" height="10" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
-            <ellipse cx="64" cy="40" rx="21" ry="15" fill="#a16207" stroke="#451a03" stroke-width="2.6"/>
-            <circle cx="51" cy="27" r="5" fill="#854d0e" stroke="#451a03" stroke-width="2.2"/>
-            <!-- 淡定一字眼 -->
-            <path d="M62 38 H70" stroke="#271204" stroke-width="2.6" stroke-linecap="round"/>
-            <ellipse cx="66" cy="44" rx="4" ry="2.2" fill="#fda4af" opacity="0.7"/>
-            <path d="M77 44 Q82 47 84 44" stroke="#271204" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <!-- 頭頂小橘子 -->
-            <circle cx="62" cy="${orangeY + 5}" r="7.5" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
-            <path d="M62 ${orangeY - 2} Q67 ${orangeY - 6} 70 ${orangeY - 2}" stroke="#16a34a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            ${extraOrange}
+          <svg width="116" height="102" viewBox="0 0 116 102">${defs}
+            <ellipse cx="56" cy="94" rx="40" ry="5.5" fill="rgba(15,23,42,0.16)"/>
+            <!-- 圓胖胖土司麵包身材 -->
+            <path d="M16 68 C14 44 32 36 58 38 C82 40 88 52 84 72 C82 86 22 86 16 68 Z" fill="url(#gCapFur)" stroke="#431407" stroke-width="3.2" stroke-linejoin="round"/>
+            <ellipse cx="48" cy="46" rx="18" ry="6" fill="#ffffff" opacity="0.22"/>
+            <!-- 呆萌小短腿 -->
+            <rect x="26" y="76" width="11" height="15" rx="5.5" fill="#7c4a21" stroke="#431407" stroke-width="2.8" class="pet-leg-a"/>
+            <rect x="64" y="76" width="11" height="15" rx="5.5" fill="#7c4a21" stroke="#431407" stroke-width="2.8" class="pet-leg-b"/>
+            <!-- 招牌方圓水豚大頭 -->
+            <path d="M52 44 C52 24 68 20 84 22 C100 24 106 34 104 48 C102 60 88 64 70 62 C56 60 52 54 52 44 Z" fill="url(#gCapFur)" stroke="#431407" stroke-width="3.2" stroke-linejoin="round"/>
+            <ellipse cx="60" cy="24" rx="5.5" ry="6.5" transform="rotate(-18 60 24)" fill="#7c4a21" stroke="#431407" stroke-width="2.6"/>
+            <!-- 佛系一字眼＋粉紅臉頰＋微笑嘴 -->
+            <line x1="74" y1="39" x2="84" y2="39" stroke="#271204" stroke-width="3.2" stroke-linecap="round"/>
+            <ellipse cx="79" cy="47" rx="6" ry="3.4" fill="#fb7185" opacity="0.58"/>
+            <ellipse cx="98" cy="42" rx="3.2" ry="2.4" fill="#431407"/>
+            <path d="M90 51 Q95 55 100 50" stroke="#271204" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <!-- 頭頂發光小橘子（出錯時彈起再穩接！） -->
+            <g class="${orangeCls}">
+              <circle cx="74" cy="21" r="9.5" fill="url(#gOrg)" stroke="#7c2d12" stroke-width="2.6"/>
+              <ellipse cx="70" cy="17" rx="3" ry="1.8" fill="#ffffff" opacity="0.65" transform="rotate(-25 70 17)"/>
+              <path d="M74 11 Q81 5 85 10 Q80 14 74 11 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.8"/>
+              ${extraOrange}
+            </g>
           </svg>`;
       }
     } else if (t === 'penguin') {
+      const defs = `<defs>
+        <linearGradient id="gPenBlue" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+        <linearGradient id="gBeak" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+      </defs>`;
       if (s === 'slide') {
-        // 🐧 肚皮貼地高速滑冰企鵝
+        // 🐧 LINE 貼圖級：肚皮貼地高速冰上滑行企鵝
         this.bodyEl.innerHTML = `
-          <svg width="104" height="68" viewBox="0 0 104 68">
-            <ellipse cx="52" cy="60" rx="40" ry="5" fill="rgba(56,189,248,0.28)"/>
-            <ellipse cx="50" cy="44" rx="34" ry="16" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
-            <ellipse cx="52" cy="50" rx="28" ry="9" fill="#ffffff"/>
-            <circle cx="76" cy="34" r="16" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
-            <ellipse cx="80" cy="37" rx="11" ry="10" fill="#ffffff"/>
-            <circle cx="82" cy="33" r="3" fill="#0f172a"/><circle cx="81" cy="32" r="1.1" fill="#fff"/>
-            <ellipse cx="78" cy="39" rx="3.5" ry="2" fill="#fda4af"/>
-            <polygon points="88,35 100,38 88,42" fill="#fb923c" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M22 40 L6 32" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
-            <text x="6" y="20" font-size="14">❄️</text>
+          <svg width="118" height="84" viewBox="0 0 118 84">${defs}
+            <ellipse cx="58" cy="74" rx="46" ry="6" fill="rgba(56,189,248,0.34)"/>
+            <path d="M18 54 C18 32 40 24 68 28 C90 32 98 44 96 60 C94 72 22 72 18 54 Z" fill="url(#gPenBlue)" stroke="#0f172a" stroke-width="3.2"/>
+            <path d="M26 62 C36 69 82 69 92 60 C84 53 38 52 26 62 Z" fill="#ffffff"/>
+            <!-- 滑行微笑大頭 -->
+            <circle cx="86" cy="40" r="19" fill="url(#gPenBlue)" stroke="#0f172a" stroke-width="3.2"/>
+            <ellipse cx="90" cy="44" rx="13" ry="12" fill="#ffffff"/>
+            <circle cx="92" cy="39" r="4.2" fill="#0f172a"/><circle cx="90.5" cy="37.5" r="1.6" fill="#ffffff"/>
+            <ellipse cx="87" cy="47" rx="5" ry="3" fill="#fb7185" opacity="0.62"/>
+            <path d="M98 41 L113 45 L98 50 Z" fill="url(#gBeak)" stroke="#9a3412" stroke-width="2.4" stroke-linejoin="round"/>
+            <!-- 舉高歡呼的小翅膀＋冰晶 -->
+            <path d="M36 46 Q18 32 10 38" stroke="#1e293b" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M36 46 Q18 32 10 38" stroke="#475569" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <text x="6" y="24" font-size="16">❄️</text><text x="26" y="18" font-size="13">✨</text>
           </svg>`;
       } else {
-        // 🐧 呆萌企鵝搖擺走 / 滑倒冒星星 (slip)
+        // 🐧 LINE 貼圖級：圓滾滾呆萌小企鵝（搖擺走 / 滑倒冒星星）
         const dizzy = s === 'slip';
         this.bodyEl.innerHTML = `
-          <svg width="88" height="86" viewBox="0 0 88 86">
-            <ellipse cx="44" cy="78" rx="26" ry="5" fill="rgba(15,23,42,0.15)"/>
-            <ellipse cx="34" cy="75" rx="9" ry="4.5" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
-            <ellipse cx="54" cy="75" rx="9" ry="4.5" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
-            <ellipse cx="44" cy="50" rx="24" ry="25" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
-            <ellipse cx="46" cy="54" rx="17" ry="19" fill="#ffffff"/>
+          <svg width="106" height="102" viewBox="0 0 106 102">${defs}
+            <ellipse cx="53" cy="95" rx="30" ry="5.5" fill="rgba(15,23,42,0.16)"/>
+            <ellipse cx="40" cy="91" rx="11" ry="5.5" fill="url(#gBeak)" stroke="#9a3412" stroke-width="2.6" class="pet-leg-a"/>
+            <ellipse cx="66" cy="91" rx="11" ry="5.5" fill="url(#gBeak)" stroke="#9a3412" stroke-width="2.6" class="pet-leg-b"/>
+            <!-- 胖嘟嘟梨形企鵝身體 -->
+            <path d="M23 64 C21 36 35 20 53 20 C71 20 85 36 83 64 C81 86 68 92 53 92 C38 92 25 86 23 64 Z" fill="url(#gPenBlue)" stroke="#0f172a" stroke-width="3.2"/>
+            <path d="M33 64 C33 44 41 34 53 34 C65 34 73 44 73 64 C73 82 64 88 53 88 C42 88 33 82 33 64 Z" fill="#ffffff"/>
+            <!-- 可愛圍巾 -->
+            <path d="M30 48 Q53 56 76 48 L74 56 Q53 63 32 56 Z" fill="#f43f5e" stroke="#881337" stroke-width="2.2"/>
             <!-- 兩側小翅膀 -->
-            <ellipse cx="19" cy="${dizzy ? 38 : 50}" rx="6" ry="13" transform="rotate(${dizzy ? -45 : 18} 19 46)" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
-            <ellipse cx="69" cy="${dizzy ? 38 : 50}" rx="6" ry="13" transform="rotate(${dizzy ? 45 : -18} 69 46)" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
-            <circle cx="44" cy="30" r="19" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
-            <ellipse cx="45" cy="34" rx="14" ry="12" fill="#ffffff"/>
+            <ellipse cx="20" cy="${dizzy ? 46 : 60}" rx="7.5" ry="16" transform="rotate(${dizzy ? -48 : 16} 20 56)" fill="url(#gPenBlue)" stroke="#0f172a" stroke-width="2.8"/>
+            <ellipse cx="86" cy="${dizzy ? 46 : 60}" rx="7.5" ry="16" transform="rotate(${dizzy ? 48 : -16} 86 56)" fill="url(#gPenBlue)" stroke="#0f172a" stroke-width="2.8"/>
+            <!-- 水汪汪星光眼 / 蚊香滑倒眼 -->
             ${dizzy
-              ? '<path d="M35 28 L41 34 M41 28 L35 34 M49 28 L55 34 M55 28 L49 34" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/><text x="64" y="16" font-size="14">💫</text>'
-              : '<circle cx="38" cy="30" r="3.4" fill="#0f172a"/><circle cx="37" cy="29" r="1.2" fill="#fff"/><circle cx="52" cy="30" r="3.4" fill="#0f172a"/><circle cx="51" cy="29" r="1.2" fill="#fff"/>'}
-            <ellipse cx="33" cy="36" rx="4" ry="2.2" fill="#fda4af" opacity="0.85"/>
-            <ellipse cx="57" cy="36" rx="4" ry="2.2" fill="#fda4af" opacity="0.85"/>
-            <polygon points="41,35 49,35 45,42" fill="#fb923c" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+              ? '<path d="M39 32 L46 39 M46 32 L39 39 M60 32 L67 39 M67 32 L60 39" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/><text x="78" y="18" font-size="16">💫</text>'
+              : '<circle cx="43" cy="35" r="4.8" fill="#0f172a"/><circle cx="41.5" cy="33.5" r="1.8" fill="#ffffff"/><circle cx="63" cy="35" r="4.8" fill="#0f172a"/><circle cx="61.5" cy="33.5" r="1.8" fill="#ffffff"/>'}
+            <ellipse cx="36" cy="43" rx="5.5" ry="3" fill="#fb7185" opacity="0.62"/>
+            <ellipse cx="70" cy="43" rx="5.5" ry="3" fill="#fb7185" opacity="0.62"/>
+            <path d="M48 40 L58 40 L53 48 Z" fill="url(#gBeak)" stroke="#9a3412" stroke-width="2.2" stroke-linejoin="round"/>
           </svg>`;
       }
     } else if (t === 'panda') {
+      const defs = `<defs>
+        <radialGradient id="gPanW" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e2e8f0"/></radialGradient>
+      </defs>`;
       if (s === 'roll') {
-        // 🐼 圓滾滾黑白熊貓球
+        // 🐼 LINE 貼圖級：圓滾滾黑白熊貓球
         this.bodyEl.innerHTML = `
-          <svg width="80" height="80" viewBox="0 0 80 80">
-            <circle cx="40" cy="40" r="30" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
-            <path d="M12 30 Q40 20 68 30 L68 46 Q40 54 12 46 Z" fill="#1e293b"/>
-            <circle cx="22" cy="18" r="8" fill="#1e293b"/><circle cx="58" cy="18" r="8" fill="#1e293b"/>
-            <ellipse cx="30" cy="36" rx="5.5" ry="4.5" fill="#0f172a"/><circle cx="30" cy="35" r="2" fill="#fff"/>
-            <ellipse cx="50" cy="36" rx="5.5" ry="4.5" fill="#0f172a"/><circle cx="50" cy="35" r="2" fill="#fff"/>
+          <svg width="96" height="96" viewBox="0 0 96 96">${defs}
+            <circle cx="48" cy="48" r="36" fill="url(#gPanW)" stroke="#0f172a" stroke-width="3.4"/>
+            <path d="M14 38 Q48 26 82 38 L82 56 Q48 66 14 56 Z" fill="#1e293b"/>
+            <circle cx="24" cy="22" r="10" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+            <circle cx="72" cy="22" r="10" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+            <ellipse cx="36" cy="44" rx="7" ry="5.5" fill="#0f172a"/><circle cx="35" cy="42.5" r="2.2" fill="#ffffff"/>
+            <ellipse cx="60" cy="44" rx="7" ry="5.5" fill="#0f172a"/><circle cx="59" cy="42.5" r="2.2" fill="#ffffff"/>
+            <ellipse cx="48" cy="52" rx="3.8" ry="2.6" fill="#0f172a"/>
           </svg>`;
       } else {
-        // 🐼 啃竹子／揮竹子應援／慢走胖熊貓
+        // 🐼 LINE 貼圖級：軟萌啃竹子／揮竹子應援胖熊貓
         const hasBamboo = s === 'bamboo' || s === 'cheer';
         this.bodyEl.innerHTML = `
-          <svg width="96" height="86" viewBox="0 0 96 86">
-            <ellipse cx="46" cy="78" rx="28" ry="5" fill="rgba(15,23,42,0.15)"/>
-            <ellipse cx="46" cy="56" rx="24" ry="20" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
-            <path d="M24 46 Q46 54 68 46 L68 57 Q46 65 24 57 Z" fill="#1e293b"/>
-            <circle cx="30" cy="72" r="8" fill="#1e293b"/><circle cx="62" cy="72" r="8" fill="#1e293b"/>
-            <circle cx="26" cy="18" r="8.5" fill="#1e293b"/><circle cx="66" cy="18" r="8.5" fill="#1e293b"/>
-            <circle cx="46" cy="33" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
-            <ellipse cx="36" cy="33" rx="6.5" ry="5" transform="rotate(-15 36 33)" fill="#1e293b"/>
-            <ellipse cx="56" cy="33" rx="6.5" ry="5" transform="rotate(15 56 33)" fill="#1e293b"/>
-            <circle cx="36" cy="32" r="2.2" fill="#ffffff"/><circle cx="56" cy="32" r="2.2" fill="#ffffff"/>
-            <ellipse cx="29" cy="40" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.85"/>
-            <ellipse cx="63" cy="40" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.85"/>
-            <ellipse cx="46" cy="39" rx="3.2" ry="2.2" fill="#0f172a"/>
-            <path d="M42 43 Q46 47 50 43" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/>
-            ${hasBamboo ? `<line x1="72" y1="64" x2="84" y2="18" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/><path d="M80 28 Q90 22 88 32" fill="#4ade80"/>${s === 'cheer' ? '<text x="72" y="14" font-size="14">✨</text>' : ''}` : ''}
+          <svg width="114" height="102" viewBox="0 0 114 102">${defs}
+            <ellipse cx="54" cy="95" rx="34" ry="5.5" fill="rgba(15,23,42,0.16)"/>
+            <!-- 圓呼呼熊貓身體 -->
+            <path d="M24 68 C22 48 36 42 54 42 C72 42 86 48 84 68 C82 88 70 92 54 92 C38 92 26 88 24 68 Z" fill="url(#gPanW)" stroke="#0f172a" stroke-width="3.2"/>
+            <path d="M25 56 Q54 66 83 56 L83 68 Q54 78 25 68 Z" fill="#1e293b"/>
+            <!-- 粉紅肉球腳掌 -->
+            <circle cx="36" cy="86" r="10" fill="#1e293b" stroke="#0f172a" stroke-width="2.6"/><circle cx="36" cy="87" r="4" fill="#fda4af"/>
+            <circle cx="72" cy="86" r="10" fill="#1e293b" stroke="#0f172a" stroke-width="2.6"/><circle cx="72" cy="87" r="4" fill="#fda4af"/>
+            <!-- 圓圓黑耳朵 -->
+            <circle cx="30" cy="21" r="10.5" fill="#1e293b" stroke="#0f172a" stroke-width="2.8"/>
+            <circle cx="78" cy="21" r="10.5" fill="#1e293b" stroke="#0f172a" stroke-width="2.8"/>
+            <!-- 澎澎熊貓大頭 -->
+            <ellipse cx="54" cy="39" rx="27" ry="23" fill="url(#gPanW)" stroke="#0f172a" stroke-width="3.2"/>
+            <ellipse cx="45" cy="24" rx="10" ry="3.8" fill="#ffffff" opacity="0.7" transform="rotate(-12 45 24)"/>
+            <!-- 招牌八字黑眼圈＋雙星光眼 -->
+            <ellipse cx="42" cy="39" rx="8" ry="6.5" transform="rotate(-16 42 39)" fill="#1e293b"/>
+            <ellipse cx="66" cy="39" rx="8" ry="6.5" transform="rotate(16 66 39)" fill="#1e293b"/>
+            <circle cx="42" cy="38" r="2.8" fill="#ffffff"/><circle cx="44" cy="40.5" r="1.1" fill="#ffffff"/>
+            <circle cx="66" cy="38" r="2.8" fill="#ffffff"/><circle cx="68" cy="40.5" r="1.1" fill="#ffffff"/>
+            <!-- 粉紅腮紅＋ω 笑嘴 -->
+            <ellipse cx="33" cy="47" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.58"/>
+            <ellipse cx="75" cy="47" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.58"/>
+            <ellipse cx="54" cy="46" rx="4" ry="2.8" fill="#0f172a"/>
+            <path d="M48 51 Q51 55 54 51 Q57 55 60 51" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            ${hasBamboo ? `<g class="${s === 'cheer' ? 'pet-bamboo-wave' : ''}">
+              <line x1="84" y1="78" x2="98" y2="20" stroke="#16a34a" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="86" y1="62" x2="92" y2="63" stroke="#dcfce7" stroke-width="2"/>
+              <line x1="91" y1="42" x2="97" y2="43" stroke="#dcfce7" stroke-width="2"/>
+              <path d="M94 34 Q108 26 105 38 Q98 40 94 34 Z" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+              ${s === 'cheer' ? '<text x="86" y="16" font-size="16">✨</text>' : ''}
+            </g>` : ''}
           </svg>`;
       }
     } else if (t === 'ufo') {
-      // 🛸 迷你幽浮外星人（懸浮／牽引光束／彩虹超光速／訊號干擾）
+      // 🛸 LINE 貼圖級：玻璃光澤飛碟＋軟萌雙觸角綠外星人
       const isBeam = s === 'beam';
       const isTurbo = s === 'turbo';
       const isWobble = s === 'wobble';
       this.bodyEl.innerHTML = `
-        <svg width="104" height="90" viewBox="0 0 104 90">
-          ${isBeam ? '<polygon points="34,54 70,54 88,88 16,88" fill="rgba(56,189,248,0.28)" stroke="rgba(56,189,248,0.55)" stroke-width="1.5" stroke-dasharray="4 3"/>' : ''}
-          ${isTurbo ? '<path d="M4 42 H22 M2 48 H18 M6 54 H24" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/><path d="M8 45 H22" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>' : ''}
-          <g transform="${isWobble ? 'rotate(-14 52 44)' : ''}">
-            <!-- 玻璃罩與可愛綠外星人 -->
-            <path d="M30 40 C30 16 74 16 74 40 Z" fill="rgba(186,230,253,0.55)" stroke="#0284c7" stroke-width="2.4"/>
-            <line x1="44" y1="22" x2="40" y2="12" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="11" r="3" fill="#4ade80"/>
-            <line x1="60" y1="22" x2="64" y2="12" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><circle cx="64" cy="11" r="3" fill="#4ade80"/>
-            <circle cx="52" cy="31" r="12" fill="#4ade80" stroke="#166534" stroke-width="2"/>
-            <circle cx="47" cy="30" r="3.2" fill="#0f172a"/><circle cx="46" cy="29" r="1.1" fill="#fff"/>
-            <circle cx="57" cy="30" r="3.2" fill="#0f172a"/><circle cx="56" cy="29" r="1.1" fill="#fff"/>
-            <path d="M48 36 Q52 39 56 36" stroke="#166534" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <!-- 銀色飛碟本體＋霓虹燈珠 -->
-            <ellipse cx="52" cy="46" rx="38" ry="12" fill="#cbd5e1" stroke="#334155" stroke-width="2.6"/>
-            <ellipse cx="52" cy="49" rx="22" ry="6" fill="#64748b"/>
-            <circle cx="28" cy="46" r="3.2" fill="#facc15"/>
-            <circle cx="44" cy="49" r="3.2" fill="#38bdf8"/>
-            <circle cx="60" cy="49" r="3.2" fill="#f472b6"/>
-            <circle cx="76" cy="46" r="3.2" fill="#4ade80"/>
+        <svg width="120" height="106" viewBox="0 0 120 106">
+          <defs>
+            <linearGradient id="gUfoMetal" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f8fafc"/><stop offset="50%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/></linearGradient>
+            <linearGradient id="gUfoGlass" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/><stop offset="55%" stop-color="#7dd3fc" stop-opacity="0.45"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.28"/></linearGradient>
+            <linearGradient id="gUfoBeam" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.58"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0.04"/></linearGradient>
+          </defs>
+          ${isBeam ? '<polygon class="pet-ufo-beam" points="38,62 82,62 104,104 16,104" fill="url(#gUfoBeam)" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 4"/>' : ''}
+          ${isTurbo ? '<path d="M2 46 H26" stroke="#f43f5e" stroke-width="4.5" stroke-linecap="round"/><path d="M6 52 H28" stroke="#facc15" stroke-width="4.5" stroke-linecap="round"/><path d="M4 58 H26" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>' : ''}
+          <g transform="${isWobble ? 'rotate(-14 60 52)' : ''}">
+            <!-- 可愛雙觸角果凍綠外星人 -->
+            <line x1="50" y1="26" x2="44" y2="13" stroke="#15803d" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="12" r="4" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
+            <line x1="70" y1="26" x2="76" y2="13" stroke="#15803d" stroke-width="3" stroke-linecap="round"/><circle cx="76" cy="12" r="4" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
+            <circle cx="60" cy="36" r="15" fill="#4ade80" stroke="#14532d" stroke-width="2.8"/>
+            <circle cx="54" cy="35" r="4.2" fill="#0f172a"/><circle cx="52.5" cy="33.5" r="1.6" fill="#ffffff"/>
+            <circle cx="66" cy="35" r="4.2" fill="#0f172a"/><circle cx="64.5" cy="33.5" r="1.6" fill="#ffffff"/>
+            <ellipse cx="48" cy="40" rx="3.5" ry="2" fill="#fb7185" opacity="0.6"/>
+            <ellipse cx="72" cy="40" rx="3.5" ry="2" fill="#fb7185" opacity="0.6"/>
+            <path d="M55 42 Q60 46 65 42" stroke="#14532d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <!-- 透明泡泡玻璃罩＋弧形反光 -->
+            <path d="M32 48 C32 16 88 16 88 48 Z" fill="url(#gUfoGlass)" stroke="#0369a1" stroke-width="3"/>
+            <path d="M40 34 Q46 22 58 21" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.78"/>
+            <!-- 立體金屬飛碟本體＋發光霓虹燈 -->
+            <ellipse cx="60" cy="54" rx="44" ry="14" fill="url(#gUfoMetal)" stroke="#1e293b" stroke-width="3.2"/>
+            <ellipse cx="60" cy="59" rx="24" ry="7" fill="#475569" stroke="#1e293b" stroke-width="2.2"/>
+            <circle cx="30" cy="54" r="4.2" fill="#facc15" stroke="#854d0e" stroke-width="1.6"/>
+            <circle cx="49" cy="58" r="4.2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.6"/>
+            <circle cx="71" cy="58" r="4.2" fill="#f472b6" stroke="#9d174d" stroke-width="1.6"/>
+            <circle cx="90" cy="54" r="4.2" fill="#4ade80" stroke="#166534" stroke-width="1.6"/>
+          </g>
+        </svg>`;
+    } else if (t === 'ninja') {
+      // 🇯🇵 LINE 貼圖級：日本 Q 版小忍者（深靛頭套＋飄逸紅圍巾＋火影跑／手裏劍／煙霧彈）
+      const isSmoke = s === 'smoke';
+      const isSprint = s === 'sprint';
+      this.bodyEl.innerHTML = `
+        <svg width="114" height="104" viewBox="0 0 114 104">
+          <defs>
+            <linearGradient id="gNinSuit" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+            <linearGradient id="gNinRed" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#be123c"/></linearGradient>
+          </defs>
+          <ellipse cx="56" cy="96" rx="30" ry="5" fill="rgba(15,23,42,0.18)"/>
+          <!-- 飄逸紅圍巾尾巴 -->
+          <path class="pet-tail-wag" d="M36 60 Q14 54 6 66 Q18 72 36 68 Z" fill="url(#gNinRed)" stroke="#4c0519" stroke-width="2.6" stroke-linejoin="round"/>
+          <g transform="${isSprint ? 'rotate(14 56 62)' : ''}">
+            <!-- 忍者小身體＋十字束腰帶 -->
+            <path d="M34 62 C32 52 76 52 74 62 L76 86 C74 92 38 92 36 86 Z" fill="url(#gNinSuit)" stroke="#0f172a" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="35" y="72" width="40" height="7" rx="3" fill="url(#gNinRed)" stroke="#4c0519" stroke-width="2.2"/>
+            <ellipse cx="44" cy="91" rx="7" ry="4.5" fill="#1e293b" stroke="#0f172a" stroke-width="2.4" class="pet-leg-a"/>
+            <ellipse cx="66" cy="91" rx="7" ry="4.5" fill="#1e293b" stroke="#0f172a" stroke-width="2.4" class="pet-leg-b"/>
+            <!-- 背部武士刀柄 -->
+            <line x1="30" y1="42" x2="46" y2="62" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="29" cy="40" r="4" fill="#facc15" stroke="#854d0e" stroke-width="1.8"/>
+            <!-- Q 版圓大頭＋忍者頭套 -->
+            <circle cx="56" cy="36" r="25" fill="url(#gNinSuit)" stroke="#0f172a" stroke-width="3.2"/>
+            <ellipse cx="46" cy="20" rx="10" ry="3.6" fill="#ffffff" opacity="0.22" transform="rotate(-14 46 20)"/>
+            <!-- 紅色護額頭帶＋金屬標章 -->
+            <path d="M31 28 Q56 22 81 28 L81 36 Q56 30 31 36 Z" fill="url(#gNinRed)" stroke="#4c0519" stroke-width="2.4"/>
+            <rect x="48" y="23" width="16" height="9" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <!-- 露出水汪汪熱血大眼的臉部開口 -->
+            <rect x="37" y="34" width="38" height="15" rx="7" fill="#fde68a" stroke="#0f172a" stroke-width="2.4"/>
+            ${isSmoke
+              ? '<path d="M44 38 L50 44 M50 38 L44 44 M62 38 L68 44 M68 38 L62 44" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>'
+              : '<circle cx="47" cy="41.5" r="4.2" fill="#0f172a"/><circle cx="45.8" cy="40" r="1.6" fill="#ffffff"/><circle cx="65" cy="41.5" r="4.2" fill="#0f172a"/><circle cx="63.8" cy="40" r="1.6" fill="#ffffff"/>'}
+            <ellipse cx="41" cy="45.5" rx="3.4" ry="1.8" fill="#fb7185" opacity="0.65"/>
+            <ellipse cx="71" cy="45.5" rx="3.4" ry="1.8" fill="#fb7185" opacity="0.65"/>
+          </g>
+          ${isSmoke ? '<circle cx="24" cy="76" r="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.2" opacity="0.9"/><circle cx="88" cy="74" r="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2.2" opacity="0.9"/>' : ''}
+        </svg>`;
+    } else if (t === 'boba') {
+      // 🇹🇼 LINE 貼圖級：台灣手搖珍奶小精靈（漸層奶茶＋Q彈黑糖珍珠＋粉紅粗吸管）
+      const isSpill = s === 'spill';
+      const isShake = s === 'shake';
+      this.bodyEl.innerHTML = `
+        <svg width="110" height="106" viewBox="0 0 110 106">
+          <defs>
+            <linearGradient id="gMilkTea" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#d9a066"/><stop offset="100%" stop-color="#b4743c"/></linearGradient>
+          </defs>
+          <ellipse cx="55" cy="98" rx="30" ry="5" fill="rgba(15,23,42,0.16)"/>
+          <g transform="${isSpill ? 'rotate(24 55 64)' : (isShake ? 'rotate(-8 55 60)' : '')}">
+            <!-- 粉紅大粗吸管 -->
+            <rect x="52" y="4" width="11" height="28" rx="4" transform="rotate(8 57 18)" fill="#fb7185" stroke="#881337" stroke-width="2.8"/>
+            <!-- 圓拱透明杯蓋 -->
+            <path d="M26 32 C26 14 84 14 84 32 Z" fill="rgba(255,255,255,0.75)" stroke="#431407" stroke-width="3"/>
+            <rect x="22" y="30" width="66" height="8" rx="4" fill="#ffffff" stroke="#431407" stroke-width="2.8"/>
+            <!-- 奶茶杯身 -->
+            <path d="M27 38 L34 90 C35 95 75 95 76 90 L83 38 Z" fill="url(#gMilkTea)" stroke="#431407" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- 白色奶蓋波浪＋杯身反光 -->
+            <path d="M28 40 Q42 46 55 41 Q68 46 82 40 L83 38 L27 38 Z" fill="#fffbeb"/>
+            <line x1="34" y1="48" x2="38" y2="76" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+            <!-- 底部滿滿黑糖珍珠 -->
+            <circle cx="42" cy="84" r="6" fill="#271204"/><circle cx="40.5" cy="82.5" r="1.6" fill="#fff" opacity="0.5"/>
+            <circle cx="55" cy="86" r="6" fill="#271204"/><circle cx="53.5" cy="84.5" r="1.6" fill="#fff" opacity="0.5"/>
+            <circle cx="68" cy="84" r="6" fill="#271204"/><circle cx="66.5" cy="82.5" r="1.6" fill="#fff" opacity="0.5"/>
+            <circle cx="48" cy="76" r="5.5" fill="#271204"/>
+            <circle cx="62" cy="76" r="5.5" fill="#271204"/>
+            <!-- 可愛大眼與腮紅 -->
+            <circle cx="44" cy="56" r="4.8" fill="#271204"/><circle cx="42.5" cy="54.5" r="1.8" fill="#ffffff"/>
+            <circle cx="66" cy="56" r="4.8" fill="#271204"/><circle cx="64.5" cy="54.5" r="1.8" fill="#ffffff"/>
+            <ellipse cx="37" cy="63" rx="5" ry="2.8" fill="#fb7185" opacity="0.65"/>
+            <ellipse cx="73" cy="63" rx="5" ry="2.8" fill="#fb7185" opacity="0.65"/>
+            <path d="M50 61 Q55 66 60 61" stroke="#271204" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            ${isShake ? '<text x="86" y="34" font-size="16">✨</text><text x="8" y="42" font-size="14">✨</text>' : ''}
+          </g>
+        </svg>`;
+    } else if (t === 'taekwondo') {
+      // 🇰🇷 LINE 貼圖級：韓國跆拳道小虎（白道服＋黑帶＋迴旋踢破板）
+      const isKick = s === 'kick';
+      this.bodyEl.innerHTML = `
+        <svg width="114" height="104" viewBox="0 0 114 104">
+          <defs>
+            <radialGradient id="gTiger" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="60%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></radialGradient>
+          </defs>
+          <ellipse cx="56" cy="96" rx="30" ry="5" fill="rgba(15,23,42,0.16)"/>
+          <!-- 白色跆拳道服＋黑色領口與黑帶 -->
+          <path d="M34 58 L78 58 L80 88 C74 93 38 93 32 88 Z" fill="#ffffff" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M46 58 L56 70 L66 58" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="33" y="73" width="46" height="7" rx="3" fill="#0f172a"/>
+          <path d="M56 78 L48 92 M56 78 L65 92" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- 飛踢小虎腳 -->
+          ${isKick
+            ? '<ellipse cx="88" cy="68" rx="13" ry="6.5" transform="rotate(-18 88 68)" fill="url(#gTiger)" stroke="#431407" stroke-width="2.8"/>'
+            : '<ellipse cx="44" cy="92" rx="7.5" ry="4.5" fill="url(#gTiger)" stroke="#431407" stroke-width="2.4" class="pet-leg-a"/><ellipse cx="68" cy="92" rx="7.5" ry="4.5" fill="url(#gTiger)" stroke="#431407" stroke-width="2.4" class="pet-leg-b"/>'}
+          <!-- 圓圓虎耳與萌虎大頭 -->
+          <circle cx="34" cy="20" r="9" fill="url(#gTiger)" stroke="#431407" stroke-width="2.8"/><circle cx="34" cy="21" r="4.5" fill="#fda4af"/>
+          <circle cx="78" cy="20" r="9" fill="url(#gTiger)" stroke="#431407" stroke-width="2.8"/><circle cx="78" cy="21" r="4.5" fill="#fda4af"/>
+          <ellipse cx="56" cy="38" rx="25" ry="22" fill="url(#gTiger)" stroke="#431407" stroke-width="3.2"/>
+          <!-- 額頭王字虎紋 -->
+          <path d="M51 20 H61 M52 24 H60 M56 18 V27" stroke="#431407" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="56" cy="46" rx="13" ry="9" fill="#fffbeb"/>
+          <circle cx="44" cy="36" r="4.6" fill="#271204"/><circle cx="42.5" cy="34.5" r="1.7" fill="#ffffff"/>
+          <circle cx="68" cy="36" r="4.6" fill="#271204"/><circle cx="66.5" cy="34.5" r="1.7" fill="#ffffff"/>
+          <ellipse cx="36" cy="43" rx="5" ry="2.8" fill="#fb7185" opacity="0.6"/>
+          <ellipse cx="76" cy="43" rx="5" ry="2.8" fill="#fb7185" opacity="0.6"/>
+          <polygon points="53,42 59,42 56,45.5" fill="#fb7185"/>
+          <path d="M51 47 Q56 52 61 47" stroke="#431407" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </svg>`;
+    } else if (t === 'elephant') {
+      // 🇮🇳 LINE 貼圖級：印度節慶小象（粉藍漸層＋金色皇冠與額飾＋彩虹噴泉）
+      const isSpray = s === 'spray';
+      this.bodyEl.innerHTML = `
+        <svg width="118" height="104" viewBox="0 0 118 104">
+          <defs>
+            <radialGradient id="gEle" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#bae6fd"/><stop offset="65%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#3b82f6"/></radialGradient>
+            <linearGradient id="gGold" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+          </defs>
+          <ellipse cx="56" cy="96" rx="36" ry="5.5" fill="rgba(15,23,42,0.16)"/>
+          <!-- 圓滾滾小象身體＋節慶金紅背毯 -->
+          <ellipse cx="48" cy="68" rx="28" ry="21" fill="url(#gEle)" stroke="#1e3a8a" stroke-width="3.2"/>
+          <path d="M30 54 Q48 48 64 54 L62 72 Q48 76 32 72 Z" fill="#f43f5e" stroke="#facc15" stroke-width="2.6"/>
+          <rect x="28" y="78" width="12" height="15" rx="6" fill="url(#gEle)" stroke="#1e3a8a" stroke-width="2.8" class="pet-leg-a"/>
+          <rect x="56" y="78" width="12" height="15" rx="6" fill="url(#gEle)" stroke="#1e3a8a" stroke-width="2.8" class="pet-leg-b"/>
+          <!-- 大大招風耳 -->
+          <ellipse cx="46" cy="40" rx="16" ry="20" transform="rotate(-14 46 40)" fill="url(#gEle)" stroke="#1e3a8a" stroke-width="3"/>
+          <ellipse cx="46" cy="42" rx="10" ry="13" transform="rotate(-14 46 42)" fill="#fbcfe8"/>
+          <!-- 可愛圓象頭＋上翹長鼻子 -->
+          <circle cx="72" cy="42" r="22" fill="url(#gEle)" stroke="#1e3a8a" stroke-width="3.2"/>
+          <path d="M88 44 Q108 42 104 ${isSpray ? 18 : 28}" stroke="url(#gEle)" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path d="M88 44 Q108 42 104 ${isSpray ? 18 : 28}" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- 印度節慶小皇冠＋額頭紅點 Tilak -->
+          <polygon points="60,22 65,10 72,18 79,10 84,22" fill="url(#gGold)" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="75" cy="29" r="3" fill="#f43f5e"/>
+          <circle cx="78" cy="39" r="4.4" fill="#0f172a"/><circle cx="76.6" cy="37.6" r="1.6" fill="#ffffff"/>
+          <ellipse cx="72" cy="47" rx="5.5" ry="3" fill="#fb7185" opacity="0.62"/>
+        </svg>`;
+    } else if (t === 'cowboy') {
+      // 🇺🇸 LINE 貼圖級：西部牛仔小騎士（大牛仔帽＋紅領巾＋金星警徽＋套索）
+      const isHatFlip = s === 'hatflip';
+      const isLasso = s === 'lasso';
+      this.bodyEl.innerHTML = `
+        <svg width="116" height="106" viewBox="0 0 116 106">
+          <defs>
+            <linearGradient id="gHat" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
+            <linearGradient id="gDenim" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+          </defs>
+          <ellipse cx="58" cy="98" rx="30" ry="5" fill="rgba(15,23,42,0.16)"/>
+          ${isLasso ? '<ellipse cx="86" cy="18" rx="22" ry="8" fill="none" stroke="#facc15" stroke-width="3.2" stroke-dasharray="6 3"/>' : ''}
+          <!-- 牛仔背心身體＋紅三角領巾＋金星警徽 -->
+          <path d="M36 62 L80 62 L82 89 C76 94 40 94 34 89 Z" fill="url(#gDenim)" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
+          <polygon points="44,62 72,62 58,76" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.4" stroke-linejoin="round"/>
+          <polygon points="71,70 73,75 78,75 74,78 75,83 71,80 67,83 68,78 64,75 69,75" fill="#facc15" stroke="#92400e" stroke-width="1.4"/>
+          <ellipse cx="46" cy="93" rx="8" ry="4.8" fill="#78350f" stroke="#431407" stroke-width="2.4" class="pet-leg-a"/>
+          <ellipse cx="70" cy="93" rx="8" ry="4.8" fill="#78350f" stroke="#431407" stroke-width="2.4" class="pet-leg-b"/>
+          <!-- 陽光Q版圓臉 -->
+          <circle cx="58" cy="44" r="22" fill="#fde68a" stroke="#431407" stroke-width="3.2"/>
+          <circle cx="49" cy="44" r="4.4" fill="#271204"/><circle cx="47.6" cy="42.5" r="1.6" fill="#ffffff"/>
+          <circle cx="67" cy="44" r="4.4" fill="#271204"/><circle cx="65.6" cy="42.5" r="1.6" fill="#ffffff"/>
+          <ellipse cx="41" cy="50" rx="4.8" ry="2.6" fill="#fb7185" opacity="0.6"/>
+          <ellipse cx="75" cy="50" rx="4.8" ry="2.6" fill="#fb7185" opacity="0.6"/>
+          <path d="M52 53 Q58 58 64 53" stroke="#431407" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- 超大招牌西部牛仔帽（出錯時往上彈跳！） -->
+          <g class="${isHatFlip ? 'pet-tangerine-hop' : ''}">
+            <path d="M18 30 Q58 38 98 30 Q92 22 76 23 L72 9 Q58 14 44 9 L40 23 Q24 22 18 30 Z" fill="url(#gHat)" stroke="#431407" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M40 22 Q58 26 76 22" stroke="#facc15" stroke-width="3.5" fill="none"/>
           </g>
         </svg>`;
     }

@@ -481,18 +481,20 @@ const PetEngine = {
             <ellipse cx="48" cy="71" rx="7" ry="4.5" fill="#fff7ed" stroke="#9a3412" stroke-width="2.2"/>
           </svg>`;
       } else {
-        // 🐱 Q 版橘貓開心晃悠散步
+        // 🐱 LINE 貼圖級：橘貓開心晃悠散步（漸層橘毛＋頭頂高光＋雙星光大眼）
         this.bodyEl.innerHTML = `
-          <svg width="96" height="76" viewBox="0 0 96 76">
-            <ellipse cx="48" cy="69" rx="28" ry="5" fill="rgba(15,23,42,0.14)"/>
-            <path class="pet-tail-wag" d="M22 46 Q8 32 16 16" stroke="#fb923c" stroke-width="8" fill="none" stroke-linecap="round"/>
-            <ellipse cx="42" cy="48" rx="21" ry="15" fill="#fdba74" stroke="#9a3412" stroke-width="2.6"/>
+          <svg width="108" height="88" viewBox="0 0 96 76">
+            <defs><radialGradient id="gCatWalk" cx="38%" cy="28%" r="72%"><stop offset="0%" stop-color="#ffedd5"/><stop offset="50%" stop-color="#fdba74"/><stop offset="100%" stop-color="#f97316"/></radialGradient></defs>
+            <ellipse cx="48" cy="69" rx="28" ry="5" fill="rgba(15,23,42,0.16)"/>
+            <path class="pet-tail-wag" d="M22 46 Q8 32 16 16" stroke="#fb923c" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="42" cy="48" rx="21" ry="15" fill="url(#gCatWalk)" stroke="#431407" stroke-width="3"/>
             <ellipse cx="44" cy="54" rx="13" ry="7" fill="#fff7ed"/>
-            <ellipse class="pet-leg-a" cx="30" cy="63" rx="6" ry="5" fill="#fff7ed" stroke="#9a3412" stroke-width="2.2"/>
-            <ellipse class="pet-leg-b" cx="41" cy="64" rx="6" ry="5" fill="#fff7ed" stroke="#9a3412" stroke-width="2.2"/>
-            <ellipse class="pet-leg-b" cx="52" cy="63" rx="6" ry="5" fill="#fff7ed" stroke="#9a3412" stroke-width="2.2"/>
-            <ellipse class="pet-leg-a" cx="62" cy="64" rx="6" ry="5" fill="#fff7ed" stroke="#9a3412" stroke-width="2.2"/>
-            <circle cx="62" cy="30" r="20" fill="#fdba74" stroke="#9a3412" stroke-width="2.6"/>
+            <ellipse class="pet-leg-a" cx="30" cy="63" rx="6" ry="5" fill="#fff7ed" stroke="#431407" stroke-width="2.4"/>
+            <ellipse class="pet-leg-b" cx="41" cy="64" rx="6" ry="5" fill="#fff7ed" stroke="#431407" stroke-width="2.4"/>
+            <ellipse class="pet-leg-b" cx="52" cy="63" rx="6" ry="5" fill="#fff7ed" stroke="#431407" stroke-width="2.4"/>
+            <ellipse class="pet-leg-a" cx="62" cy="64" rx="6" ry="5" fill="#fff7ed" stroke="#431407" stroke-width="2.4"/>
+            <circle cx="62" cy="30" r="20" fill="url(#gCatWalk)" stroke="#431407" stroke-width="3"/>
+            <ellipse cx="55" cy="18" rx="8" ry="3" fill="#ffffff" opacity="0.52" transform="rotate(-14 55 18)"/>
             <path d="M47 16 L45 3 L57 12 Z" fill="#fdba74" stroke="#9a3412" stroke-width="2.4" stroke-linejoin="round"/>
             <path d="M48 13 L47 7 L54 12 Z" fill="#fda4af"/>
             <path d="M66 12 L78 3 L76 16 Z" fill="#fdba74" stroke="#9a3412" stroke-width="2.4" stroke-linejoin="round"/>
@@ -563,19 +565,21 @@ const PetEngine = {
             <line class="pet-dog-tongue" x1="46" y1="38" x2="46" y2="45" stroke="#be123c" stroke-width="1.4" stroke-linecap="round"/>
           </svg>`;
       } else {
-        // 🐶 Q 版柴犬散步 / 追尾巴繞圈跑
+        // 🐶 LINE 貼圖級：柴犬散步 / 追尾巴繞圈跑（漸層柴毛＋頭頂高光＋厚實描邊）
         const isSpin = (s === 'spin');
         this.bodyEl.innerHTML = `
-          <svg width="96" height="76" viewBox="0 0 96 76">
-            <ellipse cx="48" cy="69" rx="28" ry="5" fill="rgba(15,23,42,0.14)"/>
-            <circle class="pet-tail-wag" cx="20" cy="40" r="8" fill="#fbbf24" stroke="#92400e" stroke-width="2.4"/>
-            <ellipse cx="44" cy="48" rx="22" ry="15" fill="#fbbf24" stroke="#92400e" stroke-width="2.6"/>
+          <svg width="108" height="88" viewBox="0 0 96 76">
+            <defs><radialGradient id="gShiba" cx="38%" cy="28%" r="72%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="52%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></radialGradient></defs>
+            <ellipse cx="48" cy="69" rx="28" ry="5" fill="rgba(15,23,42,0.16)"/>
+            <circle class="pet-tail-wag" cx="20" cy="40" r="8" fill="url(#gShiba)" stroke="#431407" stroke-width="2.8"/>
+            <ellipse cx="44" cy="48" rx="22" ry="15" fill="url(#gShiba)" stroke="#431407" stroke-width="3"/>
             <ellipse cx="46" cy="54" rx="14" ry="8" fill="#fffbeb"/>
-            <ellipse class="pet-leg-a" cx="31" cy="63" rx="6" ry="5" fill="#fffbeb" stroke="#92400e" stroke-width="2.2"/>
-            <ellipse class="pet-leg-b" cx="42" cy="64" rx="6" ry="5" fill="#fffbeb" stroke="#92400e" stroke-width="2.2"/>
-            <ellipse class="pet-leg-b" cx="54" cy="63" rx="6" ry="5" fill="#fffbeb" stroke="#92400e" stroke-width="2.2"/>
-            <ellipse class="pet-leg-a" cx="63" cy="64" rx="6" ry="5" fill="#fffbeb" stroke="#92400e" stroke-width="2.2"/>
-            <circle cx="64" cy="30" r="20" fill="#fbbf24" stroke="#92400e" stroke-width="2.6"/>
+            <ellipse class="pet-leg-a" cx="31" cy="63" rx="6" ry="5" fill="#fffbeb" stroke="#431407" stroke-width="2.4"/>
+            <ellipse class="pet-leg-b" cx="42" cy="64" rx="6" ry="5" fill="#fffbeb" stroke="#431407" stroke-width="2.4"/>
+            <ellipse class="pet-leg-b" cx="54" cy="63" rx="6" ry="5" fill="#fffbeb" stroke="#431407" stroke-width="2.4"/>
+            <ellipse class="pet-leg-a" cx="63" cy="64" rx="6" ry="5" fill="#fffbeb" stroke="#431407" stroke-width="2.4"/>
+            <circle cx="64" cy="30" r="20" fill="url(#gShiba)" stroke="#431407" stroke-width="3"/>
+            <ellipse cx="57" cy="17" rx="7.5" ry="2.8" fill="#ffffff" opacity="0.5" transform="rotate(-14 57 17)"/>
             <path d="M47 32 C48 48 80 48 81 32 C74 37 54 37 47 32 Z" fill="#fffbeb"/>
             <path d="M49 16 L47 3 L59 12 Z" fill="#fbbf24" stroke="#92400e" stroke-width="2.4" stroke-linejoin="round"/>
             <path d="M68 12 L80 3 L78 16 Z" fill="#fbbf24" stroke="#92400e" stroke-width="2.4" stroke-linejoin="round"/>
@@ -611,17 +615,18 @@ const PetEngine = {
             <circle cx="39" cy="44" r="3" fill="#f43f5e"/>
           </svg>`;
       } else {
-        // 🦖 Q 版胖嘟嘟翠綠小恐龍（耀西風圓頭＋奶油條紋肚＋橘黃圓背刺＋撞牆蚊香眼）
+        // 🦖 LINE 貼圖級：胖嘟嘟翠綠小恐龍（立體漸層綠＋橘黃背刺＋粗描邊）
         const dizzy = (s === 'bonk' || s === 'fall');
         this.bodyEl.innerHTML = `
-          <svg width="102" height="84" viewBox="0 0 102 84">
-            <ellipse cx="48" cy="76" rx="28" ry="5" fill="rgba(15,23,42,0.14)"/>
+          <svg width="114" height="94" viewBox="0 0 102 84">
+            <defs><radialGradient id="gDino" cx="38%" cy="28%" r="72%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="52%" stop-color="#4ade80"/><stop offset="100%" stop-color="#16a34a"/></radialGradient></defs>
+            <ellipse cx="48" cy="76" rx="28" ry="5" fill="rgba(15,23,42,0.16)"/>
             <!-- 圓圓橘黃背刺 -->
-            <circle cx="24" cy="40" r="6" fill="#fbbf24" stroke="#166534" stroke-width="2"/>
-            <circle cx="33" cy="30" r="6.5" fill="#fbbf24" stroke="#166534" stroke-width="2"/>
-            <circle cx="44" cy="22" r="6.5" fill="#fbbf24" stroke="#166534" stroke-width="2"/>
+            <circle cx="24" cy="40" r="6" fill="#fbbf24" stroke="#14532d" stroke-width="2.4"/>
+            <circle cx="33" cy="30" r="6.5" fill="#fbbf24" stroke="#14532d" stroke-width="2.4"/>
+            <circle cx="44" cy="22" r="6.5" fill="#fbbf24" stroke="#14532d" stroke-width="2.4"/>
             <!-- 肥嘟嘟小尾巴 -->
-            <path d="M10 56 C16 42 28 42 36 52 L28 66 C18 66 10 62 10 56 Z" fill="#4ade80" stroke="#166534" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M10 56 C16 42 28 42 36 52 L28 66 C18 66 10 62 10 56 Z" fill="url(#gDino)" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
             <!-- 胖嘟嘟圓身體＋奶油條紋肚皮 -->
             <ellipse cx="46" cy="54" rx="22" ry="18" fill="#4ade80" stroke="#166534" stroke-width="2.6"/>
             <path d="M46 40 C60 40 66 50 62 64 C55 68 46 68 42 64 C40 54 40 44 46 40 Z" fill="#fef9c3"/>

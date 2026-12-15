@@ -28,15 +28,15 @@ Combina libremente **17 teclados × 17 idiomas de interfaz × matriz de traducci
     - Medidor en vivo de velocidad y precisión de los últimos 10 segundos
     - Fuegos artificiales al llegar a 30 combos, globo de presión (explota tras 5 errores) y mensajes dinámicos de ánimo o pique
     - **Corredor Fantasma F1 a 60fps** adaptativo, Top 10 local y póster PNG de podio para la clase
-    - **Mascotas Chibi en pantalla** (gato, cachorro shiba y pequeño dinosaurio)
+    - **13 Mascotas y Personajes Culturales estilo Sticker LINE** (gato, shiba, dino, hámster, capibara, pingüino, panda, OVNI + 🇯🇵 Ninja, 🇹🇼 Boba de Taiwán, 🇰🇷 Tigre Taekwondo, 🇮🇳 Elefante Festivo y 🇺🇸 Vaquero)
 - **🎨 Estudio de 5 Tarjetas de Resultados + Compartir en Redes y 12 Temas (WCAG 1.4.1 AAA)**
   - Genera tarjetas PNG HD (16:9 y 9:16) en 5 estilos (**Carta Holo**, **Neón Cyber**, **Diploma**, **Rango Gamer**, **Tarjeta Literaria**) y compártelas en 1 clic en **IG/Stories, LINE, X, Threads, Facebook, WhatsApp, Telegram y Reddit**.
   - **12 temas bien diferenciados (4 Claros / 4 Oscuros / 4 Alto Contraste y Accesibilidad)**: el modo para daltonismo aplica **triple codificación WCAG 1.4.1 AAA (paleta Okabe-Ito × alternancia de luminosidad × símbolos geométricos y bordes)**, totalmente legible para protanopía, deuteranopía, tritanopía y acromatopsia.
 - **⏱️ Tests de Tiempo, 🎧 Dictado de Audio, 🎹 Sonidos ASMR Mecánicos y 🖐️ Modo Adaptativo**
-  - **🎧 Modo Dictado** (pista de 2 letras / 1ª letra / oculto total + `Tab` para espiar 1,5s), **🎹 Sonidos mecánicos ASMR** (Thocky, Azul, Máquina Vintage con timbre), **📈 Gráfica de Progreso (20 sesiones)** y **🕶️ Teclas en Blanco**.
-  - Lectura **WPM + kpm**, mazo **💻 Números y Código**, **🔥 Meta Diaria**, **📖 Cuaderno de Errores** y **modo de una mano / dedos activos** con ocultación automática de dedos y palmas sin uso.
+  - **🎧 Modo Dictado** (pista de 2 letras / 1ª letra / oculto total + `Tab` para espiar 1,5s), **✈️ Pack de Frases de Viaje y Uso Diario en 17 Idiomas** (saludos, café, direcciones), **🎹 Sonidos mecánicos ASMR** (Thocky, Azul, Máquina Vintage con timbre), **🐢 Análisis de Teclas más Lentas (ms) + Práctica en 1 clic**, **🗓️ Mapa de Calor de Rachas (12 semanas)**, **📈 Gráfica de Progreso (20 sesiones)** y **🕶️ Teclas en Blanco**.
+  - Lectura **WPM + kpm**, mazo **💻 Números y Código**, **🔥 Meta Diaria**, **📖 Cuaderno de Errores** y **modo de una mano / dedos activos / barra espaciadora con ambos pulgares**.
 - **🏫 Modo Aula y 100% Offline (`Ctrl + S` / PWA)**
-  - **100% de la interfaz traducida de forma nativa en los 17 idiomas (529/529 claves)**. Creación de tareas por enlace sin servidor y corrección masiva en 10 segundos.
+  - **100% de la interfaz traducida de forma nativa en los 17 idiomas (564/564 claves)**. Creación de tareas por enlace sin servidor y corrección masiva en 10 segundos.
   - Pulsa `Ctrl + S` para guardar un **único archivo HTML (~3,3 MB)** que funciona sin Internet en cualquier aula de informática, o instálalo como **aplicación de escritorio PWA** desde Chrome/Edge.
 
 ---

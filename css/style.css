@@ -362,13 +362,33 @@ body {
 
 /* 嚴格固定高度題目框：無論內容多寡絕不撐開高度 */
 #typing-display-box {
-  height: clamp(128px, 22vh, 176px);
+  height: clamp(140px, 23vh, 188px);
   flex: none;
+  padding-top: 2.35rem;
+  padding-bottom: 1.55rem;
   background-color: var(--prompt-card-bg);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
   overflow: hidden;
   transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+/* 文章／實境短句底緣進度條：鎖定在最下緣，絕不漂移重疊句子文字 */
+#article-progress-wrap {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 7px;
+  z-index: 15;
+  color: var(--text-muted);
+}
+#article-progress-label,
+#article-timer-label {
+  color: var(--text-main);
+  font-weight: 800;
+}
+#phrase-gloss-line {
+  color: var(--text-muted);
 }
 
 /* 錯誤震動動畫 */
@@ -1065,4 +1085,115 @@ body.fx-screen-shake {
 @keyframes rocketThrustAnim {
   0%, 100% { margin-top: 0px; }
   50%      { margin-top: -2px; }
+}
+
+/* ==================== 聽寫選單與題目區 HUD 高對比自適應（深／淺主題全相容） ==================== */
+#dictation-mode-select {
+  background-color: var(--bg-surface-alt);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+#dictation-mode-select.dictation-active {
+  background-color: rgba(124, 58, 237, 0.13);
+  border-color: rgba(124, 58, 237, 0.48);
+  color: #5b21b6;
+}
+html.theme-dark #dictation-mode-select.dictation-active,
+html.theme-forest #dictation-mode-select.dictation-active,
+html.theme-warmdark #dictation-mode-select.dictation-active,
+html.theme-lavender_dark #dictation-mode-select.dictation-active,
+html.theme-hc_dark #dictation-mode-select.dictation-active,
+html.theme-amber_dark #dictation-mode-select.dictation-active {
+  background-color: rgba(167, 139, 250, 0.20);
+  border-color: rgba(196, 181, 253, 0.55);
+  color: #e9d5ff;
+}
+
+#btn-open-travel {
+  background-color: rgba(16, 185, 129, 0.11);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  color: #047857;
+}
+html.theme-dark #btn-open-travel,
+html.theme-forest #btn-open-travel,
+html.theme-warmdark #btn-open-travel,
+html.theme-lavender_dark #btn-open-travel,
+html.theme-hc_dark #btn-open-travel,
+html.theme-amber_dark #btn-open-travel {
+  background-color: rgba(52, 211, 153, 0.15);
+  border-color: rgba(110, 231, 183, 0.45);
+  color: #6ee7b7;
+}
+
+/* 題目區左上角：醒目即時速度 & 準確率 HUD */
+.hud-speed-pill {
+  background-color: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(14, 165, 233, 0.40);
+  color: #0369a1;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.08);
+}
+.hud-speed-pill .hud-acc-val {
+  color: #059669;
+}
+html.theme-dark .hud-speed-pill,
+html.theme-forest .hud-speed-pill,
+html.theme-warmdark .hud-speed-pill,
+html.theme-lavender_dark .hud-speed-pill,
+html.theme-hc_dark .hud-speed-pill,
+html.theme-amber_dark .hud-speed-pill {
+  background-color: rgba(56, 189, 248, 0.18);
+  border-color: rgba(125, 211, 252, 0.52);
+  color: #bae6fd;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+html.theme-dark .hud-speed-pill .hud-acc-val,
+html.theme-forest .hud-speed-pill .hud-acc-val,
+html.theme-warmdark .hud-speed-pill .hud-acc-val,
+html.theme-lavender_dark .hud-speed-pill .hud-acc-val,
+html.theme-hc_dark .hud-speed-pill .hud-acc-val,
+html.theme-amber_dark .hud-speed-pill .hud-acc-val {
+  color: #6ee7b7;
+}
+
+/* 題目區右上角：近10秒 & Combo 高對比角標 */
+#rolling-10s-badge {
+  background-color: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(14, 165, 233, 0.40);
+  color: #0369a1;
+}
+#combo-badge {
+  background-color: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #b45309;
+}
+html.theme-dark #rolling-10s-badge,
+html.theme-forest #rolling-10s-badge,
+html.theme-warmdark #rolling-10s-badge,
+html.theme-lavender_dark #rolling-10s-badge,
+html.theme-hc_dark #rolling-10s-badge,
+html.theme-amber_dark #rolling-10s-badge {
+  background-color: rgba(56, 189, 248, 0.18);
+  border-color: rgba(125, 211, 252, 0.48);
+  color: #7dd3fc;
+}
+html.theme-dark #combo-badge,
+html.theme-forest #combo-badge,
+html.theme-warmdark #combo-badge,
+html.theme-lavender_dark #combo-badge,
+html.theme-hc_dark #combo-badge,
+html.theme-amber_dark #combo-badge {
+  background-color: rgba(251, 191, 36, 0.20);
+  border-color: rgba(252, 211, 77, 0.55);
+  color: #fde68a;
+}
+html.theme-dark .rolling-10s-fever,
+html.theme-forest .rolling-10s-fever,
+html.theme-warmdark .rolling-10s-fever,
+html.theme-lavender_dark .rolling-10s-fever,
+html.theme-hc_dark .rolling-10s-fever,
+html.theme-amber_dark .rolling-10s-fever {
+  background-color: rgba(245, 158, 11, 0.28) !important;
+  color: #fde68a !important;
+  border-color: rgba(251, 191, 36, 0.65) !important;
 }

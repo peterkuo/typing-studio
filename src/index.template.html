@@ -122,19 +122,11 @@
       </div>
 
       <!-- 第 2 列（固定不位移的課程與功能列）：課程練習＋課程選單 ｜ 詞彙實戰 ｜ 學習報告 · 👩‍🏫 作業／批改 -->
+      <!-- 第 2 列（純粹同級主分頁導覽列，課次選單移至第 3 列，版面完全對齊不擠壓） -->
       <div id="header-row-2" class="flex flex-wrap items-center justify-center gap-2 pt-1.5 border-t border-slate-400/20 text-xs">
         <button data-tab="lessons" data-i18n="navLessons" class="nav-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white">課程練習</button>
-
-        <!-- 課程選單常駐可見（不因切到詞彙實戰而消失，選課立即進入該課） -->
-        <div id="lesson-controls" class="flex items-center justify-center gap-1.5">
-          <select id="lesson-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
-          <span id="weak-drill-badge" data-i18n="weakBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-600 border border-rose-500/30">弱點特訓中</span>
-          <span id="lesson-new-keys-info" class="hidden xl:inline opacity-70 font-medium"></span>
-        </div>
-
-        <span class="opacity-25 px-0.5">|</span>
-
         <button data-tab="words" data-i18n="navWords" class="nav-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">詞彙實戰</button>
+        <button data-tab="phrases" data-i18n="travelBtn" class="nav-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">✈️ 實境短句</button>
 
         <span class="opacity-25 px-0.5">|</span>
 
@@ -143,9 +135,16 @@
         <button id="btn-open-mp" data-i18n="navMp" type="button" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors text-rose-600 dark:text-rose-400 opacity-90 hover:opacity-100 hover:bg-rose-500/15 cursor-pointer">🏁 多人對戰</button>
       </div>
 
-      <!-- 第 3 列（動作與練習選項列，僅練習頁顯示；詞彙詞庫設定在此獨立顯示，不推動第 2 列按鈕） -->
+      <!-- 第 3 列（動作與各分頁專屬子選項列：課程／詞彙／實境短句各自獨立顯示） -->
       <div id="drawer-practice-controls" class="flex flex-col items-center gap-1.5 pt-1.5 border-t border-slate-400/15 text-xs sm:text-sm font-bold">
-        <!-- 詞彙實戰詞庫與釋義設定（僅詞彙實戰分頁顯示） -->
+        <!-- 課程練習專屬列（僅課程練習分頁顯示） -->
+        <div id="lesson-controls" class="flex items-center justify-center gap-1.5 flex-wrap">
+          <select id="lesson-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <span id="weak-drill-badge" data-i18n="weakBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-600 border border-rose-500/30">弱點特訓中</span>
+          <span id="lesson-new-keys-info" class="hidden xl:inline opacity-70 font-medium"></span>
+        </div>
+
+        <!-- 詞彙實戰高頻控制列（單行精簡：詞庫、聽寫、低頻進階收進「詞庫設定 ▾」） -->
         <div id="word-controls" class="hidden flex items-center justify-center gap-1.5 flex-wrap">
           <select id="zh-deck-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="en-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
@@ -153,37 +152,40 @@
           <select id="ko-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="es-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
           <select id="global-deck-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
-          <select id="ja-romaji-style-select" class="hidden text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <option value="hepburn" data-i18n="romajiStyleHepburn">赫本式 (shi/chi/tsu)</option>
-            <option value="kunrei" data-i18n="romajiStyleKunrei">訓令式 (si/ti/tu)</option>
-          </select>
-          <select id="word-freq-mode" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <option value="zipf" data-i18n="freqZipf">依真實詞頻機率抽選 (預設)</option>
-            <option value="uniform" data-i18n="freqUniform">完全均等亂數</option>
-            <option value="rare" data-i18n="freqRare">進階中低頻加強</option>
-          </select>
-          <div id="word-band-picker" class="inline-flex items-center">
-            <button type="button" id="btn-word-band-picker" class="px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:bg-slate-400/15 text-xs sm:text-sm font-bold flex items-center gap-1 transition cursor-pointer">
-              <span data-i18n="wordBandsLabel" class="opacity-75">分段：</span>
-              <span id="word-band-summary" class="text-sky-600 dark:text-sky-400">全部</span>
-              <span class="text-[10px] opacity-65">▾</span>
-            </button>
-          </div>
-          <span data-i18n="glossLabel" class="font-bold opacity-75">釋義：</span>
-          <select id="words-gloss-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
-          <select id="dictation-mode-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300 focus:outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer">
+          <select id="dictation-mode-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
             <option value="off" data-i18n="dictationOff">👁️ 正常顯示</option>
-            <option value="hint2" data-i18n="dictationHint2">🎧 聽寫（提示 2 字）</option>
+            <option value="first_last" data-i18n="dictationFirstLast">🎧 聽寫（提示首尾）</option>
+            <option value="vowels" data-i18n="dictationVowels">🎧 聽寫（提示母音）</option>
+            <option value="random" data-i18n="dictationRandom">🎧 聽寫（隨機遮罩）</option>
             <option value="hint1" data-i18n="dictationHint1">🎧 聽寫（提示首字）</option>
             <option value="blind" data-i18n="dictationBlind">🎧 聽寫（全遮罩）</option>
           </select>
-          <button id="btn-open-import" data-i18n="customImportBtn" class="px-2.5 py-0.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 text-xs sm:text-sm font-bold transition">
-            ＋ 自訂詞庫
+          <button id="btn-word-adv-pop" type="button" class="px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:bg-slate-400/15 text-xs sm:text-sm font-bold flex items-center gap-1 transition cursor-pointer">
+            <span data-i18n="wordAdvMenuBtn">⚙️ 詞庫設定</span><span class="text-[10px] opacity-65">▾</span>
           </button>
-          <span id="word-pool-count" class="hidden xl:inline opacity-70 font-medium"></span>
         </div>
 
-        <div class="flex items-center justify-center gap-3 flex-wrap">
+        <!-- ✈️ 實境短句專屬控制列（6 大情境 × 每項 100 句，支援順序／隨機無縫連續連打） -->
+        <div id="phrases-controls" class="hidden flex items-center justify-center gap-2 flex-wrap">
+          <select id="phrases-cat-select" class="text-xs sm:text-sm font-bold rounded-lg px-2.5 py-0.5 border border-emerald-500/40 bg-emerald-500/10 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+            <option value="all" data-i18n="travelCatAll">🌍 全部 6 大生活情境 (600 句)</option>
+            <option value="greet" data-i18n="travelCatGreet">👋 打招呼與自我介紹</option>
+            <option value="cafe" data-i18n="travelCatCafe">☕ 咖啡廳與餐廳點餐</option>
+            <option value="trip" data-i18n="travelCatTrip">✈️ 旅遊問路與交通</option>
+            <option value="shop" data-i18n="travelCatShop">🛍️ 購物與結帳</option>
+            <option value="hotel" data-i18n="travelCatHotel">🏨 飯店與緊急求助</option>
+            <option value="daily" data-i18n="travelCatDaily">💬 日常生活與校園職場</option>
+          </select>
+          <select id="phrases-flow-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+            <option value="seq" data-i18n="phraseFlowSeq">🔁 順序連續</option>
+            <option value="random" data-i18n="phraseFlowRand">🔀 隨機連續</option>
+          </select>
+          <span id="phrases-idx-badge" class="px-2 py-0.5 rounded-lg border border-slate-400/30 text-xs font-black tabular-nums opacity-85">1 / 600</span>
+          <button id="btn-phrase-next" type="button" data-i18n="phraseNextBtn" class="px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:bg-slate-400/15 text-xs sm:text-sm font-bold transition cursor-pointer">▶ 下一句</button>
+          <button id="btn-phrase-random" type="button" data-i18n="phraseRandomBtn" class="px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:bg-slate-400/15 text-xs sm:text-sm font-bold transition cursor-pointer">🎲 隨機一句</button>
+        </div>
+
+        <div class="flex items-center justify-center gap-2.5 flex-wrap">
           <button type="button" id="btn-zh-pinyin-script" class="hidden px-2.5 py-0.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 text-xs sm:text-sm font-bold transition cursor-pointer">
             繁體字 ⇄
           </button>
@@ -192,10 +194,6 @@
           <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
             <input type="checkbox" id="toggle-hands" checked class="w-4 h-4 accent-sky-600 cursor-pointer">
             <span data-i18n="toggleHands">浮動手形</span>
-          </label>
-          <label id="wrap-toggle-en-legends" class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
-            <input type="checkbox" id="toggle-en-legends" checked class="w-4 h-4 accent-sky-600 cursor-pointer">
-            <span id="lbl-toggle-en-legends" data-i18n="toggleEnLegends">英文鍵位</span>
           </label>
           <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
             <input type="checkbox" id="toggle-sound" checked class="w-4 h-4 accent-sky-600 cursor-pointer">
@@ -209,14 +207,12 @@
             <option value="blue" data-i18n="soundBlue">⌨️ 清脆青軸</option>
             <option value="typewriter" data-i18n="soundTypewriter">📠 復古打字機</option>
           </select>
-          <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
-            <input type="checkbox" id="toggle-projector" class="w-4 h-4 accent-sky-600 cursor-pointer">
-            <span data-i18n="toggleProjector">大字體</span>
-          </label>
-          <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
-            <input type="checkbox" id="toggle-blank-keycaps" class="w-4 h-4 accent-sky-600 cursor-pointer">
-            <span data-i18n="toggleBlankKeycaps">🕶️ 無刻鍵帽</span>
-          </label>
+          <select id="timed-mode-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-sky-500/35 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+            <option value="0" data-i18n="timedOff">∞ 自由練習</option>
+            <option value="30" data-i18n="timed30">⏱️ 30 秒測驗</option>
+            <option value="60" data-i18n="timed60">⏱️ 1 分鐘測驗</option>
+            <option value="180" data-i18n="timed180">⏱️ 3 分鐘測驗</option>
+          </select>
           <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
             <input type="checkbox" id="toggle-gamification" class="w-4 h-4 accent-amber-500 cursor-pointer">
             <span data-i18n="toggleGamification">遊戲激勵</span>
@@ -224,12 +220,9 @@
           <button type="button" id="btn-gamify-mods-pop" class="hidden px-2 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/35 text-xs font-bold transition cursor-pointer">
             <span data-i18n="gamifyModsBtn">🧩 外掛模組</span>
           </button>
-          <select id="timed-mode-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-sky-500/35 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-            <option value="0" data-i18n="timedOff">∞ 自由練習</option>
-            <option value="30" data-i18n="timed30">⏱️ 30 秒測驗</option>
-            <option value="60" data-i18n="timed60">⏱️ 1 分鐘測驗</option>
-            <option value="180" data-i18n="timed180">⏱️ 3 分鐘測驗</option>
-          </select>
+          <button id="btn-display-adv-pop" type="button" class="px-2 py-0.5 rounded-lg border border-slate-400/30 hover:bg-slate-400/15 text-xs sm:text-sm font-bold flex items-center gap-1 transition cursor-pointer">
+            <span data-i18n="displayAdvMenuBtn">🎛️ 顯示</span><span class="text-[10px] opacity-65">▾</span>
+          </button>
           <button id="btn-new-line" data-i18n="newLineBtn" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/15 text-xs sm:text-sm font-bold opacity-85 hover:opacity-100 transition active:scale-95 cursor-pointer">
             換一行
           </button>
@@ -292,6 +285,69 @@
     </div>
   </div>
 
+  <!-- ⚙️ 詞庫進階設定浮動子選單（低頻選項收納，不佔工具列空間） -->
+  <div id="word-adv-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" style="top: 6.4rem;">
+    <div id="word-adv-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 shadow-2xl border border-sky-500/30 w-full flex flex-col gap-3 text-xs sm:text-sm font-bold" style="max-width: 400px;">
+      <div class="flex items-center justify-between border-b border-slate-400/20 pb-2">
+        <span data-i18n="wordAdvMenuBtn" class="text-sky-600 dark:text-sky-400 font-black">⚙️ 詞庫設定</span>
+        <button type="button" id="btn-word-adv-close" class="px-2 py-0.5 rounded-lg opacity-70 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">✕</button>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span data-i18n="wordFreqLabel" class="opacity-75 shrink-0">抽題方式</span>
+        <select id="word-freq-mode" class="flex-1 max-w-[230px] text-xs sm:text-sm font-bold rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+          <option value="zipf" data-i18n="freqZipf">依真實詞頻機率抽選 (預設)</option>
+          <option value="uniform" data-i18n="freqUniform">完全均等亂數</option>
+          <option value="rare" data-i18n="freqRare">進階中低頻加強</option>
+        </select>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span data-i18n="wordBandsLabel" class="opacity-75 shrink-0">分段：</span>
+        <div id="word-band-picker" class="inline-flex items-center">
+          <button type="button" id="btn-word-band-picker" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:bg-slate-400/15 text-xs sm:text-sm font-bold flex items-center gap-1 transition cursor-pointer">
+            <span id="word-band-summary" class="text-sky-600 dark:text-sky-400">全部</span>
+            <span class="text-[10px] opacity-65">▾</span>
+          </button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span data-i18n="glossLabel" class="opacity-75 shrink-0">釋義：</span>
+        <select id="words-gloss-select" class="flex-1 max-w-[230px] text-xs sm:text-sm font-bold rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+      </div>
+      <select id="ja-romaji-style-select" class="hidden w-full text-xs sm:text-sm font-bold rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+        <option value="hepburn" data-i18n="romajiStyleHepburn">赫本式 (shi/chi/tsu)</option>
+        <option value="kunrei" data-i18n="romajiStyleKunrei">訓令式 (si/ti/tu)</option>
+      </select>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-400/20">
+        <span id="word-pool-count" class="text-xs opacity-70 font-medium"></span>
+        <button id="btn-open-import" data-i18n="customImportBtn" class="px-3 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 dark:text-sky-300 border border-sky-500/35 text-xs sm:text-sm font-bold transition cursor-pointer">
+          ＋ 自訂詞庫
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎛️ 顯示進階選項浮動子選單（英文鍵位／大字體／無刻鍵帽） -->
+  <div id="display-adv-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" style="top: 6.4rem;">
+    <div id="display-adv-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 shadow-2xl border border-sky-500/30 w-full flex flex-col gap-3 text-xs sm:text-sm font-bold" style="max-width: 260px;">
+      <div class="flex items-center justify-between border-b border-slate-400/20 pb-2">
+        <span data-i18n="displayAdvMenuBtn" class="text-sky-600 dark:text-sky-400 font-black">🎛️ 顯示</span>
+        <button type="button" id="btn-display-adv-close" class="px-2 py-0.5 rounded-lg opacity-70 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">✕</button>
+      </div>
+      <label id="wrap-toggle-en-legends" class="flex items-center justify-between gap-2 cursor-pointer py-0.5 hover:opacity-100 opacity-90">
+        <span id="lbl-toggle-en-legends" data-i18n="toggleEnLegends">英文鍵位</span>
+        <input type="checkbox" id="toggle-en-legends" checked class="w-4 h-4 accent-sky-600 cursor-pointer">
+      </label>
+      <label class="flex items-center justify-between gap-2 cursor-pointer py-0.5 hover:opacity-100 opacity-90">
+        <span data-i18n="toggleProjector">大字體</span>
+        <input type="checkbox" id="toggle-projector" class="w-4 h-4 accent-sky-600 cursor-pointer">
+      </label>
+      <label class="flex items-center justify-between gap-2 cursor-pointer py-0.5 hover:opacity-100 opacity-90">
+        <span data-i18n="toggleBlankKeycaps">🕶️ 無刻鍵帽</span>
+        <input type="checkbox" id="toggle-blank-keycaps" class="w-4 h-4 accent-sky-600 cursor-pointer">
+      </label>
+    </div>
+  </div>
+
   <!-- 詞彙實戰分段彈出浮層（自訂每段詞數＋按實際詞庫精準切分＋單選／複選／往下一段） -->
   <div id="word-band-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" style="top: 6.25rem;">
     <div id="word-band-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 sm:p-5 shadow-2xl border border-sky-500/30 max-w-xl w-full flex flex-col gap-3" style="max-height: 78vh; overflow-y: auto;">
@@ -350,27 +406,36 @@
 
       <!-- 固定高度題目區 (絕不隨內容撐開，單行雙向等比縮放) -->
       <div id="typing-display-box" class="rounded-2xl px-6 flex flex-col items-center justify-center gap-2.5 relative">
-        <!-- 連擊浮動角標（僅開啟遊戲化激勵且連擊 >= 5 時顯示，不佔版面高度） -->
-        <div id="hud-hw-pill" class="hidden absolute top-2 left-3.5 z-20 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/35 text-[11px] font-bold">
-          <span id="hud-hw-title">📝 作業模式</span>
-          <button id="btn-exit-hw" type="button" data-i18n="hwExitBtn" class="ml-1 px-1.5 py-0 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-600 dark:text-rose-300 text-[10px] font-bold transition">退出</button>
-        </div>
-        <div id="hud-timed-pill" class="hidden absolute top-2 left-3.5 z-20 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/40 text-xs font-black tabular-nums">
-          <span id="hud-timed-clock">⏱️ 1:00</span>
-          <button id="btn-timed-reset" type="button" title="Reset Timer" class="ml-0.5 px-1.5 py-0 rounded bg-sky-500/20 hover:bg-sky-500/35 text-[10px] font-bold transition cursor-pointer">↻</button>
-        </div>
-        <div class="absolute top-2 right-3.5 z-20 flex items-center gap-1.5 pointer-events-none">
-          <div id="rolling-10s-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/35 tabular-nums">
-            ⚡ 近10秒: 0 鍵 · 100%
+        <!-- 題目區頂部專屬 HUD 狀態列（預留安全高度，絕不與下方詞彙卡 #排名 重疊） -->
+        <div class="absolute top-2 left-3.5 right-3.5 z-20 flex items-center justify-between gap-2 pointer-events-none">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <div id="hud-hw-pill" class="hidden pointer-events-auto flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/35 text-[11px] font-bold">
+              <span id="hud-hw-title">📝 作業模式</span>
+              <button id="btn-exit-hw" type="button" data-i18n="hwExitBtn" class="ml-1 px-1.5 py-0 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-600 dark:text-rose-300 text-[10px] font-bold transition">退出</button>
+            </div>
+            <div id="hud-timed-pill" class="hidden pointer-events-auto flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/40 text-xs font-black tabular-nums">
+              <span id="hud-timed-clock">⏱️ 1:00</span>
+              <button id="btn-timed-reset" type="button" title="Reset Timer" class="ml-0.5 px-1.5 py-0 rounded bg-sky-500/20 hover:bg-sky-500/35 text-[10px] font-bold transition cursor-pointer">↻</button>
+            </div>
+            <div id="live-speed-hud" class="hud-speed-pill flex items-center gap-2 px-3 py-0.5 rounded-full text-xs sm:text-sm font-black tabular-nums">
+              <span>⚡ <span id="live-hud-wpm" class="hidden"></span><span id="live-hud-kpm">0</span> <span data-i18n="speedUnit" class="text-[11px] font-bold opacity-85">鍵/分</span></span>
+              <span class="opacity-35">·</span>
+              <span class="hud-acc-val"><span id="live-hud-acc">100</span>%</span>
+            </div>
           </div>
-          <div id="combo-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black bg-amber-500/15 text-amber-600 border border-amber-500/35 tabular-nums">
-            🔥 0 Combo
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div id="rolling-10s-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black tabular-nums">
+              ⚡ 近10秒: 0 鍵 · 100%
+            </div>
+            <div id="combo-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black tabular-nums">
+              🔥 0 Combo
+            </div>
           </div>
         </div>
-        <!-- Lv.4 文章抄打精巧進度條（浮動於題目區最下緣，與上方作業膠囊和中央文字零重疊） -->
-        <div id="article-progress-wrap" class="hidden absolute bottom-1.5 left-4 right-4 z-10 flex items-center gap-3 text-[11px] font-bold opacity-80 pointer-events-none">
+        <!-- Lv.4 文章／實境短句底緣進度條（鎖定在最下緣，與上方 HUD 及中央文字零重疊） -->
+        <div id="article-progress-wrap" class="hidden flex items-center gap-3 text-xs font-bold pointer-events-none">
           <span id="article-progress-label" class="shrink-0 tabular-nums">0%</span>
-          <div class="flex-1 h-1.5 rounded-full bg-slate-400/20 overflow-hidden">
+          <div class="flex-1 h-2 rounded-full bg-slate-400/25 overflow-hidden">
             <div id="article-progress-bar" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all" style="width:0%"></div>
           </div>
           <span id="article-timer-label" class="shrink-0 tabular-nums font-mono">00:00</span>
@@ -378,6 +443,7 @@
         <div id="prompt-lessons" class="font-mono-zh whitespace-nowrap origin-center flex items-center justify-center gap-1.5 transition-transform"></div>
         <div id="prompt-words" class="hidden whitespace-nowrap origin-center items-center justify-center gap-3 transition-transform"></div>
         <div id="prompt-article" class="hidden whitespace-nowrap origin-center items-center justify-center gap-1 transition-transform"></div>
+        <div id="phrase-gloss-line" class="hidden text-xs sm:text-sm font-semibold opacity-80 truncate max-w-full px-3 pointer-events-none"></div>
         <div id="finger-instruction" class="text-sm sm:text-base font-bold px-4 py-1 rounded-full shrink-0 transition-colors"></div>
       </div>
 
@@ -576,6 +642,14 @@
           <div class="w-full h-2.5 rounded-full bg-slate-400/20 overflow-hidden">
             <div id="daily-goal-bar" class="h-full rounded-full transition-all" style="width:0%; background:linear-gradient(90deg,#f59e0b,#10b981);"></div>
           </div>
+          <!-- 🗓️ 90 天 GitHub 風格練習打卡熱力牆 (12 週 × 7 天) -->
+          <div class="pt-1.5 border-t border-slate-400/15 flex flex-col gap-1">
+            <div class="flex items-center justify-between text-[10px] font-bold opacity-70">
+              <span data-i18n="streakWallTitle">🗓️ 近 12 週打卡熱力牆</span>
+              <span id="streak-wall-total" class="tabular-nums"></span>
+            </div>
+            <div id="streak-heatmap-grid" class="flex items-center gap-1 overflow-x-auto pb-0.5"></div>
+          </div>
         </div>
 
         <div id="mistake-words-card" class="surface-card rounded-2xl p-4 flex flex-col justify-between gap-2.5">
@@ -604,6 +678,20 @@
           </button>
         </div>
         <div id="weak-keys-chart" class="flex flex-col gap-2.5"></div>
+      </div>
+
+      <!-- 🐢 反應最慢按鍵分析 (Key Latency Top 5 猶豫鍵加速特訓) -->
+      <div class="surface-card rounded-2xl p-5 shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 data-i18n="slowKeysTitle" class="text-lg font-bold">🐢 反應最慢按鍵（猶豫鍵加速分析）</h2>
+            <p data-i18n="slowKeysDesc" class="text-xs opacity-65">記錄每顆鍵的平均反應毫秒數 (ms)，找出沒按錯但拖慢速度的關鍵按鍵。</p>
+          </div>
+          <button id="btn-start-slow-drill" type="button" data-i18n="slowKeysBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer" disabled>
+            ⚡ 針對慢鍵加速特訓
+          </button>
+        </div>
+        <div id="slow-keys-chart" class="flex flex-col gap-2.5"></div>
       </div>
 
       <div id="local-leaderboard-card" class="surface-card rounded-2xl p-5 shrink-0">
@@ -1665,6 +1753,7 @@
   <script src="js/gamify_plugins.js"></script>
   <script src="js/gamify_pets.js"></script>
   <script src="js/multiplayer.js"></script>
+  <script src="js/travel_phrases.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

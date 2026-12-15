@@ -4689,3 +4689,299 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
+
+
+// === PHASE_5_STREAK_SLOW_TRAVEL_I18N ===
+(function () {
+  const phase5Patch = {
+    'zh-CN': {
+      streakWallTitle: '🗓️ 近 12 周打卡热力墙',
+      slowKeysTitle: '🐢 反应最慢按键（犹豫键加速分析）',
+      slowKeysDesc: '记录每颗键的平均反应毫秒数 (ms)，找出拖慢速度的犹豫键并一键强化。',
+      slowKeysBtn: '⚡ 最慢键加速特训',
+      slowKeysEmpty: '多练习几题后，这里将自动分析你反应最慢的前 5 颗按键 (ms)。',
+      travelBtn: '✈️ 实境短句',
+      travelModalTitle: '✈️ 17 国旅游与日常实境短句包',
+      travelModalSub: '点击任一生活情境，立即载入对应当前键盘语言的实战对话短句！',
+      travelCatGreet: '打招呼与自我介绍',
+      travelCatCafe: '咖啡厅与餐厅点餐',
+      travelCatTrip: '旅游问路与交通'
+    },
+    'ja': {
+      streakWallTitle: '🗓️ 12週間ストリーク・ヒートマップ',
+      slowKeysTitle: '🐢 反応が遅いキー分析（レイテンシ TOP 5）',
+      slowKeysDesc: 'キーごとの平均反応時間(ms)を記録し、迷いやすいキーをワンクリックで集中特訓します。',
+      slowKeysBtn: '⚡ 遅いキー集中特訓',
+      slowKeysEmpty: '数行練習すると、反応が最も遅い上位5キー(ms)がここに表示されます。',
+      travelBtn: '✈️ 旅行フレーズ',
+      travelModalTitle: '✈️ 17言語 旅行・日常フレーズパック',
+      travelModalSub: 'シーンを選ぶと、現在のキーボード言語ですぐに実践会話フレーズを練習できます！',
+      travelCatGreet: 'あいさつ・自己紹介',
+      travelCatCafe: 'カフェ・レストラン注文',
+      travelCatTrip: '旅行・道案内'
+    },
+    'ko': {
+      streakWallTitle: '🗓️ 최근 12주 연습 히트맵',
+      slowKeysTitle: '🐢 가장 느린 키 분석 (반응 지연 TOP 5)',
+      slowKeysDesc: '키별 평균 반응 시간(ms)을 측정해 망설이는 키를 찾고 원클릭으로 집중 훈련합니다.',
+      slowKeysBtn: '⚡ 느린 키 집중 훈련',
+      slowKeysEmpty: '몇 줄 더 연습하면 반응이 가장 느린 상위 5개 키(ms)가 표시됩니다.',
+      travelBtn: '✈️ 실전 회화',
+      travelModalTitle: '✈️ 17개국 여행·일상 실전 문장 팩',
+      travelModalSub: '상황을 선택하면 현재 키보드 언어로 실전 회화 문장을 바로 연습할 수 있습니다!',
+      travelCatGreet: '인사 및 자기소개',
+      travelCatCafe: '카페·식당 주문하기',
+      travelCatTrip: '여행·길 묻기'
+    },
+    'es': {
+      streakWallTitle: '🗓️ Mapa de calor de rachas (12 semanas)',
+      slowKeysTitle: '🐢 Teclas más lentas (Análisis de latencia)',
+      slowKeysDesc: 'Registra el tiempo medio de reacción (ms) por tecla para detectar dudas y entrenarlas en un clic.',
+      slowKeysBtn: '⚡ Práctica de teclas lentas',
+      slowKeysEmpty: 'Completa algunas líneas para ver tus 5 teclas con mayor tiempo de reacción (ms).',
+      travelBtn: '✈️ Frases reales',
+      travelModalTitle: '✈️ Pack de frases de viaje y uso diario (17 idiomas)',
+      travelModalSub: '¡Elige una situación cotidiana para practicar frases reales en el idioma de tu teclado actual!',
+      travelCatGreet: 'Saludos y presentaciones',
+      travelCatCafe: 'Café y restaurante',
+      travelCatTrip: 'Viajes y direcciones'
+    },
+    'pt': {
+      streakWallTitle: '🗓️ Mapa de calor de sequência (12 semanas)',
+      slowKeysTitle: '🐢 Teclas mais lentas (Análise de latência)',
+      slowKeysDesc: 'Mede o tempo médio de reação (ms) por tecla para identificar hesitações e treinar com um clique.',
+      slowKeysBtn: '⚡ Treino de teclas lentas',
+      slowKeysEmpty: 'Complete algumas linhas para revelar suas 5 teclas mais lentas (ms).',
+      travelBtn: '✈️ Frases reais',
+      travelModalTitle: '✈️ Pacote de frases de viagem e dia a dia (17 idiomas)',
+      travelModalSub: 'Escolha um cenário do dia a dia para praticar frases reais no idioma do teclado ativo!',
+      travelCatGreet: 'Saudações e apresentações',
+      travelCatCafe: 'Café e restaurante',
+      travelCatTrip: 'Viagens e direções'
+    },
+    'fr': {
+      streakWallTitle: '🗓️ Calendrier de régularité (12 semaines)',
+      slowKeysTitle: '🐢 Touches les plus lentes (Analyse de latence)',
+      slowKeysDesc: 'Mesure le temps de réaction moyen (ms) par touche pour repérer vos hésitations et les travailler en un clic.',
+      slowKeysBtn: '⚡ Exercice touches lentes',
+      slowKeysEmpty: 'Tapez quelques lignes pour afficher vos 5 touches les plus lentes (ms).',
+      travelBtn: '✈️ Phrases réelles',
+      travelModalTitle: '✈️ Pack de phrases voyage & quotidien (17 langues)',
+      travelModalSub: 'Choisissez un scénario pour pratiquer des phrases réelles dans la langue de votre clavier actif !',
+      travelCatGreet: 'Salutations et présentations',
+      travelCatCafe: 'Café et restaurant',
+      travelCatTrip: 'Voyage et itinéraire'
+    },
+    'de': {
+      streakWallTitle: '🗓️ 12-Wochen-Aktivitäts-Heatmap',
+      slowKeysTitle: '🐢 Langsamste Tasten (Latenz-Analyse)',
+      slowKeysDesc: 'Misst die durchschnittliche Reaktionszeit (ms) pro Taste, um Zöger-Tasten mit einem Klick zu trainieren.',
+      slowKeysBtn: '⚡ Langsame-Tasten-Drill',
+      slowKeysEmpty: 'Tippe ein paar Zeilen, um deine 5 langsamsten Tasten (ms) anzuzeigen.',
+      travelBtn: '✈️ Alltagssätze',
+      travelModalTitle: '✈️ 17-Sprachen Reise- & Alltagssätze',
+      travelModalSub: 'Wähle ein Alltagsszenario, um echte Sätze in deiner aktiven Tastatursprache zu üben!',
+      travelCatGreet: 'Begrüßung & Vorstellung',
+      travelCatCafe: 'Café & Restaurant',
+      travelCatTrip: 'Reisen & Wegbeschreibung'
+    },
+    'it': {
+      streakWallTitle: '🗓️ Mappa termica serie (12 settimane)',
+      slowKeysTitle: '🐢 Tasti più lenti (Analisi latenza)',
+      slowKeysDesc: 'Registra il tempo medio di reazione (ms) per tasto per individuare le esitazioni e allenarle con un clic.',
+      slowKeysBtn: '⚡ Allenamento tasti lenti',
+      slowKeysEmpty: 'Completa qualche riga per scoprire i tuoi 5 tasti con reazione più lenta (ms).',
+      travelBtn: '✈️ Frasi reali',
+      travelModalTitle: '✈️ Pacchetto frasi di viaggio e vita quotidiana (17 lingue)',
+      travelModalSub: 'Scegli una situazione per esercitarti con frasi reali nella lingua della tastiera attiva!',
+      travelCatGreet: 'Saluti e presentazioni',
+      travelCatCafe: 'Bar e ristorante',
+      travelCatTrip: 'Viaggi e indicazioni'
+    },
+    'tr': {
+      streakWallTitle: '🗓️ 12 Haftalık Seri Isı Haritası',
+      slowKeysTitle: '🐢 En Yavaş Tuşlar (Gecikme Analizi)',
+      slowKeysDesc: 'Her tuş için ortalama tepki süresini (ms) ölçer ve tereddüt ettiğiniz tuşları tek tıkla çalıştırır.',
+      slowKeysBtn: '⚡ Yavaş Tuş Hız Antrenmanı',
+      slowKeysEmpty: 'En yavaş 5 tuşunuzu (ms) görmek için birkaç satır pratik yapın.',
+      travelBtn: '✈️ Günlük Cümleler',
+      travelModalTitle: '✈️ 17 Dil Seyahat ve Günlük İfade Paketi',
+      travelModalSub: 'Aktif klavye dilinizde gerçek günlük cümleler çalışmak için bir senaryo seçin!',
+      travelCatGreet: 'Selamlaşma ve Tanışma',
+      travelCatCafe: 'Kafe ve Restoran Siparişi',
+      travelCatTrip: 'Seyahat ve Yol Tarifi'
+    },
+    'id': {
+      streakWallTitle: '🗓️ Peta Panas Latihan 12 Minggu',
+      slowKeysTitle: '🐢 Tombol Paling Lambat (Analisis Latensi)',
+      slowKeysDesc: 'Mencatat rata-rata waktu reaksi (ms) tiap tombol agar Anda bisa melatih tombol ragu dalam satu klik.',
+      slowKeysBtn: '⚡ Latihan Tombol Lambat',
+      slowKeysEmpty: 'Selesaikan beberapa baris untuk melihat 5 tombol dengan reaksi paling lambat (ms).',
+      travelBtn: '✈️ Frasa Nyata',
+      travelModalTitle: '✈️ Paket Frasa Wisata & Harian 17 Bahasa',
+      travelModalSub: 'Pilih situasi sehari-hari untuk berlatih kalimat nyata sesuai bahasa papan ketik aktif!',
+      travelCatGreet: 'Sapaan & Perkenalan',
+      travelCatCafe: 'Kafe & Pesan Makanan',
+      travelCatTrip: 'Wisata & Arah Jalan'
+    },
+    'vi': {
+      streakWallTitle: '🗓️ Bản đồ nhiệt chuỗi 12 tuần',
+      slowKeysTitle: '🐢 Phím phản xạ chậm nhất (Phân tích độ trễ)',
+      slowKeysDesc: 'Ghi nhận thời gian phản xạ trung bình (ms) của từng phím để luyện tăng tốc chỉ với một cú nhấp.',
+      slowKeysBtn: '⚡ Luyện tăng tốc phím chậm',
+      slowKeysEmpty: 'Hoàn thành vài dòng luyện tập để xem 5 phím phản xạ chậm nhất (ms) của bạn.',
+      travelBtn: '✈️ Câu giao tiếp',
+      travelModalTitle: '✈️ Bộ câu du lịch & giao tiếp 17 ngôn ngữ',
+      travelModalSub: 'Chọn tình huống bất kỳ để luyện gõ các câu giao tiếp thực tế theo ngôn ngữ bàn phím hiện tại!',
+      travelCatGreet: 'Chào hỏi & Giới thiệu',
+      travelCatCafe: 'Quán cà phê & Gọi món',
+      travelCatTrip: 'Du lịch & Hỏi đường'
+    },
+    'ru': {
+      streakWallTitle: '🗓️ Тепловая карта активности (12 недель)',
+      slowKeysTitle: '🐢 Самые медленные клавиши (Анализ задержки)',
+      slowKeysDesc: 'Измеряет среднее время реакции (мс) для каждой клавиши, чтобы ускорить проблемные клавиши в один клик.',
+      slowKeysBtn: '⚡ Тренировка медленных клавиш',
+      slowKeysEmpty: 'Пройдите несколько строк, чтобы увидеть топ-5 самых медленных клавиш (мс).',
+      travelBtn: '✈️ Живые фразы',
+      travelModalTitle: '✈️ Разговорник для путешествий и жизни (17 языков)',
+      travelModalSub: 'Выберите ситуацию, чтобы сразу печатать реальные фразы на языке вашей текущей раскладки!',
+      travelCatGreet: 'Приветствия и знакомство',
+      travelCatCafe: 'Кафе и ресторан',
+      travelCatTrip: 'Путешествия и дорога'
+    },
+    'ar': {
+      streakWallTitle: '🗓️ خريطة الاستمرارية لـ 12 أسبوعًا',
+      slowKeysTitle: '🐢 أبطأ المفاتيح (تحليل زمن الاستجابة)',
+      slowKeysDesc: 'يقيس متوسط زمن الاستجابة (مللي ثانية) لكل مفتاح لتحديد مفاتيح التردد والتدرب عليها بنقرة واحدة.',
+      slowKeysBtn: '⚡ تدريب المفاتيح البطيئة',
+      slowKeysEmpty: 'أكمل بضعة أسطر لعرض أبطأ 5 مفاتيح استجابة لديك (مللي ثانية).',
+      travelBtn: '✈️ عبارات واقعية',
+      travelModalTitle: '✈️ حزمة عبارات السفر والحياة اليومية (17 لغة)',
+      travelModalSub: 'اختر أي موقف يومي للتدرب فورًا على جمل حقيقية بلغة لوحة المفاتيح النشطة!',
+      travelCatGreet: 'التحية والتعارف',
+      travelCatCafe: 'المقهى وطلب الطعام',
+      travelCatTrip: 'السفر والاتجاهات'
+    },
+    'hi': {
+      streakWallTitle: '🗓️ 12-सप्ताह स्ट्रीक हीटमैप वॉल',
+      slowKeysTitle: '🐢 सबसे धीमी कुंजियाँ (विलंब विश्लेषण)',
+      slowKeysDesc: 'प्रत्येक कुंजी का औसत प्रतिक्रिया समय (ms) रिकॉर्ड करता है ताकि आप एक क्लिक में धीमी कुंजियों का अभ्यास कर सकें।',
+      slowKeysBtn: '⚡ धीमी कुंजी स्पीड ड्रिल',
+      slowKeysEmpty: 'अपनी 5 सबसे धीमी कुंजियाँ (ms) देखने के लिए कुछ पंक्तियाँ टाइप करें।',
+      travelBtn: '✈️ व्यावहारिक वाक्य',
+      travelModalTitle: '✈️ 17-भाषा यात्रा और दैनिक वाक्य पैक',
+      travelModalSub: 'सक्रिय कीबोर्ड भाषा में वास्तविक संवाद वाक्यों का अभ्यास करने के लिए कोई भी परिस्थिति चुनें!',
+      travelCatGreet: 'अभिवादन और परिचय',
+      travelCatCafe: 'कैफ़े और भोजन ऑर्डर',
+      travelCatTrip: 'यात्रा और दिशा-निर्देश'
+    },
+    'th': {
+      streakWallTitle: '🗓️ แผนที่ความต่อเนื่อง 12 สัปดาห์',
+      slowKeysTitle: '🐢 ปุ่มที่กดช้าที่สุด (วิเคราะห์ความหน่วง)',
+      slowKeysDesc: 'บันทึกเวลาตอบสนองเฉลี่ย (ms) ของแต่ละปุ่ม เพื่อจับจุดปุ่มที่ลังเลและฝึกเร่งความเร็วได้ในคลิกเดียว',
+      slowKeysBtn: '⚡ ฝึกเร่งความเร็วปุ่มช้า',
+      slowKeysEmpty: 'ฝึกพิมพ์เพิ่มอีกไม่กี่บรรทัดเพื่อดู 5 ปุ่มที่ตอบสนองช้าที่สุด (ms)',
+      travelBtn: '✈️ ประโยคใช้งานจริง',
+      travelModalTitle: '✈️ ชุดประโยคท่องเที่ยวและชีวิตประจำวัน 17 ภาษา',
+      travelModalSub: 'เลือกสถานการณ์เพื่อฝึกพิมพ์ประโยคสนทนาจริงตามภาษาแป้นพิมพ์ที่กำลังใช้งานทันที!',
+      travelCatGreet: 'การทักทายและแนะนำตัว',
+      travelCatCafe: 'สั่งอาหารและเครื่องดื่ม',
+      travelCatTrip: 'การเดินทางและถามทาง'
+    }
+  };
+  for (const [lang, obj] of Object.entries(phase5Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();
+
+
+// === TOOLBAR_SUBMENU_I18N ===
+(function () {
+  const toolbarSubmenuPatch = {
+    'zh-CN': { wordAdvMenuBtn: '⚙️ 词库设置', wordFreqLabel: '抽题方式', displayAdvMenuBtn: '🎛️ 显示' },
+    'ja':    { wordAdvMenuBtn: '⚙️ 単語設定', wordFreqLabel: '出題方式', displayAdvMenuBtn: '🎛️ 表示' },
+    'ko':    { wordAdvMenuBtn: '⚙️ 단어 설정', wordFreqLabel: '출제 방식', displayAdvMenuBtn: '🎛️ 표시' },
+    'es':    { wordAdvMenuBtn: '⚙️ Opciones', wordFreqLabel: 'Frecuencia', displayAdvMenuBtn: '🎛️ Vista' },
+    'pt':    { wordAdvMenuBtn: '⚙️ Opções', wordFreqLabel: 'Frequência', displayAdvMenuBtn: '🎛️ Exibição' },
+    'fr':    { wordAdvMenuBtn: '⚙️ Options', wordFreqLabel: 'Fréquence', displayAdvMenuBtn: '🎛️ Affichage' },
+    'de':    { wordAdvMenuBtn: '⚙️ Optionen', wordFreqLabel: 'Auswahl', displayAdvMenuBtn: '🎛️ Anzeige' },
+    'it':    { wordAdvMenuBtn: '⚙️ Opzioni', wordFreqLabel: 'Frequenza', displayAdvMenuBtn: '🎛️ Vista' },
+    'tr':    { wordAdvMenuBtn: '⚙️ Seçenekler', wordFreqLabel: 'Sıklık', displayAdvMenuBtn: '🎛️ Görünüm' },
+    'id':    { wordAdvMenuBtn: '⚙️ Opsi Kata', wordFreqLabel: 'Mode Acak', displayAdvMenuBtn: '🎛️ Tampilan' },
+    'vi':    { wordAdvMenuBtn: '⚙️ Tùy chọn từ', wordFreqLabel: 'Chọn từ', displayAdvMenuBtn: '🎛️ Hiển thị' },
+    'ru':    { wordAdvMenuBtn: '⚙️ Словарь', wordFreqLabel: 'Частота', displayAdvMenuBtn: '🎛️ Вид' },
+    'ar':    { wordAdvMenuBtn: '⚙️ خيارات الكلمات', wordFreqLabel: 'ترتيب الكلمات', displayAdvMenuBtn: '🎛️ العرض' },
+    'hi':    { wordAdvMenuBtn: '⚙️ शब्द विकल्प', wordFreqLabel: 'शब्द क्रम', displayAdvMenuBtn: '🎛️ दृश्य' },
+    'th':    { wordAdvMenuBtn: '⚙️ ตั้งค่าคำศัพท์', wordFreqLabel: 'รูปแบบสุ่ม', displayAdvMenuBtn: '🎛️ การแสดงผล' }
+  };
+  for (const [lang, obj] of Object.entries(toolbarSubmenuPatch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();
+
+
+// === PHRASES_TAB_6CATS_I18N ===
+(function () {
+  const phrases6Patch = {
+    'zh-CN': { travelCatAll: '🌍 全部 6 大生活情境', travelCatShop: '🛍️ 购物与结账', travelCatHotel: '🏨 酒店与求助', travelCatDaily: '💬 日常生活与职场', phraseNextBtn: '▶ 下一句', phraseRandomBtn: '🎲 随机一句' },
+    'ja':    { travelCatAll: '🌍 全6シーン', travelCatShop: '🛍️ ショッピング・会計', travelCatHotel: '🏨 ホテル・困った時', travelCatDaily: '💬 日常・学校・仕事', phraseNextBtn: '▶ 次へ', phraseRandomBtn: '🎲 ランダム' },
+    'ko':    { travelCatAll: '🌍 전체 6개 상황', travelCatShop: '🛍️ 쇼핑·결제', travelCatHotel: '🏨 호텔·도움 요청', travelCatDaily: '💬 일상·학교·직장', phraseNextBtn: '▶ 다음 문장', phraseRandomBtn: '🎲 랜덤' },
+    'es':    { travelCatAll: '🌍 Los 6 escenarios', travelCatShop: '🛍️ Compras y pago', travelCatHotel: '🏨 Hotel y ayuda', travelCatDaily: '💬 Vida diaria y trabajo', phraseNextBtn: '▶ Siguiente', phraseRandomBtn: '🎲 Aleatoria' },
+    'pt':    { travelCatAll: '🌍 Todos os 6 cenários', travelCatShop: '🛍️ Compras e pagamento', travelCatHotel: '🏨 Hotel e ajuda', travelCatDaily: '💬 Dia a dia e trabalho', phraseNextBtn: '▶ Próxima', phraseRandomBtn: '🎲 Aleatória' },
+    'fr':    { travelCatAll: '🌍 Tous les 6 scénarios', travelCatShop: '🛍️ Shopping et paiement', travelCatHotel: '🏨 Hôtel et aide', travelCatDaily: '💬 Quotidien et travail', phraseNextBtn: '▶ Suivante', phraseRandomBtn: '🎲 Aléatoire' },
+    'de':    { travelCatAll: '🌍 Alle 6 Szenarien', travelCatShop: '🛍️ Einkaufen & Bezahlen', travelCatHotel: '🏨 Hotel & Hilfe', travelCatDaily: '💬 Alltag & Arbeit', phraseNextBtn: '▶ Nächster', phraseRandomBtn: '🎲 Zufällig' },
+    'it':    { travelCatAll: '🌍 Tutti i 6 scenari', travelCatShop: '🛍️ Shopping e pagamento', travelCatHotel: '🏨 Hotel e aiuto', travelCatDaily: '💬 Vita quotidiana e lavoro', phraseNextBtn: '▶ Prossima', phraseRandomBtn: '🎲 Casuale' },
+    'tr':    { travelCatAll: '🌍 Tüm 6 Senaryo', travelCatShop: '🛍️ Alışveriş ve Ödeme', travelCatHotel: '🏨 Otel ve Yardım', travelCatDaily: '💬 Günlük Yaşam ve İş', phraseNextBtn: '▶ Sonraki', phraseRandomBtn: '🎲 Rastgele' },
+    'id':    { travelCatAll: '🌍 Semua 6 Skenario', travelCatShop: '🛍️ Belanja & Bayar', travelCatHotel: '🏨 Hotel & Bantuan', travelCatDaily: '💬 Sehari-hari & Kerja', phraseNextBtn: '▶ Berikutnya', phraseRandomBtn: '🎲 Acak' },
+    'vi':    { travelCatAll: '🌍 Cả 6 tình huống', travelCatShop: '🛍️ Mua sắm & Thanh toán', travelCatHotel: '🏨 Khách sạn & Trợ giúp', travelCatDaily: '💬 Đời sống & Công việc', phraseNextBtn: '▶ Câu tiếp', phraseRandomBtn: '🎲 Ngẫu nhiên' },
+    'ru':    { travelCatAll: '🌍 Все 6 сценариев', travelCatShop: '🛍️ Покупки и оплата', travelCatHotel: '🏨 Отель и помощь', travelCatDaily: '💬 Повседневность и работа', phraseNextBtn: '▶ Далее', phraseRandomBtn: '🎲 Случайно' },
+    'ar':    { travelCatAll: '🌍 جميع السيناريوهات الـ 6', travelCatShop: '🛍️ التسوق والدفع', travelCatHotel: '🏨 الفندق والمساعدة', travelCatDaily: '💬 الحياة اليومية والعمل', phraseNextBtn: '▶ التالي', phraseRandomBtn: '🎲 عشوائي' },
+    'hi':    { travelCatAll: '🌍 सभी 6 परिदृश्य', travelCatShop: '🛍️ खरीदारी और भुगतान', travelCatHotel: '🏨 होटल और सहायता', travelCatDaily: '💬 दैनिक जीवन और कार्य', phraseNextBtn: '▶ अगला', phraseRandomBtn: '🎲 यादृच्छिक' },
+    'th':    { travelCatAll: '🌍 ทั้งหมด 6 สถานการณ์', travelCatShop: '🛍️ ช้อปปิ้งและชำระเงิน', travelCatHotel: '🏨 โรงแรมและความช่วยเหลือ', travelCatDaily: '💬 ชีวิตประจำวันและการทำงาน', phraseNextBtn: '▶ ถัดไป', phraseRandomBtn: '🎲 สุ่มประโยค' }
+  };
+  for (const [lang, obj] of Object.entries(phrases6Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();
+
+
+// === DICTATION_SMART_AND_PHRASE_FLOW_I18N ===
+(function () {
+  const dictFlowPatch = {
+    'zh-CN': { dictationFirstLast: '🎧 听写（提示首尾）', dictationVowels: '🎧 听写（提示元音）', dictationRandom: '🎧 听写（随机遮罩）', phraseFlowSeq: '🔁 顺序连续', phraseFlowRand: '🔀 随机连续' },
+    'ja':    { dictationFirstLast: '🎧 聴写（先頭・末尾）', dictationVowels: '🎧 聴写（母音ヒント）', dictationRandom: '🎧 聴写（ランダム50%）', phraseFlowSeq: '🔁 順番に連続', phraseFlowRand: '🔀 ランダム連続' },
+    'ko':    { dictationFirstLast: '🎧 받아쓰기 (첫·끝글자)', dictationVowels: '🎧 받아쓰기 (모음 힌트)', dictationRandom: '🎧 받아쓰기 (랜덤 50%)', phraseFlowSeq: '🔁 순서대로 연속', phraseFlowRand: '🔀 랜덤 연속' },
+    'es':    { dictationFirstLast: '🎧 Dictado (1ª y última)', dictationVowels: '🎧 Dictado (Vocales)', dictationRandom: '🎧 Dictado (Aleatorio 50%)', phraseFlowSeq: '🔁 Secuencial', phraseFlowRand: '🔀 Aleatorio' },
+    'pt':    { dictationFirstLast: '🎧 Ditado (1ª e última)', dictationVowels: '🎧 Ditado (Vogais)', dictationRandom: '🎧 Ditado (Aleatório 50%)', phraseFlowSeq: '🔁 Sequencial', phraseFlowRand: '🔀 Aleatório' },
+    'fr':    { dictationFirstLast: '🎧 Dictée (1re et dernière)', dictationVowels: '🎧 Dictée (Voyelles)', dictationRandom: '🎧 Dictée (Aléatoire 50%)', phraseFlowSeq: '🔁 Séquentiel', phraseFlowRand: '🔀 Aléatoire' },
+    'de':    { dictationFirstLast: '🎧 Diktat (Anfang & Ende)', dictationVowels: '🎧 Diktat (Vokale)', dictationRandom: '🎧 Diktat (Zufall 50%)', phraseFlowSeq: '🔁 Reihenfolge', phraseFlowRand: '🔀 Zufall' },
+    'it':    { dictationFirstLast: '🎧 Dettato (1ª e ultima)', dictationVowels: '🎧 Dettato (Vocali)', dictationRandom: '🎧 Dettato (Casuale 50%)', phraseFlowSeq: '🔁 Sequenziale', phraseFlowRand: '🔀 Casuale' },
+    'tr':    { dictationFirstLast: '🎧 Dikte (İlk ve Son)', dictationVowels: '🎧 Dikte (Ünlüler)', dictationRandom: '🎧 Dikte (Rastgele %50)', phraseFlowSeq: '🔁 Sıralı', phraseFlowRand: '🔀 Rastgele' },
+    'id':    { dictationFirstLast: '🎧 Dikte (Awal & Akhir)', dictationVowels: '🎧 Dikte (Vokal)', dictationRandom: '🎧 Dikte (Acak 50%)', phraseFlowSeq: '🔁 Berurutan', phraseFlowRand: '🔀 Acak' },
+    'vi':    { dictationFirstLast: '🎧 Chính tả (Đầu & Cuối)', dictationVowels: '🎧 Chính tả (Nguyên âm)', dictationRandom: '🎧 Chính tả (Ngẫu nhiên)', phraseFlowSeq: '🔁 Tuần tự', phraseFlowRand: '🔀 Ngẫu nhiên' },
+    'ru':    { dictationFirstLast: '🎧 Диктант (1-я и посл.)', dictationVowels: '🎧 Диктант (Гласные)', dictationRandom: '🎧 Диктант (Случайно 50%)', phraseFlowSeq: '🔁 По порядку', phraseFlowRand: '🔀 Случайно' },
+    'ar':    { dictationFirstLast: '🎧 إملاء (الأول والأخير)', dictationVowels: '🎧 إملاء (حروف العلة)', dictationRandom: '🎧 إملاء (عشوائي 50%)', phraseFlowSeq: '🔁 تسلسلي', phraseFlowRand: '🔀 عشوائي' },
+    'hi':    { dictationFirstLast: '🎧 श्रुतलेख (पहला व अंतिम)', dictationVowels: '🎧 श्रुतलेख (स्वर संकेत)', dictationRandom: '🎧 श्रुतलेख (रैंडम 50%)', phraseFlowSeq: '🔁 क्रमबद्ध', phraseFlowRand: '🔀 रैंडम लूप' },
+    'th':    { dictationFirstLast: '🎧 เขียนตามคำบอก (ต้น-ท้าย)', dictationVowels: '🎧 เขียนตามคำบอก (แสดงสระ)', dictationRandom: '🎧 เขียนตามคำบอก (สุ่ม 50%)', phraseFlowSeq: '🔁 เรียงลำดับ', phraseFlowRand: '🔀 สุ่มต่อเนื่อง' }
+  };
+  for (const [lang, obj] of Object.entries(dictFlowPatch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();

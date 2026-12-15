@@ -317,8 +317,8 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
   const isLatin = isLatinLayout(layout);
   if (isCorrect && mode === 'zhuyin') {
-    // 詞彙實戰模式：不發單鍵語音，僅在完成整個詞／單字時朗讀
-    if (state.tab === 'words' && !force) {
+    // 詞彙實戰／實境短句模式：不發單鍵語音，僅在完成整個詞／單字或整句時朗讀
+    if ((state.tab === 'words' || state.tab === 'phrases') && !force) {
       if (completedWord) {
         const ttsLang = layout === 'zh_pinyin'
           ? (getActiveZhPinyinScript() === 'trad' ? 'zh-TW' : 'zh-CN')
@@ -950,7 +950,7 @@ function updateGamificationHUD() {
   const enabled = !!state.options.gamification;
   const comboEl = document.getElementById('combo-badge');
   if (comboEl) {
-    const showCombo = enabled && state.combo >= 5 && (state.tab === 'lessons' || state.tab === 'words');
+    const showCombo = enabled && state.combo >= 5 && (state.tab === 'lessons' || state.tab === 'words' || state.tab === 'phrases');
     comboEl.classList.toggle('hidden', !showCombo);
     if (showCombo) {
       comboEl.textContent = `🔥 ${state.combo} Combo`;
@@ -1681,7 +1681,7 @@ function fitPromptToSingleLine() {
   const maxW = box.clientWidth - 40;
   const instEl = document.getElementById('finger-instruction');
   const instH = (instEl && !instEl.classList.contains('hidden')) ? (instEl.offsetHeight + 12) : 0;
-  const maxH = box.clientHeight - 20 - instH;
+  const maxH = box.clientHeight - 46 - instH;
 
   const contentW = targetEl.scrollWidth;
   const contentH = targetEl.scrollHeight;
@@ -1742,7 +1742,7 @@ function fitKeyboardToStage() {
   const activeLayoutFs = getActiveLayout();
   const activeRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(activeLayoutFs) : KEY_ROWS;
   const hasWideRow = activeRows.some(r => r.length >= 12);
-  const hasRightAuxKeys = (state.tab === 'words') || isVoiceModeActive() || (typeof isShiftEnabledLayout === 'function' && isShiftEnabledLayout(activeLayoutFs));
+  const hasRightAuxKeys = (state.tab === 'words' || state.tab === 'phrases') || isVoiceModeActive() || (typeof isShiftEnabledLayout === 'function' && isShiftEnabledLayout(activeLayoutFs));
   const maxByW = availW / (hasRightAuxKeys ? 14.2 : hasWideRow ? 13.4 : 12.15);
   const maxByH = availH / 5.65;
   const keyH = Math.max(30, Math.min(230, Math.floor(Math.min(maxByH, maxByW * 0.96))));
@@ -1891,7 +1891,7 @@ function renderPrompt() {
           } else {
             cls += 'opacity-70';
           }
-          const masked = (typeof shouldMaskDictationChar === 'function') && shouldMaskDictationChar(cIdx, lt.targetIndex);
+          const masked = (typeof shouldMaskDictationChar === 'function') && shouldMaskDictationChar(cIdx, lt.targetIndex, wItem.romajiLetters.length, lt.ch, wItem.romaji || wItem.word || '');
           return `<span id="pt-${lt.targetIndex}" class="${cls}">${masked ? '_' : lt.ch}</span>`;
         }).join('');
 
@@ -1940,7 +1940,7 @@ function renderPrompt() {
           } else {
             cls += '';
           }
-          const masked = (typeof shouldMaskDictationChar === 'function') && shouldMaskDictationChar(cIdx, lt.targetIndex);
+          const masked = (typeof shouldMaskDictationChar === 'function') && shouldMaskDictationChar(cIdx, lt.targetIndex, wItem.letters.length, lt.ch, wItem.word || '');
           return `<span id="pt-${lt.targetIndex}" class="${cls}">${masked ? '_' : lt.ch}</span>`;
         }).join('');
 
@@ -2065,7 +2065,7 @@ function updateKeyboardVisuals() {
 
   const layoutKeys = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(layout).flat() : KEY_ROWS.flat();
   const unlockedSet = new Set(
-    (state.tab === 'words' || state.options.unlockAll)
+    (state.tab === 'words' || state.tab === 'phrases' || state.options.unlockAll)
       ? layoutKeys.map(k => k.code)
       : getUnlockedKeysForLesson(state.currentLesson, layout)
   );
@@ -2129,7 +2129,7 @@ function updateKeyboardVisuals() {
     }
   });
 
-  const showHands = state.options.showHands && (state.tab === 'lessons' || state.tab === 'words');
+  const showHands = state.options.showHands && (state.tab === 'lessons' || state.tab === 'words' || state.tab === 'phrases');
   requestAnimationFrame(() => updateHandAndGuideLine(targetCode, showHands, state.options.fingerOverrides, needShift));
 }
 
@@ -2187,31 +2187,44 @@ function updateUI() {
   }
 
   const wpmEl = document.getElementById('stat-speed-wpm');
+  const liveWpmEl = document.getElementById('live-hud-wpm');
+  const liveKpmEl = document.getElementById('live-hud-kpm');
+  const liveAccEl = document.getElementById('live-hud-acc');
   if (wpmEl) {
     if (layout !== 'zhuyin') {
       const wpm = Math.round(kpm / 5);
       wpmEl.textContent = `${wpm} WPM · `;
       wpmEl.classList.remove('hidden');
+      if (liveWpmEl) {
+        liveWpmEl.textContent = `${wpm} WPM · `;
+        liveWpmEl.classList.remove('hidden');
+      }
     } else {
       wpmEl.textContent = '';
       wpmEl.classList.add('hidden');
+      if (liveWpmEl) {
+        liveWpmEl.textContent = '';
+        liveWpmEl.classList.add('hidden');
+      }
     }
   }
   document.getElementById('stat-speed').textContent = kpm;
   document.getElementById('stat-accuracy').textContent = acc;
+  if (liveKpmEl) liveKpmEl.textContent = kpm;
+  if (liveAccEl) liveAccEl.textContent = acc;
 
   const hudBadge = document.getElementById('hud-mode-badge');
   const drillVal = document.getElementById('stat-drill');
   const lessonControls = document.getElementById('lesson-controls');
   const wordControls = document.getElementById('word-controls');
+  const phrasesControls = document.getElementById('phrases-controls');
   const drawerPracticeControls = document.getElementById('drawer-practice-controls');
 
-  const isPractice = state.tab === 'lessons' || state.tab === 'words';
+  const isPractice = state.tab === 'lessons' || state.tab === 'words' || state.tab === 'phrases';
   drawerPracticeControls.classList.toggle('hidden', !isPractice);
-  // 課程選單常駐可見（不因切到詞彙實戰而消失，避免第 2 列按鈕位移）；僅隱藏詞彙專屬控制列
-  if (!isPractice) {
-    wordControls?.classList.add('hidden');
-  }
+  if (state.tab !== 'lessons') lessonControls?.classList.add('hidden');
+  if (state.tab !== 'words') wordControls?.classList.add('hidden');
+  if (state.tab !== 'phrases') phrasesControls?.classList.add('hidden');
 
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
   const isJaLayout = layout === 'ja_romaji';
@@ -2226,6 +2239,12 @@ function updateUI() {
     drillVal.textContent = `${state.currentDrill} / 5`;
     lessonControls.classList.remove('hidden');
     wordControls.classList.add('hidden');
+  } else if (state.tab === 'phrases') {
+    hudBadge.textContent = `${kbPrefix}${t('travelBtn') || '✈️ 實境短句'}`;
+    const plist = (typeof getFilteredTravelPhrases === 'function') ? getFilteredTravelPhrases() : [];
+    const pidx = ((phrasesState.idx % Math.max(1, plist.length)) + 1);
+    drillVal.textContent = `${pidx} / ${Math.max(1, plist.length)}`;
+    phrasesControls?.classList.remove('hidden');
   } else if (state.tab === 'words') {
     hudBadge.textContent = gPack ? `${gPack.flag} ${t('navWords')}` : isEnLayout ? t('wordsHudEn') : isJaLayout ? t('wordsHudJa') : isKoLayout ? t('wordsHudKo') : isEsLayout ? t('wordsHudEs') : t('wordsHudZh');
     drillVal.textContent = `${t('groupPrefix')}${state.currentDrill}${t('groupSuffix')}`;
@@ -2803,6 +2822,8 @@ function renderReports() {
   renderLocalLeaderboard(activeKbLayout);
   if (typeof renderGrowthTrendChart === 'function') renderGrowthTrendChart(activeKbLayout);
   if (typeof renderDailyGoalAndMistakeBook === 'function') renderDailyGoalAndMistakeBook(activeKbLayout);
+  if (typeof renderStreakHeatmapWall === 'function') renderStreakHeatmapWall();
+  if (typeof renderSlowKeysAnalysis === 'function') renderSlowKeysAnalysis(activeKbLayout);
 
   // 遊戲化等級與徽章卡片（僅在開啟遊戲化激勵時顯示）
   const gCard = document.getElementById('reports-gamification-card');
@@ -3024,7 +3045,7 @@ function isVoiceModeActive() {
 
 function syncVoiceReplayKeysUI() {
   const show = isVoiceModeActive();
-  const showBs = (state.tab === 'words');
+  const showBs = (state.tab === 'words' || state.tab === 'phrases');
   const quoteSpacerEl = document.getElementById('key-Quote-spacer');
   const enterEl = document.getElementById('key-Enter');
   const eqSpacerEl = document.getElementById('key-Equal-spacer');
@@ -3048,7 +3069,7 @@ function syncVoiceReplayKeysUI() {
 }
 
 function triggerBackspacePrevWord() {
-  if (state.tab !== 'words' && state.tab !== 'lessons') return false;
+  if (state.tab !== 'words' && state.tab !== 'lessons' && state.tab !== 'phrases') return false;
   if (!state.flatTargets || state.flatTargets.length === 0) return false;
 
   // 若已在詞彙實戰本行第 1 鍵，且記憶有上一行 → 跨行退回上一行的最後一個詞！
@@ -3289,7 +3310,7 @@ function handleKeyDown(e) {
     return;
   }
 
-  if (state.tab !== 'lessons' && state.tab !== 'words') return;
+  if (state.tab !== 'lessons' && state.tab !== 'words' && state.tab !== 'phrases') return;
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   // 單獨按下 Shift 修飾鍵時不視為打錯，等待下一個主鍵一起觸發
   if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') return;
@@ -3365,12 +3386,30 @@ function handleKeyDown(e) {
   state.virtualShift = false;
 
   if (e.code === target.code && (!needShift || hasShift)) {
-    // 若在詞彙實戰模式剛好拼完某個詞的最後一鍵，朗讀整個詞彙（中文或英文單字）
+    // 若在詞彙實戰或實境短句模式剛好拼完某個詞／單字的最後一鍵，朗讀整個詞彙（中文或各國單字）
     let completedWord = null;
     if (state.tab === 'words' && target.wordIdx !== undefined && !target.isWordSpace) {
       const nextTarget = state.flatTargets[state.cursor + 1];
       if (!nextTarget || nextTarget.wordIdx !== target.wordIdx || nextTarget.isWordSpace) {
         completedWord = state.wordItems[target.wordIdx]?.word || null;
+      }
+    } else if (state.tab === 'phrases' && state.articleData && Array.isArray(state.articleData.tokens) && target.tokenIdx !== undefined) {
+      const toks = state.articleData.tokens;
+      const curTok = toks[target.tokenIdx];
+      const nextTarget = state.flatTargets[state.cursor + 1];
+      const curLayoutNow = getActiveLayout();
+      if (curTok && state.cursor === curTok.endTarget) {
+        if (curLayoutNow === 'zhuyin' || curLayoutNow === 'zh_pinyin') {
+          if (curTok.ch && curTok.ch.trim()) completedWord = curTok.ch;
+        } else if (curTok.ch !== ' ' && curTok.ch !== '\n') {
+          const nextTok = (nextTarget && nextTarget.tokenIdx !== undefined) ? toks[nextTarget.tokenIdx] : null;
+          const isWordEnd = !nextTarget || nextTarget.code === 'Space' || !nextTok || nextTok.ch === ' ' || nextTok.ch === '\n';
+          if (isWordEnd) {
+            let startT = target.tokenIdx;
+            while (startT > 0 && toks[startT - 1].ch !== ' ' && toks[startT - 1].ch !== '\n') startT--;
+            completedWord = toks.slice(startT, target.tokenIdx + 1).map(tk => tk.ch).join('').trim() || null;
+          }
+        }
       }
     }
     playTone(true, false, e.code, completedWord);
@@ -3385,6 +3424,18 @@ function handleKeyDown(e) {
     kbStHit.totalKeystrokes++;
     if (!kbStHit.keyStats[target.code]) kbStHit.keyStats[target.code] = { hits: 0, errs: 0 };
     kbStHit.keyStats[target.code].hits += 1;
+    // 🐢 記錄每顆鍵的平均反應時間 (ms)，僅計入 40ms–2500ms 的真實連續敲擊間隔
+    const nowHitMs = Date.now();
+    if (typeof _lastKeyHitAt !== 'undefined' && _lastKeyHitAt > 0 && target.code !== 'Space') {
+      const dtMs = nowHitMs - _lastKeyHitAt;
+      if (dtMs >= 40 && dtMs <= 2500) {
+        if (!kbStHit.keyLatency || typeof kbStHit.keyLatency !== 'object') kbStHit.keyLatency = {};
+        if (!kbStHit.keyLatency[target.code]) kbStHit.keyLatency[target.code] = { sum: 0, cnt: 0 };
+        kbStHit.keyLatency[target.code].sum += dtMs;
+        kbStHit.keyLatency[target.code].cnt += 1;
+      }
+    }
+    _lastKeyHitAt = nowHitMs;
     state.cursor++;
 
     // 遊戲化數據累積（連擊、XP、打卡）
@@ -3614,6 +3665,14 @@ function onDrillComplete() {
     }
     persistData();
     generateLessonDrill();
+  } else if (state.tab === 'phrases') {
+    state.currentDrill++;
+    const newBadges = checkAndAwardBadges(accuracy, 0);
+    if (state.options.gamification && (newBadges.length > 0 || getGamifyLevelInfo(gData.xp).level > prevLv)) {
+      fireConfetti();
+    }
+    persistData();
+    loadTravelPhrase(true, phrasesState.flow === 'random');
   } else {
     state.currentDrill++;
     const newBadges = checkAndAwardBadges(accuracy, 0);
@@ -3638,7 +3697,7 @@ function syncRow1QuickActions() {
   const drawer = document.getElementById('top-drawer');
   const isFs = !!document.fullscreenElement;
   const isCollapsed = drawer ? !drawer.classList.contains('drawer-open') : false;
-  const isPractice = (state.tab === 'lessons' || state.tab === 'words');
+  const isPractice = (state.tab === 'lessons' || state.tab === 'words' || state.tab === 'phrases');
   const btnNew = document.getElementById('btn-row1-new-line');
   const btnExitFs = document.getElementById('btn-row1-exit-fullscreen');
   // 僅在選單收合（第 3 列隱藏）時於第 1 列顯示捷徑，展開時立刻隱藏避免與第 3 列重複
@@ -3903,7 +3962,7 @@ function switchTab(tabName) {
   const vReports = document.getElementById('view-reports');
   const vOptions = document.getElementById('view-options');
 
-  const isPractice = tabName === 'lessons' || tabName === 'words';
+  const isPractice = tabName === 'lessons' || tabName === 'words' || tabName === 'phrases';
   if (isPractice) state.lastPracticeTab = tabName;
   vPractice.classList.toggle('hidden', !isPractice);
   vReports.classList.toggle('hidden', tabName !== 'reports');
@@ -3912,6 +3971,8 @@ function switchTab(tabName) {
   vOptions.classList.toggle('flex', tabName === 'options');
 
   if (tabName === 'lessons') {
+    if (!state.activeHomework) state.articleData = null;
+    document.getElementById('phrase-gloss-line')?.classList.add('hidden');
     state.currentDrill = 1;
     generateLessonDrill();
     requestAnimationFrame(() => {
@@ -3919,8 +3980,17 @@ function switchTab(tabName) {
       updateUI();
     });
   } else if (tabName === 'words') {
+    if (!state.activeHomework) state.articleData = null;
+    document.getElementById('phrase-gloss-line')?.classList.add('hidden');
     state.currentDrill = 1;
     generateWordsDrill();
+    requestAnimationFrame(() => {
+      buildFloatingHandsSVG();
+      updateUI();
+    });
+  } else if (tabName === 'phrases') {
+    state.currentDrill = 1;
+    loadTravelPhrase(false, false);
     requestAnimationFrame(() => {
       buildFloatingHandsSVG();
       updateUI();
@@ -4642,6 +4712,7 @@ function switchKeyboardLayout(layoutId) {
 
   if (state.tab === 'lessons') generateLessonDrill();
   else if (state.tab === 'words') generateWordsDrill();
+  else if (state.tab === 'phrases') loadTravelPhrase(false, false);
   else if (state.tab === 'reports') renderReports();
 
   requestAnimationFrame(() => {
@@ -4902,6 +4973,7 @@ function switchProfile(profileId) {
 
   if (state.tab === 'lessons') generateLessonDrill();
   else if (state.tab === 'words') generateWordsDrill();
+  else if (state.tab === 'phrases') loadTravelPhrase(false, false);
   else if (state.tab === 'reports') renderReports();
 
   requestAnimationFrame(() => {
@@ -5605,6 +5677,7 @@ function init() {
     e.target.blur();
     if (state.tab === 'lessons') generateLessonDrill();
     else if (state.tab === 'words') generateWordsDrill();
+    else if (state.tab === 'phrases') loadTravelPhrase(true, false);
   };
   document.getElementById('btn-new-line').addEventListener('click', triggerNewLine);
   document.getElementById('btn-row1-new-line')?.addEventListener('click', triggerNewLine);
@@ -7699,13 +7772,36 @@ function isDictationPeeking() {
   return Date.now() < _dictationPeekUntil;
 }
 
-function shouldMaskDictationChar(cIdx, targetIndex) {
+function shouldMaskDictationChar(cIdx, targetIndex, totalLen, ch, wordStr) {
   const mode = getDictationMode();
   if (mode === 'off' || isDictationPeeking()) return false;
   if (targetIndex < state.cursor) return false;
   if (mode === 'blind') return true;
   if (mode === 'hint1') return cIdx >= 1;
   if (mode === 'hint2') return cIdx >= 2;
+  if (mode === 'first_last') {
+    const len = totalLen || 1;
+    if (len <= 2) return cIdx >= 1;
+    return cIdx > 0 && cIdx < len - 1;
+  }
+  if (mode === 'vowels') {
+    if (cIdx === 0 && (totalLen || 1) <= 2) return false;
+    const isVowel = /[aeiouyáéíóúàèìòùâêîôûäëïöüãõåøıİаеёиоуыэюя]/i.test(ch || '');
+    if (isVowel) return false;
+    const hasAnyVowel = /[aeiouyáéíóúàèìòùâêîôûäëïöüãõåøıİаеёиоуыэюя]/i.test(wordStr || '');
+    if (!hasAnyVowel) return (cIdx % 3 !== 0);
+    return true;
+  }
+  if (mode === 'random') {
+    const s = String(wordStr || 'w');
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    const bit = ((h >>> (cIdx % 24)) ^ (cIdx * 7 + s.length)) & 1;
+    return bit === 1;
+  }
   return false;
 }
 
@@ -7840,8 +7936,10 @@ function initPhase3Features() {
   const dictSel = document.getElementById('dictation-mode-select');
   if (dictSel) {
     dictSel.value = state.options.dictationMode || 'off';
+    dictSel.classList.toggle('dictation-active', dictSel.value !== 'off');
     dictSel.addEventListener('change', (e) => {
       state.options.dictationMode = e.target.value || 'off';
+      dictSel.classList.toggle('dictation-active', state.options.dictationMode !== 'off');
       _lastDictationSpokenSig = '';
       persistData();
       renderPrompt();
@@ -7878,9 +7976,232 @@ function initPhase3Features() {
   });
 }
 
+// =============================================================================
+// 🗓️ 90 天 GitHub 風格打卡熱力牆 · 🐢 最慢按鍵延遲分析與加速特訓
+// =============================================================================
+let _lastKeyHitAt = 0;
+
+function renderStreakHeatmapWall() {
+  const grid = document.getElementById('streak-heatmap-grid');
+  const totEl = document.getElementById('streak-wall-total');
+  if (!grid) return;
+  const dk = (saved.dailyKeys && typeof saved.dailyKeys === 'object') ? saved.dailyKeys : {};
+  const weeks = 12;
+  const totalDays = weeks * 7;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const start = new Date(today);
+  start.setDate(today.getDate() - (totalDays - 1));
+
+  let activeDays = 0;
+  const colsHtml = [];
+  for (let w = 0; w < weeks; w++) {
+    let colCells = '';
+    for (let d = 0; d < 7; d++) {
+      const cur = new Date(start);
+      cur.setDate(start.getDate() + w * 7 + d);
+      const iso = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`;
+      const cnt = Number(dk[iso]) || 0;
+      if (cnt > 0) activeDays++;
+      const bg = cnt === 0
+        ? 'rgba(148,163,184,0.20)'
+        : cnt < 100 ? '#86efac'
+        : cnt < 300 ? '#34d399'
+        : cnt < 600 ? '#10b981'
+        : '#047857';
+      colCells += `<div title="${iso}: ${cnt} keys" style="width:10px;height:10px;border-radius:2px;background:${bg};"></div>`;
+    }
+    colsHtml.push(`<div class="flex flex-col gap-[3px] shrink-0">${colCells}</div>`);
+  }
+  grid.innerHTML = colsHtml.join('');
+  if (totEl) totEl.textContent = `${activeDays} / ${totalDays}d`;
+}
+
+function renderSlowKeysAnalysis(layoutId) {
+  const chart = document.getElementById('slow-keys-chart');
+  const btn = document.getElementById('btn-start-slow-drill');
+  if (!chart) return;
+  const kbSt = getLayoutStats(layoutId);
+  const lat = (kbSt && kbSt.keyLatency && typeof kbSt.keyLatency === 'object') ? kbSt.keyLatency : {};
+  const entries = Object.entries(lat)
+    .filter(([code, v]) => v && v.cnt >= 3 && CODE_TO_KEY[code] && code !== 'Space')
+    .map(([code, v]) => ({ code, avgMs: Math.round(v.sum / v.cnt), cnt: v.cnt }))
+    .sort((a, b) => b.avgMs - a.avgMs)
+    .slice(0, 5);
+
+  if (btn) {
+    btn.disabled = entries.length === 0;
+    btn.dataset.slowCodes = entries.map(e => e.code).join(',');
+  }
+
+  if (entries.length === 0) {
+    chart.innerHTML = `<div class="text-xs opacity-65 py-2">${escapeHtml(t('slowKeysEmpty') || 'Practice a few more lines to collect per-key reaction times (ms)!')}</div>`;
+    return;
+  }
+
+  const maxMs = Math.max(300, entries[0].avgMs);
+  chart.innerHTML = entries.map((e, idx) => {
+    const sym = (typeof getKeyPrimarySymbol === 'function') ? getKeyPrimarySymbol(e.code, layoutId) : e.code;
+    const pct = Math.min(100, Math.round((e.avgMs / maxMs) * 100));
+    const col = e.avgMs >= 420 ? '#f43f5e' : (e.avgMs >= 280 ? '#f59e0b' : '#0ea5e9');
+    return `
+      <div class="flex items-center gap-3 text-xs font-bold">
+        <span class="w-12 text-center px-2 py-1 rounded-lg border border-slate-400/30 font-mono font-black shrink-0">${escapeHtml(sym)}</span>
+        <div class="flex-1 h-3 rounded-full bg-slate-400/20 overflow-hidden">
+          <div class="h-full rounded-full" style="width:${pct}%;background:${col};"></div>
+        </div>
+        <span class="w-20 text-right tabular-nums shrink-0" style="color:${col};">${e.avgMs} ms</span>
+      </div>
+    `;
+  }).join('');
+}
+
+// =============================================================================
+// ✈️ 獨立主分頁：17 國 6 大情境實戰短句引擎 (306+ 句日常對話)
+// =============================================================================
+const phrasesState = { cat: 'all', idx: 0, flow: 'seq' };
+
+function getFilteredTravelPhrases() {
+  const kb = getActiveLayout();
+  if (typeof getTravelPhrasesForLayout === 'function') {
+    return getTravelPhrasesForLayout(kb, phrasesState.cat || 'all');
+  }
+  const db = (typeof TRAVEL_PHRASES_DB !== 'undefined') ? TRAVEL_PHRASES_DB : {};
+  const list = db[kb] || (kb === 'pt_br' ? db.pt_qwerty : null) || db.en_qwerty || [];
+  if (!phrasesState.cat || phrasesState.cat === 'all') return list;
+  const filtered = list.filter(it => it.cat === phrasesState.cat);
+  return filtered.length > 0 ? filtered : list;
+}
+
+function loadTravelPhrase(advance, randomPick) {
+  const kb = getActiveLayout();
+  const list = getFilteredTravelPhrases();
+  if (!list.length || typeof buildArticleTypingData !== 'function') return;
+  if (randomPick && list.length > 1) {
+    let nextIdx = Math.floor(Math.random() * list.length);
+    if (nextIdx === phrasesState.idx % list.length) nextIdx = (nextIdx + 1) % list.length;
+    phrasesState.idx = nextIdx;
+  } else if (advance) {
+    phrasesState.idx = (phrasesState.idx + 1) % list.length;
+  } else {
+    phrasesState.idx = phrasesState.idx % list.length;
+  }
+  const chosen = list[phrasesState.idx] || list[0];
+  const art = buildArticleTypingData(chosen.text, kb, state.options.jaRomajiStyle || 'hepburn');
+  if (!art || !art.targets || art.targets.length === 0) return;
+
+  state.articleData = art;
+  state.flatTargets = art.targets;
+  resetRoundStats();
+  renderPrompt();
+
+  // 在句子下方顯示簡短譯文對照（中文介面優先顯示中文，其餘語系顯示英文）
+  const glossEl = document.getElementById('phrase-gloss-line');
+  if (glossEl) {
+    const uiLang = state.options.uiLang || 'zh-TW';
+    const isZhUi = uiLang === 'zh-TW' || uiLang === 'zh-CN';
+    const glossText = (kb === 'zhuyin' || kb === 'zh_pinyin')
+      ? (chosen.en || chosen.zh || '')
+      : (isZhUi ? (chosen.zh || chosen.en || '') : (chosen.en || chosen.zh || ''));
+    if (glossText) {
+      glossEl.textContent = `💬 ${glossText}`;
+      glossEl.classList.remove('hidden');
+    } else {
+      glossEl.classList.add('hidden');
+    }
+  }
+  const idxBadge = document.getElementById('phrases-idx-badge');
+  if (idxBadge) idxBadge.textContent = `${phrasesState.idx + 1} / ${list.length}`;
+  updateUI();
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('phrases-cat-select')?.addEventListener('change', (e) => {
+    phrasesState.cat = e.target.value || 'all';
+    phrasesState.idx = 0;
+    if (state.tab === 'phrases') loadTravelPhrase(false, phrasesState.flow === 'random');
+    e.target.blur();
+  });
+  document.getElementById('phrases-flow-select')?.addEventListener('change', (e) => {
+    phrasesState.flow = e.target.value === 'random' ? 'random' : 'seq';
+    e.target.blur();
+  });
+  document.getElementById('btn-phrase-next')?.addEventListener('click', (e) => {
+    if (state.tab === 'phrases') loadTravelPhrase(true, phrasesState.flow === 'random');
+    e.currentTarget.blur();
+  });
+  document.getElementById('btn-phrase-random')?.addEventListener('click', (e) => {
+    if (state.tab === 'phrases') loadTravelPhrase(false, true);
+    e.currentTarget.blur();
+  });
+
+  // 詞庫設定 & 顯示選項 浮動子選單（低頻選項收納，點擊外部自動關閉）
+  const wordAdvPop = document.getElementById('word-adv-popover');
+  const displayAdvPop = document.getElementById('display-adv-popover');
+  const btnWordAdv = document.getElementById('btn-word-adv-pop');
+  const btnDisplayAdv = document.getElementById('btn-display-adv-pop');
+  const closeAdvPops = () => {
+    wordAdvPop?.classList.add('hidden');
+    displayAdvPop?.classList.add('hidden');
+  };
+  btnWordAdv?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willShow = wordAdvPop?.classList.contains('hidden');
+    closeAdvPops();
+    if (willShow) wordAdvPop?.classList.remove('hidden');
+    e.currentTarget.blur();
+  });
+  btnDisplayAdv?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willShow = displayAdvPop?.classList.contains('hidden');
+    closeAdvPops();
+    if (willShow) displayAdvPop?.classList.remove('hidden');
+    e.currentTarget.blur();
+  });
+  document.getElementById('btn-word-adv-close')?.addEventListener('click', closeAdvPops);
+  document.getElementById('btn-display-adv-close')?.addEventListener('click', closeAdvPops);
+  document.getElementById('btn-word-band-picker')?.addEventListener('click', () => {
+    wordAdvPop?.classList.add('hidden');
+  });
+  document.getElementById('btn-open-import')?.addEventListener('click', () => {
+    wordAdvPop?.classList.add('hidden');
+  });
+  document.addEventListener('click', (e) => {
+    if (wordAdvPop && !wordAdvPop.classList.contains('hidden')) {
+      const card = document.getElementById('word-adv-popover-card');
+      if (card && !card.contains(e.target) && !btnWordAdv?.contains(e.target)) {
+        wordAdvPop.classList.add('hidden');
+      }
+    }
+    if (displayAdvPop && !displayAdvPop.classList.contains('hidden')) {
+      const card = document.getElementById('display-adv-popover-card');
+      if (card && !card.contains(e.target) && !btnDisplayAdv?.contains(e.target)) {
+        displayAdvPop.classList.add('hidden');
+      }
+    }
+  });
   init();
   initTimedTestUI();
   initPhase2AccessibilityAndLearning();
   initPhase3Features();
+  document.getElementById('btn-start-slow-drill')?.addEventListener('click', (e) => {
+    const codes = (e.currentTarget.dataset.slowCodes || '').split(',').filter(Boolean);
+    if (codes.length === 0) return;
+    state.weakDrillMode = true;
+    state.customSlowDrillCodes = codes;
+    switchTab('lessons');
+    const targets = [];
+    for (let i = 0; i < 24; i++) {
+      const c = codes[i % codes.length];
+      const sym = (typeof getKeyPrimarySymbol === 'function') ? getKeyPrimarySymbol(c, getActiveLayout()) : c;
+      targets.push({ code: c, displayZh: sym });
+      if ((i + 1) % 4 === 0 && i < 23) targets.push({ code: 'Space', displayZh: ' ' });
+    }
+    state.flatTargets = targets;
+    resetRoundStats();
+    renderPrompt();
+    updateUI();
+    showBanner(t('slowKeysBtn') || '⚡ Slow-Key Speed Drill!', true);
+    e.currentTarget.blur();
+  });
 });

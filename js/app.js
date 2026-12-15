@@ -133,6 +133,37 @@ const EN_KEY_SPEECH_MAP = {
   Minus: 'dash'
 };
 
+let _noiseBufferCache = null;
+function getShortNoiseBuffer(ctx) {
+  if (_noiseBufferCache && _noiseBufferCache.sampleRate === ctx.sampleRate) return _noiseBufferCache;
+  const len = Math.floor(ctx.sampleRate * 0.08);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
+  _noiseBufferCache = buf;
+  return buf;
+}
+
+function playTypewriterBell() {
+  if (!state.options.sound || state.options.soundMode !== 'typewriter') return;
+  const ctx = ensureAudioContext();
+  if (!ctx) return;
+  const now = ctx.currentTime + 0.01;
+  [2480, 4960].forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(i === 0 ? 0.22 : 0.08, now + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0008, now + (i === 0 ? 0.48 : 0.28));
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.50);
+  });
+}
+
 function triggerToneNow(ctx, isCorrect, keyCode) {
   startAudioKeepAlive(ctx);
 
@@ -142,7 +173,90 @@ function triggerToneNow(ctx, isCorrect, keyCode) {
 
   if (isCorrect) {
     const mode = state.options.soundMode || 'zhuyin';
-    if (mode === 'piano') {
+    if (mode === 'thock') {
+      // 🪵 麻將音茶軸 (Thocky PBT Tactile)：低頻共鳴腔體＋柔和木質敲擊
+      const jitter = 0.96 + Math.random() * 0.08;
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(175 * jitter, now);
+      osc.frequency.exponentialRampToValueAtTime(68 * jitter, now + 0.055);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.42, now + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.07);
+
+      const src = ctx.createBufferSource();
+      src.buffer = getShortNoiseBuffer(ctx);
+      const flt = ctx.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(860 * jitter, now);
+      flt.Q.setValueAtTime(1.5, now);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.26, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+      src.connect(flt);
+      flt.connect(ng);
+      ng.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + 0.04);
+    } else if (mode === 'blue') {
+      // ⌨️ 清脆青軸 (Clicky Blue Switch)：高頻雙段段落點擊聲
+      const jitter = 0.96 + Math.random() * 0.08;
+      const src = ctx.createBufferSource();
+      src.buffer = getShortNoiseBuffer(ctx);
+      const flt = ctx.createBiquadFilter();
+      flt.type = 'highpass';
+      flt.frequency.setValueAtTime(2400 * jitter, now);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.36, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+      src.connect(flt);
+      flt.connect(ng);
+      ng.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + 0.025);
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(3200 * jitter, now);
+      osc.frequency.exponentialRampToValueAtTime(260 * jitter, now + 0.028);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.24, now + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.04);
+    } else if (mode === 'typewriter') {
+      // 📠 復古機械打字機：金屬字錘撞擊＋滾筒低音
+      const jitter = 0.95 + Math.random() * 0.10;
+      const src = ctx.createBufferSource();
+      src.buffer = getShortNoiseBuffer(ctx);
+      const flt = ctx.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(1950 * jitter, now);
+      flt.Q.setValueAtTime(2.4, now);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.45, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+      src.connect(flt);
+      flt.connect(ng);
+      ng.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + 0.045);
+
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(140 * jitter, now);
+      osc.frequency.exponentialRampToValueAtTime(62, now + 0.032);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.003);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.045);
+    } else if (mode === 'piano') {
       // 柔和電鋼琴音階（每顆鍵專屬音高）
       const hz = getKeyPitchHz(keyCode);
       osc.type = 'sine';
@@ -1753,11 +1867,12 @@ function renderPrompt() {
     const curLayout = getActiveLayout();
     const curGPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(curLayout) : null;
     if (curLayout === 'ja_romaji' || (curGPack && curGPack.mode === 'phonetic')) {
+      if (typeof maybeAutoSpeakDictationWord === 'function') maybeAutoSpeakDictationWord(currentTarget, curLayout);
       wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
         if (!wItem || !Array.isArray(wItem.letters)) return '';
         const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
         const allDone = wItem.letters.every(lt => lt.targetIndex < state.cursor);
-        const romajiHtml = wItem.letters.map(lt => {
+        const romajiHtml = wItem.letters.map((lt, cIdx) => {
           let cls = 'inline-block px-0.5 rounded font-mono ';
           if (lt.targetIndex < state.cursor) {
             cls += 'text-emerald-500 opacity-75';
@@ -1766,14 +1881,16 @@ function renderPrompt() {
           } else {
             cls += 'opacity-70';
           }
-          return `<span id="pt-${lt.targetIndex}" class="${cls}">${lt.ch}</span>`;
+          const masked = (typeof shouldMaskDictationChar === 'function') && shouldMaskDictationChar(cIdx, lt.targetIndex);
+          return `<span id="pt-${lt.targetIndex}" class="${cls}">${masked ? '_' : lt.ch}</span>`;
         }).join('');
 
         const spaceHtml = wItem.spaceTargetIndex !== null
           ? `<span id="pt-${wItem.spaceTargetIndex}" class="inline-block ml-1.5 px-1 rounded text-sm font-mono ${wItem.spaceTargetIndex < state.cursor ? 'opacity-25' : wItem.spaceTargetIndex === state.cursor ? 'bg-[#facc15] text-[#0f172a] font-bold' : 'opacity-35'}">␣</span>`
           : '';
 
-        const kanaSub = (wItem.kana && wItem.kana !== wItem.word)
+        const isDictating = (typeof getDictationMode === 'function') && getDictationMode() !== 'off' && !(typeof isDictationPeeking === 'function' && isDictationPeeking()) && !allDone;
+        const kanaSub = (!isDictating && wItem.kana && wItem.kana !== wItem.word)
           ? `<span class="text-xs opacity-65 ml-1">(${escapeHtml(wItem.kana)})</span>`
           : '';
         const resolvedGloss = getWordDisplayGloss(wItem, curLayout);
@@ -1785,7 +1902,7 @@ function renderPrompt() {
           <div class="flex items-center">
             <div title="${escapeHtml(wItem.word)} (${escapeHtml(wItem.romaji)})${resolvedGloss ? ' · ' + escapeHtml(resolvedGloss) : (wItem.gloss ? ' · ' + escapeHtml(wItem.gloss) : '')}" class="relative shrink-0 flex flex-col items-center px-3 pt-2 pb-1.5 rounded-xl border"
                  style="background:${isActiveWord ? 'var(--prompt-word-active)' : 'var(--prompt-word-bg)'}; border-color:var(--prompt-word-border);">
-              <div class="word-char-main text-xl sm:text-2xl font-bold leading-tight ${allDone ? 'opacity-30' : isActiveWord ? 'text-amber-500' : ''}">${escapeHtml(wItem.word)}${kanaSub}</div>
+              <div class="word-char-main text-xl sm:text-2xl font-bold leading-tight ${allDone ? 'opacity-30' : isActiveWord ? 'text-amber-500' : ''}">${isDictating ? '🎧 ???' : escapeHtml(wItem.word)}${kanaSub}</div>
               <div class="text-sm sm:text-base tracking-wide mt-0.5 flex items-center">${romajiHtml}</div>
               ${glossSub}
             </div>
@@ -1799,11 +1916,12 @@ function renderPrompt() {
     }
 
     if (curLayout === 'en_qwerty' || curLayout === 'es_qwerty' || (curGPack && curGPack.mode === 'direct')) {
+      if (typeof maybeAutoSpeakDictationWord === 'function') maybeAutoSpeakDictationWord(currentTarget, curLayout);
       wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
         if (!wItem || !Array.isArray(wItem.letters)) return '';
         const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
         const isRtlWord = !!(curGPack && curGPack.rtl);
-        const lettersHtml = wItem.letters.map(lt => {
+        const lettersHtml = wItem.letters.map((lt, cIdx) => {
           let cls = isRtlWord ? 'inline rounded font-mono-zh ' : 'inline-block px-0.5 rounded font-mono-zh ';
           if (lt.targetIndex < state.cursor) {
             cls += 'opacity-30';
@@ -1812,7 +1930,8 @@ function renderPrompt() {
           } else {
             cls += '';
           }
-          return `<span id="pt-${lt.targetIndex}" class="${cls}">${lt.ch}</span>`;
+          const masked = (typeof shouldMaskDictationChar === 'function') && shouldMaskDictationChar(cIdx, lt.targetIndex);
+          return `<span id="pt-${lt.targetIndex}" class="${cls}">${masked ? '_' : lt.ch}</span>`;
         }).join('');
 
         const spaceHtml = wItem.spaceTargetIndex !== null
@@ -1823,6 +1942,20 @@ function renderPrompt() {
         const freqTip = wItem.freq
           ? `#${wItem.rank} (${Math.round(wItem.freq).toLocaleString()})${resolvedGloss ? ' · ' + resolvedGloss : ''}`
           : `Rank #${wItem.rank}${resolvedGloss ? ' · ' + resolvedGloss : ''}`;
+
+        // 🇮🇳🇹🇭 印地語 InScript / 泰文 Kedmanee 複合字元按鍵拆解氣泡（非聽寫遮罩時顯示）
+        const isDictOn = (typeof getDictationMode === 'function') && getDictationMode() !== 'off';
+        const breakdownHtml = (!isDictOn && isActiveWord && (curLayout === 'hi_inscript' || curLayout === 'th_kedmanee') && wItem.letters.length > 1)
+          ? `<div class="text-xs sm:text-sm font-mono mt-0.5 flex items-center flex-wrap justify-center gap-0.5">${wItem.letters.map((lt, idx) => {
+              const stCls = lt.targetIndex < state.cursor
+                ? 'text-emerald-500 opacity-65'
+                : (lt.targetIndex === state.cursor ? 'bg-[#facc15] text-[#0f172a] font-black px-1 rounded' : 'opacity-80');
+              const shBadge = (state.flatTargets[lt.targetIndex] && state.flatTargets[lt.targetIndex].shift)
+                ? '<sup class="text-[9px] text-sky-500 font-black">⇧</sup>'
+                : '';
+              return (idx > 0 ? '<span class="opacity-35">+</span>' : '') + `<span class="${stCls}">${escapeHtml(lt.ch)}${shBadge}</span>`;
+            }).join('')}</div>`
+          : '';
 
         const zhSubHtml = resolvedGloss
           ? `<div dir="auto" class="word-zhuyin-sub text-base sm:text-lg font-semibold opacity-85 mt-1 leading-tight tracking-wide">${escapeHtml(resolvedGloss)}</div>`
@@ -1835,6 +1968,7 @@ function renderPrompt() {
               <span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
                     style="background:var(--prompt-card-bg); border-color:var(--prompt-word-border);">#${wItem.rank}</span>
               <div class="word-char-main text-2xl sm:text-3xl font-bold tracking-wide flex items-center leading-tight">${lettersHtml}</div>
+              ${breakdownHtml}
               ${zhSubHtml}
             </div>
             ${spaceHtml}
@@ -2657,6 +2791,7 @@ function renderReports() {
   document.getElementById('rep-total-keys').textContent = (kbStats.totalKeystrokes || 0).toLocaleString();
   renderMasteryHeatmap();
   renderLocalLeaderboard(activeKbLayout);
+  if (typeof renderGrowthTrendChart === 'function') renderGrowthTrendChart(activeKbLayout);
   if (typeof renderDailyGoalAndMistakeBook === 'function') renderDailyGoalAndMistakeBook(activeKbLayout);
 
   // 遊戲化等級與徽章卡片（僅在開啟遊戲化激勵時顯示）
@@ -3338,6 +3473,7 @@ function handleKeyDown(e) {
 }
 
 function onDrillComplete() {
+  if (typeof playTypewriterBell === 'function') playTypewriterBell();
   const layout = getActiveLayout();
   const lessonsList = getLessonsForLayout(layout);
   const mins = Math.max((Date.now() - (state.startTime || Date.now())) / 60000, 0.01);
@@ -7480,8 +7616,203 @@ function initPhase2AccessibilityAndLearning() {
   });
 }
 
+// =============================================================================
+// 🎧 聽寫背單字模式 (可選提示難度) · 🕶️ 無刻鍵帽 · 📈 個人成長趨勢圖
+// =============================================================================
+let _dictationPeekUntil = 0;
+let _dictationPeekTimer = null;
+let _lastDictationSpokenSig = '';
+
+function getDictationMode() {
+  return state.options.dictationMode || 'off';
+}
+
+function isDictationPeeking() {
+  return Date.now() < _dictationPeekUntil;
+}
+
+function shouldMaskDictationChar(cIdx, targetIndex) {
+  const mode = getDictationMode();
+  if (mode === 'off' || isDictationPeeking()) return false;
+  if (targetIndex < state.cursor) return false;
+  if (mode === 'blind') return true;
+  if (mode === 'hint1') return cIdx >= 1;
+  if (mode === 'hint2') return cIdx >= 2;
+  return false;
+}
+
+function maybeAutoSpeakDictationWord(currentTarget, layout) {
+  if (getDictationMode() === 'off' || !currentTarget || currentTarget.wordIdx === undefined) return;
+  const wItem = state.wordItems[currentTarget.wordIdx];
+  if (!wItem || !wItem.word) return;
+  const sig = `${state.currentDrill}:${currentTarget.wordIdx}:${wItem.word}`;
+  if (sig === _lastDictationSpokenSig) return;
+  _lastDictationSpokenSig = sig;
+  const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
+  const ttsLang = layout === 'zh_pinyin'
+    ? (getActiveZhPinyinScript() === 'trad' ? 'zh-TW' : 'zh-CN')
+    : gPack ? gPack.ttsLang
+    : layout === 'en_qwerty' ? 'en-US'
+    : layout === 'ja_romaji' ? 'ja-JP'
+    : layout === 'ko_2set' ? 'ko-KR'
+    : layout === 'es_qwerty' ? 'es-ES'
+    : 'zh-TW';
+  if (typeof speakText === 'function') {
+    speakText(wItem.word, ttsLang, 0.96);
+  }
+}
+
+function renderGrowthTrendChart(layoutId) {
+  const canvas = document.getElementById('growth-trend-canvas');
+  const subEl = document.getElementById('growth-chart-sub');
+  if (!canvas) return;
+  const kbSt = getLayoutStats(layoutId);
+  const hist = Array.isArray(kbSt.history) ? kbSt.history.slice(-20) : [];
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const cssW = Math.max(320, canvas.clientWidth || 680);
+  const cssH = 150;
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, cssW, cssH);
+
+  const isDark = isDarkTheme();
+  const gridCol = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(15,23,42,0.10)';
+  const txtCol = isDark ? '#94a3b8' : '#64748b';
+  const useWpm = layoutId !== 'zhuyin';
+
+  if (hist.length < 2) {
+    if (subEl) subEl.textContent = t('growthChartEmpty') || 'Complete 2+ sessions to see your progress curve!';
+    ctx.fillStyle = txtCol;
+    ctx.font = '700 13px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(t('growthChartEmpty') || 'Complete 2+ sessions to see your progress curve!', cssW / 2, cssH / 2 + 4);
+    return;
+  }
+
+  const speeds = hist.map(h => useWpm ? Math.round((Number(h.speed) || 0) / 5) : Math.round(Number(h.speed) || 0));
+  const accs = hist.map(h => Math.max(0, Math.min(100, Number(h.accuracy) || 0)));
+  const maxSpd = Math.max(20, Math.ceil(Math.max(...speeds) * 1.15));
+  const minSpd = Math.max(0, Math.floor(Math.min(...speeds) * 0.75));
+  const spdSpan = Math.max(10, maxSpd - minSpd);
+  const unit = useWpm ? 'WPM' : (t('speedUnit') || 'kpm');
+
+  if (subEl) {
+    const firstS = speeds[0], lastS = speeds[speeds.length - 1];
+    const diff = lastS - firstS;
+    const diffStr = diff >= 0 ? `+${diff}` : `${diff}`;
+    subEl.textContent = `${hist.length} sessions · Latest: ${lastS} ${unit} (${diffStr}) · ${accs[accs.length - 1]}%`;
+  }
+
+  const padL = 40, padR = 38, padT = 16, padB = 22;
+  const plotW = cssW - padL - padR;
+  const plotH = cssH - padT - padB;
+  const xAt = (i) => padL + (hist.length > 1 ? (i / (hist.length - 1)) * plotW : plotW / 2);
+  const ySpd = (v) => padT + plotH - ((v - minSpd) / spdSpan) * plotH;
+  const yAcc = (v) => padT + plotH - (Math.max(50, v) - 50) / 50 * plotH;
+
+  // 水平參考線與左右 Y 軸標籤
+  ctx.strokeStyle = gridCol;
+  ctx.lineWidth = 1;
+  ctx.font = '600 10px ui-monospace, monospace';
+  for (let g = 0; g <= 3; g++) {
+    const y = padT + (plotH * g) / 3;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(cssW - padR, y); ctx.stroke();
+    const sVal = Math.round(maxSpd - (spdSpan * g) / 3);
+    ctx.fillStyle = '#0284c7';
+    ctx.textAlign = 'right';
+    ctx.fillText(String(sVal), padL - 6, y + 3);
+    const aVal = Math.round(100 - (50 * g) / 3);
+    ctx.fillStyle = '#10b981';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${aVal}%`, cssW - padR + 5, y + 3);
+  }
+
+  // 速度曲線漸層底面積
+  const areaGrad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+  areaGrad.addColorStop(0, 'rgba(14,165,233,0.28)');
+  areaGrad.addColorStop(1, 'rgba(14,165,233,0.01)');
+  ctx.beginPath();
+  ctx.moveTo(xAt(0), padT + plotH);
+  speeds.forEach((v, i) => ctx.lineTo(xAt(i), ySpd(v)));
+  ctx.lineTo(xAt(speeds.length - 1), padT + plotH);
+  ctx.closePath();
+  ctx.fillStyle = areaGrad;
+  ctx.fill();
+
+  // 速度折線（天藍）
+  ctx.beginPath();
+  speeds.forEach((v, i) => { if (i === 0) ctx.moveTo(xAt(i), ySpd(v)); else ctx.lineTo(xAt(i), ySpd(v)); });
+  ctx.strokeStyle = '#0ea5e9';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // 準確率折線（翠綠虛線）
+  ctx.save();
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  accs.forEach((v, i) => { if (i === 0) ctx.moveTo(xAt(i), yAcc(v)); else ctx.lineTo(xAt(i), yAcc(v)); });
+  ctx.strokeStyle = '#10b981';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+
+  // 速度節點
+  speeds.forEach((v, i) => {
+    ctx.beginPath();
+    ctx.arc(xAt(i), ySpd(v), i === speeds.length - 1 ? 4.2 : 2.8, 0, Math.PI * 2);
+    ctx.fillStyle = '#0ea5e9';
+    ctx.fill();
+  });
+}
+
+function initPhase3Features() {
+  // 1. 聽寫背單字模式選擇器
+  const dictSel = document.getElementById('dictation-mode-select');
+  if (dictSel) {
+    dictSel.value = state.options.dictationMode || 'off';
+    dictSel.addEventListener('change', (e) => {
+      state.options.dictationMode = e.target.value || 'off';
+      _lastDictationSpokenSig = '';
+      persistData();
+      renderPrompt();
+      if (state.options.dictationMode !== 'off') {
+        showBanner(t('dictationTipBanner') || '🎧 Dictation Mode ON — Press Tab to peek 1.5s, Enter to replay audio!', true);
+      }
+      e.target.blur();
+    });
+  }
+
+  // Tab 鍵在聽寫模式下偷看 1.5 秒提示（不扣分）
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Tab' && state.tab === 'words' && getDictationMode() !== 'off') {
+      e.preventDefault();
+      _dictationPeekUntil = Date.now() + 1500;
+      renderPrompt();
+      if (_dictationPeekTimer) clearTimeout(_dictationPeekTimer);
+      _dictationPeekTimer = setTimeout(() => { renderPrompt(); }, 1550);
+    }
+  });
+
+  // 2. 無刻鍵帽盲打挑戰模式
+  const blankCb = document.getElementById('toggle-blank-keycaps');
+  const applyBlankKeycaps = (on) => {
+    document.body.classList.toggle('blank-keycaps', !!on);
+    if (blankCb) blankCb.checked = !!on;
+  };
+  applyBlankKeycaps(!!state.options.blankKeycaps);
+  blankCb?.addEventListener('change', (e) => {
+    state.options.blankKeycaps = !!e.target.checked;
+    applyBlankKeycaps(state.options.blankKeycaps);
+    persistData();
+    e.target.blur();
+  });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   init();
   initTimedTestUI();
   initPhase2AccessibilityAndLearning();
+  initPhase3Features();
 });

@@ -588,6 +588,14 @@ html.theme-colorblind .key-cap.wrong-flash {
   transition: fill 0.14s ease, stroke 0.14s ease, stroke-width 0.14s ease;
 }
 
+/* 🕶️ 無刻鍵帽盲打挑戰模式（保留手指分色、F/J 凸點與浮動雙手，隱藏鍵帽字母） */
+body.blank-keycaps .key-cap:not(.key-space):not(.key-shift-mod):not(.key-backspace-nav):not(.key-enter-voice) .key-zh,
+body.blank-keycaps .key-cap:not(.key-space):not(.key-shift-mod):not(.key-backspace-nav):not(.key-enter-voice) .key-en,
+body.blank-keycaps .key-cap:not(.key-space):not(.key-shift-mod):not(.key-backspace-nav):not(.key-enter-voice) .key-shift-sub {
+  opacity: 0 !important;
+  transition: opacity 0.16s ease;
+}
+
 /* 教學大字模式（不改變題目框固定高度，靠單行等比縮放維持排版） */
 body.projector-mode .key-zh {
   font-size: 1.5rem !important;

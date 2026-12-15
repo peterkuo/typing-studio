@@ -171,6 +171,12 @@
           </div>
           <span data-i18n="glossLabel" class="font-bold opacity-75">釋義：</span>
           <select id="words-gloss-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="dictation-mode-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300 focus:outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer">
+            <option value="off" data-i18n="dictationOff">👁️ 正常顯示</option>
+            <option value="hint2" data-i18n="dictationHint2">🎧 聽寫（提示 2 字）</option>
+            <option value="hint1" data-i18n="dictationHint1">🎧 聽寫（提示首字）</option>
+            <option value="blind" data-i18n="dictationBlind">🎧 聽寫（全遮罩）</option>
+          </select>
           <button id="btn-open-import" data-i18n="customImportBtn" class="px-2.5 py-0.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 text-xs sm:text-sm font-bold transition">
             ＋ 自訂詞庫
           </button>
@@ -199,10 +205,17 @@
             <option value="zhuyin" data-i18n="soundVoice">按鍵語音</option>
             <option value="piano" data-i18n="soundPiano">琴鍵音階</option>
             <option value="click" data-i18n="soundClick">敲擊音</option>
+            <option value="thock" data-i18n="soundThock">🪵 麻將音茶軸</option>
+            <option value="blue" data-i18n="soundBlue">⌨️ 清脆青軸</option>
+            <option value="typewriter" data-i18n="soundTypewriter">📠 復古打字機</option>
           </select>
           <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
             <input type="checkbox" id="toggle-projector" class="w-4 h-4 accent-sky-600 cursor-pointer">
             <span data-i18n="toggleProjector">大字體</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
+            <input type="checkbox" id="toggle-blank-keycaps" class="w-4 h-4 accent-sky-600 cursor-pointer">
+            <span data-i18n="toggleBlankKeycaps">🕶️ 無刻鍵帽</span>
           </label>
           <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
             <input type="checkbox" id="toggle-gamification" class="w-4 h-4 accent-amber-500 cursor-pointer">
@@ -533,6 +546,23 @@
         </div>
       </div>
 
+      <!-- 📈 個人成長趨勢折線圖（最近 20 次練習：速度 WPM/kpm ＋ 準確率雙曲線） -->
+      <div id="growth-trend-card" class="surface-card rounded-2xl p-4 sm:p-5 shrink-0 flex flex-col gap-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 data-i18n="growthChartTitle" class="text-sm sm:text-base font-bold">📈 個人成長趨勢圖（最近 20 次）</h2>
+            <p id="growth-chart-sub" data-i18n="growthChartEmpty" class="text-xs opacity-65">完成 2 次以上練習即可看見你的速度與準確率成長曲線！</p>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] font-bold">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block"></span><span data-i18n="repColSpeed">速度</span></span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span><span data-i18n="repColAcc">準確率</span></span>
+          </div>
+        </div>
+        <div class="w-full rounded-xl p-2 border border-slate-400/20" style="background:var(--bg-surface-alt);">
+          <canvas id="growth-trend-canvas" style="width:100%; height:150px; display:block;"></canvas>
+        </div>
+      </div>
+
       <!-- 🔥 今日目標進度 ＋ 📖 錯字單字本特訓 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
         <div id="daily-goal-card" class="surface-card rounded-2xl p-4 flex flex-col justify-between gap-2.5">
@@ -667,6 +697,9 @@
                 <option value="zhuyin" data-i18n="soundVoiceFull">按鍵語音 (TTS)</option>
                 <option value="piano" data-i18n="soundPianoFull">琴鍵音階 (每鍵不同音)</option>
                 <option value="click" data-i18n="soundClickFull">清脆敲擊音</option>
+                <option value="thock" data-i18n="soundThock">🪵 麻將音茶軸</option>
+                <option value="blue" data-i18n="soundBlue">⌨️ 清脆青軸</option>
+                <option value="typewriter" data-i18n="soundTypewriter">📠 復古打字機</option>
               </select>
               <button id="btn-test-sound" data-i18n="optSoundTest" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">🔊 測試</button>
               <input type="checkbox" id="opt-sound" class="w-5 h-5 accent-sky-600 cursor-pointer">

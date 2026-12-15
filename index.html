@@ -651,6 +651,14 @@ html.theme-colorblind .key-cap.wrong-flash {
   transition: fill 0.14s ease, stroke 0.14s ease, stroke-width 0.14s ease;
 }
 
+/* 🕶️ 無刻鍵帽盲打挑戰模式（保留手指分色、F/J 凸點與浮動雙手，隱藏鍵帽字母） */
+body.blank-keycaps .key-cap:not(.key-space):not(.key-shift-mod):not(.key-backspace-nav):not(.key-enter-voice) .key-zh,
+body.blank-keycaps .key-cap:not(.key-space):not(.key-shift-mod):not(.key-backspace-nav):not(.key-enter-voice) .key-en,
+body.blank-keycaps .key-cap:not(.key-space):not(.key-shift-mod):not(.key-backspace-nav):not(.key-enter-voice) .key-shift-sub {
+  opacity: 0 !important;
+  transition: opacity 0.16s ease;
+}
+
 /* 教學大字模式（不改變題目框固定高度，靠單行等比縮放維持排版） */
 body.projector-mode .key-zh {
   font-size: 1.5rem !important;
@@ -1194,6 +1202,12 @@ body.fx-screen-shake {
           </div>
           <span data-i18n="glossLabel" class="font-bold opacity-75">釋義：</span>
           <select id="words-gloss-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"></select>
+          <select id="dictation-mode-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300 focus:outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer">
+            <option value="off" data-i18n="dictationOff">👁️ 正常顯示</option>
+            <option value="hint2" data-i18n="dictationHint2">🎧 聽寫（提示 2 字）</option>
+            <option value="hint1" data-i18n="dictationHint1">🎧 聽寫（提示首字）</option>
+            <option value="blind" data-i18n="dictationBlind">🎧 聽寫（全遮罩）</option>
+          </select>
           <button id="btn-open-import" data-i18n="customImportBtn" class="px-2.5 py-0.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 border border-sky-500/30 text-xs sm:text-sm font-bold transition">
             ＋ 自訂詞庫
           </button>
@@ -1222,10 +1236,17 @@ body.fx-screen-shake {
             <option value="zhuyin" data-i18n="soundVoice">按鍵語音</option>
             <option value="piano" data-i18n="soundPiano">琴鍵音階</option>
             <option value="click" data-i18n="soundClick">敲擊音</option>
+            <option value="thock" data-i18n="soundThock">🪵 麻將音茶軸</option>
+            <option value="blue" data-i18n="soundBlue">⌨️ 清脆青軸</option>
+            <option value="typewriter" data-i18n="soundTypewriter">📠 復古打字機</option>
           </select>
           <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
             <input type="checkbox" id="toggle-projector" class="w-4 h-4 accent-sky-600 cursor-pointer">
             <span data-i18n="toggleProjector">大字體</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
+            <input type="checkbox" id="toggle-blank-keycaps" class="w-4 h-4 accent-sky-600 cursor-pointer">
+            <span data-i18n="toggleBlankKeycaps">🕶️ 無刻鍵帽</span>
           </label>
           <label class="flex items-center gap-1.5 cursor-pointer opacity-85 hover:opacity-100">
             <input type="checkbox" id="toggle-gamification" class="w-4 h-4 accent-amber-500 cursor-pointer">
@@ -1556,6 +1577,23 @@ body.fx-screen-shake {
         </div>
       </div>
 
+      <!-- 📈 個人成長趨勢折線圖（最近 20 次練習：速度 WPM/kpm ＋ 準確率雙曲線） -->
+      <div id="growth-trend-card" class="surface-card rounded-2xl p-4 sm:p-5 shrink-0 flex flex-col gap-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 data-i18n="growthChartTitle" class="text-sm sm:text-base font-bold">📈 個人成長趨勢圖（最近 20 次）</h2>
+            <p id="growth-chart-sub" data-i18n="growthChartEmpty" class="text-xs opacity-65">完成 2 次以上練習即可看見你的速度與準確率成長曲線！</p>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] font-bold">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block"></span><span data-i18n="repColSpeed">速度</span></span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span><span data-i18n="repColAcc">準確率</span></span>
+          </div>
+        </div>
+        <div class="w-full rounded-xl p-2 border border-slate-400/20" style="background:var(--bg-surface-alt);">
+          <canvas id="growth-trend-canvas" style="width:100%; height:150px; display:block;"></canvas>
+        </div>
+      </div>
+
       <!-- 🔥 今日目標進度 ＋ 📖 錯字單字本特訓 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
         <div id="daily-goal-card" class="surface-card rounded-2xl p-4 flex flex-col justify-between gap-2.5">
@@ -1690,6 +1728,9 @@ body.fx-screen-shake {
                 <option value="zhuyin" data-i18n="soundVoiceFull">按鍵語音 (TTS)</option>
                 <option value="piano" data-i18n="soundPianoFull">琴鍵音階 (每鍵不同音)</option>
                 <option value="click" data-i18n="soundClickFull">清脆敲擊音</option>
+                <option value="thock" data-i18n="soundThock">🪵 麻將音茶軸</option>
+                <option value="blue" data-i18n="soundBlue">⌨️ 清脆青軸</option>
+                <option value="typewriter" data-i18n="soundTypewriter">📠 復古打字機</option>
               </select>
               <button id="btn-test-sound" data-i18n="optSoundTest" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">🔊 測試</button>
               <input type="checkbox" id="opt-sound" class="w-5 h-5 accent-sky-600 cursor-pointer">
@@ -2926,6 +2967,17 @@ const I18N = {
     mistakePracticeBtn: '📖 錯字特訓',
     mistakeClearBtn: '清除',
     mobilePortraitTip: '📱 建議將手機轉橫向觸控練習，或在電腦開啟體驗完整十指盲打！',
+    soundThock: '🪵 麻將音茶軸',
+    soundBlue: '⌨️ 清脆青軸',
+    soundTypewriter: '📠 復古打字機',
+    toggleBlankKeycaps: '🕶️ 無刻鍵帽',
+    dictationOff: '👁️ 正常顯示',
+    dictationHint2: '🎧 聽寫（提示 2 字）',
+    dictationHint1: '🎧 聽寫（提示首字）',
+    dictationBlind: '🎧 聽寫（全遮罩）',
+    dictationTipBanner: '🎧 聽寫背單字已開啟！按 Tab 可偷看 1.5 秒提示（不扣分），按 Enter／Space 重聽發音。',
+    growthChartTitle: '📈 個人成長趨勢圖（最近 20 次）',
+    growthChartEmpty: '完成 2 次以上練習即可看見你的速度與準確率成長曲線！',
     jaDeck_ja_kana_basic: '🇯🇵 五十音・基礎單字 (國小入門)',
     jaDeck_ja_daily_core: '🗾 日常・學校高頻核心語彙',
     koDeck_ko_basic: '🇰🇷 基礎韓文單字 (國小入門)',
@@ -3468,6 +3520,17 @@ const I18N = {
     mistakePracticeBtn: '📖 Review Mistakes',
     mistakeClearBtn: 'Clear',
     mobilePortraitTip: '📱 Rotate to landscape for touch typing, or open on a computer for full 10-finger practice!',
+    soundThock: '🪵 Thocky Tactile',
+    soundBlue: '⌨️ Clicky Blue',
+    soundTypewriter: '📠 Vintage Typewriter',
+    toggleBlankKeycaps: '🕶️ Blank Keycaps',
+    dictationOff: '👁️ Normal View',
+    dictationHint2: '🎧 Dictation (2-letter hint)',
+    dictationHint1: '🎧 Dictation (1st-letter hint)',
+    dictationBlind: '🎧 Dictation (Full Blind)',
+    dictationTipBanner: '🎧 Audio Dictation ON! Press Tab to peek for 1.5s (no penalty), Enter/Space to replay.',
+    growthChartTitle: '📈 Personal Growth Trend (Last 20 Sessions)',
+    growthChartEmpty: 'Complete 2+ sessions to see your speed & accuracy growth curve!',
     jaDeck_ja_kana_basic: '🇯🇵 Basic Kana & Beginner Words',
     jaDeck_ja_daily_core: '🗾 Daily & School Core Japanese',
     koDeck_ko_basic: '🇰🇷 Basic Hangul Words (Beginner)',
@@ -31301,6 +31364,35 @@ const GLOBAL_I18N_EXTRA = {
 })();
 
 
+// === PHASE_3_ASMR_DICTATION_GROWTH_I18N ===
+(function () {
+  const phase3Patch = {
+    'zh-CN': { soundThock: '🪵 麻将音茶轴', soundBlue: '⌨️ 清脆青轴', soundTypewriter: '📠 复古打字机', toggleBlankKeycaps: '🕶️ 无刻键帽', dictationOff: '👁️ 正常显示', dictationHint2: '🎧 听写（提示 2 字）', dictationHint1: '🎧 听写（提示首字）', dictationBlind: '🎧 听写（全遮罩）', dictationTipBanner: '🎧 听写背单词已开启！按 Tab 可偷看 1.5 秒提示，按 Enter／Space 重听发音。', growthChartTitle: '📈 个人成长趋势图（最近 20 次）', growthChartEmpty: '完成 2 次以上练习即可看见你的速度与准确率成长曲线！' },
+    'ja':    { soundThock: '🪵 コトコト茶軸', soundBlue: '⌨️ カチカチ青軸', soundTypewriter: '📠 レトロタイプライター', toggleBlankKeycaps: '🕶️ 無刻印キー', dictationOff: '👁️ 通常表示', dictationHint2: '🎧 聴写（先頭2文字ヒント）', dictationHint1: '🎧 聴写（頭文字ヒント）', dictationBlind: '🎧 聴写（完全マスク）', dictationTipBanner: '🎧 聴写モード ON！Tab で1.5秒ヒント表示、Enter/Space で音声再生。', growthChartTitle: '📈 成長トレンドグラフ（直近20回）', growthChartEmpty: '2回以上練習すると速度と正確率の成長曲線が表示されます！' },
+    'ko':    { soundThock: '🪵 도각도각 갈축', soundBlue: '⌨️ 찰칵 청축', soundTypewriter: '📠 빈티지 타자기', toggleBlankKeycaps: '🕶️ 무각 키캡', dictationOff: '👁️ 일반 표시', dictationHint2: '🎧 받아쓰기 (2글자 힌트)', dictationHint1: '🎧 받아쓰기 (첫 글자 힌트)', dictationBlind: '🎧 받아쓰기 (완전 숨김)', dictationTipBanner: '🎧 받아쓰기 모드 ON! Tab 키로 1.5초 미리보기, Enter/Space로 발음 다시 듣기.', growthChartTitle: '📈 개인 성장 추이 그래프 (최근 20회)', growthChartEmpty: '2회 이상 연습하면 속도와 정확도 성장 곡선을 볼 수 있습니다!' },
+    'es':    { soundThock: '🪵 Táctil Thocky', soundBlue: '⌨️ Clic Azul', soundTypewriter: '📠 Máquina Vintage', toggleBlankKeycaps: '🕶️ Teclas en blanco', dictationOff: '👁️ Vista normal', dictationHint2: '🎧 Dictado (2 letras)', dictationHint1: '🎧 Dictado (1ª letra)', dictationBlind: '🎧 Dictado (oculto)', dictationTipBanner: '🎧 ¡Dictado activado! Pulsa Tab para espiar 1,5s y Enter/Space para repetir audio.', growthChartTitle: '📈 Curva de Progreso (Últimas 20 sesiones)', growthChartEmpty: '¡Completa 2+ sesiones para ver tu curva de velocidad y precisión!' },
+    'pt':    { soundThock: '🪵 Tátil Thocky', soundBlue: '⌨️ Clique Azul', soundTypewriter: '📠 Máquina Vintage', toggleBlankKeycaps: '🕶️ Teclas sem legenda', dictationOff: '👁️ Visão normal', dictationHint2: '🎧 Ditado (2 letras)', dictationHint1: '🎧 Ditado (1ª letra)', dictationBlind: '🎧 Ditado (oculto)', dictationTipBanner: '🎧 Ditado ativado! Pressione Tab para espiar 1,5s e Enter/Space para ouvir de novo.', growthChartTitle: '📈 Tendência de Evolução (Últimas 20 sessões)', growthChartEmpty: 'Conclua 2+ sessões para ver sua curva de velocidade e precisão!' },
+    'fr':    { soundThock: '🪵 Tactile Thocky', soundBlue: '⌨️ Clic Bleu', soundTypewriter: '📠 Machine à écrire', toggleBlankKeycaps: '🕶️ Touches vierges', dictationOff: '👁️ Affichage normal', dictationHint2: '🎧 Dictée (2 lettres)', dictationHint1: '🎧 Dictée (1re lettre)', dictationBlind: '🎧 Dictée (masqué)', dictationTipBanner: '🎧 Dictée activée ! Appuyez sur Tab pour un aperçu de 1,5s, Enter/Space pour réécouter.', growthChartTitle: '📈 Courbe de Progression (20 dernières sessions)', growthChartEmpty: 'Terminez 2+ sessions pour voir votre courbe de vitesse et précision !' },
+    'de':    { soundThock: '🪵 Taktil Thocky', soundBlue: '⌨️ Klick-Blau', soundTypewriter: '📠 Schreibmaschine', toggleBlankKeycaps: '🕶️ Blanke Tasten', dictationOff: '👁️ Normalansicht', dictationHint2: '🎧 Diktat (2 Buchstaben)', dictationHint1: '🎧 Diktat (1. Buchstabe)', dictationBlind: '🎧 Diktat (verdeckt)', dictationTipBanner: '🎧 Diktat AN! Tab für 1,5s Vorschau, Enter/Space zum Wiederholen.', growthChartTitle: '📈 Fortschrittskurve (Letzte 20 Sitzungen)', growthChartEmpty: 'Schließe 2+ Sitzungen ab, um deine Tempo- und Genauigkeitskurve zu sehen!' },
+    'it':    { soundThock: '🪵 Tattile Thocky', soundBlue: '⌨️ Click Blu', soundTypewriter: '📠 Macchina da scrivere', toggleBlankKeycaps: '🕶️ Tasti ciechi', dictationOff: '👁️ Vista normale', dictationHint2: '🎧 Dettato (2 lettere)', dictationHint1: '🎧 Dettato (1ª lettera)', dictationBlind: '🎧 Dettato (nascosto)', dictationTipBanner: '🎧 Dettato attivo! Premi Tab per sbirciare 1,5s, Enter/Space per riascoltare.', growthChartTitle: '📈 Andamento Progressi (Ultime 20 sessioni)', growthChartEmpty: 'Completa 2+ sessioni per vedere la tua curva di velocità e precisione!' },
+    'tr':    { soundThock: '🪵 Tok Dokunsal', soundBlue: '⌨️ Mavi Anahtar', soundTypewriter: '📠 Nostaljik Daktilo', toggleBlankKeycaps: '🕶️ Boş Tuşlar', dictationOff: '👁️ Normal Görünüm', dictationHint2: '🎧 Dikte (2 harf ipucu)', dictationHint1: '🎧 Dikte (ilk harf)', dictationBlind: '🎧 Dikte (tam gizli)', dictationTipBanner: '🎧 Dikte açık! 1,5sn ipucu için Tab, tekrar dinlemek için Enter/Space tuşuna basın.', growthChartTitle: '📈 Kişisel Gelişim Grafiği (Son 20 Oturum)', growthChartEmpty: 'Hız ve doğruluk grafiğini görmek için en az 2 oturum tamamlayın!' },
+    'id':    { soundThock: '🪵 Thocky Taktil', soundBlue: '⌨️ Clicky Biru', soundTypewriter: '📠 Mesin Tik Klasik', toggleBlankKeycaps: '🕶️ Tombol Polos', dictationOff: '👁️ Tampilan Normal', dictationHint2: '🎧 Dikte (2 huruf)', dictationHint1: '🎧 Dikte (1 huruf)', dictationBlind: '🎧 Dikte (tertutup)', dictationTipBanner: '🎧 Mode Dikte AKTIF! Tekan Tab untuk mengintip 1,5 detik, Enter/Space untuk putar ulang.', growthChartTitle: '📈 Grafik Perkembangan (20 Sesi Terakhir)', growthChartEmpty: 'Selesaikan 2+ sesi untuk melihat kurva kecepatan & akurasi Anda!' },
+    'vi':    { soundThock: '🪵 Trục Nâu Trầm', soundBlue: '⌨️ Trục Xanh Đanh', soundTypewriter: '📠 Máy Đánh Chữ Cổ', toggleBlankKeycaps: '🕶️ Phím Trống', dictationOff: '👁️ Hiển thị thường', dictationHint2: '🎧 Nghe viết (gợi ý 2 chữ)', dictationHint1: '🎧 Nghe viết (gợi ý chữ đầu)', dictationBlind: '🎧 Nghe viết (che hết)', dictationTipBanner: '🎧 Đã bật Nghe viết! Nhấn Tab để xem gợi ý 1,5s, Enter/Space để nghe lại.', growthChartTitle: '📈 Biểu đồ Tiến bộ (20 phiên gần nhất)', growthChartEmpty: 'Hoàn thành từ 2 phiên trở lên để xem biểu đồ tốc độ & độ chính xác!' },
+    'ru':    { soundThock: '🪵 Мягкий Thock', soundBlue: '⌨️ Щелчок Blue', soundTypewriter: '📠 Пишущая машинка', toggleBlankKeycaps: '🕶️ Слепые клавиши', dictationOff: '👁️ Обычный вид', dictationHint2: '🎧 Диктант (2 буквы)', dictationHint1: '🎧 Диктант (1-я буква)', dictationBlind: '🎧 Диктант (скрыто)', dictationTipBanner: '🎧 Диктант включён! Tab — подсказка на 1,5с, Enter/Space — повтор озвучки.', growthChartTitle: '📈 График прогресса (20 сессий)', growthChartEmpty: 'Завершите 2+ сессии, чтобы увидеть график роста скорости и точности!' },
+    'ar':    { soundThock: '🪵 ميكانيكي عميق', soundBlue: '⌨️ أزرق نقّار', soundTypewriter: '📠 آلة كاتبة قديمة', toggleBlankKeycaps: '🕶️ مفاتيح فارغة', dictationOff: '👁️ عرض عادي', dictationHint2: '🎧 إملاء (حرفان)', dictationHint1: '🎧 إملاء (الحرف الأول)', dictationBlind: '🎧 إملاء (مخفي بالكامل)', dictationTipBanner: '🎧 وضع الإملاء مفعّل! اضغط Tab للتلميح 1.5 ثانية، وEnter/Space لإعادة النطق.', growthChartTitle: '📈 منحنى التقدم الشخصي (آخر 20 جلسة)', growthChartEmpty: 'أكمل جلستين أو أكثر لرؤية منحنى السرعة والدقة!' },
+    'hi':    { soundThock: '🪵 गहरी मैकेनिकल ध्वनि', soundBlue: '⌨️ क्लिकी ब्लू स्विच', soundTypewriter: '📠 विंटेज टाइपराइटर', toggleBlankKeycaps: '🕶️ बिना अक्षर कुंजियाँ', dictationOff: '👁️ सामान्य दृश्य', dictationHint2: '🎧 श्रुतलेख (2 अक्षर संकेत)', dictationHint1: '🎧 श्रुतलेख (पहला अक्षर)', dictationBlind: '🎧 श्रुतलेख (पूर्ण छिपा)', dictationTipBanner: '🎧 श्रुतलेख मोड चालू! 1.5 सेकंड देखने के लिए Tab, दोबारा सुनने के लिए Enter/Space दबाएँ।', growthChartTitle: '📈 व्यक्तिगत प्रगति ग्राफ़ (अंतिम 20 सत्र)', growthChartEmpty: 'अपनी गति और सटीकता का ग्राफ़ देखने के लिए 2+ सत्र पूरे करें!' },
+    'th':    { soundThock: '🪵 สวิตช์นุ่มทุ้ม (Thock)', soundBlue: '⌨️ สวิตช์คลิกใส (Blue)', soundTypewriter: '📠 พิมพ์ดีดโบราณ', toggleBlankKeycaps: '🕶️ ปุ่มไร้ตัวอักษร', dictationOff: '👁️ แสดงปกติ', dictationHint2: '🎧 ฟังเขียน (ใบ้ 2 ตัว)', dictationHint1: '🎧 ฟังเขียน (ใบ้ตัวแรก)', dictationBlind: '🎧 ฟังเขียน (ปิดทั้งหมด)', dictationTipBanner: '🎧 เปิดโหมดฟังเขียนแล้ว! กด Tab แอบดู 1.5 วิ, กด Enter/Space ฟังเสียงซ้ำ', growthChartTitle: '📈 กราฟพัฒนาการส่วนตัว (20 รอบล่าสุด)', growthChartEmpty: 'ฝึกอย่างน้อย 2 รอบเพื่อดูกราฟความเร็วและความแม่นยำ!' }
+  };
+  for (const [lang, obj] of Object.entries(phase3Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();
+
+
 /* === js/gloss_matrix.js === */
 // =============================================================================
 // 17x17 跨語言詞彙釋義矩陣 (Cross-Language Word Gloss Matrix)
@@ -46244,6 +46336,37 @@ const EN_KEY_SPEECH_MAP = {
   Minus: 'dash'
 };
 
+let _noiseBufferCache = null;
+function getShortNoiseBuffer(ctx) {
+  if (_noiseBufferCache && _noiseBufferCache.sampleRate === ctx.sampleRate) return _noiseBufferCache;
+  const len = Math.floor(ctx.sampleRate * 0.08);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
+  _noiseBufferCache = buf;
+  return buf;
+}
+
+function playTypewriterBell() {
+  if (!state.options.sound || state.options.soundMode !== 'typewriter') return;
+  const ctx = ensureAudioContext();
+  if (!ctx) return;
+  const now = ctx.currentTime + 0.01;
+  [2480, 4960].forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(i === 0 ? 0.22 : 0.08, now + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0008, now + (i === 0 ? 0.48 : 0.28));
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.50);
+  });
+}
+
 function triggerToneNow(ctx, isCorrect, keyCode) {
   startAudioKeepAlive(ctx);
 
@@ -46253,7 +46376,90 @@ function triggerToneNow(ctx, isCorrect, keyCode) {
 
   if (isCorrect) {
     const mode = state.options.soundMode || 'zhuyin';
-    if (mode === 'piano') {
+    if (mode === 'thock') {
+      // 🪵 麻將音茶軸 (Thocky PBT Tactile)：低頻共鳴腔體＋柔和木質敲擊
+      const jitter = 0.96 + Math.random() * 0.08;
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(175 * jitter, now);
+      osc.frequency.exponentialRampToValueAtTime(68 * jitter, now + 0.055);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.42, now + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.07);
+
+      const src = ctx.createBufferSource();
+      src.buffer = getShortNoiseBuffer(ctx);
+      const flt = ctx.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(860 * jitter, now);
+      flt.Q.setValueAtTime(1.5, now);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.26, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+      src.connect(flt);
+      flt.connect(ng);
+      ng.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + 0.04);
+    } else if (mode === 'blue') {
+      // ⌨️ 清脆青軸 (Clicky Blue Switch)：高頻雙段段落點擊聲
+      const jitter = 0.96 + Math.random() * 0.08;
+      const src = ctx.createBufferSource();
+      src.buffer = getShortNoiseBuffer(ctx);
+      const flt = ctx.createBiquadFilter();
+      flt.type = 'highpass';
+      flt.frequency.setValueAtTime(2400 * jitter, now);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.36, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+      src.connect(flt);
+      flt.connect(ng);
+      ng.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + 0.025);
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(3200 * jitter, now);
+      osc.frequency.exponentialRampToValueAtTime(260 * jitter, now + 0.028);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.24, now + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.04);
+    } else if (mode === 'typewriter') {
+      // 📠 復古機械打字機：金屬字錘撞擊＋滾筒低音
+      const jitter = 0.95 + Math.random() * 0.10;
+      const src = ctx.createBufferSource();
+      src.buffer = getShortNoiseBuffer(ctx);
+      const flt = ctx.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(1950 * jitter, now);
+      flt.Q.setValueAtTime(2.4, now);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.45, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+      src.connect(flt);
+      flt.connect(ng);
+      ng.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + 0.045);
+
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(140 * jitter, now);
+      osc.frequency.exponentialRampToValueAtTime(62, now + 0.032);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.003);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.045);
+    } else if (mode === 'piano') {
       // 柔和電鋼琴音階（每顆鍵專屬音高）
       const hz = getKeyPitchHz(keyCode);
       osc.type = 'sine';
@@ -47864,11 +48070,12 @@ function renderPrompt() {
     const curLayout = getActiveLayout();
     const curGPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(curLayout) : null;
     if (curLayout === 'ja_romaji' || (curGPack && curGPack.mode === 'phonetic')) {
+      if (typeof maybeAutoSpeakDictationWord === 'function') maybeAutoSpeakDictationWord(currentTarget, curLayout);
       wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
         if (!wItem || !Array.isArray(wItem.letters)) return '';
         const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
         const allDone = wItem.letters.every(lt => lt.targetIndex < state.cursor);
-        const romajiHtml = wItem.letters.map(lt => {
+        const romajiHtml = wItem.letters.map((lt, cIdx) => {
           let cls = 'inline-block px-0.5 rounded font-mono ';
           if (lt.targetIndex < state.cursor) {
             cls += 'text-emerald-500 opacity-75';
@@ -47877,14 +48084,16 @@ function renderPrompt() {
           } else {
             cls += 'opacity-70';
           }
-          return `<span id="pt-${lt.targetIndex}" class="${cls}">${lt.ch}</span>`;
+          const masked = (typeof shouldMaskDictationChar === 'function') && shouldMaskDictationChar(cIdx, lt.targetIndex);
+          return `<span id="pt-${lt.targetIndex}" class="${cls}">${masked ? '_' : lt.ch}</span>`;
         }).join('');
 
         const spaceHtml = wItem.spaceTargetIndex !== null
           ? `<span id="pt-${wItem.spaceTargetIndex}" class="inline-block ml-1.5 px-1 rounded text-sm font-mono ${wItem.spaceTargetIndex < state.cursor ? 'opacity-25' : wItem.spaceTargetIndex === state.cursor ? 'bg-[#facc15] text-[#0f172a] font-bold' : 'opacity-35'}">␣</span>`
           : '';
 
-        const kanaSub = (wItem.kana && wItem.kana !== wItem.word)
+        const isDictating = (typeof getDictationMode === 'function') && getDictationMode() !== 'off' && !(typeof isDictationPeeking === 'function' && isDictationPeeking()) && !allDone;
+        const kanaSub = (!isDictating && wItem.kana && wItem.kana !== wItem.word)
           ? `<span class="text-xs opacity-65 ml-1">(${escapeHtml(wItem.kana)})</span>`
           : '';
         const resolvedGloss = getWordDisplayGloss(wItem, curLayout);
@@ -47896,7 +48105,7 @@ function renderPrompt() {
           <div class="flex items-center">
             <div title="${escapeHtml(wItem.word)} (${escapeHtml(wItem.romaji)})${resolvedGloss ? ' · ' + escapeHtml(resolvedGloss) : (wItem.gloss ? ' · ' + escapeHtml(wItem.gloss) : '')}" class="relative shrink-0 flex flex-col items-center px-3 pt-2 pb-1.5 rounded-xl border"
                  style="background:${isActiveWord ? 'var(--prompt-word-active)' : 'var(--prompt-word-bg)'}; border-color:var(--prompt-word-border);">
-              <div class="word-char-main text-xl sm:text-2xl font-bold leading-tight ${allDone ? 'opacity-30' : isActiveWord ? 'text-amber-500' : ''}">${escapeHtml(wItem.word)}${kanaSub}</div>
+              <div class="word-char-main text-xl sm:text-2xl font-bold leading-tight ${allDone ? 'opacity-30' : isActiveWord ? 'text-amber-500' : ''}">${isDictating ? '🎧 ???' : escapeHtml(wItem.word)}${kanaSub}</div>
               <div class="text-sm sm:text-base tracking-wide mt-0.5 flex items-center">${romajiHtml}</div>
               ${glossSub}
             </div>
@@ -47910,11 +48119,12 @@ function renderPrompt() {
     }
 
     if (curLayout === 'en_qwerty' || curLayout === 'es_qwerty' || (curGPack && curGPack.mode === 'direct')) {
+      if (typeof maybeAutoSpeakDictationWord === 'function') maybeAutoSpeakDictationWord(currentTarget, curLayout);
       wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
         if (!wItem || !Array.isArray(wItem.letters)) return '';
         const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
         const isRtlWord = !!(curGPack && curGPack.rtl);
-        const lettersHtml = wItem.letters.map(lt => {
+        const lettersHtml = wItem.letters.map((lt, cIdx) => {
           let cls = isRtlWord ? 'inline rounded font-mono-zh ' : 'inline-block px-0.5 rounded font-mono-zh ';
           if (lt.targetIndex < state.cursor) {
             cls += 'opacity-30';
@@ -47923,7 +48133,8 @@ function renderPrompt() {
           } else {
             cls += '';
           }
-          return `<span id="pt-${lt.targetIndex}" class="${cls}">${lt.ch}</span>`;
+          const masked = (typeof shouldMaskDictationChar === 'function') && shouldMaskDictationChar(cIdx, lt.targetIndex);
+          return `<span id="pt-${lt.targetIndex}" class="${cls}">${masked ? '_' : lt.ch}</span>`;
         }).join('');
 
         const spaceHtml = wItem.spaceTargetIndex !== null
@@ -47934,6 +48145,20 @@ function renderPrompt() {
         const freqTip = wItem.freq
           ? `#${wItem.rank} (${Math.round(wItem.freq).toLocaleString()})${resolvedGloss ? ' · ' + resolvedGloss : ''}`
           : `Rank #${wItem.rank}${resolvedGloss ? ' · ' + resolvedGloss : ''}`;
+
+        // 🇮🇳🇹🇭 印地語 InScript / 泰文 Kedmanee 複合字元按鍵拆解氣泡（非聽寫遮罩時顯示）
+        const isDictOn = (typeof getDictationMode === 'function') && getDictationMode() !== 'off';
+        const breakdownHtml = (!isDictOn && isActiveWord && (curLayout === 'hi_inscript' || curLayout === 'th_kedmanee') && wItem.letters.length > 1)
+          ? `<div class="text-xs sm:text-sm font-mono mt-0.5 flex items-center flex-wrap justify-center gap-0.5">${wItem.letters.map((lt, idx) => {
+              const stCls = lt.targetIndex < state.cursor
+                ? 'text-emerald-500 opacity-65'
+                : (lt.targetIndex === state.cursor ? 'bg-[#facc15] text-[#0f172a] font-black px-1 rounded' : 'opacity-80');
+              const shBadge = (state.flatTargets[lt.targetIndex] && state.flatTargets[lt.targetIndex].shift)
+                ? '<sup class="text-[9px] text-sky-500 font-black">⇧</sup>'
+                : '';
+              return (idx > 0 ? '<span class="opacity-35">+</span>' : '') + `<span class="${stCls}">${escapeHtml(lt.ch)}${shBadge}</span>`;
+            }).join('')}</div>`
+          : '';
 
         const zhSubHtml = resolvedGloss
           ? `<div dir="auto" class="word-zhuyin-sub text-base sm:text-lg font-semibold opacity-85 mt-1 leading-tight tracking-wide">${escapeHtml(resolvedGloss)}</div>`
@@ -47946,6 +48171,7 @@ function renderPrompt() {
               <span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
                     style="background:var(--prompt-card-bg); border-color:var(--prompt-word-border);">#${wItem.rank}</span>
               <div class="word-char-main text-2xl sm:text-3xl font-bold tracking-wide flex items-center leading-tight">${lettersHtml}</div>
+              ${breakdownHtml}
               ${zhSubHtml}
             </div>
             ${spaceHtml}
@@ -48768,6 +48994,7 @@ function renderReports() {
   document.getElementById('rep-total-keys').textContent = (kbStats.totalKeystrokes || 0).toLocaleString();
   renderMasteryHeatmap();
   renderLocalLeaderboard(activeKbLayout);
+  if (typeof renderGrowthTrendChart === 'function') renderGrowthTrendChart(activeKbLayout);
   if (typeof renderDailyGoalAndMistakeBook === 'function') renderDailyGoalAndMistakeBook(activeKbLayout);
 
   // 遊戲化等級與徽章卡片（僅在開啟遊戲化激勵時顯示）
@@ -49449,6 +49676,7 @@ function handleKeyDown(e) {
 }
 
 function onDrillComplete() {
+  if (typeof playTypewriterBell === 'function') playTypewriterBell();
   const layout = getActiveLayout();
   const lessonsList = getLessonsForLayout(layout);
   const mins = Math.max((Date.now() - (state.startTime || Date.now())) / 60000, 0.01);
@@ -53591,10 +53819,205 @@ function initPhase2AccessibilityAndLearning() {
   });
 }
 
+// =============================================================================
+// 🎧 聽寫背單字模式 (可選提示難度) · 🕶️ 無刻鍵帽 · 📈 個人成長趨勢圖
+// =============================================================================
+let _dictationPeekUntil = 0;
+let _dictationPeekTimer = null;
+let _lastDictationSpokenSig = '';
+
+function getDictationMode() {
+  return state.options.dictationMode || 'off';
+}
+
+function isDictationPeeking() {
+  return Date.now() < _dictationPeekUntil;
+}
+
+function shouldMaskDictationChar(cIdx, targetIndex) {
+  const mode = getDictationMode();
+  if (mode === 'off' || isDictationPeeking()) return false;
+  if (targetIndex < state.cursor) return false;
+  if (mode === 'blind') return true;
+  if (mode === 'hint1') return cIdx >= 1;
+  if (mode === 'hint2') return cIdx >= 2;
+  return false;
+}
+
+function maybeAutoSpeakDictationWord(currentTarget, layout) {
+  if (getDictationMode() === 'off' || !currentTarget || currentTarget.wordIdx === undefined) return;
+  const wItem = state.wordItems[currentTarget.wordIdx];
+  if (!wItem || !wItem.word) return;
+  const sig = `${state.currentDrill}:${currentTarget.wordIdx}:${wItem.word}`;
+  if (sig === _lastDictationSpokenSig) return;
+  _lastDictationSpokenSig = sig;
+  const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
+  const ttsLang = layout === 'zh_pinyin'
+    ? (getActiveZhPinyinScript() === 'trad' ? 'zh-TW' : 'zh-CN')
+    : gPack ? gPack.ttsLang
+    : layout === 'en_qwerty' ? 'en-US'
+    : layout === 'ja_romaji' ? 'ja-JP'
+    : layout === 'ko_2set' ? 'ko-KR'
+    : layout === 'es_qwerty' ? 'es-ES'
+    : 'zh-TW';
+  if (typeof speakText === 'function') {
+    speakText(wItem.word, ttsLang, 0.96);
+  }
+}
+
+function renderGrowthTrendChart(layoutId) {
+  const canvas = document.getElementById('growth-trend-canvas');
+  const subEl = document.getElementById('growth-chart-sub');
+  if (!canvas) return;
+  const kbSt = getLayoutStats(layoutId);
+  const hist = Array.isArray(kbSt.history) ? kbSt.history.slice(-20) : [];
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const cssW = Math.max(320, canvas.clientWidth || 680);
+  const cssH = 150;
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, cssW, cssH);
+
+  const isDark = isDarkTheme();
+  const gridCol = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(15,23,42,0.10)';
+  const txtCol = isDark ? '#94a3b8' : '#64748b';
+  const useWpm = layoutId !== 'zhuyin';
+
+  if (hist.length < 2) {
+    if (subEl) subEl.textContent = t('growthChartEmpty') || 'Complete 2+ sessions to see your progress curve!';
+    ctx.fillStyle = txtCol;
+    ctx.font = '700 13px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(t('growthChartEmpty') || 'Complete 2+ sessions to see your progress curve!', cssW / 2, cssH / 2 + 4);
+    return;
+  }
+
+  const speeds = hist.map(h => useWpm ? Math.round((Number(h.speed) || 0) / 5) : Math.round(Number(h.speed) || 0));
+  const accs = hist.map(h => Math.max(0, Math.min(100, Number(h.accuracy) || 0)));
+  const maxSpd = Math.max(20, Math.ceil(Math.max(...speeds) * 1.15));
+  const minSpd = Math.max(0, Math.floor(Math.min(...speeds) * 0.75));
+  const spdSpan = Math.max(10, maxSpd - minSpd);
+  const unit = useWpm ? 'WPM' : (t('speedUnit') || 'kpm');
+
+  if (subEl) {
+    const firstS = speeds[0], lastS = speeds[speeds.length - 1];
+    const diff = lastS - firstS;
+    const diffStr = diff >= 0 ? `+${diff}` : `${diff}`;
+    subEl.textContent = `${hist.length} sessions · Latest: ${lastS} ${unit} (${diffStr}) · ${accs[accs.length - 1]}%`;
+  }
+
+  const padL = 40, padR = 38, padT = 16, padB = 22;
+  const plotW = cssW - padL - padR;
+  const plotH = cssH - padT - padB;
+  const xAt = (i) => padL + (hist.length > 1 ? (i / (hist.length - 1)) * plotW : plotW / 2);
+  const ySpd = (v) => padT + plotH - ((v - minSpd) / spdSpan) * plotH;
+  const yAcc = (v) => padT + plotH - (Math.max(50, v) - 50) / 50 * plotH;
+
+  // 水平參考線與左右 Y 軸標籤
+  ctx.strokeStyle = gridCol;
+  ctx.lineWidth = 1;
+  ctx.font = '600 10px ui-monospace, monospace';
+  for (let g = 0; g <= 3; g++) {
+    const y = padT + (plotH * g) / 3;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(cssW - padR, y); ctx.stroke();
+    const sVal = Math.round(maxSpd - (spdSpan * g) / 3);
+    ctx.fillStyle = '#0284c7';
+    ctx.textAlign = 'right';
+    ctx.fillText(String(sVal), padL - 6, y + 3);
+    const aVal = Math.round(100 - (50 * g) / 3);
+    ctx.fillStyle = '#10b981';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${aVal}%`, cssW - padR + 5, y + 3);
+  }
+
+  // 速度曲線漸層底面積
+  const areaGrad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+  areaGrad.addColorStop(0, 'rgba(14,165,233,0.28)');
+  areaGrad.addColorStop(1, 'rgba(14,165,233,0.01)');
+  ctx.beginPath();
+  ctx.moveTo(xAt(0), padT + plotH);
+  speeds.forEach((v, i) => ctx.lineTo(xAt(i), ySpd(v)));
+  ctx.lineTo(xAt(speeds.length - 1), padT + plotH);
+  ctx.closePath();
+  ctx.fillStyle = areaGrad;
+  ctx.fill();
+
+  // 速度折線（天藍）
+  ctx.beginPath();
+  speeds.forEach((v, i) => { if (i === 0) ctx.moveTo(xAt(i), ySpd(v)); else ctx.lineTo(xAt(i), ySpd(v)); });
+  ctx.strokeStyle = '#0ea5e9';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // 準確率折線（翠綠虛線）
+  ctx.save();
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  accs.forEach((v, i) => { if (i === 0) ctx.moveTo(xAt(i), yAcc(v)); else ctx.lineTo(xAt(i), yAcc(v)); });
+  ctx.strokeStyle = '#10b981';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+
+  // 速度節點
+  speeds.forEach((v, i) => {
+    ctx.beginPath();
+    ctx.arc(xAt(i), ySpd(v), i === speeds.length - 1 ? 4.2 : 2.8, 0, Math.PI * 2);
+    ctx.fillStyle = '#0ea5e9';
+    ctx.fill();
+  });
+}
+
+function initPhase3Features() {
+  // 1. 聽寫背單字模式選擇器
+  const dictSel = document.getElementById('dictation-mode-select');
+  if (dictSel) {
+    dictSel.value = state.options.dictationMode || 'off';
+    dictSel.addEventListener('change', (e) => {
+      state.options.dictationMode = e.target.value || 'off';
+      _lastDictationSpokenSig = '';
+      persistData();
+      renderPrompt();
+      if (state.options.dictationMode !== 'off') {
+        showBanner(t('dictationTipBanner') || '🎧 Dictation Mode ON — Press Tab to peek 1.5s, Enter to replay audio!', true);
+      }
+      e.target.blur();
+    });
+  }
+
+  // Tab 鍵在聽寫模式下偷看 1.5 秒提示（不扣分）
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Tab' && state.tab === 'words' && getDictationMode() !== 'off') {
+      e.preventDefault();
+      _dictationPeekUntil = Date.now() + 1500;
+      renderPrompt();
+      if (_dictationPeekTimer) clearTimeout(_dictationPeekTimer);
+      _dictationPeekTimer = setTimeout(() => { renderPrompt(); }, 1550);
+    }
+  });
+
+  // 2. 無刻鍵帽盲打挑戰模式
+  const blankCb = document.getElementById('toggle-blank-keycaps');
+  const applyBlankKeycaps = (on) => {
+    document.body.classList.toggle('blank-keycaps', !!on);
+    if (blankCb) blankCb.checked = !!on;
+  };
+  applyBlankKeycaps(!!state.options.blankKeycaps);
+  blankCb?.addEventListener('change', (e) => {
+    state.options.blankKeycaps = !!e.target.checked;
+    applyBlankKeycaps(state.options.blankKeycaps);
+    persistData();
+    e.target.blur();
+  });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   init();
   initTimedTestUI();
   initPhase2AccessibilityAndLearning();
+  initPhase3Features();
 });
 
 </script>

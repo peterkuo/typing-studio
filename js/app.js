@@ -8209,4 +8209,13 @@ window.addEventListener('DOMContentLoaded', () => {
     showBanner(t('slowKeysBtn') || '⚡ Slow-Key Speed Drill!', true);
     e.currentTarget.blur();
   });
+
+  // 僅於線上 GitHub Pages 載入免 Cookie 匿名流量統計（離線 Ctrl+S 單檔與本機預覽零外部請求）
+  if (typeof location !== 'undefined' && location.hostname === 'peterkuo.github.io') {
+    const gc = document.createElement('script');
+    gc.async = true;
+    gc.dataset.goatcounter = 'https://typing-studio.goatcounter.com/count';
+    gc.src = 'https://gc.zgo.at/count.js';
+    document.head.appendChild(gc);
+  }
 });

@@ -275,6 +275,15 @@ ${buildHreflangLinks()}
       </nav>
     </article>
   </main>
+  <script>
+    if (location.hostname === 'peterkuo.github.io') {
+      var gc = document.createElement('script');
+      gc.async = true;
+      gc.setAttribute('data-goatcounter', 'https://typing-studio.goatcounter.com/count');
+      gc.src = 'https://gc.zgo.at/count.js';
+      document.head.appendChild(gc);
+    }
+  </script>
 </body>
 </html>
 `;

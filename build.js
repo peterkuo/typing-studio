@@ -19,16 +19,16 @@ const combinedJs = jsFiles
 
 let out = templateHtml;
 
-// 移除外部 CDN scripts 並內嵌編譯後的純靜態 Tailwind CSS + 自訂樣式
+// 移除外部 CDN scripts 並內嵌編譯後的純靜態 Tailwind CSS + 自訂樣式（使用箭頭函式避免 $' / $& 等 replace 特殊字元損壞內容）
 out = out.replace(
   /<script src="https:\/\/cdn\.tailwindcss\.com"><\/script>[\s\S]*?<link rel="stylesheet" href="css\/style\.css">/,
-  `<style>\n${twCss}\n\n${customCss}\n</style>`
+  () => `<style>\n${twCss}\n\n${customCss}\n</style>`
 );
 
-// 內嵌全部本地 JS 模組
+// 內嵌全部本地 JS 模組（使用箭頭函式避免 JS 內的 '$' 字串觸發 String.replace 特殊取代語法）
 out = out.replace(
   /<script src="js\/i18n\.js"><\/script>[\s\S]*?<script src="js\/app\.js"><\/script>/,
-  `<script>\n${combinedJs}\n</script>`
+  () => `<script>\n${combinedJs}\n</script>`
 );
 
 // 在單檔開頭嵌入著作權與第三方語料授權聲明（確保 Ctrl+S 離線散佈時符合 LGPL-2.1 / CC BY-SA 4.0 / MIT 標示義務）
@@ -48,7 +48,13 @@ const licenseBanner = `<!--
   See THIRD_PARTY_LICENSES.md in the repository for complete notices.
 -->\n`;
 
-out = out.replace('<!DOCTYPE html>', `<!DOCTYPE html>\n${licenseBanner}`);
+out = out.replace('<!DOCTYPE html>', () => `<!DOCTYPE html>\n${licenseBanner}`);
+
+// 驗證打包後的單檔內嵌 JS 100% 語法正確（防止打包過程誤傷任何字元）
+const vm = require('vm');
+const scriptMatch = out.match(/<script>([\s\S]*)<\/script>/);
+if (!scriptMatch) throw new Error('Build verification failed: <script> block missing in index.html');
+new vm.Script(scriptMatch[1]);
 
 fs.writeFileSync(path.join(root, 'index.html'), out, 'utf8');
 

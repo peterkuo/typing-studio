@@ -1932,6 +1932,7 @@ function updateKeyboardVisuals() {
     const eff = getEffectiveKeyInfo(k.code, state.options.fingerOverrides);
     el.classList.remove('active-target');
     const isUnlocked = unlockedSet.has(k.code);
+    el.dataset.zone = isUnlocked ? eff.zone : 'locked';
     const style = isUnlocked ? palette[eff.zone] : palette.locked;
 
     el.style.backgroundColor = style.bg;
@@ -1962,6 +1963,7 @@ function updateKeyboardVisuals() {
     const fEl = document.getElementById(`key-${fCode}`);
     if (!fEl) return;
     const eff = getEffectiveKeyInfo(fCode, state.options.fingerOverrides);
+    if (eff) fEl.dataset.zone = eff.zone;
     const style = (eff && palette[eff.zone]) ? palette[eff.zone] : null;
     if (style) {
       fEl.style.backgroundColor = style.bg;
@@ -3484,18 +3486,18 @@ function scheduleDrawerClose() {
 }
 
 const THEMES = [
-  { id: 'light',         name: '柔和米白',     icon: '☀',  isDark: false, access: false, bg: '#f5f4ef', card: '#ffffff', fg: '#1e293b' },
-  { id: 'sage',          name: '護眼豆沙綠',   icon: '🌿', isDark: false, access: false, bg: '#e9f1eb', card: '#f7fbf8', fg: '#1d3328' },
-  { id: 'sakura',        name: '柔霧櫻粉',     icon: '🌸', isDark: false, access: false, bg: '#faf1f4', card: '#fffcfd', fg: '#35212b' },
-  { id: 'nord_light',    name: '北歐霧藍',     icon: '❄️', isDark: false, access: false, bg: '#edf3f8', card: '#f9fcff', fg: '#1b2a3a' },
-  { id: 'dark',          name: '靜謐深藍',     icon: '☾',  isDark: true,  access: false, bg: '#0f172a', card: '#162033', fg: '#e2e8f0' },
-  { id: 'forest',        name: '深夜松林',     icon: '🌲', isDark: true,  access: false, bg: '#0d1915', card: '#142620', fg: '#dceee5' },
-  { id: 'warmdark',      name: '暖夜咖啡',     icon: '☕', isDark: true,  access: false, bg: '#1a1614', card: '#251f1c', fg: '#efe6de' },
-  { id: 'lavender_dark', name: '薰衣草夜',     icon: '🔮', isDark: true,  access: false, bg: '#141122', card: '#1e1932', fg: '#eae6f7' },
-  { id: 'hc_dark',       name: '高對比黑黃',   icon: '♿', isDark: true,  access: true,  bg: '#000000', card: '#0a0a0a', fg: '#ffea00' },
-  { id: 'hc_light',      name: '高對比白黑',   icon: '♿', isDark: false, access: true,  bg: '#ffffff', card: '#ffffff', fg: '#000000' },
-  { id: 'amber_dark',    name: '柔光黑琥珀',   icon: '🟡', isDark: true,  access: true,  bg: '#12100c', card: '#1b1711', fg: '#ffd166' },
-  { id: 'colorblind',    name: '色覺友善',     icon: '👁️', isDark: false, access: true,  bg: '#f4f6f9', card: '#ffffff', fg: '#0f172a' }
+  { id: 'light',         name: '柔和米白',     icon: '☀️', isDark: false, access: false, bg: '#f3efe4', card: '#fffdf8', fg: '#1e293b', dots: ['#fde68a', '#bfdbfe', '#bbf7d0', '#fecdd3'] },
+  { id: 'sage',          name: '護眼豆沙綠',   icon: '🌿', isDark: false, access: false, bg: '#d5e6da', card: '#eef6f0', fg: '#133122', dots: ['#fde68a', '#bfdbfe', '#bbf7d0', '#fecdd3'] },
+  { id: 'sakura',        name: '柔霧櫻粉',     icon: '🌸', isDark: false, access: false, bg: '#f5d9e3', card: '#fff4f8', fg: '#3b1729', dots: ['#fde68a', '#bfdbfe', '#bbf7d0', '#fecdd3'] },
+  { id: 'nord_light',    name: '北歐霧藍',     icon: '❄️', isDark: false, access: false, bg: '#d5e5f5', card: '#f1f7fe', fg: '#11263d', dots: ['#fde68a', '#bfdbfe', '#bbf7d0', '#fecdd3'] },
+  { id: 'dark',          name: '靜謐深藍',     icon: '🌙', isDark: true,  access: false, bg: '#0a1428', card: '#132240', fg: '#e8f1ff', dots: ['#fbbf24', '#60a5fa', '#4ade80', '#fb7185'] },
+  { id: 'forest',        name: '深夜松林',     icon: '🌲', isDark: true,  access: false, bg: '#07221b', card: '#0f362b', fg: '#def7ec', dots: ['#fbbf24', '#60a5fa', '#4ade80', '#fb7185'] },
+  { id: 'warmdark',      name: '暖夜咖啡',     icon: '☕', isDark: true,  access: false, bg: '#241711', card: '#34231b', fg: '#faede2', dots: ['#fbbf24', '#60a5fa', '#4ade80', '#fb7185'] },
+  { id: 'lavender_dark', name: '薰衣草夜',     icon: '🔮', isDark: true,  access: false, bg: '#1c1033', card: '#2a194b', fg: '#f3ecff', dots: ['#fbbf24', '#60a5fa', '#4ade80', '#fb7185'] },
+  { id: 'hc_dark',       name: '高對比黑黃',   icon: '⚡', isDark: true,  access: true,  bg: '#000000', card: '#0b0b0b', fg: '#ffea00', dots: ['#ffea00', '#38bdf8', '#4ade80', '#ff79c6'] },
+  { id: 'hc_light',      name: '高對比白黑',   icon: '🔲', isDark: false, access: true,  bg: '#ffffff', card: '#e5e7eb', fg: '#000000', dots: ['#fcd34d', '#93c5fd', '#86efac', '#fda4af'] },
+  { id: 'amber_dark',    name: '柔光黑琥珀',   icon: '🟡', isDark: true,  access: true,  bg: '#181106', card: '#251a0a', fg: '#ffd166', dots: ['#fbbf24', '#60a5fa', '#4ade80', '#fb7185'] },
+  { id: 'colorblind',    name: '色覺友善',     icon: '👁️', isDark: false, access: true,  bg: '#e2e8f0', card: '#ffffff', fg: '#0f172a', dots: ['#fdba74', '#1d4ed8', '#fef08a', '#9d174d'] }
 ];
 
 function hexToRgb(hex) {
@@ -3534,21 +3536,37 @@ function buildThemeSwatchesUI() {
   const grid = document.getElementById('theme-swatches-grid');
   if (!grid) return;
 
-  grid.innerHTML = THEMES.map(th => {
+  const groups = [
+    { label: `☀️ ${t('themeSubLight')}`, items: THEMES.filter(th => !th.access && !th.isDark) },
+    { label: `🌙 ${t('themeSubDark')}`,  items: THEMES.filter(th => !th.access && th.isDark) },
+    { label: `♿ ${t('themeSubAccess')}`, items: THEMES.filter(th => th.access) }
+  ];
+
+  const renderCard = (th) => {
     const label = t(`theme_${th.id}`).replace(/^[^\s]+\s+/, '');
-    const sub = th.access ? t('themeSubAccess') : (th.isDark ? t('themeSubDark') : t('themeSubLight'));
+    const dotsHtml = (th.dots || []).map(c =>
+      `<span style="display:inline-block;width:9px;height:5px;border-radius:2px;background:${c};border:1px solid rgba(128,128,128,0.28);"></span>`
+    ).join('');
     return `
-    <button type="button" data-theme-id="${th.id}"
-            class="theme-swatch-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition cursor-pointer">
-      <span class="w-7 h-7 rounded-lg border border-slate-400/30 flex items-center justify-center text-sm shrink-0 shadow-inner"
-            style="background:${th.bg}; color:${th.fg};">${th.icon}</span>
-      <div class="min-w-0">
-        <div class="text-xs font-bold truncate">${label}</div>
-        <div class="text-[10px] opacity-65 truncate">${sub}</div>
-      </div>
-    </button>
-  `;
-  }).join('');
+      <button type="button" data-theme-id="${th.id}"
+              class="theme-swatch-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl border text-left transition cursor-pointer"
+              style="min-height:58px;">
+        <span class="w-9 h-9 rounded-lg border border-slate-400/35 flex flex-col items-center justify-center text-sm shrink-0 overflow-hidden shadow-inner"
+              style="background:linear-gradient(135deg, ${th.bg} 55%, ${th.card} 55%); color:${th.fg};">${th.icon}</span>
+        <div class="flex-1 min-w-0 flex flex-col justify-center gap-1">
+          <div class="text-xs font-bold truncate leading-tight">${label}</div>
+          <div class="flex items-center gap-1">${dotsHtml}</div>
+        </div>
+      </button>
+    `;
+  };
+
+  grid.innerHTML = groups.map(g => `
+    <div class="flex flex-col gap-1.5">
+      <div class="text-[11px] font-extrabold opacity-65 px-0.5">${g.label}</div>
+      <div class="theme-swatch-row">${g.items.map(renderCard).join('')}</div>
+    </div>
+  `).join('');
 
   grid.querySelectorAll('.theme-swatch-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {

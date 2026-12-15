@@ -78,19 +78,25 @@
         <!-- 中央：主題快選 · 設定 · ℹ️ 說明 -->
         <div class="flex items-center justify-center gap-1.5 text-xs sm:text-sm flex-wrap">
           <select id="drawer-theme-select" class="px-2.5 py-1 rounded-lg border border-slate-400/30 bg-transparent hover:border-sky-500 text-xs sm:text-sm font-bold transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
-            <option value="light" data-i18n="theme_light">☀ 柔和米白</option>
-            <option value="sage" data-i18n="theme_sage">🌿 護眼豆沙綠</option>
-            <option value="sakura" data-i18n="theme_sakura">🌸 柔霧櫻粉</option>
-            <option value="nord_light" data-i18n="theme_nord_light">❄️ 北歐霧藍</option>
-            <option value="dark" data-i18n="theme_dark">☾ 靜謐深藍</option>
-            <option value="forest" data-i18n="theme_forest">🌲 深夜松林</option>
-            <option value="warmdark" data-i18n="theme_warmdark">☕ 暖夜咖啡</option>
-            <option value="lavender_dark" data-i18n="theme_lavender_dark">🔮 薰衣草夜</option>
-            <option value="hc_dark" data-i18n="theme_hc_dark">♿ 高對比黑黃</option>
-            <option value="hc_light" data-i18n="theme_hc_light">♿ 高對比白黑</option>
-            <option value="amber_dark" data-i18n="theme_amber_dark">🟡 柔光黑琥珀</option>
-            <option value="colorblind" data-i18n="theme_colorblind">👁️ 色覺友善</option>
-            <option value="custom" data-i18n="theme_custom">🎨 自訂個人配色</option>
+            <optgroup label="── Light ──">
+              <option value="light" data-i18n="theme_light">☀️ 柔和米白</option>
+              <option value="sage" data-i18n="theme_sage">🌿 護眼豆沙綠</option>
+              <option value="sakura" data-i18n="theme_sakura">🌸 柔霧櫻粉</option>
+              <option value="nord_light" data-i18n="theme_nord_light">❄️ 北歐霧藍</option>
+            </optgroup>
+            <optgroup label="── Dark ──">
+              <option value="dark" data-i18n="theme_dark">🌙 靜謐深藍</option>
+              <option value="forest" data-i18n="theme_forest">🌲 深夜松林</option>
+              <option value="warmdark" data-i18n="theme_warmdark">☕ 暖夜咖啡</option>
+              <option value="lavender_dark" data-i18n="theme_lavender_dark">🔮 薰衣草夜</option>
+            </optgroup>
+            <optgroup label="── High Contrast / Access ──">
+              <option value="hc_dark" data-i18n="theme_hc_dark">⚡ 高對比黑黃</option>
+              <option value="hc_light" data-i18n="theme_hc_light">🔲 高對比白黑</option>
+              <option value="amber_dark" data-i18n="theme_amber_dark">🟡 柔光黑琥珀</option>
+              <option value="colorblind" data-i18n="theme_colorblind">👁️ 色覺友善</option>
+              <option value="custom" data-i18n="theme_custom">🎨 自訂個人配色</option>
+            </optgroup>
           </select>
           <button data-tab="options" data-i18n="navOptions" class="nav-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">設定</button>
           <button id="btn-open-about" data-i18n="navAbout" type="button" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">ℹ️ 說明</button>
@@ -629,7 +635,7 @@
             <div data-i18n="optThemeTitle" class="font-bold">介面護眼配色</div>
             <div data-i18n="optThemeDesc" class="text-xs opacity-65">挑選長時間練習最舒服的色彩風格，將自動記在目前登入帳號中。</div>
           </div>
-          <div id="theme-swatches-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          <div id="theme-swatches-grid" class="flex flex-col gap-3"></div>
 
           <!-- 🎨 自訂個人配色調色盤（預設收合為單列，點擊後展開；即時 WCAG 對比度檢測） -->
           <details id="custom-theme-details" class="rounded-xl px-3.5 py-2.5 border border-slate-400/25 mt-1" style="background:var(--bg-surface-alt);">

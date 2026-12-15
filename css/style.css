@@ -1,295 +1,303 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap');
 
 :root {
-  --bg-page: #f5f4ef;
-  --bg-surface: #ffffff;
-  --bg-surface-alt: #f8fafc;
-  --bg-drawer: rgba(255, 255, 255, 0.94);
-  --bg-handle: rgba(255, 255, 255, 0.86);
-  --border-subtle: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.16);
+  /* 1. 柔和米白 (Warm Paper Ivory) */
+  --bg-page: #f3efe4;
+  --bg-surface: #fffdf8;
+  --bg-surface-alt: #ebe5d5;
+  --bg-drawer: rgba(255, 253, 248, 0.95);
+  --bg-handle: rgba(255, 253, 248, 0.90);
+  --border-subtle: rgba(45, 38, 28, 0.11);
+  --border-strong: rgba(45, 38, 28, 0.22);
   --text-main: #1e293b;
-  --text-muted: #64748b;
-  --text-done: #94a3b8;
-  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
-  --key-shadow: 0 3px 0 rgba(15, 23, 42, 0.14);
-  --prompt-card-bg: #ffffff;
-  --prompt-word-bg: rgba(15, 23, 42, 0.03);
-  --prompt-word-active: rgba(250, 204, 21, 0.16);
-  --prompt-word-border: rgba(15, 23, 42, 0.10);
-  --palm-fill: rgba(148, 163, 184, 0.13);
-  --palm-stroke: rgba(100, 116, 139, 0.45);
-  --finger-fill: rgba(255, 255, 255, 0.24);
-  --finger-stroke: rgba(100, 116, 139, 0.50);
-  --tip-dot-fill: rgba(100, 116, 139, 0.55);
-}
-
-html.theme-sage {
-  --bg-page: #e9f1eb;
-  --bg-surface: #f7fbf8;
-  --bg-surface-alt: #eef6f0;
-  --bg-drawer: rgba(244, 250, 246, 0.95);
-  --bg-handle: rgba(247, 251, 248, 0.90);
-  --border-subtle: rgba(20, 62, 42, 0.11);
-  --border-strong: rgba(20, 62, 42, 0.20);
-  --text-main: #1d3328;
-  --text-muted: #527060;
-  --text-done: #8fa99b;
-  --shadow-card: 0 4px 20px rgba(20, 62, 42, 0.06);
-  --key-shadow: 0 3px 0 rgba(20, 62, 42, 0.14);
-  --prompt-card-bg: #f7fbf8;
-  --prompt-word-bg: rgba(20, 62, 42, 0.035);
-  --prompt-word-active: rgba(250, 204, 21, 0.18);
-  --prompt-word-border: rgba(20, 62, 42, 0.12);
-  --palm-fill: rgba(82, 112, 96, 0.12);
-  --palm-stroke: rgba(66, 98, 81, 0.45);
-  --finger-fill: rgba(255, 255, 255, 0.26);
-  --finger-stroke: rgba(66, 98, 81, 0.50);
-  --tip-dot-fill: rgba(66, 98, 81, 0.55);
-}
-
-html.theme-sakura {
-  --bg-page: #faf1f4;
-  --bg-surface: #fffcfd;
-  --bg-surface-alt: #f8ecf0;
-  --bg-drawer: rgba(255, 250, 252, 0.95);
-  --bg-handle: rgba(255, 252, 253, 0.90);
-  --border-subtle: rgba(120, 48, 76, 0.10);
-  --border-strong: rgba(120, 48, 76, 0.19);
-  --text-main: #35212b;
-  --text-muted: #7c5c6b;
-  --text-done: #b39aa6;
-  --shadow-card: 0 4px 20px rgba(120, 48, 76, 0.06);
-  --key-shadow: 0 3px 0 rgba(120, 48, 76, 0.13);
-  --prompt-card-bg: #fffcfd;
-  --prompt-word-bg: rgba(120, 48, 76, 0.03);
-  --prompt-word-active: rgba(250, 204, 21, 0.18);
-  --prompt-word-border: rgba(120, 48, 76, 0.11);
-  --palm-fill: rgba(124, 92, 107, 0.12);
-  --palm-stroke: rgba(124, 92, 107, 0.44);
+  --text-muted: #5c6470;
+  --text-done: #9ca3af;
+  --shadow-card: 0 4px 20px rgba(45, 38, 28, 0.06);
+  --key-shadow: 0 3px 0 rgba(45, 38, 28, 0.16);
+  --prompt-card-bg: #fffdf8;
+  --prompt-word-bg: rgba(45, 38, 28, 0.035);
+  --prompt-word-active: rgba(250, 204, 21, 0.22);
+  --prompt-word-border: rgba(45, 38, 28, 0.13);
+  --palm-fill: rgba(100, 116, 139, 0.13);
+  --palm-stroke: rgba(71, 85, 105, 0.48);
   --finger-fill: rgba(255, 255, 255, 0.28);
-  --finger-stroke: rgba(124, 92, 107, 0.48);
-  --tip-dot-fill: rgba(124, 92, 107, 0.55);
+  --finger-stroke: rgba(71, 85, 105, 0.52);
+  --tip-dot-fill: rgba(71, 85, 105, 0.58);
 }
 
-html.theme-nord_light {
-  --bg-page: #edf3f8;
-  --bg-surface: #f9fcff;
-  --bg-surface-alt: #e4eef6;
-  --bg-drawer: rgba(246, 250, 254, 0.95);
-  --bg-handle: rgba(249, 252, 255, 0.92);
-  --border-subtle: rgba(30, 64, 100, 0.11);
-  --border-strong: rgba(30, 64, 100, 0.20);
-  --text-main: #1b2a3a;
-  --text-muted: #52687e;
-  --text-done: #9fb2c4;
-  --shadow-card: 0 4px 20px rgba(30, 64, 100, 0.06);
-  --key-shadow: 0 3px 0 rgba(30, 64, 100, 0.14);
-  --prompt-card-bg: #f9fcff;
-  --prompt-word-bg: rgba(30, 64, 100, 0.035);
-  --prompt-word-active: rgba(56, 189, 248, 0.18);
-  --prompt-word-border: rgba(30, 64, 100, 0.12);
-  --palm-fill: rgba(74, 104, 134, 0.12);
-  --palm-stroke: rgba(62, 92, 122, 0.45);
+/* 2. 護眼豆沙綠 (Botanical Matcha Sage — 明顯護眼綠，零刺眼) */
+html.theme-sage {
+  --bg-page: #d5e6da;
+  --bg-surface: #eef6f0;
+  --bg-surface-alt: #c5ddcc;
+  --bg-drawer: rgba(238, 246, 240, 0.95);
+  --bg-handle: rgba(238, 246, 240, 0.92);
+  --border-subtle: rgba(16, 68, 42, 0.15);
+  --border-strong: rgba(16, 68, 42, 0.28);
+  --text-main: #133122;
+  --text-muted: #3f6652;
+  --text-done: #7fa08e;
+  --shadow-card: 0 4px 20px rgba(16, 68, 42, 0.08);
+  --key-shadow: 0 3px 0 rgba(16, 68, 42, 0.18);
+  --prompt-card-bg: #f3faf5;
+  --prompt-word-bg: rgba(16, 68, 42, 0.045);
+  --prompt-word-active: rgba(250, 204, 21, 0.24);
+  --prompt-word-border: rgba(16, 68, 42, 0.16);
+  --palm-fill: rgba(34, 94, 64, 0.13);
+  --palm-stroke: rgba(28, 82, 55, 0.48);
   --finger-fill: rgba(255, 255, 255, 0.30);
-  --finger-stroke: rgba(62, 92, 122, 0.50);
-  --tip-dot-fill: rgba(62, 92, 122, 0.55);
+  --finger-stroke: rgba(28, 82, 55, 0.52);
+  --tip-dot-fill: rgba(28, 82, 55, 0.60);
 }
 
-html.theme-lavender_dark {
-  --bg-page: #141122;
-  --bg-surface: #1e1932;
-  --bg-surface-alt: #272140;
-  --bg-drawer: rgba(20, 17, 34, 0.95);
-  --bg-handle: rgba(30, 25, 50, 0.90);
-  --border-subtle: rgba(196, 181, 253, 0.16);
-  --border-strong: rgba(196, 181, 253, 0.28);
-  --text-main: #eae6f7;
-  --text-muted: #a69cc8;
-  --text-done: #5c537d;
-  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.32);
-  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.44);
-  --prompt-card-bg: #221c38;
-  --prompt-word-bg: rgba(196, 181, 253, 0.05);
-  --prompt-word-active: rgba(167, 139, 250, 0.22);
-  --prompt-word-border: rgba(196, 181, 253, 0.20);
-  --palm-fill: rgba(167, 139, 250, 0.11);
-  --palm-stroke: rgba(167, 139, 250, 0.44);
-  --finger-fill: rgba(255, 255, 255, 0.06);
-  --finger-stroke: rgba(167, 139, 250, 0.48);
-  --tip-dot-fill: rgba(167, 139, 250, 0.58);
+/* 3. 柔霧櫻粉 (Blossom Rose — 溫柔鮮明櫻花粉) */
+html.theme-sakura {
+  --bg-page: #f5d9e3;
+  --bg-surface: #fff4f8;
+  --bg-surface-alt: #edc8d5;
+  --bg-drawer: rgba(255, 244, 248, 0.95);
+  --bg-handle: rgba(255, 244, 248, 0.92);
+  --border-subtle: rgba(136, 36, 74, 0.14);
+  --border-strong: rgba(136, 36, 74, 0.26);
+  --text-main: #3b1729;
+  --text-muted: #7e4b62;
+  --text-done: #b58b9e;
+  --shadow-card: 0 4px 20px rgba(136, 36, 74, 0.08);
+  --key-shadow: 0 3px 0 rgba(136, 36, 74, 0.16);
+  --prompt-card-bg: #fff7fa;
+  --prompt-word-bg: rgba(136, 36, 74, 0.04);
+  --prompt-word-active: rgba(250, 204, 21, 0.24);
+  --prompt-word-border: rgba(136, 36, 74, 0.15);
+  --palm-fill: rgba(136, 36, 74, 0.12);
+  --palm-stroke: rgba(120, 44, 76, 0.46);
+  --finger-fill: rgba(255, 255, 255, 0.32);
+  --finger-stroke: rgba(120, 44, 76, 0.50);
+  --tip-dot-fill: rgba(120, 44, 76, 0.58);
 }
 
+/* 4. 北歐霧藍 (Nordic Fjord Sky — 清爽冰川藍) */
+html.theme-nord_light {
+  --bg-page: #d5e5f5;
+  --bg-surface: #f1f7fe;
+  --bg-surface-alt: #c3daf0;
+  --bg-drawer: rgba(241, 247, 254, 0.95);
+  --bg-handle: rgba(241, 247, 254, 0.92);
+  --border-subtle: rgba(20, 62, 112, 0.15);
+  --border-strong: rgba(20, 62, 112, 0.28);
+  --text-main: #11263d;
+  --text-muted: #406182;
+  --text-done: #84a2be;
+  --shadow-card: 0 4px 20px rgba(20, 62, 112, 0.08);
+  --key-shadow: 0 3px 0 rgba(20, 62, 112, 0.18);
+  --prompt-card-bg: #f6faff;
+  --prompt-word-bg: rgba(20, 62, 112, 0.045);
+  --prompt-word-active: rgba(56, 189, 248, 0.24);
+  --prompt-word-border: rgba(20, 62, 112, 0.16);
+  --palm-fill: rgba(30, 74, 120, 0.13);
+  --palm-stroke: rgba(26, 68, 114, 0.48);
+  --finger-fill: rgba(255, 255, 255, 0.34);
+  --finger-stroke: rgba(26, 68, 114, 0.52);
+  --tip-dot-fill: rgba(26, 68, 114, 0.60);
+}
+
+/* 5. 靜謐深藍 (Midnight Ocean Slate) */
 html.theme-dark {
-  --bg-page: #0f172a;
-  --bg-surface: #162033;
-  --bg-surface-alt: #1e293b;
-  --bg-drawer: rgba(15, 23, 42, 0.95);
-  --bg-handle: rgba(30, 41, 59, 0.88);
-  --border-subtle: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(148, 163, 184, 0.26);
-  --text-main: #e2e8f0;
-  --text-muted: #94a3b8;
-  --text-done: #475569;
-  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.28);
-  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.40);
-  --prompt-card-bg: #1e293b;
-  --prompt-word-bg: rgba(255, 255, 255, 0.04);
-  --prompt-word-active: rgba(250, 204, 21, 0.15);
-  --prompt-word-border: rgba(148, 163, 184, 0.18);
-  --palm-fill: rgba(148, 163, 184, 0.10);
-  --palm-stroke: rgba(148, 163, 184, 0.42);
-  --finger-fill: rgba(255, 255, 255, 0.06);
-  --finger-stroke: rgba(148, 163, 184, 0.45);
-  --tip-dot-fill: rgba(148, 163, 184, 0.55);
+  --bg-page: #0a1428;
+  --bg-surface: #132240;
+  --bg-surface-alt: #1b2f54;
+  --bg-drawer: rgba(10, 20, 40, 0.96);
+  --bg-handle: rgba(19, 34, 64, 0.92);
+  --border-subtle: rgba(125, 175, 245, 0.20);
+  --border-strong: rgba(125, 175, 245, 0.34);
+  --text-main: #e8f1ff;
+  --text-muted: #93b0d8;
+  --text-done: #4a6285;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.36);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.48);
+  --prompt-card-bg: #162849;
+  --prompt-word-bg: rgba(147, 197, 253, 0.06);
+  --prompt-word-active: rgba(250, 204, 21, 0.18);
+  --prompt-word-border: rgba(125, 175, 245, 0.24);
+  --palm-fill: rgba(147, 197, 253, 0.11);
+  --palm-stroke: rgba(147, 197, 253, 0.45);
+  --finger-fill: rgba(255, 255, 255, 0.07);
+  --finger-stroke: rgba(147, 197, 253, 0.50);
+  --tip-dot-fill: rgba(147, 197, 253, 0.62);
 }
 
+/* 6. 深夜松林 (Deep Emerald Forest — 明顯深綠翡翠調) */
 html.theme-forest {
-  --bg-page: #0d1915;
-  --bg-surface: #142620;
-  --bg-surface-alt: #1a3129;
-  --bg-drawer: rgba(13, 25, 21, 0.95);
-  --bg-handle: rgba(20, 38, 32, 0.90);
-  --border-subtle: rgba(134, 205, 174, 0.16);
-  --border-strong: rgba(134, 205, 174, 0.28);
-  --text-main: #dceee5;
-  --text-muted: #8cb2a0;
-  --text-done: #466658;
-  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.32);
-  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.44);
-  --prompt-card-bg: #182d26;
-  --prompt-word-bg: rgba(255, 255, 255, 0.04);
-  --prompt-word-active: rgba(250, 204, 21, 0.15);
-  --prompt-word-border: rgba(134, 205, 174, 0.18);
-  --palm-fill: rgba(140, 178, 160, 0.10);
-  --palm-stroke: rgba(140, 178, 160, 0.42);
-  --finger-fill: rgba(255, 255, 255, 0.06);
-  --finger-stroke: rgba(140, 178, 160, 0.46);
-  --tip-dot-fill: rgba(140, 178, 160, 0.55);
+  --bg-page: #07221b;
+  --bg-surface: #0f362b;
+  --bg-surface-alt: #164739;
+  --bg-drawer: rgba(7, 34, 27, 0.96);
+  --bg-handle: rgba(15, 54, 43, 0.92);
+  --border-subtle: rgba(110, 231, 183, 0.22);
+  --border-strong: rgba(110, 231, 183, 0.36);
+  --text-main: #def7ec;
+  --text-muted: #84c5ab;
+  --text-done: #3c6e5c;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.36);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.48);
+  --prompt-card-bg: #123e32;
+  --prompt-word-bg: rgba(110, 231, 183, 0.06);
+  --prompt-word-active: rgba(250, 204, 21, 0.18);
+  --prompt-word-border: rgba(110, 231, 183, 0.24);
+  --palm-fill: rgba(110, 231, 183, 0.11);
+  --palm-stroke: rgba(110, 231, 183, 0.46);
+  --finger-fill: rgba(255, 255, 255, 0.07);
+  --finger-stroke: rgba(110, 231, 183, 0.50);
+  --tip-dot-fill: rgba(110, 231, 183, 0.62);
 }
 
+/* 7. 暖夜咖啡 (Roasted Espresso Mocha — 溫潤拿鐵深棕) */
 html.theme-warmdark {
-  --bg-page: #1a1614;
-  --bg-surface: #251f1c;
-  --bg-surface-alt: #2f2723;
-  --bg-drawer: rgba(26, 22, 20, 0.95);
-  --bg-handle: rgba(37, 31, 28, 0.90);
-  --border-subtle: rgba(214, 194, 178, 0.16);
-  --border-strong: rgba(214, 194, 178, 0.26);
-  --text-main: #efe6de;
-  --text-muted: #b5a396;
-  --text-done: #66584f;
-  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.34);
-  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
-  --prompt-card-bg: #2a231f;
-  --prompt-word-bg: rgba(255, 255, 255, 0.04);
-  --prompt-word-active: rgba(250, 204, 21, 0.16);
-  --prompt-word-border: rgba(214, 194, 178, 0.18);
-  --palm-fill: rgba(181, 163, 150, 0.10);
-  --palm-stroke: rgba(181, 163, 150, 0.42);
-  --finger-fill: rgba(255, 255, 255, 0.06);
-  --finger-stroke: rgba(181, 163, 150, 0.46);
-  --tip-dot-fill: rgba(181, 163, 150, 0.55);
+  --bg-page: #241711;
+  --bg-surface: #34231b;
+  --bg-surface-alt: #442f24;
+  --bg-drawer: rgba(36, 23, 17, 0.96);
+  --bg-handle: rgba(52, 35, 27, 0.92);
+  --border-subtle: rgba(245, 204, 168, 0.22);
+  --border-strong: rgba(245, 204, 168, 0.36);
+  --text-main: #faede2;
+  --text-muted: #cfa98e;
+  --text-done: #785c4b;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.38);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.50);
+  --prompt-card-bg: #3b281f;
+  --prompt-word-bg: rgba(245, 204, 168, 0.06);
+  --prompt-word-active: rgba(250, 204, 21, 0.20);
+  --prompt-word-border: rgba(245, 204, 168, 0.24);
+  --palm-fill: rgba(245, 204, 168, 0.11);
+  --palm-stroke: rgba(245, 204, 168, 0.45);
+  --finger-fill: rgba(255, 255, 255, 0.07);
+  --finger-stroke: rgba(245, 204, 168, 0.50);
+  --tip-dot-fill: rgba(245, 204, 168, 0.62);
 }
 
-/* ♿ 高對比黑黃 (WCAG AAA 弱視／畏光友善) */
+/* 8. 薰衣草夜 (Royal Amethyst Night — 鮮明深紫夜空) */
+html.theme-lavender_dark {
+  --bg-page: #1c1033;
+  --bg-surface: #2a194b;
+  --bg-surface-alt: #382361;
+  --bg-drawer: rgba(28, 16, 51, 0.96);
+  --bg-handle: rgba(42, 25, 75, 0.92);
+  --border-subtle: rgba(216, 180, 254, 0.24);
+  --border-strong: rgba(216, 180, 254, 0.40);
+  --text-main: #f3ecff;
+  --text-muted: #c0a7e8;
+  --text-done: #6d5596;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.38);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.50);
+  --prompt-card-bg: #301d54;
+  --prompt-word-bg: rgba(216, 180, 254, 0.07);
+  --prompt-word-active: rgba(192, 132, 252, 0.26);
+  --prompt-word-border: rgba(216, 180, 254, 0.26);
+  --palm-fill: rgba(216, 180, 254, 0.12);
+  --palm-stroke: rgba(216, 180, 254, 0.48);
+  --finger-fill: rgba(255, 255, 255, 0.08);
+  --finger-stroke: rgba(216, 180, 254, 0.52);
+  --tip-dot-fill: rgba(216, 180, 254, 0.64);
+}
+
+/* 9. ♿ 高對比黑黃 (WCAG AAA 極致鮮明黑金) */
 html.theme-hc_dark {
   --bg-page: #000000;
-  --bg-surface: #0a0a0a;
-  --bg-surface-alt: #141414;
+  --bg-surface: #0b0b0b;
+  --bg-surface-alt: #161616;
   --bg-drawer: rgba(0, 0, 0, 0.98);
   --bg-handle: rgba(18, 18, 18, 0.96);
-  --border-subtle: rgba(255, 234, 0, 0.45);
-  --border-strong: rgba(255, 234, 0, 0.85);
+  --border-subtle: rgba(255, 234, 0, 0.48);
+  --border-strong: rgba(255, 234, 0, 0.90);
   --text-main: #ffea00;
   --text-muted: #fff59d;
   --text-done: #7a7020;
-  --shadow-card: 0 0 0 2px rgba(255, 234, 0, 0.45);
-  --key-shadow: 0 3px 0 rgba(255, 234, 0, 0.5);
+  --shadow-card: 0 0 0 2px rgba(255, 234, 0, 0.48);
+  --key-shadow: 0 3px 0 rgba(255, 234, 0, 0.55);
   --prompt-card-bg: #000000;
   --prompt-word-bg: rgba(255, 234, 0, 0.08);
-  --prompt-word-active: rgba(255, 234, 0, 0.28);
-  --prompt-word-border: rgba(255, 234, 0, 0.65);
-  --palm-fill: rgba(255, 234, 0, 0.08);
-  --palm-stroke: rgba(255, 234, 0, 0.55);
-  --finger-fill: rgba(255, 234, 0, 0.06);
-  --finger-stroke: rgba(255, 234, 0, 0.65);
-  --tip-dot-fill: rgba(255, 234, 0, 0.85);
+  --prompt-word-active: rgba(255, 234, 0, 0.30);
+  --prompt-word-border: rgba(255, 234, 0, 0.70);
+  --palm-fill: rgba(255, 234, 0, 0.09);
+  --palm-stroke: rgba(255, 234, 0, 0.60);
+  --finger-fill: rgba(255, 234, 0, 0.07);
+  --finger-stroke: rgba(255, 234, 0, 0.70);
+  --tip-dot-fill: rgba(255, 234, 0, 0.88);
 }
 
-/* ♿ 高對比白黑 (WCAG AAA 強光／低視能友善) */
+/* 10. ♿ 高對比白黑 (WCAG AAA 鮮明純白＋強烈指法分區) */
 html.theme-hc_light {
   --bg-page: #ffffff;
   --bg-surface: #ffffff;
-  --bg-surface-alt: #f3f4f6;
+  --bg-surface-alt: #e5e7eb;
   --bg-drawer: rgba(255, 255, 255, 0.99);
   --bg-handle: rgba(255, 255, 255, 0.98);
   --border-subtle: rgba(0, 0, 0, 0.45);
-  --border-strong: rgba(0, 0, 0, 0.85);
+  --border-strong: rgba(0, 0, 0, 0.90);
   --text-main: #000000;
   --text-muted: #1f2937;
   --text-done: #6b7280;
-  --shadow-card: 0 0 0 2px rgba(0, 0, 0, 0.35);
-  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 0 0 2px rgba(0, 0, 0, 0.38);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.55);
   --prompt-card-bg: #ffffff;
-  --prompt-word-bg: rgba(0, 0, 0, 0.04);
-  --prompt-word-active: rgba(250, 204, 21, 0.42);
-  --prompt-word-border: rgba(0, 0, 0, 0.55);
-  --palm-fill: rgba(0, 0, 0, 0.08);
-  --palm-stroke: rgba(0, 0, 0, 0.55);
-  --finger-fill: rgba(255, 255, 255, 0.35);
-  --finger-stroke: rgba(0, 0, 0, 0.60);
-  --tip-dot-fill: rgba(0, 0, 0, 0.75);
+  --prompt-word-bg: rgba(0, 0, 0, 0.05);
+  --prompt-word-active: rgba(250, 204, 21, 0.48);
+  --prompt-word-border: rgba(0, 0, 0, 0.60);
+  --palm-fill: rgba(0, 0, 0, 0.09);
+  --palm-stroke: rgba(0, 0, 0, 0.58);
+  --finger-fill: rgba(255, 255, 255, 0.38);
+  --finger-stroke: rgba(0, 0, 0, 0.64);
+  --tip-dot-fill: rgba(0, 0, 0, 0.80);
 }
 
-/* 🟡 柔光黑琥珀 (低藍光／畏光護眼) */
+/* 11. 🟡 柔光黑琥珀 (零藍光夜讀琥珀) */
 html.theme-amber_dark {
-  --bg-page: #12100c;
-  --bg-surface: #1b1711;
-  --bg-surface-alt: #241e16;
-  --bg-drawer: rgba(18, 16, 12, 0.96);
-  --bg-handle: rgba(27, 23, 17, 0.92);
-  --border-subtle: rgba(255, 209, 102, 0.22);
-  --border-strong: rgba(255, 209, 102, 0.42);
+  --bg-page: #181106;
+  --bg-surface: #251a0a;
+  --bg-surface-alt: #33240e;
+  --bg-drawer: rgba(24, 17, 6, 0.96);
+  --bg-handle: rgba(37, 26, 10, 0.92);
+  --border-subtle: rgba(255, 195, 70, 0.28);
+  --border-strong: rgba(255, 195, 70, 0.52);
   --text-main: #ffd166;
-  --text-muted: #d4a84f;
-  --text-done: #6b562c;
-  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.42);
-  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.52);
-  --prompt-card-bg: #1e1913;
-  --prompt-word-bg: rgba(255, 209, 102, 0.06);
-  --prompt-word-active: rgba(255, 209, 102, 0.22);
-  --prompt-word-border: rgba(255, 209, 102, 0.28);
-  --palm-fill: rgba(255, 209, 102, 0.10);
-  --palm-stroke: rgba(255, 209, 102, 0.45);
-  --finger-fill: rgba(255, 209, 102, 0.06);
-  --finger-stroke: rgba(255, 209, 102, 0.50);
-  --tip-dot-fill: rgba(255, 209, 102, 0.65);
+  --text-muted: #dfae46;
+  --text-done: #7a5c22;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.45);
+  --key-shadow: 0 3px 0 rgba(0, 0, 0, 0.56);
+  --prompt-card-bg: #291d0b;
+  --prompt-word-bg: rgba(255, 195, 70, 0.07);
+  --prompt-word-active: rgba(255, 195, 70, 0.26);
+  --prompt-word-border: rgba(255, 195, 70, 0.34);
+  --palm-fill: rgba(255, 195, 70, 0.11);
+  --palm-stroke: rgba(255, 195, 70, 0.48);
+  --finger-fill: rgba(255, 195, 70, 0.07);
+  --finger-stroke: rgba(255, 195, 70, 0.54);
+  --tip-dot-fill: rgba(255, 195, 70, 0.70);
 }
 
-/* 👁️ 色覺友善 (Okabe-Ito 科學無障礙配色) */
+/* 12. 👁️ 色覺友善 (Okabe-Ito 科學無障礙灰白高辨識) */
 html.theme-colorblind {
-  --bg-page: #f4f6f9;
+  --bg-page: #e2e8f0;
   --bg-surface: #ffffff;
-  --bg-surface-alt: #eef2f6;
+  --bg-surface-alt: #d5dee8;
   --bg-drawer: rgba(255, 255, 255, 0.96);
-  --bg-handle: rgba(255, 255, 255, 0.92);
-  --border-subtle: rgba(15, 23, 42, 0.14);
-  --border-strong: rgba(15, 23, 42, 0.28);
+  --bg-handle: rgba(255, 255, 255, 0.94);
+  --border-subtle: rgba(15, 23, 42, 0.18);
+  --border-strong: rgba(15, 23, 42, 0.34);
   --text-main: #0f172a;
-  --text-muted: #475569;
-  --text-done: #94a3b8;
-  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.07);
-  --key-shadow: 0 3px 0 rgba(15, 23, 42, 0.18);
+  --text-muted: #334155;
+  --text-done: #64748b;
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.09);
+  --key-shadow: 0 3px 0 rgba(15, 23, 42, 0.24);
   --prompt-card-bg: #ffffff;
-  --prompt-word-bg: rgba(0, 114, 178, 0.05);
-  --prompt-word-active: rgba(240, 228, 66, 0.35);
-  --prompt-word-border: rgba(0, 114, 178, 0.22);
-  --palm-fill: rgba(15, 23, 42, 0.10);
-  --palm-stroke: rgba(15, 23, 42, 0.48);
-  --finger-fill: rgba(255, 255, 255, 0.30);
-  --finger-stroke: rgba(15, 23, 42, 0.52);
-  --tip-dot-fill: rgba(15, 23, 42, 0.65);
+  --prompt-word-bg: rgba(0, 114, 178, 0.06);
+  --prompt-word-active: rgba(240, 228, 66, 0.42);
+  --prompt-word-border: rgba(0, 114, 178, 0.28);
+  --palm-fill: rgba(15, 23, 42, 0.11);
+  --palm-stroke: rgba(15, 23, 42, 0.50);
+  --finger-fill: rgba(255, 255, 255, 0.34);
+  --finger-stroke: rgba(15, 23, 42, 0.56);
+  --tip-dot-fill: rgba(15, 23, 42, 0.70);
 }
 
 /* 讓深色主題下的下拉選單選項維持高對比可讀 */
@@ -469,6 +477,54 @@ body.is-fullscreen .key-cap.key-shift-mod {
   transform: translateY(1px);
 }
 
+/* 👁️ 色覺友善模式 (WCAG 1.4.1 非顏色雙重編碼：差異邊框＋右上幾何角標＋斜紋錯誤提示) */
+html.theme-colorblind .key-cap[data-zone="lp"],
+html.theme-colorblind .key-cap[data-zone="rp"] {
+  border-width: 2px;
+  border-style: dashed;
+}
+html.theme-colorblind .key-cap[data-zone="lr"],
+html.theme-colorblind .key-cap[data-zone="rr"] {
+  border-width: 3px;
+  border-style: double;
+}
+html.theme-colorblind .key-cap[data-zone="lm"],
+html.theme-colorblind .key-cap[data-zone="rm"],
+html.theme-colorblind .key-cap[data-zone="li"],
+html.theme-colorblind .key-cap[data-zone="ri"] {
+  border-width: 2px;
+  border-style: solid;
+}
+html.theme-colorblind .key-cap[data-zone]:not([data-zone="locked"]):not([data-zone="thumb"]):not([data-zone="lthumb"]):not([data-zone="rthumb"])::before {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 8px;
+  line-height: 1;
+  opacity: 0.78;
+  pointer-events: none;
+}
+html.theme-colorblind .key-cap[data-zone="lp"]::before,
+html.theme-colorblind .key-cap[data-zone="rp"]::before { content: "●"; }
+html.theme-colorblind .key-cap[data-zone="lr"]::before,
+html.theme-colorblind .key-cap[data-zone="rr"]::before { content: "▲"; }
+html.theme-colorblind .key-cap[data-zone="lm"]::before,
+html.theme-colorblind .key-cap[data-zone="rm"]::before { content: "■"; }
+html.theme-colorblind .key-cap[data-zone="li"]::before { content: "◆"; }
+html.theme-colorblind .key-cap[data-zone="ri"]::before { content: "★"; }
+
+html.theme-colorblind .key-cap.active-target {
+  background-color: #facc15 !important;
+  color: #000000 !important;
+  border: 3px solid #000000 !important;
+  box-shadow: 0 0 0 3px #facc15, 0 4px 0 #000000 !important;
+}
+html.theme-colorblind .key-cap.wrong-flash {
+  background-image: repeating-linear-gradient(45deg, #c2410c, #c2410c 6px, #0f172a 6px, #0f172a 12px) !important;
+  color: #ffffff !important;
+  border: 2.5px solid #000000 !important;
+}
+
 .key-cap.pressed-ok {
   transform: translateY(2px);
   box-shadow: 0 1px 0 rgba(15, 23, 42, 0.18) !important;
@@ -559,6 +615,19 @@ body.projector-mode .word-zhuyin-sub {
 .opt-action-btn {
   min-width: 11rem;
   text-align: center;
+}
+
+/* 介面配色卡片：嚴格等寬等高對齊（手機 2 欄、桌機 4 欄 × 3 類） */
+.theme-swatch-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: stretch;
+}
+@media (min-width: 640px) {
+  .theme-swatch-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* 確保頂部三列所有按鈕、下拉選單與勾選標籤完全繼承同一字型 */

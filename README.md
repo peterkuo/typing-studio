@@ -21,8 +21,8 @@
 
 ## 🎯 Why Typing Studio?
 
-1. **62,800+ Daily Words Across 17 Languages (3,000+ Words Each) + 17×17 Cross-Language Gloss Matrix**
-   - Every single one of the **17 languages** includes **3,000 to 10,274** frequency-ranked, K-12-safe, 100% keyboard-verified words—paired with a **17×17 Cross-Language Gloss Matrix** and flexible `100 / 200 / 500 / 1000`-word multi-select bands.
+1. **62,800+ Daily Words Across 17 Languages (3,000+ Words Each) + 17×17 Cross-Language Gloss Matrix (100% Translated UI)**
+   - Every single one of the **17 languages** includes **3,000 to 10,274** frequency-ranked, K-12-safe, 100% keyboard-verified words—paired with **100% native UI translations across all 17 languages (502/502 keys)**, a **17×17 Cross-Language Gloss Matrix**, and flexible `100 / 200 / 500 / 1000`-word multi-select bands.
    - **Native Standard ⇄ Learner-Friendly Switching**: 1-click toggle for Russian (`ЙЦУКЕН ⇄ Phonetic ЯВЕРТЫ`), Vietnamese (`Telex ⇄ VNI`), French (`AZERTY ⇄ QWERTY`), German (`QWERTZ ⇄ QWERTY`), Japanese (`Hepburn ⇄ Kunrei`), and Chinese Pinyin (`繁體 ⇄ 简体`).
    - **Full Shift Engine & Dynamic Right-Wing Keys**: Native `Shift` layer support with opposite-pinky dual fingertip guide arrows for **Korean 2-Set** (`ㅃㅉㄸㄲㅆㅒㅖ`), **Hindi InScript**, and **Thai Kedmanee**, plus customizable preferred fingers for `Shift`, `Backspace`, and `Enter`.
 2. **🏁 Zero-Deploy Live Multiplayer Typing Race (2–20+ Players)**
@@ -33,19 +33,20 @@
 4. **Serverless Teacher Assignment Studio, 10-Second Batch Grader & Class Leaderboard Posters**
    - Create **Lv.1–Lv.4 assignments** (including **Lv.4 Full Article Typing** across all 17 keyboards) with real-time compatibility checks and 1-click cleanup.
    - Students submit tamper-evident codes (`TS1|...`); teachers batch-grade the whole class in 10 seconds, export Excel `.csv`, download **Class Leaderboard Poster PNGs**, or share static **`#lb=...` podium links**.
-3. **3-Style Report Card & Share Studio (16:9 & 9:16 HD PNG, 100% Offline)**
-   - Export **Formal Certificate**, **Gamer Rank**, or **Literary Passage** cards in Landscape (`16:9`) or Story (`9:16`) HD PNG.
+5. **5-Style Flashy Report Card Studio & 1-Click Social Media Sharing (16:9 & 9:16 HD PNG)**
+   - Export **✨ Holo Foil**, **⚡ Cyber Neon**, **🎓 Formal Certificate**, **🔥 Gamer Rank**, or **📜 Literary Passage** cards in Landscape (`16:9`) or Story (`9:16`) HD PNG—including direct sharing from the Multiplayer Race Podium.
+   - **1-Click Social Share Bar**: Native OS image sharing (`Web Share API` for Instagram / Stories / AirDrop) plus **LINE, X (Twitter), Threads, Facebook, WhatsApp, Telegram, and Reddit** (auto-copies the HD PNG card to clipboard so you can paste immediately).
    - Pick either **Overall History Average** or **any specific course/session**, and customize pass thresholds (Beginner / Standard / Advanced / Custom) printed right on the card.
-4. **Native Voice Pronunciation, Instant Replay Keys & 10-Line Backspace**
+6. **Native Voice Pronunciation, Instant Replay Keys & 10-Line Backspace**
    - In Voice Readout mode, **`ENTER 🔊`** and **`Space 🔊`** let learners replay word pronunciations without lifting hands from the home row (with zero error penalty).
    - Press **`Backspace (⌫)`** in Word Drills to step back to the previous word—remembering the **last 10 lines** across line breaks.
    - Works out of the box with all 17 natural cloud voices in **Microsoft Edge** or OS offline voice packs on Windows / macOS.
-5. **Fullscreen Immersion, iPad/Tablet Touch & Ergonomic Finger Guides**
-   - **Resolution- & DPI-independent Fullscreen** automatically maximizes the single-row top bar, prompt box, and virtual keyboard on any screen (HD to 4K).
-   - **Zero-latency Touch Typing** on iPad, Android tablets, and interactive whiteboards (no OS keyboard popup).
-   - Home-row-anchored floating translucent hands, 3-tier custom finger zones for small/large hands, per-keyboard isolated **41-Key Mastery Heatmaps**, and **12 Eye-Care & WCAG Accessibility Themes** + custom palette builder.
-6. **True 100% Offline Single File (`Ctrl + S`) + Persistent Custom Decks**
-   - Zero external CDN requests, zero ads, zero telemetry. Press `Ctrl + S` on the live page to save a single portable `.html` file (~2.8 MB) for USB drives or air-gapped computer labs.
+7. **12 Curated Themes, WCAG 1.4.1 AAA Colorblind-Safe Mode & Ergonomic Finger Guides**
+   - **12 Distinct Themes (4 Light / 4 Dark / 4 High-Contrast & Accessibility)** + custom WCAG palette builder, with crystal-clear keyboard finger-zone separation on every theme.
+   - **WCAG 1.4.1 AAA Colorblind-Safe Mode (`👁️`)**: Triple-encoded with **Okabe-Ito hues × alternating column luminance × non-color geometric markers & border styles (`●▲■◆★`, dashed/double/solid)** + striped error feedback—fully accessible for **Protanopia, Deuteranopia, Tritanopia, and Achromatopsia (grayscale)**.
+   - **Resolution- & DPI-independent Fullscreen**, **zero-latency iPad/tablet touch typing**, home-row-anchored floating translucent hands, and per-keyboard **41-Key Mastery Heatmaps**.
+8. **True 100% Offline Single File (`Ctrl + S`), PWA Desktop App & Persistent Custom Decks**
+   - Zero external CDN requests, zero ads, zero telemetry. Press `Ctrl + S` on the live page to save a single portable `.html` file (~3.2 MB) for USB drives or air-gapped computer labs, or install it as a standalone **PWA Desktop App** in Chrome / Edge.
    - Custom imported wordlists (`apple,蘋果`) persist automatically per keyboard in `localStorage` and travel with `.json` profile backups.
 
 ---
@@ -53,7 +54,7 @@
 ## 🏫 Offline Deployment for Schools & Computer Labs
 
 1. Open **[https://peterkuo.github.io/typing-studio/](https://peterkuo.github.io/typing-studio/)**
-2. Press **`Ctrl + S`** to save as a single self-contained `.html` file (~2.8 MB).
+2. Press **`Ctrl + S`** to save as a single self-contained `.html` file (~3.2 MB).
 3. Copy to a USB drive or classroom shared folder—**no internet, no installation, no login, zero tracking**.
 
 ---

@@ -519,6 +519,27 @@ body.is-fullscreen .key-cap.key-backspace-nav {
   border-color: #0284c7 !important;
   box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.5) !important;
 }
+/* Shift 按下時放大高亮鍵帽右上角的 Shift 層字元（印地語 / 泰文 / 韓文 / 程式符號） */
+body.shift-held .key-shift-sub {
+  opacity: 1 !important;
+  color: #0284c7;
+  transform: scale(1.22);
+  transition: transform 0.08s ease, opacity 0.08s ease;
+}
+html.theme-dark body.shift-held .key-shift-sub,
+html.theme-forest body.shift-held .key-shift-sub,
+html.theme-warmdark body.shift-held .key-shift-sub,
+html.theme-lavender_dark body.shift-held .key-shift-sub,
+html.theme-hc_dark body.shift-held .key-shift-sub,
+html.theme-amber_dark body.shift-held .key-shift-sub {
+  color: #38bdf8;
+}
+/* 手機直拿友善提示條（僅 <640px 直向時自動顯示） */
+@media (max-width: 639px) and (orientation: portrait) {
+  #mobile-portrait-hint:not(.dismissed) {
+    display: flex !important;
+  }
+}
 body.is-fullscreen .key-cap.key-shift-mod {
   width: calc(var(--fs-key-w, 80px) * 1.18);
   height: var(--fs-key-h, 80px);
@@ -1213,6 +1234,12 @@ body.fx-screen-shake {
           <button type="button" id="btn-gamify-mods-pop" class="hidden px-2 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/35 text-xs font-bold transition cursor-pointer">
             <span data-i18n="gamifyModsBtn">🧩 外掛模組</span>
           </button>
+          <select id="timed-mode-select" class="text-xs sm:text-sm font-bold rounded-lg px-2 py-0.5 border border-sky-500/35 bg-sky-500/10 text-sky-700 dark:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+            <option value="0" data-i18n="timedOff">∞ 自由練習</option>
+            <option value="30" data-i18n="timed30">⏱️ 30 秒測驗</option>
+            <option value="60" data-i18n="timed60">⏱️ 1 分鐘測驗</option>
+            <option value="180" data-i18n="timed180">⏱️ 3 分鐘測驗</option>
+          </select>
           <button id="btn-new-line" data-i18n="newLineBtn" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/15 text-xs sm:text-sm font-bold opacity-85 hover:opacity-100 transition active:scale-95 cursor-pointer">
             換一行
           </button>
@@ -1245,7 +1272,7 @@ body.fx-screen-shake {
       <span class="opacity-25">|</span>
       <span id="hud-mode-badge" class="font-semibold opacity-75 pointer-events-none">第 1 課</span>
       <span class="opacity-25">|</span>
-      <span><span data-i18n="speedLabel">速度</span> <b id="stat-speed" class="text-sky-600 tabular-nums">0</b> <span data-i18n="speedUnit">鍵/分</span></span>
+      <span><span data-i18n="speedLabel">速度</span> <b id="stat-speed-wpm" class="hidden text-sky-600 tabular-nums"></b><b id="stat-speed" class="text-sky-600 tabular-nums">0</b> <span data-i18n="speedUnit">鍵/分</span></span>
       <span><span data-i18n="accuracyLabel">準確率</span> <b id="stat-accuracy" class="text-emerald-600 tabular-nums">100</b>%</span>
       <span><span data-i18n="progressLabel">進度</span> <b id="stat-drill" class="text-amber-600 tabular-nums">1 / 5</b></span>
       <span id="hud-gamify-pill" class="hidden items-center gap-1.5 pl-2 border-l border-slate-400/30 font-bold text-amber-600">
@@ -1307,6 +1334,12 @@ body.fx-screen-shake {
     </div>
   </div>
 
+  <!-- 📱 手機直拿友善提示（僅窄螢幕直向顯示，可一鍵關閉） -->
+  <div id="mobile-portrait-hint" class="hidden fixed bottom-2 left-2 right-2 z-50 rounded-xl px-3.5 py-2.5 shadow-xl border border-sky-500/40 flex items-center justify-between gap-2 text-xs font-bold" style="background:var(--bg-surface); color:var(--text-main);">
+    <span data-i18n="mobilePortraitTip">📱 建議將手機轉橫向觸控練習，或在電腦開啟體驗完整十指盲打！</span>
+    <button id="btn-dismiss-portrait-hint" type="button" class="px-2 py-0.5 rounded-lg bg-slate-400/20 hover:bg-slate-400/35 shrink-0 cursor-pointer">✕</button>
+  </div>
+
   <!-- 過關彩帶 Canvas (pointer-events-none，絕不影響打字) -->
   <canvas id="confetti-canvas" class="hidden fixed inset-0 z-50 pointer-events-none w-full h-full"></canvas>
 
@@ -1331,6 +1364,10 @@ body.fx-screen-shake {
         <div id="hud-hw-pill" class="hidden absolute top-2 left-3.5 z-20 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/35 text-[11px] font-bold">
           <span id="hud-hw-title">📝 作業模式</span>
           <button id="btn-exit-hw" type="button" data-i18n="hwExitBtn" class="ml-1 px-1.5 py-0 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-600 dark:text-rose-300 text-[10px] font-bold transition">退出</button>
+        </div>
+        <div id="hud-timed-pill" class="hidden absolute top-2 left-3.5 z-20 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/40 text-xs font-black tabular-nums">
+          <span id="hud-timed-clock">⏱️ 1:00</span>
+          <button id="btn-timed-reset" type="button" title="Reset Timer" class="ml-0.5 px-1.5 py-0 rounded bg-sky-500/20 hover:bg-sky-500/35 text-[10px] font-bold transition cursor-pointer">↻</button>
         </div>
         <div class="absolute top-2 right-3.5 z-20 flex items-center gap-1.5 pointer-events-none">
           <div id="rolling-10s-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/35 tabular-nums">
@@ -1516,6 +1553,36 @@ body.fx-screen-shake {
 
         <div id="heatmap-key-detail" data-i18n="repHeatHint" class="text-xs font-medium opacity-75 text-center min-h-[1.25rem]">
           滑鼠移到或點擊上方任一按鍵，即可查看該鍵的正確／錯誤次數。
+        </div>
+      </div>
+
+      <!-- 🔥 今日目標進度 ＋ 📖 錯字單字本特訓 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
+        <div id="daily-goal-card" class="surface-card rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 data-i18n="dailyGoalTitle" class="text-sm sm:text-base font-bold">🔥 今日練習目標</h2>
+              <p id="daily-goal-sub" class="text-xs opacity-70 tabular-nums">0 / 300</p>
+            </div>
+            <span id="daily-goal-badge" class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 tabular-nums">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-400/20 overflow-hidden">
+            <div id="daily-goal-bar" class="h-full rounded-full transition-all" style="width:0%; background:linear-gradient(90deg,#f59e0b,#10b981);"></div>
+          </div>
+        </div>
+
+        <div id="mistake-words-card" class="surface-card rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 data-i18n="mistakeBookTitle" class="text-sm sm:text-base font-bold">📖 錯字單字本</h2>
+              <p id="mistake-book-desc" data-i18n="mistakeBookEmpty" class="text-xs opacity-70">目前沒有錯字紀錄，繼續保持！</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btn-clear-mistakes" type="button" data-i18n="mistakeClearBtn" class="hidden px-2.5 py-1.5 rounded-xl border border-slate-400/30 hover:border-rose-500 text-xs font-bold transition cursor-pointer">清除</button>
+              <button id="btn-practice-mistakes" type="button" data-i18n="mistakePracticeBtn" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer" disabled>📖 錯字特訓</button>
+            </div>
+          </div>
+          <div id="mistake-words-pills" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
 
@@ -1738,9 +1805,17 @@ body.fx-screen-shake {
               <div data-i18n="optFingerTitle" class="font-bold">個人慣用指法設定</div>
               <div data-i18n="optFingerDesc" class="text-xs opacity-65">先以標準教科書為基準，再依個人習慣逐鍵微調；鍵盤分色與浮動手形連線會同步更新。</div>
             </div>
-            <button id="btn-preset-standard" data-i18n="optFingerResetAll" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0">
-              ↺ 一鍵恢復標準教科書指法
-            </button>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button id="btn-preset-left-only" type="button" data-i18n="optFingerLeftOnly" class="px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition cursor-pointer">
+                🤚 純左手單手
+              </button>
+              <button id="btn-preset-right-only" type="button" data-i18n="optFingerRightOnly" class="px-2.5 py-1.5 rounded-lg border border-violet-500/40 bg-violet-500/10 hover:bg-violet-500/20 text-violet-700 dark:text-violet-300 text-xs font-bold transition cursor-pointer">
+                ✋ 純右手單手
+              </button>
+              <button id="btn-preset-standard" data-i18n="optFingerResetAll" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0 cursor-pointer">
+                ↺ 一鍵恢復標準教科書指法
+              </button>
+            </div>
           </div>
 
           <div class="flex flex-col gap-2">
@@ -2826,6 +2901,20 @@ const I18N = {
     enDeck_tw_adv: '🏆 進階 6000 單字 (108課綱 Lv.5-6 / 中高級)',
     enDeck_exam_global: '💼 國際檢定高頻 (多益 / 托福 / 雅思核心)',
     enDeck_daily_3000: '🗣️ 日常口語高頻 3,000 詞 (真實語料詞頻)',
+    enDeck_code_symbols: '💻 數字、標點與程式符號 (Code & Symbols)',
+    timedOff: '∞ 自由練習',
+    timed30: '⏱️ 30 秒測驗',
+    timed60: '⏱️ 1 分鐘測驗',
+    timed180: '⏱️ 3 分鐘測驗',
+    optFingerLeftOnly: '🤚 純左手單手',
+    optFingerRightOnly: '✋ 純右手單手',
+    dailyGoalTitle: '🔥 今日練習目標',
+    mistakeBookTitle: '📖 錯字單字本',
+    mistakeBookEmpty: '目前沒有錯字紀錄，繼續保持！',
+    mistakeBookCount: '已自動收錄 {n} 個易錯單字，可一鍵特訓複習',
+    mistakePracticeBtn: '📖 錯字特訓',
+    mistakeClearBtn: '清除',
+    mobilePortraitTip: '📱 建議將手機轉橫向觸控練習，或在電腦開啟體驗完整十指盲打！',
     jaDeck_ja_kana_basic: '🇯🇵 五十音・基礎單字 (國小入門)',
     jaDeck_ja_daily_core: '🗾 日常・學校高頻核心語彙',
     koDeck_ko_basic: '🇰🇷 基礎韓文單字 (國小入門)',
@@ -3352,6 +3441,20 @@ const I18N = {
     enDeck_tw_adv: '🏆 Advanced 6,000 (TW 108 Lv.5-6)',
     enDeck_exam_global: '💼 Global Exams (TOEIC / TOEFL / IELTS)',
     enDeck_daily_3000: '🗣️ Daily Spoken 3,000 (Real Corpus Freq)',
+    enDeck_code_symbols: '💻 Numbers, Punctuation & Code Symbols',
+    timedOff: '∞ Free Practice',
+    timed30: '⏱️ 30s Test',
+    timed60: '⏱️ 60s Test',
+    timed180: '⏱️ 3m Test',
+    optFingerLeftOnly: '🤚 Left-Hand Only',
+    optFingerRightOnly: '✋ Right-Hand Only',
+    dailyGoalTitle: '🔥 Daily Practice Goal',
+    mistakeBookTitle: '📖 Mistake Notebook',
+    mistakeBookEmpty: 'No missed words yet — keep it up!',
+    mistakeBookCount: '{n} missed words saved for targeted review',
+    mistakePracticeBtn: '📖 Review Mistakes',
+    mistakeClearBtn: 'Clear',
+    mobilePortraitTip: '📱 Rotate to landscape for touch typing, or open on a computer for full 10-finger practice!',
     jaDeck_ja_kana_basic: '🇯🇵 Basic Kana & Beginner Words',
     jaDeck_ja_daily_core: '🗾 Daily & School Core Japanese',
     koDeck_ko_basic: '🇰🇷 Basic Hangul Words (Beginner)',
@@ -5096,18 +5199,93 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   return isLatinLayout(layoutId) || layoutId === 'ko_2set' ? k.en : k.zh;
 }
 
+const EN_SHIFT_CODE_MAP = {
+  Digit1: '!', Digit2: '@', Digit3: '#', Digit4: '
+</body>
+</html>
+, Digit5: '%',
+  Digit6: '^', Digit7: '&', Digit8: '*', Digit9: '(', Digit0: ')',
+  Minus: '_', Equal: '+', BracketLeft: '{', BracketRight: '}',
+  Semicolon: ':', Quote: '"', Comma: '<', Period: '>', Slash: '?'
+};
+
+const EN_CHAR_TO_KEYSPEC = {};
+KEY_ROWS.flat().forEach(k => {
+  if (k.code === 'Space') {
+    EN_CHAR_TO_KEYSPEC[' '] = { code: 'Space', shift: false };
+    return;
+  }
+  const ch = k.en || '';
+  if (/^[A-Z]$/.test(ch)) {
+    EN_CHAR_TO_KEYSPEC[ch.toLowerCase()] = { code: k.code, shift: false };
+    EN_CHAR_TO_KEYSPEC[ch] = { code: k.code, shift: true };
+  } else if (ch) {
+    EN_CHAR_TO_KEYSPEC[ch] = { code: k.code, shift: false };
+  }
+  if (EN_SHIFT_CODE_MAP[k.code]) {
+    EN_CHAR_TO_KEYSPEC[EN_SHIFT_CODE_MAP[k.code]] = { code: k.code, shift: true };
+  }
+});
+
+function getEnCharKeySpec(ch) {
+  return EN_CHAR_TO_KEYSPEC[ch] || null;
+}
+
+function isEnCodeMode(layoutId = 'zhuyin') {
+  return layoutId === 'en_qwerty' && typeof activeEnDeckId !== 'undefined' && activeEnDeckId === 'code_symbols';
+}
+
 function getKeyboardBuildSignature(layoutId = 'zhuyin') {
   const v = (typeof getActiveKbVariant === 'function') ? getActiveKbVariant(layoutId) : '';
-  return v ? `${layoutId}:${v}` : layoutId;
+  const codeTag = isEnCodeMode(layoutId) ? ':code' : '';
+  return (v ? `${layoutId}:${v}` : layoutId) + codeTag;
 }
 
 function isShiftEnabledLayout(layoutId = 'zhuyin') {
   if (layoutId === 'ko_2set') return true;
+  if (isEnCodeMode(layoutId)) return true;
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
   return !!(pack && pack.shiftKeyOverrides && Object.keys(pack.shiftKeyOverrides).length > 0);
 }
 
+function buildOneHandOverrides(side) {
+  const ov = {};
+  const isLeft = side === 'left';
+  // 依物理欄位左→右均分給單手 4 指（小指 / 無名指 / 中指 / 食指），空白鍵給對應拇指
+  const cols = isLeft
+    ? [
+        ['Digit1','KeyQ','KeyA','KeyZ','ShiftLeft'],
+        ['Digit2','Digit3','KeyW','KeyE','KeyS','KeyD','KeyX','KeyC'],
+        ['Digit4','Digit5','Digit6','KeyR','KeyT','KeyY','KeyF','KeyG','KeyH','KeyV','KeyB','KeyN'],
+        ['Digit7','Digit8','Digit9','Digit0','Minus','Equal','KeyU','KeyI','KeyO','KeyP','BracketLeft','BracketRight','KeyJ','KeyK','KeyL','Semicolon','Quote','KeyM','Comma','Period','Slash','ShiftRight','Backspace','Enter']
+      ]
+    : [
+        ['Digit1','Digit2','Digit3','Digit4','Digit5','KeyQ','KeyW','KeyE','KeyR','KeyT','KeyA','KeyS','KeyD','KeyF','KeyG','KeyZ','KeyX','KeyC','KeyV','KeyB','ShiftLeft'],
+        ['Digit6','Digit7','KeyY','KeyU','KeyH','KeyJ','KeyN','KeyM'],
+        ['Digit8','Digit9','KeyI','KeyO','KeyK','KeyL','Comma','Period'],
+        ['Digit0','Minus','Equal','KeyP','BracketLeft','BracketRight','Semicolon','Quote','Slash','ShiftRight','Backspace','Enter']
+      ];
+  const zones = isLeft ? ['lp', 'lr', 'lm', 'li'] : ['ri', 'rm', 'rr', 'rp'];
+  cols.forEach((codes, idx) => {
+    codes.forEach(c => { ov[c] = zones[idx]; });
+  });
+  ov.Space = isLeft ? 'lthumb' : 'rthumb';
+  return ov;
+}
+
+function getOneHandMode(fingerOverrides) {
+  if (!fingerOverrides) return 'both';
+  const rSample = ['KeyJ', 'KeyK', 'KeyL'].map(c => fingerOverrides[c] || '');
+  if (rSample.every(z => z === 'lp' || z === 'lr' || z === 'lm' || z === 'li')) return 'left';
+  const lSample = ['KeyA', 'KeyS', 'KeyD'].map(c => fingerOverrides[c] || '');
+  if (lSample.every(z => z === 'rp' || z === 'rr' || z === 'rm' || z === 'ri')) return 'right';
+  return 'both';
+}
+
 function getRecommendedShiftCode(targetCode, fingerOverrides) {
+  const mode = getOneHandMode(fingerOverrides);
+  if (mode === 'left') return 'ShiftLeft';
+  if (mode === 'right') return 'ShiftRight';
   const info = getEffectiveKeyInfo(targetCode, fingerOverrides);
   const z = info ? info.zone : 'li';
   // 左手鍵位 → 按右手小指 Right Shift；右手鍵位 → 按左手小指 Left Shift
@@ -5117,6 +5295,7 @@ function getRecommendedShiftCode(targetCode, fingerOverrides) {
 
 function isKeyActiveInLayout(k, layoutId) {
   if (!k || !k.optional) return true;
+  if (isEnCodeMode(layoutId)) return true;
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
   if (!pack) return false;
   const ov = (typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(pack) : pack.keyOverrides;
@@ -5211,7 +5390,9 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
           : (labelChar.toLowerCase() !== k.en.toLowerCase()
             ? `<span class="key-en text-[10px] sm:text-xs font-mono opacity-55 mt-0.5 leading-none">${k.en}</span>`
             : '');
+        const shiftSub = isEnCodeMode(layoutId) ? EN_SHIFT_CODE_MAP[k.code] : '';
         keyEl.innerHTML = `
+          ${shiftSub ? `<span class="key-shift-sub absolute top-0.5 right-1 text-[10px] sm:text-xs font-mono font-bold opacity-70 leading-none">${shiftSub}</span>` : ''}
           <span class="key-zh text-lg sm:text-2xl font-mono font-bold leading-none">${labelChar}</span>${subHint}
         `;
       } else {
@@ -5405,7 +5586,7 @@ function buildFloatingHandsSVG() {
                  `Q ${(kK.x - 10).toFixed(1)} ${(palmBotY + 12).toFixed(1)} ${(kL.x - 10).toFixed(1)} ${(palmBotY + 10).toFixed(1)} ` +
                  `Q ${(kSemi.x + 5).toFixed(1)} ${(palmBotY - 2).toFixed(1)} ${(kSemi.x - 2).toFixed(1)} ${(knuckleY + 6).toFixed(1)} Z`;
 
-  const renderHand = (palmD, fingers) => {
+  const renderHand = (palmD, fingers, handSide) => {
     const fHtml = fingers.map(f => {
       const d = makeFingerCapsulePath(f.tx, f.ty, f.bx, f.by, f.rT || fingerR, f.rB || baseR);
       return `
@@ -5414,10 +5595,10 @@ function buildFloatingHandsSVG() {
           <circle class="fingertip-dot" data-tip="${f.id}" cx="${f.tx.toFixed(1)}" cy="${f.ty.toFixed(1)}" r="4.2" stroke="#ffffff" stroke-width="1.4" />
         </g>`;
     }).join('');
-    return `<g opacity="0.92"><path class="palm-shape" d="${palmD}" stroke-width="1.8" stroke-linejoin="round" />${fHtml}</g>`;
+    return `<g data-hand="${handSide}" opacity="0.92"><path class="palm-shape" d="${palmD}" stroke-width="1.8" stroke-linejoin="round" />${fHtml}</g>`;
   };
 
-  svg.innerHTML = renderHand(lPalmD, leftFingers) + renderHand(rPalmD, rightFingers);
+  svg.innerHTML = renderHand(lPalmD, leftFingers, 'left') + renderHand(rPalmD, rightFingers, 'right');
 }
 
 function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShift = false) {
@@ -5441,6 +5622,12 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
   if (!handsSvg.querySelector('g[data-finger]')) {
     buildFloatingHandsSVG();
   }
+
+  const oneHand = getOneHandMode(fingerOverrides);
+  const leftHandG = handsSvg.querySelector('g[data-hand="left"]');
+  const rightHandG = handsSvg.querySelector('g[data-hand="right"]');
+  if (leftHandG) leftHandG.style.display = (oneHand === 'right') ? 'none' : '';
+  if (rightHandG) rightHandG.style.display = (oneHand === 'left') ? 'none' : '';
 
   const cs = getComputedStyle(document.documentElement);
   const palmFill = cs.getPropertyValue('--palm-fill').trim();
@@ -13455,11 +13642,12 @@ function sampleWeightedIndex(pool, mode) {
  */
 
 const EN_DECKS_META = [
-  { id: 'tw_junior',   label: '🎒 國中會考必背 (108課綱 Lv.1-2 / GEPT初級)' },
-  { id: 'tw_gsat',     label: '🎓 高中學測核心 (108課綱 Lv.3-4 / GEPT中級)' },
-  { id: 'tw_adv',      label: '🏆 進階 6000 單字 (108課綱 Lv.5-6 / 中高級)' },
-  { id: 'exam_global', label: '💼 國際檢定高頻 (多益 / 托福 / 雅思核心)' },
-  { id: 'daily_3000',  label: '🗣️ 日常口語高頻 3,000 詞 (真實語料詞頻)' }
+  { id: 'tw_junior',    label: '🎒 國中會考必背 (108課綱 Lv.1-2 / GEPT初級)' },
+  { id: 'tw_gsat',      label: '🎓 高中學測核心 (108課綱 Lv.3-4 / GEPT中級)' },
+  { id: 'tw_adv',       label: '🏆 進階 6000 單字 (108課綱 Lv.5-6 / 中高級)' },
+  { id: 'exam_global',  label: '💼 國際檢定高頻 (多益 / 托福 / 雅思核心)' },
+  { id: 'daily_3000',   label: '🗣️ 日常口語高頻 3,000 詞 (真實語料詞頻)' },
+  { id: 'code_symbols', label: '💻 數字、標點與程式符號 (Code & Symbols)' }
 ];
 
 const EN_DECKS_RAW = {
@@ -23857,11 +24045,153 @@ function buildEnWordPoolFromRaw(rawText, isCustom = false) {
   return items;
 }
 
+function buildCodeSymbolsPool(rawText) {
+  const items = [];
+  const lines = String(rawText || '').split(/\r?\n/);
+  let rank = 1;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    const parts = trimmed.split('\t');
+    const word = (parts[0] || '').trim();
+    if (!word) continue;
+    const zh = (parts[1] || '').trim();
+    items.push({ word, rank, explicitFreq: Math.max(10, 500 - rank * 2), zh, isCode: true });
+    rank++;
+  }
+  return items;
+}
+
+EN_DECKS_RAW.code_symbols = `
+const	常數宣告
+return	回傳值
+function()	函式定義
+()=>{}	箭頭函式
+if(ok)	條件判斷
+else{}	否則分支
+for(i=0)	迴圈起始
+while(1)	條件迴圈
+arr[0]	陣列索引
+obj.key	物件屬性
+x+=1	累加指派
+a===b	嚴格相等
+a!==b	嚴格不等
+a>=10	大於等於
+a<=99	小於等於
+a&&b	邏輯且
+!flag	邏輯反相
+key:val	鍵值對
+"Hello!"	雙引號字串
+'UTF-8'	單引號字串
+print()	輸出函式
+def_fn():	Python函式
+import	匯入模組
+export	匯出模組
+async	非同步
+await	等待結果
+try{}	例外捕捉
+catch(e)	錯誤處理
+new_Map()	建立對照表
+Math.PI	圓周率
+JSON.parse	解析JSON
+console.log	主控台輸出
+<div>	區塊標籤
+</div>	結束標籤
+<a_href="">	超連結標籤
+id="app"	元素編號
+class="btn"	樣式類別
+#include	標頭引入
+/*note*/	區塊註解
+//todo	單行註解
+http://	網址協定
+https://	加密協定
+user@mail	電子郵件
+192.168.1.1	IP位址
+localhost:80	本機埠號
+v2.4.1	版本編號
+2026-12-15	日期格式
+08:30:00	時間格式
+100%	百分比
+$49.99	價格金額
+3.14159	圓周率數值
+#2026	主題標籤
+Q&A	問與答
+Hello,	問候逗點
+World!	驚嘆號
+Yes?	疑問句
+don't	縮寫撇號
+it's	它是
+(1+2)*3	四則運算
+x/y=2	除法等式
+2^8=256	次方運算
+n%2==0	取餘數
+a-b+c	加減算式
+[1,2,3]	數字陣列
+{a:1,b:2}	物件字面
+fn(x,y)	雙參數呼叫
+str.trim()	去除空白
+list.map()	陣列映射
+git_push	推送程式碼
+npm_run	執行腳本
+node_app.js	執行Node
+--help	命令參數
+-o_out.txt	輸出旗標
+../src/	上層路徑
+./index.html	目前路徑
+C:/app/	磁碟路徑
+404	找不到頁面
+200_OK	請求成功
+500_ERR	伺服器錯誤
+API_KEY	環境變數
+MAX_LEN=64	最大長度
+is_valid	布林變數
+user_id	使用者編號
+email_ok	驗證通過
+data[i]	索引存取
+matrix[0][1]	二維陣列
+sum+=n	總和累加
+cnt--	計數遞減
+idx++	索引遞增
+a!=0	不等於零
+x>0&&y>0	雙重條件
+(a+b)/2	平均值
+99.5%	高準確率
+1,000	千分位數字
+0xFF	十六進位
+#0EA5E9	色碼
+rgba(0,0,0)	色彩函式
+width:100%	寬度屬性
+margin:0	外距歸零
+z-index:50	圖層順序
+flex:1	彈性排版
+@media	響應式查詢
+SELECT_*	SQL查詢
+WHERE_id=1	SQL條件
+ORDER_BY	SQL排序
+GROUP_BY	SQL分組
+LIMIT_10	限制筆數
+NULL	空值
+TRUE	真值
+FALSE	假值
+NaN	非數值
+Error!	錯誤提示
+Warning:	警告標題
+Info:	資訊標題
+Done.	完成句點
+Step_1:	步驟一
+Step_2:	步驟二
+Note:	備註事項
+[OK]	狀態正常
+[FAIL]	狀態失敗
+`;
+
 function selectEnDeck(deckId) {
   const id = EN_DECKS_RAW[deckId] ? deckId : 'tw_junior';
   activeEnDeckId = id;
   if (!parsedEnDecks[id]) {
-    parsedEnDecks[id] = buildEnWordPoolFromRaw(EN_DECKS_RAW[id]);
+    parsedEnDecks[id] = (id === 'code_symbols')
+      ? buildCodeSymbolsPool(EN_DECKS_RAW[id])
+      : buildEnWordPoolFromRaw(EN_DECKS_RAW[id]);
   }
   defaultEnWordPool = parsedEnDecks[id];
   activeEnWordPool = [...defaultEnWordPool];
@@ -30721,6 +31051,64 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) {
       Object.assign(I18N[lang], obj);
     }
+  }
+})();
+
+
+// === PHASE_1_TIMED_AND_CODE_I18N ===
+(function () {
+  const phase1Patch = {
+    'zh-CN': { enDeck_code_symbols: '💻 数字、标点与代码符号 (Code & Symbols)', timedOff: '∞ 自由练习', timed30: '⏱️ 30 秒测验', timed60: '⏱️ 1 分钟测验', timed180: '⏱️ 3 分钟测验' },
+    'ja':    { enDeck_code_symbols: '💻 数字・記号・プログラミング (Code & Symbols)', timedOff: '∞ フリー練習', timed30: '⏱️ 30秒テスト', timed60: '⏱️ 1分テスト', timed180: '⏱️ 3分テスト' },
+    'ko':    { enDeck_code_symbols: '💻 숫자·기호·코딩 기호 (Code & Symbols)', timedOff: '∞ 자유 연습', timed30: '⏱️ 30초 테스트', timed60: '⏱️ 1분 테스트', timed180: '⏱️ 3분 테스트' },
+    'es':    { enDeck_code_symbols: '💻 Números, Puntuación y Código', timedOff: '∞ Práctica libre', timed30: '⏱️ Test 30s', timed60: '⏱️ Test 60s', timed180: '⏱️ Test 3m' },
+    'pt':    { enDeck_code_symbols: '💻 Números, Pontuação e Código', timedOff: '∞ Prática livre', timed30: '⏱️ Teste 30s', timed60: '⏱️ Teste 60s', timed180: '⏱️ Teste 3m' },
+    'fr':    { enDeck_code_symbols: '💻 Chiffres, Ponctuation & Code', timedOff: '∞ Pratique libre', timed30: '⏱️ Test 30s', timed60: '⏱️ Test 60s', timed180: '⏱️ Test 3m' },
+    'de':    { enDeck_code_symbols: '💻 Zahlen, Satzzeichen & Code', timedOff: '∞ Freies Üben', timed30: '⏱️ 30s-Test', timed60: '⏱️ 60s-Test', timed180: '⏱️ 3m-Test' },
+    'it':    { enDeck_code_symbols: '💻 Numeri, Punteggiatura e Codice', timedOff: '∞ Pratica libera', timed30: '⏱️ Test 30s', timed60: '⏱️ Test 60s', timed180: '⏱️ Test 3m' },
+    'tr':    { enDeck_code_symbols: '💻 Sayılar, Noktalama ve Kod', timedOff: '∞ Serbest Çalışma', timed30: '⏱️ 30sn Test', timed60: '⏱️ 60sn Test', timed180: '⏱️ 3dk Test' },
+    'id':    { enDeck_code_symbols: '💻 Angka, Tanda Baca & Kode', timedOff: '∞ Latihan Bebas', timed30: '⏱️ Tes 30d', timed60: '⏱️ Tes 60d', timed180: '⏱️ Tes 3m' },
+    'vi':    { enDeck_code_symbols: '💻 Số, Dấu câu & Ký hiệu Code', timedOff: '∞ Luyện tự do', timed30: '⏱️ Thi 30s', timed60: '⏱️ Thi 60s', timed180: '⏱️ Thi 3p' },
+    'ru':    { enDeck_code_symbols: '💻 Цифры, знаки и код', timedOff: '∞ Свободный режим', timed30: '⏱️ Тест 30с', timed60: '⏱️ Тест 60с', timed180: '⏱️ Тест 3м' },
+    'ar':    { enDeck_code_symbols: '💻 الأرقام وعلامات الترقيم والبرمجة', timedOff: '∞ تدريب حر', timed30: '⏱️ اختبار 30ث', timed60: '⏱️ اختبار 60ث', timed180: '⏱️ اختبار 3د' },
+    'hi':    { enDeck_code_symbols: '💻 संख्याएँ, विराम चिह्न और कोड', timedOff: '∞ मुक्त अभ्यास', timed30: '⏱️ 30 सेकंड टेस्ट', timed60: '⏱️ 60 सेकंड टेस्ट', timed180: '⏱️ 3 मिनट टेस्ट' },
+    'th':    { enDeck_code_symbols: '💻 ตัวเลข เครื่องหมาย และโค้ด', timedOff: '∞ ฝึกอิสระ', timed30: '⏱️ ทดสอบ 30 วิ', timed60: '⏱️ ทดสอบ 1 นาที', timed180: '⏱️ ทดสอบ 3 นาที' }
+  };
+  for (const [lang, obj] of Object.entries(phase1Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();
+
+
+// === PHASE_2_ACCESSIBILITY_AND_LEARNING_I18N ===
+(function () {
+  const phase2Patch = {
+    'zh-CN': { optFingerLeftOnly: '🤚 纯左手单手', optFingerRightOnly: '✋ 纯右手单手', dailyGoalTitle: '🔥 今日练习目标', mistakeBookTitle: '📖 错字单词本', mistakeBookEmpty: '目前没有错字记录，继续保持！', mistakeBookCount: '已自动收录 {n} 个易错单词，可一键特训复习', mistakePracticeBtn: '📖 错字特训', mistakeClearBtn: '清除', mobilePortraitTip: '📱 建议将手机横屏触控练习，或在电脑打开体验完整十指盲打！' },
+    'ja':    { optFingerLeftOnly: '🤚 左手のみ配列', optFingerRightOnly: '✋ 右手のみ配列', dailyGoalTitle: '🔥 今日の練習目標', mistakeBookTitle: '📖 ミス単語帳', mistakeBookEmpty: 'ミスした単語はまだありません！', mistakeBookCount: '{n} 個の苦手単語を自動記録（クリックで集中復習）', mistakePracticeBtn: '📖 苦手単語を特訓', mistakeClearBtn: 'クリア', mobilePortraitTip: '📱 スマホを横向きにしてタッチ練習するか、PCで10本指練習をお楽しみください！' },
+    'ko':    { optFingerLeftOnly: '🤚 왼손 전용', optFingerRightOnly: '✋ 오른손 전용', dailyGoalTitle: '🔥 오늘의 연습 목표', mistakeBookTitle: '📖 오답 단어장', mistakeBookEmpty: '아직 틀린 단어가 없습니다!', mistakeBookCount: '자주 틀린 단어 {n}개 자동 저장됨', mistakePracticeBtn: '📖 오답 집중 연습', mistakeClearBtn: '지우기', mobilePortraitTip: '📱 가로 모드로 터치 연습하거나 PC에서 10손가락 타자를 연습해 보세요!' },
+    'es':    { optFingerLeftOnly: '🤚 Solo mano izq.', optFingerRightOnly: '✋ Solo mano der.', dailyGoalTitle: '🔥 Meta diaria', mistakeBookTitle: '📖 Cuaderno de errores', mistakeBookEmpty: '¡Sin palabras falladas todavía!', mistakeBookCount: '{n} palabras guardadas para repasar', mistakePracticeBtn: '📖 Repasar errores', mistakeClearBtn: 'Limpiar', mobilePortraitTip: '📱 Gira el móvil a horizontal o ábrelo en PC para mecanografía de 10 dedos.' },
+    'pt':    { optFingerLeftOnly: '🤚 Só mão esq.', optFingerRightOnly: '✋ Só mão dir.', dailyGoalTitle: '🔥 Meta diária', mistakeBookTitle: '📖 Caderno de erros', mistakeBookEmpty: 'Nenhuma palavra errada ainda!', mistakeBookCount: '{n} palavras salvas para revisão', mistakePracticeBtn: '📖 Revisar erros', mistakeClearBtn: 'Limpar', mobilePortraitTip: '📱 Gire o celular na horizontal ou abra no PC para digitar com 10 dedos!' },
+    'fr':    { optFingerLeftOnly: '🤚 Main gauche seule', optFingerRightOnly: '✋ Main droite seule', dailyGoalTitle: '🔥 Objectif du jour', mistakeBookTitle: '📖 Carnet d’erreurs', mistakeBookEmpty: 'Aucun mot raté pour l’instant !', mistakeBookCount: '{n} mots enregistrés pour révision', mistakePracticeBtn: '📖 Réviser erreurs', mistakeClearBtn: 'Effacer', mobilePortraitTip: '📱 Passez en mode paysage ou ouvrez sur PC pour la frappe à 10 doigts !' },
+    'de':    { optFingerLeftOnly: '🤚 Nur linke Hand', optFingerRightOnly: '✋ Nur rechte Hand', dailyGoalTitle: '🔥 Tagesziel', mistakeBookTitle: '📖 Fehler-Wortliste', mistakeBookEmpty: 'Noch keine Fehlerwörter — weiter so!', mistakeBookCount: '{n} Fehlerwörter zum gezielten Üben', mistakePracticeBtn: '📖 Fehler üben', mistakeClearBtn: 'Leeren', mobilePortraitTip: '📱 Querformat für Touch-Tippen nutzen oder am PC mit 10 Fingern üben!' },
+    'it':    { optFingerLeftOnly: '🤚 Solo mano sin.', optFingerRightOnly: '✋ Solo mano des.', dailyGoalTitle: '🔥 Obiettivo giornaliero', mistakeBookTitle: '📖 Quaderno errori', mistakeBookEmpty: 'Nessuna parola sbagliata finora!', mistakeBookCount: '{n} parole salvate per il ripasso', mistakePracticeBtn: '📖 Ripassa errori', mistakeClearBtn: 'Pulisci', mobilePortraitTip: '📱 Ruota in orizzontale o apri su PC per la dattilografia a 10 dita!' },
+    'tr':    { optFingerLeftOnly: '🤚 Sadece Sol El', optFingerRightOnly: '✋ Sadece Sağ El', dailyGoalTitle: '🔥 Günlük Hedef', mistakeBookTitle: '📖 Hata Defteri', mistakeBookEmpty: 'Henüz yanlış kelime yok — harika!', mistakeBookCount: 'Tekrar için {n} kelime kaydedildi', mistakePracticeBtn: '📖 Hataları Çalış', mistakeClearBtn: 'Temizle', mobilePortraitTip: '📱 Yatay moda çevirin veya 10 parmak pratik için bilgisayarda açın!' },
+    'id':    { optFingerLeftOnly: '🤚 Khusus Tangan Kiri', optFingerRightOnly: '✋ Khusus Tangan Kanan', dailyGoalTitle: '🔥 Target Harian', mistakeBookTitle: '📖 Buku Kata Salah', mistakeBookEmpty: 'Belum ada kata yang salah!', mistakeBookCount: '{n} kata tersimpan untuk latihan ulang', mistakePracticeBtn: '📖 Latih Kata Salah', mistakeClearBtn: 'Hapus', mobilePortraitTip: '📱 Putar ponsel ke lanskap atau buka di komputer untuk mengetik 10 jari!' },
+    'vi':    { optFingerLeftOnly: '🤚 Chỉ tay trái', optFingerRightOnly: '✋ Chỉ tay phải', dailyGoalTitle: '🔥 Mục tiêu hôm nay', mistakeBookTitle: '📖 Sổ từ hay gõ sai', mistakeBookEmpty: 'Chưa có từ gõ sai nào — rất tốt!', mistakeBookCount: 'Đã lưu {n} từ hay sai để ôn tập', mistakePracticeBtn: '📖 Ôn từ sai', mistakeClearBtn: 'Xóa', mobilePortraitTip: '📱 Xoay ngang điện thoại hoặc mở trên máy tính để luyện gõ 10 ngón!' },
+    'ru':    { optFingerLeftOnly: '🤚 Только левая рука', optFingerRightOnly: '✋ Только правая рука', dailyGoalTitle: '🔥 Цель на сегодня', mistakeBookTitle: '📖 Словарь ошибок', mistakeBookEmpty: 'Ошибок в словах пока нет!', mistakeBookCount: 'Сохранено слов для повторения: {n}', mistakePracticeBtn: '📖 Повторить ошибки', mistakeClearBtn: 'Очистить', mobilePortraitTip: '📱 Поверните телефон горизонтально или откройте на ПК для 10-пальцевой печати!' },
+    'ar':    { optFingerLeftOnly: '🤚 اليد اليسرى فقط', optFingerRightOnly: '✋ اليد اليمنى فقط', dailyGoalTitle: '🔥 هدف اليوم', mistakeBookTitle: '📖 دفتر الأخطاء', mistakeBookEmpty: 'لا توجد أخطاء بعد — أحسنت!', mistakeBookCount: 'تم حفظ {n} كلمة للمراجعة المركزة', mistakePracticeBtn: '📖 مراجعة الأخطاء', mistakeClearBtn: 'مسح', mobilePortraitTip: '📱 أدر الهاتف أفقياً أو افتح الموقع على الحاسوب للطباعة بـ 10 أصابع!' },
+    'hi':    { optFingerLeftOnly: '🤚 केवल बायाँ हाथ', optFingerRightOnly: '✋ केवल दायाँ हाथ', dailyGoalTitle: '🔥 दैनिक अभ्यास लक्ष्य', mistakeBookTitle: '📖 गलती शब्द पुस्तिका', mistakeBookEmpty: 'अभी तक कोई गलत शब्द नहीं!', mistakeBookCount: 'पुनरावृत्ति के लिए {n} शब्द सहेजे गए', mistakePracticeBtn: '📖 गलतियाँ दोहराएँ', mistakeClearBtn: 'साफ़ करें', mobilePortraitTip: '📱 फ़ोन को लैंडस्केप मोड में घुमाएँ या 10-उंगली अभ्यास के लिए कंप्यूटर पर खोलें!' },
+    'th':    { optFingerLeftOnly: '🤚 มือซ้ายข้างเดียว', optFingerRightOnly: '✋ มือขวาข้างเดียว', dailyGoalTitle: '🔥 เป้าหมายวันนี้', mistakeBookTitle: '📖 สมุดคำที่พิมพ์ผิด', mistakeBookEmpty: 'ยังไม่มีคำที่พิมพ์ผิด เยี่ยมมาก!', mistakeBookCount: 'บันทึกคำที่ผิด {n} คำสำหรับฝึกทบทวน', mistakePracticeBtn: '📖 ฝึกคำที่ผิด', mistakeClearBtn: 'ล้าง', mobilePortraitTip: '📱 แนะนำให้หมุนมือถือเป็นแนวนอน หรือเปิดบนคอมพิวเตอร์เพื่อฝึกพิมพ์สัมผัส 10 นิ้ว!' }
+  };
+  for (const [lang, obj] of Object.entries(phase2Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
 
@@ -46687,6 +47075,12 @@ function getWordBandMeta() {
 
 function getFilteredWordPool() {
   const { sourcePool, totalLen, bandSize, selected } = getWordBandMeta();
+  if (state.mistakeDrillWords && state.mistakeDrillWords.length > 0) {
+    const mSet = new Set(state.mistakeDrillWords);
+    const matched = sourcePool.filter(item => item && mSet.has(item.word));
+    if (matched.length > 0) return matched;
+    state.mistakeDrillWords = null;
+  }
   if (totalLen <= 100 || !selected) return sourcePool;
   const pool = [];
   for (const b of selected) {
@@ -46971,12 +47365,15 @@ function generateWordsDrill() {
     if (state.recentWords.length > 60) state.recentWords = state.recentWords.slice(-60);
 
     const targets = [];
+    const isCodeDeck = !isEs && typeof activeEnDeckId !== 'undefined' && activeEnDeckId === 'code_symbols';
     const wordItems = chosen.map((item, wIdx) => {
       const letters = Array.from(item.word).map((ch, cIdx) => {
-        const code = isEs ? esCharToCode(ch) : EN_CHAR_TO_CODE[ch.toLowerCase()];
+        const spec = (isCodeDeck && typeof getEnCharKeySpec === 'function')
+          ? getEnCharKeySpec(ch)
+          : { code: isEs ? esCharToCode(ch) : EN_CHAR_TO_CODE[ch.toLowerCase()], shift: false };
         const targetIndex = targets.length;
-        if (code) {
-          targets.push({ code, displayZh: ch, wordIdx: wIdx, charIdx: cIdx, isEnWord: true });
+        if (spec && spec.code) {
+          targets.push({ code: spec.code, displayZh: ch, wordIdx: wIdx, charIdx: cIdx, isEnWord: true, shift: !!spec.shift });
         }
         return { ch, targetIndex };
       });
@@ -47553,13 +47950,32 @@ function updateUI() {
   const lessonsList = getLessonsForLayout(layout);
 
   let kpm = 0;
-  if (state.startTime && state.typedCount > 0) {
-    const mins = Math.max((Date.now() - state.startTime) / 60000, 0.01);
-    kpm = Math.round(state.typedCount / mins);
+  let acc = 100;
+  if (typeof timedTest !== 'undefined' && timedTest.durationSec > 0 && timedTest.startedAt) {
+    const mins = Math.max((Date.now() - timedTest.startedAt) / 60000, 0.01);
+    kpm = Math.round(timedTest.totalTyped / mins);
+    const totT = timedTest.totalTyped + timedTest.totalErrors;
+    acc = totT > 0 ? Math.round((timedTest.totalTyped / totT) * 100) : 100;
+  } else {
+    if (state.startTime && state.typedCount > 0) {
+      const mins = Math.max((Date.now() - state.startTime) / 60000, 0.01);
+      kpm = Math.round(state.typedCount / mins);
+    }
+    const totalAttempts = state.typedCount + state.errorCount;
+    acc = totalAttempts > 0 ? Math.round((state.typedCount / totalAttempts) * 100) : 100;
   }
-  const totalAttempts = state.typedCount + state.errorCount;
-  const acc = totalAttempts > 0 ? Math.round((state.typedCount / totalAttempts) * 100) : 100;
 
+  const wpmEl = document.getElementById('stat-speed-wpm');
+  if (wpmEl) {
+    if (layout !== 'zhuyin') {
+      const wpm = Math.round(kpm / 5);
+      wpmEl.textContent = `${wpm} WPM · `;
+      wpmEl.classList.remove('hidden');
+    } else {
+      wpmEl.textContent = '';
+      wpmEl.classList.add('hidden');
+    }
+  }
   document.getElementById('stat-speed').textContent = kpm;
   document.getElementById('stat-accuracy').textContent = acc;
 
@@ -48164,6 +48580,7 @@ function renderReports() {
   document.getElementById('rep-total-keys').textContent = (kbStats.totalKeystrokes || 0).toLocaleString();
   renderMasteryHeatmap();
   renderLocalLeaderboard(activeKbLayout);
+  if (typeof renderDailyGoalAndMistakeBook === 'function') renderDailyGoalAndMistakeBook(activeKbLayout);
 
   // 遊戲化等級與徽章卡片（僅在開啟遊戲化激勵時顯示）
   const gCard = document.getElementById('reports-gamification-card');
@@ -48735,8 +49152,13 @@ function handleKeyDown(e) {
       }
     }
     playTone(true, false, e.code, completedWord);
+    if (typeof startTimedTestIfArmed === 'function') startTimedTestIfArmed();
+    if (typeof timedTest !== 'undefined' && timedTest.running) timedTest.totalTyped++;
     state.typedCount++;
     saved.totalKeystrokes++;
+    const todayKey = new Date().toISOString().slice(0, 10);
+    if (!saved.dailyKeys || typeof saved.dailyKeys !== 'object') saved.dailyKeys = {};
+    saved.dailyKeys[todayKey] = (saved.dailyKeys[todayKey] || 0) + 1;
     const kbStHit = getLayoutStats();
     kbStHit.totalKeystrokes++;
     if (!kbStHit.keyStats[target.code]) kbStHit.keyStats[target.code] = { hits: 0, errs: 0 };
@@ -48784,6 +49206,8 @@ function handleKeyDown(e) {
     }
   } else {
     playTone(false);
+    if (typeof startTimedTestIfArmed === 'function') startTimedTestIfArmed();
+    if (typeof timedTest !== 'undefined' && timedTest.running) timedTest.totalErrors++;
     state.errorCount++;
     const prevCombo = state.combo;
     state.combo = 0;
@@ -48795,6 +49219,18 @@ function handleKeyDown(e) {
     }
     const kbStErr = getLayoutStats();
     kbStErr.weakKeys[target.code] = (kbStErr.weakKeys[target.code] || 0) + 1;
+    if (state.tab === 'words' && target.wordIdx !== undefined) {
+      const mWord = state.wordItems[target.wordIdx]?.word;
+      if (mWord) {
+        if (!kbStErr.mistakeWords || typeof kbStErr.mistakeWords !== 'object') kbStErr.mistakeWords = {};
+        kbStErr.mistakeWords[mWord] = (kbStErr.mistakeWords[mWord] || 0) + 1;
+        const mKeys = Object.keys(kbStErr.mistakeWords);
+        if (mKeys.length > 40) {
+          mKeys.sort((a, b) => (kbStErr.mistakeWords[a] || 0) - (kbStErr.mistakeWords[b] || 0));
+          delete kbStErr.mistakeWords[mKeys[0]];
+        }
+      }
+    }
     if (!kbStErr.keyStats[target.code]) kbStErr.keyStats[target.code] = { hits: 0, errs: 0 };
     kbStErr.keyStats[target.code].errs += 1;
 
@@ -52667,7 +53103,259 @@ function initTeacherAndShareStudio() {
   } catch (_) {}
 }
 
-window.addEventListener('DOMContentLoaded', init);
+// =============================================================================
+// ⏱️ 限時測驗引擎 (30s / 60s / 3m Timed Typing Test)
+// =============================================================================
+const timedTest = {
+  durationSec: 0,
+  running: false,
+  startedAt: 0,
+  endAt: 0,
+  timerId: null,
+  totalTyped: 0,
+  totalErrors: 0
+};
+
+function formatTimedClock(secFloat) {
+  const s = Math.max(0, Math.ceil(secFloat));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, '0')}`;
+}
+
+function updateTimedPillUI() {
+  const pill = document.getElementById('hud-timed-pill');
+  const clock = document.getElementById('hud-timed-clock');
+  if (!pill || !clock) return;
+  const active = timedTest.durationSec > 0 && !state.activeHomework && (state.tab === 'lessons' || state.tab === 'words');
+  pill.classList.toggle('hidden', !active);
+  if (!active) return;
+
+  const remSec = timedTest.running
+    ? Math.max(0, (timedTest.endAt - Date.now()) / 1000)
+    : timedTest.durationSec;
+  clock.textContent = `⏱️ ${formatTimedClock(remSec)}`;
+  const urgent = timedTest.running && remSec <= 5;
+  pill.classList.toggle('text-rose-600', urgent);
+  pill.classList.toggle('border-rose-500/60', urgent);
+  pill.classList.toggle('bg-rose-500/15', urgent);
+}
+
+function stopTimedTimer() {
+  if (timedTest.timerId) {
+    clearInterval(timedTest.timerId);
+    timedTest.timerId = null;
+  }
+  timedTest.running = false;
+}
+
+function resetTimedTestRun() {
+  stopTimedTimer();
+  timedTest.startedAt = 0;
+  timedTest.endAt = 0;
+  timedTest.totalTyped = 0;
+  timedTest.totalErrors = 0;
+  updateTimedPillUI();
+}
+
+function setTimedTestMode(sec) {
+  timedTest.durationSec = Math.max(0, Number(sec) || 0);
+  resetTimedTestRun();
+  const sel = document.getElementById('timed-mode-select');
+  if (sel) sel.value = String(timedTest.durationSec);
+  if (state.tab === 'words') generateWordsDrill();
+  else if (state.tab === 'lessons') generateLessonDrill();
+  updateTimedPillUI();
+}
+
+function startTimedTestIfArmed() {
+  if (timedTest.durationSec <= 0 || timedTest.running || state.activeHomework) return;
+  if (typeof MpState !== 'undefined' && MpState.status === 'racing') return;
+  timedTest.running = true;
+  timedTest.startedAt = Date.now();
+  timedTest.endAt = timedTest.startedAt + timedTest.durationSec * 1000;
+  timedTest.totalTyped = 0;
+  timedTest.totalErrors = 0;
+  updateTimedPillUI();
+  timedTest.timerId = setInterval(() => {
+    const rem = timedTest.endAt - Date.now();
+    updateTimedPillUI();
+    if (rem <= 0) {
+      finishTimedTest();
+    }
+  }, 200);
+}
+
+function finishTimedTest() {
+  if (!timedTest.running) return;
+  const durSec = timedTest.durationSec;
+  const typed = timedTest.totalTyped;
+  const errs = timedTest.totalErrors;
+  stopTimedTimer();
+
+  const mins = Math.max(durSec / 60, 0.01);
+  const kpm = Math.round(typed / mins);
+  const wpm = Math.round(kpm / 5);
+  const total = typed + errs;
+  const acc = total > 0 ? Math.round((typed / total) * 100) : 100;
+  const grade = (acc >= 97 && wpm >= 60) ? 'S+' : (acc >= 95 && wpm >= 40 ? 'S' : (acc >= 90 ? 'A' : 'B'));
+
+  const kb = getActiveLayout();
+  const kbSt = getLayoutStats(kb);
+  const labelDur = durSec >= 60 ? `${Math.round(durSec / 60)}m` : `${durSec}s`;
+  kbSt.history.push({
+    date: new Date().toISOString().slice(0, 16).replace('T', ' '),
+    mode: `⏱️ ${labelDur} Test (${wpm} WPM)`,
+    speed: kpm,
+    accuracy: acc,
+    keys: typed
+  });
+  if (kbSt.history.length > 60) kbSt.history = kbSt.history.slice(-60);
+  persistData();
+
+  if (typeof playVictoryChord === 'function') playVictoryChord();
+  const profile = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
+  const stuName = (profile && profile.name) || 'Player';
+  const speedText = kb !== 'zhuyin' ? `${wpm} WPM · ${kpm}` : `${kpm}`;
+  showBanner(`⏱️ ${labelDur} — ${speedText} (${acc}%)`, true);
+
+  resetTimedTestRun();
+  if (typeof openShareCardStudio === 'function') {
+    openShareCardStudio({
+      preferredStyle: 'holo',
+      studentName: stuName,
+      hwTitle: `⏱️ ${labelDur} Timed Test (${wpm} WPM)`,
+      kb,
+      acc,
+      speed: kpm,
+      timeSec: durSec,
+      totalKeys: typed,
+      grade,
+      passed: acc >= 90,
+      verifyCode: `TIMED-${labelDur}-${wpm}WPM-${acc}%`
+    });
+  }
+}
+
+function initTimedTestUI() {
+  document.getElementById('timed-mode-select')?.addEventListener('change', (e) => {
+    setTimedTestMode(Number(e.target.value) || 0);
+    e.target.blur();
+  });
+  document.getElementById('btn-timed-reset')?.addEventListener('click', (e) => {
+    resetTimedTestRun();
+    if (state.tab === 'words') generateWordsDrill();
+    else if (state.tab === 'lessons') generateLessonDrill();
+    e.target.blur();
+  });
+  updateTimedPillUI();
+}
+
+// =============================================================================
+// ✋ 單手盲打範本、Shift 雙層即時高亮、今日目標、錯字單字本與手機直拿提示
+// =============================================================================
+function renderDailyGoalAndMistakeBook(layoutId) {
+  const DAILY_TARGET = 300;
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKeys = (saved.dailyKeys && saved.dailyKeys[todayKey]) || 0;
+  const pct = Math.min(100, Math.round((todayKeys / DAILY_TARGET) * 100));
+  const subEl = document.getElementById('daily-goal-sub');
+  const badgeEl = document.getElementById('daily-goal-badge');
+  const barEl = document.getElementById('daily-goal-bar');
+  if (subEl) subEl.textContent = `${todayKeys} / ${DAILY_TARGET} ${t('repTotalKeys') || 'keys'}`;
+  if (badgeEl) badgeEl.textContent = pct >= 100 ? `✅ ${pct}%` : `${pct}%`;
+  if (barEl) barEl.style.width = `${pct}%`;
+
+  const kbSt = getLayoutStats(layoutId);
+  const mwObj = (kbSt && kbSt.mistakeWords && typeof kbSt.mistakeWords === 'object') ? kbSt.mistakeWords : {};
+  const sorted = Object.entries(mwObj).sort((a, b) => b[1] - a[1]);
+  const descEl = document.getElementById('mistake-book-desc');
+  const pillsEl = document.getElementById('mistake-words-pills');
+  const pracBtn = document.getElementById('btn-practice-mistakes');
+  const clrBtn = document.getElementById('btn-clear-mistakes');
+  if (descEl) {
+    descEl.textContent = sorted.length > 0
+      ? (t('mistakeBookCount') || '{n} words collected for targeted review').replace('{n}', String(sorted.length))
+      : (t('mistakeBookEmpty') || 'No missed words yet — keep it up!');
+  }
+  if (pracBtn) pracBtn.disabled = sorted.length === 0;
+  if (clrBtn) clrBtn.classList.toggle('hidden', sorted.length === 0);
+  if (pillsEl) {
+    pillsEl.innerHTML = sorted.slice(0, 12).map(([w, cnt]) =>
+      `<span class="px-2 py-0.5 rounded-lg text-xs font-bold border border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-300">${escapeHtml(w)} <span class="opacity-65">×${cnt}</span></span>`
+    ).join('');
+  }
+}
+
+function initPhase2AccessibilityAndLearning() {
+  // 1. 純左手 / 純右手單手盲打範本
+  document.getElementById('btn-preset-left-only')?.addEventListener('click', (e) => {
+    if (typeof buildOneHandOverrides === 'function') {
+      state.options.fingerOverrides = buildOneHandOverrides('left');
+      persistData();
+      syncFingerPrefsUI();
+      updateUI();
+      showBanner(t('optFingerLeftOnly') || '🤚 Left-Hand Only Mode', true);
+    }
+    e.target.blur();
+  });
+  document.getElementById('btn-preset-right-only')?.addEventListener('click', (e) => {
+    if (typeof buildOneHandOverrides === 'function') {
+      state.options.fingerOverrides = buildOneHandOverrides('right');
+      persistData();
+      syncFingerPrefsUI();
+      updateUI();
+      showBanner(t('optFingerRightOnly') || '✋ Right-Hand Only Mode', true);
+    }
+    e.target.blur();
+  });
+
+  // 2. Shift 鍵按下時即時高亮鍵帽右上角的 Shift 層字元
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') document.body.classList.add('shift-held');
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') document.body.classList.remove('shift-held');
+  });
+  window.addEventListener('blur', () => document.body.classList.remove('shift-held'));
+
+  // 3. 錯字單字本一鍵特訓 & 清除
+  document.getElementById('btn-practice-mistakes')?.addEventListener('click', (e) => {
+    const kbSt = getLayoutStats(getActiveLayout());
+    const mwObj = (kbSt && kbSt.mistakeWords) || {};
+    const words = Object.entries(mwObj).sort((a, b) => b[1] - a[1]).map(([w]) => w);
+    if (words.length === 0) return;
+    state.mistakeDrillWords = words;
+    switchTab('words');
+    generateWordsDrill();
+    showBanner(`📖 ${t('mistakeBookTitle') || 'Mistake Notebook'} (${words.length})`, true);
+    e.target.blur();
+  });
+  document.getElementById('btn-clear-mistakes')?.addEventListener('click', (e) => {
+    const kbSt = getLayoutStats(getActiveLayout());
+    if (kbSt) kbSt.mistakeWords = {};
+    state.mistakeDrillWords = null;
+    persistData();
+    renderDailyGoalAndMistakeBook(getActiveLayout());
+    e.target.blur();
+  });
+
+  // 切換詞庫時自動結束錯字特訓模式
+  ['zh-deck-select', 'en-deck-select', 'ja-deck-select', 'ko-deck-select', 'es-deck-select', 'global-deck-select'].forEach(id => {
+    document.getElementById(id)?.addEventListener('change', () => { state.mistakeDrillWords = null; });
+  });
+
+  // 4. 手機直拿友善提示關閉鈕
+  document.getElementById('btn-dismiss-portrait-hint')?.addEventListener('click', () => {
+    document.getElementById('mobile-portrait-hint')?.classList.add('dismissed');
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  init();
+  initTimedTestUI();
+  initPhase2AccessibilityAndLearning();
+});
 
 </script>
 </body>

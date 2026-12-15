@@ -4486,3 +4486,61 @@ const GLOBAL_I18N_EXTRA = {
     }
   }
 })();
+
+
+// === PHASE_1_TIMED_AND_CODE_I18N ===
+(function () {
+  const phase1Patch = {
+    'zh-CN': { enDeck_code_symbols: '💻 数字、标点与代码符号 (Code & Symbols)', timedOff: '∞ 自由练习', timed30: '⏱️ 30 秒测验', timed60: '⏱️ 1 分钟测验', timed180: '⏱️ 3 分钟测验' },
+    'ja':    { enDeck_code_symbols: '💻 数字・記号・プログラミング (Code & Symbols)', timedOff: '∞ フリー練習', timed30: '⏱️ 30秒テスト', timed60: '⏱️ 1分テスト', timed180: '⏱️ 3分テスト' },
+    'ko':    { enDeck_code_symbols: '💻 숫자·기호·코딩 기호 (Code & Symbols)', timedOff: '∞ 자유 연습', timed30: '⏱️ 30초 테스트', timed60: '⏱️ 1분 테스트', timed180: '⏱️ 3분 테스트' },
+    'es':    { enDeck_code_symbols: '💻 Números, Puntuación y Código', timedOff: '∞ Práctica libre', timed30: '⏱️ Test 30s', timed60: '⏱️ Test 60s', timed180: '⏱️ Test 3m' },
+    'pt':    { enDeck_code_symbols: '💻 Números, Pontuação e Código', timedOff: '∞ Prática livre', timed30: '⏱️ Teste 30s', timed60: '⏱️ Teste 60s', timed180: '⏱️ Teste 3m' },
+    'fr':    { enDeck_code_symbols: '💻 Chiffres, Ponctuation & Code', timedOff: '∞ Pratique libre', timed30: '⏱️ Test 30s', timed60: '⏱️ Test 60s', timed180: '⏱️ Test 3m' },
+    'de':    { enDeck_code_symbols: '💻 Zahlen, Satzzeichen & Code', timedOff: '∞ Freies Üben', timed30: '⏱️ 30s-Test', timed60: '⏱️ 60s-Test', timed180: '⏱️ 3m-Test' },
+    'it':    { enDeck_code_symbols: '💻 Numeri, Punteggiatura e Codice', timedOff: '∞ Pratica libera', timed30: '⏱️ Test 30s', timed60: '⏱️ Test 60s', timed180: '⏱️ Test 3m' },
+    'tr':    { enDeck_code_symbols: '💻 Sayılar, Noktalama ve Kod', timedOff: '∞ Serbest Çalışma', timed30: '⏱️ 30sn Test', timed60: '⏱️ 60sn Test', timed180: '⏱️ 3dk Test' },
+    'id':    { enDeck_code_symbols: '💻 Angka, Tanda Baca & Kode', timedOff: '∞ Latihan Bebas', timed30: '⏱️ Tes 30d', timed60: '⏱️ Tes 60d', timed180: '⏱️ Tes 3m' },
+    'vi':    { enDeck_code_symbols: '💻 Số, Dấu câu & Ký hiệu Code', timedOff: '∞ Luyện tự do', timed30: '⏱️ Thi 30s', timed60: '⏱️ Thi 60s', timed180: '⏱️ Thi 3p' },
+    'ru':    { enDeck_code_symbols: '💻 Цифры, знаки и код', timedOff: '∞ Свободный режим', timed30: '⏱️ Тест 30с', timed60: '⏱️ Тест 60с', timed180: '⏱️ Тест 3м' },
+    'ar':    { enDeck_code_symbols: '💻 الأرقام وعلامات الترقيم والبرمجة', timedOff: '∞ تدريب حر', timed30: '⏱️ اختبار 30ث', timed60: '⏱️ اختبار 60ث', timed180: '⏱️ اختبار 3د' },
+    'hi':    { enDeck_code_symbols: '💻 संख्याएँ, विराम चिह्न और कोड', timedOff: '∞ मुक्त अभ्यास', timed30: '⏱️ 30 सेकंड टेस्ट', timed60: '⏱️ 60 सेकंड टेस्ट', timed180: '⏱️ 3 मिनट टेस्ट' },
+    'th':    { enDeck_code_symbols: '💻 ตัวเลข เครื่องหมาย และโค้ด', timedOff: '∞ ฝึกอิสระ', timed30: '⏱️ ทดสอบ 30 วิ', timed60: '⏱️ ทดสอบ 1 นาที', timed180: '⏱️ ทดสอบ 3 นาที' }
+  };
+  for (const [lang, obj] of Object.entries(phase1Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();
+
+
+// === PHASE_2_ACCESSIBILITY_AND_LEARNING_I18N ===
+(function () {
+  const phase2Patch = {
+    'zh-CN': { optFingerLeftOnly: '🤚 纯左手单手', optFingerRightOnly: '✋ 纯右手单手', dailyGoalTitle: '🔥 今日练习目标', mistakeBookTitle: '📖 错字单词本', mistakeBookEmpty: '目前没有错字记录，继续保持！', mistakeBookCount: '已自动收录 {n} 个易错单词，可一键特训复习', mistakePracticeBtn: '📖 错字特训', mistakeClearBtn: '清除', mobilePortraitTip: '📱 建议将手机横屏触控练习，或在电脑打开体验完整十指盲打！' },
+    'ja':    { optFingerLeftOnly: '🤚 左手のみ配列', optFingerRightOnly: '✋ 右手のみ配列', dailyGoalTitle: '🔥 今日の練習目標', mistakeBookTitle: '📖 ミス単語帳', mistakeBookEmpty: 'ミスした単語はまだありません！', mistakeBookCount: '{n} 個の苦手単語を自動記録（クリックで集中復習）', mistakePracticeBtn: '📖 苦手単語を特訓', mistakeClearBtn: 'クリア', mobilePortraitTip: '📱 スマホを横向きにしてタッチ練習するか、PCで10本指練習をお楽しみください！' },
+    'ko':    { optFingerLeftOnly: '🤚 왼손 전용', optFingerRightOnly: '✋ 오른손 전용', dailyGoalTitle: '🔥 오늘의 연습 목표', mistakeBookTitle: '📖 오답 단어장', mistakeBookEmpty: '아직 틀린 단어가 없습니다!', mistakeBookCount: '자주 틀린 단어 {n}개 자동 저장됨', mistakePracticeBtn: '📖 오답 집중 연습', mistakeClearBtn: '지우기', mobilePortraitTip: '📱 가로 모드로 터치 연습하거나 PC에서 10손가락 타자를 연습해 보세요!' },
+    'es':    { optFingerLeftOnly: '🤚 Solo mano izq.', optFingerRightOnly: '✋ Solo mano der.', dailyGoalTitle: '🔥 Meta diaria', mistakeBookTitle: '📖 Cuaderno de errores', mistakeBookEmpty: '¡Sin palabras falladas todavía!', mistakeBookCount: '{n} palabras guardadas para repasar', mistakePracticeBtn: '📖 Repasar errores', mistakeClearBtn: 'Limpiar', mobilePortraitTip: '📱 Gira el móvil a horizontal o ábrelo en PC para mecanografía de 10 dedos.' },
+    'pt':    { optFingerLeftOnly: '🤚 Só mão esq.', optFingerRightOnly: '✋ Só mão dir.', dailyGoalTitle: '🔥 Meta diária', mistakeBookTitle: '📖 Caderno de erros', mistakeBookEmpty: 'Nenhuma palavra errada ainda!', mistakeBookCount: '{n} palavras salvas para revisão', mistakePracticeBtn: '📖 Revisar erros', mistakeClearBtn: 'Limpar', mobilePortraitTip: '📱 Gire o celular na horizontal ou abra no PC para digitar com 10 dedos!' },
+    'fr':    { optFingerLeftOnly: '🤚 Main gauche seule', optFingerRightOnly: '✋ Main droite seule', dailyGoalTitle: '🔥 Objectif du jour', mistakeBookTitle: '📖 Carnet d’erreurs', mistakeBookEmpty: 'Aucun mot raté pour l’instant !', mistakeBookCount: '{n} mots enregistrés pour révision', mistakePracticeBtn: '📖 Réviser erreurs', mistakeClearBtn: 'Effacer', mobilePortraitTip: '📱 Passez en mode paysage ou ouvrez sur PC pour la frappe à 10 doigts !' },
+    'de':    { optFingerLeftOnly: '🤚 Nur linke Hand', optFingerRightOnly: '✋ Nur rechte Hand', dailyGoalTitle: '🔥 Tagesziel', mistakeBookTitle: '📖 Fehler-Wortliste', mistakeBookEmpty: 'Noch keine Fehlerwörter — weiter so!', mistakeBookCount: '{n} Fehlerwörter zum gezielten Üben', mistakePracticeBtn: '📖 Fehler üben', mistakeClearBtn: 'Leeren', mobilePortraitTip: '📱 Querformat für Touch-Tippen nutzen oder am PC mit 10 Fingern üben!' },
+    'it':    { optFingerLeftOnly: '🤚 Solo mano sin.', optFingerRightOnly: '✋ Solo mano des.', dailyGoalTitle: '🔥 Obiettivo giornaliero', mistakeBookTitle: '📖 Quaderno errori', mistakeBookEmpty: 'Nessuna parola sbagliata finora!', mistakeBookCount: '{n} parole salvate per il ripasso', mistakePracticeBtn: '📖 Ripassa errori', mistakeClearBtn: 'Pulisci', mobilePortraitTip: '📱 Ruota in orizzontale o apri su PC per la dattilografia a 10 dita!' },
+    'tr':    { optFingerLeftOnly: '🤚 Sadece Sol El', optFingerRightOnly: '✋ Sadece Sağ El', dailyGoalTitle: '🔥 Günlük Hedef', mistakeBookTitle: '📖 Hata Defteri', mistakeBookEmpty: 'Henüz yanlış kelime yok — harika!', mistakeBookCount: 'Tekrar için {n} kelime kaydedildi', mistakePracticeBtn: '📖 Hataları Çalış', mistakeClearBtn: 'Temizle', mobilePortraitTip: '📱 Yatay moda çevirin veya 10 parmak pratik için bilgisayarda açın!' },
+    'id':    { optFingerLeftOnly: '🤚 Khusus Tangan Kiri', optFingerRightOnly: '✋ Khusus Tangan Kanan', dailyGoalTitle: '🔥 Target Harian', mistakeBookTitle: '📖 Buku Kata Salah', mistakeBookEmpty: 'Belum ada kata yang salah!', mistakeBookCount: '{n} kata tersimpan untuk latihan ulang', mistakePracticeBtn: '📖 Latih Kata Salah', mistakeClearBtn: 'Hapus', mobilePortraitTip: '📱 Putar ponsel ke lanskap atau buka di komputer untuk mengetik 10 jari!' },
+    'vi':    { optFingerLeftOnly: '🤚 Chỉ tay trái', optFingerRightOnly: '✋ Chỉ tay phải', dailyGoalTitle: '🔥 Mục tiêu hôm nay', mistakeBookTitle: '📖 Sổ từ hay gõ sai', mistakeBookEmpty: 'Chưa có từ gõ sai nào — rất tốt!', mistakeBookCount: 'Đã lưu {n} từ hay sai để ôn tập', mistakePracticeBtn: '📖 Ôn từ sai', mistakeClearBtn: 'Xóa', mobilePortraitTip: '📱 Xoay ngang điện thoại hoặc mở trên máy tính để luyện gõ 10 ngón!' },
+    'ru':    { optFingerLeftOnly: '🤚 Только левая рука', optFingerRightOnly: '✋ Только правая рука', dailyGoalTitle: '🔥 Цель на сегодня', mistakeBookTitle: '📖 Словарь ошибок', mistakeBookEmpty: 'Ошибок в словах пока нет!', mistakeBookCount: 'Сохранено слов для повторения: {n}', mistakePracticeBtn: '📖 Повторить ошибки', mistakeClearBtn: 'Очистить', mobilePortraitTip: '📱 Поверните телефон горизонтально или откройте на ПК для 10-пальцевой печати!' },
+    'ar':    { optFingerLeftOnly: '🤚 اليد اليسرى فقط', optFingerRightOnly: '✋ اليد اليمنى فقط', dailyGoalTitle: '🔥 هدف اليوم', mistakeBookTitle: '📖 دفتر الأخطاء', mistakeBookEmpty: 'لا توجد أخطاء بعد — أحسنت!', mistakeBookCount: 'تم حفظ {n} كلمة للمراجعة المركزة', mistakePracticeBtn: '📖 مراجعة الأخطاء', mistakeClearBtn: 'مسح', mobilePortraitTip: '📱 أدر الهاتف أفقياً أو افتح الموقع على الحاسوب للطباعة بـ 10 أصابع!' },
+    'hi':    { optFingerLeftOnly: '🤚 केवल बायाँ हाथ', optFingerRightOnly: '✋ केवल दायाँ हाथ', dailyGoalTitle: '🔥 दैनिक अभ्यास लक्ष्य', mistakeBookTitle: '📖 गलती शब्द पुस्तिका', mistakeBookEmpty: 'अभी तक कोई गलत शब्द नहीं!', mistakeBookCount: 'पुनरावृत्ति के लिए {n} शब्द सहेजे गए', mistakePracticeBtn: '📖 गलतियाँ दोहराएँ', mistakeClearBtn: 'साफ़ करें', mobilePortraitTip: '📱 फ़ोन को लैंडस्केप मोड में घुमाएँ या 10-उंगली अभ्यास के लिए कंप्यूटर पर खोलें!' },
+    'th':    { optFingerLeftOnly: '🤚 มือซ้ายข้างเดียว', optFingerRightOnly: '✋ มือขวาข้างเดียว', dailyGoalTitle: '🔥 เป้าหมายวันนี้', mistakeBookTitle: '📖 สมุดคำที่พิมพ์ผิด', mistakeBookEmpty: 'ยังไม่มีคำที่พิมพ์ผิด เยี่ยมมาก!', mistakeBookCount: 'บันทึกคำที่ผิด {n} คำสำหรับฝึกทบทวน', mistakePracticeBtn: '📖 ฝึกคำที่ผิด', mistakeClearBtn: 'ล้าง', mobilePortraitTip: '📱 แนะนำให้หมุนมือถือเป็นแนวนอน หรือเปิดบนคอมพิวเตอร์เพื่อฝึกพิมพ์สัมผัส 10 นิ้ว!' }
+  };
+  for (const [lang, obj] of Object.entries(phase2Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();

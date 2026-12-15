@@ -1152,6 +1152,12 @@ function getWordBandMeta() {
 
 function getFilteredWordPool() {
   const { sourcePool, totalLen, bandSize, selected } = getWordBandMeta();
+  if (state.mistakeDrillWords && state.mistakeDrillWords.length > 0) {
+    const mSet = new Set(state.mistakeDrillWords);
+    const matched = sourcePool.filter(item => item && mSet.has(item.word));
+    if (matched.length > 0) return matched;
+    state.mistakeDrillWords = null;
+  }
   if (totalLen <= 100 || !selected) return sourcePool;
   const pool = [];
   for (const b of selected) {
@@ -1436,12 +1442,15 @@ function generateWordsDrill() {
     if (state.recentWords.length > 60) state.recentWords = state.recentWords.slice(-60);
 
     const targets = [];
+    const isCodeDeck = !isEs && typeof activeEnDeckId !== 'undefined' && activeEnDeckId === 'code_symbols';
     const wordItems = chosen.map((item, wIdx) => {
       const letters = Array.from(item.word).map((ch, cIdx) => {
-        const code = isEs ? esCharToCode(ch) : EN_CHAR_TO_CODE[ch.toLowerCase()];
+        const spec = (isCodeDeck && typeof getEnCharKeySpec === 'function')
+          ? getEnCharKeySpec(ch)
+          : { code: isEs ? esCharToCode(ch) : EN_CHAR_TO_CODE[ch.toLowerCase()], shift: false };
         const targetIndex = targets.length;
-        if (code) {
-          targets.push({ code, displayZh: ch, wordIdx: wIdx, charIdx: cIdx, isEnWord: true });
+        if (spec && spec.code) {
+          targets.push({ code: spec.code, displayZh: ch, wordIdx: wIdx, charIdx: cIdx, isEnWord: true, shift: !!spec.shift });
         }
         return { ch, targetIndex };
       });
@@ -2018,13 +2027,32 @@ function updateUI() {
   const lessonsList = getLessonsForLayout(layout);
 
   let kpm = 0;
-  if (state.startTime && state.typedCount > 0) {
-    const mins = Math.max((Date.now() - state.startTime) / 60000, 0.01);
-    kpm = Math.round(state.typedCount / mins);
+  let acc = 100;
+  if (typeof timedTest !== 'undefined' && timedTest.durationSec > 0 && timedTest.startedAt) {
+    const mins = Math.max((Date.now() - timedTest.startedAt) / 60000, 0.01);
+    kpm = Math.round(timedTest.totalTyped / mins);
+    const totT = timedTest.totalTyped + timedTest.totalErrors;
+    acc = totT > 0 ? Math.round((timedTest.totalTyped / totT) * 100) : 100;
+  } else {
+    if (state.startTime && state.typedCount > 0) {
+      const mins = Math.max((Date.now() - state.startTime) / 60000, 0.01);
+      kpm = Math.round(state.typedCount / mins);
+    }
+    const totalAttempts = state.typedCount + state.errorCount;
+    acc = totalAttempts > 0 ? Math.round((state.typedCount / totalAttempts) * 100) : 100;
   }
-  const totalAttempts = state.typedCount + state.errorCount;
-  const acc = totalAttempts > 0 ? Math.round((state.typedCount / totalAttempts) * 100) : 100;
 
+  const wpmEl = document.getElementById('stat-speed-wpm');
+  if (wpmEl) {
+    if (layout !== 'zhuyin') {
+      const wpm = Math.round(kpm / 5);
+      wpmEl.textContent = `${wpm} WPM · `;
+      wpmEl.classList.remove('hidden');
+    } else {
+      wpmEl.textContent = '';
+      wpmEl.classList.add('hidden');
+    }
+  }
   document.getElementById('stat-speed').textContent = kpm;
   document.getElementById('stat-accuracy').textContent = acc;
 
@@ -2629,6 +2657,7 @@ function renderReports() {
   document.getElementById('rep-total-keys').textContent = (kbStats.totalKeystrokes || 0).toLocaleString();
   renderMasteryHeatmap();
   renderLocalLeaderboard(activeKbLayout);
+  if (typeof renderDailyGoalAndMistakeBook === 'function') renderDailyGoalAndMistakeBook(activeKbLayout);
 
   // 遊戲化等級與徽章卡片（僅在開啟遊戲化激勵時顯示）
   const gCard = document.getElementById('reports-gamification-card');
@@ -3200,8 +3229,13 @@ function handleKeyDown(e) {
       }
     }
     playTone(true, false, e.code, completedWord);
+    if (typeof startTimedTestIfArmed === 'function') startTimedTestIfArmed();
+    if (typeof timedTest !== 'undefined' && timedTest.running) timedTest.totalTyped++;
     state.typedCount++;
     saved.totalKeystrokes++;
+    const todayKey = new Date().toISOString().slice(0, 10);
+    if (!saved.dailyKeys || typeof saved.dailyKeys !== 'object') saved.dailyKeys = {};
+    saved.dailyKeys[todayKey] = (saved.dailyKeys[todayKey] || 0) + 1;
     const kbStHit = getLayoutStats();
     kbStHit.totalKeystrokes++;
     if (!kbStHit.keyStats[target.code]) kbStHit.keyStats[target.code] = { hits: 0, errs: 0 };
@@ -3249,6 +3283,8 @@ function handleKeyDown(e) {
     }
   } else {
     playTone(false);
+    if (typeof startTimedTestIfArmed === 'function') startTimedTestIfArmed();
+    if (typeof timedTest !== 'undefined' && timedTest.running) timedTest.totalErrors++;
     state.errorCount++;
     const prevCombo = state.combo;
     state.combo = 0;
@@ -3260,6 +3296,18 @@ function handleKeyDown(e) {
     }
     const kbStErr = getLayoutStats();
     kbStErr.weakKeys[target.code] = (kbStErr.weakKeys[target.code] || 0) + 1;
+    if (state.tab === 'words' && target.wordIdx !== undefined) {
+      const mWord = state.wordItems[target.wordIdx]?.word;
+      if (mWord) {
+        if (!kbStErr.mistakeWords || typeof kbStErr.mistakeWords !== 'object') kbStErr.mistakeWords = {};
+        kbStErr.mistakeWords[mWord] = (kbStErr.mistakeWords[mWord] || 0) + 1;
+        const mKeys = Object.keys(kbStErr.mistakeWords);
+        if (mKeys.length > 40) {
+          mKeys.sort((a, b) => (kbStErr.mistakeWords[a] || 0) - (kbStErr.mistakeWords[b] || 0));
+          delete kbStErr.mistakeWords[mKeys[0]];
+        }
+      }
+    }
     if (!kbStErr.keyStats[target.code]) kbStErr.keyStats[target.code] = { hits: 0, errs: 0 };
     kbStErr.keyStats[target.code].errs += 1;
 
@@ -7132,4 +7180,256 @@ function initTeacherAndShareStudio() {
   } catch (_) {}
 }
 
-window.addEventListener('DOMContentLoaded', init);
+// =============================================================================
+// ⏱️ 限時測驗引擎 (30s / 60s / 3m Timed Typing Test)
+// =============================================================================
+const timedTest = {
+  durationSec: 0,
+  running: false,
+  startedAt: 0,
+  endAt: 0,
+  timerId: null,
+  totalTyped: 0,
+  totalErrors: 0
+};
+
+function formatTimedClock(secFloat) {
+  const s = Math.max(0, Math.ceil(secFloat));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, '0')}`;
+}
+
+function updateTimedPillUI() {
+  const pill = document.getElementById('hud-timed-pill');
+  const clock = document.getElementById('hud-timed-clock');
+  if (!pill || !clock) return;
+  const active = timedTest.durationSec > 0 && !state.activeHomework && (state.tab === 'lessons' || state.tab === 'words');
+  pill.classList.toggle('hidden', !active);
+  if (!active) return;
+
+  const remSec = timedTest.running
+    ? Math.max(0, (timedTest.endAt - Date.now()) / 1000)
+    : timedTest.durationSec;
+  clock.textContent = `⏱️ ${formatTimedClock(remSec)}`;
+  const urgent = timedTest.running && remSec <= 5;
+  pill.classList.toggle('text-rose-600', urgent);
+  pill.classList.toggle('border-rose-500/60', urgent);
+  pill.classList.toggle('bg-rose-500/15', urgent);
+}
+
+function stopTimedTimer() {
+  if (timedTest.timerId) {
+    clearInterval(timedTest.timerId);
+    timedTest.timerId = null;
+  }
+  timedTest.running = false;
+}
+
+function resetTimedTestRun() {
+  stopTimedTimer();
+  timedTest.startedAt = 0;
+  timedTest.endAt = 0;
+  timedTest.totalTyped = 0;
+  timedTest.totalErrors = 0;
+  updateTimedPillUI();
+}
+
+function setTimedTestMode(sec) {
+  timedTest.durationSec = Math.max(0, Number(sec) || 0);
+  resetTimedTestRun();
+  const sel = document.getElementById('timed-mode-select');
+  if (sel) sel.value = String(timedTest.durationSec);
+  if (state.tab === 'words') generateWordsDrill();
+  else if (state.tab === 'lessons') generateLessonDrill();
+  updateTimedPillUI();
+}
+
+function startTimedTestIfArmed() {
+  if (timedTest.durationSec <= 0 || timedTest.running || state.activeHomework) return;
+  if (typeof MpState !== 'undefined' && MpState.status === 'racing') return;
+  timedTest.running = true;
+  timedTest.startedAt = Date.now();
+  timedTest.endAt = timedTest.startedAt + timedTest.durationSec * 1000;
+  timedTest.totalTyped = 0;
+  timedTest.totalErrors = 0;
+  updateTimedPillUI();
+  timedTest.timerId = setInterval(() => {
+    const rem = timedTest.endAt - Date.now();
+    updateTimedPillUI();
+    if (rem <= 0) {
+      finishTimedTest();
+    }
+  }, 200);
+}
+
+function finishTimedTest() {
+  if (!timedTest.running) return;
+  const durSec = timedTest.durationSec;
+  const typed = timedTest.totalTyped;
+  const errs = timedTest.totalErrors;
+  stopTimedTimer();
+
+  const mins = Math.max(durSec / 60, 0.01);
+  const kpm = Math.round(typed / mins);
+  const wpm = Math.round(kpm / 5);
+  const total = typed + errs;
+  const acc = total > 0 ? Math.round((typed / total) * 100) : 100;
+  const grade = (acc >= 97 && wpm >= 60) ? 'S+' : (acc >= 95 && wpm >= 40 ? 'S' : (acc >= 90 ? 'A' : 'B'));
+
+  const kb = getActiveLayout();
+  const kbSt = getLayoutStats(kb);
+  const labelDur = durSec >= 60 ? `${Math.round(durSec / 60)}m` : `${durSec}s`;
+  kbSt.history.push({
+    date: new Date().toISOString().slice(0, 16).replace('T', ' '),
+    mode: `⏱️ ${labelDur} Test (${wpm} WPM)`,
+    speed: kpm,
+    accuracy: acc,
+    keys: typed
+  });
+  if (kbSt.history.length > 60) kbSt.history = kbSt.history.slice(-60);
+  persistData();
+
+  if (typeof playVictoryChord === 'function') playVictoryChord();
+  const profile = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
+  const stuName = (profile && profile.name) || 'Player';
+  const speedText = kb !== 'zhuyin' ? `${wpm} WPM · ${kpm}` : `${kpm}`;
+  showBanner(`⏱️ ${labelDur} — ${speedText} (${acc}%)`, true);
+
+  resetTimedTestRun();
+  if (typeof openShareCardStudio === 'function') {
+    openShareCardStudio({
+      preferredStyle: 'holo',
+      studentName: stuName,
+      hwTitle: `⏱️ ${labelDur} Timed Test (${wpm} WPM)`,
+      kb,
+      acc,
+      speed: kpm,
+      timeSec: durSec,
+      totalKeys: typed,
+      grade,
+      passed: acc >= 90,
+      verifyCode: `TIMED-${labelDur}-${wpm}WPM-${acc}%`
+    });
+  }
+}
+
+function initTimedTestUI() {
+  document.getElementById('timed-mode-select')?.addEventListener('change', (e) => {
+    setTimedTestMode(Number(e.target.value) || 0);
+    e.target.blur();
+  });
+  document.getElementById('btn-timed-reset')?.addEventListener('click', (e) => {
+    resetTimedTestRun();
+    if (state.tab === 'words') generateWordsDrill();
+    else if (state.tab === 'lessons') generateLessonDrill();
+    e.target.blur();
+  });
+  updateTimedPillUI();
+}
+
+// =============================================================================
+// ✋ 單手盲打範本、Shift 雙層即時高亮、今日目標、錯字單字本與手機直拿提示
+// =============================================================================
+function renderDailyGoalAndMistakeBook(layoutId) {
+  const DAILY_TARGET = 300;
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKeys = (saved.dailyKeys && saved.dailyKeys[todayKey]) || 0;
+  const pct = Math.min(100, Math.round((todayKeys / DAILY_TARGET) * 100));
+  const subEl = document.getElementById('daily-goal-sub');
+  const badgeEl = document.getElementById('daily-goal-badge');
+  const barEl = document.getElementById('daily-goal-bar');
+  if (subEl) subEl.textContent = `${todayKeys} / ${DAILY_TARGET} ${t('repTotalKeys') || 'keys'}`;
+  if (badgeEl) badgeEl.textContent = pct >= 100 ? `✅ ${pct}%` : `${pct}%`;
+  if (barEl) barEl.style.width = `${pct}%`;
+
+  const kbSt = getLayoutStats(layoutId);
+  const mwObj = (kbSt && kbSt.mistakeWords && typeof kbSt.mistakeWords === 'object') ? kbSt.mistakeWords : {};
+  const sorted = Object.entries(mwObj).sort((a, b) => b[1] - a[1]);
+  const descEl = document.getElementById('mistake-book-desc');
+  const pillsEl = document.getElementById('mistake-words-pills');
+  const pracBtn = document.getElementById('btn-practice-mistakes');
+  const clrBtn = document.getElementById('btn-clear-mistakes');
+  if (descEl) {
+    descEl.textContent = sorted.length > 0
+      ? (t('mistakeBookCount') || '{n} words collected for targeted review').replace('{n}', String(sorted.length))
+      : (t('mistakeBookEmpty') || 'No missed words yet — keep it up!');
+  }
+  if (pracBtn) pracBtn.disabled = sorted.length === 0;
+  if (clrBtn) clrBtn.classList.toggle('hidden', sorted.length === 0);
+  if (pillsEl) {
+    pillsEl.innerHTML = sorted.slice(0, 12).map(([w, cnt]) =>
+      `<span class="px-2 py-0.5 rounded-lg text-xs font-bold border border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-300">${escapeHtml(w)} <span class="opacity-65">×${cnt}</span></span>`
+    ).join('');
+  }
+}
+
+function initPhase2AccessibilityAndLearning() {
+  // 1. 純左手 / 純右手單手盲打範本
+  document.getElementById('btn-preset-left-only')?.addEventListener('click', (e) => {
+    if (typeof buildOneHandOverrides === 'function') {
+      state.options.fingerOverrides = buildOneHandOverrides('left');
+      persistData();
+      syncFingerPrefsUI();
+      updateUI();
+      showBanner(t('optFingerLeftOnly') || '🤚 Left-Hand Only Mode', true);
+    }
+    e.target.blur();
+  });
+  document.getElementById('btn-preset-right-only')?.addEventListener('click', (e) => {
+    if (typeof buildOneHandOverrides === 'function') {
+      state.options.fingerOverrides = buildOneHandOverrides('right');
+      persistData();
+      syncFingerPrefsUI();
+      updateUI();
+      showBanner(t('optFingerRightOnly') || '✋ Right-Hand Only Mode', true);
+    }
+    e.target.blur();
+  });
+
+  // 2. Shift 鍵按下時即時高亮鍵帽右上角的 Shift 層字元
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') document.body.classList.add('shift-held');
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') document.body.classList.remove('shift-held');
+  });
+  window.addEventListener('blur', () => document.body.classList.remove('shift-held'));
+
+  // 3. 錯字單字本一鍵特訓 & 清除
+  document.getElementById('btn-practice-mistakes')?.addEventListener('click', (e) => {
+    const kbSt = getLayoutStats(getActiveLayout());
+    const mwObj = (kbSt && kbSt.mistakeWords) || {};
+    const words = Object.entries(mwObj).sort((a, b) => b[1] - a[1]).map(([w]) => w);
+    if (words.length === 0) return;
+    state.mistakeDrillWords = words;
+    switchTab('words');
+    generateWordsDrill();
+    showBanner(`📖 ${t('mistakeBookTitle') || 'Mistake Notebook'} (${words.length})`, true);
+    e.target.blur();
+  });
+  document.getElementById('btn-clear-mistakes')?.addEventListener('click', (e) => {
+    const kbSt = getLayoutStats(getActiveLayout());
+    if (kbSt) kbSt.mistakeWords = {};
+    state.mistakeDrillWords = null;
+    persistData();
+    renderDailyGoalAndMistakeBook(getActiveLayout());
+    e.target.blur();
+  });
+
+  // 切換詞庫時自動結束錯字特訓模式
+  ['zh-deck-select', 'en-deck-select', 'ja-deck-select', 'ko-deck-select', 'es-deck-select', 'global-deck-select'].forEach(id => {
+    document.getElementById(id)?.addEventListener('change', () => { state.mistakeDrillWords = null; });
+  });
+
+  // 4. 手機直拿友善提示關閉鈕
+  document.getElementById('btn-dismiss-portrait-hint')?.addEventListener('click', () => {
+    document.getElementById('mobile-portrait-hint')?.classList.add('dismissed');
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  init();
+  initTimedTestUI();
+  initPhase2AccessibilityAndLearning();
+});

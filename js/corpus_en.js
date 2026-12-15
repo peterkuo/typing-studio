@@ -11,11 +11,12 @@
  */
 
 const EN_DECKS_META = [
-  { id: 'tw_junior',   label: '🎒 國中會考必背 (108課綱 Lv.1-2 / GEPT初級)' },
-  { id: 'tw_gsat',     label: '🎓 高中學測核心 (108課綱 Lv.3-4 / GEPT中級)' },
-  { id: 'tw_adv',      label: '🏆 進階 6000 單字 (108課綱 Lv.5-6 / 中高級)' },
-  { id: 'exam_global', label: '💼 國際檢定高頻 (多益 / 托福 / 雅思核心)' },
-  { id: 'daily_3000',  label: '🗣️ 日常口語高頻 3,000 詞 (真實語料詞頻)' }
+  { id: 'tw_junior',    label: '🎒 國中會考必背 (108課綱 Lv.1-2 / GEPT初級)' },
+  { id: 'tw_gsat',      label: '🎓 高中學測核心 (108課綱 Lv.3-4 / GEPT中級)' },
+  { id: 'tw_adv',       label: '🏆 進階 6000 單字 (108課綱 Lv.5-6 / 中高級)' },
+  { id: 'exam_global',  label: '💼 國際檢定高頻 (多益 / 托福 / 雅思核心)' },
+  { id: 'daily_3000',   label: '🗣️ 日常口語高頻 3,000 詞 (真實語料詞頻)' },
+  { id: 'code_symbols', label: '💻 數字、標點與程式符號 (Code & Symbols)' }
 ];
 
 const EN_DECKS_RAW = {
@@ -10413,11 +10414,153 @@ function buildEnWordPoolFromRaw(rawText, isCustom = false) {
   return items;
 }
 
+function buildCodeSymbolsPool(rawText) {
+  const items = [];
+  const lines = String(rawText || '').split(/\r?\n/);
+  let rank = 1;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    const parts = trimmed.split('\t');
+    const word = (parts[0] || '').trim();
+    if (!word) continue;
+    const zh = (parts[1] || '').trim();
+    items.push({ word, rank, explicitFreq: Math.max(10, 500 - rank * 2), zh, isCode: true });
+    rank++;
+  }
+  return items;
+}
+
+EN_DECKS_RAW.code_symbols = `
+const	常數宣告
+return	回傳值
+function()	函式定義
+()=>{}	箭頭函式
+if(ok)	條件判斷
+else{}	否則分支
+for(i=0)	迴圈起始
+while(1)	條件迴圈
+arr[0]	陣列索引
+obj.key	物件屬性
+x+=1	累加指派
+a===b	嚴格相等
+a!==b	嚴格不等
+a>=10	大於等於
+a<=99	小於等於
+a&&b	邏輯且
+!flag	邏輯反相
+key:val	鍵值對
+"Hello!"	雙引號字串
+'UTF-8'	單引號字串
+print()	輸出函式
+def_fn():	Python函式
+import	匯入模組
+export	匯出模組
+async	非同步
+await	等待結果
+try{}	例外捕捉
+catch(e)	錯誤處理
+new_Map()	建立對照表
+Math.PI	圓周率
+JSON.parse	解析JSON
+console.log	主控台輸出
+<div>	區塊標籤
+</div>	結束標籤
+<a_href="">	超連結標籤
+id="app"	元素編號
+class="btn"	樣式類別
+#include	標頭引入
+/*note*/	區塊註解
+//todo	單行註解
+http://	網址協定
+https://	加密協定
+user@mail	電子郵件
+192.168.1.1	IP位址
+localhost:80	本機埠號
+v2.4.1	版本編號
+2026-12-15	日期格式
+08:30:00	時間格式
+100%	百分比
+$49.99	價格金額
+3.14159	圓周率數值
+#2026	主題標籤
+Q&A	問與答
+Hello,	問候逗點
+World!	驚嘆號
+Yes?	疑問句
+don't	縮寫撇號
+it's	它是
+(1+2)*3	四則運算
+x/y=2	除法等式
+2^8=256	次方運算
+n%2==0	取餘數
+a-b+c	加減算式
+[1,2,3]	數字陣列
+{a:1,b:2}	物件字面
+fn(x,y)	雙參數呼叫
+str.trim()	去除空白
+list.map()	陣列映射
+git_push	推送程式碼
+npm_run	執行腳本
+node_app.js	執行Node
+--help	命令參數
+-o_out.txt	輸出旗標
+../src/	上層路徑
+./index.html	目前路徑
+C:/app/	磁碟路徑
+404	找不到頁面
+200_OK	請求成功
+500_ERR	伺服器錯誤
+API_KEY	環境變數
+MAX_LEN=64	最大長度
+is_valid	布林變數
+user_id	使用者編號
+email_ok	驗證通過
+data[i]	索引存取
+matrix[0][1]	二維陣列
+sum+=n	總和累加
+cnt--	計數遞減
+idx++	索引遞增
+a!=0	不等於零
+x>0&&y>0	雙重條件
+(a+b)/2	平均值
+99.5%	高準確率
+1,000	千分位數字
+0xFF	十六進位
+#0EA5E9	色碼
+rgba(0,0,0)	色彩函式
+width:100%	寬度屬性
+margin:0	外距歸零
+z-index:50	圖層順序
+flex:1	彈性排版
+@media	響應式查詢
+SELECT_*	SQL查詢
+WHERE_id=1	SQL條件
+ORDER_BY	SQL排序
+GROUP_BY	SQL分組
+LIMIT_10	限制筆數
+NULL	空值
+TRUE	真值
+FALSE	假值
+NaN	非數值
+Error!	錯誤提示
+Warning:	警告標題
+Info:	資訊標題
+Done.	完成句點
+Step_1:	步驟一
+Step_2:	步驟二
+Note:	備註事項
+[OK]	狀態正常
+[FAIL]	狀態失敗
+`;
+
 function selectEnDeck(deckId) {
   const id = EN_DECKS_RAW[deckId] ? deckId : 'tw_junior';
   activeEnDeckId = id;
   if (!parsedEnDecks[id]) {
-    parsedEnDecks[id] = buildEnWordPoolFromRaw(EN_DECKS_RAW[id]);
+    parsedEnDecks[id] = (id === 'code_symbols')
+      ? buildCodeSymbolsPool(EN_DECKS_RAW[id])
+      : buildEnWordPoolFromRaw(EN_DECKS_RAW[id]);
   }
   defaultEnWordPool = parsedEnDecks[id];
   activeEnWordPool = [...defaultEnWordPool];

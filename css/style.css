@@ -456,6 +456,27 @@ body.is-fullscreen .key-cap.key-backspace-nav {
   border-color: #0284c7 !important;
   box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.5) !important;
 }
+/* Shift 按下時放大高亮鍵帽右上角的 Shift 層字元（印地語 / 泰文 / 韓文 / 程式符號） */
+body.shift-held .key-shift-sub {
+  opacity: 1 !important;
+  color: #0284c7;
+  transform: scale(1.22);
+  transition: transform 0.08s ease, opacity 0.08s ease;
+}
+html.theme-dark body.shift-held .key-shift-sub,
+html.theme-forest body.shift-held .key-shift-sub,
+html.theme-warmdark body.shift-held .key-shift-sub,
+html.theme-lavender_dark body.shift-held .key-shift-sub,
+html.theme-hc_dark body.shift-held .key-shift-sub,
+html.theme-amber_dark body.shift-held .key-shift-sub {
+  color: #38bdf8;
+}
+/* 手機直拿友善提示條（僅 <640px 直向時自動顯示） */
+@media (max-width: 639px) and (orientation: portrait) {
+  #mobile-portrait-hint:not(.dismissed) {
+    display: flex !important;
+  }
+}
 body.is-fullscreen .key-cap.key-shift-mod {
   width: calc(var(--fs-key-w, 80px) * 1.18);
   height: var(--fs-key-h, 80px);

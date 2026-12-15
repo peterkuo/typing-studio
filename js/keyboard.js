@@ -348,18 +348,90 @@ function getKeyPrimarySymbol(code, layoutId = 'zhuyin') {
   return isLatinLayout(layoutId) || layoutId === 'ko_2set' ? k.en : k.zh;
 }
 
+const EN_SHIFT_CODE_MAP = {
+  Digit1: '!', Digit2: '@', Digit3: '#', Digit4: '$', Digit5: '%',
+  Digit6: '^', Digit7: '&', Digit8: '*', Digit9: '(', Digit0: ')',
+  Minus: '_', Equal: '+', BracketLeft: '{', BracketRight: '}',
+  Semicolon: ':', Quote: '"', Comma: '<', Period: '>', Slash: '?'
+};
+
+const EN_CHAR_TO_KEYSPEC = {};
+KEY_ROWS.flat().forEach(k => {
+  if (k.code === 'Space') {
+    EN_CHAR_TO_KEYSPEC[' '] = { code: 'Space', shift: false };
+    return;
+  }
+  const ch = k.en || '';
+  if (/^[A-Z]$/.test(ch)) {
+    EN_CHAR_TO_KEYSPEC[ch.toLowerCase()] = { code: k.code, shift: false };
+    EN_CHAR_TO_KEYSPEC[ch] = { code: k.code, shift: true };
+  } else if (ch) {
+    EN_CHAR_TO_KEYSPEC[ch] = { code: k.code, shift: false };
+  }
+  if (EN_SHIFT_CODE_MAP[k.code]) {
+    EN_CHAR_TO_KEYSPEC[EN_SHIFT_CODE_MAP[k.code]] = { code: k.code, shift: true };
+  }
+});
+
+function getEnCharKeySpec(ch) {
+  return EN_CHAR_TO_KEYSPEC[ch] || null;
+}
+
+function isEnCodeMode(layoutId = 'zhuyin') {
+  return layoutId === 'en_qwerty' && typeof activeEnDeckId !== 'undefined' && activeEnDeckId === 'code_symbols';
+}
+
 function getKeyboardBuildSignature(layoutId = 'zhuyin') {
   const v = (typeof getActiveKbVariant === 'function') ? getActiveKbVariant(layoutId) : '';
-  return v ? `${layoutId}:${v}` : layoutId;
+  const codeTag = isEnCodeMode(layoutId) ? ':code' : '';
+  return (v ? `${layoutId}:${v}` : layoutId) + codeTag;
 }
 
 function isShiftEnabledLayout(layoutId = 'zhuyin') {
   if (layoutId === 'ko_2set') return true;
+  if (isEnCodeMode(layoutId)) return true;
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
   return !!(pack && pack.shiftKeyOverrides && Object.keys(pack.shiftKeyOverrides).length > 0);
 }
 
+function buildOneHandOverrides(side) {
+  const ov = {};
+  const isLeft = side === 'left';
+  // 依物理欄位左→右均分給單手 4 指（小指 / 無名指 / 中指 / 食指），空白鍵給對應拇指
+  const cols = isLeft
+    ? [
+        ['Digit1','KeyQ','KeyA','KeyZ','ShiftLeft'],
+        ['Digit2','Digit3','KeyW','KeyE','KeyS','KeyD','KeyX','KeyC'],
+        ['Digit4','Digit5','Digit6','KeyR','KeyT','KeyY','KeyF','KeyG','KeyH','KeyV','KeyB','KeyN'],
+        ['Digit7','Digit8','Digit9','Digit0','Minus','Equal','KeyU','KeyI','KeyO','KeyP','BracketLeft','BracketRight','KeyJ','KeyK','KeyL','Semicolon','Quote','KeyM','Comma','Period','Slash','ShiftRight','Backspace','Enter']
+      ]
+    : [
+        ['Digit1','Digit2','Digit3','Digit4','Digit5','KeyQ','KeyW','KeyE','KeyR','KeyT','KeyA','KeyS','KeyD','KeyF','KeyG','KeyZ','KeyX','KeyC','KeyV','KeyB','ShiftLeft'],
+        ['Digit6','Digit7','KeyY','KeyU','KeyH','KeyJ','KeyN','KeyM'],
+        ['Digit8','Digit9','KeyI','KeyO','KeyK','KeyL','Comma','Period'],
+        ['Digit0','Minus','Equal','KeyP','BracketLeft','BracketRight','Semicolon','Quote','Slash','ShiftRight','Backspace','Enter']
+      ];
+  const zones = isLeft ? ['lp', 'lr', 'lm', 'li'] : ['ri', 'rm', 'rr', 'rp'];
+  cols.forEach((codes, idx) => {
+    codes.forEach(c => { ov[c] = zones[idx]; });
+  });
+  ov.Space = isLeft ? 'lthumb' : 'rthumb';
+  return ov;
+}
+
+function getOneHandMode(fingerOverrides) {
+  if (!fingerOverrides) return 'both';
+  const rSample = ['KeyJ', 'KeyK', 'KeyL'].map(c => fingerOverrides[c] || '');
+  if (rSample.every(z => z === 'lp' || z === 'lr' || z === 'lm' || z === 'li')) return 'left';
+  const lSample = ['KeyA', 'KeyS', 'KeyD'].map(c => fingerOverrides[c] || '');
+  if (lSample.every(z => z === 'rp' || z === 'rr' || z === 'rm' || z === 'ri')) return 'right';
+  return 'both';
+}
+
 function getRecommendedShiftCode(targetCode, fingerOverrides) {
+  const mode = getOneHandMode(fingerOverrides);
+  if (mode === 'left') return 'ShiftLeft';
+  if (mode === 'right') return 'ShiftRight';
   const info = getEffectiveKeyInfo(targetCode, fingerOverrides);
   const z = info ? info.zone : 'li';
   // 左手鍵位 → 按右手小指 Right Shift；右手鍵位 → 按左手小指 Left Shift
@@ -369,6 +441,7 @@ function getRecommendedShiftCode(targetCode, fingerOverrides) {
 
 function isKeyActiveInLayout(k, layoutId) {
   if (!k || !k.optional) return true;
+  if (isEnCodeMode(layoutId)) return true;
   const pack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
   if (!pack) return false;
   const ov = (typeof getEffectiveKeyOverrides === 'function') ? getEffectiveKeyOverrides(pack) : pack.keyOverrides;
@@ -463,7 +536,9 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
           : (labelChar.toLowerCase() !== k.en.toLowerCase()
             ? `<span class="key-en text-[10px] sm:text-xs font-mono opacity-55 mt-0.5 leading-none">${k.en}</span>`
             : '');
+        const shiftSub = isEnCodeMode(layoutId) ? EN_SHIFT_CODE_MAP[k.code] : '';
         keyEl.innerHTML = `
+          ${shiftSub ? `<span class="key-shift-sub absolute top-0.5 right-1 text-[10px] sm:text-xs font-mono font-bold opacity-70 leading-none">${shiftSub}</span>` : ''}
           <span class="key-zh text-lg sm:text-2xl font-mono font-bold leading-none">${labelChar}</span>${subHint}
         `;
       } else {
@@ -657,7 +732,7 @@ function buildFloatingHandsSVG() {
                  `Q ${(kK.x - 10).toFixed(1)} ${(palmBotY + 12).toFixed(1)} ${(kL.x - 10).toFixed(1)} ${(palmBotY + 10).toFixed(1)} ` +
                  `Q ${(kSemi.x + 5).toFixed(1)} ${(palmBotY - 2).toFixed(1)} ${(kSemi.x - 2).toFixed(1)} ${(knuckleY + 6).toFixed(1)} Z`;
 
-  const renderHand = (palmD, fingers) => {
+  const renderHand = (palmD, fingers, handSide) => {
     const fHtml = fingers.map(f => {
       const d = makeFingerCapsulePath(f.tx, f.ty, f.bx, f.by, f.rT || fingerR, f.rB || baseR);
       return `
@@ -666,10 +741,10 @@ function buildFloatingHandsSVG() {
           <circle class="fingertip-dot" data-tip="${f.id}" cx="${f.tx.toFixed(1)}" cy="${f.ty.toFixed(1)}" r="4.2" stroke="#ffffff" stroke-width="1.4" />
         </g>`;
     }).join('');
-    return `<g opacity="0.92"><path class="palm-shape" d="${palmD}" stroke-width="1.8" stroke-linejoin="round" />${fHtml}</g>`;
+    return `<g data-hand="${handSide}" opacity="0.92"><path class="palm-shape" d="${palmD}" stroke-width="1.8" stroke-linejoin="round" />${fHtml}</g>`;
   };
 
-  svg.innerHTML = renderHand(lPalmD, leftFingers) + renderHand(rPalmD, rightFingers);
+  svg.innerHTML = renderHand(lPalmD, leftFingers, 'left') + renderHand(rPalmD, rightFingers, 'right');
 }
 
 function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShift = false) {
@@ -693,6 +768,12 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
   if (!handsSvg.querySelector('g[data-finger]')) {
     buildFloatingHandsSVG();
   }
+
+  const oneHand = getOneHandMode(fingerOverrides);
+  const leftHandG = handsSvg.querySelector('g[data-hand="left"]');
+  const rightHandG = handsSvg.querySelector('g[data-hand="right"]');
+  if (leftHandG) leftHandG.style.display = (oneHand === 'right') ? 'none' : '';
+  if (rightHandG) rightHandG.style.display = (oneHand === 'left') ? 'none' : '';
 
   const cs = getComputedStyle(document.documentElement);
   const palmFill = cs.getPropertyValue('--palm-fill').trim();

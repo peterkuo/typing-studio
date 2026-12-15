@@ -11,6 +11,8 @@
 
 **多語盲打入門（Typing Studio）** 專為台灣國中小學生、外語自學者與全球初學者打造，讓學習者從第一天起就「看螢幕、不低頭」建立真正十指肌肉記憶。透過 **17 國練習鍵盤 × 17 國介面語系 × 17 國詞彙釋義** 完全獨立混搭，能同時鍛鍊盲打、母語識字與外語高頻詞彙＋發音。
 
+> 💛 **開發小故事**：這套練習軟體的起點非常單純——某天看到家裡的兒子打字時，竟然只背了**左手**的盲打，**右手**卻還在施展「一指神功」！父愛爆發之下才寫了這個零廣告、護眼又好玩的網頁讓他練習雙手十指盲打。有趣的是，在開發這個網頁的過程中，我用打字跟 AI 溝通了海量細節——幸好我打字真的很快，也剛好親身示範給孩子看：**在這個 AI 時代，為什麼把打字練快依然這麼重要！** 如今把它免費開源分享給全世界的孩子與學習者一起使用。
+
 ### 👉 15 秒直接開始（17 國專屬入口頁）
 - 🌐 **自動偵測語系**：**[https://peterkuo.github.io/typing-studio/](https://peterkuo.github.io/typing-studio/)**
 - 🇹🇼 [繁體中文 (台灣注音)](https://peterkuo.github.io/typing-studio/lang/zh-tw/) · 🇺🇸 [英文 (QWERTY)](https://peterkuo.github.io/typing-studio/lang/en/) · 🇮🇳 [印地語 (InScript)](https://peterkuo.github.io/typing-studio/lang/hi/) · 🇹🇭 [泰文 (Kedmanee)](https://peterkuo.github.io/typing-studio/lang/th/) · 🇨🇳 [簡體拼音](https://peterkuo.github.io/typing-studio/lang/zh-cn/)

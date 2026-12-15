@@ -8,6 +8,8 @@
 **Typing Studio** es una aplicación web de mecanografía al tacto y aprendizaje de vocabulario **gratuita, sin anuncios y 100% utilizable sin conexión**.
 Combina libremente **17 teclados × 17 idiomas de interfaz × matriz de traducciones 17×17** (español, inglés, portugués, francés, alemán, italiano, turco, ruso, árabe, chino Zhuyin/Pinyin, japonés, coreano, vietnamita, indonesio, hindi y tailandés).
 
+> 💛 **Historia de origen**: Este proyecto nació del cariño de un padre: un día vi que mi hijo ya dominaba la mecanografía al tacto con la **mano izquierda**, ¡pero con la **mano derecha** seguía escribiendo con un solo dedo! Así que creé esta web sencilla y sin anuncios para ayudarle a practicar con ambas manos. Durante el desarrollo mantuve muchísimas conversaciones por texto con la IA—por suerte escribo muy rápido, y eso también sirvió como la mejor demostración práctica para mi hijo de **por qué escribir rápido importa más que nunca en la era de la IA**. Ahora lo comparto gratis con estudiantes de todo el mundo.
+
 ---
 
 ## ✨ Características Principales

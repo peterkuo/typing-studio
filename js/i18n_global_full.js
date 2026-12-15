@@ -4985,3 +4985,32 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
+
+
+// === ZEN_MODE_LABEL_I18N ===
+(function () {
+  const zenLabelPatch = {
+    'zh-CN': { fullscreenEnter: '⛶ 全屏沉浸', fullscreenExit: '✕ 退出沉浸' },
+    'ja':    { fullscreenEnter: '⛶ 集中フル画面', fullscreenExit: '✕ 集中終了' },
+    'ko':    { fullscreenEnter: '⛶ 집중 전체화면', fullscreenExit: '✕ 집중 종료' },
+    'es':    { fullscreenEnter: '⛶ Modo Zen', fullscreenExit: '✕ Salir Zen' },
+    'pt':    { fullscreenEnter: '⛶ Modo Zen', fullscreenExit: '✕ Sair do Zen' },
+    'fr':    { fullscreenEnter: '⛶ Mode Zen', fullscreenExit: '✕ Quitter Zen' },
+    'de':    { fullscreenEnter: '⛶ Fokus-Modus', fullscreenExit: '✕ Fokus beenden' },
+    'it':    { fullscreenEnter: '⛶ Modalità Zen', fullscreenExit: '✕ Esci da Zen' },
+    'tr':    { fullscreenEnter: '⛶ Odak Modu', fullscreenExit: '✕ Odaktan Çık' },
+    'id':    { fullscreenEnter: '⛶ Mode Fokus', fullscreenExit: '✕ Keluar Fokus' },
+    'vi':    { fullscreenEnter: '⛶ Chế độ tập trung', fullscreenExit: '✕ Thoát tập trung' },
+    'ru':    { fullscreenEnter: '⛶ Дзен-режим', fullscreenExit: '✕ Выйти из Дзен' },
+    'ar':    { fullscreenEnter: '⛶ وضع التركيز', fullscreenExit: '✕ إنهاء التركيز' },
+    'hi':    { fullscreenEnter: '⛶ फोकस मोड', fullscreenExit: '✕ फोकस बंद करें' },
+    'th':    { fullscreenEnter: '⛶ โหมดโฟกัสเต็มจอ', fullscreenExit: '✕ ออกโหมดโฟกัส' }
+  };
+  for (const [lang, obj] of Object.entries(zenLabelPatch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();

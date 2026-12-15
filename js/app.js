@@ -1784,12 +1784,17 @@ function renderPrompt() {
     const curTarget = state.flatTargets[state.cursor] || state.flatTargets[totalTargets - 1];
     const curTokIdx = curTarget ? curTarget.tokenIdx : tokens.length - 1;
     const curLayout = getActiveLayout();
-    const isPhoneticArticle = (curLayout === 'zhuyin' || curLayout === 'ko_2set' || curLayout === 'ja_romaji');
+    const isPhoneticArticle = (curLayout === 'zhuyin' || curLayout === 'zh_pinyin' || curLayout === 'ko_2set' || curLayout === 'ja_romaji' || curLayout === 'vi_telex');
 
-    const winBefore = isPhoneticArticle ? 3 : 8;
-    const winAfter = isPhoneticArticle ? 10 : 22;
-    const startIdx = Math.max(0, curTokIdx - winBefore);
-    const endIdx = Math.min(tokens.length, curTokIdx + winAfter + 1);
+    // 定格分頁顯示（不隨每一個字左右抖動）：實境短句絕大多數整句一次定格顯示，長文章才整頁切換
+    const pageSize = isPhoneticArticle ? 22 : 68;
+    let startIdx = 0;
+    let endIdx = tokens.length;
+    if (tokens.length > pageSize) {
+      const pageIdx = Math.floor(curTokIdx / pageSize);
+      startIdx = pageIdx * pageSize;
+      endIdx = Math.min(tokens.length, startIdx + pageSize);
+    }
 
     const htmlParts = [];
     for (let i = startIdx; i < endIdx; i++) {
@@ -1807,10 +1812,10 @@ function renderPrompt() {
       const allDone = tk.endTarget < state.cursor;
       if (isPhoneticArticle) {
         const subHtml = tk.codes.map(c => {
-          let sc = 'inline-block px-0.5 rounded ';
+          let sc = 'inline-block px-0.5 rounded font-bold ';
           if (c.targetIndex < state.cursor) sc += 'text-emerald-500 opacity-75';
-          else if (c.targetIndex === state.cursor) sc += 'bg-[#facc15] text-[#0f172a] font-bold';
-          else sc += 'opacity-60';
+          else if (c.targetIndex === state.cursor) sc += 'bg-[#facc15] text-[#0f172a]';
+          else sc += 'opacity-55';
           return `<span id="pt-${c.targetIndex}" class="${sc}">${escapeHtml(c.sym)}</span>`;
         }).join('');
         htmlParts.push(`
@@ -1891,7 +1896,7 @@ function renderPrompt() {
           } else {
             cls += 'opacity-70';
           }
-          const masked = (typeof shouldMaskDictationChar === 'function') && shouldMaskDictationChar(cIdx, lt.targetIndex, wItem.romajiLetters.length, lt.ch, wItem.romaji || wItem.word || '');
+          const masked = (typeof shouldMaskDictationChar === 'function') && shouldMaskDictationChar(cIdx, lt.targetIndex, wItem.letters.length, lt.ch, wItem.romaji || wItem.word || '');
           return `<span id="pt-${lt.targetIndex}" class="${cls}">${masked ? '_' : lt.ch}</span>`;
         }).join('');
 
@@ -3264,12 +3269,12 @@ function triggerVoiceReplay(keyCode) {
       }
     }
   } else if (state.articleData) {
-    if (keyCode === 'Space' && (isZhuyin || target.code === 'Space')) return false;
+    if (keyCode === 'Space' && (isZhuyin || layout === 'zh_pinyin' || target.code === 'Space')) return false;
     if (keyCode !== 'Enter' && keyCode !== 'Space') return false;
     const tokens = state.articleData.tokens || [];
     const idx = Math.max(0, target.tokenIdx || 0);
     if (isZhuyin || layout === 'ja_romaji' || layout === 'zh_pinyin') {
-      textToSpeak = tokens.slice(idx, idx + 8).map(tk => tk.ch).join('').trim();
+      textToSpeak = tokens.slice(idx, idx + 4).map(tk => tk.ch).join('').trim();
     } else {
       let s = idx, eIdx = idx;
       while (s > 0 && tokens[s - 1] && tokens[s - 1].typable && tokens[s - 1].ch !== ' ') s--;

@@ -11,6 +11,8 @@
 
 **Typing Studio** helps students, self-learners, and classrooms build real blind-typing muscle memory from Day 1—without ever looking down at the keyboard. By decoupling **17 Practice Keyboards × 17 UI Languages × 17 Gloss Languages**, learners can practice touch typing and memorize 3,000+ frequency-ranked daily words simultaneously through sight, touch, and native voice pronunciation.
 
+> 💛 **Origin Story**: This project began out of a dad's love—one day I noticed my son had memorized touch typing with his **left hand**, while his **right hand** was still doing the classic one-finger hunt-and-peck! So I built this clean, ad-free web app to help him practice both hands properly. Along the way, developing this site meant typing tons of back-and-forth conversations with AI—thankfully I type fast, which also turned into the best real-life lesson for my son on why fast touch typing matters more than ever in the AI era. Now I'm sharing it freely with students and learners worldwide.
+
 ### 👉 Start Your First 15-Second Lesson (Direct Links)
 - 🌐 **Auto-Detect Language**: **[https://peterkuo.github.io/typing-studio/](https://peterkuo.github.io/typing-studio/)**
 - 🇺🇸 [English (QWERTY)](https://peterkuo.github.io/typing-studio/lang/en/) · 🇹🇼 [繁體中文 (注音)](https://peterkuo.github.io/typing-studio/lang/zh-tw/) · 🇨🇳 [简体中文 (拼音)](https://peterkuo.github.io/typing-studio/lang/zh-cn/) · 🇮🇳 [हिन्दी (InScript)](https://peterkuo.github.io/typing-studio/lang/hi/) · 🇹🇭 [ภาษาไทย (Kedmanee)](https://peterkuo.github.io/typing-studio/lang/th/)

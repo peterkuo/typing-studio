@@ -884,10 +884,15 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
       else fingers.unshift(thumbObj);
     }
 
-    const palmD = `M ${minX.toFixed(1)} ${(knuckleY + 6).toFixed(1)} ` +
-                  `Q ${midX.toFixed(1)} ${(knuckleY - 8).toFixed(1)} ${maxX.toFixed(1)} ${(knuckleY + 4).toFixed(1)} ` +
-                  `L ${(maxX + (isLeft ? 6 : 2)).toFixed(1)} ${(knuckleY + 34).toFixed(1)} ` +
-                  `Q ${midX.toFixed(1)} ${(palmBotY + 12).toFixed(1)} ${(minX - (isLeft ? 2 : 6)).toFixed(1)} ${(palmBotY - 2).toFixed(1)} Z`;
+    const palmD = isLeft
+      ? `M ${minX.toFixed(1)} ${(knuckleY + 6).toFixed(1)} ` +
+        `Q ${midX.toFixed(1)} ${(knuckleY - 8).toFixed(1)} ${maxX.toFixed(1)} ${(knuckleY + 4).toFixed(1)} ` +
+        `L ${(maxX + 6).toFixed(1)} ${(knuckleY + 34).toFixed(1)} ` +
+        `Q ${midX.toFixed(1)} ${(palmBotY + 12).toFixed(1)} ${(minX - 2).toFixed(1)} ${(palmBotY - 2).toFixed(1)} Z`
+      : `M ${minX.toFixed(1)} ${(knuckleY + 4).toFixed(1)} ` +
+        `Q ${midX.toFixed(1)} ${(knuckleY - 8).toFixed(1)} ${maxX.toFixed(1)} ${(knuckleY + 6).toFixed(1)} ` +
+        `L ${(maxX + 2).toFixed(1)} ${(palmBotY - 2).toFixed(1)} ` +
+        `Q ${midX.toFixed(1)} ${(palmBotY + 12).toFixed(1)} ${(minX - 6).toFixed(1)} ${(knuckleY + 34).toFixed(1)} Z`;
 
     const fHtml = fingers.map(f => {
       const d = makeFingerCapsulePath(f.tx, f.ty, f.bx, f.by, f.rT || fingerR, f.rB || baseR);

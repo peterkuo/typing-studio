@@ -373,7 +373,7 @@ function ensureZhArticleMaps() {
       _zhWordMapCache.set(w, syls);
     }
   }
-  // 常見高頻單字補齊（避免僅出現在單字句法中的虛詞／副詞如「很」「嗎」「呢」漏掉）
+  // 常見高頻單字與口語破音預設（強制覆蓋單字預設值，避免「給/還/都/和/著/了」被罕見書面詞如「供給/首都/歸還」搶先覆寫；多字詞仍優先查 _zhWordMapCache）
   const COMMON_SINGLE_ZH = {
     '很':'ㄏㄣˇ','的':'ㄉㄜ˙','了':'ㄌㄜ˙','嗎':'ㄇㄚ˙','呢':'ㄋㄜ˙','吧':'ㄅㄚ˙','啊':'ㄚ˙','啦':'ㄌㄚ˙',
     '呀':'ㄧㄚ˙','哇':'ㄨㄚ˙','喔':'ㄛ˙','嘛':'ㄇㄚ˙','嗯':'ㄣ','也':'ㄧㄝˇ','都':'ㄉㄡ','就':'ㄐㄧㄡˋ',
@@ -382,10 +382,22 @@ function ensureZhArticleMaps() {
     '在':'ㄗㄞˋ','從':'ㄘㄨㄥˊ','向':'ㄒㄧㄤˋ','往':'ㄨㄤˇ','到':'ㄉㄠˋ','對':'ㄉㄨㄟˋ','比':'ㄅㄧˇ','讓':'ㄖㄤˋ',
     '您':'ㄋㄧㄣˊ','她':'ㄊㄚ','牠':'ㄊㄚ','它':'ㄊㄚ','誰':'ㄕㄟˊ','哪':'ㄋㄚˇ','這':'ㄓㄜˋ','那':'ㄋㄚˋ',
     '每':'ㄇㄟˇ','各':'ㄍㄜˋ','某':'ㄇㄡˇ','些':'ㄒㄧㄝ','個':'ㄍㄜ˙','隻':'ㄓ','條':'ㄊㄧㄠˊ','張':'ㄓㄤ',
-    '趟':'ㄊㄤˋ','遍':'ㄅㄧㄢˋ','著':'ㄓㄜ˙','過':'ㄍㄨㄛˋ','嘿':'ㄏㄟ','喂':'ㄨㄟˊ','咦':'ㄧˊ','喲':'ㄧㄛ˙'
+    '趟':'ㄊㄤˋ','遍':'ㄅㄧㄢˋ','著':'ㄓㄜ˙','過':'ㄍㄨㄛˋ','嘿':'ㄏㄟ','喂':'ㄨㄟˊ','咦':'ㄧˊ','喲':'ㄧㄛ˙',
+    '好':'ㄏㄠˇ','沒':'ㄇㄟˊ','只':'ㄓˇ','少':'ㄕㄠˇ','看':'ㄎㄢˋ','要':'ㄧㄠˋ','為':'ㄨㄟˋ','會':'ㄏㄨㄟˋ',
+    '得':'ㄉㄜˊ','長':'ㄔㄤˊ','行':'ㄒㄧㄥˊ','樂':'ㄌㄜˋ','覺':'ㄐㄩㄝˊ','重':'ㄓㄨㄥˋ','種':'ㄓㄨㄥˇ','空':'ㄎㄨㄥ',
+    '杯':'ㄅㄟ','盃':'ㄅㄟ','酒':'ㄐㄧㄡˇ','帳':'ㄓㄤˋ','賬':'ㄓㄤˋ','账':'ㄓㄤˋ','寄':'ㄐㄧˋ','發':'ㄈㄚ','发':'ㄈㄚ','劃':'ㄏㄨㄚˋ','划':'ㄏㄨㄚˋ',
+    '稅':'ㄕㄨㄟˋ','税':'ㄕㄨㄟˋ','匯':'ㄏㄨㄟˋ','汇':'ㄏㄨㄟˋ','惠':'ㄏㄨㄟˋ','插':'ㄔㄚ','頌':'ㄙㄨㄥˋ','颂':'ㄙㄨㄥˋ','駁':'ㄅㄛˊ','驳':'ㄅㄛˊ'
   };
   for (const [c, z] of Object.entries(COMMON_SINGLE_ZH)) {
-    if (!_zhCharMapCache.has(c)) _zhCharMapCache.set(c, z);
+    _zhCharMapCache.set(c, z);
+  }
+  const COMMON_POLY_WORDS = {
+    '給我':['ㄍㄟˇ','ㄨㄛˇ'],'給你':['ㄍㄟˇ','ㄋㄧˇ'],'給他':['ㄍㄟˇ','ㄊㄚ'],'給她':['ㄍㄟˇ','ㄊㄚ'],
+    '供給':['ㄍㄨㄥ','ㄐㄧˇ'],'補給':['ㄅㄨˇ','ㄐㄧˇ'],'配給':['ㄆㄟˋ','ㄐㄧˇ'],
+    '首都':['ㄕㄡˇ','ㄉㄨ'],'都市':['ㄉㄨ','ㄕˋ'],'歸還':['ㄍㄨㄟ','ㄏㄨㄢˊ'],'還原':['ㄏㄨㄢˊ','ㄩㄢˊ']
+  };
+  for (const [w, syls] of Object.entries(COMMON_POLY_WORDS)) {
+    _zhWordMapCache.set(w, syls);
   }
 }
 
@@ -593,6 +605,110 @@ function buildArticleTypingData(rawText, layout, romajiStyle = 'hepburn') {
       // 非中文字（標點、換行、數字等）保留顯示但自動略過
       tokens.push({ ch, typable: false, codes: [], startTarget: -1, endTarget: -1 });
       i++;
+    }
+  } else if (layout === 'zh_pinyin') {
+    // 漢語拼音模式：支援直接輸入中文字文章／短句（自動轉成對應拼音鍵位），同時也相容純拼音字母輸入
+    ensureZhArticleMaps();
+    const zhuyinToPy = (syl) => {
+      const clean = String(syl || '').replace(/[ˊˇˋ˙\s]/g, '');
+      const initMap = { 'ㄅ':'b','ㄆ':'p','ㄇ':'m','ㄈ':'f','ㄉ':'d','ㄊ':'t','ㄋ':'n','ㄌ':'l','ㄍ':'g','ㄎ':'k','ㄏ':'h','ㄐ':'j','ㄑ':'q','ㄒ':'x','ㄓ':'zh','ㄔ':'ch','ㄕ':'sh','ㄖ':'r','ㄗ':'z','ㄘ':'c','ㄙ':'s' };
+      const finMap = {
+        'ㄚ':'a','ㄛ':'o','ㄜ':'e','ㄝ':'e','ㄞ':'ai','ㄟ':'ei','ㄠ':'ao','ㄡ':'ou','ㄢ':'an','ㄣ':'en','ㄤ':'ang','ㄥ':'eng','ㄦ':'er',
+        'ㄧ':'i','ㄧㄚ':'ia','ㄧㄛ':'io','ㄧㄝ':'ie','ㄧㄞ':'iai','ㄧㄠ':'iao','ㄧㄡ':'iu','ㄧㄢ':'ian','ㄧㄣ':'in','ㄧㄤ':'iang','ㄧㄥ':'ing',
+        'ㄨ':'u','ㄨㄚ':'ua','ㄨㄛ':'uo','ㄨㄞ':'uai','ㄨㄟ':'ui','ㄨㄢ':'uan','ㄨㄣ':'un','ㄨㄤ':'uang','ㄨㄥ':'ong',
+        'ㄩ':'v','ㄩㄝ':'ve','ㄩㄢ':'van','ㄩㄣ':'vn','ㄩㄥ':'iong'
+      };
+      const zeroFinMap = {
+        'ㄧ':'yi','ㄧㄚ':'ya','ㄧㄛ':'yo','ㄧㄝ':'ye','ㄧㄠ':'yao','ㄧㄡ':'you','ㄧㄢ':'yan','ㄧㄣ':'yin','ㄧㄤ':'yang','ㄧㄥ':'ying',
+        'ㄨ':'wu','ㄨㄚ':'wa','ㄨㄛ':'wo','ㄨㄞ':'wai','ㄨㄟ':'wei','ㄨㄢ':'wan','ㄨㄣ':'wen','ㄨㄤ':'wang','ㄨㄥ':'weng',
+        'ㄩ':'yu','ㄩㄝ':'yue','ㄩㄢ':'yuan','ㄩㄣ':'yun','ㄩㄥ':'yong'
+      };
+      let ini = '', rest = clean;
+      if (rest.length > 0 && initMap[rest[0]]) {
+        ini = initMap[rest[0]];
+        rest = rest.slice(1);
+      }
+      if (!rest) {
+        return ['zh','ch','sh','r','z','c','s'].includes(ini) ? (ini + 'i') : ini;
+      }
+      if (!ini) return zeroFinMap[rest] || finMap[rest] || '';
+      let fin = finMap[rest] || '';
+      if ((ini === 'j' || ini === 'q' || ini === 'x') && fin.startsWith('v')) fin = 'u' + fin.slice(1);
+      if (ini === 'b' || ini === 'p' || ini === 'm' || ini === 'f') {
+        if (fin === 'uo') fin = 'o';
+      }
+      return ini + fin;
+    };
+    let i = 0;
+    while (i < chars.length) {
+      const ch = chars[i];
+      if (/[\u4e00-\u9fff]/.test(ch)) {
+        const tradCh = (typeof convertZhPinyinScript === 'function') ? convertZhPinyinScript(ch, 'trad') : ch;
+        let matchedSyls = null;
+        let matchLen = 1;
+        for (const len of [4, 3, 2]) {
+          if (i + len <= chars.length) {
+            const sub = chars.slice(i, i + len).join('');
+            const tradSub = (typeof convertZhPinyinScript === 'function') ? convertZhPinyinScript(sub, 'trad') : sub;
+            if (_zhWordMapCache && _zhWordMapCache.has(tradSub)) {
+              matchedSyls = _zhWordMapCache.get(tradSub);
+              matchLen = len;
+              break;
+            }
+          }
+        }
+        if (!matchedSyls && _zhCharMapCache) {
+          const singleSyl = _zhCharMapCache.get(tradCh) || _zhCharMapCache.get(ch);
+          if (singleSyl) {
+            matchedSyls = [singleSyl];
+            matchLen = 1;
+          }
+        }
+        if (matchedSyls && matchedSyls.length === matchLen) {
+          for (let j = 0; j < matchLen; j++) {
+            const cChar = chars[i + j];
+            const py = zhuyinToPy(matchedSyls[j]);
+            const tokenIdx = tokens.length;
+            const startTarget = targets.length;
+            const codeList = [];
+            for (let k = 0; k < py.length; k++) {
+              const lc = py[k].toLowerCase();
+              const code = (typeof mapLatinCharWithOverrides === 'function') ? mapLatinCharWithOverrides(lc, {}) : null;
+              if (code) {
+                const targetIndex = targets.length;
+                targets.push({ code, displayZh: lc, tokenIdx, charIdx: k, isArticle: true, shift: false });
+                codeList.push({ code, sym: lc, targetIndex });
+              }
+            }
+            // 比照真實漢語拼音輸入法與「詞彙實戰」手感：每個詞尾加上 Space (␣) 上字鍵
+            if (j === matchLen - 1 && codeList.length > 0) {
+              const spIdx = targets.length;
+              targets.push({ code: 'Space', displayZh: '␣', tokenIdx, charIdx: codeList.length, isArticle: true, shift: false });
+              codeList.push({ code: 'Space', sym: '␣', targetIndex: spIdx });
+            }
+            tokens.push({ ch: cChar, typable: codeList.length > 0, codes: codeList, startTarget, endTarget: targets.length - 1 });
+          }
+          i += matchLen;
+          continue;
+        }
+        tokens.push({ ch, typable: false, codes: [], startTarget: -1, endTarget: -1 });
+        i++;
+      } else {
+        const mapped = mapArticleCharToCodes(ch, layout, gPack, romajiStyle);
+        const tokenIdx = tokens.length;
+        if (mapped.length > 0) {
+          const startTarget = targets.length;
+          const codeList = mapped.map((m, mIdx) => {
+            const targetIndex = targets.length;
+            targets.push({ code: m.code, displayZh: m.sym, tokenIdx, charIdx: mIdx, isArticle: true, shift: !!m.shift });
+            return { code: m.code, sym: m.sym, targetIndex };
+          });
+          tokens.push({ ch, typable: true, codes: codeList, startTarget, endTarget: targets.length - 1 });
+        } else {
+          tokens.push({ ch, typable: false, codes: [], startTarget: -1, endTarget: -1 });
+        }
+        i++;
+      }
     }
   } else if (layout === 'ja_romaji' && typeof kanaToRomaji === 'function') {
     // 日文模式以連續假名詞段送進 kanaToRomaji，完整保留拗音(きょう)與促音(っ)上下文

@@ -4602,3 +4602,61 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
+
+
+// === PHASE_4_NEW_5_PETS_I18N ===
+(function () {
+  const pets5Patch = {
+    'zh-CN': { modPetHamster: '暴走滚轮仓鼠', modPetHamsterDesc: '透明滚轮涡轮狂奔、偷塞瓜子，刹车过猛直接翻车！', modPetCapybara: '橘子水豚君', modPetCapybaraDesc: '头顶橘子淡定慢步、泡汤冒烟，打错字橘子弹起再稳接！', modPetPenguin: '肚皮滑冰企鹅', modPetPenguinDesc: '摇摆走路、连击肚皮高速滑冰，打错字打滑冒星星！', modPetPanda: '滚滚啃竹熊猫', modPetPandaDesc: '卡滋啃竹子、缩成熊猫球翻滚、连击挥竹子荧光棒应援！', modPetUfo: '迷你幽浮外星人', modPetUfoDesc: '低空悬浮射出扫描光束，高速连击开启彩虹曲速引擎！' },
+    'ja':    { modPetHamster: '爆走回し車ハムスター', modPetHamsterDesc: '回し車でターボ疾走・ヒマワリの種モグモグ・急ブレーキで転倒！', modPetCapybara: 'みかんカピバラ', modPetCapybaraDesc: '頭にみかんを乗せて温泉リラックス、ミスしても冷静にキャッチ！', modPetPenguin: '腹すべりペンギン', modPetPenguinDesc: 'よちよち歩き、コンボで高速腹すべり、ミスでつるっと転ぶ！', modPetPanda: 'ころころパンダ', modPetPandaDesc: '笹をもぐもぐ、丸くなってゴロゴロ転がり、笹で全力応援！', modPetUfo: 'ミニUFO宇宙人', modPetUfoDesc: '空中浮遊＆スキャン光線、連打コンボで虹色ワープ加速！' },
+    'ko':    { modPetHamster: '폭주 쳇바퀴 햄스터', modPetHamsterDesc: '쳇바퀴 터보 질주, 해바라기씨 냠냠, 급브레이크에 빙글 넘어짐!', modPetCapybara: '귤 얹은 카피바라', modPetCapybaraDesc: '머리에 귤을 얹고 온천 힐링, 오타에도 침착하게 귤 받아내기!', modPetPenguin: '배치기 슬라이드 펭귄', modPetPenguinDesc: '뒤뚱뒤뚱 걷기, 콤보 시 배로 얼음 질주, 실수하면 미끄덩!', modPetPanda: '데굴데굴 판다', modPetPandaDesc: '대나무 아삭아삭, 판다 공처럼 굴러다니며 대나무 응원!', modPetUfo: '미니 UFO 외계인', modPetUfoDesc: '공중 부양 스캔 광선, 콤보 시 무지개 워프 엔진 가동!' },
+    'es':    { modPetHamster: 'Hámster Turbo', modPetHamsterDesc: 'Corre en su rueda, come pipas y da volteretas si fallas.', modPetCapybara: 'Capibara Zen', modPetCapybaraDesc: 'Pasea con una mandarina en la cabeza y se relaja en su spa.', modPetPenguin: 'Pingüino Deslizante', modPetPenguinDesc: 'Se desliza sobre la barriga en combos y patina al equivocarse.', modPetPanda: 'Panda Rodante', modPetPandaDesc: 'Come bambú, rueda como pelota y anima en tus rachas.', modPetUfo: 'Ovni Alien Mini', modPetUfoDesc: 'Flota con rayo tractor y activa el turbo arcoíris en combos.' },
+    'pt':    { modPetHamster: 'Hamster Turbo', modPetHamsterDesc: 'Corre na rodinha, enche as bochechas de sementes e capota ao errar!', modPetCapybara: 'Capivara Zen', modPetCapybaraDesc: 'Equilibra uma tangerina na cabeça e relaxa no ofurô.', modPetPenguin: 'Pinguim Patinador', modPetPenguinDesc: 'Desliza de barriga nos combos e escorrega se você errar!', modPetPanda: 'Panda Rolante', modPetPandaDesc: 'Come bambu, rola feito bola e torce com bambu brilhante!', modPetUfo: 'OVNI Alien Mini', modPetUfoDesc: 'Flutua com raio trator e ativa dobra arco-íris nas sequências!' },
+    'fr':    { modPetHamster: 'Hamster Turbo', modPetHamsterDesc: 'Court dans sa roue, grignote des graines et fait un tonneau en cas d’erreur !', modPetCapybara: 'Capybara Zen', modPetCapybaraDesc: 'Balade une mandarine sur la tête et se détend dans son spa.', modPetPenguin: 'Pingouin Glisseur', modPetPenguinDesc: 'Glisse sur le ventre en combo et dérape avec des étoiles !', modPetPanda: 'Panda Roulant', modPetPandaDesc: 'Croque du bambou, roule en boule et t’encourage !', modPetUfo: 'Mini OVNI Alien', modPetUfoDesc: 'Vole avec rayon tracteur et passe en hypervitesse arc-en-ciel !' },
+    'de':    { modPetHamster: 'Turbo-Hamster', modPetHamsterDesc: 'Rennt im Laufrad, hamstert Kerne und purzelt bei Fehlern!', modPetCapybara: 'Zen-Capybara', modPetCapybaraDesc: 'Balanciert eine Mandarine auf dem Kopf und entspannt im Spa.', modPetPenguin: 'Rutsch-Pinguin', modPetPenguinDesc: 'Flitzt bei Kombos auf dem Bauch und rutscht bei Fehlern aus!', modPetPanda: 'Roll-Panda', modPetPandaDesc: 'Knuspert Bambus, kugelt über den Boden und jubelt dir zu!', modPetUfo: 'Mini-UFO-Alien', modPetUfoDesc: 'Schwebt mit Traktorstrahl und zündet Regenbogen-Warp!' },
+    'it':    { modPetHamster: 'Criceto Turbo', modPetHamsterDesc: 'Corre nella ruota, sgranocchia semi e capitombola sugli errori!', modPetCapybara: 'Capibara Zen', modPetCapybaraDesc: 'Tiene un mandarino in testa e si rilassa alle terme.', modPetPenguin: 'Pinguino Scivolo', modPetPenguinDesc: 'Scivola sulla pancia in combo e pattina se sbagli!', modPetPanda: 'Panda Rotolante', modPetPandaDesc: 'Sgranocchia bambù, rotola a palla e fa il tifo per te!', modPetUfo: 'Mini UFO Alieno', modPetUfoDesc: 'Fluttua con raggio traente e attiva il turbo arcobaleno!' },
+    'tr':    { modPetHamster: 'Turbo Hamster', modPetHamsterDesc: 'Çarkta hızla koşar, çekirdek yer, hata yapınca takla atar!', modPetCapybara: 'Zen Kapibara', modPetCapybaraDesc: 'Başında mandalina taşır, kaplıcada keyif yapar.', modPetPenguin: 'Kayan Penguen', modPetPenguinDesc: 'Kombolarda karnının üstünde kayar, hatada yıldız görür!', modPetPanda: 'Yuvarlanan Panda', modPetPandaDesc: 'Bambu yer, top gibi yuvarlanır ve seni alkışlar!', modPetUfo: 'Mini UFO Uzaylı', modPetUfoDesc: 'Tarama ışınıyla süzülür, kombolarda gökkuşağı hızına geçer!' },
+    'id':    { modPetHamster: 'Hamster Turbo', modPetHamsterDesc: 'Lari kencang di roda, makan kuaci & jungkir balik saat salah!', modPetCapybara: 'Kapibara Zen', modPetCapybaraDesc: 'Bawa jeruk di kepala, berendam air hangat & tetap santai!', modPetPenguin: 'Penguin Meluncur', modPetPenguinDesc: 'Meluncur dengan perut saat kombo & terpeleset saat salah!', modPetPanda: 'Panda Menggelinding', modPetPandaDesc: 'Makan bambu, berguling seperti bola & menyemangatimu!', modPetUfo: 'Alien UFO Mini', modPetUfoDesc: 'Melayang dengan sinar pindai & melesat pelangi saat kombo!' },
+    'vi':    { modPetHamster: 'Hamster Chạy Bánh Xe', modPetHamsterDesc: 'Chạy turbo trong bánh xe, nhai hạt hướng dương & lộn nhào khi gõ sai!', modPetCapybara: 'Capybara Quả Quýt', modPetCapybaraDesc: 'Đội quýt đi dạo cực chill, tắm suối nước nóng siêu thư giãn!', modPetPenguin: 'Chim Cánh Cụt Trượt Bụng', modPetPenguinDesc: 'Lạch bạch đáng yêu, trượt bụng cực nhanh khi lên combo!', modPetPanda: 'Gấu Trúc Lăn Tròn', modPetPandaDesc: 'Gặm tre rôm rốp, cuộn tròn lăn lóc & vẫy tre cổ vũ!', modPetUfo: 'Người Ngoài Hành Tinh UFO', modPetUfoDesc: 'Bay lơ lửng chiếu tia quét & bật tốc độ cầu vồng khi combo!' },
+    'ru':    { modPetHamster: 'Турбо-хомяк', modPetHamsterDesc: 'Бежит в колесе, грызёт семечки и кувыркается при ошибках!', modPetCapybara: 'Дзен-капибара', modPetCapybaraDesc: 'Несёт мандарин на голове и отдыхает в мини-спа.', modPetPenguin: 'Пингвин на льду', modPetPenguinDesc: 'Скользит на животе в комбо и поскальзывается при ошибке!', modPetPanda: 'Панда-колобок', modPetPandaDesc: 'Хрустит бамбуком, катается шариком и болеет за тебя!', modPetUfo: 'Мини-НЛО пришелец', modPetUfoDesc: 'Парит с лучом сканера и включает радужный варп!' },
+    'ar':    { modPetHamster: 'هامستر العجلة السريع', modPetHamsterDesc: 'يركض بسرعة في العجلة ويأكل البذور ويتشقلب عند الخطأ!', modPetCapybara: 'كابيبارا البرتقالة', modPetCapybaraDesc: 'يمشي بهدوء مع برتقالة فوق رأسه ويسترخي في الينبوع الساخن!', modPetPenguin: 'بطريق التزلج', modPetPenguinDesc: 'يتزلج على بطنه عند السلاسل السريعة وينزلق عند الخطأ!', modPetPanda: 'باندا متدحرج', modPetPandaDesc: 'يأكل الخيزران ويتدحرج كالكرة ويشجعك بحماس!', modPetUfo: 'فضائي الصحن الطائر', modPetUfoDesc: 'يحوم بشعاع المسح وينطلق بقوس قزح عند السرعة!' },
+    'hi':    { modPetHamster: 'टर्बो हैम्स्टर', modPetHamsterDesc: 'पहिये में तेज़ दौड़ता है, बीज खाता है और गलती पर पलट जाता है!', modPetCapybara: 'ज़ेन कैपीबारा', modPetCapybaraDesc: 'सिर पर संतरा रखकर शांत टहलता है और गरम पानी में आराम करता है!', modPetPenguin: 'फिसलता पेंगुइन', modPetPenguinDesc: 'कॉम्बो पर पेट के बल फिसलता है और गलती पर चकरा जाता है!', modPetPanda: 'लुढ़कता पांडा', modPetPandaDesc: 'बांस चबाता है, गेंद बनकर लुढ़कता है और आपका उत्साह बढ़ाता है!', modPetUfo: 'मिनी यूएफओ एलियन', modPetUfoDesc: 'स्कैन किरण के साथ उड़ता है और कॉम्बो पर इंद्रधनुषी रफ्तार भरता है!' },
+    'th':    { modPetHamster: 'แฮมสเตอร์วงล้อเทอร์โบ', modPetHamsterDesc: 'วิ่งปั่นวงล้อสุดแรง แทะเมล็ดทานตะวัน และตีลังกาเมื่อพิมพ์ผิด!', modPetCapybara: 'คาปิบาร่าทูนส้ม', modPetCapybaraDesc: 'ทูนส้มเดินชิล แช่ออนเซ็น และรับส้มคืนอย่างใจเย็น!', modPetPenguin: 'เพนกวินไถลพุง', modPetPenguinDesc: 'เดินเตาะแตะ ไถลพุงซิ่งตอนคอมโบ และลื่นล้มเมื่อพิมพ์ผิด!', modPetPanda: 'แพนด้ากลิ้งกินไผ่', modPetPandaDesc: 'เคี้ยวไผ่กรุบกรอบ ม้วนตัวกลิ้ง และโบกไผ่เชียร์สุดพลัง!', modPetUfo: 'เอเลี่ยนจิ๋ว UFO', modPetUfoDesc: 'ลอยปล่อยลำแสงสแกน และเปิดวาร์ปสายรุ้งเมื่อคอมโบต่อเนื่อง!' }
+  };
+  for (const [lang, obj] of Object.entries(pets5Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();
+
+
+// === SPACE_THUMB_3WAY_I18N ===
+(function () {
+  const spaceThumbPatch = {
+    'zh-CN': { optSpaceThumbLbl: '␣ 空格键 (Space) 惯用拇指：', optSpaceThumbBoth: '👍 双大拇指皆可', optSpaceThumbLeft: '👈 只用左大拇指', optSpaceThumbRight: '👉 只用右大拇指' },
+    'ja':    { optSpaceThumbLbl: '␣ スペースキーの親指：', optSpaceThumbBoth: '👍 両方の親指', optSpaceThumbLeft: '👈 左親指のみ', optSpaceThumbRight: '👉 右親指のみ' },
+    'ko':    { optSpaceThumbLbl: '␣ 스페이스바 엄지:', optSpaceThumbBoth: '👍 양쪽 엄지 모두', optSpaceThumbLeft: '👈 왼쪽 엄지만', optSpaceThumbRight: '👉 오른쪽 엄지만' },
+    'es':    { optSpaceThumbLbl: '␣ Pulgar para Espacio:', optSpaceThumbBoth: '👍 Ambos pulgares', optSpaceThumbLeft: '👈 Solo pulgar izq.', optSpaceThumbRight: '👉 Solo pulgar der.' },
+    'pt':    { optSpaceThumbLbl: '␣ Polegar para Espaço:', optSpaceThumbBoth: '👍 Ambos polegares', optSpaceThumbLeft: '👈 Só polegar esq.', optSpaceThumbRight: '👉 Só polegar dir.' },
+    'fr':    { optSpaceThumbLbl: '␣ Pouce pour Espace :', optSpaceThumbBoth: '👍 Les deux pouces', optSpaceThumbLeft: '👈 Pouce gauche seul', optSpaceThumbRight: '👉 Pouce droit seul' },
+    'de':    { optSpaceThumbLbl: '␣ Daumen für Leertaste:', optSpaceThumbBoth: '👍 Beide Daumen', optSpaceThumbLeft: '👈 Nur linker Daumen', optSpaceThumbRight: '👉 Nur rechter Daumen' },
+    'it':    { optSpaceThumbLbl: '␣ Pollice per Spazio:', optSpaceThumbBoth: '👍 Entrambi i pollici', optSpaceThumbLeft: '👈 Solo pollice sin.', optSpaceThumbRight: '👉 Solo pollice des.' },
+    'tr':    { optSpaceThumbLbl: '␣ Boşluk Tuşu Başparmağı:', optSpaceThumbBoth: '👍 Her İki Başparmak', optSpaceThumbLeft: '👈 Sadece Sol Başparmak', optSpaceThumbRight: '👉 Sadece Sağ Başparmak' },
+    'id':    { optSpaceThumbLbl: '␣ Ibu Jari Spasi:', optSpaceThumbBoth: '👍 Kedua Ibu Jari', optSpaceThumbLeft: '👈 Ibu Jari Kiri Saja', optSpaceThumbRight: '👉 Ibu Jari Kanan Saja' },
+    'vi':    { optSpaceThumbLbl: '␣ Ngón cái bấm Space:', optSpaceThumbBoth: '👍 Cả hai ngón cái', optSpaceThumbLeft: '👈 Chỉ ngón cái trái', optSpaceThumbRight: '👉 Chỉ ngón cái phải' },
+    'ru':    { optSpaceThumbLbl: '␣ Большой палец (Пробел):', optSpaceThumbBoth: '👍 Оба больших пальца', optSpaceThumbLeft: '👈 Только левый', optSpaceThumbRight: '👉 Только правый' },
+    'ar':    { optSpaceThumbLbl: '␣ إبهام مفتاح المسافة:', optSpaceThumbBoth: '👍 كلا الإبهامين', optSpaceThumbLeft: '👈 الإبهام الأيسر فقط', optSpaceThumbRight: '👉 الإبهام الأيمن فقط' },
+    'hi':    { optSpaceThumbLbl: '␣ स्पेसबार अंगूठा:', optSpaceThumbBoth: '👍 दोनों अंगूठे', optSpaceThumbLeft: '👈 केवल बायाँ अंगूठा', optSpaceThumbRight: '👉 केवल दायाँ अंगूठा' },
+    'th':    { optSpaceThumbLbl: '␣ นิ้วโป้งกด Space:', optSpaceThumbBoth: '👍 ใช้ได้ทั้งสองนิ้วโป้ง', optSpaceThumbLeft: '👈 นิ้วโป้งซ้ายเท่านั้น', optSpaceThumbRight: '👉 นิ้วโป้งขวาเท่านั้น' }
+  };
+  for (const [lang, obj] of Object.entries(spaceThumbPatch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();

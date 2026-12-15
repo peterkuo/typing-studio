@@ -835,6 +835,14 @@
               <div data-i18n="optActiveFingersDesc" class="text-[11px] opacity-70">點按任一手指即可停用並自動將其按鍵分配給最近可用手指；未指派到鍵位的手指與空手掌會自動隱藏。</div>
             </div>
             <div id="active-fingers-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-400/20 text-[11px]">
+              <span data-i18n="optSpaceThumbLbl" class="font-bold opacity-80">␣ 空白鍵 (Space) 慣用拇指：</span>
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" data-space-thumb="thumb" data-i18n="optSpaceThumbBoth" class="space-thumb-btn px-2.5 py-1 rounded-lg border border-slate-400/30 font-bold transition cursor-pointer">👍 雙大拇指皆可</button>
+                <button type="button" data-space-thumb="lthumb" data-i18n="optSpaceThumbLeft" class="space-thumb-btn px-2.5 py-1 rounded-lg border border-slate-400/30 font-bold transition cursor-pointer">👈 只用左大拇指</button>
+                <button type="button" data-space-thumb="rthumb" data-i18n="optSpaceThumbRight" class="space-thumb-btn px-2.5 py-1 rounded-lg border border-slate-400/30 font-bold transition cursor-pointer">👉 只用右大拇指</button>
+              </div>
+            </div>
           </div>
 
           <div class="flex flex-col gap-2">

@@ -57,7 +57,7 @@ const PetEngine = {
   },
 
   setType(petType) {
-    const valid = ['off', 'cat', 'dog', 'dino'].includes(petType) ? petType : 'off';
+    const valid = ['off', 'cat', 'dog', 'dino', 'hamster', 'capybara', 'penguin', 'panda', 'ufo'].includes(petType) ? petType : 'off';
     const shouldShow = valid !== 'off'
       && typeof isGamifyMasterOn === 'function' && isGamifyMasterOn()
       && typeof state !== 'undefined' && (state.tab === 'lessons' || state.tab === 'words');
@@ -185,6 +185,33 @@ const PetEngine = {
       } else if (nextState === 'roll') {
         this.say(isEn ? 'Dino Ball Roll!! 🌀' : '縮成恐龍球滾滾滾！🌀', 1800);
       }
+    } else if (this.activeType === 'hamster') {
+      if (nextState === 'sprint') this.say(isEn ? 'TURBO WHEEL!! ⚡' : '滾輪超光速發電中！⚡', 1800);
+      else if (nextState === 'munch') this.say(isEn ? 'Cheeks full of seeds~ 🌻' : '兩頰塞滿瓜子庫存 🌻', 2100);
+      else if (nextState === 'tumble') this.say(isEn ? 'Whoa! Brake too hard! 😵' : '煞車太急翻車啦 😵', 1500);
+    } else if (this.activeType === 'capybara') {
+      if (nextState === 'spa') {
+        this.say(isEn ? 'Hot spring zen~ ♨️' : '泡湯放空中～♨️', 2600);
+        this.spawnProp(
+          `<svg width="46" height="36" viewBox="0 0 46 36"><path d="M12 30 Q8 20 14 12 M23 32 Q28 20 22 10 M34 30 Q30 18 36 12" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/></svg>`,
+          this.x + 24, 68, 2500, 'fx-pet-dust'
+        );
+      } else if (nextState === 'bounce') this.say(isEn ? 'Whoa... caught it! 🍊' : '橘子飛起來…穩接！🍊', 1600);
+      else if (nextState === 'cheer') this.say(isEn ? 'Double Zen Stack! 🍊🍊' : '雙橘子淡定應援 🍊🍊', 2000);
+    } else if (this.activeType === 'penguin') {
+      if (nextState === 'slide') {
+        this.say(isEn ? 'Wheee! Belly Slide!! ❄️' : '咻——肚皮滑冰衝刺！❄️', 1900);
+      } else if (nextState === 'slip') {
+        this.say(isEn ? 'Whoops! Slippery ice! 💫' : '哇！冰面太滑啦！💫', 1500);
+      }
+    } else if (this.activeType === 'panda') {
+      if (nextState === 'bamboo') this.say(isEn ? 'Crunch crunch~ 🎋' : '卡滋卡滋超好吃 🎋', 2300);
+      else if (nextState === 'roll') this.say(isEn ? 'Panda Ball Roll! 🌀' : '圓滾滾熊貓翻滾術！🌀', 1800);
+      else if (nextState === 'cheer') this.say(isEn ? 'Bamboo Glowstick!! ✨' : '竹子螢光棒應援！✨', 2000);
+    } else if (this.activeType === 'ufo') {
+      if (nextState === 'beam') this.say(isEn ? 'Scanning typing pro... 🛸' : '掃描地球打字高手中 🛸', 2300);
+      else if (nextState === 'turbo') this.say(isEn ? 'Warp Drive ON!! 🌈' : '曲速引擎全開！！🌈', 1800);
+      else if (nextState === 'wobble') this.say(isEn ? 'Signal glitch!! ⚡' : '訊號干擾晃一下！⚡', 1400);
     }
   },
 
@@ -226,22 +253,59 @@ const PetEngine = {
       } else {
         this.enterState('walk', 2000);
       }
+    } else if (this.activeType === 'hamster') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2400 + Math.random() * 2000);
+      } else if (r < 0.45) this.enterState('munch', 2600);
+      else this.enterState('sprint', 2100);
+    } else if (this.activeType === 'capybara') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 3000 + Math.random() * 2000);
+      } else if (r < 0.55) this.enterState('spa', 3400);
+      else this.enterState('cheer', 2400);
+    } else if (this.activeType === 'penguin') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2200 + Math.random() * 1800);
+      } else if (r < 0.58) this.enterState('slide', 2300);
+      else this.enterState('slip', 1500);
+    } else if (this.activeType === 'panda') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2400 + Math.random() * 1800);
+      } else if (r < 0.45) this.enterState('bamboo', 2900);
+      else if (r < 0.80) this.enterState('roll', 1900);
+      else this.enterState('cheer', 2100);
+    } else if (this.activeType === 'ufo') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2600 + Math.random() * 1800);
+      } else if (r < 0.55) this.enterState('beam', 2600);
+      else this.enterState('turbo', 2000);
     }
   },
 
   reactToTyping(eventType) {
     if (this.activeType === 'off' || !this.rootEl) return;
     if (eventType === 'mistake') {
-      if (this.activeType === 'cat' && this.state !== 'scratch') {
-        this.enterState('scratch', 1600);
-      } else if (this.activeType === 'dog' && this.state === 'walk') {
-        this.enterState(Math.random() < 0.5 ? 'pee' : 'pant', 2200);
-      } else if (this.activeType === 'dino' && (this.state === 'walk' || this.state === 'sprint')) {
-        this.enterState('fall', 1250);
-      }
+      if (this.activeType === 'cat' && this.state !== 'scratch') this.enterState('scratch', 1600);
+      else if (this.activeType === 'dog' && this.state === 'walk') this.enterState(Math.random() < 0.5 ? 'pee' : 'pant', 2200);
+      else if (this.activeType === 'dino' && (this.state === 'walk' || this.state === 'sprint')) this.enterState('fall', 1250);
+      else if (this.activeType === 'hamster' && this.state !== 'tumble') this.enterState('tumble', 1450);
+      else if (this.activeType === 'capybara' && this.state !== 'bounce') this.enterState('bounce', 1500);
+      else if (this.activeType === 'penguin' && this.state !== 'slip') this.enterState('slip', 1450);
+      else if (this.activeType === 'panda' && this.state !== 'roll') this.enterState('roll', 1700);
+      else if (this.activeType === 'ufo' && this.state !== 'wobble') this.enterState('wobble', 1350);
     } else if (eventType === 'excited') {
       if (this.activeType === 'dog' && this.state !== 'spin') this.enterState('spin', 2200);
       else if (this.activeType === 'dino' && this.state === 'walk') this.enterState('sprint', 2500);
+      else if (this.activeType === 'hamster') this.enterState('sprint', 2400);
+      else if (this.activeType === 'capybara') this.enterState('cheer', 2400);
+      else if (this.activeType === 'penguin') this.enterState('slide', 2400);
+      else if (this.activeType === 'panda') this.enterState('cheer', 2400);
+      else if (this.activeType === 'ufo') this.enterState('turbo', 2300);
     }
   },
 
@@ -507,6 +571,202 @@ const PetEngine = {
             <path d="M68 33 Q78 36 85 31" stroke="#166534" stroke-width="2.2" fill="none" stroke-linecap="round"/>
           </svg>`;
       }
+    } else if (t === 'hamster') {
+      if (s === 'munch') {
+        // 🐹 雙頰塞滿瓜子的圓滾滾倉鼠
+        this.bodyEl.innerHTML = `
+          <svg width="92" height="82" viewBox="0 0 92 82">
+            <ellipse cx="46" cy="74" rx="28" ry="5" fill="rgba(15,23,42,0.14)"/>
+            <ellipse cx="46" cy="54" rx="24" ry="20" fill="#fde68a" stroke="#92400e" stroke-width="2.6"/>
+            <ellipse cx="46" cy="57" rx="15" ry="14" fill="#fffbeb"/>
+            <circle cx="28" cy="24" r="7" fill="#fcd34d" stroke="#92400e" stroke-width="2.4"/><circle cx="28" cy="24" r="3.5" fill="#fda4af"/>
+            <circle cx="64" cy="24" r="7" fill="#fcd34d" stroke="#92400e" stroke-width="2.4"/><circle cx="64" cy="24" r="3.5" fill="#fda4af"/>
+            <circle cx="46" cy="36" r="21" fill="#fde68a" stroke="#92400e" stroke-width="2.6"/>
+            <ellipse cx="29" cy="43" rx="9" ry="7" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+            <ellipse cx="63" cy="43" rx="9" ry="7" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+            <ellipse cx="29" cy="44" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
+            <ellipse cx="63" cy="44" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
+            <circle cx="38" cy="33" r="3.4" fill="#1e293b"/><circle cx="37" cy="32" r="1.2" fill="#fff"/>
+            <circle cx="54" cy="33" r="3.4" fill="#1e293b"/><circle cx="53" cy="32" r="1.2" fill="#fff"/>
+            <polygon points="44,39 48,39 46,41.5" fill="#fb7185"/>
+            <!-- 手捧大葵花瓜子 -->
+            <ellipse cx="46" cy="54" rx="6" ry="9" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M46 46 V62 M43 49 Q46 54 43 60 M49 49 Q46 54 49 60" stroke="#e2e8f0" stroke-width="1.4" fill="none"/>
+          </svg>`;
+      } else if (s === 'tumble') {
+        // 🐹 滾輪煞車過猛翻肚暈頭轉向
+        this.bodyEl.innerHTML = `
+          <svg width="96" height="84" viewBox="0 0 96 84">
+            <circle cx="48" cy="44" r="34" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="4" stroke-dasharray="10 6"/>
+            <g transform="rotate(150 48 46)">
+              <ellipse cx="48" cy="48" rx="19" ry="15" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+              <circle cx="56" cy="36" r="15" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+              <path d="M50 32 L54 36 M54 32 L50 36 M60 32 L64 36 M64 32 L60 36" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <text x="16" y="18" font-size="14">💫</text><text x="72" y="22" font-size="13">⭐</text>
+          </svg>`;
+      } else {
+        // 🐹 透明滾輪奔跑（walk / sprint 渦輪加速）
+        const isFast = s === 'sprint';
+        this.bodyEl.innerHTML = `
+          <svg width="96" height="86" viewBox="0 0 96 86">
+            <ellipse cx="48" cy="79" rx="30" ry="5" fill="rgba(15,23,42,0.15)"/>
+            <circle cx="48" cy="43" r="35" fill="rgba(56,189,248,0.13)" stroke="${isFast ? '#f59e0b' : '#38bdf8'}" stroke-width="4"/>
+            <path d="M48 8 V78 M13 43 H83" stroke="${isFast ? '#fbbf24' : '#7dd3fc'}" stroke-width="1.8" opacity="0.65"/>
+            <ellipse cx="45" cy="52" rx="18" ry="13" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+            <ellipse cx="46" cy="55" rx="12" ry="8" fill="#fffbeb"/>
+            <circle cx="58" cy="38" r="15" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+            <circle cx="52" cy="25" r="5" fill="#fcd34d" stroke="#92400e" stroke-width="2"/>
+            <circle cx="65" cy="26" r="5" fill="#fcd34d" stroke="#92400e" stroke-width="2"/>
+            <circle cx="63" cy="36" r="3.2" fill="#1e293b"/><circle cx="62" cy="35" r="1.1" fill="#fff"/>
+            <ellipse cx="59" cy="43" rx="4.5" ry="3" fill="#fda4af" opacity="0.88"/>
+            <circle cx="72" cy="39" r="2.2" fill="#fb7185"/>
+            ${isFast ? '<path d="M6 34 H20 M4 44 H16 M8 54 H22" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>' : ''}
+          </svg>`;
+      }
+    } else if (t === 'capybara') {
+      if (s === 'spa') {
+        // 🦫 迷你木桶溫泉泡湯水豚君
+        this.bodyEl.innerHTML = `
+          <svg width="98" height="84" viewBox="0 0 98 84">
+            <ellipse cx="49" cy="76" rx="34" ry="5" fill="rgba(15,23,42,0.16)"/>
+            <!-- 圓滾滾水豚頭 -->
+            <ellipse cx="52" cy="38" rx="22" ry="17" fill="#a16207" stroke="#451a03" stroke-width="2.5"/>
+            <ellipse cx="64" cy="40" rx="10" ry="8" fill="#b45309"/>
+            <circle cx="38" cy="24" r="5" fill="#854d0e" stroke="#451a03" stroke-width="2.2"/>
+            <!-- 頭頂小橘子 -->
+            <circle cx="49" cy="18" r="8" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+            <path d="M49 10 Q54 6 57 10" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- 淡定閉眼 -->
+            <path d="M46 37 H55" stroke="#271204" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="52" cy="43" rx="4" ry="2.2" fill="#fda4af" opacity="0.7"/>
+            <!-- 溫泉水面與木桶 -->
+            <rect x="14" y="48" width="70" height="26" rx="10" fill="#d97706" stroke="#78350f" stroke-width="2.6"/>
+            <ellipse cx="49" cy="50" rx="33" ry="6" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/>
+            <line x1="16" y1="62" x2="82" y2="62" stroke="#78350f" stroke-width="2.4"/>
+          </svg>`;
+      } else {
+        // 🦫 頭頂橘子淡定慢走 / 橘子彈跳 (bounce) / 雙橘疊疊樂 (cheer)
+        const orangeY = s === 'bounce' ? 4 : 16;
+        const extraOrange = s === 'cheer'
+          ? `<circle cx="62" cy="8" r="6.5" fill="#f97316" stroke="#c2410c" stroke-width="1.8"/><path d="M62 2 Q66 -1 69 2" stroke="#16a34a" stroke-width="2" fill="none"/>`
+          : '';
+        this.bodyEl.innerHTML = `
+          <svg width="98" height="84" viewBox="0 0 98 84">
+            <ellipse cx="48" cy="76" rx="34" ry="5" fill="rgba(15,23,42,0.15)"/>
+            <ellipse cx="42" cy="56" rx="28" ry="18" fill="#a16207" stroke="#451a03" stroke-width="2.6"/>
+            <rect x="22" y="66" width="9" height="10" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+            <rect x="54" y="66" width="9" height="10" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+            <ellipse cx="64" cy="40" rx="21" ry="15" fill="#a16207" stroke="#451a03" stroke-width="2.6"/>
+            <circle cx="51" cy="27" r="5" fill="#854d0e" stroke="#451a03" stroke-width="2.2"/>
+            <!-- 淡定一字眼 -->
+            <path d="M62 38 H70" stroke="#271204" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="66" cy="44" rx="4" ry="2.2" fill="#fda4af" opacity="0.7"/>
+            <path d="M77 44 Q82 47 84 44" stroke="#271204" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- 頭頂小橘子 -->
+            <circle cx="62" cy="${orangeY + 5}" r="7.5" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+            <path d="M62 ${orangeY - 2} Q67 ${orangeY - 6} 70 ${orangeY - 2}" stroke="#16a34a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            ${extraOrange}
+          </svg>`;
+      }
+    } else if (t === 'penguin') {
+      if (s === 'slide') {
+        // 🐧 肚皮貼地高速滑冰企鵝
+        this.bodyEl.innerHTML = `
+          <svg width="104" height="68" viewBox="0 0 104 68">
+            <ellipse cx="52" cy="60" rx="40" ry="5" fill="rgba(56,189,248,0.28)"/>
+            <ellipse cx="50" cy="44" rx="34" ry="16" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
+            <ellipse cx="52" cy="50" rx="28" ry="9" fill="#ffffff"/>
+            <circle cx="76" cy="34" r="16" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
+            <ellipse cx="80" cy="37" rx="11" ry="10" fill="#ffffff"/>
+            <circle cx="82" cy="33" r="3" fill="#0f172a"/><circle cx="81" cy="32" r="1.1" fill="#fff"/>
+            <ellipse cx="78" cy="39" rx="3.5" ry="2" fill="#fda4af"/>
+            <polygon points="88,35 100,38 88,42" fill="#fb923c" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M22 40 L6 32" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+            <text x="6" y="20" font-size="14">❄️</text>
+          </svg>`;
+      } else {
+        // 🐧 呆萌企鵝搖擺走 / 滑倒冒星星 (slip)
+        const dizzy = s === 'slip';
+        this.bodyEl.innerHTML = `
+          <svg width="88" height="86" viewBox="0 0 88 86">
+            <ellipse cx="44" cy="78" rx="26" ry="5" fill="rgba(15,23,42,0.15)"/>
+            <ellipse cx="34" cy="75" rx="9" ry="4.5" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+            <ellipse cx="54" cy="75" rx="9" ry="4.5" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+            <ellipse cx="44" cy="50" rx="24" ry="25" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
+            <ellipse cx="46" cy="54" rx="17" ry="19" fill="#ffffff"/>
+            <!-- 兩側小翅膀 -->
+            <ellipse cx="19" cy="${dizzy ? 38 : 50}" rx="6" ry="13" transform="rotate(${dizzy ? -45 : 18} 19 46)" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
+            <ellipse cx="69" cy="${dizzy ? 38 : 50}" rx="6" ry="13" transform="rotate(${dizzy ? 45 : -18} 69 46)" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="44" cy="30" r="19" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
+            <ellipse cx="45" cy="34" rx="14" ry="12" fill="#ffffff"/>
+            ${dizzy
+              ? '<path d="M35 28 L41 34 M41 28 L35 34 M49 28 L55 34 M55 28 L49 34" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/><text x="64" y="16" font-size="14">💫</text>'
+              : '<circle cx="38" cy="30" r="3.4" fill="#0f172a"/><circle cx="37" cy="29" r="1.2" fill="#fff"/><circle cx="52" cy="30" r="3.4" fill="#0f172a"/><circle cx="51" cy="29" r="1.2" fill="#fff"/>'}
+            <ellipse cx="33" cy="36" rx="4" ry="2.2" fill="#fda4af" opacity="0.85"/>
+            <ellipse cx="57" cy="36" rx="4" ry="2.2" fill="#fda4af" opacity="0.85"/>
+            <polygon points="41,35 49,35 45,42" fill="#fb923c" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>`;
+      }
+    } else if (t === 'panda') {
+      if (s === 'roll') {
+        // 🐼 圓滾滾黑白熊貓球
+        this.bodyEl.innerHTML = `
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="30" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+            <path d="M12 30 Q40 20 68 30 L68 46 Q40 54 12 46 Z" fill="#1e293b"/>
+            <circle cx="22" cy="18" r="8" fill="#1e293b"/><circle cx="58" cy="18" r="8" fill="#1e293b"/>
+            <ellipse cx="30" cy="36" rx="5.5" ry="4.5" fill="#0f172a"/><circle cx="30" cy="35" r="2" fill="#fff"/>
+            <ellipse cx="50" cy="36" rx="5.5" ry="4.5" fill="#0f172a"/><circle cx="50" cy="35" r="2" fill="#fff"/>
+          </svg>`;
+      } else {
+        // 🐼 啃竹子／揮竹子應援／慢走胖熊貓
+        const hasBamboo = s === 'bamboo' || s === 'cheer';
+        this.bodyEl.innerHTML = `
+          <svg width="96" height="86" viewBox="0 0 96 86">
+            <ellipse cx="46" cy="78" rx="28" ry="5" fill="rgba(15,23,42,0.15)"/>
+            <ellipse cx="46" cy="56" rx="24" ry="20" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+            <path d="M24 46 Q46 54 68 46 L68 57 Q46 65 24 57 Z" fill="#1e293b"/>
+            <circle cx="30" cy="72" r="8" fill="#1e293b"/><circle cx="62" cy="72" r="8" fill="#1e293b"/>
+            <circle cx="26" cy="18" r="8.5" fill="#1e293b"/><circle cx="66" cy="18" r="8.5" fill="#1e293b"/>
+            <circle cx="46" cy="33" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+            <ellipse cx="36" cy="33" rx="6.5" ry="5" transform="rotate(-15 36 33)" fill="#1e293b"/>
+            <ellipse cx="56" cy="33" rx="6.5" ry="5" transform="rotate(15 56 33)" fill="#1e293b"/>
+            <circle cx="36" cy="32" r="2.2" fill="#ffffff"/><circle cx="56" cy="32" r="2.2" fill="#ffffff"/>
+            <ellipse cx="29" cy="40" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.85"/>
+            <ellipse cx="63" cy="40" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.85"/>
+            <ellipse cx="46" cy="39" rx="3.2" ry="2.2" fill="#0f172a"/>
+            <path d="M42 43 Q46 47 50 43" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            ${hasBamboo ? `<line x1="72" y1="64" x2="84" y2="18" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/><path d="M80 28 Q90 22 88 32" fill="#4ade80"/>${s === 'cheer' ? '<text x="72" y="14" font-size="14">✨</text>' : ''}` : ''}
+          </svg>`;
+      }
+    } else if (t === 'ufo') {
+      // 🛸 迷你幽浮外星人（懸浮／牽引光束／彩虹超光速／訊號干擾）
+      const isBeam = s === 'beam';
+      const isTurbo = s === 'turbo';
+      const isWobble = s === 'wobble';
+      this.bodyEl.innerHTML = `
+        <svg width="104" height="90" viewBox="0 0 104 90">
+          ${isBeam ? '<polygon points="34,54 70,54 88,88 16,88" fill="rgba(56,189,248,0.28)" stroke="rgba(56,189,248,0.55)" stroke-width="1.5" stroke-dasharray="4 3"/>' : ''}
+          ${isTurbo ? '<path d="M4 42 H22 M2 48 H18 M6 54 H24" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/><path d="M8 45 H22" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>' : ''}
+          <g transform="${isWobble ? 'rotate(-14 52 44)' : ''}">
+            <!-- 玻璃罩與可愛綠外星人 -->
+            <path d="M30 40 C30 16 74 16 74 40 Z" fill="rgba(186,230,253,0.55)" stroke="#0284c7" stroke-width="2.4"/>
+            <line x1="44" y1="22" x2="40" y2="12" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="11" r="3" fill="#4ade80"/>
+            <line x1="60" y1="22" x2="64" y2="12" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><circle cx="64" cy="11" r="3" fill="#4ade80"/>
+            <circle cx="52" cy="31" r="12" fill="#4ade80" stroke="#166534" stroke-width="2"/>
+            <circle cx="47" cy="30" r="3.2" fill="#0f172a"/><circle cx="46" cy="29" r="1.1" fill="#fff"/>
+            <circle cx="57" cy="30" r="3.2" fill="#0f172a"/><circle cx="56" cy="29" r="1.1" fill="#fff"/>
+            <path d="M48 36 Q52 39 56 36" stroke="#166534" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <!-- 銀色飛碟本體＋霓虹燈珠 -->
+            <ellipse cx="52" cy="46" rx="38" ry="12" fill="#cbd5e1" stroke="#334155" stroke-width="2.6"/>
+            <ellipse cx="52" cy="49" rx="22" ry="6" fill="#64748b"/>
+            <circle cx="28" cy="46" r="3.2" fill="#facc15"/>
+            <circle cx="44" cy="49" r="3.2" fill="#38bdf8"/>
+            <circle cx="60" cy="49" r="3.2" fill="#f472b6"/>
+            <circle cx="76" cy="46" r="3.2" fill="#4ade80"/>
+          </g>
+        </svg>`;
     }
   },
 
@@ -538,8 +798,8 @@ const PetEngine = {
         this.lastDustAt = now;
         this.spawnDust(this.x + (this.dir > 0 ? 4 : 64));
       }
-    } else if (this.activeType === 'dino' && this.state === 'roll') {
-      // 🦖 恐龍縮球滾 3 圈：沿地面水平翻滾＋彈跳拋物線＋塵土
+    } else if ((this.activeType === 'dino' || this.activeType === 'panda') && this.state === 'roll') {
+      // 🦖🐼 縮球翻滾：沿地面水平翻滾＋彈跳拋物線＋塵土
       this.x += this.dir * 175 * dt;
       if (this.x <= minX || this.x >= maxX) {
         this.x = Math.max(minX, Math.min(maxX, this.x));
@@ -551,15 +811,27 @@ const PetEngine = {
         this.lastDustAt = now;
         this.spawnDust(this.x + 28);
       }
+    } else if (this.activeType === 'ufo') {
+      // 🛸 迷你幽浮漂浮飛行（上下正弦懸浮＋曲速飆行）
+      const hoverY = -14 + Math.sin(now / 260) * 7;
+      this.yOffset = hoverY;
+      const spd = this.state === 'turbo' ? 280 : (this.state === 'walk' ? 92 : 0);
+      if (spd > 0) {
+        this.x += this.dir * spd * dt;
+        if (this.x <= minX || this.x >= maxX) {
+          this.x = Math.max(minX, Math.min(maxX, this.x));
+          this.dir = -this.dir;
+        }
+      }
     } else {
       this.yOffset = 0;
       let speedPx = 0;
-      if (this.state === 'walk') speedPx = (this.activeType === 'dino') ? 80 : 58;
-      else if (this.state === 'sprint') speedPx = 240;
+      if (this.state === 'walk') speedPx = (this.activeType === 'dino' || this.activeType === 'hamster') ? 82 : (this.activeType === 'capybara' ? 36 : 58);
+      else if (this.state === 'sprint' || this.state === 'slide') speedPx = 245;
 
       if (speedPx > 0) {
         this.x += this.dir * speedPx * dt;
-        if (this.state === 'sprint' && now - this.lastDustAt > 180) {
+        if ((this.state === 'sprint' || this.state === 'slide') && now - this.lastDustAt > 180) {
           this.lastDustAt = now;
           this.spawnDust(this.x + (this.dir > 0 ? 4 : 74));
         }

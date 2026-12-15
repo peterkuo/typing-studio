@@ -1866,6 +1866,14 @@ body.fx-screen-shake {
               <div data-i18n="optActiveFingersDesc" class="text-[11px] opacity-70">點按任一手指即可停用並自動將其按鍵分配給最近可用手指；未指派到鍵位的手指與空手掌會自動隱藏。</div>
             </div>
             <div id="active-fingers-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-400/20 text-[11px]">
+              <span data-i18n="optSpaceThumbLbl" class="font-bold opacity-80">␣ 空白鍵 (Space) 慣用拇指：</span>
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" data-space-thumb="thumb" data-i18n="optSpaceThumbBoth" class="space-thumb-btn px-2.5 py-1 rounded-lg border border-slate-400/30 font-bold transition cursor-pointer">👍 雙大拇指皆可</button>
+                <button type="button" data-space-thumb="lthumb" data-i18n="optSpaceThumbLeft" class="space-thumb-btn px-2.5 py-1 rounded-lg border border-slate-400/30 font-bold transition cursor-pointer">👈 只用左大拇指</button>
+                <button type="button" data-space-thumb="rthumb" data-i18n="optSpaceThumbRight" class="space-thumb-btn px-2.5 py-1 rounded-lg border border-slate-400/30 font-bold transition cursor-pointer">👉 只用右大拇指</button>
+              </div>
+            </div>
           </div>
 
           <div class="flex flex-col gap-2">
@@ -2960,6 +2968,10 @@ const I18N = {
     optFingerRightOnly: '✋ 純右手單手',
     optActiveFingersTitle: '🖐️ 可用手指設定（支援缺指／單手自訂）',
     optActiveFingersDesc: '點按任一手指即可停用並自動將其按鍵分配給最近可用手指；未指派到鍵位的手指與空手掌會自動隱藏。',
+    optSpaceThumbLbl: '␣ 空白鍵 (Space) 慣用拇指：',
+    optSpaceThumbBoth: '👍 雙大拇指皆可',
+    optSpaceThumbLeft: '👈 只用左大拇指',
+    optSpaceThumbRight: '👉 只用右大拇指',
     dailyGoalTitle: '🔥 今日練習目標',
     mistakeBookTitle: '📖 錯字單字本',
     mistakeBookEmpty: '目前沒有錯字紀錄，繼續保持！',
@@ -2978,6 +2990,16 @@ const I18N = {
     dictationTipBanner: '🎧 聽寫背單字已開啟！按 Tab 可偷看 1.5 秒提示（不扣分），按 Enter／Space 重聽發音。',
     growthChartTitle: '📈 個人成長趨勢圖（最近 20 次）',
     growthChartEmpty: '完成 2 次以上練習即可看見你的速度與準確率成長曲線！',
+    modPetHamster: '暴走滾輪倉鼠',
+    modPetHamsterDesc: '透明滾輪渦輪狂奔、偷塞瓜子，煞車過猛直接翻車！',
+    modPetCapybara: '橘子水豚君',
+    modPetCapybaraDesc: '頭頂橘子淡定慢步、泡湯冒煙，打錯字橘子彈起再穩接！',
+    modPetPenguin: '肚皮滑冰企鵝',
+    modPetPenguinDesc: '搖擺走路、連擊肚皮高速滑冰，打錯字打滑冒星星！',
+    modPetPanda: '滾滾啃竹熊貓',
+    modPetPandaDesc: '卡滋啃竹子、縮成熊貓球翻滾、連擊揮竹子螢光棒應援！',
+    modPetUfo: '迷你幽浮外星人',
+    modPetUfoDesc: '低空懸浮射出掃描光束，高速連擊開啟彩虹曲速引擎！',
     jaDeck_ja_kana_basic: '🇯🇵 五十音・基礎單字 (國小入門)',
     jaDeck_ja_daily_core: '🗾 日常・學校高頻核心語彙',
     koDeck_ko_basic: '🇰🇷 基礎韓文單字 (國小入門)',
@@ -3513,6 +3535,10 @@ const I18N = {
     optFingerRightOnly: '✋ Right-Hand Only',
     optActiveFingersTitle: '🖐️ Active Fingers (Adaptive / Missing-Finger Support)',
     optActiveFingersDesc: 'Click any finger to disable it and auto-reassign its keys to the nearest active finger. Unused fingers and empty palms are automatically hidden.',
+    optSpaceThumbLbl: '␣ Spacebar Thumb:',
+    optSpaceThumbBoth: '👍 Both Thumbs',
+    optSpaceThumbLeft: '👈 Left Thumb Only',
+    optSpaceThumbRight: '👉 Right Thumb Only',
     dailyGoalTitle: '🔥 Daily Practice Goal',
     mistakeBookTitle: '📖 Mistake Notebook',
     mistakeBookEmpty: 'No missed words yet — keep it up!',
@@ -3531,6 +3557,16 @@ const I18N = {
     dictationTipBanner: '🎧 Audio Dictation ON! Press Tab to peek for 1.5s (no penalty), Enter/Space to replay.',
     growthChartTitle: '📈 Personal Growth Trend (Last 20 Sessions)',
     growthChartEmpty: 'Complete 2+ sessions to see your speed & accuracy growth curve!',
+    modPetHamster: 'Turbo Hamster',
+    modPetHamsterDesc: 'Runs in a spinning wheel, stuffs cheeks with seeds & tumbles on mistakes!',
+    modPetCapybara: 'Zen Capybara',
+    modPetCapybaraDesc: 'Strolls with a tangerine on its head, soaks in a spa & calmly catches bounces!',
+    modPetPenguin: 'Sliding Penguin',
+    modPetPenguinDesc: 'Waddles, zooms on its belly during combos & slips with dizzy stars!',
+    modPetPanda: 'Rolling Panda',
+    modPetPandaDesc: 'Munches bamboo, rolls into a panda ball & waves a bamboo glowstick!',
+    modPetUfo: 'Mini UFO Alien',
+    modPetUfoDesc: 'Hovers with a tractor beam & blasts rainbow warp drive on streaks!',
     jaDeck_ja_kana_basic: '🇯🇵 Basic Kana & Beginner Words',
     jaDeck_ja_daily_core: '🗾 Daily & School Core Japanese',
     koDeck_ko_basic: '🇰🇷 Basic Hangul Words (Beginner)',
@@ -5709,10 +5745,14 @@ function buildOverridesForActiveFingers(activeFingerIds, currentOverrides) {
  * 3. 若整隻手都沒有任何用到的手指，完全不繪製該手掌
  * 4. 若手指的按鍵已重新分配（如單手／缺指），自動將手指停在所負責基準排鍵位的幾何中心
  */
-function buildFloatingHandsSVG(fingerOverrides) {
+function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
   const effOverrides = (fingerOverrides !== undefined)
     ? fingerOverrides
     : ((typeof state !== 'undefined' && state.options && state.options.fingerOverrides) || {});
+  const effDisabled = Array.isArray(disabledFingers)
+    ? disabledFingers
+    : ((typeof state !== 'undefined' && state.options && Array.isArray(state.options.disabledFingers)) ? state.options.disabledFingers : []);
+  const disabledSet = new Set(effDisabled);
   alignSpacebarToPhysicalSpan();
   const svg = document.getElementById('floating-hands-svg');
   if (!svg) return;
@@ -5742,14 +5782,13 @@ function buildFloatingHandsSVG(fingerOverrides) {
   const byOffMap = { lp: 8, lr: 0, lm: -2, li: 5, ri: 5, rm: -2, rr: 0, rp: 8 };
 
   const computeFingerRestPos = (fid) => {
+    if (disabledSet.has(fid)) return null;
     const codes = assigned[fid] || [];
     if (codes.length === 0) return null;
     const stdKey = STD_HOME_KEY_BY_FINGER[fid];
-    // 若未自訂，或該指仍負責自己的標準基準鍵且鍵數未大幅擴張（<=6 鍵），維持經典基準鍵位
     if (stdPos[fid] && (!hasAnyCustom || (codes.includes(stdKey) && codes.length <= 6))) {
       return { x: stdPos[fid].x, y: stdPos[fid].y };
     }
-    // 優先取該指負責的「基準排 (Home Row)」按鍵中心，若無則取全部負責按鍵中心
     const homeCodes = codes.filter(c => HOME_ROW_CODES.has(c));
     const sample = homeCodes.length > 0 ? homeCodes : codes;
     const pts = sample.map(c => getKeyCenterInWrapper(c)).filter(Boolean);
@@ -5779,10 +5818,13 @@ function buildFloatingHandsSVG(fingerOverrides) {
       });
     });
 
-    const hasThumb = (assigned[thumbId] || []).length > 0;
-    if (fingers.length === 0 && !hasThumb) return '';
+    const thumbAssigned = (assigned[thumbId] || []).length > 0;
+    const thumbExplicitlyDisabled = disabledSet.has(thumbId);
+    // 若整隻手完全無任何可用非拇指且大拇指也沒分配到鍵位 → 整隻手掌不畫
+    if (fingers.length === 0 && (!thumbAssigned || thumbExplicitlyDisabled)) return '';
+    // 自然手形優先：只要該手掌有畫出來，除非使用者明確停用該大拇指，否則正常畫出大拇指（就算 Space 指定給另一邊大拇指也不會變四指怪手！）
+    const showThumb = !thumbExplicitlyDisabled && (fingers.length > 0 || thumbAssigned);
 
-    // 計算手掌左右邊界（完全貼合實際存在的可用手指）
     const xs = fingers.map(f => f.bx);
     const fallbackX = isLeft ? (kSp.x - kSp.w * 0.25) : (kSp.x + kSp.w * 0.25);
     let minX = xs.length ? Math.min(...xs) - 10 : fallbackX - kA.w * 0.7;
@@ -5795,7 +5837,7 @@ function buildFloatingHandsSVG(fingerOverrides) {
     }
     const midX = (minX + maxX) / 2;
 
-    if (hasThumb) {
+    if (showThumb) {
       const tBx = isLeft ? (maxX - kA.w * 0.22) : (minX + kA.w * 0.22);
       const tTx = isLeft
         ? Math.max(tBx + kA.w * 0.42, kSp.x - kSp.w * 0.17)
@@ -5821,7 +5863,7 @@ function buildFloatingHandsSVG(fingerOverrides) {
     return `<g data-hand="${side}" opacity="0.92"><path class="palm-shape" d="${palmD}" stroke-width="1.8" stroke-linejoin="round" />${fHtml}</g>`;
   };
 
-  svg.dataset.handSig = JSON.stringify(effOverrides || {});
+  svg.dataset.handSig = JSON.stringify({ o: effOverrides || {}, d: effDisabled });
   svg.innerHTML = buildHandData('left') + buildHandData('right');
 }
 
@@ -5843,9 +5885,10 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
 
   if (!showHands) return;
 
-  const sig = JSON.stringify(fingerOverrides || {});
+  const effDisabled = (typeof state !== 'undefined' && state.options && Array.isArray(state.options.disabledFingers)) ? state.options.disabledFingers : [];
+  const sig = JSON.stringify({ o: fingerOverrides || {}, d: effDisabled });
   if (!handsSvg.querySelector('g[data-finger]') || handsSvg.dataset.handSig !== sig) {
-    buildFloatingHandsSVG(fingerOverrides);
+    buildFloatingHandsSVG(fingerOverrides, effDisabled);
   }
 
   const cs = getComputedStyle(document.documentElement);
@@ -31390,6 +31433,64 @@ const GLOBAL_I18N_EXTRA = {
 })();
 
 
+// === PHASE_4_NEW_5_PETS_I18N ===
+(function () {
+  const pets5Patch = {
+    'zh-CN': { modPetHamster: '暴走滚轮仓鼠', modPetHamsterDesc: '透明滚轮涡轮狂奔、偷塞瓜子，刹车过猛直接翻车！', modPetCapybara: '橘子水豚君', modPetCapybaraDesc: '头顶橘子淡定慢步、泡汤冒烟，打错字橘子弹起再稳接！', modPetPenguin: '肚皮滑冰企鹅', modPetPenguinDesc: '摇摆走路、连击肚皮高速滑冰，打错字打滑冒星星！', modPetPanda: '滚滚啃竹熊猫', modPetPandaDesc: '卡滋啃竹子、缩成熊猫球翻滚、连击挥竹子荧光棒应援！', modPetUfo: '迷你幽浮外星人', modPetUfoDesc: '低空悬浮射出扫描光束，高速连击开启彩虹曲速引擎！' },
+    'ja':    { modPetHamster: '爆走回し車ハムスター', modPetHamsterDesc: '回し車でターボ疾走・ヒマワリの種モグモグ・急ブレーキで転倒！', modPetCapybara: 'みかんカピバラ', modPetCapybaraDesc: '頭にみかんを乗せて温泉リラックス、ミスしても冷静にキャッチ！', modPetPenguin: '腹すべりペンギン', modPetPenguinDesc: 'よちよち歩き、コンボで高速腹すべり、ミスでつるっと転ぶ！', modPetPanda: 'ころころパンダ', modPetPandaDesc: '笹をもぐもぐ、丸くなってゴロゴロ転がり、笹で全力応援！', modPetUfo: 'ミニUFO宇宙人', modPetUfoDesc: '空中浮遊＆スキャン光線、連打コンボで虹色ワープ加速！' },
+    'ko':    { modPetHamster: '폭주 쳇바퀴 햄스터', modPetHamsterDesc: '쳇바퀴 터보 질주, 해바라기씨 냠냠, 급브레이크에 빙글 넘어짐!', modPetCapybara: '귤 얹은 카피바라', modPetCapybaraDesc: '머리에 귤을 얹고 온천 힐링, 오타에도 침착하게 귤 받아내기!', modPetPenguin: '배치기 슬라이드 펭귄', modPetPenguinDesc: '뒤뚱뒤뚱 걷기, 콤보 시 배로 얼음 질주, 실수하면 미끄덩!', modPetPanda: '데굴데굴 판다', modPetPandaDesc: '대나무 아삭아삭, 판다 공처럼 굴러다니며 대나무 응원!', modPetUfo: '미니 UFO 외계인', modPetUfoDesc: '공중 부양 스캔 광선, 콤보 시 무지개 워프 엔진 가동!' },
+    'es':    { modPetHamster: 'Hámster Turbo', modPetHamsterDesc: 'Corre en su rueda, come pipas y da volteretas si fallas.', modPetCapybara: 'Capibara Zen', modPetCapybaraDesc: 'Pasea con una mandarina en la cabeza y se relaja en su spa.', modPetPenguin: 'Pingüino Deslizante', modPetPenguinDesc: 'Se desliza sobre la barriga en combos y patina al equivocarse.', modPetPanda: 'Panda Rodante', modPetPandaDesc: 'Come bambú, rueda como pelota y anima en tus rachas.', modPetUfo: 'Ovni Alien Mini', modPetUfoDesc: 'Flota con rayo tractor y activa el turbo arcoíris en combos.' },
+    'pt':    { modPetHamster: 'Hamster Turbo', modPetHamsterDesc: 'Corre na rodinha, enche as bochechas de sementes e capota ao errar!', modPetCapybara: 'Capivara Zen', modPetCapybaraDesc: 'Equilibra uma tangerina na cabeça e relaxa no ofurô.', modPetPenguin: 'Pinguim Patinador', modPetPenguinDesc: 'Desliza de barriga nos combos e escorrega se você errar!', modPetPanda: 'Panda Rolante', modPetPandaDesc: 'Come bambu, rola feito bola e torce com bambu brilhante!', modPetUfo: 'OVNI Alien Mini', modPetUfoDesc: 'Flutua com raio trator e ativa dobra arco-íris nas sequências!' },
+    'fr':    { modPetHamster: 'Hamster Turbo', modPetHamsterDesc: 'Court dans sa roue, grignote des graines et fait un tonneau en cas d’erreur !', modPetCapybara: 'Capybara Zen', modPetCapybaraDesc: 'Balade une mandarine sur la tête et se détend dans son spa.', modPetPenguin: 'Pingouin Glisseur', modPetPenguinDesc: 'Glisse sur le ventre en combo et dérape avec des étoiles !', modPetPanda: 'Panda Roulant', modPetPandaDesc: 'Croque du bambou, roule en boule et t’encourage !', modPetUfo: 'Mini OVNI Alien', modPetUfoDesc: 'Vole avec rayon tracteur et passe en hypervitesse arc-en-ciel !' },
+    'de':    { modPetHamster: 'Turbo-Hamster', modPetHamsterDesc: 'Rennt im Laufrad, hamstert Kerne und purzelt bei Fehlern!', modPetCapybara: 'Zen-Capybara', modPetCapybaraDesc: 'Balanciert eine Mandarine auf dem Kopf und entspannt im Spa.', modPetPenguin: 'Rutsch-Pinguin', modPetPenguinDesc: 'Flitzt bei Kombos auf dem Bauch und rutscht bei Fehlern aus!', modPetPanda: 'Roll-Panda', modPetPandaDesc: 'Knuspert Bambus, kugelt über den Boden und jubelt dir zu!', modPetUfo: 'Mini-UFO-Alien', modPetUfoDesc: 'Schwebt mit Traktorstrahl und zündet Regenbogen-Warp!' },
+    'it':    { modPetHamster: 'Criceto Turbo', modPetHamsterDesc: 'Corre nella ruota, sgranocchia semi e capitombola sugli errori!', modPetCapybara: 'Capibara Zen', modPetCapybaraDesc: 'Tiene un mandarino in testa e si rilassa alle terme.', modPetPenguin: 'Pinguino Scivolo', modPetPenguinDesc: 'Scivola sulla pancia in combo e pattina se sbagli!', modPetPanda: 'Panda Rotolante', modPetPandaDesc: 'Sgranocchia bambù, rotola a palla e fa il tifo per te!', modPetUfo: 'Mini UFO Alieno', modPetUfoDesc: 'Fluttua con raggio traente e attiva il turbo arcobaleno!' },
+    'tr':    { modPetHamster: 'Turbo Hamster', modPetHamsterDesc: 'Çarkta hızla koşar, çekirdek yer, hata yapınca takla atar!', modPetCapybara: 'Zen Kapibara', modPetCapybaraDesc: 'Başında mandalina taşır, kaplıcada keyif yapar.', modPetPenguin: 'Kayan Penguen', modPetPenguinDesc: 'Kombolarda karnının üstünde kayar, hatada yıldız görür!', modPetPanda: 'Yuvarlanan Panda', modPetPandaDesc: 'Bambu yer, top gibi yuvarlanır ve seni alkışlar!', modPetUfo: 'Mini UFO Uzaylı', modPetUfoDesc: 'Tarama ışınıyla süzülür, kombolarda gökkuşağı hızına geçer!' },
+    'id':    { modPetHamster: 'Hamster Turbo', modPetHamsterDesc: 'Lari kencang di roda, makan kuaci & jungkir balik saat salah!', modPetCapybara: 'Kapibara Zen', modPetCapybaraDesc: 'Bawa jeruk di kepala, berendam air hangat & tetap santai!', modPetPenguin: 'Penguin Meluncur', modPetPenguinDesc: 'Meluncur dengan perut saat kombo & terpeleset saat salah!', modPetPanda: 'Panda Menggelinding', modPetPandaDesc: 'Makan bambu, berguling seperti bola & menyemangatimu!', modPetUfo: 'Alien UFO Mini', modPetUfoDesc: 'Melayang dengan sinar pindai & melesat pelangi saat kombo!' },
+    'vi':    { modPetHamster: 'Hamster Chạy Bánh Xe', modPetHamsterDesc: 'Chạy turbo trong bánh xe, nhai hạt hướng dương & lộn nhào khi gõ sai!', modPetCapybara: 'Capybara Quả Quýt', modPetCapybaraDesc: 'Đội quýt đi dạo cực chill, tắm suối nước nóng siêu thư giãn!', modPetPenguin: 'Chim Cánh Cụt Trượt Bụng', modPetPenguinDesc: 'Lạch bạch đáng yêu, trượt bụng cực nhanh khi lên combo!', modPetPanda: 'Gấu Trúc Lăn Tròn', modPetPandaDesc: 'Gặm tre rôm rốp, cuộn tròn lăn lóc & vẫy tre cổ vũ!', modPetUfo: 'Người Ngoài Hành Tinh UFO', modPetUfoDesc: 'Bay lơ lửng chiếu tia quét & bật tốc độ cầu vồng khi combo!' },
+    'ru':    { modPetHamster: 'Турбо-хомяк', modPetHamsterDesc: 'Бежит в колесе, грызёт семечки и кувыркается при ошибках!', modPetCapybara: 'Дзен-капибара', modPetCapybaraDesc: 'Несёт мандарин на голове и отдыхает в мини-спа.', modPetPenguin: 'Пингвин на льду', modPetPenguinDesc: 'Скользит на животе в комбо и поскальзывается при ошибке!', modPetPanda: 'Панда-колобок', modPetPandaDesc: 'Хрустит бамбуком, катается шариком и болеет за тебя!', modPetUfo: 'Мини-НЛО пришелец', modPetUfoDesc: 'Парит с лучом сканера и включает радужный варп!' },
+    'ar':    { modPetHamster: 'هامستر العجلة السريع', modPetHamsterDesc: 'يركض بسرعة في العجلة ويأكل البذور ويتشقلب عند الخطأ!', modPetCapybara: 'كابيبارا البرتقالة', modPetCapybaraDesc: 'يمشي بهدوء مع برتقالة فوق رأسه ويسترخي في الينبوع الساخن!', modPetPenguin: 'بطريق التزلج', modPetPenguinDesc: 'يتزلج على بطنه عند السلاسل السريعة وينزلق عند الخطأ!', modPetPanda: 'باندا متدحرج', modPetPandaDesc: 'يأكل الخيزران ويتدحرج كالكرة ويشجعك بحماس!', modPetUfo: 'فضائي الصحن الطائر', modPetUfoDesc: 'يحوم بشعاع المسح وينطلق بقوس قزح عند السرعة!' },
+    'hi':    { modPetHamster: 'टर्बो हैम्स्टर', modPetHamsterDesc: 'पहिये में तेज़ दौड़ता है, बीज खाता है और गलती पर पलट जाता है!', modPetCapybara: 'ज़ेन कैपीबारा', modPetCapybaraDesc: 'सिर पर संतरा रखकर शांत टहलता है और गरम पानी में आराम करता है!', modPetPenguin: 'फिसलता पेंगुइन', modPetPenguinDesc: 'कॉम्बो पर पेट के बल फिसलता है और गलती पर चकरा जाता है!', modPetPanda: 'लुढ़कता पांडा', modPetPandaDesc: 'बांस चबाता है, गेंद बनकर लुढ़कता है और आपका उत्साह बढ़ाता है!', modPetUfo: 'मिनी यूएफओ एलियन', modPetUfoDesc: 'स्कैन किरण के साथ उड़ता है और कॉम्बो पर इंद्रधनुषी रफ्तार भरता है!' },
+    'th':    { modPetHamster: 'แฮมสเตอร์วงล้อเทอร์โบ', modPetHamsterDesc: 'วิ่งปั่นวงล้อสุดแรง แทะเมล็ดทานตะวัน และตีลังกาเมื่อพิมพ์ผิด!', modPetCapybara: 'คาปิบาร่าทูนส้ม', modPetCapybaraDesc: 'ทูนส้มเดินชิล แช่ออนเซ็น และรับส้มคืนอย่างใจเย็น!', modPetPenguin: 'เพนกวินไถลพุง', modPetPenguinDesc: 'เดินเตาะแตะ ไถลพุงซิ่งตอนคอมโบ และลื่นล้มเมื่อพิมพ์ผิด!', modPetPanda: 'แพนด้ากลิ้งกินไผ่', modPetPandaDesc: 'เคี้ยวไผ่กรุบกรอบ ม้วนตัวกลิ้ง และโบกไผ่เชียร์สุดพลัง!', modPetUfo: 'เอเลี่ยนจิ๋ว UFO', modPetUfoDesc: 'ลอยปล่อยลำแสงสแกน และเปิดวาร์ปสายรุ้งเมื่อคอมโบต่อเนื่อง!' }
+  };
+  for (const [lang, obj] of Object.entries(pets5Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();
+
+
+// === SPACE_THUMB_3WAY_I18N ===
+(function () {
+  const spaceThumbPatch = {
+    'zh-CN': { optSpaceThumbLbl: '␣ 空格键 (Space) 惯用拇指：', optSpaceThumbBoth: '👍 双大拇指皆可', optSpaceThumbLeft: '👈 只用左大拇指', optSpaceThumbRight: '👉 只用右大拇指' },
+    'ja':    { optSpaceThumbLbl: '␣ スペースキーの親指：', optSpaceThumbBoth: '👍 両方の親指', optSpaceThumbLeft: '👈 左親指のみ', optSpaceThumbRight: '👉 右親指のみ' },
+    'ko':    { optSpaceThumbLbl: '␣ 스페이스바 엄지:', optSpaceThumbBoth: '👍 양쪽 엄지 모두', optSpaceThumbLeft: '👈 왼쪽 엄지만', optSpaceThumbRight: '👉 오른쪽 엄지만' },
+    'es':    { optSpaceThumbLbl: '␣ Pulgar para Espacio:', optSpaceThumbBoth: '👍 Ambos pulgares', optSpaceThumbLeft: '👈 Solo pulgar izq.', optSpaceThumbRight: '👉 Solo pulgar der.' },
+    'pt':    { optSpaceThumbLbl: '␣ Polegar para Espaço:', optSpaceThumbBoth: '👍 Ambos polegares', optSpaceThumbLeft: '👈 Só polegar esq.', optSpaceThumbRight: '👉 Só polegar dir.' },
+    'fr':    { optSpaceThumbLbl: '␣ Pouce pour Espace :', optSpaceThumbBoth: '👍 Les deux pouces', optSpaceThumbLeft: '👈 Pouce gauche seul', optSpaceThumbRight: '👉 Pouce droit seul' },
+    'de':    { optSpaceThumbLbl: '␣ Daumen für Leertaste:', optSpaceThumbBoth: '👍 Beide Daumen', optSpaceThumbLeft: '👈 Nur linker Daumen', optSpaceThumbRight: '👉 Nur rechter Daumen' },
+    'it':    { optSpaceThumbLbl: '␣ Pollice per Spazio:', optSpaceThumbBoth: '👍 Entrambi i pollici', optSpaceThumbLeft: '👈 Solo pollice sin.', optSpaceThumbRight: '👉 Solo pollice des.' },
+    'tr':    { optSpaceThumbLbl: '␣ Boşluk Tuşu Başparmağı:', optSpaceThumbBoth: '👍 Her İki Başparmak', optSpaceThumbLeft: '👈 Sadece Sol Başparmak', optSpaceThumbRight: '👉 Sadece Sağ Başparmak' },
+    'id':    { optSpaceThumbLbl: '␣ Ibu Jari Spasi:', optSpaceThumbBoth: '👍 Kedua Ibu Jari', optSpaceThumbLeft: '👈 Ibu Jari Kiri Saja', optSpaceThumbRight: '👉 Ibu Jari Kanan Saja' },
+    'vi':    { optSpaceThumbLbl: '␣ Ngón cái bấm Space:', optSpaceThumbBoth: '👍 Cả hai ngón cái', optSpaceThumbLeft: '👈 Chỉ ngón cái trái', optSpaceThumbRight: '👉 Chỉ ngón cái phải' },
+    'ru':    { optSpaceThumbLbl: '␣ Большой палец (Пробел):', optSpaceThumbBoth: '👍 Оба больших пальца', optSpaceThumbLeft: '👈 Только левый', optSpaceThumbRight: '👉 Только правый' },
+    'ar':    { optSpaceThumbLbl: '␣ إبهام مفتاح المسافة:', optSpaceThumbBoth: '👍 كلا الإبهامين', optSpaceThumbLeft: '👈 الإبهام الأيسر فقط', optSpaceThumbRight: '👉 الإبهام الأيمن فقط' },
+    'hi':    { optSpaceThumbLbl: '␣ स्पेसबार अंगूठा:', optSpaceThumbBoth: '👍 दोनों अंगूठे', optSpaceThumbLeft: '👈 केवल बायाँ अंगूठा', optSpaceThumbRight: '👉 केवल दायाँ अंगूठा' },
+    'th':    { optSpaceThumbLbl: '␣ นิ้วโป้งกด Space:', optSpaceThumbBoth: '👍 ใช้ได้ทั้งสองนิ้วโป้ง', optSpaceThumbLeft: '👈 นิ้วโป้งซ้ายเท่านั้น', optSpaceThumbRight: '👉 นิ้วโป้งขวาเท่านั้น' }
+  };
+  for (const [lang, obj] of Object.entries(spaceThumbPatch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();
+
+
 /* === js/gloss_matrix.js === */
 // =============================================================================
 // 17x17 跨語言詞彙釋義矩陣 (Cross-Language Word Gloss Matrix)
@@ -43832,7 +43933,7 @@ function normalizeGamifyPlugins(raw) {
   } else if (raw.cheers === false) {
     base.voiceFx = 'off';
   }
-  if (typeof raw.petFx === 'string' && ['off', 'cat', 'dog', 'dino'].includes(raw.petFx)) {
+  if (typeof raw.petFx === 'string' && ['off', 'cat', 'dog', 'dino', 'hamster', 'capybara', 'penguin', 'panda', 'ufo'].includes(raw.petFx)) {
     base.petFx = raw.petFx;
   }
   if (typeof raw.rolling10s === 'boolean') base.rolling10s = raw.rolling10s;
@@ -45071,7 +45172,7 @@ const PetEngine = {
   },
 
   setType(petType) {
-    const valid = ['off', 'cat', 'dog', 'dino'].includes(petType) ? petType : 'off';
+    const valid = ['off', 'cat', 'dog', 'dino', 'hamster', 'capybara', 'penguin', 'panda', 'ufo'].includes(petType) ? petType : 'off';
     const shouldShow = valid !== 'off'
       && typeof isGamifyMasterOn === 'function' && isGamifyMasterOn()
       && typeof state !== 'undefined' && (state.tab === 'lessons' || state.tab === 'words');
@@ -45199,6 +45300,33 @@ const PetEngine = {
       } else if (nextState === 'roll') {
         this.say(isEn ? 'Dino Ball Roll!! 🌀' : '縮成恐龍球滾滾滾！🌀', 1800);
       }
+    } else if (this.activeType === 'hamster') {
+      if (nextState === 'sprint') this.say(isEn ? 'TURBO WHEEL!! ⚡' : '滾輪超光速發電中！⚡', 1800);
+      else if (nextState === 'munch') this.say(isEn ? 'Cheeks full of seeds~ 🌻' : '兩頰塞滿瓜子庫存 🌻', 2100);
+      else if (nextState === 'tumble') this.say(isEn ? 'Whoa! Brake too hard! 😵' : '煞車太急翻車啦 😵', 1500);
+    } else if (this.activeType === 'capybara') {
+      if (nextState === 'spa') {
+        this.say(isEn ? 'Hot spring zen~ ♨️' : '泡湯放空中～♨️', 2600);
+        this.spawnProp(
+          `<svg width="46" height="36" viewBox="0 0 46 36"><path d="M12 30 Q8 20 14 12 M23 32 Q28 20 22 10 M34 30 Q30 18 36 12" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/></svg>`,
+          this.x + 24, 68, 2500, 'fx-pet-dust'
+        );
+      } else if (nextState === 'bounce') this.say(isEn ? 'Whoa... caught it! 🍊' : '橘子飛起來…穩接！🍊', 1600);
+      else if (nextState === 'cheer') this.say(isEn ? 'Double Zen Stack! 🍊🍊' : '雙橘子淡定應援 🍊🍊', 2000);
+    } else if (this.activeType === 'penguin') {
+      if (nextState === 'slide') {
+        this.say(isEn ? 'Wheee! Belly Slide!! ❄️' : '咻——肚皮滑冰衝刺！❄️', 1900);
+      } else if (nextState === 'slip') {
+        this.say(isEn ? 'Whoops! Slippery ice! 💫' : '哇！冰面太滑啦！💫', 1500);
+      }
+    } else if (this.activeType === 'panda') {
+      if (nextState === 'bamboo') this.say(isEn ? 'Crunch crunch~ 🎋' : '卡滋卡滋超好吃 🎋', 2300);
+      else if (nextState === 'roll') this.say(isEn ? 'Panda Ball Roll! 🌀' : '圓滾滾熊貓翻滾術！🌀', 1800);
+      else if (nextState === 'cheer') this.say(isEn ? 'Bamboo Glowstick!! ✨' : '竹子螢光棒應援！✨', 2000);
+    } else if (this.activeType === 'ufo') {
+      if (nextState === 'beam') this.say(isEn ? 'Scanning typing pro... 🛸' : '掃描地球打字高手中 🛸', 2300);
+      else if (nextState === 'turbo') this.say(isEn ? 'Warp Drive ON!! 🌈' : '曲速引擎全開！！🌈', 1800);
+      else if (nextState === 'wobble') this.say(isEn ? 'Signal glitch!! ⚡' : '訊號干擾晃一下！⚡', 1400);
     }
   },
 
@@ -45240,22 +45368,59 @@ const PetEngine = {
       } else {
         this.enterState('walk', 2000);
       }
+    } else if (this.activeType === 'hamster') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2400 + Math.random() * 2000);
+      } else if (r < 0.45) this.enterState('munch', 2600);
+      else this.enterState('sprint', 2100);
+    } else if (this.activeType === 'capybara') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 3000 + Math.random() * 2000);
+      } else if (r < 0.55) this.enterState('spa', 3400);
+      else this.enterState('cheer', 2400);
+    } else if (this.activeType === 'penguin') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2200 + Math.random() * 1800);
+      } else if (r < 0.58) this.enterState('slide', 2300);
+      else this.enterState('slip', 1500);
+    } else if (this.activeType === 'panda') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2400 + Math.random() * 1800);
+      } else if (r < 0.45) this.enterState('bamboo', 2900);
+      else if (r < 0.80) this.enterState('roll', 1900);
+      else this.enterState('cheer', 2100);
+    } else if (this.activeType === 'ufo') {
+      if (this.state !== 'walk') {
+        this.dir = Math.random() < 0.5 ? 1 : -1;
+        this.enterState('walk', 2600 + Math.random() * 1800);
+      } else if (r < 0.55) this.enterState('beam', 2600);
+      else this.enterState('turbo', 2000);
     }
   },
 
   reactToTyping(eventType) {
     if (this.activeType === 'off' || !this.rootEl) return;
     if (eventType === 'mistake') {
-      if (this.activeType === 'cat' && this.state !== 'scratch') {
-        this.enterState('scratch', 1600);
-      } else if (this.activeType === 'dog' && this.state === 'walk') {
-        this.enterState(Math.random() < 0.5 ? 'pee' : 'pant', 2200);
-      } else if (this.activeType === 'dino' && (this.state === 'walk' || this.state === 'sprint')) {
-        this.enterState('fall', 1250);
-      }
+      if (this.activeType === 'cat' && this.state !== 'scratch') this.enterState('scratch', 1600);
+      else if (this.activeType === 'dog' && this.state === 'walk') this.enterState(Math.random() < 0.5 ? 'pee' : 'pant', 2200);
+      else if (this.activeType === 'dino' && (this.state === 'walk' || this.state === 'sprint')) this.enterState('fall', 1250);
+      else if (this.activeType === 'hamster' && this.state !== 'tumble') this.enterState('tumble', 1450);
+      else if (this.activeType === 'capybara' && this.state !== 'bounce') this.enterState('bounce', 1500);
+      else if (this.activeType === 'penguin' && this.state !== 'slip') this.enterState('slip', 1450);
+      else if (this.activeType === 'panda' && this.state !== 'roll') this.enterState('roll', 1700);
+      else if (this.activeType === 'ufo' && this.state !== 'wobble') this.enterState('wobble', 1350);
     } else if (eventType === 'excited') {
       if (this.activeType === 'dog' && this.state !== 'spin') this.enterState('spin', 2200);
       else if (this.activeType === 'dino' && this.state === 'walk') this.enterState('sprint', 2500);
+      else if (this.activeType === 'hamster') this.enterState('sprint', 2400);
+      else if (this.activeType === 'capybara') this.enterState('cheer', 2400);
+      else if (this.activeType === 'penguin') this.enterState('slide', 2400);
+      else if (this.activeType === 'panda') this.enterState('cheer', 2400);
+      else if (this.activeType === 'ufo') this.enterState('turbo', 2300);
     }
   },
 
@@ -45521,6 +45686,202 @@ const PetEngine = {
             <path d="M68 33 Q78 36 85 31" stroke="#166534" stroke-width="2.2" fill="none" stroke-linecap="round"/>
           </svg>`;
       }
+    } else if (t === 'hamster') {
+      if (s === 'munch') {
+        // 🐹 雙頰塞滿瓜子的圓滾滾倉鼠
+        this.bodyEl.innerHTML = `
+          <svg width="92" height="82" viewBox="0 0 92 82">
+            <ellipse cx="46" cy="74" rx="28" ry="5" fill="rgba(15,23,42,0.14)"/>
+            <ellipse cx="46" cy="54" rx="24" ry="20" fill="#fde68a" stroke="#92400e" stroke-width="2.6"/>
+            <ellipse cx="46" cy="57" rx="15" ry="14" fill="#fffbeb"/>
+            <circle cx="28" cy="24" r="7" fill="#fcd34d" stroke="#92400e" stroke-width="2.4"/><circle cx="28" cy="24" r="3.5" fill="#fda4af"/>
+            <circle cx="64" cy="24" r="7" fill="#fcd34d" stroke="#92400e" stroke-width="2.4"/><circle cx="64" cy="24" r="3.5" fill="#fda4af"/>
+            <circle cx="46" cy="36" r="21" fill="#fde68a" stroke="#92400e" stroke-width="2.6"/>
+            <ellipse cx="29" cy="43" rx="9" ry="7" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+            <ellipse cx="63" cy="43" rx="9" ry="7" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+            <ellipse cx="29" cy="44" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
+            <ellipse cx="63" cy="44" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
+            <circle cx="38" cy="33" r="3.4" fill="#1e293b"/><circle cx="37" cy="32" r="1.2" fill="#fff"/>
+            <circle cx="54" cy="33" r="3.4" fill="#1e293b"/><circle cx="53" cy="32" r="1.2" fill="#fff"/>
+            <polygon points="44,39 48,39 46,41.5" fill="#fb7185"/>
+            <!-- 手捧大葵花瓜子 -->
+            <ellipse cx="46" cy="54" rx="6" ry="9" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M46 46 V62 M43 49 Q46 54 43 60 M49 49 Q46 54 49 60" stroke="#e2e8f0" stroke-width="1.4" fill="none"/>
+          </svg>`;
+      } else if (s === 'tumble') {
+        // 🐹 滾輪煞車過猛翻肚暈頭轉向
+        this.bodyEl.innerHTML = `
+          <svg width="96" height="84" viewBox="0 0 96 84">
+            <circle cx="48" cy="44" r="34" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="4" stroke-dasharray="10 6"/>
+            <g transform="rotate(150 48 46)">
+              <ellipse cx="48" cy="48" rx="19" ry="15" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+              <circle cx="56" cy="36" r="15" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+              <path d="M50 32 L54 36 M54 32 L50 36 M60 32 L64 36 M64 32 L60 36" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <text x="16" y="18" font-size="14">💫</text><text x="72" y="22" font-size="13">⭐</text>
+          </svg>`;
+      } else {
+        // 🐹 透明滾輪奔跑（walk / sprint 渦輪加速）
+        const isFast = s === 'sprint';
+        this.bodyEl.innerHTML = `
+          <svg width="96" height="86" viewBox="0 0 96 86">
+            <ellipse cx="48" cy="79" rx="30" ry="5" fill="rgba(15,23,42,0.15)"/>
+            <circle cx="48" cy="43" r="35" fill="rgba(56,189,248,0.13)" stroke="${isFast ? '#f59e0b' : '#38bdf8'}" stroke-width="4"/>
+            <path d="M48 8 V78 M13 43 H83" stroke="${isFast ? '#fbbf24' : '#7dd3fc'}" stroke-width="1.8" opacity="0.65"/>
+            <ellipse cx="45" cy="52" rx="18" ry="13" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+            <ellipse cx="46" cy="55" rx="12" ry="8" fill="#fffbeb"/>
+            <circle cx="58" cy="38" r="15" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+            <circle cx="52" cy="25" r="5" fill="#fcd34d" stroke="#92400e" stroke-width="2"/>
+            <circle cx="65" cy="26" r="5" fill="#fcd34d" stroke="#92400e" stroke-width="2"/>
+            <circle cx="63" cy="36" r="3.2" fill="#1e293b"/><circle cx="62" cy="35" r="1.1" fill="#fff"/>
+            <ellipse cx="59" cy="43" rx="4.5" ry="3" fill="#fda4af" opacity="0.88"/>
+            <circle cx="72" cy="39" r="2.2" fill="#fb7185"/>
+            ${isFast ? '<path d="M6 34 H20 M4 44 H16 M8 54 H22" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>' : ''}
+          </svg>`;
+      }
+    } else if (t === 'capybara') {
+      if (s === 'spa') {
+        // 🦫 迷你木桶溫泉泡湯水豚君
+        this.bodyEl.innerHTML = `
+          <svg width="98" height="84" viewBox="0 0 98 84">
+            <ellipse cx="49" cy="76" rx="34" ry="5" fill="rgba(15,23,42,0.16)"/>
+            <!-- 圓滾滾水豚頭 -->
+            <ellipse cx="52" cy="38" rx="22" ry="17" fill="#a16207" stroke="#451a03" stroke-width="2.5"/>
+            <ellipse cx="64" cy="40" rx="10" ry="8" fill="#b45309"/>
+            <circle cx="38" cy="24" r="5" fill="#854d0e" stroke="#451a03" stroke-width="2.2"/>
+            <!-- 頭頂小橘子 -->
+            <circle cx="49" cy="18" r="8" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+            <path d="M49 10 Q54 6 57 10" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- 淡定閉眼 -->
+            <path d="M46 37 H55" stroke="#271204" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="52" cy="43" rx="4" ry="2.2" fill="#fda4af" opacity="0.7"/>
+            <!-- 溫泉水面與木桶 -->
+            <rect x="14" y="48" width="70" height="26" rx="10" fill="#d97706" stroke="#78350f" stroke-width="2.6"/>
+            <ellipse cx="49" cy="50" rx="33" ry="6" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/>
+            <line x1="16" y1="62" x2="82" y2="62" stroke="#78350f" stroke-width="2.4"/>
+          </svg>`;
+      } else {
+        // 🦫 頭頂橘子淡定慢走 / 橘子彈跳 (bounce) / 雙橘疊疊樂 (cheer)
+        const orangeY = s === 'bounce' ? 4 : 16;
+        const extraOrange = s === 'cheer'
+          ? `<circle cx="62" cy="8" r="6.5" fill="#f97316" stroke="#c2410c" stroke-width="1.8"/><path d="M62 2 Q66 -1 69 2" stroke="#16a34a" stroke-width="2" fill="none"/>`
+          : '';
+        this.bodyEl.innerHTML = `
+          <svg width="98" height="84" viewBox="0 0 98 84">
+            <ellipse cx="48" cy="76" rx="34" ry="5" fill="rgba(15,23,42,0.15)"/>
+            <ellipse cx="42" cy="56" rx="28" ry="18" fill="#a16207" stroke="#451a03" stroke-width="2.6"/>
+            <rect x="22" y="66" width="9" height="10" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+            <rect x="54" y="66" width="9" height="10" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+            <ellipse cx="64" cy="40" rx="21" ry="15" fill="#a16207" stroke="#451a03" stroke-width="2.6"/>
+            <circle cx="51" cy="27" r="5" fill="#854d0e" stroke="#451a03" stroke-width="2.2"/>
+            <!-- 淡定一字眼 -->
+            <path d="M62 38 H70" stroke="#271204" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="66" cy="44" rx="4" ry="2.2" fill="#fda4af" opacity="0.7"/>
+            <path d="M77 44 Q82 47 84 44" stroke="#271204" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- 頭頂小橘子 -->
+            <circle cx="62" cy="${orangeY + 5}" r="7.5" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+            <path d="M62 ${orangeY - 2} Q67 ${orangeY - 6} 70 ${orangeY - 2}" stroke="#16a34a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            ${extraOrange}
+          </svg>`;
+      }
+    } else if (t === 'penguin') {
+      if (s === 'slide') {
+        // 🐧 肚皮貼地高速滑冰企鵝
+        this.bodyEl.innerHTML = `
+          <svg width="104" height="68" viewBox="0 0 104 68">
+            <ellipse cx="52" cy="60" rx="40" ry="5" fill="rgba(56,189,248,0.28)"/>
+            <ellipse cx="50" cy="44" rx="34" ry="16" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
+            <ellipse cx="52" cy="50" rx="28" ry="9" fill="#ffffff"/>
+            <circle cx="76" cy="34" r="16" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
+            <ellipse cx="80" cy="37" rx="11" ry="10" fill="#ffffff"/>
+            <circle cx="82" cy="33" r="3" fill="#0f172a"/><circle cx="81" cy="32" r="1.1" fill="#fff"/>
+            <ellipse cx="78" cy="39" rx="3.5" ry="2" fill="#fda4af"/>
+            <polygon points="88,35 100,38 88,42" fill="#fb923c" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M22 40 L6 32" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+            <text x="6" y="20" font-size="14">❄️</text>
+          </svg>`;
+      } else {
+        // 🐧 呆萌企鵝搖擺走 / 滑倒冒星星 (slip)
+        const dizzy = s === 'slip';
+        this.bodyEl.innerHTML = `
+          <svg width="88" height="86" viewBox="0 0 88 86">
+            <ellipse cx="44" cy="78" rx="26" ry="5" fill="rgba(15,23,42,0.15)"/>
+            <ellipse cx="34" cy="75" rx="9" ry="4.5" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+            <ellipse cx="54" cy="75" rx="9" ry="4.5" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+            <ellipse cx="44" cy="50" rx="24" ry="25" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
+            <ellipse cx="46" cy="54" rx="17" ry="19" fill="#ffffff"/>
+            <!-- 兩側小翅膀 -->
+            <ellipse cx="19" cy="${dizzy ? 38 : 50}" rx="6" ry="13" transform="rotate(${dizzy ? -45 : 18} 19 46)" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
+            <ellipse cx="69" cy="${dizzy ? 38 : 50}" rx="6" ry="13" transform="rotate(${dizzy ? 45 : -18} 69 46)" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="44" cy="30" r="19" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
+            <ellipse cx="45" cy="34" rx="14" ry="12" fill="#ffffff"/>
+            ${dizzy
+              ? '<path d="M35 28 L41 34 M41 28 L35 34 M49 28 L55 34 M55 28 L49 34" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/><text x="64" y="16" font-size="14">💫</text>'
+              : '<circle cx="38" cy="30" r="3.4" fill="#0f172a"/><circle cx="37" cy="29" r="1.2" fill="#fff"/><circle cx="52" cy="30" r="3.4" fill="#0f172a"/><circle cx="51" cy="29" r="1.2" fill="#fff"/>'}
+            <ellipse cx="33" cy="36" rx="4" ry="2.2" fill="#fda4af" opacity="0.85"/>
+            <ellipse cx="57" cy="36" rx="4" ry="2.2" fill="#fda4af" opacity="0.85"/>
+            <polygon points="41,35 49,35 45,42" fill="#fb923c" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>`;
+      }
+    } else if (t === 'panda') {
+      if (s === 'roll') {
+        // 🐼 圓滾滾黑白熊貓球
+        this.bodyEl.innerHTML = `
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="30" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+            <path d="M12 30 Q40 20 68 30 L68 46 Q40 54 12 46 Z" fill="#1e293b"/>
+            <circle cx="22" cy="18" r="8" fill="#1e293b"/><circle cx="58" cy="18" r="8" fill="#1e293b"/>
+            <ellipse cx="30" cy="36" rx="5.5" ry="4.5" fill="#0f172a"/><circle cx="30" cy="35" r="2" fill="#fff"/>
+            <ellipse cx="50" cy="36" rx="5.5" ry="4.5" fill="#0f172a"/><circle cx="50" cy="35" r="2" fill="#fff"/>
+          </svg>`;
+      } else {
+        // 🐼 啃竹子／揮竹子應援／慢走胖熊貓
+        const hasBamboo = s === 'bamboo' || s === 'cheer';
+        this.bodyEl.innerHTML = `
+          <svg width="96" height="86" viewBox="0 0 96 86">
+            <ellipse cx="46" cy="78" rx="28" ry="5" fill="rgba(15,23,42,0.15)"/>
+            <ellipse cx="46" cy="56" rx="24" ry="20" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+            <path d="M24 46 Q46 54 68 46 L68 57 Q46 65 24 57 Z" fill="#1e293b"/>
+            <circle cx="30" cy="72" r="8" fill="#1e293b"/><circle cx="62" cy="72" r="8" fill="#1e293b"/>
+            <circle cx="26" cy="18" r="8.5" fill="#1e293b"/><circle cx="66" cy="18" r="8.5" fill="#1e293b"/>
+            <circle cx="46" cy="33" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+            <ellipse cx="36" cy="33" rx="6.5" ry="5" transform="rotate(-15 36 33)" fill="#1e293b"/>
+            <ellipse cx="56" cy="33" rx="6.5" ry="5" transform="rotate(15 56 33)" fill="#1e293b"/>
+            <circle cx="36" cy="32" r="2.2" fill="#ffffff"/><circle cx="56" cy="32" r="2.2" fill="#ffffff"/>
+            <ellipse cx="29" cy="40" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.85"/>
+            <ellipse cx="63" cy="40" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.85"/>
+            <ellipse cx="46" cy="39" rx="3.2" ry="2.2" fill="#0f172a"/>
+            <path d="M42 43 Q46 47 50 43" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            ${hasBamboo ? `<line x1="72" y1="64" x2="84" y2="18" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/><path d="M80 28 Q90 22 88 32" fill="#4ade80"/>${s === 'cheer' ? '<text x="72" y="14" font-size="14">✨</text>' : ''}` : ''}
+          </svg>`;
+      }
+    } else if (t === 'ufo') {
+      // 🛸 迷你幽浮外星人（懸浮／牽引光束／彩虹超光速／訊號干擾）
+      const isBeam = s === 'beam';
+      const isTurbo = s === 'turbo';
+      const isWobble = s === 'wobble';
+      this.bodyEl.innerHTML = `
+        <svg width="104" height="90" viewBox="0 0 104 90">
+          ${isBeam ? '<polygon points="34,54 70,54 88,88 16,88" fill="rgba(56,189,248,0.28)" stroke="rgba(56,189,248,0.55)" stroke-width="1.5" stroke-dasharray="4 3"/>' : ''}
+          ${isTurbo ? '<path d="M4 42 H22 M2 48 H18 M6 54 H24" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/><path d="M8 45 H22" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>' : ''}
+          <g transform="${isWobble ? 'rotate(-14 52 44)' : ''}">
+            <!-- 玻璃罩與可愛綠外星人 -->
+            <path d="M30 40 C30 16 74 16 74 40 Z" fill="rgba(186,230,253,0.55)" stroke="#0284c7" stroke-width="2.4"/>
+            <line x1="44" y1="22" x2="40" y2="12" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="11" r="3" fill="#4ade80"/>
+            <line x1="60" y1="22" x2="64" y2="12" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><circle cx="64" cy="11" r="3" fill="#4ade80"/>
+            <circle cx="52" cy="31" r="12" fill="#4ade80" stroke="#166534" stroke-width="2"/>
+            <circle cx="47" cy="30" r="3.2" fill="#0f172a"/><circle cx="46" cy="29" r="1.1" fill="#fff"/>
+            <circle cx="57" cy="30" r="3.2" fill="#0f172a"/><circle cx="56" cy="29" r="1.1" fill="#fff"/>
+            <path d="M48 36 Q52 39 56 36" stroke="#166534" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <!-- 銀色飛碟本體＋霓虹燈珠 -->
+            <ellipse cx="52" cy="46" rx="38" ry="12" fill="#cbd5e1" stroke="#334155" stroke-width="2.6"/>
+            <ellipse cx="52" cy="49" rx="22" ry="6" fill="#64748b"/>
+            <circle cx="28" cy="46" r="3.2" fill="#facc15"/>
+            <circle cx="44" cy="49" r="3.2" fill="#38bdf8"/>
+            <circle cx="60" cy="49" r="3.2" fill="#f472b6"/>
+            <circle cx="76" cy="46" r="3.2" fill="#4ade80"/>
+          </g>
+        </svg>`;
     }
   },
 
@@ -45552,8 +45913,8 @@ const PetEngine = {
         this.lastDustAt = now;
         this.spawnDust(this.x + (this.dir > 0 ? 4 : 64));
       }
-    } else if (this.activeType === 'dino' && this.state === 'roll') {
-      // 🦖 恐龍縮球滾 3 圈：沿地面水平翻滾＋彈跳拋物線＋塵土
+    } else if ((this.activeType === 'dino' || this.activeType === 'panda') && this.state === 'roll') {
+      // 🦖🐼 縮球翻滾：沿地面水平翻滾＋彈跳拋物線＋塵土
       this.x += this.dir * 175 * dt;
       if (this.x <= minX || this.x >= maxX) {
         this.x = Math.max(minX, Math.min(maxX, this.x));
@@ -45565,15 +45926,27 @@ const PetEngine = {
         this.lastDustAt = now;
         this.spawnDust(this.x + 28);
       }
+    } else if (this.activeType === 'ufo') {
+      // 🛸 迷你幽浮漂浮飛行（上下正弦懸浮＋曲速飆行）
+      const hoverY = -14 + Math.sin(now / 260) * 7;
+      this.yOffset = hoverY;
+      const spd = this.state === 'turbo' ? 280 : (this.state === 'walk' ? 92 : 0);
+      if (spd > 0) {
+        this.x += this.dir * spd * dt;
+        if (this.x <= minX || this.x >= maxX) {
+          this.x = Math.max(minX, Math.min(maxX, this.x));
+          this.dir = -this.dir;
+        }
+      }
     } else {
       this.yOffset = 0;
       let speedPx = 0;
-      if (this.state === 'walk') speedPx = (this.activeType === 'dino') ? 80 : 58;
-      else if (this.state === 'sprint') speedPx = 240;
+      if (this.state === 'walk') speedPx = (this.activeType === 'dino' || this.activeType === 'hamster') ? 82 : (this.activeType === 'capybara' ? 36 : 58);
+      else if (this.state === 'sprint' || this.state === 'slide') speedPx = 245;
 
       if (speedPx > 0) {
         this.x += this.dir * speedPx * dt;
-        if (this.state === 'sprint' && now - this.lastDustAt > 180) {
+        if ((this.state === 'sprint' || this.state === 'slide') && now - this.lastDustAt > 180) {
           this.lastDustAt = now;
           this.spawnDust(this.x + (this.dir > 0 ? 4 : 74));
         }
@@ -47248,6 +47621,11 @@ function renderGamifyPluginsUI() {
         ${radioOpt('petFx', 'cat', '🐱', 'modPetCat', 'modPetCatDesc')}
         ${radioOpt('petFx', 'dog', '🐶', 'modPetDog', 'modPetDogDesc')}
         ${radioOpt('petFx', 'dino', '🦖', 'modPetDino', 'modPetDinoDesc')}
+        ${radioOpt('petFx', 'hamster', '🐹', 'modPetHamster', 'modPetHamsterDesc')}
+        ${radioOpt('petFx', 'capybara', '🦫', 'modPetCapybara', 'modPetCapybaraDesc')}
+        ${radioOpt('petFx', 'penguin', '🐧', 'modPetPenguin', 'modPetPenguinDesc')}
+        ${radioOpt('petFx', 'panda', '🐼', 'modPetPanda', 'modPetPandaDesc')}
+        ${radioOpt('petFx', 'ufo', '🛸', 'modPetUfo', 'modPetUfoDesc')}
       </div>
       <div class="flex flex-col gap-1.5 mt-2">
         <div class="text-[11px] font-black opacity-75">${t('modGroupTools')}</div>
@@ -50397,6 +50775,7 @@ function buildFingerPrefsUI() {
 
   document.getElementById('btn-preset-standard')?.addEventListener('click', (e) => {
     state.options.fingerOverrides = {};
+    state.options.disabledFingers = [];
     persistData();
     syncFingerPrefsUI();
     updateUI();
@@ -53705,12 +54084,25 @@ function renderActiveFingersStrip() {
   const strip = document.getElementById('active-fingers-strip');
   if (!strip || typeof getAssignedCodesByFinger !== 'function' || typeof ALL_10_FINGERS === 'undefined') return;
   const assigned = getAssignedCodesByFinger(state.options.fingerOverrides);
-  const activeFingers = ALL_10_FINGERS.filter(f => (assigned[f] || []).length > 0);
+  const disabledSet = new Set(Array.isArray(state.options.disabledFingers) ? state.options.disabledFingers : []);
+  const isFingerOn = (fid) => {
+    if (disabledSet.has(fid)) return false;
+    if (fid === 'lthumb') {
+      const lHandHasOther = ['lp', 'lr', 'lm', 'li'].some(f => !disabledSet.has(f) && (assigned[f] || []).length > 0);
+      return lHandHasOther || (assigned.lthumb || []).length > 0;
+    }
+    if (fid === 'rthumb') {
+      const rHandHasOther = ['ri', 'rm', 'rr', 'rp'].some(f => !disabledSet.has(f) && (assigned[f] || []).length > 0);
+      return rHandHasOther || (assigned.rthumb || []).length > 0;
+    }
+    return (assigned[fid] || []).length > 0;
+  };
+  const activeFingers = ALL_10_FINGERS.filter(isFingerOn);
   const palette = (typeof getActiveKeyboardPalette === 'function') ? getActiveKeyboardPalette() : {};
 
   strip.innerHTML = ALL_10_FINGERS.map(fid => {
     const cnt = (assigned[fid] || []).length;
-    const isOn = cnt > 0;
+    const isOn = isFingerOn(fid);
     const label = (typeof getFingerName === 'function') ? getFingerName(fid) : fid;
     const pStyle = palette[fid] || { bg: 'transparent', border: 'rgba(148,163,184,0.4)' };
     return `
@@ -53727,16 +54119,24 @@ function renderActiveFingersStrip() {
     btn.addEventListener('click', (e) => {
       const fid = btn.dataset.toggleFinger;
       const curSet = new Set(activeFingers);
+      const nextDisabled = new Set(disabledSet);
       if (curSet.has(fid)) {
         if (curSet.size <= 1) return; // 至少保留 1 根可用手指
         curSet.delete(fid);
+        nextDisabled.add(fid);
+        state.options.disabledFingers = [...nextDisabled];
         state.options.fingerOverrides = buildOverridesForActiveFingers([...curSet], state.options.fingerOverrides);
       } else {
-        // 重新啟用該手指：將原本標準屬於該指的按鍵還原回來
+        nextDisabled.delete(fid);
+        state.options.disabledFingers = [...nextDisabled];
         const ov = { ...(state.options.fingerOverrides || {}) };
         if (fid === 'lthumb' || fid === 'rthumb') {
-          if (curSet.has('lthumb') || curSet.has('rthumb')) delete ov.Space;
-          else ov.Space = fid;
+          const otherThumb = fid === 'lthumb' ? 'rthumb' : 'lthumb';
+          if (!nextDisabled.has(otherThumb) && (!ov.Space || ov.Space === otherThumb)) {
+            delete ov.Space; // 雙大拇指皆可用時回到預設雙拇指共用
+          } else if (!ov.Space || (ov.Space !== 'lthumb' && ov.Space !== 'rthumb')) {
+            ov.Space = fid;
+          }
         } else {
           Object.keys(CODE_TO_KEY).forEach(code => {
             if (CODE_TO_KEY[code] && CODE_TO_KEY[code].zone === fid) delete ov[code];
@@ -53750,6 +54150,17 @@ function renderActiveFingersStrip() {
       e.target.blur();
     });
   });
+
+  // 同步 Space 3 態大拇指快捷鈕 (雙大拇指 / 只用左 / 只用右)
+  const spEff = getEffectiveKeyInfo('Space', state.options.fingerOverrides);
+  const spZone = spEff ? spEff.zone : 'thumb';
+  document.querySelectorAll('.space-thumb-btn').forEach(btn => {
+    const active = btn.dataset.spaceThumb === spZone;
+    btn.classList.toggle('bg-sky-600', active);
+    btn.classList.toggle('text-white', active);
+    btn.classList.toggle('border-sky-600', active);
+    btn.classList.toggle('border-slate-400/30', !active);
+  });
 }
 
 function initPhase2AccessibilityAndLearning() {
@@ -53757,6 +54168,7 @@ function initPhase2AccessibilityAndLearning() {
   document.getElementById('btn-preset-left-only')?.addEventListener('click', (e) => {
     if (typeof buildOneHandOverrides === 'function') {
       state.options.fingerOverrides = buildOneHandOverrides('left');
+      state.options.disabledFingers = ['rthumb', 'ri', 'rm', 'rr', 'rp'];
       persistData();
       syncFingerPrefsUI();
       updateUI();
@@ -53767,12 +54179,36 @@ function initPhase2AccessibilityAndLearning() {
   document.getElementById('btn-preset-right-only')?.addEventListener('click', (e) => {
     if (typeof buildOneHandOverrides === 'function') {
       state.options.fingerOverrides = buildOneHandOverrides('right');
+      state.options.disabledFingers = ['lp', 'lr', 'lm', 'li', 'lthumb'];
       persistData();
       syncFingerPrefsUI();
       updateUI();
       showBanner(t('optFingerRightOnly') || '✋ Right-Hand Only Mode', true);
     }
     e.target.blur();
+  });
+
+  // Space 3 態大拇指快捷切換（不影響未停用的另一隻大拇指正常顯示！）
+  document.querySelectorAll('.space-thumb-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const mode = btn.dataset.spaceThumb;
+      const ov = { ...(state.options.fingerOverrides || {}) };
+      const dis = new Set(Array.isArray(state.options.disabledFingers) ? state.options.disabledFingers : []);
+      if (mode === 'thumb') {
+        delete ov.Space;
+        dis.delete('lthumb');
+        dis.delete('rthumb');
+      } else {
+        ov.Space = mode;
+        dis.delete(mode);
+      }
+      state.options.fingerOverrides = ov;
+      state.options.disabledFingers = [...dis];
+      persistData();
+      syncFingerPrefsUI();
+      updateUI();
+      e.target.blur();
+    });
   });
 
   // 2. Shift 鍵按下時即時高亮鍵帽右上角的 Shift 層字元

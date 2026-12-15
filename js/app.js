@@ -1048,6 +1048,11 @@ function renderGamifyPluginsUI() {
         ${radioOpt('petFx', 'cat', '🐱', 'modPetCat', 'modPetCatDesc')}
         ${radioOpt('petFx', 'dog', '🐶', 'modPetDog', 'modPetDogDesc')}
         ${radioOpt('petFx', 'dino', '🦖', 'modPetDino', 'modPetDinoDesc')}
+        ${radioOpt('petFx', 'hamster', '🐹', 'modPetHamster', 'modPetHamsterDesc')}
+        ${radioOpt('petFx', 'capybara', '🦫', 'modPetCapybara', 'modPetCapybaraDesc')}
+        ${radioOpt('petFx', 'penguin', '🐧', 'modPetPenguin', 'modPetPenguinDesc')}
+        ${radioOpt('petFx', 'panda', '🐼', 'modPetPanda', 'modPetPandaDesc')}
+        ${radioOpt('petFx', 'ufo', '🛸', 'modPetUfo', 'modPetUfoDesc')}
       </div>
       <div class="flex flex-col gap-1.5 mt-2">
         <div class="text-[11px] font-black opacity-75">${t('modGroupTools')}</div>
@@ -4197,6 +4202,7 @@ function buildFingerPrefsUI() {
 
   document.getElementById('btn-preset-standard')?.addEventListener('click', (e) => {
     state.options.fingerOverrides = {};
+    state.options.disabledFingers = [];
     persistData();
     syncFingerPrefsUI();
     updateUI();
@@ -7505,12 +7511,25 @@ function renderActiveFingersStrip() {
   const strip = document.getElementById('active-fingers-strip');
   if (!strip || typeof getAssignedCodesByFinger !== 'function' || typeof ALL_10_FINGERS === 'undefined') return;
   const assigned = getAssignedCodesByFinger(state.options.fingerOverrides);
-  const activeFingers = ALL_10_FINGERS.filter(f => (assigned[f] || []).length > 0);
+  const disabledSet = new Set(Array.isArray(state.options.disabledFingers) ? state.options.disabledFingers : []);
+  const isFingerOn = (fid) => {
+    if (disabledSet.has(fid)) return false;
+    if (fid === 'lthumb') {
+      const lHandHasOther = ['lp', 'lr', 'lm', 'li'].some(f => !disabledSet.has(f) && (assigned[f] || []).length > 0);
+      return lHandHasOther || (assigned.lthumb || []).length > 0;
+    }
+    if (fid === 'rthumb') {
+      const rHandHasOther = ['ri', 'rm', 'rr', 'rp'].some(f => !disabledSet.has(f) && (assigned[f] || []).length > 0);
+      return rHandHasOther || (assigned.rthumb || []).length > 0;
+    }
+    return (assigned[fid] || []).length > 0;
+  };
+  const activeFingers = ALL_10_FINGERS.filter(isFingerOn);
   const palette = (typeof getActiveKeyboardPalette === 'function') ? getActiveKeyboardPalette() : {};
 
   strip.innerHTML = ALL_10_FINGERS.map(fid => {
     const cnt = (assigned[fid] || []).length;
-    const isOn = cnt > 0;
+    const isOn = isFingerOn(fid);
     const label = (typeof getFingerName === 'function') ? getFingerName(fid) : fid;
     const pStyle = palette[fid] || { bg: 'transparent', border: 'rgba(148,163,184,0.4)' };
     return `
@@ -7527,16 +7546,24 @@ function renderActiveFingersStrip() {
     btn.addEventListener('click', (e) => {
       const fid = btn.dataset.toggleFinger;
       const curSet = new Set(activeFingers);
+      const nextDisabled = new Set(disabledSet);
       if (curSet.has(fid)) {
         if (curSet.size <= 1) return; // 至少保留 1 根可用手指
         curSet.delete(fid);
+        nextDisabled.add(fid);
+        state.options.disabledFingers = [...nextDisabled];
         state.options.fingerOverrides = buildOverridesForActiveFingers([...curSet], state.options.fingerOverrides);
       } else {
-        // 重新啟用該手指：將原本標準屬於該指的按鍵還原回來
+        nextDisabled.delete(fid);
+        state.options.disabledFingers = [...nextDisabled];
         const ov = { ...(state.options.fingerOverrides || {}) };
         if (fid === 'lthumb' || fid === 'rthumb') {
-          if (curSet.has('lthumb') || curSet.has('rthumb')) delete ov.Space;
-          else ov.Space = fid;
+          const otherThumb = fid === 'lthumb' ? 'rthumb' : 'lthumb';
+          if (!nextDisabled.has(otherThumb) && (!ov.Space || ov.Space === otherThumb)) {
+            delete ov.Space; // 雙大拇指皆可用時回到預設雙拇指共用
+          } else if (!ov.Space || (ov.Space !== 'lthumb' && ov.Space !== 'rthumb')) {
+            ov.Space = fid;
+          }
         } else {
           Object.keys(CODE_TO_KEY).forEach(code => {
             if (CODE_TO_KEY[code] && CODE_TO_KEY[code].zone === fid) delete ov[code];
@@ -7550,6 +7577,17 @@ function renderActiveFingersStrip() {
       e.target.blur();
     });
   });
+
+  // 同步 Space 3 態大拇指快捷鈕 (雙大拇指 / 只用左 / 只用右)
+  const spEff = getEffectiveKeyInfo('Space', state.options.fingerOverrides);
+  const spZone = spEff ? spEff.zone : 'thumb';
+  document.querySelectorAll('.space-thumb-btn').forEach(btn => {
+    const active = btn.dataset.spaceThumb === spZone;
+    btn.classList.toggle('bg-sky-600', active);
+    btn.classList.toggle('text-white', active);
+    btn.classList.toggle('border-sky-600', active);
+    btn.classList.toggle('border-slate-400/30', !active);
+  });
 }
 
 function initPhase2AccessibilityAndLearning() {
@@ -7557,6 +7595,7 @@ function initPhase2AccessibilityAndLearning() {
   document.getElementById('btn-preset-left-only')?.addEventListener('click', (e) => {
     if (typeof buildOneHandOverrides === 'function') {
       state.options.fingerOverrides = buildOneHandOverrides('left');
+      state.options.disabledFingers = ['rthumb', 'ri', 'rm', 'rr', 'rp'];
       persistData();
       syncFingerPrefsUI();
       updateUI();
@@ -7567,12 +7606,36 @@ function initPhase2AccessibilityAndLearning() {
   document.getElementById('btn-preset-right-only')?.addEventListener('click', (e) => {
     if (typeof buildOneHandOverrides === 'function') {
       state.options.fingerOverrides = buildOneHandOverrides('right');
+      state.options.disabledFingers = ['lp', 'lr', 'lm', 'li', 'lthumb'];
       persistData();
       syncFingerPrefsUI();
       updateUI();
       showBanner(t('optFingerRightOnly') || '✋ Right-Hand Only Mode', true);
     }
     e.target.blur();
+  });
+
+  // Space 3 態大拇指快捷切換（不影響未停用的另一隻大拇指正常顯示！）
+  document.querySelectorAll('.space-thumb-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const mode = btn.dataset.spaceThumb;
+      const ov = { ...(state.options.fingerOverrides || {}) };
+      const dis = new Set(Array.isArray(state.options.disabledFingers) ? state.options.disabledFingers : []);
+      if (mode === 'thumb') {
+        delete ov.Space;
+        dis.delete('lthumb');
+        dis.delete('rthumb');
+      } else {
+        ov.Space = mode;
+        dis.delete(mode);
+      }
+      state.options.fingerOverrides = ov;
+      state.options.disabledFingers = [...dis];
+      persistData();
+      syncFingerPrefsUI();
+      updateUI();
+      e.target.blur();
+    });
   });
 
   // 2. Shift 鍵按下時即時高亮鍵帽右上角的 Shift 層字元

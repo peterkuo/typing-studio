@@ -782,10 +782,14 @@ function buildOverridesForActiveFingers(activeFingerIds, currentOverrides) {
  * 3. 若整隻手都沒有任何用到的手指，完全不繪製該手掌
  * 4. 若手指的按鍵已重新分配（如單手／缺指），自動將手指停在所負責基準排鍵位的幾何中心
  */
-function buildFloatingHandsSVG(fingerOverrides) {
+function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
   const effOverrides = (fingerOverrides !== undefined)
     ? fingerOverrides
     : ((typeof state !== 'undefined' && state.options && state.options.fingerOverrides) || {});
+  const effDisabled = Array.isArray(disabledFingers)
+    ? disabledFingers
+    : ((typeof state !== 'undefined' && state.options && Array.isArray(state.options.disabledFingers)) ? state.options.disabledFingers : []);
+  const disabledSet = new Set(effDisabled);
   alignSpacebarToPhysicalSpan();
   const svg = document.getElementById('floating-hands-svg');
   if (!svg) return;
@@ -815,14 +819,13 @@ function buildFloatingHandsSVG(fingerOverrides) {
   const byOffMap = { lp: 8, lr: 0, lm: -2, li: 5, ri: 5, rm: -2, rr: 0, rp: 8 };
 
   const computeFingerRestPos = (fid) => {
+    if (disabledSet.has(fid)) return null;
     const codes = assigned[fid] || [];
     if (codes.length === 0) return null;
     const stdKey = STD_HOME_KEY_BY_FINGER[fid];
-    // 若未自訂，或該指仍負責自己的標準基準鍵且鍵數未大幅擴張（<=6 鍵），維持經典基準鍵位
     if (stdPos[fid] && (!hasAnyCustom || (codes.includes(stdKey) && codes.length <= 6))) {
       return { x: stdPos[fid].x, y: stdPos[fid].y };
     }
-    // 優先取該指負責的「基準排 (Home Row)」按鍵中心，若無則取全部負責按鍵中心
     const homeCodes = codes.filter(c => HOME_ROW_CODES.has(c));
     const sample = homeCodes.length > 0 ? homeCodes : codes;
     const pts = sample.map(c => getKeyCenterInWrapper(c)).filter(Boolean);
@@ -852,10 +855,13 @@ function buildFloatingHandsSVG(fingerOverrides) {
       });
     });
 
-    const hasThumb = (assigned[thumbId] || []).length > 0;
-    if (fingers.length === 0 && !hasThumb) return '';
+    const thumbAssigned = (assigned[thumbId] || []).length > 0;
+    const thumbExplicitlyDisabled = disabledSet.has(thumbId);
+    // 若整隻手完全無任何可用非拇指且大拇指也沒分配到鍵位 → 整隻手掌不畫
+    if (fingers.length === 0 && (!thumbAssigned || thumbExplicitlyDisabled)) return '';
+    // 自然手形優先：只要該手掌有畫出來，除非使用者明確停用該大拇指，否則正常畫出大拇指（就算 Space 指定給另一邊大拇指也不會變四指怪手！）
+    const showThumb = !thumbExplicitlyDisabled && (fingers.length > 0 || thumbAssigned);
 
-    // 計算手掌左右邊界（完全貼合實際存在的可用手指）
     const xs = fingers.map(f => f.bx);
     const fallbackX = isLeft ? (kSp.x - kSp.w * 0.25) : (kSp.x + kSp.w * 0.25);
     let minX = xs.length ? Math.min(...xs) - 10 : fallbackX - kA.w * 0.7;
@@ -868,7 +874,7 @@ function buildFloatingHandsSVG(fingerOverrides) {
     }
     const midX = (minX + maxX) / 2;
 
-    if (hasThumb) {
+    if (showThumb) {
       const tBx = isLeft ? (maxX - kA.w * 0.22) : (minX + kA.w * 0.22);
       const tTx = isLeft
         ? Math.max(tBx + kA.w * 0.42, kSp.x - kSp.w * 0.17)
@@ -894,7 +900,7 @@ function buildFloatingHandsSVG(fingerOverrides) {
     return `<g data-hand="${side}" opacity="0.92"><path class="palm-shape" d="${palmD}" stroke-width="1.8" stroke-linejoin="round" />${fHtml}</g>`;
   };
 
-  svg.dataset.handSig = JSON.stringify(effOverrides || {});
+  svg.dataset.handSig = JSON.stringify({ o: effOverrides || {}, d: effDisabled });
   svg.innerHTML = buildHandData('left') + buildHandData('right');
 }
 
@@ -916,9 +922,10 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
 
   if (!showHands) return;
 
-  const sig = JSON.stringify(fingerOverrides || {});
+  const effDisabled = (typeof state !== 'undefined' && state.options && Array.isArray(state.options.disabledFingers)) ? state.options.disabledFingers : [];
+  const sig = JSON.stringify({ o: fingerOverrides || {}, d: effDisabled });
   if (!handsSvg.querySelector('g[data-finger]') || handsSvg.dataset.handSig !== sig) {
-    buildFloatingHandsSVG(fingerOverrides);
+    buildFloatingHandsSVG(fingerOverrides, effDisabled);
   }
 
   const cs = getComputedStyle(document.documentElement);

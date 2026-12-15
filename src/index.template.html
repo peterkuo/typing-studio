@@ -1418,17 +1418,17 @@
             <label id="mp-lesson-wrap" class="hidden flex items-center justify-between gap-2 text-xs font-bold">
               <span data-i18n="mpLessonPickLbl">指法範圍</span>
               <select id="mp-lesson-id" class="rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent text-xs font-bold cursor-pointer">
-                <option value="1">第 1 課（基準排）</option>
-                <option value="2">第 1～2 課（基準＋中段）</option>
-                <option value="3">第 1～3 課（含上排）</option>
+                <option value="1" data-i18n="mpLesson1">第 1 課（基準排）</option>
+                <option value="2" data-i18n="mpLesson2">第 1～2 課（基準＋中段）</option>
+                <option value="3" data-i18n="mpLesson3">第 1～3 課（含上排）</option>
               </select>
             </label>
             <label id="mp-word-count-wrap" class="flex items-center justify-between gap-2 text-xs font-bold">
               <span data-i18n="mpWordCountLbl">比賽題數</span>
               <select id="mp-word-count" class="rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent text-xs font-bold cursor-pointer">
-                <option value="12">12 題（極速短跑）</option>
-                <option value="20" selected>20 題（標準賽）</option>
-                <option value="32">32 題（耐力賽）</option>
+                <option value="12" data-i18n="mpWords12">12 題（極速短跑）</option>
+                <option value="20" data-i18n="mpWords20" selected>20 題（標準賽）</option>
+                <option value="32" data-i18n="mpWords32">32 題（耐力賽）</option>
               </select>
             </label>
             <div id="mp-article-wrap" class="hidden flex flex-col gap-1.5">
@@ -1436,14 +1436,14 @@
                 <span data-i18n="mpArticleHint">貼上課文或短文：</span>
                 <button id="btn-mp-fill-sample" type="button" data-i18n="mpFillSampleBtn" class="text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">📝 帶入範例短文</button>
               </div>
-              <textarea id="mp-article-input" rows="3" placeholder="貼上任何文章、詩詞或英文短文..." class="w-full rounded-lg px-2.5 py-1.5 border border-slate-400/30 bg-transparent text-xs focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+              <textarea id="mp-article-input" rows="3" data-i18n-placeholder="mpArticlePh" placeholder="貼上任何文章、詩詞或英文短文..." class="w-full rounded-lg px-2.5 py-1.5 border border-slate-400/30 bg-transparent text-xs focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
             </div>
             <button id="btn-mp-create" type="button" data-i18n="mpHostBtn" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-black shadow-sm transition cursor-pointer">🚀 建立對戰房間</button>
           </div>
 
           <div class="rounded-xl p-3.5 border border-sky-500/30 bg-sky-500/5 flex flex-col gap-2.5">
             <div data-i18n="mpJoinTitle" class="text-sm font-black">🎮 加入朋友房間</div>
-            <input id="mp-room-input" type="text" maxlength="8" placeholder="輸入 6 碼房號" class="rounded-lg px-3 py-1.5 border border-slate-400/30 bg-transparent text-sm font-mono font-black uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <input id="mp-room-input" type="text" maxlength="8" data-i18n-placeholder="mpRoomCodePh" placeholder="輸入 6 碼房號" class="rounded-lg px-3 py-1.5 border border-slate-400/30 bg-transparent text-sm font-mono font-black uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-sky-500">
             <button id="btn-mp-join" type="button" data-i18n="mpJoinBtn" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-black shadow-sm transition cursor-pointer">⚡ 加入房間</button>
           </div>
         </div>
@@ -1453,11 +1453,11 @@
       <div id="mp-pane-lobby" class="hidden flex flex-col gap-3">
         <div class="rounded-xl p-3.5 border border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-[11px] font-bold opacity-75">房號 (Room Code)</div>
-            <div id="mp-lobby-code" title="點擊複製房號" class="text-2xl font-mono font-black tracking-widest text-amber-600 dark:text-amber-400 select-all cursor-pointer">------</div>
+            <div data-i18n="mpRoomCodeLbl" class="text-[11px] font-bold opacity-75">房號 (Room Code)</div>
+            <div id="mp-lobby-code" title="Click to copy" class="text-2xl font-mono font-black tracking-widest text-amber-600 dark:text-amber-400 select-all cursor-pointer">------</div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-mp-copy-code" type="button" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition cursor-pointer">📋 複製房號</button>
+            <button id="btn-mp-copy-code" type="button" data-i18n="mpCopyCodeBtn" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition cursor-pointer">📋 複製房號</button>
             <button id="btn-mp-copy-invite" type="button" data-i18n="mpCopyInviteBtn" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">🔗 複製邀請連結</button>
           </div>
         </div>
@@ -1510,7 +1510,7 @@
     <div class="surface-card rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-amber-500/40 flex flex-col gap-4" style="max-height: 86vh; overflow-y: auto;">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h3 id="class-lb-modal-title" class="text-xl font-black text-amber-600 dark:text-amber-400">🏆 班級打字英雄榜</h3>
+          <h3 id="class-lb-modal-title" data-i18n="classLbTitle" class="text-xl font-black text-amber-600 dark:text-amber-400">🏆 班級打字英雄榜</h3>
           <p id="class-lb-modal-meta" class="text-xs opacity-70 mt-0.5"></p>
         </div>
         <button id="btn-close-class-lb" type="button" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>

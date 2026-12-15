@@ -1125,7 +1125,11 @@ function exportClassLeaderboardPNG(gradedRows, titleText) {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#facc15';
   ctx.font = `900 40px ${fontFam}`;
-  ctx.fillText(`🏆 ${titleText || '班級打字英雄榜'}`, 600, 74);
+  const speedUnit = (typeof t === 'function') ? t('speedUnit') : 'kpm';
+  const accLbl = (typeof t === 'function') ? t('repColAcc') : 'Acc';
+  const sniperLbl = (typeof t === 'function') ? t('classLbSniper') : '🎯 100% Perfect';
+  const defTitle = (typeof t === 'function') ? t('classLbTitle').replace(/^🏆\s*/, '') : 'Class Typing Leaderboard';
+  ctx.fillText(`🏆 ${titleText || defTitle}`, 600, 74);
 
   ctx.fillStyle = '#cbd5e1';
   ctx.font = `600 18px ${fontFam}`;
@@ -1159,11 +1163,11 @@ function exportClassLeaderboardPNG(gradedRows, titleText) {
 
     ctx.fillStyle = '#38bdf8';
     ctx.font = `900 30px ${fontFam}`;
-    ctx.fillText(`${row.speed} 鍵/分`, p.x, p.y + 48);
+    ctx.fillText(`${row.speed} ${speedUnit}`, p.x, p.y + 48);
 
     ctx.fillStyle = row.acc === 100 ? '#4ade80' : '#e2e8f0';
     ctx.font = `700 18px ${fontFam}`;
-    ctx.fillText(row.acc === 100 ? `🎯 100% 神射手` : `準確率 ${row.acc}%`, p.x, p.y + 82);
+    ctx.fillText(row.acc === 100 ? sniperLbl : `${accLbl} ${row.acc}%`, p.x, p.y + 82);
   });
 
   // 第 4～10 名榮譽榜
@@ -1194,7 +1198,7 @@ function exportClassLeaderboardPNG(gradedRows, titleText) {
       ctx.textAlign = 'right';
       ctx.fillStyle = '#38bdf8';
       ctx.font = `800 20px ${fontFam}`;
-      ctx.fillText(`${row.speed} 鍵/分  ·  ${row.acc}%`, bx + 445, by + 39);
+      ctx.fillText(`${row.speed} ${speedUnit}  ·  ${row.acc}%`, bx + 445, by + 39);
       ctx.textAlign = 'left';
     });
   }

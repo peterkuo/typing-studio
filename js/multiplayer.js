@@ -195,7 +195,7 @@ function mpConnectAndJoin({ roomCode, isHost, playerName, brokerIdx = 0 }) {
     }
   };
 
-  if (typeof setMpStatusMsg === 'function') setMpStatusMsg('🔄 正在連線至即時對戰房間...');
+  if (typeof setMpStatusMsg === 'function') setMpStatusMsg(typeof t === 'function' ? t('mpStatusConnecting') : '🔄 Connecting...');
   if (typeof updateMpModalUI === 'function') updateMpModalUI();
 
   const url = MP_BROKERS[brokerIdx] || MP_BROKERS[0];
@@ -204,7 +204,7 @@ function mpConnectAndJoin({ roomCode, isHost, playerName, brokerIdx = 0 }) {
     ws = new WebSocket(url, 'mqtt');
     ws.binaryType = 'arraybuffer';
   } catch {
-    if (typeof setMpStatusMsg === 'function') setMpStatusMsg('❌ 無法建立連線，請檢查網路狀態。');
+    if (typeof setMpStatusMsg === 'function') setMpStatusMsg(typeof t === 'function' ? t('mpStatusConnFail') : '❌ Connection failed.');
     return;
   }
   MpState.ws = ws;
@@ -233,7 +233,7 @@ function mpConnectAndJoin({ roomCode, isHost, playerName, brokerIdx = 0 }) {
       if (pkt.type === 'CONNACK') {
         MpState.connected = true;
         ws.send(MiniMqtt.buildSubscribe(1, `${mpTopicPrefix()}/#`));
-        if (typeof setMpStatusMsg === 'function') setMpStatusMsg(`✅ 已連線！房號：${MpState.roomCode}`);
+        if (typeof setMpStatusMsg === 'function') setMpStatusMsg((typeof t === 'function' ? t('mpStatusConnected') : '✅ Connected! Room: ') + MpState.roomCode);
         mpBroadcastPresence();
         MpState.pingTimer = setInterval(() => {
           if (ws.readyState === 1) ws.send(MiniMqtt.buildPing());
@@ -258,7 +258,7 @@ function mpConnectAndJoin({ roomCode, isHost, playerName, brokerIdx = 0 }) {
       clearTimeout(fallbackTimer);
       mpConnectAndJoin({ roomCode: MpState.roomCode, isHost: MpState.isHost, playerName: MpState.myName, brokerIdx: brokerIdx + 1 });
     } else if (typeof setMpStatusMsg === 'function') {
-      setMpStatusMsg('⚠️ 連線中斷或被網路防火牆阻擋，請重試。');
+      setMpStatusMsg(typeof t === 'function' ? t('mpStatusDisconnected') : '⚠️ Connection lost. Please retry.');
     }
   };
 
@@ -508,7 +508,7 @@ function renderMpRaceTrack() {
   wrap.classList.toggle('hidden', !active);
   if (!active) return;
 
-  if (roomLbl) roomLbl.textContent = `🏁 房號 ${MpState.roomCode}`;
+  if (roomLbl) roomLbl.textContent = `${typeof t === 'function' ? t('mpTrackRoomPrefix') : '🏁 Room'} ${MpState.roomCode}`;
   const list = Object.values(MpState.players).sort((a, b) => {
     if (a.finished && b.finished) return a.finishMs - b.finishMs;
     if (a.finished !== b.finished) return a.finished ? -1 : 1;
@@ -553,6 +553,8 @@ function renderMpPodiumModal() {
     { idx: 0, medal: '🥇 #1', cls: 'py-5 border-amber-400/70 bg-amber-500/15' },
     { idx: 2, medal: '🥉 #3', cls: 'py-2.5 border-orange-400/40 bg-orange-500/10' }
   ];
+  const unit = (typeof t === 'function') ? t('speedUnit') : 'kpm';
+  const racingLbl = (typeof t === 'function') ? t('mpRacingNow') : 'Racing...';
   podEl.innerHTML = podOrder.map(o => {
     const p = list[o.idx];
     if (!p) return '<div></div>';
@@ -561,8 +563,8 @@ function renderMpPodiumModal() {
         <div class="text-sm font-black">${o.medal}</div>
         <div>${buildMiniF1CarSvg(p.colorIdx)}</div>
         <div class="text-xs sm:text-sm font-bold truncate w-full">${escapeHtml(p.name)}</div>
-        <div class="text-sm font-black text-sky-600 dark:text-sky-400 tabular-nums">${p.finished ? `${p.speed} 鍵/分` : `${p.pct}%`}</div>
-        <div class="text-[11px] opacity-75">${p.finished ? `${(p.finishMs / 1000).toFixed(1)}s · ${p.acc}%` : '競速中...'}</div>
+        <div class="text-sm font-black text-sky-600 dark:text-sky-400 tabular-nums">${p.finished ? `${p.speed} ${unit}` : `${p.pct}%`}</div>
+        <div class="text-[11px] opacity-75">${p.finished ? `${(p.finishMs / 1000).toFixed(1)}s · ${p.acc}%` : racingLbl}</div>
       </div>
     `;
   }).join('');
@@ -570,7 +572,7 @@ function renderMpPodiumModal() {
   restEl.innerHTML = list.slice(3).map((p, i) => `
     <div class="flex items-center justify-between px-3 py-1.5 rounded-xl border border-slate-400/20 text-xs font-bold">
       <span>#${i + 4} ${escapeHtml(p.name)}</span>
-      <span class="tabular-nums">${p.finished ? `${p.speed} 鍵/分 · ${(p.finishMs / 1000).toFixed(1)}s · ${p.acc}%` : `${p.pct}% 競速中...`}</span>
+      <span class="tabular-nums">${p.finished ? `${p.speed} ${unit} · ${(p.finishMs / 1000).toFixed(1)}s · ${p.acc}%` : `${p.pct}% ${racingLbl}`}</span>
     </div>
   `).join('');
 

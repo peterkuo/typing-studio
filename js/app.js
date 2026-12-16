@@ -8210,7 +8210,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (typeof location !== 'undefined' && location.hostname === 'peterkuo.github.io') {
     const gc = document.createElement('script');
     gc.async = true;
-    gc.dataset.goatcounter = 'https://typing-studio.goatcounter.com/count';
+    gc.dataset.goatcounter = 'https://taione.goatcounter.com/count';
     gc.src = 'https://gc.zgo.at/count.js';
     document.head.appendChild(gc);
   }

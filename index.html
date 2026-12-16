@@ -52056,10 +52056,6 @@ function handleKeyDown(e) {
       curSpan.classList.add('bg-red-500', 'text-white');
       setTimeout(() => curSpan.classList.remove('bg-red-500', 'text-white'), 180);
     }
-    const box = document.getElementById('typing-display-box');
-    box.classList.remove('animate-shake');
-    void box.offsetWidth;
-    box.classList.add('animate-shake');
 
     if (!state.options.strictMode) {
       state.cursor++;

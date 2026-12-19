@@ -1261,6 +1261,12 @@ html.theme-amber_dark .rolling-10s-fever {
   border-color: rgba(251, 191, 36, 0.65) !important;
 }
 
+#top-drawer { padding-top: calc(env(safe-area-inset-top,0px) + clamp(10px,3svh,32px)) }
+.app-release { font: 16px/1.5 system-ui; text-align: start; overflow-wrap: anywhere }
+#appVersion { line-height: 44px; margin-inline-end: 12px }
+#update:not([hidden]) { display: block; padding: 10px 16px; font: inherit; background: #206150; color: white; border: 0; border-radius: 12px; cursor: pointer; min-height: 44px }
+#updateStatus:not(:empty) { margin-top: 8px }
+
 </style>
 </head>
 <body class="h-screen w-screen overflow-hidden flex flex-col relative">
@@ -1313,7 +1319,7 @@ html.theme-amber_dark .rolling-10s-fever {
             </optgroup>
           </select>
           <button data-tab="options" data-i18n="navOptions" class="nav-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">設定</button>
-          <button id="btn-open-about" data-i18n="navAbout" type="button" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">ℹ️ 說明</button>
+          <button id="btn-open-about" type="button" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">?</button>
         </div>
 
         <!-- 右側：⌨️ 鍵盤 ＋ 🌐 語系（相鄰並列＋清楚標示用途）· 👤 帳號 ＋ 對稱多語地球 Logo -->
@@ -2702,6 +2708,7 @@ html.theme-amber_dark .rolling-10s-fever {
         </div>
         <button id="btn-close-about" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
+      <div class="app-release"><b id="appVersion"></b> <button type="button" id="update" hidden>Check for updates and install</button><div id="updateStatus" role="status"></div></div>
 
       <div class="flex items-center gap-2 border-b border-slate-400/15 pb-2.5 text-xs">
         <button type="button" data-about-tab="guide" data-i18n="aboutTabGuide" class="about-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition cursor-pointer">📖 完整使用說明</button>
@@ -56750,6 +56757,78 @@ window.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(gc);
   }
 });
+
+// Keep the current session intact. New files take effect on the next launch.
+(() => {
+  const APP_VERSION = 'v001';
+  const labels = {
+  "en": ["Help", "Check for updates and install", "Checking…", "Already up to date.", "Update saved. It will apply next time you open the app.", "Update failed. Try again when online."],
+  "zh-TW": ["使用說明", "檢查更新並安裝", "檢查中…", "已是最新版。", "新版已下載，下次開啟時生效。", "更新失敗，請確認連線後再試。"],
+  "zh-CN": ["使用说明", "检查更新并安装", "检查中…", "已是最新版。", "新版已下载，下次打开时生效。", "更新失败，请检查网络后重试。"],
+  "ja": ["使い方", "更新を確認してインストール", "確認中…", "最新のバージョンです。", "次回起動時に新しいバージョンが適用されます。", "更新できませんでした。接続を確認して再試行してください。"],
+  "ko": ["도움말", "업데이트 확인 및 설치", "확인 중…", "최신 버전입니다.", "새 버전은 다음에 열 때 적용됩니다.", "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."],
+  "es": ["Ayuda", "Buscar e instalar actualizaciones", "Buscando…", "Ya tienes la última versión.", "La actualización se aplicará la próxima vez que abras la aplicación.", "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."],
+  "pt": ["Ajuda", "Verificar e instalar atualizações", "Verificando…", "Você já tem a versão mais recente.", "A nova versão será aplicada na próxima vez que abrir o app.", "Falha ao atualizar. Confira a conexão e tente novamente."],
+  "fr": ["Aide", "Rechercher et installer les mises à jour", "Vérification…", "La version est à jour.", "La mise à jour s’appliquera à la prochaine ouverture.", "Échec de la mise à jour. Vérifiez la connexion et réessayez."],
+  "de": ["Hilfe", "Updates suchen und installieren", "Suche läuft…", "Die Version ist aktuell.", "Das Update wird beim nächsten Öffnen wirksam.", "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."],
+  "it": ["Guida", "Cerca e installa aggiornamenti", "Verifica in corso…", "Hai già la versione più recente.", "L’aggiornamento sarà applicato alla prossima apertura.", "Aggiornamento non riuscito. Verifica la connessione e riprova."],
+  "ru": ["Справка", "Проверить и установить обновления", "Проверка…", "У вас последняя версия.", "Новая версия будет доступна при следующем запуске.", "Не удалось обновить. Проверьте подключение и повторите попытку."],
+  "tr": ["Yardım", "Güncellemeleri denetle ve yükle", "Kontrol ediliyor…", "Sürüm güncel.", "Güncelleme bir sonraki açılışta uygulanacak.", "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."],
+  "ar": ["المساعدة", "التحقق من التحديثات وتثبيتها", "جارٍ التحقّق…", "لديك أحدث إصدار.", "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.", "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."],
+  "hi": ["सहायता", "अपडेट देखें और इंस्टॉल करें", "जाँच जारी है…", "आपके पास नवीनतम संस्करण है।", "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।", "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"],
+  "bn": ["সহায়তা", "আপডেট খুঁজুন ও ইনস্টল করুন", "যাচাই চলছে…", "আপনার কাছে সর্বশেষ সংস্করণ আছে।", "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।", "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"],
+  "id": ["Bantuan", "Periksa dan instal pembaruan", "Memeriksa…", "Versi sudah terbaru.", "Pembaruan akan diterapkan saat aplikasi dibuka kembali.", "Pembaruan gagal. Periksa koneksi dan coba lagi."],
+  "vi": ["Hướng dẫn", "Kiểm tra và cài đặt bản cập nhật", "Đang kiểm tra…", "Bạn đang dùng phiên bản mới nhất.", "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.", "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."],
+  "th": ["วิธีใช้", "ตรวจสอบและติดตั้งการอัปเดต", "กำลังตรวจสอบ…", "คุณใช้เวอร์ชันล่าสุดแล้ว", "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป", "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"]
+};
+  const el = id => document.getElementById(id);
+  const help = el('btn-open-about');
+  const button = el('update');
+  const status = el('updateStatus');
+  const language = () => document.documentElement.lang;
+  function text() {
+    const code = language();
+    return labels[code] || labels[code.split('-')[0]] ||
+      (/^zh/i.test(code) ? labels[/Hans|CN/i.test(code) ? 'zh-CN' : 'zh-TW'] : labels.en);
+  }
+  let message;
+  function render() {
+    const t = text();
+    help.setAttribute('aria-label', t[0]);
+    el('appVersion').textContent = APP_VERSION;
+    button.textContent = t[1];
+    status.textContent = t[message] || '';
+  }
+  render();
+  help.addEventListener('click', render);
+  new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  if (location.protocol === 'file:' || !('serviceWorker' in navigator)) return;
+  const workers = navigator.serviceWorker;
+  workers.register('./sw.js', {updateViaCache:'none'}).catch(() => { message = 5; render(); });
+  button.hidden = false;
+  button.onclick = async () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    message = 2;
+    render();
+    const channel = new MessageChannel();
+    let timeout;
+    try {
+      const version = await new Promise((resolve, reject) => {
+        timeout = setTimeout(reject, 30000);
+        channel.port1.onmessage = e => resolve(e.data);
+        workers.ready.then(reg => reg.active.postMessage('check-and-update', [channel.port2])).catch(reject);
+      });
+      message = !Number.isInteger(version) ? 5 : version > Number(APP_VERSION.slice(1)) ? 4 : 3;
+    } catch { message = 5; }
+    finally {
+      clearTimeout(timeout);
+      channel.port1.close();
+      button.disabled = false;
+      render();
+    }
+  };
+})();
 
 </script>
 </body>

@@ -99,7 +99,7 @@
             </optgroup>
           </select>
           <button data-tab="options" data-i18n="navOptions" class="nav-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">設定</button>
-          <button id="btn-open-about" data-i18n="navAbout" type="button" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">ℹ️ 說明</button>
+          <button id="btn-open-about" type="button" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">?</button>
         </div>
 
         <!-- 右側：⌨️ 鍵盤 ＋ 🌐 語系（相鄰並列＋清楚標示用途）· 👤 帳號 ＋ 對稱多語地球 Logo -->
@@ -1488,6 +1488,7 @@
         </div>
         <button id="btn-close-about" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
+      <div class="app-release"><b id="appVersion"></b> <button type="button" id="update" hidden>Check for updates and install</button><div id="updateStatus" role="status"></div></div>
 
       <div class="flex items-center gap-2 border-b border-slate-400/15 pb-2.5 text-xs">
         <button type="button" data-about-tab="guide" data-i18n="aboutTabGuide" class="about-tab-btn px-3 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition cursor-pointer">📖 完整使用說明</button>

@@ -1197,3 +1197,9 @@ html.theme-amber_dark .rolling-10s-fever {
   color: #fde68a !important;
   border-color: rgba(251, 191, 36, 0.65) !important;
 }
+
+#top-drawer { padding-top: calc(env(safe-area-inset-top,0px) + clamp(10px,3svh,32px)) }
+.app-release { font: 16px/1.5 system-ui; text-align: start; overflow-wrap: anywhere }
+#appVersion { line-height: 44px; margin-inline-end: 12px }
+#update:not([hidden]) { display: block; padding: 10px 16px; font: inherit; background: #206150; color: white; border: 0; border-radius: 12px; cursor: pointer; min-height: 44px }
+#updateStatus:not(:empty) { margin-top: 8px }

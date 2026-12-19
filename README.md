@@ -83,3 +83,7 @@ node build.js
 - **Bundled Third-Party Open Corpora & Libraries** (`js/corpus.js`, `js/corpus_en.js`, `js/gloss_matrix.js`, `css/tailwind.min.css`): Governed by their respective upstream licenses (**LGPL-2.1-or-later**, **CC BY-SA 4.0**, **CC BY-NC 4.0**, **MIT**, **Apache-2.0**). See **[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)** for full attribution and license details.
 
 > 🇹🇼 *Crafted with love in Taiwan — free forever, zero ads, fork & customize freely for your students and community.*
+
+## Home Screen names
+
+The suggested Home Screen name follows the current interface language. Changing the practice keyboard alone does not change the name. After editing `homeNames` in `js/i18n.js` or the base manifest, run `node tools/home.mjs` to refresh the 18 static manifests. Then run `node build.js`.

@@ -2331,8 +2331,42 @@ function getFingerNameLocalized(zone) {
   return (dict.fingers && dict.fingers[zone]) || ZONE_LABELS[zone] || '';
 }
 
+// Installation follows the interface, independently of practice content.
+const homeNames = {
+  "en": "Typing studio",
+  "zh-TW": "多語盲打",
+  "zh-CN": "多语打字",
+  "ja": "多言語タイピング",
+  "ko": "다국어 타자",
+  "es": "Mecanografía",
+  "pt": "Digitação",
+  "fr": "Dactylographie",
+  "de": "Tippstudio",
+  "it": "Dattilografia",
+  "ru": "Тренажёр печати",
+  "tr": "Klavye çalışması",
+  "ar": "تدريب الكتابة",
+  "hi": "टाइपिंग अभ्यास",
+  "bn": "টাইপিং অনুশীলন",
+  "id": "Latihan mengetik",
+  "vi": "Luyện gõ",
+  "th": "ฝึกพิมพ์"
+};
+
+function updateInstallName(code) {
+  const name = homeNames[code];
+  document.title = name;
+  for (const meta of document.querySelectorAll('meta[name="apple-mobile-web-app-title"],meta[name="application-name"]')) {
+    meta.content = name;
+  }
+  const link = document.getElementById('installManifest');
+  if (!link || location.protocol === 'file:') return;
+  const url = code === 'en' ? './manifest.json' : './manifest-' + code + '.webmanifest';
+  if (link.getAttribute('href') !== url) link.setAttribute('href', url);
+}
+
 function applyStaticI18nDOM() {
-  document.title = t('docTitle');
+  updateInstallName(document.documentElement.lang);
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
     if (key) el.textContent = t(key);

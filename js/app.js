@@ -8218,7 +8218,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v001';
+  const APP_VERSION = 'v002';
   const labels = {
   "en": ["Help", "Check for updates and install", "Checking…", "Already up to date.", "Update saved. It will apply next time you open the app.", "Update failed. Try again when online."],
   "zh-TW": ["使用說明", "檢查更新並安裝", "檢查中…", "已是最新版。", "新版已下載，下次開啟時生效。", "更新失敗，請確認連線後再試。"],

@@ -8206,19 +8206,64 @@ window.addEventListener('DOMContentLoaded', () => {
     e.currentTarget.blur();
   });
 
-  // 僅於線上 GitHub Pages 載入免 Cookie 匿名流量統計（離線 Ctrl+S 單檔與本機預覽零外部請求）
-  if (typeof location !== 'undefined' && location.hostname === 'peterkuo.github.io') {
-    const gc = document.createElement('script');
-    gc.async = true;
-    gc.dataset.goatcounter = 'https://taione.goatcounter.com/count';
-    gc.src = 'https://gc.zgo.at/count.js';
-    document.head.appendChild(gc);
-  }
+  // Count public page visits only. Keep URL parameters and application data private.
+  (() => {
+    const path = '/typing-studio/';
+    if (typeof window === 'undefined' || location.origin !== 'https://peterkuo.github.io' ||
+        (location.pathname !== path && location.pathname !== path + 'index.html') ||
+        window.top !== window.self || !navigator.onLine) return;
+
+    function countVisit() {
+      if (document.visibilityState !== 'visible' || document.prerendering) return;
+      document.removeEventListener('visibilitychange', countVisit);
+      if (!navigator.onLine) return;
+      const endpoint = 'https://taione.goatcounter.com/count?p=' + path +
+        '&t=typing-studio&rnd=' + Math.random().toString(36).slice(2);
+      fetch(endpoint, {
+        mode: 'no-cors', credentials: 'omit', referrerPolicy: 'origin',
+        cache: 'no-store'
+      }).catch(() => {}); // A blocked counter must not affect the tool.
+    }
+    document.addEventListener('visibilitychange', countVisit);
+    countVisit();
+  })();
+  // End page count.
+
+  (() => {
+    if (typeof window === 'undefined' || location.origin !== 'https://peterkuo.github.io' ||
+        !['/typing-studio/', '/typing-studio/index.html'].includes(location.pathname)) return;
+    const labels = {
+      en: 'Online page views only', 'zh-TW': '只統計線上頁面瀏覽', 'zh-CN': '仅统计在线页面浏览',
+      ja: 'オンラインのページ閲覧のみ', ko: '온라인 페이지 조회만 집계',
+      es: 'Solo visitas en línea', pt: 'Apenas visitas online', fr: 'Consultations en ligne uniquement',
+      de: 'Nur Online-Seitenaufrufe', it: 'Solo visualizzazioni online', ru: 'Только просмотры онлайн',
+      tr: 'Yalnızca çevrimiçi sayfa görüntülemeleri', ar: 'مشاهدات الصفحة عبر الإنترنت فقط',
+      hi: 'केवल ऑनलाइन पेज व्यू', bn: 'শুধু অনলাইন পৃষ্ঠা দর্শন',
+      id: 'Hanya kunjungan halaman daring', vi: 'Chỉ đếm lượt xem trực tuyến', th: 'นับเฉพาะการเข้าชมหน้าออนไลน์'
+    };
+    function notice() {
+      const status = document.getElementById('updateStatus');
+      if (!status) return;
+      const note = document.createElement('small');
+      note.dir = 'auto';
+      note.style.display = 'block';
+      note.style.overflowWrap = 'anywhere';
+      function translate() {
+        const lang = document.documentElement.lang.replace(/^zh-Hant.*$/, 'zh-TW').replace(/^zh-Hans.*$/, 'zh-CN');
+        note.textContent = (labels[lang] || labels.en) + ' · GoatCounter';
+      }
+      translate();
+      status.after(note);
+      new MutationObserver(translate).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', notice, {once:true});
+    else notice();
+  })();
 });
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v003';
+  const APP_VERSION = 'v004';
   const labels = {
   "en": ["Help","Check for updates and install","Checking…","Already up to date.","Update saved. It will apply next time you open the app.","Update failed. Try again when online.","Your browser checks for updates when you open this page.","Use the button above to update this installed app.","The HTML file never updates itself, even online. Download it again for a newer version."],
   "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","瀏覽器每次開啟都會自動查版，有新版就更新。","安裝版保留目前版本。按上方按鈕才會檢查並安裝新版。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"],

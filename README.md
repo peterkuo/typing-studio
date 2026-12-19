@@ -10,7 +10,7 @@ Browser tabs check for a newer release each time you open or reload the page. In
 
 ![Typing Studio Preview](og-preview.jpg)
 
-> **Master Touch Typing & 3,000+ Daily Words Across 17 Languages — Together!**  
+> **Master Touch Typing & 3,000+ Daily Words Across 17 Languages — Together!**
 > **Free forever, zero ads, 100% offline single-file HTML (`Ctrl + S`), with live multiplayer F1 typing races, opt-in gamification plugins & Q-version desktop pets, and serverless teacher assignments & 10-second batch grading.**
 
 **Typing Studio** helps students, self-learners, and classrooms build real blind-typing muscle memory from Day 1—without ever looking down at the keyboard. By decoupling **17 Practice Keyboards × 17 UI Languages × 17 Gloss Languages**, learners can practice touch typing and memorize 3,000+ frequency-ranked daily words simultaneously through sight, touch, and native voice pronunciation.
@@ -24,6 +24,10 @@ Browser tabs check for a newer release each time you open or reload the page. In
 - 🇻🇳 [Tiếng Việt (Telex / VNI)](https://peterkuo.github.io/typing-studio/lang/vi/) · 🇩🇪 [Deutsch (QWERTZ / QWERTY)](https://peterkuo.github.io/typing-studio/lang/de/) · 🇫🇷 [Français (AZERTY / QWERTY)](https://peterkuo.github.io/typing-studio/lang/fr/) · 🇮🇹 [Italiano](https://peterkuo.github.io/typing-studio/lang/it/) · 🇹🇷 [Türkçe (Q)](https://peterkuo.github.io/typing-studio/lang/tr/) · 🇷🇺 [Русский (ЙЦУКЕН / ЯВЕРТЫ)](https://peterkuo.github.io/typing-studio/lang/ru/) · 🇸🇦 [العربية (101 RTL)](https://peterkuo.github.io/typing-studio/lang/ar/)
 
 ---
+
+## Page views
+
+On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/typing-studio/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
 
 ## 🎯 Why Typing Studio?
 
@@ -51,7 +55,7 @@ Browser tabs check for a newer release each time you open or reload the page. In
    - **WCAG 1.4.1 AAA Colorblind-Safe Mode (`👁️`)**: Triple-encoded with **Okabe-Ito hues × alternating column luminance × non-color geometric markers & border styles (`●▲■◆★`, dashed/double/solid)** + striped error feedback—fully accessible for **Protanopia, Deuteranopia, Tritanopia, and Achromatopsia (grayscale)**.
    - **🖐️ Adaptive Missing-Finger, One-Handed Touch Typing & 3-Way Spacebar Thumbs**: 1-click **Left-Hand Only / Right-Hand Only** presets, **Left / Right / Both-Thumbs Spacebar selector**, and **10-finger active toggle** with automatic key reassignment. Unused fingers and empty palms are **completely hidden**, and active fingers dynamically rest at the ergonomic centroid of their assigned keys—plus **Fullscreen Immersion**, **iPad/tablet touch**, and **41-Key Mastery Heatmaps**.
 8. **True 100% Offline Single File (`Ctrl + S`), PWA Desktop App & Persistent Custom Decks**
-   - Zero external CDN requests, zero ads, zero telemetry. Press `Ctrl + S` on the live page to save a single portable `.html` file (~3.3 MB) for USB drives or air-gapped computer labs, or install it as a standalone **PWA Desktop App** in Chrome / Edge.
+   - No third-party scripts or ads. The offline copy has no telemetry. Press `Ctrl + S` on the live page to save a single portable `.html` file (~3.3 MB) for USB drives or air-gapped computer labs, or install it as a standalone **PWA Desktop App** in Chrome / Edge.
    - Custom imported wordlists (`apple,蘋果`) persist automatically per keyboard in `localStorage` and travel with `.json` profile backups.
 
 ---
@@ -66,8 +70,8 @@ Browser tabs check for a newer release each time you open or reload the page. In
 
 ## 🛠️ Local Development, Build & AI-Friendly Remixing
 
-> 🎉 **MIT Licensed — Fork & Remix Welcome!**  
-> Want to add a custom school wordlist, a new desktop pet, or an 18th language with your favorite AI coding assistant (**Antigravity, Claude Code, Cursor, GitHub Copilot, Codex**)?  
+> 🎉 **MIT Licensed — Fork & Remix Welcome!**
+> Want to add a custom school wordlist, a new desktop pet, or an 18th language with your favorite AI coding assistant (**Antigravity, Claude Code, Cursor, GitHub Copilot, Codex**)?
 > Read **[CONTRIBUTING.md](CONTRIBUTING.md)** (includes ready-to-paste AI remix prompts!), **[AGENTS.md](AGENTS.md)**, and **[CLAUDE.md](CLAUDE.md)**.
 
 ```bash

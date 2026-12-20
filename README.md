@@ -49,6 +49,7 @@ On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) co
    - Export **✨ Holo Foil**, **⚡ Cyber Neon**, **🎓 Formal Certificate**, **🔥 Gamer Rank**, or **📜 Literary Passage** cards in Landscape (`16:9`) or Story (`9:16`) HD PNG, and share in 1 click via **IG / Stories (Web Share API), LINE, X, Threads, Facebook, WhatsApp, Telegram, and Reddit**.
 6. **🎹 Mechanical Keyboard ASMR Synth Sounds, Native Voice Pronunciation & 10-Line Backspace**
    - **100% Offline Mechanical ASMR Audio**: Choose from **🪵 Thocky Tactile**, **⌨️ Clicky Blue**, **📠 Vintage Typewriter** (with classic carriage-return *ding!* bell), **Piano Scale**, **Crisp Click**, or **Native Voice TTS**.
+   - With sound on, the first interaction starts a faint 20 Hz signal (−100 dB) to help keep Bluetooth and HDMI outputs awake during practice. It uses power while the page is visible. Hiding the page or turning sound off stops the signal. Returning to the page warms the output for 120 ms. A browser may require another keypress or tap to resume audio, and some speakers take longer to wake.
    - In Voice Readout mode, **`ENTER 🔊`** and **`Space 🔊`** let learners replay word pronunciations without lifting hands from the home row; press **`Backspace (⌫)`** to step back across the **last 10 lines**.
 7. **12 Curated Themes, WCAG 1.4.1 AAA Colorblind-Safe Mode, 🕶️ Blank Keycaps & Adaptive Missing-Finger Ergonomics**
    - **12 Distinct Themes (4 Light / 4 Dark / 4 High-Contrast & Accessibility)** + custom WCAG palette builder, with crystal-clear keyboard finger-zone separation on every theme.
@@ -76,7 +77,9 @@ On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) co
 
 ```bash
 # Edit src/index.template.html, css/style.css, or js/*.js, then rebuild the 100% offline index.html:
+node --check js/app.js
 node build.js
+node --test
 ```
 
 ---

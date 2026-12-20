@@ -91,7 +91,7 @@ typingStudio/
 - **實體鍵位直讀（IME 免疫）**：`handleKeyDown` 必須繼續以 `KeyboardEvent.code` 判斷按鍵，不可改用 `e.key`，否則 Windows/macOS 中文輸入法選字框會干擾練習。
 - **零外部網路請求**：最終 `index.html` 不得引入任何外部 CDN（如 `cdn.tailwindcss.com`、`fonts.googleapis.com`、`jsdelivr`），確保斷網電腦秒開不跑版。
 - **音效規範**：
-  - 保留 Web Audio `-100 dB` 防休眠保活訊號（`startAudioKeepAlive`），避免 Windows 藍牙／HDMI 喇叭休眠吃掉短敲擊音。
+  - 本產品已核准在前景開啟音效時，保留 Web Audio 20 Hz、−100 dB 訊號（`startAudioKeepAlive`），降低 Windows 藍牙／HDMI 喇叭休眠漏音的機率。隱藏即停止訊號、暫停音訊，回前景依偏好預熱，首鍵只播一次。
   - 英文模式的 `Space` 永遠靜音。
   - 「詞彙實戰」在語音模式（`zhuyin` / Voice TTS）下**不逐鍵發音**，只在拼完整個詞彙／單字時朗讀整個字詞。
 - **全站多語系規範**：任何新增的介面文字都必須在 `js/i18n.js` 同時補齊 `zh-TW` 與 `en`（並於 HTML 加上 `data-i18n` / `data-i18n-html` / `data-i18n-placeholder`，或在動態渲染中呼叫 `t()`），不可寫死單一語言。

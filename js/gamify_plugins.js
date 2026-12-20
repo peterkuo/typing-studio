@@ -128,12 +128,11 @@ function playGamifySynth(kind, opts = {}) {
   if (!forcePreview) {
     if (!isGamifyPluginEnabled('fxSound')) return;
   }
-  if (typeof ensureAudioContext !== 'function') return;
-  const ctx = ensureAudioContext();
-  if (!ctx) return;
-  if (ctx.state === 'suspended') {
-    ctx.resume().catch(() => {});
-  }
+  if (typeof queueSound !== 'function') return;
+  queueSound((ctx, output) => scheduleGamifySynth(ctx, output, kind, opts));
+}
+
+function scheduleGamifySynth(ctx, output, kind, opts) {
   const now = ctx.currentTime + 0.01;
 
   if (kind === 'firework') {
@@ -149,7 +148,7 @@ function playGamifySynth(kind, opts = {}) {
       gain.gain.exponentialRampToValueAtTime(0.24, t0 + 0.018);
       gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(output);
       osc.start(t0);
       osc.stop(t0 + 0.36);
     });
@@ -165,7 +164,7 @@ function playGamifySynth(kind, opts = {}) {
       gain.gain.exponentialRampToValueAtTime(0.18, t0 + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(output);
       osc.start(t0);
       osc.stop(t0 + 0.22);
     });
@@ -182,7 +181,7 @@ function playGamifySynth(kind, opts = {}) {
     gain.gain.exponentialRampToValueAtTime(0.26, now + 0.025);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(output);
     osc.start(now);
     osc.stop(now + 0.19);
   } else if (kind === 'boom') {
@@ -199,7 +198,7 @@ function playGamifySynth(kind, opts = {}) {
     nGain.gain.setValueAtTime(0.36, now);
     nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
     noise.connect(nGain);
-    nGain.connect(ctx.destination);
+    nGain.connect(output);
     noise.start(now);
 
     const osc = ctx.createOscillator();
@@ -210,7 +209,7 @@ function playGamifySynth(kind, opts = {}) {
     oGain.gain.setValueAtTime(0.42, now);
     oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
     osc.connect(oGain);
-    oGain.connect(ctx.destination);
+    oGain.connect(output);
     osc.start(now);
     osc.stop(now + 0.3);
   } else if (kind === 'taunt') {
@@ -226,7 +225,7 @@ function playGamifySynth(kind, opts = {}) {
       gain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(output);
       osc.start(t0);
       osc.stop(t0 + 0.17);
     });

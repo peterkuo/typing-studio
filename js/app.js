@@ -7,13 +7,50 @@
 // ==================== 1. Web Audio 音效合成（含防裝置休眠保活） ====================
 let audioCtx = null;
 let keepAliveNode = null;
+let pageHidden = false;
+let audioOutput = null;
+let pendingSounds = [];
+let resuming = null;
+let suspending = null;
+let nextToneTime = 0;
+
+// 僅在冷啟動留出裝置喚醒時間。使用音訊時鐘，resume 等待時間不算預熱。
+const AUDIO_WARMUP = 0.12;
+const MIN_TONE_GAP = 0.025;
+const MAX_PENDING_MS = 1500;
+
+function audioVisible() {
+  return !pageHidden && document.visibilityState === 'visible';
+}
+
+function discardClosedContext() {
+  resetAudioOutput();
+  resuming = suspending = null;
+  pendingSounds = [];
+  audioCtx = null;
+}
 
 function ensureAudioContext() {
+  if (!audioVisible()) return null;
   try {
+    // 按鍵可能比已關閉的 context 的 statechange 更早到。
+    if (audioCtx?.state === 'closed') discardClosedContext();
     if (!audioCtx) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
-      audioCtx = new Ctx({ latencyHint: 'interactive' });
+      const ctx = new Ctx({ latencyHint: 'interactive' });
+      audioCtx = ctx;
+      ctx.onstatechange = () => {
+        if (ctx !== audioCtx) return;
+        if (ctx.state === 'closed') {
+          discardClosedContext();
+        } else if (!audioVisible()) {
+          pauseAudio();
+        } else if (!suspending) {
+          if (ctx.state !== 'running') resetAudioOutput();
+          if (state.options.sound || pendingSounds.length) wakeAudio();
+        }
+      };
     }
     return audioCtx;
   } catch {
@@ -21,33 +58,128 @@ function ensureAudioContext() {
   }
 }
 
-// 維持極微弱不可聞訊號 (-100dB)，避免 Windows / 藍牙 / HDMI 喇叭休眠吞掉短音效
+// 此產品只在前景且開啟音效時維持 20 Hz、−100 dB，降低藍牙／HDMI 吞音機率。
 function startAudioKeepAlive(ctx) {
-  if (keepAliveNode || !ctx || !state.options.sound) return;
-  try {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.frequency.value = 20;
-    gain.gain.value = 0.00001;
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    keepAliveNode = { osc, gain };
-  } catch {
-    // 忽略
-  }
+  if (keepAliveNode || !audioVisible() || !state.options.sound || ctx.state !== 'running') return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.frequency.value = 20;
+  gain.gain.value = 0.00001;
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+  keepAliveNode = { osc, gain };
 }
 
 function stopAudioKeepAlive() {
   if (!keepAliveNode) return;
-  try {
-    keepAliveNode.osc.stop();
-    keepAliveNode.osc.disconnect();
-    keepAliveNode.gain.disconnect();
-  } catch {
-    // 忽略
-  }
+  const { osc, gain } = keepAliveNode;
   keepAliveNode = null;
+  osc.stop();
+  osc.disconnect();
+  gain.disconnect();
+}
+
+function resetAudioOutput() {
+  stopAudioKeepAlive();
+  // 整批斷開已排程的敲擊、鈴聲及特效，避免暫停的時間軸恢復後重播。
+  audioOutput?.disconnect();
+  audioOutput = null;
+  nextToneTime = 0;
+}
+
+function pauseAudio() {
+  pendingSounds = [];
+  resuming = null;
+  resetAudioOutput();
+  window.speechSynthesis?.cancel();
+  const ctx = audioCtx;
+  if (!ctx || suspending || ctx.state === 'closed' || ctx.state === 'suspended') return;
+  const request = suspending = ctx.suspend();
+  request.catch(() => {}).then(() => {
+    if (suspending !== request) return;
+    suspending = null;
+    // 快速切回時，最後完成的 suspend 不可讓前景停在暫停狀態。
+    if (audioVisible() && (state.options.sound || pendingSounds.length)) wakeAudio();
+  });
+}
+
+function flushAudio(ctx) {
+  if (ctx !== audioCtx || ctx.state !== 'running' || suspending) return;
+  if (!audioVisible() || (!state.options.sound && !pendingSounds.length && !audioOutput)) {
+    pauseAudio();
+    return;
+  }
+  resuming = null;
+  if (!audioOutput) {
+    audioOutput = ctx.createGain();
+    audioOutput.connect(ctx.destination);
+    nextToneTime = ctx.currentTime + AUDIO_WARMUP;
+  }
+  startAudioKeepAlive(ctx);
+  const now = performance.now();
+  for (const item of pendingSounds.splice(0)) {
+    if (now - item.at <= MAX_PENDING_MS) item.play(ctx, audioOutput);
+  }
+}
+
+function wakeAudio(gesture = false) {
+  if (!audioVisible() || (!state.options.sound && !pendingSounds.length)) return;
+  const ctx = ensureAudioContext();
+  if (!ctx || suspending) return;
+  if (ctx.state === 'running') {
+    flushAudio(ctx);
+    return;
+  }
+  if (audioOutput) resetAudioOutput();
+  // 自動恢復可能一直等候使用者手勢。讓鍵盤或指標在事件內再嘗試一次。
+  const at = performance.now();
+  if (resuming && (!gesture || (resuming.gesture && at - resuming.at < 250))) return;
+  const request = resuming = { gesture, at };
+  ctx.resume().then(() => {
+    if (ctx !== audioCtx) return;
+    if (resuming === request) resuming = null;
+    flushAudio(ctx);
+  }).catch(() => {
+    if (resuming === request) resuming = null;
+  });
+}
+
+function queueSound(play) {
+  const ctx = ensureAudioContext();
+  if (!ctx) return;
+  if (audioOutput && ctx.state === 'running' && !suspending && !pendingSounds.length) {
+    play(ctx, audioOutput);
+    return;
+  }
+  const at = performance.now();
+  pendingSounds = pendingSounds.filter(item => at - item.at <= MAX_PENDING_MS);
+  pendingSounds.push({ at, play });
+  wakeAudio();
+}
+
+function syncAudioPreference() {
+  if (state.options.sound && audioVisible()) wakeAudio(true);
+  else pauseAudio();
+}
+
+function bindAudioLifecycle() {
+  const update = () => {
+    if (!audioVisible()) pauseAudio();
+    else if (audioCtx && state.options.sound) wakeAudio();
+  };
+  document.addEventListener('visibilitychange', update);
+  window.addEventListener('pagehide', () => { pageHidden = true; update(); });
+  window.addEventListener('pageshow', () => { pageHidden = false; update(); });
+  const unlock = () => {
+    if (state.options.sound && (!keepAliveNode || audioCtx?.state !== 'running')) {
+      // 觸控的 pointerdown 可能尚未取得播放權限，放開時可再試。
+      wakeAudio(window.navigator?.userActivation?.isActive !== false);
+    }
+  };
+  window.addEventListener('pointerdown', unlock, true);
+  window.addEventListener('pointerup', unlock, true);
+  window.addEventListener('keydown', unlock, true);
 }
 
 // 注音鍵位 → 台灣國語語音朗讀對照表
@@ -104,7 +236,7 @@ function getVoiceForLang(lang) {
 }
 
 function speakText(text, lang = 'zh-TW', rate = 1.25) {
-  if (!text || !('speechSynthesis' in window)) return false;
+  if (!audioVisible() || !text || !('speechSynthesis' in window)) return false;
   try {
     const voices = window.speechSynthesis.getVoices();
     const voice = getVoiceForLang(lang);
@@ -146,9 +278,11 @@ function getShortNoiseBuffer(ctx) {
 
 function playTypewriterBell() {
   if (!state.options.sound || state.options.soundMode !== 'typewriter') return;
-  const ctx = ensureAudioContext();
-  if (!ctx) return;
-  const now = ctx.currentTime + 0.01;
+  queueSound(scheduleTypewriterBell);
+}
+
+function scheduleTypewriterBell(ctx, output) {
+  const now = Math.max(ctx.currentTime + 0.01, nextToneTime);
   [2480, 4960].forEach((freq, i) => {
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
@@ -158,21 +292,19 @@ function playTypewriterBell() {
     g.gain.linearRampToValueAtTime(i === 0 ? 0.22 : 0.08, now + 0.005);
     g.gain.exponentialRampToValueAtTime(0.0008, now + (i === 0 ? 0.48 : 0.28));
     osc.connect(g);
-    g.connect(ctx.destination);
+    g.connect(output);
     osc.start(now);
     osc.stop(now + 0.50);
   });
 }
 
-function triggerToneNow(ctx, isCorrect, keyCode) {
-  startAudioKeepAlive(ctx);
-
+function triggerToneNow(ctx, output, isCorrect, keyCode, mode) {
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
-  const now = ctx.currentTime + 0.005;
+  const now = Math.max(ctx.currentTime + 0.005, nextToneTime);
+  nextToneTime = now + MIN_TONE_GAP;
 
   if (isCorrect) {
-    const mode = state.options.soundMode || 'zhuyin';
     if (mode === 'thock') {
       // 🪵 麻將音茶軸 (Thocky PBT Tactile)：低頻共鳴腔體＋柔和木質敲擊
       const jitter = 0.96 + Math.random() * 0.08;
@@ -183,7 +315,7 @@ function triggerToneNow(ctx, isCorrect, keyCode) {
       gain.gain.linearRampToValueAtTime(0.42, now + 0.004);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(output);
       osc.start(now);
       osc.stop(now + 0.07);
 
@@ -198,7 +330,7 @@ function triggerToneNow(ctx, isCorrect, keyCode) {
       ng.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
       src.connect(flt);
       flt.connect(ng);
-      ng.connect(ctx.destination);
+      ng.connect(output);
       src.start(now);
       src.stop(now + 0.04);
     } else if (mode === 'blue') {
@@ -214,7 +346,7 @@ function triggerToneNow(ctx, isCorrect, keyCode) {
       ng.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
       src.connect(flt);
       flt.connect(ng);
-      ng.connect(ctx.destination);
+      ng.connect(output);
       src.start(now);
       src.stop(now + 0.025);
 
@@ -225,7 +357,7 @@ function triggerToneNow(ctx, isCorrect, keyCode) {
       gain.gain.linearRampToValueAtTime(0.24, now + 0.002);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(output);
       osc.start(now);
       osc.stop(now + 0.04);
     } else if (mode === 'typewriter') {
@@ -242,7 +374,7 @@ function triggerToneNow(ctx, isCorrect, keyCode) {
       ng.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
       src.connect(flt);
       flt.connect(ng);
-      ng.connect(ctx.destination);
+      ng.connect(output);
       src.start(now);
       src.stop(now + 0.045);
 
@@ -253,7 +385,7 @@ function triggerToneNow(ctx, isCorrect, keyCode) {
       gain.gain.linearRampToValueAtTime(0.18, now + 0.003);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(output);
       osc.start(now);
       osc.stop(now + 0.045);
     } else if (mode === 'piano') {
@@ -270,7 +402,7 @@ function triggerToneNow(ctx, isCorrect, keyCode) {
       gain2.gain.linearRampToValueAtTime(0.09, now + 0.008);
       gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
       osc2.connect(gain2);
-      gain2.connect(ctx.destination);
+      gain2.connect(output);
       osc2.start(now);
       osc2.stop(now + 0.17);
 
@@ -278,7 +410,7 @@ function triggerToneNow(ctx, isCorrect, keyCode) {
       gain.gain.linearRampToValueAtTime(0.32, now + 0.008);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(output);
       osc.start(now);
       osc.stop(now + 0.25);
     } else {
@@ -290,7 +422,7 @@ function triggerToneNow(ctx, isCorrect, keyCode) {
       gain.gain.linearRampToValueAtTime(0.35, now + 0.008);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(output);
       osc.start(now);
       osc.stop(now + 0.12);
     }
@@ -303,14 +435,14 @@ function triggerToneNow(ctx, isCorrect, keyCode) {
     gain.gain.linearRampToValueAtTime(0.28, now + 0.01);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.185);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(output);
     osc.start(now);
     osc.stop(now + 0.195);
   }
 }
 
 function playTone(isCorrect, force = false, keyCode = null, completedWord = null) {
-  if (!force && !state.options.sound) return;
+  if (!audioVisible() || (!force && !state.options.sound)) return;
 
   const mode = state.options.soundMode || 'zhuyin';
   const layout = getActiveLayout();
@@ -374,18 +506,7 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
   // 非注音模式在任何音效下，Space 皆不發音
   if (isCorrect && layout !== 'zhuyin' && keyCode === 'Space') return;
 
-  const ctx = ensureAudioContext();
-  if (!ctx) return;
-
-  try {
-    if (ctx.state === 'suspended') {
-      ctx.resume().then(() => triggerToneNow(ctx, isCorrect, keyCode)).catch(() => {});
-    } else {
-      triggerToneNow(ctx, isCorrect, keyCode);
-    }
-  } catch {
-    // 忽略音效權限限制
-  }
+  queueSound((ctx, output) => triggerToneNow(ctx, output, isCorrect, keyCode, mode));
 }
 
 // ==================== 2. 多帳號狀態與 localStorage 儲存 ====================
@@ -4944,6 +5065,7 @@ function switchProfile(profileId) {
   profilesStore.activeProfileId = profileId;
   saved = prof.data;
   state.options = saved.options;
+  syncAudioPreference();
   const layout = getActiveLayout();
   state.currentLesson = Math.min(getLessonsForLayout(layout).length, getUnlockedLessonForActiveLayout());
   state.currentDrill = 1;
@@ -5724,12 +5846,8 @@ function init() {
   };
 
   const onSoundToggle = () => {
-    if (state.options.sound) {
-      playTone(true, false, 'KeyA');
-    } else {
-      stopAudioKeepAlive();
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    }
+    syncAudioPreference();
+    if (state.options.sound) playTone(true, false, 'KeyA');
   };
   bindToggle('toggle-sound', 'sound', onSoundToggle);
   bindToggle('opt-sound', 'sound', onSoundToggle);
@@ -5784,17 +5902,7 @@ function init() {
     e.target.blur();
   });
 
-  // 首次點擊或按鍵時預先喚醒 AudioContext 並啟動保活，避免首次按鍵無聲
-  const unlockAudioOnce = () => {
-    const ctx = ensureAudioContext();
-    if (!ctx) return;
-    if (ctx.state === 'suspended') {
-      ctx.resume().then(() => startAudioKeepAlive(ctx)).catch(() => {});
-    } else {
-      startAudioKeepAlive(ctx);
-    }
-  };
-  window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
+  bindAudioLifecycle();
   bindToggle('toggle-en-legends', 'enLegends', updateUI);
   bindToggle('opt-en-legends', 'enLegends', updateUI);
   ['words-gloss-select', 'opt-gloss-select'].forEach(id => {
@@ -5915,6 +6023,7 @@ function init() {
   document.getElementById('btn-reset-confirm').addEventListener('click', () => {
     Object.assign(saved, structuredClone(defaultSavedData));
     state.options = saved.options;
+    syncAudioPreference();
     state.currentLesson = 1;
     state.currentDrill = 1;
     state.weakDrillMode = false;
@@ -8263,26 +8372,26 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v006';
+  const APP_VERSION = 'v007';
   const labels = {
-  "en": ["Help","Check for updates and install","Checking…","Already up to date.","Update saved. It will apply next time you open the app.","Update failed. Try again when online.","Your browser checks for updates when you open this page.","Use the button above to update this installed app.","The HTML file never updates itself, even online. Download it again for a newer version."],
-  "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","瀏覽器每次開啟都會自動查版，有新版就更新。","安裝版保留目前版本。按上方按鈕才會檢查並安裝新版。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"],
-  "zh-CN": ["使用说明","检查更新并安装","检查中…","已是最新版。","新版已下载，下次打开时生效。","更新失败，请检查网络后重试。","浏览器每次打开时自动检查并更新。","安装版仅在你按上方按钮时更新。","离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。"],
-  "ja": ["使い方","更新を確認してインストール","確認中…","最新のバージョンです。","次回起動時に新しいバージョンが適用されます。","更新できませんでした。接続を確認して再試行してください。","ブラウザでは開くたびに更新を確認します。","インストール版は上のボタンで更新します。","HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。"],
-  "ko": ["도움말","업데이트 확인 및 설치","확인 중…","최신 버전입니다.","새 버전은 다음에 열 때 적용됩니다.","업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.","브라우저에서는 열 때마다 업데이트를 확인합니다.","설치한 앱은 위 버튼을 눌러 업데이트하세요.","HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요."],
-  "es": ["Ayuda","Buscar e instalar actualizaciones","Buscando…","Ya tienes la última versión.","La actualización se aplicará la próxima vez que abras la aplicación.","No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.","El navegador busca actualizaciones al abrir la página.","Usa el botón de arriba para actualizar la aplicación instalada.","El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva."],
-  "pt": ["Ajuda","Verificar e instalar atualizações","Verificando…","Você já tem a versão mais recente.","A nova versão será aplicada na próxima vez que abrir o app.","Falha ao atualizar. Confira a conexão e tente novamente.","O navegador procura atualizações ao abrir a página.","Use o botão acima para atualizar o app instalado.","O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente."],
-  "fr": ["Aide","Rechercher et installer les mises à jour","Vérification…","La version est à jour.","La mise à jour s’appliquera à la prochaine ouverture.","Échec de la mise à jour. Vérifiez la connexion et réessayez.","Le navigateur recherche les mises à jour à chaque ouverture.","Utilisez le bouton ci-dessus pour mettre à jour l’application installée.","Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente."],
-  "de": ["Hilfe","Updates suchen und installieren","Suche läuft…","Die Version ist aktuell.","Das Update wird beim nächsten Öffnen wirksam.","Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.","Der Browser sucht bei jedem Öffnen nach Updates.","Die installierte App wird nur über die Schaltfläche oben aktualisiert.","Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter."],
-  "it": ["Guida","Cerca e installa aggiornamenti","Verifica in corso…","Hai già la versione più recente.","L’aggiornamento sarà applicato alla prossima apertura.","Aggiornamento non riuscito. Verifica la connessione e riprova.","Il browser cerca aggiornamenti a ogni apertura.","Usa il pulsante sopra per aggiornare l’app installata.","Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente."],
-  "ru": ["Справка","Проверить и установить обновления","Проверка…","У вас последняя версия.","Новая версия будет доступна при следующем запуске.","Не удалось обновить. Проверьте подключение и повторите попытку.","При каждом открытии браузер проверяет обновления.","Обновите установленное приложение кнопкой выше.","HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз."],
-  "tr": ["Yardım","Güncellemeleri denetle ve yükle","Kontrol ediliyor…","Sürüm güncel.","Güncelleme bir sonraki açılışta uygulanacak.","Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.","Tarayıcı her açılışta güncellemeleri denetler.","Yüklü uygulamayı yukarıdaki düğmeyle güncelleyin.","HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin."],
-  "ar": ["المساعدة","التحقق من التحديثات وتثبيتها","جارٍ التحقّق…","لديك أحدث إصدار.","سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.","تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.","يتحقق المتصفح من التحديثات عند كل فتح.","لتحديث التطبيق المثبّت، اضغط على الزر أعلاه.","لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث."],
-  "hi": ["सहायता","अपडेट देखें और इंस्टॉल करें","जाँच जारी है…","आपके पास नवीनतम संस्करण है।","अगली बार ऐप खोलने पर नया संस्करण लागू होगा।","अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।","ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।","इंस्टॉल किए गए ऐप को ऊपर के बटन से अपडेट करें।","इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।"],
-  "bn": ["সহায়তা","আপডেট খুঁজুন ও ইনস্টল করুন","যাচাই চলছে…","আপনার কাছে সর্বশেষ সংস্করণ আছে।","পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।","আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।","ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।","ইনস্টল করা অ্যাপ আপডেট করতে উপরের বোতাম চাপুন।","ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।"],
-  "id": ["Bantuan","Periksa dan instal pembaruan","Memeriksa…","Versi sudah terbaru.","Pembaruan akan diterapkan saat aplikasi dibuka kembali.","Pembaruan gagal. Periksa koneksi dan coba lagi.","Browser memeriksa pembaruan setiap kali dibuka.","Perbarui aplikasi terinstal dengan tombol di atas.","File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru."],
-  "vi": ["Hướng dẫn","Kiểm tra và cài đặt bản cập nhật","Đang kiểm tra…","Bạn đang dùng phiên bản mới nhất.","Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.","Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.","Trình duyệt kiểm tra cập nhật mỗi khi mở.","Dùng nút phía trên để cập nhật ứng dụng đã cài.","Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn."],
-  "th": ["วิธีใช้","ตรวจสอบและติดตั้งการอัปเดต","กำลังตรวจสอบ…","คุณใช้เวอร์ชันล่าสุดแล้ว","เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป","อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง","เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด","กดปุ่มด้านบนเพื่ออัปเดตแอปที่ติดตั้ง","ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง"]
+  "en": ["Help","Check for updates and install","Checking…","Already up to date.","Update saved. It will apply next time you open the app.","Update failed. Try again when online.","Your browser checks for updates when you open this page.","To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.","The HTML file never updates itself, even online. Download it again for a newer version."],
+  "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。","主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"],
+  "zh-CN": ["使用说明","检查更新并安装","检查中…","已是最新版。","新版已下载，下次打开时生效。","更新失败，请检查网络后重试。","浏览器每次打开时自动检查并更新。","主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。","离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。"],
+  "ja": ["使い方","更新を確認してインストール","確認中…","最新のバージョンです。","次回起動時に新しいバージョンが適用されます。","更新できませんでした。接続を確認して再試行してください。","ブラウザでは開くたびに更新を確認します。","インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。","HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。"],
+  "ko": ["도움말","업데이트 확인 및 설치","확인 중…","최신 버전입니다.","새 버전은 다음에 열 때 적용됩니다.","업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.","브라우저에서는 열 때마다 업데이트를 확인합니다.","설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.","HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요."],
+  "es": ["Ayuda","Buscar e instalar actualizaciones","Buscando…","Ya tienes la última versión.","La actualización se aplicará la próxima vez que abras la aplicación.","No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.","El navegador busca actualizaciones al abrir la página.","Para actualizar la aplicación instalada, pulsa «Buscar e instalar actualizaciones». El cambio se aplicará al volver a abrirla.","El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva."],
+  "pt": ["Ajuda","Verificar e instalar atualizações","Verificando…","Você já tem a versão mais recente.","A nova versão será aplicada na próxima vez que abrir o app.","Falha ao atualizar. Confira a conexão e tente novamente.","O navegador procura atualizações ao abrir a página.","Para atualizar o aplicativo instalado, toque em “Verificar e instalar atualizações”. A nova versão será usada na próxima abertura.","O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente."],
+  "fr": ["Aide","Rechercher et installer les mises à jour","Vérification…","La version est à jour.","La mise à jour s’appliquera à la prochaine ouverture.","Échec de la mise à jour. Vérifiez la connexion et réessayez.","Le navigateur recherche les mises à jour à chaque ouverture.","Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.","Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente."],
+  "de": ["Hilfe","Updates suchen und installieren","Suche läuft…","Die Version ist aktuell.","Das Update wird beim nächsten Öffnen wirksam.","Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.","Der Browser sucht bei jedem Öffnen nach Updates.","Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.","Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter."],
+  "it": ["Guida","Cerca e installa aggiornamenti","Verifica in corso…","Hai già la versione più recente.","L’aggiornamento sarà applicato alla prossima apertura.","Aggiornamento non riuscito. Verifica la connessione e riprova.","Il browser cerca aggiornamenti a ogni apertura.","Per aggiornare l’app installata, seleziona «Cerca e installa aggiornamenti». La nuova versione sarà attiva alla prossima apertura.","Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente."],
+  "ru": ["Справка","Проверить и установить обновления","Проверка…","У вас последняя версия.","Новая версия будет доступна при следующем запуске.","Не удалось обновить. Проверьте подключение и повторите попытку.","При каждом открытии браузер проверяет обновления.","Чтобы обновить установленное приложение, нажмите «Проверить и установить обновления». Новая версия откроется при следующем запуске.","HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз."],
+  "tr": ["Yardım","Güncellemeleri denetle ve yükle","Kontrol ediliyor…","Sürüm güncel.","Güncelleme bir sonraki açılışta uygulanacak.","Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.","Tarayıcı her açılışta güncellemeleri denetler.","Yüklü uygulamayı güncellemek için “Güncellemeleri denetle ve yükle” seçeneğine dokunun. Yeni sürüm bir sonraki açılışta etkinleşir.","HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin."],
+  "ar": ["المساعدة","التحقق من التحديثات وتثبيتها","جارٍ التحقّق…","لديك أحدث إصدار.","سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.","تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.","يتحقق المتصفح من التحديثات عند كل فتح.","لتحديث التطبيق المثبّت، اختر «التحقق من التحديثات وتثبيتها». يسري التحديث عند فتح التطبيق مجددًا.","لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث."],
+  "hi": ["सहायता","अपडेट देखें और इंस्टॉल करें","जाँच जारी है…","आपके पास नवीनतम संस्करण है।","अगली बार ऐप खोलने पर नया संस्करण लागू होगा।","अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।","ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।","इंस्टॉल किए गए ऐप को अपडेट करने के लिए “अपडेट देखें और इंस्टॉल करें” चुनें। अगली बार खोलने पर नया संस्करण चलेगा।","इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।"],
+  "bn": ["সহায়তা","আপডেট খুঁজুন ও ইনস্টল করুন","যাচাই চলছে…","আপনার কাছে সর্বশেষ সংস্করণ আছে।","পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।","আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।","ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।","ইনস্টল করা অ্যাপ আপডেট করতে “আপডেট খুঁজুন ও ইনস্টল করুন” বেছে নিন। পরের বার খুললে নতুন সংস্করণ চালু হবে।","ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।"],
+  "id": ["Bantuan","Periksa dan instal pembaruan","Memeriksa…","Versi sudah terbaru.","Pembaruan akan diterapkan saat aplikasi dibuka kembali.","Pembaruan gagal. Periksa koneksi dan coba lagi.","Browser memeriksa pembaruan setiap kali dibuka.","Untuk memperbarui aplikasi terinstal, pilih “Periksa dan instal pembaruan”. Versi baru berlaku saat aplikasi dibuka kembali.","File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru."],
+  "vi": ["Hướng dẫn","Kiểm tra và cài đặt bản cập nhật","Đang kiểm tra…","Bạn đang dùng phiên bản mới nhất.","Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.","Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.","Trình duyệt kiểm tra cập nhật mỗi khi mở.","Để cập nhật ứng dụng đã cài, chọn “Kiểm tra và cài đặt bản cập nhật”. Phiên bản mới có hiệu lực vào lần mở tiếp theo.","Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn."],
+  "th": ["วิธีใช้","ตรวจสอบและติดตั้งการอัปเดต","กำลังตรวจสอบ…","คุณใช้เวอร์ชันล่าสุดแล้ว","เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป","อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง","เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด","หากต้องการอัปเดตแอปที่ติดตั้ง ให้เลือก “ตรวจสอบและติดตั้งการอัปเดต” เวอร์ชันใหม่จะมีผลเมื่อเปิดครั้งถัดไป","ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง"]
 };
   const el = id => document.getElementById(id);
   const help = el('btn-open-about');
@@ -8302,7 +8411,7 @@ window.addEventListener('DOMContentLoaded', () => {
     help.setAttribute('aria-label', t[0]);
     el('appVersion').textContent = APP_VERSION;
     button.textContent = t[1];
-    status.textContent = t[message] || (location.protocol === 'file:' ? t[8] : installedMode ? t[7] : t[6]);
+    status.textContent = t[message] || (location.protocol === 'file:' ? t[8] : installedMode && "serviceWorker" in navigator ? t[7] : t[6]);
   }
   render();
   help.addEventListener('click', render);

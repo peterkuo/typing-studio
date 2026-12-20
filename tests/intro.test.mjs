@@ -6,7 +6,7 @@ import {runInNewContext} from 'node:vm';
 const read = file => readFileSync(new URL('../js/' + file + '.js', import.meta.url), 'utf8');
 const app = read('app');
 const sources = [
-  'i18n', 'keyboard', 'corpus', 'corpus_en', 'corpus_ja', 'corpus_ko', 'corpus_es',
+  'i18n', 'i18n_bn', 'keyboard', 'corpus', 'corpus_en', 'corpus_ja', 'corpus_ko', 'corpus_es',
   'corpus_global_1', 'corpus_global_2', 'corpus_global_3', 'corpus_global_4',
   'i18n_global_full', 'gloss_matrix', 'teacher'
 ].map(read).join('\n');
@@ -19,6 +19,11 @@ const api = runInNewContext(sources + '\n' + app.slice(0, app.indexOf('function 
   ({
     languages: UI_LANGUAGES.map(item => item.id),
     detect: detectInitialLocaleOptions,
+    resolve(options, urlLanguage) {
+      const opts = normalizeUserData({options}).options;
+      resolveUiLanguage(opts, urlLanguage);
+      return [opts.uiLang, JSON.parse(JSON.stringify(opts, savedPreference))];
+    },
     start(lang) {
       const layout = getDefaultLayoutForUiLang(lang);
       Object.assign(state.options, {uiLang:lang, keyboardLayout:layout});
@@ -38,7 +43,7 @@ test('first preferred language selects a matching keyboard, with English fallbac
   for (const [first, lang, layout] of [
     ['zh-MO','zh-TW','zhuyin'], ['zh-Hant-CN','zh-TW','zhuyin'],
     ['zh-Hans-HK','zh-CN','zh_pinyin'], ['zh-SG','zh-CN','zh_pinyin'],
-    ['pt-BR','pt','pt_qwerty'], ['ja-JP','ja','ja_romaji'],
+    ['bn-BD','bn','en_qwerty'], ['pt-BR','pt','pt_qwerty'], ['ja-JP','ja','ja_romaji'],
     ['pl-PL','en','en_qwerty'], ['deu','en','en_qwerty']
   ]) {
     navigator.languages = [first, 'ko-KR'];
@@ -51,10 +56,10 @@ test('first preferred language selects a matching keyboard, with English fallbac
 });
 
 test('every first line has three unranked words with complete, playable targets', () => {
-  assert.equal(api.languages.length, 17);
+  assert.equal(api.languages.length, 18);
   for (const lang of api.languages) {
     const {lang:actual, words, targets, keys} = api.start(lang);
-    assert.equal(actual, lang);
+    assert.equal(actual, lang === 'bn' ? 'en' : lang);
     assert.equal(words.length, 3, lang);
     for (const [index, word] of words.entries()) {
       assert.equal(word.rank, undefined, lang);
@@ -71,4 +76,18 @@ test('every first line has three unranked words with complete, playable targets'
   assert.equal(zh.targets.map(t => t.displayZh).join(''), 'ㄉㄚˇㄗˋㄐㄧㄣˋㄅㄨˋㄎㄨㄞˋㄌㄜˋ');
   assert.equal(api.start('zh-CN').words.map(w => w.word).join(' '), '打字 进步 快乐');
   assert.equal(api.start('en').words.map(w => w.word).join(' '), 'typing progress happy');
+});
+
+test('links do not replace manual preferences and detection survives persistence', () => {
+  navigator.languages = ['nl-NL','zh-TW'];
+  const [requested, legacy] = api.resolve({uiLang:'ja'}, 'bn');
+  assert.equal(requested, 'bn');
+  assert.equal(legacy.uiLang, 'ja');
+  assert.equal(api.resolve(legacy, 'constructor')[0], 'ja');
+  const [explicit, automatic] = api.resolve({uiPreference:'auto'},'ar');
+  assert.equal(explicit,'ar');
+  assert.equal(automatic.uiLang,undefined);
+  assert.equal(api.resolve(automatic)[0],'en');
+  navigator.languages = ['zh-Hant-CN'];
+  assert.equal(api.resolve(automatic)[0],'zh-TW');
 });

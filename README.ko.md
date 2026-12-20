@@ -1,12 +1,14 @@
-# Typing Studio — 17개 언어 지원 · 무료 · 광고 없음 · 100% 오프라인 타자 연습
+# Typing Studio — 18개 UI 언어 지원 · 무료 · 광고 없음 · 100% 오프라인 타자 연습
 
 > **한국어** | [English](./README.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-지금_연습하기-0ea5e9?style=for-the-badge)](https://peterkuo.github.io/typing-studio/lang/ko/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-green?style=for-the-badge)](./LICENSE)
+
+MIT 라이선스는 자체 작성한 코드에 적용됩니다. CEEC와 MUSE의 상업적 이용 제한 등 [데이터 이용 조건](THIRD_PARTY_LICENSES.md)을 확인하세요.
 
 **Typing Studio**는 **무료, 광고 없음, 100% 오프라인 실행**이 가능한 다국어 터치 타이핑 및 어휘 학습 웹 앱입니다.
-한국어 두벌식(쌍자음·이중모음 `ㅃ ㅉ ㄸ ㄲ ㅆ ㅒ ㅖ` Shift 완벽 지원), 영어, 대만 주음, 중국어 병음, 일본어, 힌디어, 태국어, 유럽어, 러시아어, 아랍어까지 **17개 키보드 × 17개 UI 언어 × 17×17 다국어 단어 뜻 풀이**를 자유롭게 조합해 연습할 수 있습니다.
+한국어 두벌식(쌍자음·이중모음 `ㅃ ㅉ ㄸ ㄲ ㅆ ㅒ ㅖ` Shift 완벽 지원), 영어, 대만 주음, 중국어 병음, 일본어, 힌디어, 태국어, 유럽어, 러시아어, 아랍어까지 **17개 키보드 × 18개 UI 언어 × 17×17 다국어 단어 뜻 풀이**를 자유롭게 조합해 연습할 수 있습니다.
 
 > 💛 **개발 비하인드**: 어느 날 아들이 타자를 치는 모습을 보니 **왼손**은 터치 타이핑을 다 외웠는데 **오른손**은 아직도 독수리 타법(한 손가락)으로 치고 있더라고요! 양손 열 손가락으로 제대로 연습할 수 있게 해 주고 싶은 아빠의 마음에서 시작했습니다. 이 웹사이트를 만들면서 AI와 수많은 대화를 타자로 주고받았는데, 다행히 제가 타자가 정말 빨라서 큰 도움이 되었고 아이에게도 **"AI 시대에 왜 빠른 타자가 중요한지"**를 직접 보여 주는 좋은 계기가 되었습니다. 이제 전 세계 학습자들과 무료로 나누고 있습니다.
 
@@ -14,7 +16,7 @@
 
 ## ✨ 핵심 기능
 
-- **🌍 17개 키보드 × 17개 UI × 17×17 크로스 어휘 학습**
+- **🌍 17개 키보드 × 18개 UI × 17×17 크로스 어휘 학습**
   - 한국어 UI로 영어·일본어·스페인어 타자를 연습하거나, 영어 UI로 한국어 두벌식 타자를 배울 수 있습니다.
   - **17개 언어 모두 메인 단어장 3,000단어 이상(총 62,800+ 단어)**의 실제 빈도 기반 코퍼스를 제공합니다.
   - 연습하는 단어 아래에 선택한 UI 언어로 간결한 뜻(Gloss)을 함께 표시할 수 있습니다.
@@ -38,7 +40,7 @@
   - **🎧 받아쓰기 모드**(2글자/첫글자/완전 숨김, `Tab` 1.5초 미리보기), **✈️ 17개국 여행·일상 실전 문장 팩**(인사/카페 주문/길 묻기), **🎹 갈축 Thock·청축·빈티지 타자기 사운드**, **🐢 가장 느린 키 지연 분석(ms) & 집중 훈련**, **🗓️ 12주 연습 히트맵**, **📈 개인 성장 그래프**, **🕶️ 무각 키캡 챌린지** 지원.
   - 국제 표준 **WPM + kpm**, **💻 숫자·기호·코딩 특훈**, **🔥 오늘의 목표(300키)**, **📖 오답 단어장** 및 **한손/10손가락 어댑티브·스페이스 양엄지 설정** 탑재.
 - **🏫 교사용 과제 배포 & 완전 오프라인 (`Ctrl + S` / PWA)**
-  - **17개 전체 UI 언어 100% 네이티브 번역 완료 (564/564 키)**. 서버 없이 과제 링크 배포 및 10초 일괄 채점 지원.
+  - **벵골어를 포함한 18개 언어로 인터페이스 제공**. 서버 없이 과제 링크 배포 및 10초 일괄 채점 지원.
   - 브라우저에서 `Ctrl + S`로 약 3.3 MB **단일 HTML 파일**을 저장하면 인터넷 없는 학교 컴퓨터실에서도 바로 실행되며, Chrome/Edge에서 **PWA 데스크톱 앱**으로도 설치할 수 있습니다.
 
 ---
@@ -50,6 +52,6 @@
 - 🇹🇼 **繁體中文 (台灣注音)**: https://peterkuo.github.io/typing-studio/lang/zh-tw/
 - 🇯🇵 **日本語 (ローマ字 / かな)**: https://peterkuo.github.io/typing-studio/lang/ja/
 - 🇮🇳 **हिन्दी (InScript)** / 🇹🇭 **ไทย (Kedmanee)**: [Hindi](https://peterkuo.github.io/typing-studio/lang/hi/) | [Thai](https://peterkuo.github.io/typing-studio/lang/th/)
-- 🌐 **전체 메인 페이지 (17개 언어)**: https://peterkuo.github.io/typing-studio/
+- 🌐 **전체 메인 페이지 (18개 UI 언어)**: https://peterkuo.github.io/typing-studio/
 
 자세한 기술 및 코퍼스 정보는 [README.md](./README.md) 및 [KEYBOARD_NOTES.md](./KEYBOARD_NOTES.md)를 참고해 주세요.

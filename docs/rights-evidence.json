@@ -1,0 +1,40 @@
+{
+  "reviewed": "2026-12-21",
+  "version": "v009",
+  "priorEnglishSha256LF": "9890935088082319b4f577cc87fadc46d32120482535b1e57ece064ec1785d53",
+  "practice": {
+    "deckSha256": "a15f2e85fd561449b0f41a7c3936e7272832d62d9c64fcfc0165b25717541fff",
+    "excerptSha256": "cf7842b7a39fcce453200bc433fc2e965c05935a396865c7139ed93778bc36ce",
+    "excerptRows": 5791,
+    "byLevel": [
+      1022,
+      1005,
+      968,
+      979,
+      959,
+      993
+    ]
+  },
+  "sources": {
+    "ceec": {
+      "url": "https://www.ceec.edu.tw/files/file_pool/1/0K213612821879129835/%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8F%83%E8%80%83%E8%A9%9E%E5%BD%99%E8%A1%A8%28111%E5%AD%B8%E5%B9%B4%E5%BA%A6%E8%B5%B7%E9%81%A9%E7%94%A8%29.pdf",
+      "sha256": "27b010f8230b2e8763653ddb35783fe9e0140c143b0040f13839046aebb2a126"
+    },
+    "readme": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/MUSE/3159355b93f5c3c4883808ba785ba9d18d7f5e81/README.md",
+      "sha256": "379e0581162d48620d839b0f564f88db95174f0aab937bdcc34534ada5f9a614"
+    },
+    "script": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/MUSE/3159355b93f5c3c4883808ba785ba9d18d7f5e81/data/get_evaluation.sh",
+      "sha256": "e891bcfe12e71d917780a46054cbeae170401b473d345eeca5762cec0a1007cc"
+    },
+    "license": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/MUSE/3159355b93f5c3c4883808ba785ba9d18d7f5e81/LICENSE",
+      "sha256": "c1ff5b40378d5dc3126d708bc9291a4c0c4101002f7bab9e344ec01e18b6e957"
+    },
+    "archive": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries.tar.gz",
+      "sha256": "dd12683513d83f05dfa387aea3ff50865eb84b82c9eb9bfc9e4a60bb5ec89b8f"
+    }
+  }
+}

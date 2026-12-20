@@ -7,11 +7,13 @@
  * ============================================================
  */
 
+/* online-only */
 const MP_BROKERS = [
   'wss://broker.emqx.io:8084/mqtt',
   'wss://broker.hivemq.com:8884/mqtt'
 ];
 
+/* end-online */
 const MP_CAR_COLORS = [
   { body: '#ef4444', dark: '#991b1b', stripe: '#facc15' }, // 紅
   { body: '#0ea5e9', dark: '#0369a1', stripe: '#fde047' }, // 藍
@@ -177,6 +179,7 @@ function mpDisconnect(silent = false) {
 }
 
 function mpConnectAndJoin({ roomCode, isHost, playerName, brokerIdx = 0 }) {
+  /* online-only */
   mpDisconnect(true);
   MpState.roomCode = String(roomCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
   MpState.isHost = !!isHost;
@@ -266,6 +269,7 @@ function mpConnectAndJoin({ roomCode, isHost, playerName, brokerIdx = 0 }) {
     clearTimeout(fallbackTimer);
     MpState.connected = false;
   };
+  /* end-online */
 }
 
 function mpBroadcastPresence() {

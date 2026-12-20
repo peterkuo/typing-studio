@@ -1,0 +1,192 @@
+{
+  "local": {
+    "sha256LF": {
+      "js/corpus_en.js": "63922b0f554a56de0c6bc0f8a3616861edced60166c16288b6130a156cf24bc7",
+      "js/corpus.js": "f233dff999ad0fa1a012a020ea6e881e360473f7187ee2df93e386a530a92bca",
+      "js/gloss_matrix.js": "66d2cb2675b7f7f7f1f2de6dc7ee44ca59630c59e36b07017c4d02b67b7c90f3"
+    },
+    "readingsSha256LF": "9cbcc0ef11341b70c8f2f6d65547786cb1856d94406ef48daeb4bf4705eb4414",
+    "english": {
+      "tw_junior": 2027,
+      "tw_gsat": 1947,
+      "tw_adv": 1952
+    },
+    "zhuyin": {
+      "tbcl_3000": 2983,
+      "tbcl_basic": 807,
+      "tbcl_adv": 1982,
+      "tw_idioms": 1339,
+      "tw_life": 394
+    },
+    "concepts": 9749,
+    "populated": {
+      "zh-TW": 9717,
+      "zh-CN": 6044,
+      "ja": 5863,
+      "ko": 5774,
+      "es": 7551,
+      "pt": 7394,
+      "id": 7086,
+      "vi": 4299,
+      "de": 7717,
+      "it": 7257,
+      "fr": 7365,
+      "tr": 6551,
+      "ru": 6771,
+      "ar": 5877,
+      "hi": 5514,
+      "th": 3658
+    }
+  },
+  "engTW": {
+    "url": "https://raw.githubusercontent.com/EngTW/English-for-Programmers/d79834fa4a35141bb62b294ed12403637583269f/lists/Taiwan-high-school-6K-108-edition/Data/Taiwan-high-school-english-reference-vocabulary-list-108-edition.json",
+    "sha256": "94a1d61fe1fc0bd9c59a20e4f6ce9e57c465947f565f79661bd459087d6bc4bd",
+    "sourceRows": 6170,
+    "matches": {
+      "tw_junior": 2027,
+      "tw_gsat": 1947,
+      "tw_adv": 1952
+    }
+  },
+  "libchewing": {
+    "url": "https://raw.githubusercontent.com/chewing/libchewing-data/341c60d575382dbadc5ce958d1a3dd0f32820f43/dict/chewing/tsi.csv",
+    "sha256": "c889a1ac3ae1901b3f8f62748bc41b958f010bf995f7f88dbaf9e3494f341428",
+    "header": [
+      "# dc:title,內建詞庫,",
+      "# dc:rights,Copyright (c) 2025 libchewing Core Team,",
+      "# dc:license,LGPL-2.1-or-later,",
+      "# dc:identifier,2025.11.17,"
+    ],
+    "matches": {
+      "tbcl_3000": {
+        "found": 2983,
+        "identical": 2931
+      },
+      "tbcl_basic": {
+        "found": 807,
+        "identical": 785
+      },
+      "tbcl_adv": {
+        "found": 1982,
+        "identical": 1965
+      },
+      "tw_idioms": {
+        "found": 1339,
+        "identical": 1269
+      },
+      "tw_life": {
+        "found": 394,
+        "identical": 392
+      }
+    },
+    "distinctDifferences": 129
+  },
+  "muse": {
+    "zh": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-zh.txt",
+      "sha256": "c41bc9b630f7f97194dc941257bef9fa090209a9f397a74d14af26d0deb358d8",
+      "matches": {
+        "zh-TW": 2566,
+        "zh-CN": 5370
+      }
+    },
+    "ja": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-ja.txt",
+      "sha256": "23bc57fc247c8f473a3dcbf76726dae890e493231e4bbdf60366870e379fed94",
+      "matches": {
+        "ja": 4992
+      }
+    },
+    "ko": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-ko.txt",
+      "sha256": "2b35be7b1fbc89c6957722dbb5614b1c1a68a874d32b1abfcca64969a342c581",
+      "matches": {
+        "ko": 5059
+      }
+    },
+    "es": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-es.txt",
+      "sha256": "aeea7d10f03e32e5cf2959eb0602055143176cffeed1949eb7c6e59dc0f34b1d",
+      "matches": {
+        "es": 6858
+      }
+    },
+    "pt": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-pt.txt",
+      "sha256": "930c3fe0da91c6b81ef0db8ed24f21f5493854887eba847c50b9dfec6ec3fd22",
+      "matches": {
+        "pt": 6771
+      }
+    },
+    "id": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-id.txt",
+      "sha256": "b20b75f038ef95c31d5cc993c75843bffad0ce6534bbe1e44aeeb588a7b56637",
+      "matches": {
+        "id": 6446
+      }
+    },
+    "vi": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-vi.txt",
+      "sha256": "bb81736f22df681ac54a24ee3fcdb691e1c7d7541725354d2e460d7c91a5298e",
+      "matches": {
+        "vi": 3693
+      }
+    },
+    "de": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-de.txt",
+      "sha256": "ff9942eafd0ce4bc78183386da34b7765ef6b85065e5c892e35767afd3599b54",
+      "matches": {
+        "de": 7098
+      }
+    },
+    "it": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-it.txt",
+      "sha256": "27aa4b8501de980c7fd3c5895fddc6c9ec788694e407f3bb0362ba842a7f5691",
+      "matches": {
+        "it": 6610
+      }
+    },
+    "fr": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-fr.txt",
+      "sha256": "044952e1ab346efbc843a1204bcf5dd774e48c78254173ee36c16e36f0021d6d",
+      "matches": {
+        "fr": 6727
+      }
+    },
+    "tr": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-tr.txt",
+      "sha256": "7b6cb0198b562cadee968e06034c192c927e509e14e67bf149eea725f98346c6",
+      "matches": {
+        "tr": 6023
+      }
+    },
+    "ru": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-ru.txt",
+      "sha256": "4a1f0ace57a266e2b51530d40cb01da528069a0dd55c9cdc3beaeb2f4a28748e",
+      "matches": {
+        "ru": 6205
+      }
+    },
+    "ar": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-ar.txt",
+      "sha256": "8df3a28bebc96efdebab3f016cb9ff9ce569fd2f081d439f0f7d0c6281dfc458",
+      "matches": {
+        "ar": 5323
+      }
+    },
+    "hi": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-hi.txt",
+      "sha256": "e6a06158bbd5b23d326083b542c0f839020e2a01413a46db0658c2c08c4e81ea",
+      "matches": {
+        "hi": 5493
+      }
+    },
+    "th": {
+      "url": "https://dl.fbaipublicfiles.com/arrival/dictionaries/en-th.txt",
+      "sha256": "4b82805f535bb625e3fbcff22829948bcf05fede09dde1341e9e3a899433ccdb",
+      "matches": {
+        "th": 3629
+      }
+    }
+  }
+}

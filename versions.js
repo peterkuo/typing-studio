@@ -243,7 +243,8 @@
       meta.append(tag,stamp);
       const path = './history/'+version+'.html';
       const open = make('a',words.openPast);
-      open.href = path+'?lang='+encodeURIComponent(lang);
+      // Releases through v008 have no Bengali interface. Keep their own language fallback.
+      open.href = path + (lang === 'bn' && number(version) < 9 ? '' : '?lang='+encodeURIComponent(lang));
       open.target = '_blank';
       open.rel = 'noopener noreferrer';
       const download = make('a',words.savePast);

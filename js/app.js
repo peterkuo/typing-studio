@@ -536,7 +536,8 @@ const defaultSavedData = {
   },
   options: {
     keyboardLayout: 'zhuyin', // 'zhuyin' | 'en_qwerty' | 'ja_romaji' | 'ko_2set' | 'es_qwerty'
-    uiLang: 'zh-TW',          // 'zh-TW' | 'en' | 'ja' | 'ko' | 'es'
+    uiLang: 'en',
+    uiPreference: 'auto',
     sound: true,
     soundMode: 'zhuyin', // 'zhuyin' | 'piano' | 'click'
     enLegends: true,
@@ -645,6 +646,8 @@ function normalizeUserData(parsed) {
     options: {
       ...defaultSavedData.options,
       ...(parsed.options || {}),
+      // Older profiles did not distinguish a manual selection from detection.
+      uiPreference: validUiCode(parsed.options?.uiPreference ?? parsed.options?.uiLang) || 'auto',
       customTheme: {
         ...defaultSavedData.options.customTheme,
         ...((parsed.options && parsed.options.customTheme) || {})
@@ -835,6 +838,32 @@ function bootstrapGlobalPacks() {
 
 bootstrapGlobalPacks();
 
+function validUiCode(value) {
+  return UI_LANGUAGES.find(item => item.id === value)?.id;
+}
+
+// Only the preferred language is persisted. The effective language belongs to this visit.
+function resolveUiLanguage(options, requested) {
+  options.uiLang = validUiCode(requested) || validUiCode(options.uiPreference) ||
+    detectInitialLocaleOptions().uiLang;
+}
+function chooseUiLanguage(value) {
+  state.options.uiPreference = validUiCode(value) || 'auto';
+  resolveUiLanguage(state.options);
+  // A manual change supersedes a link, without losing a classroom hash or room code.
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.delete('lang');
+    try { history.replaceState(history.state, '', url); } catch { /* restricted file URLs */ }
+  }
+}
+const linkedKeyboards = new WeakMap();
+function savedPreference(key, value) {
+  if (key === 'keyboardLayout' && linkedKeyboards.has(this)) return linkedKeyboards.get(this);
+  if (key === 'uiLang' && this.uiPreference) return validUiCode(this.uiPreference);
+  return value;
+}
+
 function detectInitialLocaleOptions() {
   const locale = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase();
   const parts = locale.split('-');
@@ -987,7 +1016,7 @@ function persistData() {
     saved.options = state.options;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
-    localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profilesStore));
+    localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
@@ -2558,6 +2587,18 @@ function updateUI() {
       th_kedmanee: 'Kedmanee (เกษมณี): Home row ฟ ห ก ด / ่ า ส ว · Hold ⇧ Shift for top-right chars',
       zh_pinyin: getActiveZhPinyinScript() === 'trad' ? 'Use v for ü (e.g. lvse = 綠色)' : 'Use v for ü (e.g. lvse = 绿色)'
     };
+    if (state.options.uiLang === 'bn') Object.assign(microTips, {
+      zhuyin: 'প্রথম স্বর = স্পেস · অন্যান্য স্বর = 6 / 3 / 4 / 7',
+      ko_2set: 'বাঁয়ে ব্যঞ্জনবর্ণ · ডানে স্বরবর্ণ · Shift = ㅃㅉㄸㄲㅆㅒㅖ',
+      ja_romaji: 'শেষে ん = nn · っ হলে পরের ব্যঞ্জনবর্ণ দুবার লিখুন',
+      vi_telex: microTips.vi_telex.replace('Tones', 'স্বর'),
+      de_qwertz: curVar === 'qwerty' ? 'QWERTY · ä→a ö→o ü→u ß→s' : 'QWERTZ · Y↔Z',
+      fr_azerty: curVar === 'qwerty' ? 'QWERTY · মূল অক্ষর ব্যবহার করুন' : 'AZERTY · A↔Q · Z↔W',
+      ru_jcuken: microTips.ru_jcuken.replace('Phonetic', 'ধ্বনিভিত্তিক'),
+      hi_inscript: 'বাঁয়ে স্বর ও মাত্রা · ডানে ব্যঞ্জনবর্ণ · ওপরের অক্ষরের জন্য Shift',
+      th_kedmanee: 'মূল সারি ฟ ห ก ด / ่ า ส ว · ওপরের অক্ষরের জন্য Shift',
+      zh_pinyin: 'ü লিখতে v চাপুন'
+    });
     const isCrossLang = getLayoutNativeLang(layout) !== (state.options.uiLang || 'zh-TW');
     const showVariantTip = (typeof KB_VARIANT_CONFIG !== 'undefined') && Boolean(KB_VARIANT_CONFIG[layout]) && curVar !== KB_VARIANT_CONFIG[layout].defaultId;
     const tip = ((isCrossLang || showVariantTip) && microTips[layout]) ? `  |  ✨ ${microTips[layout]}` : '';
@@ -4641,9 +4682,10 @@ function renderVisibleLangsPicker() {
         const remaining = [...curSet];
         const fallbackLang = remaining.includes(activeUi) ? activeUi : remaining[0];
         if (id === activeUi) {
-          state.options.uiLang = remaining[0];
+          chooseUiLanguage(remaining[0]);
         }
         if (id === activeKbLang) {
+          linkedKeyboards.delete(state.options);
           state.options.keyboardLayout = getDefaultLayoutForUiLang(fallbackLang);
           if (typeof buildKeyboardDOM === 'function') buildKeyboardDOM(state.options.keyboardLayout);
         }
@@ -4666,7 +4708,7 @@ function renderLangKeyboardWalls() {
   const renderUiPills = (containerId) => {
     const el = document.getElementById(containerId);
     if (!el || typeof UI_LANGUAGES === 'undefined') return;
-    const list = getVisibleUiLanguages();
+    const list = [{id:'auto', flag:'🌐', label:t('autoDetect')}, ...getVisibleUiLanguages()];
     el.innerHTML = list.map(item => {
       const active = item.id === lang;
       const sizeCls = 'px-3 py-1 text-xs gap-1';
@@ -4674,12 +4716,12 @@ function renderLangKeyboardWalls() {
       const cls = active
         ? `inline-flex items-center ${sizeCls} rounded-full font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer`
         : `inline-flex items-center ${sizeCls} rounded-full font-bold border border-slate-400/35 hover:border-sky-500 transition cursor-pointer`;
-      return `<button type="button" lang="${item.id}" dir="ltr" data-ui-lang="${item.id}" class="${cls}"><span class="${flagCls}">${item.flag}</span><span>${item.label}</span></button>`;
+      return `<button type="button" lang="${item.id === 'auto' ? lang : item.id}" dir="ltr" data-ui-lang="${item.id}" class="${cls}"><span class="${flagCls}">${item.flag}</span><span>${item.label}</span></button>`;
     }).join('');
     el.querySelectorAll('button[data-ui-lang]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const nextLang = btn.dataset.uiLang;
-        state.options.uiLang = nextLang;
+        chooseUiLanguage(nextLang);
         persistData();
         applyUiLanguage();
         e.target.blur();
@@ -4714,6 +4756,8 @@ function renderLangKeyboardWalls() {
       select.add(option);
     }
   }
+  if (!select.querySelector('[value="auto"]')) select.add(new Option('', 'auto'));
+  select.querySelector('[value="auto"]').textContent = '🌐 ' + t('autoDetect');
   select.value = lang;
   select.setAttribute('aria-label', t('hudLangPrefix'));
   renderUiPills('pop-uilang-pills');
@@ -4741,7 +4785,7 @@ function getEffectiveGlossLang() {
   }
   const uiLang = state.options.uiLang || 'zh-TW';
   // 同語言預設關閉；跨語言預設顯示介面語言
-  return kbLang === uiLang ? 'off' : uiLang;
+  return kbLang === uiLang || uiLang === 'bn' ? 'off' : uiLang;
 }
 
 function getWordDisplayGloss(wItem, curLayout) {
@@ -4797,13 +4841,13 @@ function syncDynamicLanguageAndKeyboardSelects() {
   const visKbs = getVisibleKeyboardLayouts();
   const visUis = getVisibleUiLanguages();
   const kbHtml = visKbs.map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
-  const uiHtml = visUis.map(u => `<option value="${u.id}">🌐 ${u.label}</option>`).join('');
+  const uiHtml = '<option value="auto">🌐 ' + t('autoDetect') + '</option>' + visUis.map(u => `<option value="${u.id}">🌐 ${u.label}</option>`).join('');
   const curKbLang = getLayoutNativeLang(getActiveLayout());
   // 釋義語言選單自動排除「目前練習鍵盤本身的語言」，並依使用者常用國家清單過濾
   const glossHtml = [
     `<option value="auto">${t('glossAuto')}</option>`,
     `<option value="off">${t('glossOff')}</option>`,
-    ...visUis.filter(u => u.id !== curKbLang).map(u => `<option value="${u.id}">${u.flag ? u.flag + ' ' : ''}${u.label}</option>`)
+    ...visUis.filter(u => u.id !== 'bn' && u.id !== curKbLang).map(u => `<option value="${u.id}">${u.flag ? u.flag + ' ' : ''}${u.label}</option>`)
   ].join('');
   ['drawer-keyboard-select', 'opt-keyboard-select'].forEach(id => {
     const el = document.getElementById(id);
@@ -4840,8 +4884,13 @@ function applyUiLanguage() {
   const layout = getActiveLayout();
   if (kbSel1) kbSel1.value = layout;
   if (kbSel2) kbSel2.value = layout;
-  if (uiSel1) uiSel1.value = lang;
-  if (uiSel2) uiSel2.value = lang;
+  const selected = state.options.uiPreference === 'auto' &&
+    !validUiCode(new URLSearchParams(location.search).get('lang')) ? 'auto' : lang;
+  for (const select of [uiSel1, uiSel2]) {
+    if (!select) continue;
+    select.querySelector('[value="auto"]').textContent = '🌐 ' + t('autoDetect') + ' · ' + UI_LANGUAGES.find(u => u.id === lang).label;
+    select.value = selected;
+  }
 
   const hudKbLabel = document.getElementById('hud-kb-label');
   const hudLangLabel = document.getElementById('hud-lang-label');
@@ -4874,6 +4923,7 @@ function applyUiLanguage() {
 
 function switchKeyboardLayout(layoutId) {
   if (!LESSONS_BY_LAYOUT[layoutId]) return;
+  linkedKeyboards.delete(state.options);
   state.options.keyboardLayout = layoutId;
   state.weakDrillMode = false;
   state.recentWords = [];
@@ -5121,6 +5171,7 @@ function switchProfile(profileId) {
   profilesStore.activeProfileId = profileId;
   saved = prof.data;
   state.options = saved.options;
+  resolveUiLanguage(state.options, new URLSearchParams(location.search).get('lang'));
   syncAudioPreference();
   const layout = getActiveLayout();
   state.currentLesson = Math.min(getLessonsForLayout(layout).length, getUnlockedLessonForActiveLayout());
@@ -5196,7 +5247,7 @@ function exportCurrentProfile() {
     exportedAt: new Date().toISOString(),
     profile: prof
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(payload, savedPreference, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -5244,12 +5295,12 @@ function init() {
     const params = new URLSearchParams(window.location.search);
     const qLang = params.get('lang');
     const qKb = params.get('kb');
-    if (qLang && typeof I18N !== 'undefined' && I18N[qLang]) {
-      state.options.uiLang = qLang;
-      if (firstVisit) state.options.keyboardLayout = getDefaultLayoutForUiLang(qLang);
-    }
-    if (qKb && typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[qKb]) {
-      state.options.keyboardLayout = qKb;
+    resolveUiLanguage(state.options, qLang);
+    const linkedLayout = Object.hasOwn(LESSONS_BY_LAYOUT, qKb) ? qKb :
+      firstVisit && validUiCode(qLang) ? getDefaultLayoutForUiLang(qLang) : null;
+    if (linkedLayout) {
+      linkedKeyboards.set(state.options, state.options.keyboardLayout);
+      state.options.keyboardLayout = linkedLayout;
     }
     const qVar = params.get('variant');
     const activeKbForUrl = state.options.keyboardLayout;
@@ -5409,7 +5460,7 @@ function init() {
 
   const bindUiLangSelect = (id) => {
     document.getElementById(id)?.addEventListener('change', (e) => {
-      state.options.uiLang = e.target.value;
+      chooseUiLanguage(e.target.value);
       persistData();
       applyUiLanguage();
       e.target.blur();
@@ -6045,9 +6096,8 @@ function init() {
 
   const onboardingModal = document.getElementById('onboarding-modal');
   document.getElementById('ob-language').addEventListener('change', e => {
-    const lang = e.currentTarget.value;
-    state.options.uiLang = lang;
-    switchKeyboardLayout(getDefaultLayoutForUiLang(lang));
+    chooseUiLanguage(e.currentTarget.value);
+    switchKeyboardLayout(getDefaultLayoutForUiLang(state.options.uiLang));
     if (onboardingState.firstVisit) setDrawerOpen(false);
     document.getElementById('ob-title').focus({ preventScroll: true });
   });
@@ -6090,6 +6140,7 @@ function init() {
   document.getElementById('btn-reset-confirm').addEventListener('click', () => {
     Object.assign(saved, structuredClone(defaultSavedData));
     state.options = saved.options;
+    resolveUiLanguage(state.options, new URLSearchParams(location.search).get('lang'));
     syncAudioPreference();
     state.currentLesson = 1;
     state.currentDrill = 1;
@@ -6959,10 +7010,10 @@ function initTeacherAndShareStudio() {
     const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const base = isLocal ? 'https://peterkuo.github.io/typing-studio/' : `${location.origin}${location.pathname}`;
     const fullUrl = `${base}${hash}`;
-    try { await navigator.clipboard.writeText(fullUrl); } catch (_) {}
-    const orig = e.currentTarget.textContent;
-    e.currentTarget.textContent = '✅ 已複製連結';
-    setTimeout(() => { e.currentTarget.textContent = orig; }, 1800);
+    const button = e.currentTarget;
+    try { await navigator.clipboard.writeText(fullUrl); } catch { return; }
+    button.textContent = t('optVoiceCopiedBtn');
+    setTimeout(() => { button.textContent = t(button.dataset.i18n); }, 1800);
     const weakEl = document.getElementById('hw-grade-weak-bar');
     if (weakEl) {
       weakEl.classList.remove('hidden');
@@ -7148,6 +7199,7 @@ function initTeacherAndShareStudio() {
       ? (t('shareCopyImgOk') || '✅ Image copied to clipboard!')
       : (t('shareCopyImgFallback') || '💡 Please use Download PNG.');
   });
+  /* online-only */
   document.getElementById('btn-share-copy-text')?.addEventListener('click', async () => {
     const { fullText } = buildSocialShareText();
     try {
@@ -7225,6 +7277,7 @@ function initTeacherAndShareStudio() {
     });
   });
 
+  /* end-online */
   window.addEventListener('hashchange', checkHomeworkUrlHash);
 
   document.getElementById('btn-visible-langs-all')?.addEventListener('click', (e) => {
@@ -7475,18 +7528,18 @@ function initTeacherAndShareStudio() {
     const nick = document.getElementById('mp-nick-input')?.value?.trim() || (getActiveProfile() && getActiveProfile().name) || 'Player';
     const code = (document.getElementById('mp-room-input')?.value || '').trim().toUpperCase();
     if (!code || code.length < 4) {
-      setMpStatusMsg('⚠️ 請輸入正確的 6 碼房號！');
+      setMpStatusMsg('⚠️ ' + t('mpRoomCodePh'));
       return;
     }
     mpConnectAndJoin({ roomCode: code, isHost: false, playerName: nick });
   });
   const copyRoomCodeOnly = async () => {
     if (!MpState.roomCode) return;
-    try { await navigator.clipboard.writeText(MpState.roomCode); } catch (_) {}
+    try { await navigator.clipboard.writeText(MpState.roomCode); } catch { return; }
     const btn = document.getElementById('btn-mp-copy-code');
     if (btn) {
       const orig = btn.textContent;
-      btn.textContent = '✅ 已複製房號';
+      btn.textContent = t('optVoiceCopiedBtn');
       setTimeout(() => { btn.textContent = orig; }, 1600);
     }
   };
@@ -7497,10 +7550,10 @@ function initTeacherAndShareStudio() {
     const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const base = isLocal ? 'https://peterkuo.github.io/typing-studio/' : `${location.origin}${location.pathname}`;
     const url = `${base}?room=${encodeURIComponent(MpState.roomCode)}`;
-    try { await navigator.clipboard.writeText(url); } catch (_) {}
-    const orig = e.currentTarget.textContent;
-    e.currentTarget.textContent = '✅ 已複製邀請連結';
-    setTimeout(() => { e.currentTarget.textContent = orig; }, 1800);
+    const button = e.currentTarget;
+    try { await navigator.clipboard.writeText(url); } catch { return; }
+    button.textContent = t('optVoiceCopiedBtn');
+    setTimeout(() => { button.textContent = t(button.dataset.i18n); }, 1800);
   });
   const doMpLeave = () => {
     mpDisconnect();
@@ -8446,7 +8499,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v008';
+  const APP_VERSION = 'v009';
   const labels = {
   "en": ["Help","Check for updates and install","Checking…","Already up to date.","Update saved. It will apply next time you open the app.","Update failed. Try again when online.","Your browser checks for updates when you open this page.","To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.","The HTML file never updates itself, even online. Download it again for a newer version."],
   "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。","主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"],

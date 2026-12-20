@@ -1,12 +1,14 @@
-# Typing Studio — Mecanografía Multilingüe (17 Idiomas · Gratis · Sin Anuncios · 100% Offline)
+# Typing Studio — Mecanografía Multilingüe (18 idiomas de interfaz · Gratis · Sin Anuncios · 100% Offline)
 
 > **Español** | [English](./README.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md)
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Practicar_ahora-0ea5e9?style=for-the-badge)](https://peterkuo.github.io/typing-studio/lang/es/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-green?style=for-the-badge)](./LICENSE)
+
+La licencia MIT cubre el código original. Consulta las [condiciones de los datos](THIRD_PARTY_LICENSES.md), incluidas las restricciones de uso comercial de CEEC y MUSE.
 
 **Typing Studio** es una aplicación web de mecanografía al tacto y aprendizaje de vocabulario **gratuita, sin anuncios y 100% utilizable sin conexión**.
-Combina libremente **17 teclados × 17 idiomas de interfaz × matriz de traducciones 17×17** (español, inglés, portugués, francés, alemán, italiano, turco, ruso, árabe, chino Zhuyin/Pinyin, japonés, coreano, vietnamita, indonesio, hindi y tailandés).
+Combina libremente **17 teclados × 18 idiomas de interfaz × matriz de traducciones 17×17** (español, inglés, portugués, francés, alemán, italiano, turco, ruso, árabe, chino Zhuyin/Pinyin, japonés, coreano, vietnamita, indonesio, hindi y tailandés).
 
 > 💛 **Historia de origen**: Este proyecto nació del cariño de un padre: un día vi que mi hijo ya dominaba la mecanografía al tacto con la **mano izquierda**, ¡pero con la **mano derecha** seguía escribiendo con un solo dedo! Así que creé esta web sencilla y sin anuncios para ayudarle a practicar con ambas manos. Durante el desarrollo mantuve muchísimas conversaciones por texto con la IA—por suerte escribo muy rápido, y eso también sirvió como la mejor demostración práctica para mi hijo de **por qué escribir rápido importa más que nunca en la era de la IA**. Ahora lo comparto gratis con estudiantes de todo el mundo.
 
@@ -14,7 +16,7 @@ Combina libremente **17 teclados × 17 idiomas de interfaz × matriz de traducci
 
 ## ✨ Características Principales
 
-- **🌍 17 Teclados × 17 Interfaces × Matriz de Vocabulario 17×17**
+- **🌍 17 Teclados × 18 Interfaces × Matriz de Vocabulario 17×17**
   - Practica mecanografía en inglés, francés o japonés manteniendo la interfaz en español (o viceversa).
   - **Más de 62.800 palabras reales** basadas en corpus de frecuencia, con **≥ 3.000 palabras en el mazo principal de cada uno de los 17 idiomas**.
   - Muestra traducciones breves (glosas) en el idioma de tu interfaz debajo de cada palabra que escribes.
@@ -38,7 +40,7 @@ Combina libremente **17 teclados × 17 idiomas de interfaz × matriz de traducci
   - **🎧 Modo Dictado** (pista de 2 letras / 1ª letra / oculto total + `Tab` para espiar 1,5s), **✈️ Pack de Frases de Viaje y Uso Diario en 17 Idiomas** (saludos, café, direcciones), **🎹 Sonidos mecánicos ASMR** (Thocky, Azul, Máquina Vintage con timbre), **🐢 Análisis de Teclas más Lentas (ms) + Práctica en 1 clic**, **🗓️ Mapa de Calor de Rachas (12 semanas)**, **📈 Gráfica de Progreso (20 sesiones)** y **🕶️ Teclas en Blanco**.
   - Lectura **WPM + kpm**, mazo **💻 Números y Código**, **🔥 Meta Diaria**, **📖 Cuaderno de Errores** y **modo de una mano / dedos activos / barra espaciadora con ambos pulgares**.
 - **🏫 Modo Aula y 100% Offline (`Ctrl + S` / PWA)**
-  - **100% de la interfaz traducida de forma nativa en los 17 idiomas (564/564 claves)**. Creación de tareas por enlace sin servidor y corrección masiva en 10 segundos.
+  - **Interfaz disponible en 18 idiomas, incluido el bengalí**. Creación de tareas por enlace sin servidor y corrección masiva en 10 segundos.
   - Pulsa `Ctrl + S` para guardar un **único archivo HTML (~3,3 MB)** que funciona sin Internet en cualquier aula de informática, o instálalo como **aplicación de escritorio PWA** desde Chrome/Edge.
 
 ---
@@ -50,6 +52,6 @@ Combina libremente **17 teclados × 17 idiomas de interfaz × matriz de traducci
 - 🇧🇷 **Português**: https://peterkuo.github.io/typing-studio/lang/pt/
 - 🇫🇷 **Français** / 🇩🇪 **Deutsch** / 🇮🇹 **Italiano**: [FR](https://peterkuo.github.io/typing-studio/lang/fr/) | [DE](https://peterkuo.github.io/typing-studio/lang/de/) | [IT](https://peterkuo.github.io/typing-studio/lang/it/)
 - 🇹🇼 **繁體中文（台灣注音）**: https://peterkuo.github.io/typing-studio/lang/zh-tw/
-- 🌐 **Página principal (17 idiomas)**: https://peterkuo.github.io/typing-studio/
+- 🌐 **Página principal (18 idiomas de interfaz)**: https://peterkuo.github.io/typing-studio/
 
 Consulta [README.md](./README.md) y [KEYBOARD_NOTES.md](./KEYBOARD_NOTES.md) para más detalles técnicos y fuentes de corpus.

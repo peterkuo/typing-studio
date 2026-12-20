@@ -40,9 +40,28 @@ function saveCopy(filename,labels) {
   },true);
 }
 
-export function fixedPage(source,license) {
+// Both the live Help panel and fixed copies carry the same notices. For older
+// releases preserve the original text, whitespace and placement verbatim.
+export function noticeText(source, license, includeTerms = true) {
+  if (name === 'typingStudio') {
+    license += '\n\n' + source('THIRD_PARTY_LICENSES.md');
+    if (includeTerms) license += '\n\n' + source('THIRD_PARTY.txt');
+  }
+  return escape(license).replace(/[ \t]+$/gm, '');
+}
+
+export function fixedPage(source,license,{download=false}={}) {
   let html=source('index.html').replace('<script defer src="./versions.js"></script>','');
+  html=html.replace(/<!-- web-only -->[\s\S]*?<!-- \/web-only -->/g,'');
   const version=versionOf(html);
+  if (download || Number(version.slice(1)) >= 9) {
+    // Disable online races, including room links, and allow only local speech voices.
+    html=html.replace(/\/\* online-only \*\/[\s\S]*?\/\* end-online \*\//g, '')
+      .replace("const mpRoomParam = new URLSearchParams(window.location.search).get('room');", "const mpRoomParam = null;")
+      .replaceAll('window.speechSynthesis.getVoices()', 'window.speechSynthesis.getVoices().filter(v => v.localService)')
+      .replace('if (voices.length > 0 && !voice)', 'if (!voice)');
+    if (/wss?:\/\/|new WebSocket\(|window\.open\(|offlineBytes|id="downloadOffline"/.test(html)) throw Error('Review multiplayer transport');
+  }
   // Bundle the source assets from this release, including KeyFlow's deferred scripts.
   const scripts=[];
   html=html.replace(/<script defer src="(js\/[\w.-]+\.js)"><\/script>/g,(_,path)=>{
@@ -79,11 +98,18 @@ export function fixedPage(source,license) {
     .replace('</body>',()=>scripts.join('\n')+'\n</body>');
   // Offline snapshots have no multiplayer connection. Keep the training content intact.
   if(/goatcounter\.com|gc\.zgo\.at|navigator\.serviceWorker|<script[^>]+src=|\bfetch\s*\(|XMLHttpRequest|sendBeacon|indexedDB\.|document\.cookie|localStorage\.(?!setItem\(|getItem\(|removeItem\()|sessionStorage\./i.test(html))throw Error('Unexpected network or storage dependency');
-  const key='archive:'+name+':'+version+':';
+  const key=(download?'offline:':'archive:')+name+':'+version+':';
   html=html.replace(/\blocalStorage\.(getItem|setItem|removeItem)\(/g,(_,method)=>"localStorage."+method+"('"+key+"' + ");
-  if(name==='typingStudio')license+='\n\n'+source('THIRD_PARTY_LICENSES.md');
-  const save='\n<script>\n('+saveCopy.toString().replaceAll('\r\n','\n')+')('+JSON.stringify(name+'-'+version+'.html')+',{"en":"Download offline HTML","zh-TW":"下載離線版 HTML","zh-CN":"下载离线版 HTML","ja":"オフライン版 HTML を保存","ko":"오프라인 HTML 다운로드","es":"Descargar HTML sin conexión","pt":"Baixar HTML para uso offline","fr":"Télécharger le fichier HTML hors ligne","de":"HTML für die Offline-Nutzung laden","it":"Scarica HTML per l’uso offline","ru":"Скачать HTML для работы офлайн","tr":"Çevrimdışı HTML dosyasını indir","ar":"تنزيل ملف HTML للعمل دون اتصال","hi":"ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें","bn":"অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন","id":"Unduh HTML untuk penggunaan offline","vi":"Tải tệp HTML dùng ngoại tuyến","th":"ดาวน์โหลด HTML สำหรับใช้ออฟไลน์"});\n</script>';
-  return html.replace('</body>',()=>'\n<pre hidden>'+escape(license)+'</pre>'+save+'\n</body>').replace(/[ \t]+$/gm,'').trimEnd()+'\n';
+  const terms = noticeText(source, license, download || Number(version.slice(1)) >= 9);
+  const inHelp = html.includes('id="licenseText"');
+  if (inHelp && !html.includes('>' + terms + '</pre>')) throw Error('Mismatched license text in Help');
+  const extra = inHelp ? '' : '\n<pre hidden>' + terms + '</pre>';
+  const save=download?'':'\n<script>\n('+saveCopy.toString().replaceAll('\r\n','\n')+')('+JSON.stringify(name+'-'+version+'.html')+',{"en":"Download offline HTML","zh-TW":"下載離線版 HTML","zh-CN":"下载离线版 HTML","ja":"オフライン版 HTML を保存","ko":"오프라인 HTML 다운로드","es":"Descargar HTML sin conexión","pt":"Baixar HTML para uso offline","fr":"Télécharger le fichier HTML hors ligne","de":"HTML für die Offline-Nutzung laden","it":"Scarica HTML per l’uso offline","ru":"Скачать HTML для работы офлайн","tr":"Çevrimdışı HTML dosyasını indir","ar":"تنزيل ملف HTML للعمل دون اتصال","hi":"ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें","bn":"অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন","id":"Unduh HTML untuk penggunaan offline","vi":"Tải tệp HTML dùng ngoại tuyến","th":"ดาวน์โหลด HTML สำหรับใช้ออฟไลน์"});\n</script>';
+  if (download) {
+    const icon=Buffer.from(source('icon.svg')).toString('base64');
+    html=html.replace('</head>', '<link rel="icon" href="data:image/svg+xml;base64,'+icon+'"></head>');
+  }
+  return html.replace('</body>',()=>extra+save+'\n</body>').replace(/[ \t]+$/gm,'').trimEnd()+'\n';
 }
 
 export function archiveRelease(sha) {

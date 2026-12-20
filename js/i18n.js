@@ -6,6 +6,7 @@
  */
 
 const UI_LANGUAGES = [
+  { id: 'bn', flag: '🇧🇩', label: 'বাংলা', short: 'বাংলা' },
   { id: 'zh-TW', flag: '🇹🇼', label: '繁體中文', short: '繁中' },
   { id: 'en',    flag: '🇺🇸', label: 'English',  short: 'EN' },
   { id: 'ja',    flag: '🇯🇵', label: '日本語',    short: '日本語' },
@@ -2317,9 +2318,52 @@ const I18N = {
   }
 };
 
+// Replace older blanket privacy claims in all language packs.
+const aboutText = {
+  "en": ["Privacy", "Practice data stays in this browser. Sharing results and joining online races can send information to others.", "TaiOne sounds like Taiwan. I hope these tools help you get to know Taiwan a little better."],
+  "zh-TW": ["隱私", "練習資料留在這個瀏覽器。分享成績或參加線上比賽時，其他人可能收到你提供的資訊。", "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。"],
+  "zh-CN": ["隐私", "练习数据保存在此浏览器。分享成绩或参加在线比赛时，他人可能收到你提供的信息。", "TaiOne，谐音「台湾」。希望你喜欢这些小工具，也因此更喜欢台湾。"],
+  "ja": ["プライバシー", "練習記録はこのブラウザに保存されます。結果の共有やオンライン対戦では他の人に情報が送られます。", "TaiOne は台湾に似た響きのペンネームです。このツールで台湾を少し身近に感じていただければ幸いです。"],
+  "ko": ["개인정보", "연습 기록은 이 브라우저에 저장됩니다. 기록 공유나 온라인 경기에 참여하면 정보가 다른 사람에게 전달될 수 있습니다.", "TaiOne은 대만과 발음이 비슷한 필명입니다. 이 도구로 대만이 조금 더 친숙해지면 좋겠습니다."],
+  "es": ["Privacidad", "Las prácticas se guardan en este navegador. Compartir resultados o competir en línea puede enviar datos a otras personas.", "TaiOne suena como Taiwán. Espero que estas herramientas te acerquen un poco a Taiwán."],
+  "pt": ["Privacidade", "Os treinos ficam neste navegador. Compartilhar resultados ou competir online pode enviar dados a outras pessoas.", "TaiOne soa como Taiwan. Espero que estas ferramentas aproximem você de Taiwan."],
+  "fr": ["Confidentialité", "Les exercices restent dans ce navigateur. Partager des résultats ou jouer en ligne peut transmettre des informations à autrui.", "TaiOne se prononce comme Taïwan. J’espère que ces outils vous feront apprécier un peu plus Taïwan."],
+  "de": ["Datenschutz", "Übungsdaten bleiben in diesem Browser. Beim Teilen von Ergebnissen oder bei Online-Rennen können Daten an andere gesendet werden.", "TaiOne klingt wie Taiwan. Ich hoffe, diese Werkzeuge bringen Ihnen Taiwan ein Stück näher."],
+  "it": ["Privacy", "I dati degli esercizi restano nel browser. Condividere risultati o gareggiare online può inviare dati ad altri.", "TaiOne suona come Taiwan. Spero che questi strumenti ti avvicinino a Taiwan."],
+  "ru": ["Конфиденциальность", "Данные занятий хранятся в браузере. При публикации результатов и в сетевых гонках сведения могут передаваться другим людям.", "TaiOne звучит как Тайвань. Надеюсь, эти инструменты сделают Тайвань немного ближе."],
+  "tr": ["Gizlilik", "Alıştırmalar bu tarayıcıda kalır. Sonuç paylaşımı ve çevrimiçi yarışlar başkalarına bilgi gönderebilir.", "TaiOne, Tayvan gibi okunuyor. Umarım bu araçlar sizi Tayvan’a biraz daha yakınlaştırır."],
+  "ar": ["الخصوصية", "تُحفظ بيانات التدريب في هذا المتصفح. قد تُرسل معلومات إلى الآخرين عند مشاركة النتائج أو المشاركة في سباق عبر الإنترنت.", "يبدو نطق TaiOne مثل تايوان. آمل أن تقرّبكم هذه الأدوات من تايوان."],
+  "hi": ["निजता", "अभ्यास का डेटा इसी ब्राउज़र में रहता है। परिणाम साझा करने या ऑनलाइन दौड़ में शामिल होने पर जानकारी दूसरों को जा सकती है।", "TaiOne का उच्चारण ताइवान जैसा है। आशा है कि ये साधन आपको ताइवान के थोड़ा और करीब लाएँगे।"],
+  "bn": ["গোপনীয়তা", "অনুশীলনের তথ্য এই ব্রাউজারে থাকে। ফল ভাগ করলে বা অনলাইন প্রতিযোগিতায় যোগ দিলে অন্যরা আপনার তথ্য পেতে পারেন।", "TaiOne নামের উচ্চারণ তাইওয়ানের মতো। আশা করি এই সরঞ্জামগুলো তাইওয়ানকে আপনার আরও কাছে আনবে।"],
+  "id": ["Privasi", "Data latihan tersimpan di browser ini. Membagikan hasil atau ikut lomba daring dapat mengirim informasi ke orang lain.", "TaiOne terdengar seperti Taiwan. Semoga alat ini membuat Anda lebih dekat dengan Taiwan."],
+  "vi": ["Quyền riêng tư", "Dữ liệu luyện tập ở trong trình duyệt này. Chia sẻ kết quả hoặc đua trực tuyến có thể gửi thông tin cho người khác.", "TaiOne nghe giống Đài Loan. Mong những công cụ này giúp bạn thêm yêu Đài Loan."],
+  "th": ["ความเป็นส่วนตัว", "ข้อมูลการฝึกอยู่ในเบราว์เซอร์นี้ การแชร์ผลหรือแข่งออนไลน์อาจส่งข้อมูลให้ผู้อื่น", "TaiOne ออกเสียงคล้ายไต้หวัน หวังว่าเครื่องมือเหล่านี้จะทำให้คุณรู้จักไต้หวันมากขึ้น"]
+};
+const creditsTitle = {
+  en:'Sources and licenses', 'zh-TW':'語料來源與授權全文', 'zh-CN':'语料来源与许可全文',
+  ja:'出典とライセンス', ko:'자료 출처 및 라이선스', es:'Fuentes y licencias',
+  pt:'Fontes e licenças', fr:'Sources et licences', de:'Quellen und Lizenzen',
+  it:'Fonti e licenze', ru:'Источники и лицензии', tr:'Kaynaklar ve lisanslar',
+  ar:'المصادر والتراخيص', hi:'स्रोत और लाइसेंस', bn:'উৎস ও লাইসেন্স',
+  id:'Sumber dan lisensi', vi:'Nguồn và giấy phép', th:'ที่มาและสัญญาอนุญาต'
+};
+const autoDetect = {
+  en:'Detect automatically', 'zh-TW':'自動偵測', 'zh-CN':'自动检测', ja:'自動検出', ko:'자동 감지',
+  es:'Detectar automáticamente', pt:'Detectar automaticamente', fr:'Détection automatique',
+  de:'Automatisch erkennen', it:'Rileva automaticamente', ru:'Определять автоматически',
+  tr:'Otomatik algıla', ar:'اكتشاف تلقائي', hi:'अपने आप पहचानें', bn:'স্বয়ংক্রিয়ভাবে শনাক্ত করুন',
+  id:'Deteksi otomatis', vi:'Tự động nhận diện', th:'ตรวจหาอัตโนมัติ'
+};
+
 function t(key) {
   const lang = (typeof state !== 'undefined' && state.options && state.options.uiLang) || 'zh-TW';
   const dict = I18N[lang] || I18N['en'] || I18N['zh-TW'];
+  const about = aboutText[lang] || aboutText.en;
+  if (key === 'aboutCreditsTitle') return creditsTitle[lang] || creditsTitle.en;
+  if (key === 'aboutPrivacyTitle') return about[0];
+  if (key === 'aboutPrivacyBody') return about[1];
+  if (key === 'authorNote') return about[2];
+  if (key === 'autoDetect') return autoDetect[lang] || autoDetect.en;
   if (dict[key] !== undefined) return dict[key];
   if (I18N['en'] && I18N['en'][key] !== undefined) return I18N['en'][key];
   return I18N['zh-TW'][key] || key;
@@ -2367,6 +2411,7 @@ function updateInstallName(code) {
 
 function applyStaticI18nDOM() {
   updateInstallName(document.documentElement.lang);
+  document.getElementById('btn-close-options')?.setAttribute('aria-label', t('bannerDismiss'));
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
     if (key) el.textContent = t(key);

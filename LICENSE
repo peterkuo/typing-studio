@@ -1,6 +1,7 @@
 MIT License (Applies to Original Source Code Only)
 
 Copyright (c) 2026 peterkuo
+Copyright (c) 2026 TaiOne (original contributions)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -31,11 +32,12 @@ Studio (`src/`, `css/style.css`, `js/app.js`, `js/keyboard.js`, `js/i18n.js`,
 `js/corpus_es.js`, `js/corpus_global_*.js`, `scripts/`, and `build.js`).
 
 Bundled vocabulary lists, frequency statistics, Zhuyin readings, and bilingual
-glosses contained in `js/corpus.js`, `js/corpus_en.js`, and the compiled
-standalone `index.html` are derived from third-party open-source and public
-educational datasets. Those datasets remain governed by their respective
-original licenses (including LGPL-2.1-or-later, CC BY-SA 4.0, MIT, and
+glosses contained in `js/corpus.js`, `js/corpus_en.js`, `js/gloss_matrix.js`, and the compiled
+`index.html` and `offline.html` are derived from third-party open-source and public
+educational datasets. CEEC restricts use to non-profit purposes unless it
+grants prior written permission for profit-making use. The data retain their
+original licenses (including LGPL-2.1-or-later, CC BY-SA 4.0, CC BY-NC 4.0, MIT, and
 Apache-2.0) and are NOT relicensed under MIT.
 
-Please see THIRD_PARTY_LICENSES.md for full copyright notices, source links,
-and license terms of all third-party components and corpora.
+See THIRD_PARTY_LICENSES.md and THIRD_PARTY.txt for attribution and terms.
+No permission for third-party content is granted by this MIT license.

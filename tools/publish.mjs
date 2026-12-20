@@ -25,7 +25,7 @@ function publish(){
   if(app==='typingStudio')node('build.js');
   if(versionOf(read('index.html'))!==version)throw Error('Built version does not match');
   node('--test');
-  const files=[...new Set([source,'index.html','sitemap.xml',...archived])];
+  const files=[...new Set([source,'index.html','offline.html','sitemap.xml',...archived])];
   if(git('status','--porcelain','--',...files)){
     git('add','--',...files);
     git('diff','--cached','--check');

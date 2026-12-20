@@ -11,7 +11,7 @@ const twCss = fs.readFileSync(path.join(root, 'css/tailwind.min.css'), 'utf8');
 const customCss = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8')
   .replace(/@import\s+url\([^)]+\);\s*/g, ''); // 移除外部 Google Fonts 連線，離線零等待
 
-const jsFiles = ['js/i18n.js', 'js/keyboard.js', 'js/corpus.js', 'js/corpus_en.js', 'js/corpus_ja.js', 'js/corpus_ko.js', 'js/corpus_es.js', 'js/corpus_global_1.js', 'js/corpus_global_2.js', 'js/corpus_global_3.js', 'js/corpus_global_4.js', 'js/i18n_global_full.js', 'js/gloss_matrix.js', 'js/teacher.js', 'js/share_cards.js', 'js/gamify_plugins.js', 'js/gamify_pets.js', 'js/multiplayer.js', 'js/travel_phrases.js', 'js/app.js'];
+const jsFiles = ['js/i18n.js', 'js/i18n_bn.js', 'js/keyboard.js', 'js/corpus.js', 'js/corpus_en.js', 'js/corpus_ja.js', 'js/corpus_ko.js', 'js/corpus_es.js', 'js/corpus_global_1.js', 'js/corpus_global_2.js', 'js/corpus_global_3.js', 'js/corpus_global_4.js', 'js/i18n_global_full.js', 'js/gloss_matrix.js', 'js/teacher.js', 'js/share_cards.js', 'js/gamify_plugins.js', 'js/gamify_pets.js', 'js/multiplayer.js', 'js/travel_phrases.js', 'js/app.js'];
 const combinedJs = jsFiles
   .map(f => `/* === ${f} === */\n` + fs.readFileSync(path.join(root, f), 'utf8'))
   .join('\n\n')
@@ -33,8 +33,8 @@ out = out.replace(
 
 // 在單檔開頭嵌入著作權與第三方語料授權聲明（確保 Ctrl+S 離線散佈時符合 LGPL-2.1 / CC BY-SA 4.0 / MIT 標示義務）
 const licenseBanner = `<!--
-  Typing Studio — Offline Standalone Edition
-  Source Code: Copyright (c) 2026 peterkuo, licensed under MIT License.
+  Typing Studio — TaiOne
+  Original code: Copyright (c) 2026 peterkuo and TaiOne, licensed under MIT License.
   Project & Full Source: https://github.com/peterkuo/typing-studio
 
   Bundled Third-Party Corpora & Libraries (governed by their original licenses):
@@ -42,9 +42,11 @@ const licenseBanner = `<!--
   - libchewing-data (tsi.csv): Copyright (c) 2025 libchewing Core Team, LGPL-2.1-or-later
   - CC-CEDICT (via ivankra/tocfl): CC BY-SA 4.0
   - FrequencyWords (OpenSubtitles 2018): CC BY-SA 4.0
-  - NAER TBCL (國家教育研究院 臺灣華語文能力基準) & Taiwan 108 6K Reference Vocabulary
+  - NAER TBCL (國家教育研究院 臺灣華語文能力基準)
+  - CEEC 高中英文參考詞彙表 (111 學年度起適用) pp. 53–103. Non-profit use with attribution. Levels checked against EngTW.
+    Profit-making use requires prior written permission from the CEEC Foundation.
   - ECDICT: MIT License (skywind3000) | OpenCC: Apache-2.0 (BYVoid)
-  - Facebook Research MUSE Bilingual Dictionaries: CC BY-NC 4.0
+  - Facebook Research MUSE bilingual dictionaries. Project license: CC BY-NC 4.0.
   See THIRD_PARTY_LICENSES.md in the repository for complete notices.
 -->\n`;
 
@@ -56,13 +58,27 @@ const scriptMatch = out.match(/<script>([\s\S]*)<\/script>/);
 if (!scriptMatch) throw new Error('Build verification failed: <script> block missing in index.html');
 new vm.Script(scriptMatch[1]);
 
-fs.writeFileSync(path.join(root, 'index.html'), out, 'utf8');
-
-// 驗證零外部連線依賴
-const extRefs = out.match(/https?:\/\/[^\s"'<>]+/g) || [];
-console.log('Built 100% offline index.html! Size (KB):', (Buffer.byteLength(out, 'utf8') / 1024).toFixed(1));
-console.log('External http(s) URLs remaining:', extRefs.length);
-if (extRefs.length > 0) console.log('Remaining URLs:', extRefs);
+// Build the clean file before embedding the web-only download controls and payload.
+const { fixedPage, versionOf, noticeText } = require('./tools/history.mjs');
+const readSource = file => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n');
+const version = versionOf(out);
+if (!out.includes('__LICENSE_TEXT__')) throw Error('Missing license panel');
+out = out.replace('__LICENSE_TEXT__', () => noticeText(readSource, readSource('LICENSE')));
+out = out.replace('__RELEASE__', version).replaceAll('\r\n', '\n');
+const offline = fixedPage(file => file === 'index.html' ? out : readSource(file), readSource('LICENSE'), {download:true});
+new vm.Script(offline.match(/<script>([\s\S]*?)<\/script>/)[1]);
+const download = readSource('js/download.js');
+new vm.Script(download);
+const payload = require('node:zlib').gzipSync(offline, {level:9}).toString('base64');
+out = out.replace('</body>', () => [
+  '<!-- web-only -->',
+  '<script type="application/octet-stream" id="offlineBytes">' + payload + '</script>',
+  '<script>' + download + '</script>',
+  '<!-- /web-only --></body>'
+].join('\n'));
+fs.writeFileSync(path.join(root, 'offline.html'), offline);
+fs.writeFileSync(path.join(root, 'index.html'), out);
+console.log('Built', version, 'index.html and offline.html', Buffer.byteLength(offline), 'offline bytes');
 
 // 同步產出 17 國多語系 SEO 入口頁 + sitemap.xml + robots.txt
 const { buildSeoAssets } = require('./scripts/build_seo_pages');

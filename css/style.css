@@ -1203,6 +1203,10 @@ html.theme-amber_dark .rolling-10s-fever {
 #appVersion { line-height: 44px; margin-inline-end: 12px }
 #update:not([hidden]) { display: block; padding: 10px 16px; font: inherit; background: #206150; color: white; border: 0; border-radius: 12px; cursor: pointer; min-height: 44px }
 #updateStatus:not(:empty) { margin-top: 8px }
+.offline-download { border-top: 1px solid currentColor; margin-top: .75rem; padding-top: .625rem }
+.offline-download a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border-radius: .75rem; background: #206150; color: white; font-weight: 600 }
+.offline-download kbd { font-size: .85em; white-space: nowrap }
+#downloadInfo { margin-top: .4rem }
 
 /* 首次進入只露出一個語言選項，保留原生鍵盤操作。 */
 #ob-title:focus { outline: none; }

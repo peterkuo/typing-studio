@@ -2,7 +2,7 @@
 
 [Open Typing Studio](https://peterkuo.github.io/typing-studio/) · [Browse all apps](https://peterkuo.github.io/webApps/)
 
-Use a physical keyboard for touch typing. On iPhone or iPad, open the site in Safari and choose Share → Add to Home Screen. On Android phones and tablets, open the Chrome menu and choose Add to Home screen or Install app. For offline practice, save the standalone [index.html](https://peterkuo.github.io/typing-studio/index.html) on a computer. Live races and update checks require an internet connection.
+Use a physical keyboard for touch typing. On iPhone or iPad, open the site in Safari and choose Share → Add to Home Screen. On Android phones and tablets, open the Chrome menu and choose Add to Home screen or Install app. For offline practice, use **? → Download offline HTML** on a computer. Live races and update checks require an internet connection.
 
 Browser tabs check for a newer release each time you open or reload the page. Installed apps keep a separate cached version. Use **? → Check for updates and install** inside the installed app to upgrade it. The new version takes effect on the next launch. Clearing site data removes the installed copy. Save the offline HTML first to keep this version. Saved files never update themselves.
 
@@ -15,13 +15,13 @@ Browser tabs check for a newer release each time you open or reload the page. In
 > **Master Touch Typing & 3,000+ Daily Words Across 17 Languages — Together!**
 > **Free forever, zero ads, 100% offline single-file HTML (`Ctrl + S`), with live multiplayer F1 typing races, opt-in gamification plugins & Q-version desktop pets, and serverless teacher assignments & 10-second batch grading.**
 
-**Typing Studio** helps students, self-learners, and classrooms build real blind-typing muscle memory from Day 1—without ever looking down at the keyboard. By decoupling **17 Practice Keyboards × 17 UI Languages × 17 Gloss Languages**, learners can practice touch typing and memorize 3,000+ frequency-ranked daily words simultaneously through sight, touch, and native voice pronunciation.
+**Typing Studio** helps students, self-learners, and classrooms build real blind-typing muscle memory from Day 1—without ever looking down at the keyboard. By decoupling **17 practice keyboards, 18 interface languages and 17 gloss languages**, learners can practice touch typing and memorize 3,000+ frequency-ranked daily words simultaneously through sight, touch, and native voice pronunciation.
 
 > 💛 **Origin Story**: This project began out of a dad's love—one day I noticed my son had memorized touch typing with his **left hand**, while his **right hand** was still doing the classic one-finger hunt-and-peck! So I built this clean, ad-free web app to help him practice both hands properly. Along the way, developing this site meant typing tons of back-and-forth conversations with AI—thankfully I type fast, which also turned into the best real-life lesson for my son on why fast touch typing matters more than ever in the AI era. Now I'm sharing it freely with students and learners worldwide.
 
 ### 👉 Start Your First 15-Second Lesson (Direct Links)
 
-The welcome screen matches the interface and practice keyboard to your browser’s preferred language, with English as the fallback. Use the language menu to change both. Press **F** and **J** or skip the guide to practice three words with the on-screen hands. The next line uses your regular vocabulary deck. Expand the menu to choose a different keyboard or lesson.
+The welcome screen matches the interface and practice keyboard to your browser’s first preferred language. An unsupported first language falls back to English. A supported `?lang=ja` overrides your saved choice for this visit. Choose **Detect automatically** to clear a manual choice. Bengali is an interface language with English QWERTY as its initial keyboard and no Bengali vocabulary deck or glosses. Use the language menu to change both. Press **F** and **J** or skip the guide to practice three words with the on-screen hands. The next line uses your regular vocabulary deck. Expand the menu to choose a different keyboard or lesson.
 
 - 🌐 **Auto-Detect Language**: **[https://peterkuo.github.io/typing-studio/](https://peterkuo.github.io/typing-studio/)**
 - 🇺🇸 [English (QWERTY)](https://peterkuo.github.io/typing-studio/lang/en/) · 🇹🇼 [繁體中文 (注音)](https://peterkuo.github.io/typing-studio/lang/zh-tw/) · 🇨🇳 [简体中文 (拼音)](https://peterkuo.github.io/typing-studio/lang/zh-cn/) · 🇮🇳 [हिन्दी (InScript)](https://peterkuo.github.io/typing-studio/lang/hi/) · 🇹🇭 [ภาษาไทย (Kedmanee)](https://peterkuo.github.io/typing-studio/lang/th/)
@@ -30,14 +30,16 @@ The welcome screen matches the interface and practice keyboard to your browser�
 
 ---
 
-## Page views
+## Privacy and page views
+
+Practice records are stored in this browser. Results, classroom links and online races can disclose information to others. Multiplayer uses public MQTT brokers operated by EMQX or HiveMQ. Use a nickname and keep personal information out of shared content.
 
 On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/typing-studio/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
 
 ## 🎯 Why Typing Studio?
 
 1. **62,800+ Daily Words Across 17 Languages (3,000+ Words Each) + ✈️ 17-Language Travel Phrases, 🎧 Audio Dictation & 100% Translated UI**
-   - Every single one of the **17 languages** includes **3,000 to 10,274** frequency-ranked, K-12-safe, 100% keyboard-verified words—paired with **100% native UI translations across all 17 languages (564/564 keys)**, a **17×17 Cross-Language Gloss Matrix**, **✈️ 17-Language Travel & Daily Phrases Pack** (Greetings, Cafe & Dining, Travel & Directions), **💻 Numbers, Punctuation & Code Symbols**, **🔥 Daily Practice Goal**, **🗓️ 12-Week Streak Heatmap Wall**, **📖 Mistake Notebook**, **🐢 Slowest-Key Latency Analysis (`ms`) + 1-Click Speed Drill**, and **📈 Personal Growth Trend Chart (Last 20 Sessions)**.
+   - Every single one of the **17 languages** includes **3,000 to 10,274** frequency-ranked, K-12-safe, 100% keyboard-verified words—paired with **18 interface languages**, a **17×17 Cross-Language Gloss Matrix**, **✈️ 17-Language Travel & Daily Phrases Pack** (Greetings, Cafe & Dining, Travel & Directions), **💻 Numbers, Punctuation & Code Symbols**, **🔥 Daily Practice Goal**, **🗓️ 12-Week Streak Heatmap Wall**, **📖 Mistake Notebook**, **🐢 Slowest-Key Latency Analysis (`ms`) + 1-Click Speed Drill**, and **📈 Personal Growth Trend Chart (Last 20 Sessions)**.
    - **🎧 Audio Dictation Mode (Selectable Difficulty)**: Practice spelling by ear with **2-letter hint / 1st-letter hint / Full Blind (`_ _ _ _`)** + instant native pronunciation and `Tab` 1.5s peek.
    - **Native Standard ⇄ Learner-Friendly Switching & Hindi/Thai Keystroke Breakdown**: 1-click variant toggle for RU/VI/FR/DE/JA/ZH-Pinyin, plus live compound character breakdowns for **Hindi InScript (`की → क + ी`)** and **Thai Kedmanee (`ที่ → ท + ี + ่`)**.
    - **Full Shift Engine & Dynamic Right-Wing Keys**: Native `Shift` layer support with opposite-pinky dual fingertip guide arrows for **Korean 2-Set** (`ㅃㅉㄸㄲㅆㅒㅖ`), **Hindi InScript**, and **Thai Kedmanee**, plus customizable preferred fingers for `Shift`, `Backspace`, and `Enter`.
@@ -66,22 +68,22 @@ On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) co
 
 ---
 
-## 🏫 Offline Deployment for Schools & Computer Labs
+## Offline practice
 
-1. Open **[https://peterkuo.github.io/typing-studio/](https://peterkuo.github.io/typing-studio/)**
-2. Press **`Ctrl + S`** to save as a single self-contained `.html` file (~3.3 MB).
-3. Copy to a USB drive or classroom shared folder—**no internet, no installation, no login, zero tracking**.
+1. Open [Typing Studio](https://peterkuo.github.io/typing-studio/). With the page focused, press **Ctrl+S** or **⌘S**. If your browser reserves the shortcut, choose **? → Download offline HTML**.
+2. Open the single versioned file on its own. It starts without the source profile, assignments, statistics or imported vocabulary. New practice data may be stored locally by the browser. Export a profile separately to transfer progress.
+3. A downloaded file has no page counting, online updates or live races. Speech needs an installed local voice. Download again for a newer version. The save location and availability of local storage for files depend on your browser.
 
----
+Typing Studio is free, ad-free and non-profit. The site and fixed file both include **Help → About → Sources and licenses**. Review [third-party permissions](THIRD_PARTY_LICENSES.md) before redistributing the file. CEEC requires credit for non-profit reproduction and prior written authorization for profit-making use. Treat MUSE-derived translations as noncommercial. Keep the LGPL terms and matching source for the libchewing readings.
 
 ## 🛠️ Local Development, Build & AI-Friendly Remixing
 
-> 🎉 **MIT Licensed — Fork & Remix Welcome!**
-> Want to add a custom school wordlist, a new desktop pet, or an 18th language with your favorite AI coding assistant (**Antigravity, Claude Code, Cursor, GitHub Copilot, Codex**)?
+> The original code is available under the [MIT license](LICENSE). Third-party data has separate conditions.
+> Want to add a custom school wordlist, a new desktop pet, or another language with your favorite AI coding assistant (**Antigravity, Claude Code, Cursor, GitHub Copilot, Codex**)?
 > Read **[CONTRIBUTING.md](CONTRIBUTING.md)** (includes ready-to-paste AI remix prompts!), **[AGENTS.md](AGENTS.md)**, and **[CLAUDE.md](CLAUDE.md)**.
 
 ```bash
-# Edit src/index.template.html, css/style.css, or js/*.js, then rebuild the 100% offline index.html:
+# Use current Node.js 24. Build index.html and the matching offline.html together.
 node --check js/app.js
 node build.js
 node --test
@@ -91,10 +93,22 @@ node --test
 
 ## 📄 License & Third-Party Notices
 
-- **Original Source Code** (`src/`, `css/style.css`, `js/app.js`, `js/keyboard.js`, `js/i18n.js`, `js/i18n_global_full.js`, `js/teacher.js`, `js/share_cards.js`, `js/corpus_ja.js`, `js/corpus_ko.js`, `js/corpus_es.js`, `js/corpus_global_*.js`, `build.js`): **[MIT License](LICENSE)**.
-- **Bundled Third-Party Open Corpora & Libraries** (`js/corpus.js`, `js/corpus_en.js`, `js/gloss_matrix.js`, `css/tailwind.min.css`): Governed by their respective upstream licenses (**LGPL-2.1-or-later**, **CC BY-SA 4.0**, **CC BY-NC 4.0**, **MIT**, **Apache-2.0**). See **[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)** for full attribution and license details.
+I write under the pen name TaiOne, which sounds like Taiwan. I hope these tools help you get to know Taiwan a little better. The original peterkuo copyright is retained. Read the [included license texts](THIRD_PARTY.txt) and [third-party conditions](THIRD_PARTY_LICENSES.md). The entire bundle is not offered under MIT.
 
-> 🇹🇼 *Crafted with love in Taiwan — free forever, zero ads, fork & customize freely for your students and community.*
+
+- **Original Source Code** (`src/`, `css/style.css`, `js/app.js`, `js/keyboard.js`, `js/i18n.js`, `js/i18n_global_full.js`, `js/teacher.js`, `js/share_cards.js`, `js/corpus_ja.js`, `js/corpus_ko.js`, `js/corpus_es.js`, `js/corpus_global_*.js`, `build.js`): **[MIT License](LICENSE)**.
+- **Bundled Third-Party Corpora & Libraries** (`js/corpus.js`, `js/corpus_en.js`, `js/gloss_matrix.js`, `css/tailwind.min.css`): Governed by their respective upstream licenses (including **CEEC non-profit terms**, **LGPL-2.1-or-later**, **CC BY-SA 4.0**, **CC BY-NC 4.0**, **MIT**, **Apache-2.0**). See **[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)** for full attribution and license details.
+
+> 🇹🇼 *Crafted with love in Taiwan — free forever, zero ads, adapt the original code for your students and community.*
+
+### Verifying the vocabulary sources
+
+The [comparison record](docs/corpus-sources.json) identifies the reference files and counts. The [evidence record](docs/rights-evidence.json) pins the CEEC PDF, MUSE release materials and the previous practice output. CEEC entries retain their six source levels. Frequency and gloss annotations are stored separately. The three practice groups are assembled at runtime. The word lists are editable in the project. The fixed HTML includes the unminified tables. Run these from the project folder using Node.js 24.
+
+- `node tools/verify-corpora.mjs` checks the local tables without network access.
+- `node tools/verify-corpora.mjs --online` checks each practice level, compares the reference files and verifies all 15 MUSE dictionaries against the official archive in memory. It sends no learner data. A changed upstream file warrants review.
+- Optional independent source check with pypdf 6.21.4 — `python tools/verify-ceec.py path/to/official.pdf` checks the PDF digest and compares every reproduced entry in order.
+- `node tools/verify-corpora.mjs --readings` prints the selected pronunciation table as TSV, without the other sources’ frequencies and glosses. Edit ZH_DECKS_RAW in js/corpus.js and run `node build.js` to build from the edited table.
 
 ## Home Screen names
 
@@ -102,4 +116,4 @@ The suggested Home Screen name follows the current interface language. Changing 
 
 ## Version history
 
-Open Help (?) and expand **Version history** while online to open a previous release in a new tab or download its standalone HTML. The three latest older releases appear first. Saved settings stay separate. Archived copies support individual offline practice. Online sessions are unavailable. Older builds are fixed and do not get updates. For a confirmed release, run `node tools/publish.mjs` on a clean main branch after verifying the previous deployment. The publisher archives that release before incrementing the version. See [handoff](docs/HANDOFF.md).
+Open Help (?) and expand **Version history** while online to open a previous release in a new tab or download its standalone HTML. The three latest older releases appear first. Saved settings stay separate. Archived copies support individual offline practice. Online sessions are unavailable. Older builds are fixed and do not get updates. For a confirmed release, run `node tools/publish.mjs` on a clean main branch after verifying the previous deployment. The publisher archives that release and keeps the verified preview number. See [handoff](docs/HANDOFF.md).

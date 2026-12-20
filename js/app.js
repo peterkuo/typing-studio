@@ -1317,6 +1317,7 @@ function pickRandom(arr) {
 }
 
 function resetRoundStats() {
+  state.practicePausedAt = null;
   state.cursor = 0;
   state.startTime = null;
   state.typedCount = 0;
@@ -2364,7 +2365,7 @@ function updateUI() {
     acc = totT > 0 ? Math.round((timedTest.totalTyped / totT) * 100) : 100;
   } else {
     if (state.startTime && state.typedCount > 0) {
-      const mins = Math.max((Date.now() - state.startTime) / 60000, 0.01);
+      const mins = Math.max(((state.practicePausedAt ?? Date.now()) - state.startTime) / 60000, 0.01);
       kpm = Math.round(state.typedCount / mins);
     }
     const totalAttempts = state.typedCount + state.errorCount;
@@ -3183,7 +3184,6 @@ function openOnboarding(firstVisit = false) {
     onboardingState.closeTimer = null;
   }
   onboardingState.firstVisit = firstVisit;
-  if (firstVisit) document.body.classList.add('intro-practice');
   onboardingState.active = true;
   onboardingState.fDone = false;
   onboardingState.jDone = false;
@@ -3202,6 +3202,7 @@ function closeOnboarding(markDone = true) {
   if (modal) modal.classList.add('hidden');
   if (onboardingState.firstVisit) {
     onboardingState.firstVisit = false;
+    rememberPractice('words', false);
     setDrawerOpen(false);
     switchTab('words', introWordsForLayout(getActiveLayout()));
   }
@@ -3229,6 +3230,7 @@ function handleOnboardingKey(e) {
     }
     updateOnboardingUI();
     if (onboardingState.fDone && onboardingState.jDone) {
+      if (onboardingState.firstVisit) rememberPractice('words', false);
       state.options.onboardingDone = true;
       persistData();
       if (state.options.gamification && typeof spawnConfetti === 'function') {
@@ -3506,6 +3508,100 @@ function triggerVoiceReplay(keyCode) {
   return false;
 }
 
+// 只有練習區能接收打字與聽寫提示。彈窗即使重畫後失去焦點，仍擁有按鍵。
+let activePanel = null;
+// 多層選單共用一次暫停。限時、作業和連線對戰仍按實際時間計分。
+function syncPracticeClock() {
+  if (!state.startTime || state.activeHomework || timedTest.running ||
+      (typeof MpState !== 'undefined' && MpState.status === 'racing')) return;
+  if (activePanel || floatingDrawer() || !practiceTabs.includes(state.tab)) {
+    state.practicePausedAt ??= Date.now();
+  } else if (state.practicePausedAt != null) {
+    state.startTime += Date.now() - state.practicePausedAt;
+    state.practicePausedAt = null;
+    _lastKeyHitAt = 0;
+  }
+}
+
+function practiceOwnsKey(e) {
+  if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || activePanel || floatingDrawer()) return false;
+  if (!practiceTabs.includes(state.tab)) return false;
+  return !e.target?.closest?.('input, textarea, select, button, a, summary, [contenteditable], [role="button"]');
+}
+
+function initPanelKeys() {
+  const panels = [...document.querySelectorAll('[id$="-modal"], [id$="-popover"]')]
+    .filter(el => el.id !== 'onboarding-modal');
+  const controls = 'button, input, textarea, select, a[href], summary, [tabindex]';
+  const stack = [];
+  let trigger = null;
+  document.addEventListener('click', e => {
+    const button = e.target.closest(controls);
+    // 點到另一個工具時先關閉上一個浮層；同一按鈕仍由原本的切換邏輯處理。
+    if (activePanel?.id.endsWith('-popover') && !activePanel.contains(e.target) &&
+        button !== stack.at(-1).button) activePanel.classList.add('hidden');
+    trigger = {button, keyboard: e.detail === 0};
+  }, true);
+
+  const focusable = panel => [...panel.querySelectorAll(controls)]
+    .filter(el => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length);
+  const sync = () => {
+    const previous = stack.at(-1);
+    for (let i = stack.length - 1; i >= 0; i--) {
+      if (stack[i].panel.classList.contains('hidden')) stack.splice(i, 1);
+    }
+    for (const panel of panels) {
+      if (panel.classList.contains('hidden') || stack.some(item => item.panel === panel)) continue;
+      const origin = previous?.panel.contains(trigger?.button) && previous.panel.classList.contains('hidden')
+        ? previous : trigger;
+      stack.push({panel, button:origin?.button, keyboard:origin?.keyboard});
+    }
+    const current = stack.at(-1);
+    activePanel = current?.panel || null;
+    if (current === previous) return;
+    syncPracticeClock();
+    // 等瀏覽器自行移除隱藏控制項的焦點，可能會漏掉緊接著的第一鍵。
+    if (previous?.panel.contains(document.activeElement)) document.activeElement.blur();
+    if (previous?.keyboard && previous.button?.getClientRects().length &&
+        (!current || activePanel.contains(previous.button))) {
+      previous.button.focus({preventScroll:true});
+    } else if (current && !activePanel.contains(document.activeElement)) {
+      focusable(activePanel)[0]?.focus({preventScroll:true});
+    }
+    trigger = null;
+  };
+  const observer = new MutationObserver(sync);
+  for (const panel of panels) observer.observe(panel, {attributes:true, attributeFilter:['class']});
+  sync();
+
+  document.addEventListener('keydown', e => {
+    if (e.isComposing || e.defaultPrevented || onboardingState.active) return;
+    if (e.code === 'Tab' && activePanel) {
+      const items = focusable(activePanel);
+      if (!items.includes(e.target) || e.target === (e.shiftKey ? items[0] : items.at(-1))) {
+        e.preventDefault();
+        (e.shiftKey ? items.at(-1) : items[0])?.focus();
+      }
+    }
+    if (e.code !== 'Escape') return;
+    if (activePanel) {
+      // 走既有取消路徑，保留作業、分享與對戰的清理行為。
+      const close = activePanel.querySelector('[id^="btn-close-"], #btn-hw-brief-cancel, #btn-hw-close-done, [id$="-close"]');
+      if (close) close.click();
+      else if (activePanel.id.endsWith('-popover')) activePanel.classList.add('hidden');
+    } else if (floatingDrawer()) {
+      setDrawerOpen(false);
+      document.activeElement?.blur();
+    } else if (state.tab === 'options' || state.tab === 'reports') {
+      document.activeElement?.blur();
+      navigateTab(state.lastPracticeTab || 'lessons');
+    } else {
+      document.activeElement?.blur();
+    }
+    e.preventDefault();
+  });
+}
+
 function handleKeyDown(e) {
   // 15 秒 F/J 新手盲打引導開啟時，優先攔截 F / J 與 Esc
   const onboardingModal = document.getElementById('onboarding-modal');
@@ -3525,8 +3621,7 @@ function handleKeyDown(e) {
     return;
   }
 
-  if (state.tab !== 'lessons' && state.tab !== 'words' && state.tab !== 'phrases') return;
-  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (!practiceOwnsKey(e)) return;
   // 單獨按下 Shift 修飾鍵時不視為打錯，等待下一個主鍵一起觸發
   if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') return;
 
@@ -3535,23 +3630,6 @@ function handleKeyDown(e) {
     e.preventDefault();
     return;
   }
-
-  // 若匯入、帳號、作業或分享彈窗開啟，或在輸入文字框內，放行正常打字
-  const modalIds = ['import-modal', 'account-modal', 'teacher-modal', 'hw-briefing-modal', 'hw-complete-modal', 'share-card-modal', 'about-modal', 'class-lb-modal', 'mp-modal', 'mp-podium-modal'];
-  for (const mid of modalIds) {
-    const mEl = document.getElementById(mid);
-    if (mEl && !mEl.classList.contains('hidden')) return;
-  }
-
-  const activeEl = document.activeElement;
-  const activeTag = activeEl ? activeEl.tagName : '';
-  if (activeTag === 'TEXTAREA') return;
-  if (activeTag === 'INPUT') {
-    const inpType = (activeEl.type || 'text').toLowerCase();
-    if (inpType === 'text' || inpType === 'search' || inpType === 'email' || inpType === 'password') return;
-    activeEl.blur();
-  }
-  if (activeTag === 'SELECT') activeEl.blur();
 
   // Backspace：詞彙實戰回到上一個詞（或重打目前詞）
   if (e.code === 'Backspace') {
@@ -3589,7 +3667,7 @@ function handleKeyDown(e) {
       state.articleTimerId = setInterval(() => {
         const el = document.getElementById('article-timer-label');
         if (el && state.startTime && typeof formatSecondsMMSS === 'function') {
-          el.textContent = formatSecondsMMSS((Date.now() - state.startTime) / 1000);
+          el.textContent = formatSecondsMMSS(((state.practicePausedAt ?? Date.now()) - state.startTime) / 1000);
         }
       }, 500);
     }
@@ -3904,19 +3982,49 @@ function showBanner(msg) {
 }
 
 // ==================== 7. 頂部自動收縮抽屜、主題與全螢幕控制 ====================
+// 只保存日常練習偏好。小視窗的浮層與全螢幕自動收合不覆蓋桌面選擇。
+const practiceTabs = ['lessons', 'words', 'phrases'];
+function preferredPractice() {
+  return practiceTabs.includes(state.options.practiceTab) ? state.options.practiceTab : 'lessons';
+}
+
+function rememberPractice(tab, open = state.options.drawerOpen === true) {
+  if (!practiceTabs.includes(tab) || state.activeHomework) return;
+  if (state.options.practiceTab === tab && state.options.drawerOpen === open) return;
+  state.options.practiceTab = tab;
+  state.options.drawerOpen = open;
+  persistData();
+}
+
+const compactQuery = '(max-height: 680px), (max-width: 980px)';
+function floatingDrawer() {
+  return document.body.classList.contains('floating-drawer');
+}
+
+function restoreDrawer() {
+  const show = state.options.drawerOpen === true && !window.matchMedia(compactQuery).matches;
+  setDrawerOpen(!document.fullscreenElement && show);
+}
+
+function limitDrawerHeight() {
+  if (!floatingDrawer()) return;
+  const top = document.getElementById('keyboard-stage').getBoundingClientRect().top;
+  document.getElementById('top-drawer').style.setProperty('--drawer-limit', Math.max(144, top) + 'px');
+}
+
 function syncRow1QuickActions() {
   const drawer = document.getElementById('top-drawer');
   const isFs = !!document.fullscreenElement;
   const isCollapsed = drawer ? !drawer.classList.contains('drawer-open') : false;
   const isPractice = (state.tab === 'lessons' || state.tab === 'words' || state.tab === 'phrases');
+  document.body.classList.toggle('intro-practice', isPractice && isCollapsed);
   const btnNew = document.getElementById('btn-row1-new-line');
   const btnExitFs = document.getElementById('btn-row1-exit-fullscreen');
   // 僅在選單收合（第 3 列隱藏）時於第 1 列顯示捷徑，展開時立刻隱藏避免與第 3 列重複
   if (btnNew) btnNew.classList.toggle('hidden', !(isCollapsed && isPractice));
   if (btnExitFs) {
-    const intro = document.body.classList.contains('intro-practice');
     btnExitFs.textContent = t(isFs ? 'fullscreenExit' : 'fullscreenEnter');
-    btnExitFs.classList.toggle('hidden', !(isCollapsed && (isFs || intro)));
+    btnExitFs.classList.toggle('hidden', !(isCollapsed && (isFs || isPractice)));
   }
 }
 
@@ -3924,7 +4032,15 @@ function setDrawerOpen(open) {
   const drawer = document.getElementById('top-drawer');
   if (!drawer) return;
   clearTimeout(state.drawerCloseTimer);
-  if (open) document.body.classList.remove('intro-practice');
+  const float = open && !document.fullscreenElement && practiceTabs.includes(state.tab) &&
+    window.matchMedia(compactQuery).matches;
+  if (float && !drawer.classList.contains('drawer-open')) {
+    document.body.style.setProperty('--practice-bar-height', drawer.getBoundingClientRect().height + 'px');
+  }
+  document.body.classList.toggle('floating-drawer', float);
+  syncPracticeClock();
+  if (float) limitDrawerHeight();
+  if (!open) drawer.scrollTop = 0;
   drawer.classList.toggle('drawer-open', open);
   const toggleBtn = document.getElementById('btn-toggle-header-rows');
   if (toggleBtn) {
@@ -3934,6 +4050,8 @@ function setDrawerOpen(open) {
     toggleBtn.textContent = t(key) || (open ? '▲ 收合' : '▼ 展開');
   }
   syncRow1QuickActions();
+  // 浮層沒有改變鍵盤位置，避免重畫時重啟指尖動畫。
+  if (float) return;
   requestAnimationFrame(() => {
     if (typeof fitKeyboardToStage === 'function') fitKeyboardToStage();
     if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
@@ -4144,8 +4262,7 @@ function syncFullscreenButton() {
   document.body.classList.toggle('is-fullscreen', isFs);
   const btn = document.getElementById('btn-fullscreen');
   if (btn) btn.textContent = isFs ? t('fullscreenExit') : t('fullscreenEnter');
-  // 離開全螢幕後，首訪維持簡潔配置，其餘恢復常駐選單。
-  setDrawerOpen(!isFs && !document.body.classList.contains('intro-practice'));
+  restoreDrawer();
   syncRow1QuickActions();
   const relayout = () => {
     fitKeyboardToStage();
@@ -4158,7 +4275,28 @@ function syncFullscreenButton() {
   setTimeout(relayout, 320);
 }
 
-function switchTab(tabName, firstLine = null) {
+// 僅一般導覽可以續打。作業、特訓、重置等直接呼叫 switchTab 時仍會產生新題。
+let pausedPractice = null;
+function navigateTab(tabName) {
+  if (practiceTabs.includes(tabName) && floatingDrawer()) setDrawerOpen(false);
+  if (tabName === state.tab) return;
+  const layout = getActiveLayout();
+  const variant = getActiveKbVariant(layout);
+  if (tabName === 'options' || tabName === 'reports') {
+    if (state.tab !== 'options' && state.tab !== 'reports') {
+      pausedPractice = {tab:state.tab, options:state.options, layout, variant};
+    }
+    switchTab(tabName);
+    return;
+  }
+  const prev = pausedPractice;
+  const resume = prev?.tab === tabName && prev.options === state.options &&
+    prev.layout === layout && prev.variant === variant && state.flatTargets.length > 0;
+  switchTab(tabName, null, resume);
+  rememberPractice(tabName);
+}
+
+function switchTab(tabName, firstLine = null, resume = false) {
   state.tab = tabName;
   if (tabName === 'reports' || tabName === 'options') {
     setDrawerOpen(true);
@@ -4176,13 +4314,30 @@ function switchTab(tabName, firstLine = null) {
   const vReports = document.getElementById('view-reports');
   const vOptions = document.getElementById('view-options');
 
-  const isPractice = tabName === 'lessons' || tabName === 'words' || tabName === 'phrases';
-  if (isPractice) state.lastPracticeTab = tabName;
+  const isPractice = practiceTabs.includes(tabName);
+  if (isPractice) {
+    state.lastPracticeTab = tabName;
+    pausedPractice = null;
+    if (vPractice.classList.contains('hidden')) restoreDrawer();
+  }
   vPractice.classList.toggle('hidden', !isPractice);
   vReports.classList.toggle('hidden', tabName !== 'reports');
   vReports.classList.toggle('flex', tabName === 'reports');
   vOptions.classList.toggle('hidden', tabName !== 'options');
   vOptions.classList.toggle('flex', tabName === 'options');
+
+  if (resume) {
+    syncPracticeClock();
+    renderPrompt();
+    updateUI();
+    requestAnimationFrame(() => {
+      fitKeyboardToStage();
+      buildFloatingHandsSVG();
+      fitPromptToSingleLine();
+      updateKeyboardVisuals();
+    });
+    return;
+  }
 
   if (tabName === 'lessons') {
     if (!state.activeHomework) state.articleData = null;
@@ -4917,13 +5072,20 @@ function applyUiLanguage() {
   if (state.tab === 'reports') renderReports();
   if (state.tab === 'words') renderPrompt();
   applyTheme();
-  syncFullscreenButton();
+  syncRow1QuickActions();
+  const fullscreenButton = document.getElementById('btn-fullscreen');
+  if (fullscreenButton) fullscreenButton.textContent = t(document.fullscreenElement ? 'fullscreenExit' : 'fullscreenEnter');
   updateUI();
 }
 
 function switchKeyboardLayout(layoutId) {
   if (!LESSONS_BY_LAYOUT[layoutId]) return;
   linkedKeyboards.delete(state.options);
+  if (layoutId === getActiveLayout()) {
+    persistData();
+    applyUiLanguage();
+    return;
+  }
   state.options.keyboardLayout = layoutId;
   state.weakDrillMode = false;
   state.recentWords = [];
@@ -5201,10 +5363,14 @@ function switchProfile(profileId) {
   applyUiLanguage();
   syncAccountUI();
 
-  if (state.tab === 'lessons') generateLessonDrill();
-  else if (state.tab === 'words') generateWordsDrill();
-  else if (state.tab === 'phrases') loadTravelPhrase(false, false);
-  else if (state.tab === 'reports') renderReports();
+  if (practiceTabs.includes(state.tab)) {
+    switchTab(preferredPractice());
+    restoreDrawer();
+  } else {
+    state.lastPracticeTab = preferredPractice();
+    pausedPractice = null;
+    if (state.tab === 'reports') renderReports();
+  }
 
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
@@ -5476,8 +5642,20 @@ function init() {
     e.stopPropagation();
     const isOpen = drawer?.classList.contains('drawer-open');
     setDrawerOpen(!isOpen);
+    if (!document.fullscreenElement && !window.matchMedia(compactQuery).matches) {
+      rememberPractice(state.tab, !isOpen);
+    }
     e.currentTarget.blur();
   });
+  window.matchMedia(compactQuery).addEventListener('change', () => {
+    if (!document.fullscreenElement && practiceTabs.includes(state.tab)) restoreDrawer();
+  });
+  document.querySelector('main').addEventListener('pointerdown', e => {
+    if (!floatingDrawer() || activePanel) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setDrawerOpen(false);
+  }, true);
 
   // 帳號管理彈窗
   const accountModal = document.getElementById('account-modal');
@@ -5530,31 +5708,20 @@ function init() {
     btn.addEventListener('click', (e) => {
       const targetTab = btn.dataset.tab;
       if ((targetTab === 'options' || targetTab === 'reports') && state.tab === targetTab) {
-        switchTab(state.lastPracticeTab || 'lessons');
+        navigateTab(state.lastPracticeTab || 'lessons');
       } else {
-        switchTab(targetTab);
+        navigateTab(targetTab);
       }
       e.target.blur();
     });
   });
 
   document.getElementById('btn-close-options')?.addEventListener('click', (e) => {
-    switchTab(state.lastPracticeTab || 'lessons');
+    navigateTab(state.lastPracticeTab || 'lessons');
     e.target.blur();
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && (state.tab === 'options' || state.tab === 'reports')) {
-      const anyModalOpen = ['account-modal', 'guide-modal', 'import-modal', 'teacher-modal', 'share-card-modal', 'onboarding-modal', 'word-band-popover', 'lang-popover']
-        .some(id => {
-          const el = document.getElementById(id);
-          return el && !el.classList.contains('hidden');
-        });
-      if (!anyModalOpen) {
-        switchTab(state.lastPracticeTab || 'lessons');
-      }
-    }
-  });
+  initPanelKeys();
 
   // 課程切換
   select.addEventListener('change', (e) => {
@@ -5701,12 +5868,6 @@ function init() {
     if (wordBandPopoverCard && wordBandPopoverCard.contains(e.target)) return;
     if (wordBandPickerBtn && wordBandPickerBtn.contains(e.target)) return;
     closeWordBandPopover();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && wordBandPopover && !wordBandPopover.classList.contains('hidden')) {
-      closeWordBandPopover();
-    }
   });
 
   document.querySelectorAll('.word-band-size-btn').forEach(btn => {
@@ -5909,6 +6070,7 @@ function init() {
   // 換一行與關閉橫幅
   const triggerNewLine = (e) => {
     e.target.blur();
+    if (floatingDrawer()) setDrawerOpen(false);
     if (state.tab === 'lessons') generateLessonDrill();
     else if (state.tab === 'words') generateWordsDrill();
     else if (state.tab === 'phrases') loadTravelPhrase(true, false);
@@ -6166,6 +6328,7 @@ function init() {
 
   // 視窗縮放時重新對齊浮動雙手與單行縮放
   window.addEventListener('resize', () => {
+    limitDrawerHeight();
     fitKeyboardToStage();
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
@@ -6181,7 +6344,7 @@ function init() {
       const keyEl = e.target && typeof e.target.closest === 'function'
         ? e.target.closest('.key-cap[data-code]')
         : null;
-      if (!keyEl) return;
+      if (!keyEl || activePanel) return;
       const code = keyEl.dataset.code;
       if (!code) return;
       e.preventDefault();
@@ -6216,9 +6379,10 @@ function init() {
   syncAccountUI();
   applyTheme();
   applyUiLanguage();
-  generateLessonDrill();
+  switchTab(firstVisit ? 'lessons' : preferredPractice());
   initTeacherAndShareStudio();
-  setDrawerOpen(!firstVisit);
+  if (firstVisit) setDrawerOpen(false);
+  else restoreDrawer();
   if (firstVisit) openOnboarding(true);
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
@@ -8189,7 +8353,7 @@ function initPhase3Features() {
 
   // Tab 鍵在聽寫模式下偷看 1.5 秒提示（不扣分）
   window.addEventListener('keydown', (e) => {
-    if (e.code === 'Tab' && state.tab === 'words' && getDictationMode() !== 'off') {
+    if (e.code === 'Tab' && !e.shiftKey && state.tab === 'words' && practiceOwnsKey(e) && getDictationMode() !== 'off') {
       e.preventDefault();
       _dictationPeekUntil = Date.now() + 1500;
       renderPrompt();
@@ -8499,7 +8663,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v009';
+  const APP_VERSION = 'v010';
   const labels = {
   "en": ["Help","Check for updates and install","Checking…","Already up to date.","Update saved. It will apply next time you open the app.","Update failed. Try again when online.","Your browser checks for updates when you open this page.","To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.","The HTML file never updates itself, even online. Download it again for a newer version."],
   "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。","主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"],

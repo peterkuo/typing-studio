@@ -1233,7 +1233,71 @@ html.theme-amber_dark .rolling-10s-fever {
   #ob-key-f, #ob-key-j { width: 4rem; height: 4rem; }
 }
 
-/* 開場保留練習捷徑。第一次展開後，常用工具列回到原有配置。 */
+/* 小視窗展開時只覆蓋練習區，保留收合時的高度與鍵位。 */
+body.floating-drawer:not(.is-fullscreen)::before {
+  content: "";
+  flex: 0 0 var(--practice-bar-height);
+}
+body.floating-drawer:not(.is-fullscreen) #top-drawer {
+  position: absolute;
+  inset: 0 0 auto;
+  padding-top: env(safe-area-inset-top, 0px);
+  max-height: min(var(--drawer-limit), 100% - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    linear-gradient(var(--bg-surface) 55%, transparent) top / 100% 2rem local,
+    linear-gradient(transparent, var(--bg-surface) 55%) bottom / 100% 2rem local,
+    linear-gradient(rgb(15 23 42 / 16%), transparent) top / 100% .75rem scroll,
+    linear-gradient(transparent, rgb(15 23 42 / 16%)) bottom / 100% .75rem scroll;
+  background-repeat: no-repeat;
+  background-color: var(--bg-surface);
+  box-shadow: 0 10px 28px rgb(15 23 42 / 20%);
+  border-radius: 0 0 1rem 1rem;
+}
+body.floating-drawer:not(.is-fullscreen) #header-row-1 {
+  gap: .25rem;
+}
+body.floating-drawer:not(.is-fullscreen) #header-row-2 {
+  gap: .125rem;
+}
+body.floating-drawer:not(.is-fullscreen) #header-row-2 button {
+  padding-inline: .5rem;
+}
+body.floating-drawer:not(.is-fullscreen) #header-row-1 > div {
+  flex-wrap: wrap;
+  flex-shrink: 1;
+  min-width: 0;
+}
+body.floating-drawer:not(.is-fullscreen) #top-drawer select {
+  max-width: 100%;
+}
+@media (max-height: 440px) {
+  body.floating-drawer:not(.is-fullscreen) #top-drawer > div {
+    padding: .25rem .5rem;
+    gap: .125rem;
+  }
+  body.floating-drawer:not(.is-fullscreen) :is(#header-row-2, #drawer-practice-controls) {
+    padding-top: .125rem;
+    gap: .125rem;
+  }
+  body.floating-drawer:not(.is-fullscreen) #top-drawer :is(button, select, label) {
+    font-size: .8125rem;
+    line-height: 1.125rem;
+    padding-inline: .25rem;
+  }
+  body.floating-drawer:not(.is-fullscreen) #drawer-practice-controls > div {
+    gap: .25rem;
+  }
+}
+@media (max-height: 680px) {
+  body:not(.is-fullscreen) [id$="-popover-card"] {
+    overflow-y: auto;
+    max-height: calc(100dvh - 7.5rem) !important;
+  }
+}
+
+/* 每次收合都保留練習捷徑。 */
 body.intro-practice:not(.is-fullscreen) #header-row-1 > div:last-child,
 body.intro-practice:not(.is-fullscreen) #drawer-theme-select,
 body.intro-practice:not(.is-fullscreen) #header-row-1 .nav-btn {

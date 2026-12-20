@@ -1203,3 +1203,112 @@ html.theme-amber_dark .rolling-10s-fever {
 #appVersion { line-height: 44px; margin-inline-end: 12px }
 #update:not([hidden]) { display: block; padding: 10px 16px; font: inherit; background: #206150; color: white; border: 0; border-radius: 12px; cursor: pointer; min-height: 44px }
 #updateStatus:not(:empty) { margin-top: 8px }
+
+/* 首次進入只露出一個語言選項，保留原生鍵盤操作。 */
+#ob-title:focus { outline: none; }
+#onboarding-modal [data-i18n="obStepText"] { text-wrap: balance; }
+#ob-language {
+  align-self: flex-end;
+  max-width: 100%;
+  padding: .4rem .65rem;
+  border-radius: .65rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+#ob-language:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+@media (max-height: 540px) {
+  #onboarding-modal > div { gap: .45rem; padding: .75rem 1rem; max-height: 100%; }
+  #onboarding-modal #ob-status { min-height: 1.25rem; }
+  #ob-key-f, #ob-key-j { width: 4rem; height: 4rem; }
+}
+
+/* 開場保留練習捷徑。第一次展開後，常用工具列回到原有配置。 */
+body.intro-practice:not(.is-fullscreen) #header-row-1 > div:last-child,
+body.intro-practice:not(.is-fullscreen) #drawer-theme-select,
+body.intro-practice:not(.is-fullscreen) #header-row-1 .nav-btn {
+  display: none;
+}
+body.intro-practice:not(.is-fullscreen) #btn-row1-exit-fullscreen {
+  color: var(--text-main);
+}
+body.intro-practice:not(.is-fullscreen) #btn-open-about {
+  font-size: 1rem;
+  min-width: 2.25rem;
+}
+@media (max-width: 650px) {
+  body.intro-practice:not(.is-fullscreen) #header-row-1 > div:first-child {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: .25rem;
+    flex-wrap: wrap;
+  }
+  body.intro-practice:not(.is-fullscreen) #btn-row1-new-line,
+  body.intro-practice:not(.is-fullscreen) #header-row-1 svg { display: none; }
+  body.intro-practice:not(.is-fullscreen) #header-row-1 button { padding-inline: .25rem; }
+}
+
+/* 依鍵盤卡片的實際可用寬高排版，保留 SVG 的原生座標。 */
+@supports (container-type: size) {
+  body:not(.is-fullscreen) #keyboard-stage {
+    container-type: size;
+    padding: 8px;
+  }
+  /* 矮視窗在掌底下方留出提示文字的一行。 */
+  @container (max-height: 230px) {
+    body:not(.is-fullscreen) #keyboard-hands-wrapper { margin-bottom: 18px; }
+    body:not(.is-fullscreen) #footer-hint {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      padding-inline: 8px;
+      bottom: 4px;
+    }
+  }
+  body:not(.is-fullscreen) #keyboard-hands-wrapper {
+    --unit: min(6.35cqw, 16cqh, 68px);
+    flex: none;
+    padding-bottom: calc(.46 * var(--unit));
+    font-size: var(--unit);
+  }
+  body:not(.is-fullscreen) #virtual-keyboard,
+  body:not(.is-fullscreen) #virtual-keyboard > div { gap: .11em; }
+  body:not(.is-fullscreen) #virtual-keyboard > div:nth-child(2) { padding-left: .42em; }
+  body:not(.is-fullscreen) #virtual-keyboard > div:nth-child(3) { padding-left: .66em; }
+  body:not(.is-fullscreen) #virtual-keyboard > div:nth-child(4):not(.pl-0) { padding-left: 1em; }
+  body:not(.is-fullscreen) #virtual-keyboard .key-cap {
+    font-size: var(--unit);
+    line-height: 1;
+    width: 1em;
+    height: .96em;
+    flex-shrink: 0;
+    border-radius: .18em;
+  }
+  body:not(.is-fullscreen) #virtual-keyboard .key-space { height: .82em; }
+  body:not(.is-fullscreen) #virtual-keyboard .key-enter-voice,
+  body:not(.is-fullscreen) #virtual-keyboard .key-backspace-nav { width: 1.32em; }
+  body:not(.is-fullscreen) #virtual-keyboard .key-shift-mod { width: 1.18em; }
+  body:not(.is-fullscreen) #virtual-keyboard .key-cap > span { font-size: .2em; line-height: 1.1; }
+  body:not(.is-fullscreen) #virtual-keyboard .key-cap > .key-zh { font-size: max(10px, .36em); }
+  body:not(.is-fullscreen) #virtual-keyboard .home-bump::after {
+    bottom: .07em;
+    width: .22em;
+    height: .05em;
+  }
+  body:not(.is-fullscreen) #virtual-keyboard .key-cap > .key-en,
+  body:not(.is-fullscreen) #virtual-keyboard .key-cap > .key-shift-sub { font-size: .18em; }
+}
+@media (max-height: 560px) {
+  body:not(.is-fullscreen) #typing-display-box {
+    height: clamp(92px, 25vh, 136px);
+    padding-block: 1.8rem .5rem;
+  }
+  body:not(.is-fullscreen) #top-drawer ~ main { padding-block: 6px; }
+  body:not(.is-fullscreen) #view-practice { gap: 6px; }
+}

@@ -836,31 +836,16 @@ function bootstrapGlobalPacks() {
 bootstrapGlobalPacks();
 
 function detectInitialLocaleOptions() {
-  const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
-  const hasLang = (code) => typeof I18N !== 'undefined' && Boolean(I18N[code]);
-  if (navLang.startsWith('zh-tw') || navLang.startsWith('zh-hk') || navLang.startsWith('zh-hant')) {
-    return { uiLang: 'zh-TW', keyboardLayout: 'zhuyin' };
+  const locale = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase();
+  const parts = locale.split('-');
+  let uiLang = parts[0];
+  if (uiLang === 'zh') {
+    const traditional = parts.includes('hant') ||
+      (!parts.includes('hans') && parts.some(code => ['tw', 'hk', 'mo'].includes(code)));
+    uiLang = traditional ? 'zh-TW' : 'zh-CN';
   }
-  if (navLang.startsWith('zh') && hasLang('zh-CN')) {
-    return { uiLang: 'zh-CN', keyboardLayout: 'zh_pinyin' };
-  }
-  if (navLang.startsWith('ja') && hasLang('ja')) {
-    return { uiLang: 'ja', keyboardLayout: 'ja_romaji' };
-  }
-  if (navLang.startsWith('ko') && hasLang('ko')) {
-    return { uiLang: 'ko', keyboardLayout: 'ko_2set' };
-  }
-  if (navLang.startsWith('es') && hasLang('es')) {
-    return { uiLang: 'es', keyboardLayout: 'es_qwerty' };
-  }
-  if (typeof GLOBAL_PACKS !== 'undefined') {
-    for (const pack of GLOBAL_PACKS) {
-      if (pack.langPrefix && navLang.startsWith(pack.langPrefix) && hasLang(pack.uiLang)) {
-        return { uiLang: pack.uiLang, keyboardLayout: pack.layoutId };
-      }
-    }
-  }
-  return { uiLang: 'en', keyboardLayout: 'en_qwerty' };
+  if (!UI_LANGUAGES.some(item => item.id === uiLang)) uiLang = 'en';
+  return { uiLang, keyboardLayout: getDefaultLayoutForUiLang(uiLang) };
 }
 
 function loadProfilesStore() {
@@ -914,6 +899,8 @@ function loadProfilesStore() {
     };
   } catch {
     const defaultId = 'user_default';
+    const data = structuredClone(defaultSavedData);
+    Object.assign(data.options, detectInitialLocaleOptions());
     return {
       activeProfileId: defaultId,
       profiles: {
@@ -921,7 +908,7 @@ function loadProfilesStore() {
           id: defaultId,
           name: '預設使用者',
           createdAt: new Date().toISOString(),
-          data: structuredClone(defaultSavedData)
+          data
         }
       }
     };
@@ -1413,7 +1400,53 @@ function getFilteredWordPool() {
   return pool.length > 0 ? pool : sourcePool;
 }
 
-function generateWordsDrill() {
+// 首行是教學用的固定例詞，不加入詞庫，也不替它們編造詞頻或排名。
+const INTRO_WORDS = {
+  'zh-TW': ['打字', '進步', '快樂'],
+  'zh-CN': ['打字', '進步', '快樂'],
+  en: ['typing', 'progress', 'happy'],
+  ja: ['タイピング', '進歩', '幸せ'],
+  ko: ['타자', '발전', '행복'],
+  es: ['teclear', 'progreso', 'feliz'],
+  pt: ['digitar', 'progresso', 'feliz'],
+  id: ['mengetik', 'kemajuan', 'bahagia'],
+  vi: ['gõ phím', 'tiến bộ', 'vui vẻ'],
+  de: ['tippen', 'fortschritt', 'glücklich'],
+  it: ['digitare', 'progresso', 'felice'],
+  fr: ['taper', 'progrès', 'heureux'],
+  tr: ['yazmak', 'ilerleme', 'mutlu'],
+  ru: ['печатать', 'прогресс', 'радость'],
+  ar: ['طباعة', 'تقدم', 'سعادة'],
+  hi: ['टाइपिंग', 'प्रगति', 'खुशी'],
+  th: ['พิมพ์', 'ก้าวหน้า', 'ความสุข']
+};
+
+function introWordsForLayout(layout) {
+  const lang = getLayoutNativeLang(layout);
+  const words = INTRO_WORDS[lang];
+  if (!words) return null;
+  return words.map((word, i) => {
+    const gloss = INTRO_WORDS.en[i];
+    if (lang === 'zh-TW') {
+      const syllables = [['ㄉㄚˇ', 'ㄗˋ'], ['ㄐㄧㄣˋ', 'ㄅㄨˋ'], ['ㄎㄨㄞˋ', 'ㄌㄜˋ']][i];
+      return { word, en: gloss, chars: Array.from(word, (c, j) => ({ c, z: syllables[j] })) };
+    }
+    if (lang === 'zh-CN') return { word, gloss, typing: ['dazi', 'jinbu', 'kuaile'][i] };
+    if (lang === 'ja') {
+      const kana = ['タイピング', 'しんぽ', 'しあわせ'][i];
+      return { word, gloss, kana, romaji: kanaToRomaji(kana, state.options.jaRomajiStyle) };
+    }
+    if (lang === 'ko') return { word, gloss, chars: hangulWordToSpec(word) };
+    if (lang === 'vi') {
+      const typing = getActiveKbVariant(layout) === 'vni'
+        ? viWordToVni(word) : Array.from(word.replaceAll(' ', ''), viCharToTelexSeq).join('');
+      return { word, gloss, typing };
+    }
+    return { word, gloss, zh: lang === 'en' ? INTRO_WORDS['zh-TW'][i] : gloss };
+  });
+}
+
+function generateWordsDrill(firstLine = null) {
   const layout = getActiveLayout();
   // 記憶最近 10 行詞彙實戰內容，讓 Backspace 可跨行退回上一行最後一個詞
   if (state.prevWordLinesLayout !== layout) {
@@ -1426,7 +1459,9 @@ function generateWordsDrill() {
     });
     if (state.prevWordLines.length > 10) state.prevWordLines.shift();
   }
-  const basePool = getFilteredWordPool();
+  // 固定首行只替換抽詞步驟，沿用各鍵盤既有的拆鍵、提示與練習統計。
+  const chosen = firstLine || [];
+  const basePool = firstLine ? [] : getFilteredWordPool();
 
   const recentSet = new Set(state.recentWords);
   let candidatePool = basePool.filter(item => !recentSet.has(item.word));
@@ -1447,7 +1482,6 @@ function generateWordsDrill() {
     const maxWords = isProjector ? 3 : 5;
     const maxTotalKeys = isProjector ? 22 : 34;
 
-    const chosen = [];
     let totalKeys = 0;
     let usedWidth = 0;
     let attempts = 0;
@@ -1530,7 +1564,6 @@ function generateWordsDrill() {
     const maxWords = isProjector ? 4 : 5;
     const maxTotalChars = isProjector ? 8 : 11;
 
-    const chosen = [];
     let totalChars = 0;
     let usedWidth = 0;
     let attempts = 0;
@@ -1588,7 +1621,6 @@ function generateWordsDrill() {
     const maxWords = isProjector ? 3 : 5;
     const maxTotalKeys = isProjector ? 22 : 34;
 
-    const chosen = [];
     let totalKeys = 0;
     let usedWidth = 0;
     let attempts = 0;
@@ -1658,7 +1690,6 @@ function generateWordsDrill() {
     const maxWords = isProjector ? 4 : 6;
     const maxTotalChars = isProjector ? 22 : 34;
 
-    const chosen = [];
     let totalChars = 0;
     let usedWidth = 0;
     let attempts = 0;
@@ -1720,7 +1751,6 @@ function generateWordsDrill() {
   const maxChars = isProjector ? 8 : 11;
   const minTwoCharW = 2 * charW + wordOverhead + gapW;
 
-  const chosen = [];
   let totalChars = 0;
   let usedWidth = 0;
   let attempts = 0;
@@ -1813,7 +1843,7 @@ function fitPromptToSingleLine() {
     const ratioX = maxW / contentW;
     const ratioY = maxH / contentH;
     const maxAllowed = isFs ? 3.2 : 1;
-    scale = Math.max(0.42, Math.min(maxAllowed, ratioX, ratioY));
+    scale = Math.max(isFs ? 0.42 : 0, Math.min(maxAllowed, ratioX, ratioY));
   }
 
   if (Math.abs(scale - 1) > 0.005) {
@@ -2075,7 +2105,7 @@ function renderPrompt() {
           : '';
 
         const resolvedGloss = getWordDisplayGloss(wItem, curLayout);
-        const freqTip = wItem.freq
+        const freqTip = !wItem.rank ? escapeHtml(resolvedGloss) : wItem.freq
           ? `#${wItem.rank} (${Math.round(wItem.freq).toLocaleString()})${resolvedGloss ? ' · ' + resolvedGloss : ''}`
           : `Rank #${wItem.rank}${resolvedGloss ? ' · ' + resolvedGloss : ''}`;
 
@@ -2101,8 +2131,8 @@ function renderPrompt() {
           <div class="flex items-center">
             <div title="${freqTip}" class="relative shrink-0 flex flex-col items-center px-3 pt-2 pb-1.5 rounded-xl border"
                  style="background:${isActiveWord ? 'var(--prompt-word-active)' : 'var(--prompt-word-bg)'}; border-color:var(--prompt-word-border);">
-              <span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
-                    style="background:var(--prompt-card-bg); border-color:var(--prompt-word-border);">#${wItem.rank}</span>
+              ${wItem.rank ? `<span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
+                    style="background:var(--prompt-card-bg); border-color:var(--prompt-word-border);">#${wItem.rank}</span>` : ''}
               <div class="word-char-main text-2xl sm:text-3xl font-bold tracking-wide flex items-center leading-tight">${lettersHtml}</div>
               ${breakdownHtml}
               ${zhSubHtml}
@@ -2151,7 +2181,7 @@ function renderPrompt() {
       }).join('');
 
       const resolvedGloss = getWordDisplayGloss(wItem, curLayout);
-      const freqTip = wItem.freq
+      const freqTip = !wItem.rank ? escapeHtml(resolvedGloss) : wItem.freq
         ? `#${wItem.rank} (${Math.round(wItem.freq).toLocaleString()})${resolvedGloss ? ' · ' + resolvedGloss : ''}`
         : `#${wItem.rank}${resolvedGloss ? ' · ' + resolvedGloss : ''}`;
       const enSubHtml = resolvedGloss
@@ -2160,8 +2190,8 @@ function renderPrompt() {
       return `
         <div title="${freqTip}" class="relative shrink-0 flex flex-col items-center px-2.5 pt-2 pb-1.5 rounded-xl border"
              style="background:${isActiveWord ? 'var(--prompt-word-active)' : 'var(--prompt-word-bg)'}; border-color:var(--prompt-word-border);">
-          <span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
-                style="background:var(--prompt-card-bg); border-color:var(--prompt-word-border);">#${wItem.rank}</span>
+          ${wItem.rank ? `<span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
+                style="background:var(--prompt-card-bg); border-color:var(--prompt-word-border);">#${wItem.rank}</span>` : ''}
           <div class="flex items-center gap-0.5">${charsHtml}</div>
           ${enSubHtml}
         </div>
@@ -3046,6 +3076,7 @@ const onboardingState = {
   active: false,
   fDone: false,
   jDone: false,
+  firstVisit: false,
   closeTimer: null
 };
 
@@ -3103,18 +3134,21 @@ function updateOnboardingUI() {
   }
 }
 
-function openOnboarding() {
+function openOnboarding(firstVisit = false) {
   const modal = document.getElementById('onboarding-modal');
   if (!modal) return;
   if (onboardingState.closeTimer) {
     clearTimeout(onboardingState.closeTimer);
     onboardingState.closeTimer = null;
   }
+  onboardingState.firstVisit = firstVisit;
+  if (firstVisit) document.body.classList.add('intro-practice');
   onboardingState.active = true;
   onboardingState.fDone = false;
   onboardingState.jDone = false;
   modal.classList.remove('hidden');
   updateOnboardingUI();
+  document.getElementById('ob-title')?.focus({ preventScroll: true });
 }
 
 function closeOnboarding(markDone = true) {
@@ -3125,6 +3159,11 @@ function closeOnboarding(markDone = true) {
   }
   onboardingState.active = false;
   if (modal) modal.classList.add('hidden');
+  if (onboardingState.firstVisit) {
+    onboardingState.firstVisit = false;
+    setDrawerOpen(false);
+    switchTab('words', introWordsForLayout(getActiveLayout()));
+  }
   if (markDone && !state.options.onboardingDone) {
     state.options.onboardingDone = true;
     persistData();
@@ -3430,6 +3469,15 @@ function handleKeyDown(e) {
   // 15 秒 F/J 新手盲打引導開啟時，優先攔截 F / J 與 Esc
   const onboardingModal = document.getElementById('onboarding-modal');
   if (onboardingModal && !onboardingModal.classList.contains('hidden')) {
+    if (e.code === 'Tab') {
+      e.preventDefault();
+      const language = document.getElementById('ob-language');
+      const skip = document.getElementById('btn-skip-onboarding');
+      const toSkip = e.target === language || (e.target !== skip && e.shiftKey);
+      (toSkip ? skip : language).focus();
+      return;
+    }
+    if (e.target?.id === 'ob-language') return;
     if (!e.ctrlKey && !e.altKey && !e.metaKey) {
       handleOnboardingKey(e);
     }
@@ -3825,8 +3873,9 @@ function syncRow1QuickActions() {
   // 僅在選單收合（第 3 列隱藏）時於第 1 列顯示捷徑，展開時立刻隱藏避免與第 3 列重複
   if (btnNew) btnNew.classList.toggle('hidden', !(isCollapsed && isPractice));
   if (btnExitFs) {
-    btnExitFs.textContent = t('fullscreenExit');
-    btnExitFs.classList.toggle('hidden', !(isCollapsed && isFs));
+    const intro = document.body.classList.contains('intro-practice');
+    btnExitFs.textContent = t(isFs ? 'fullscreenExit' : 'fullscreenEnter');
+    btnExitFs.classList.toggle('hidden', !(isCollapsed && (isFs || intro)));
   }
 }
 
@@ -3834,10 +3883,12 @@ function setDrawerOpen(open) {
   const drawer = document.getElementById('top-drawer');
   if (!drawer) return;
   clearTimeout(state.drawerCloseTimer);
+  if (open) document.body.classList.remove('intro-practice');
   drawer.classList.toggle('drawer-open', open);
   const toggleBtn = document.getElementById('btn-toggle-header-rows');
   if (toggleBtn) {
     const key = open ? 'headerCollapseBtn' : 'headerExpandBtn';
+    toggleBtn.setAttribute('aria-expanded', String(open));
     toggleBtn.dataset.i18n = key;
     toggleBtn.textContent = t(key) || (open ? '▲ 收合' : '▼ 展開');
   }
@@ -4052,8 +4103,8 @@ function syncFullscreenButton() {
   document.body.classList.toggle('is-fullscreen', isFs);
   const btn = document.getElementById('btn-fullscreen');
   if (btn) btn.textContent = isFs ? t('fullscreenExit') : t('fullscreenEnter');
-  // 進入全螢幕時自動收合選單專注練習；離開全螢幕自動恢復常駐選單
-  setDrawerOpen(!isFs);
+  // 離開全螢幕後，首訪維持簡潔配置，其餘恢復常駐選單。
+  setDrawerOpen(!isFs && !document.body.classList.contains('intro-practice'));
   syncRow1QuickActions();
   const relayout = () => {
     fitKeyboardToStage();
@@ -4066,7 +4117,7 @@ function syncFullscreenButton() {
   setTimeout(relayout, 320);
 }
 
-function switchTab(tabName) {
+function switchTab(tabName, firstLine = null) {
   state.tab = tabName;
   if (tabName === 'reports' || tabName === 'options') {
     setDrawerOpen(true);
@@ -4105,7 +4156,7 @@ function switchTab(tabName) {
     if (!state.activeHomework) state.articleData = null;
     document.getElementById('phrase-gloss-line')?.classList.add('hidden');
     state.currentDrill = 1;
-    generateWordsDrill();
+    generateWordsDrill(firstLine);
     requestAnimationFrame(() => {
       buildFloatingHandsSVG();
       updateUI();
@@ -4612,14 +4663,14 @@ function renderLangKeyboardWalls() {
   const lang = state.options.uiLang || 'zh-TW';
   const layout = getActiveLayout();
 
-  const renderUiPills = (containerId, syncKeyboardToo = false, largeMode = false, respectFilter = false) => {
+  const renderUiPills = (containerId) => {
     const el = document.getElementById(containerId);
     if (!el || typeof UI_LANGUAGES === 'undefined') return;
-    const list = respectFilter ? getVisibleUiLanguages() : UI_LANGUAGES;
+    const list = getVisibleUiLanguages();
     el.innerHTML = list.map(item => {
       const active = item.id === lang;
-      const sizeCls = largeMode ? 'px-3.5 py-1.5 text-sm gap-1.5' : 'px-3 py-1 text-xs gap-1';
-      const flagCls = largeMode ? 'text-lg leading-none' : 'text-sm leading-none';
+      const sizeCls = 'px-3 py-1 text-xs gap-1';
+      const flagCls = 'text-sm leading-none';
       const cls = active
         ? `inline-flex items-center ${sizeCls} rounded-full font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer`
         : `inline-flex items-center ${sizeCls} rounded-full font-bold border border-slate-400/35 hover:border-sky-500 transition cursor-pointer`;
@@ -4629,12 +4680,8 @@ function renderLangKeyboardWalls() {
       btn.addEventListener('click', (e) => {
         const nextLang = btn.dataset.uiLang;
         state.options.uiLang = nextLang;
-        if (syncKeyboardToo) {
-          switchKeyboardLayout(getDefaultLayoutForUiLang(nextLang));
-        } else {
-          persistData();
-          applyUiLanguage();
-        }
+        persistData();
+        applyUiLanguage();
         e.target.blur();
       });
     });
@@ -4658,9 +4705,18 @@ function renderLangKeyboardWalls() {
     });
   };
 
-  // 15 秒新手引導永遠顯示全部 15 國；首頁快速彈窗依使用者自訂常用國家過濾
-  renderUiPills('ob-uilang-pills', true, true, false);
-  renderUiPills('pop-uilang-pills', false, false, true);
+  // 歡迎頁只顯示當前語言，所有語言都可從原生選單選取。
+  const select = document.getElementById('ob-language');
+  if (!select.options.length) {
+    for (const item of UI_LANGUAGES) {
+      const option = new Option(item.flag + ' ' + item.label, item.id);
+      option.lang = item.id;
+      select.add(option);
+    }
+  }
+  select.value = lang;
+  select.setAttribute('aria-label', t('hudLangPrefix'));
+  renderUiPills('pop-uilang-pills');
   renderKbPills('pop-keyboard-pills');
   renderVisibleLangsPicker();
 }
@@ -5180,6 +5236,9 @@ function importProfileFile(file) {
 
 // ==================== 8. 初始化與事件綁定 ====================
 function init() {
+  const firstVisit = saved.totalKeystrokes === 0 && !state.options.onboardingDone &&
+    !/^#(?:hw|lb)=/.test(location.hash) &&
+    !/^[A-Za-z0-9]{4,8}$/.test(new URLSearchParams(location.search).get('room')?.trim() || '');
   // 優先解析網址參數（?lang=...&kb=...），確保後續建置鍵盤 DOM 與指法介面一次就對準目標鍵盤
   try {
     const params = new URLSearchParams(window.location.search);
@@ -5187,6 +5246,7 @@ function init() {
     const qKb = params.get('kb');
     if (qLang && typeof I18N !== 'undefined' && I18N[qLang]) {
       state.options.uiLang = qLang;
+      if (firstVisit) state.options.keyboardLayout = getDefaultLayoutForUiLang(qLang);
     }
     if (qKb && typeof LESSONS_BY_LAYOUT !== 'undefined' && LESSONS_BY_LAYOUT[qKb]) {
       state.options.keyboardLayout = qKb;
@@ -5984,6 +6044,13 @@ function init() {
   });
 
   const onboardingModal = document.getElementById('onboarding-modal');
+  document.getElementById('ob-language').addEventListener('change', e => {
+    const lang = e.currentTarget.value;
+    state.options.uiLang = lang;
+    switchKeyboardLayout(getDefaultLayoutForUiLang(lang));
+    if (onboardingState.firstVisit) setDrawerOpen(false);
+    document.getElementById('ob-title').focus({ preventScroll: true });
+  });
   document.getElementById('btn-skip-onboarding')?.addEventListener('click', () => closeOnboarding(true));
   document.getElementById('btn-replay-onboarding')?.addEventListener('click', (e) => {
     e.target.blur();
@@ -6036,6 +6103,15 @@ function init() {
     resetBox.classList.add('hidden');
     switchTab('lessons');
   });
+
+  // 工具列換行、課程切換也會改變一般視窗裡的卡片尺寸。
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => {
+      if (document.body.classList.contains('is-fullscreen')) return;
+      buildFloatingHandsSVG();
+      updateKeyboardVisuals();
+    }).observe(document.getElementById('keyboard-stage'));
+  }
 
   // 視窗縮放時重新對齊浮動雙手與單行縮放
   window.addEventListener('resize', () => {
@@ -6091,16 +6167,14 @@ function init() {
   applyUiLanguage();
   generateLessonDrill();
   initTeacherAndShareStudio();
-  // 預設先展開頂部選單方便導覽；一旦開始打字或進入全螢幕即自動收合
-  setDrawerOpen(true);
+  setDrawerOpen(!firstVisit);
+  if (firstVisit) openOnboarding(true);
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
     updateUI();
     const hasHwHash = typeof window !== 'undefined' && /#hw=/.test(window.location.hash || '');
     if (hasHwHash) {
       checkHomeworkUrlHash();
-    } else if (saved.totalKeystrokes === 0 && !state.options.onboardingDone) {
-      openOnboarding();
     }
   });
 }
@@ -8372,7 +8446,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v007';
+  const APP_VERSION = 'v008';
   const labels = {
   "en": ["Help","Check for updates and install","Checking…","Already up to date.","Update saved. It will apply next time you open the app.","Update failed. Try again when online.","Your browser checks for updates when you open this page.","To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.","The HTML file never updates itself, even online. Download it again for a newer version."],
   "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。","主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"],

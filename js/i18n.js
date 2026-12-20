@@ -537,7 +537,7 @@ const I18N = {
     // 15 秒 F/J 新手盲打引導
     obTitle: '👋 歡迎來到盲打第一課（15 秒上手）',
     obSubtitle: '從第一天起，試著「眼睛看螢幕、不低頭看鍵盤」：',
-    obStepText: '請用左手食指與右手食指，摸出實體鍵盤中間 F 與 J 上面的「小凸起橫線」，然後各按一下！',
+    obStepText: '用左右食指找到 F 和 J 鍵上的小凸起，再各按一下。',
     obLeftHint: '左手食指',
     obRightHint: '右手食指',
     obWaiting: '請按下鍵盤上的 F 與 J',
@@ -1139,7 +1139,7 @@ const I18N = {
     // 15s F/J Onboarding
     obTitle: '👋 Your First Touch-Typing Lesson (15s)',
     obSubtitle: 'From Day 1, keep your eyes on the screen — no peeking at the keyboard:',
-    obStepText: 'Feel the tiny raised bumps on the F and J keys with your left and right index fingers, then press both keys!',
+    obStepText: 'Find the bumps on F and J with your index fingers. Press each key once.',
     obLeftHint: 'Left Index',
     obRightHint: 'Right Index',
     obWaiting: 'Press F and J on your keyboard',

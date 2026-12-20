@@ -464,7 +464,7 @@ GLOBAL_PACKS.push({
     optReplayGuideTitle: '重看 15 秒 F / J 盲打新手引导', optReplayGuideDesc: '随时重新体验基准键定位引导。',
     optReplayGuideBtn: '👋 重看引导',
     obTitle: '👋 欢迎来到盲打第一课（15 秒上手）', obSubtitle: '从第一天起，试着“眼睛看屏幕、不低头看键盘”：',
-    obStepText: '请用左手食指和右手食指，摸出实体键盘中间 F 与 J 上面的“小凸起横线”，然后各按一下！',
+    obStepText: '用左右食指找到 F 和 J 键上的小凸起，再各按一下。',
     obLeftHint: '左手食指', obRightHint: '右手食指', obWaiting: '请按下键盘上的 F 与 J',
     obDone: '🎉 太棒了！其他手指自然放在旁边（A S D F / J K L ;），开始练习吧！', obSkip: '跳过引导',
     accTitle: '本地多账号管理', accSubtitle: '每位用户独立保存进度与偏好。',

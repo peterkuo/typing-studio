@@ -1,6 +1,8 @@
 # ⌨️ Typing Studio — Multilingual Touch Typing & Vocabulary
 
-[Browse all apps](https://peterkuo.github.io/webApps/)
+[Open Typing Studio](https://peterkuo.github.io/typing-studio/) · [Browse all apps](https://peterkuo.github.io/webApps/)
+
+Use a physical keyboard for touch typing. On iPhone or iPad, open the site in Safari and choose Share → Add to Home Screen. On Android phones and tablets, open the Chrome menu and choose Add to Home screen or Install app. For offline practice, save the standalone [index.html](https://peterkuo.github.io/typing-studio/index.html) on a computer. Live races and update checks require an internet connection.
 
 Browser tabs check for a newer release each time you open or reload the page. Installed apps keep a separate cached version. Use **? → Check for updates and install** inside the installed app to upgrade it. The new version takes effect on the next launch. Clearing site data removes the installed copy. Save the offline HTML first to keep this version. Saved files never update themselves.
 
@@ -18,6 +20,9 @@ Browser tabs check for a newer release each time you open or reload the page. In
 > 💛 **Origin Story**: This project began out of a dad's love—one day I noticed my son had memorized touch typing with his **left hand**, while his **right hand** was still doing the classic one-finger hunt-and-peck! So I built this clean, ad-free web app to help him practice both hands properly. Along the way, developing this site meant typing tons of back-and-forth conversations with AI—thankfully I type fast, which also turned into the best real-life lesson for my son on why fast touch typing matters more than ever in the AI era. Now I'm sharing it freely with students and learners worldwide.
 
 ### 👉 Start Your First 15-Second Lesson (Direct Links)
+
+The welcome screen matches the interface and practice keyboard to your browser’s preferred language, with English as the fallback. Use the language menu to change both. Press **F** and **J** or skip the guide to practice three words with the on-screen hands. The next line uses your regular vocabulary deck. Expand the menu to choose a different keyboard or lesson.
+
 - 🌐 **Auto-Detect Language**: **[https://peterkuo.github.io/typing-studio/](https://peterkuo.github.io/typing-studio/)**
 - 🇺🇸 [English (QWERTY)](https://peterkuo.github.io/typing-studio/lang/en/) · 🇹🇼 [繁體中文 (注音)](https://peterkuo.github.io/typing-studio/lang/zh-tw/) · 🇨🇳 [简体中文 (拼音)](https://peterkuo.github.io/typing-studio/lang/zh-cn/) · 🇮🇳 [हिन्दी (InScript)](https://peterkuo.github.io/typing-studio/lang/hi/) · 🇹🇭 [ภาษาไทย (Kedmanee)](https://peterkuo.github.io/typing-studio/lang/th/)
 - 🇯🇵 [日本語 (ローマ字)](https://peterkuo.github.io/typing-studio/lang/ja/) · 🇰🇷 [한국어 (두벌식 + Shift)](https://peterkuo.github.io/typing-studio/lang/ko/) · 🇪🇸 [Español (Ñ)](https://peterkuo.github.io/typing-studio/lang/es/) · 🇧🇷 [Português (Ç)](https://peterkuo.github.io/typing-studio/lang/pt/) · 🇮🇩 [Bahasa Indonesia](https://peterkuo.github.io/typing-studio/lang/id/)

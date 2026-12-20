@@ -501,7 +501,7 @@
       </div>
 
       <!-- 最大化可見區域：互動式鍵盤 + 基準鍵對齊浮動半透明雙手 + 動態連線 -->
-      <div class="surface-card flex-1 min-h-0 rounded-2xl px-4 py-3 flex flex-col items-center justify-center relative overflow-hidden">
+      <div id="keyboard-stage" class="surface-card flex-1 min-h-0 rounded-2xl px-4 py-3 flex flex-col items-center justify-center relative overflow-hidden">
         <div id="keyboard-hands-wrapper" dir="ltr" class="relative flex flex-col items-center justify-center pb-7">
           <div id="virtual-keyboard" class="flex flex-col gap-1.5 sm:gap-2 relative z-10"></div>
           <svg id="floating-hands-svg" class="pointer-events-none absolute inset-0 w-full h-full z-20 overflow-visible"></svg>
@@ -1070,18 +1070,16 @@
   </div>
 
   <!-- ==================== 15 秒 F / J 盲打新手互動引導彈窗 ==================== -->
-  <div id="onboarding-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="onboarding-modal" role="dialog" aria-modal="true" aria-labelledby="ob-title" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface-card rounded-2xl max-w-xl w-full p-5 sm:p-6 flex flex-col gap-4 shadow-2xl border border-sky-500/25 max-h-[92vh] overflow-y-auto">
-      <div class="flex flex-col gap-2 pb-3 border-b border-slate-400/15">
-        <div id="ob-uilang-pills" class="flex items-center justify-center gap-2 flex-wrap"></div>
-      </div>
+      <select id="ob-language" dir="ltr"></select>
       <div class="flex flex-col gap-1.5 text-center">
-        <h2 data-i18n="obTitle" class="text-lg sm:text-xl font-black tracking-tight">👋 歡迎來到盲打第一課（15 秒上手）</h2>
+        <h2 id="ob-title" tabindex="-1" data-i18n="obTitle" class="text-lg sm:text-xl font-black tracking-tight">👋 歡迎來到盲打第一課（15 秒上手）</h2>
         <p data-i18n="obSubtitle" class="text-xs sm:text-sm font-medium opacity-75">從第一天起，試著「眼睛看螢幕、不低頭看鍵盤」：</p>
       </div>
 
       <p data-i18n="obStepText" class="text-xs sm:text-sm leading-relaxed text-center px-2">
-        請用左手食指與右手食指，摸出實體鍵盤中間 F 與 J 上面的「小凸起橫線」，然後各按一下！
+        用左右食指找到 F 和 J 鍵上的小凸起，再各按一下。
       </p>
 
       <div class="flex items-center justify-center gap-6 sm:gap-10 py-2" dir="ltr">
@@ -1110,7 +1108,7 @@
         </div>
       </div>
 
-      <div id="ob-status" data-i18n="obWaiting" class="text-center text-xs sm:text-sm font-bold text-sky-600 dark:text-sky-400 min-h-[2.25rem] flex items-center justify-center px-2">
+      <div id="ob-status" role="status" data-i18n="obWaiting" class="text-center text-xs sm:text-sm font-bold text-sky-600 dark:text-sky-400 min-h-[2.25rem] flex items-center justify-center px-2">
         請按下鍵盤上的 F 與 J
       </div>
 

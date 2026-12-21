@@ -714,6 +714,40 @@ body.projector-mode .word-zhuyin-sub {
   scrollbar-width: thin;
 }
 
+/* 成績單視窗的標題與關閉鍵固定，只有下方內容捲動。 */
+#share-card-modal { padding: clamp(6px, 2vmin, 16px); }
+#share-card-modal > .surface-card {
+  --card-pad: clamp(10px, 2.5vmin, 24px);
+  max-height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.share-card-header {
+  flex: none;
+  gap: .5rem;
+  padding: var(--card-pad);
+  overflow-wrap: anywhere;
+}
+#btn-close-share {
+  flex: none;
+  min-width: 40px;
+  min-height: 40px;
+}
+#share-card-body {
+  min-height: 0;
+  padding: var(--card-pad);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+#share-card-body > * { flex-shrink: 0; }
+#share-card-body :is(div, label, button, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+#share-card-body label, #share-card-body > div:last-child > div { flex-wrap: wrap; }
+#share-card-body #share-source-select { min-width: min(10rem, 100%); }
+
 /* 個人慣用指法逐鍵下拉選單：固定等寬，確保上下列與雙欄完全垂直對齊 */
 .finger-pref-select {
   width: 12.5rem;
@@ -1301,60 +1335,47 @@ html.theme-amber_dark .rolling-10s-fever {
   #ob-key-f, #ob-key-j { width: 4rem; height: 4rem; }
 }
 
-/* 小視窗展開時只覆蓋練習區，保留收合時的高度與鍵位。 */
-body.floating-drawer:not(.is-fullscreen)::before {
-  content: "";
-  flex: 0 0 var(--practice-bar-height);
-}
-body.floating-drawer:not(.is-fullscreen) #top-drawer {
-  position: absolute;
-  inset: 0 0 auto;
-  padding-top: env(safe-area-inset-top, 0px);
-  max-height: min(var(--drawer-limit), 100% - 2rem);
+/* 小視窗讓工具列自行捲動，題目與鍵盤仍可直接操作。 */
+body:not(.is-fullscreen) #top-drawer.drawer-open {
+  max-height: 42vh;
+  max-height: 42dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background:
-    linear-gradient(var(--bg-surface) 55%, transparent) top / 100% 2rem local,
-    linear-gradient(transparent, var(--bg-surface) 55%) bottom / 100% 2rem local,
-    linear-gradient(rgb(15 23 42 / 16%), transparent) top / 100% .75rem scroll,
-    linear-gradient(transparent, rgb(15 23 42 / 16%)) bottom / 100% .75rem scroll;
-  background-repeat: no-repeat;
-  background-color: var(--bg-surface);
-  box-shadow: 0 10px 28px rgb(15 23 42 / 20%);
-  border-radius: 0 0 1rem 1rem;
 }
-body.floating-drawer:not(.is-fullscreen) #header-row-1 {
-  gap: .25rem;
-}
-body.floating-drawer:not(.is-fullscreen) #header-row-2 {
-  gap: .125rem;
-}
-body.floating-drawer:not(.is-fullscreen) #header-row-2 button {
-  padding-inline: .5rem;
-}
-body.floating-drawer:not(.is-fullscreen) #header-row-1 > div {
-  flex-wrap: wrap;
-  flex-shrink: 1;
-  min-width: 0;
-}
-body.floating-drawer:not(.is-fullscreen) #top-drawer select {
-  max-width: 100%;
+@media (max-height: 680px), (max-width: 980px) {
+  body:not(.is-fullscreen) #top-drawer.drawer-open #header-row-1 {
+    gap: .25rem;
+  }
+  body:not(.is-fullscreen) #top-drawer.drawer-open #header-row-2 {
+    gap: .125rem;
+  }
+  body:not(.is-fullscreen) #top-drawer.drawer-open #header-row-2 button {
+    padding-inline: .5rem;
+  }
+  body:not(.is-fullscreen) #top-drawer.drawer-open #header-row-1 > div {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  body:not(.is-fullscreen) #top-drawer.drawer-open select {
+    max-width: 100%;
+  }
 }
 @media (max-height: 440px) {
-  body.floating-drawer:not(.is-fullscreen) #top-drawer > div {
+  body:not(.is-fullscreen) #top-drawer.drawer-open > div {
     padding: .25rem .5rem;
     gap: .125rem;
   }
-  body.floating-drawer:not(.is-fullscreen) :is(#header-row-2, #drawer-practice-controls) {
+  body:not(.is-fullscreen) #top-drawer.drawer-open :is(#header-row-2, #drawer-practice-controls) {
     padding-top: .125rem;
     gap: .125rem;
   }
-  body.floating-drawer:not(.is-fullscreen) #top-drawer :is(button, select, label) {
+  body:not(.is-fullscreen) #top-drawer.drawer-open :is(button, select, label) {
     font-size: .8125rem;
     line-height: 1.125rem;
     padding-inline: .25rem;
   }
-  body.floating-drawer:not(.is-fullscreen) #drawer-practice-controls > div {
+  body:not(.is-fullscreen) #top-drawer.drawer-open #drawer-practice-controls > div {
     gap: .25rem;
   }
 }
@@ -2795,15 +2816,14 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
   </div>
 
   <!-- ==================== 🎨 多風格分享戰報卡工作室 (Share Card Studio) ==================== -->
-  <div id="share-card-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="surface-card rounded-2xl shadow-2xl max-w-4xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-slate-400/20 pb-3">
-        <div>
-          <h3 data-i18n="shareModalTitle" class="text-lg font-black">🎨 分享戰報與獎狀工作室</h3>
-          <p data-i18n="shareModalSub" class="text-xs opacity-65">5 款炫彩風格 × 橫式／直式 9:16 限動版，支援高畫質 PNG 與一鍵分享各大社群。</p>
-        </div>
+  <div id="share-card-modal" role="dialog" aria-modal="true" aria-labelledby="share-card-title" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-4xl w-full flex flex-col">
+      <div class="share-card-header flex items-center justify-between border-b border-slate-400/20">
+        <h3 id="share-card-title" data-i18n="shareModalTitle" class="text-lg font-black">🎨 分享戰報與獎狀工作室</h3>
         <button id="btn-close-share" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
+      <div id="share-card-body" class="flex flex-col gap-4">
+      <p data-i18n="shareModalSub" class="text-xs opacity-65">5 款炫彩風格 × 橫式／直式 9:16 限動版，支援高畫質 PNG 與一鍵分享各大社群。</p>
 
       <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs">
         <div class="flex items-center gap-1 flex-wrap">
@@ -2859,6 +2879,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
           <button id="btn-share-copy-img" type="button" data-i18n="shareCopyImgBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition cursor-pointer">📋 複製圖片</button>
           <button id="btn-share-download" type="button" data-i18n="shareDownloadBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">📥 下載高畫質 PNG</button>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -56103,7 +56124,7 @@ function getTravelPhrasesForLayout(layoutId, cat) {
 /* === js/app.js === */
 /**
  * ============================================================
- * 核心打字引擎、頂部自動收縮浮層、固定高度單行縮放、統計與設定
+ * 核心打字引擎、頂部選單、固定高度單行縮放、統計與設定
  * ============================================================
  */
 
@@ -56982,7 +57003,7 @@ function detectInitialLocaleOptions() {
 
 function loadProfilesStore() {
   try {
-    const raw = localStorage.getItem('offline:typingStudio:v010:' + PROFILES_STORAGE_KEY);
+    const raw = localStorage.getItem('offline:typingStudio:v011:' + PROFILES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.profiles && Object.keys(parsed.profiles).length > 0) {
@@ -57004,7 +57025,7 @@ function loadProfilesStore() {
 
     // 自動無痛遷移舊版單人進度至第一個帳號
     let migratedData = structuredClone(defaultSavedData);
-    const legacyRaw = localStorage.getItem('offline:typingStudio:v010:' + LEGACY_STORAGE_KEY);
+    const legacyRaw = localStorage.getItem('offline:typingStudio:v011:' + LEGACY_STORAGE_KEY);
     if (legacyRaw) {
       try {
         migratedData = normalizeUserData(JSON.parse(legacyRaw));
@@ -57076,9 +57097,8 @@ const state = {
   errorCount: 0,
   combo: 0,
 
-  // 頂部抽屜狀態
-  drawerPinned: false,
-  drawerCloseTimer: null,
+  // 本次一般視窗的手動展開狀態，與全螢幕分開。
+  windowDrawerOpen: true,
   bannerTimer: null,
   selectedMiniKeyCode: null,
 
@@ -57119,7 +57139,7 @@ function persistData() {
     saved.options = state.options;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
-    localStorage.setItem('offline:typingStudio:v010:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
+    localStorage.setItem('offline:typingStudio:v011:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
@@ -59305,7 +59325,7 @@ function closeOnboarding(markDone = true) {
   if (modal) modal.classList.add('hidden');
   if (onboardingState.firstVisit) {
     onboardingState.firstVisit = false;
-    rememberPractice('words', false);
+    rememberPractice('words');
     setDrawerOpen(false);
     switchTab('words', introWordsForLayout(getActiveLayout()));
   }
@@ -59333,7 +59353,7 @@ function handleOnboardingKey(e) {
     }
     updateOnboardingUI();
     if (onboardingState.fDone && onboardingState.jDone) {
-      if (onboardingState.firstVisit) rememberPractice('words', false);
+      if (onboardingState.firstVisit) rememberPractice('words');
       state.options.onboardingDone = true;
       persistData();
       if (state.options.gamification && typeof spawnConfetti === 'function') {
@@ -59617,7 +59637,7 @@ let activePanel = null;
 function syncPracticeClock() {
   if (!state.startTime || state.activeHomework || timedTest.running ||
       (typeof MpState !== 'undefined' && MpState.status === 'racing')) return;
-  if (activePanel || floatingDrawer() || !practiceTabs.includes(state.tab)) {
+  if (activePanel || !practiceTabs.includes(state.tab)) {
     state.practicePausedAt ??= Date.now();
   } else if (state.practicePausedAt != null) {
     state.startTime += Date.now() - state.practicePausedAt;
@@ -59627,7 +59647,7 @@ function syncPracticeClock() {
 }
 
 function practiceOwnsKey(e) {
-  if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || activePanel || floatingDrawer()) return false;
+  if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || activePanel) return false;
   if (!practiceTabs.includes(state.tab)) return false;
   return !e.target?.closest?.('input, textarea, select, button, a, summary, [contenteditable], [role="button"]');
 }
@@ -59692,9 +59712,6 @@ function initPanelKeys() {
       const close = activePanel.querySelector('[id^="btn-close-"], #btn-hw-brief-cancel, #btn-hw-close-done, [id$="-close"]');
       if (close) close.click();
       else if (activePanel.id.endsWith('-popover')) activePanel.classList.add('hidden');
-    } else if (floatingDrawer()) {
-      setDrawerOpen(false);
-      document.activeElement?.blur();
     } else if (state.tab === 'options' || state.tab === 'reports') {
       document.activeElement?.blur();
       navigateTab(state.lastPracticeTab || 'lessons');
@@ -60084,35 +60101,22 @@ function showBanner(msg) {
   state.bannerTimer = setTimeout(() => banner.classList.add('hidden'), 5000);
 }
 
-// ==================== 7. 頂部自動收縮抽屜、主題與全螢幕控制 ====================
-// 只保存日常練習偏好。小視窗的浮層與全螢幕自動收合不覆蓋桌面選擇。
+// ==================== 7. 頂部選單、主題與全螢幕控制 ====================
+// 只儲存練習模式。舊版的 drawerOpen 也可能來自首次引導，不能當成手動偏好。
 const practiceTabs = ['lessons', 'words', 'phrases'];
 function preferredPractice() {
   return practiceTabs.includes(state.options.practiceTab) ? state.options.practiceTab : 'lessons';
 }
 
-function rememberPractice(tab, open = state.options.drawerOpen === true) {
+function rememberPractice(tab) {
   if (!practiceTabs.includes(tab) || state.activeHomework) return;
-  if (state.options.practiceTab === tab && state.options.drawerOpen === open) return;
+  if (state.options.practiceTab === tab) return;
   state.options.practiceTab = tab;
-  state.options.drawerOpen = open;
   persistData();
 }
 
-const compactQuery = '(max-height: 680px), (max-width: 980px)';
-function floatingDrawer() {
-  return document.body.classList.contains('floating-drawer');
-}
-
 function restoreDrawer() {
-  const show = state.options.drawerOpen === true && !window.matchMedia(compactQuery).matches;
-  setDrawerOpen(!document.fullscreenElement && show);
-}
-
-function limitDrawerHeight() {
-  if (!floatingDrawer()) return;
-  const top = document.getElementById('keyboard-stage').getBoundingClientRect().top;
-  document.getElementById('top-drawer').style.setProperty('--drawer-limit', Math.max(144, top) + 'px');
+  setDrawerOpen(!document.fullscreenElement && state.windowDrawerOpen);
 }
 
 function syncRow1QuickActions() {
@@ -60134,15 +60138,6 @@ function syncRow1QuickActions() {
 function setDrawerOpen(open) {
   const drawer = document.getElementById('top-drawer');
   if (!drawer) return;
-  clearTimeout(state.drawerCloseTimer);
-  const float = open && !document.fullscreenElement && practiceTabs.includes(state.tab) &&
-    window.matchMedia(compactQuery).matches;
-  if (float && !drawer.classList.contains('drawer-open')) {
-    document.body.style.setProperty('--practice-bar-height', drawer.getBoundingClientRect().height + 'px');
-  }
-  document.body.classList.toggle('floating-drawer', float);
-  syncPracticeClock();
-  if (float) limitDrawerHeight();
   if (!open) drawer.scrollTop = 0;
   drawer.classList.toggle('drawer-open', open);
   const toggleBtn = document.getElementById('btn-toggle-header-rows');
@@ -60153,24 +60148,12 @@ function setDrawerOpen(open) {
     toggleBtn.textContent = t(key) || (open ? '▲ 收合' : '▼ 展開');
   }
   syncRow1QuickActions();
-  // 浮層沒有改變鍵盤位置，避免重畫時重啟指尖動畫。
-  if (float) return;
   requestAnimationFrame(() => {
     if (typeof fitKeyboardToStage === 'function') fitKeyboardToStage();
     if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
     if (typeof fitPromptToSingleLine === 'function') fitPromptToSingleLine();
     if (typeof updateKeyboardVisuals === 'function') updateKeyboardVisuals();
   });
-}
-
-function scheduleDrawerClose() {
-  if (state.drawerPinned) return;
-  const activeTag = document.activeElement ? document.activeElement.tagName : '';
-  if (activeTag === 'SELECT') return;
-  clearTimeout(state.drawerCloseTimer);
-  state.drawerCloseTimer = setTimeout(() => {
-    setDrawerOpen(false);
-  }, 240);
 }
 
 const THEMES = [
@@ -60381,7 +60364,6 @@ function syncFullscreenButton() {
 // 僅一般導覽可以續打。作業、特訓、重置等直接呼叫 switchTab 時仍會產生新題。
 let pausedPractice = null;
 function navigateTab(tabName) {
-  if (practiceTabs.includes(tabName) && floatingDrawer()) setDrawerOpen(false);
   if (tabName === state.tab) return;
   const layout = getActiveLayout();
   const variant = getActiveKbVariant(layout);
@@ -60402,6 +60384,7 @@ function navigateTab(tabName) {
 function switchTab(tabName, firstLine = null, resume = false) {
   state.tab = tabName;
   if (tabName === 'reports' || tabName === 'options') {
+    syncPracticeClock();
     setDrawerOpen(true);
   }
   syncRow1QuickActions();
@@ -61163,9 +61146,6 @@ function applyUiLanguage() {
   renderLangKeyboardWalls();
   updateOnboardingUI();
 
-  const btnPin = document.getElementById('btn-pin-drawer');
-  if (btnPin) btnPin.textContent = state.drawerPinned ? t('pinActive') : t('pinIdle');
-
   populateLessonSelect();
   populateDeckSelects();
   buildThemeSwatchesUI();
@@ -61466,6 +61446,7 @@ function switchProfile(profileId) {
   applyUiLanguage();
   syncAccountUI();
 
+  state.windowDrawerOpen = true;
   if (practiceTabs.includes(state.tab)) {
     switchTab(preferredPractice());
     restoreDrawer();
@@ -61744,21 +61725,10 @@ function init() {
   btnToggleRows?.addEventListener('click', (e) => {
     e.stopPropagation();
     const isOpen = drawer?.classList.contains('drawer-open');
+    if (!document.fullscreenElement) state.windowDrawerOpen = !isOpen;
     setDrawerOpen(!isOpen);
-    if (!document.fullscreenElement && !window.matchMedia(compactQuery).matches) {
-      rememberPractice(state.tab, !isOpen);
-    }
     e.currentTarget.blur();
   });
-  window.matchMedia(compactQuery).addEventListener('change', () => {
-    if (!document.fullscreenElement && practiceTabs.includes(state.tab)) restoreDrawer();
-  });
-  document.querySelector('main').addEventListener('pointerdown', e => {
-    if (!floatingDrawer() || activePanel) return;
-    e.preventDefault();
-    e.stopPropagation();
-    setDrawerOpen(false);
-  }, true);
 
   // 帳號管理彈窗
   const accountModal = document.getElementById('account-modal');
@@ -62173,7 +62143,6 @@ function init() {
   // 換一行與關閉橫幅
   const triggerNewLine = (e) => {
     e.target.blur();
-    if (floatingDrawer()) setDrawerOpen(false);
     if (state.tab === 'lessons') generateLessonDrill();
     else if (state.tab === 'words') generateWordsDrill();
     else if (state.tab === 'phrases') loadTravelPhrase(true, false);
@@ -62431,7 +62400,6 @@ function init() {
 
   // 視窗縮放時重新對齊浮動雙手與單行縮放
   window.addEventListener('resize', () => {
-    limitDrawerHeight();
     fitKeyboardToStage();
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
@@ -62484,8 +62452,8 @@ function init() {
   applyUiLanguage();
   switchTab(firstVisit ? 'lessons' : preferredPractice());
   initTeacherAndShareStudio();
-  if (firstVisit) setDrawerOpen(false);
-  else restoreDrawer();
+  state.windowDrawerOpen = !firstVisit;
+  restoreDrawer();
   if (firstVisit) openOnboarding(true);
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
@@ -62662,12 +62630,12 @@ function startHomeworkAssignment(hw) {
 
   document.getElementById('teacher-modal')?.classList.add('hidden');
   document.getElementById('hw-complete-modal')?.classList.add('hidden');
-  setDrawerOpen(false);
+  restoreDrawer();
 }
 
 function getSavedStudentLabel() {
   try {
-    const v = localStorage.getItem('offline:typingStudio:v010:' + 'typing_studio_student_label');
+    const v = localStorage.getItem('offline:typingStudio:v011:' + 'typing_studio_student_label');
     if (v && v.trim()) return v.trim();
   } catch (_) {}
   const prof = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
@@ -62676,7 +62644,7 @@ function getSavedStudentLabel() {
 
 function saveStudentLabel(val) {
   try {
-    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v010:' + 'typing_studio_student_label', val.trim().slice(0, 32));
+    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v011:' + 'typing_studio_student_label', val.trim().slice(0, 32));
   } catch (_) {}
 }
 
@@ -62906,6 +62874,7 @@ function openShareCardStudio(hwSummaryOrNull) {
   const modal = document.getElementById('share-card-modal');
   if (!modal) return;
   modal.classList.remove('hidden');
+  document.getElementById('share-card-body').scrollTop = 0;
   document.getElementById('share-card-status').textContent = '';
   syncShareCardStudioUI();
 }
@@ -64635,7 +64604,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v010';
+  const APP_VERSION = 'v011';
   const labels = {
   "en": ["Help","Check for updates and install","Checking…","Already up to date.","Update saved. It will apply next time you open the app.","Update failed. Try again when online.","Your browser checks for updates when you open this page.","To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.","The HTML file never updates itself, even online. Download it again for a newer version."],
   "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。","主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"],

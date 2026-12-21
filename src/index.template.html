@@ -1397,15 +1397,14 @@
   </div>
 
   <!-- ==================== 🎨 多風格分享戰報卡工作室 (Share Card Studio) ==================== -->
-  <div id="share-card-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="surface-card rounded-2xl shadow-2xl max-w-4xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-slate-400/20 pb-3">
-        <div>
-          <h3 data-i18n="shareModalTitle" class="text-lg font-black">🎨 分享戰報與獎狀工作室</h3>
-          <p data-i18n="shareModalSub" class="text-xs opacity-65">5 款炫彩風格 × 橫式／直式 9:16 限動版，支援高畫質 PNG 與一鍵分享各大社群。</p>
-        </div>
+  <div id="share-card-modal" role="dialog" aria-modal="true" aria-labelledby="share-card-title" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-4xl w-full flex flex-col">
+      <div class="share-card-header flex items-center justify-between border-b border-slate-400/20">
+        <h3 id="share-card-title" data-i18n="shareModalTitle" class="text-lg font-black">🎨 分享戰報與獎狀工作室</h3>
         <button id="btn-close-share" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
+      <div id="share-card-body" class="flex flex-col gap-4">
+      <p data-i18n="shareModalSub" class="text-xs opacity-65">5 款炫彩風格 × 橫式／直式 9:16 限動版，支援高畫質 PNG 與一鍵分享各大社群。</p>
 
       <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs">
         <div class="flex items-center gap-1 flex-wrap">
@@ -1478,6 +1477,7 @@
           <button id="btn-share-copy-img" type="button" data-i18n="shareCopyImgBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition cursor-pointer">📋 複製圖片</button>
           <button id="btn-share-download" type="button" data-i18n="shareDownloadBtn" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">📥 下載高畫質 PNG</button>
         </div>
+      </div>
       </div>
     </div>
   </div>

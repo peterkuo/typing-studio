@@ -7,12 +7,12 @@ const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
 
 // Exercise the real navigation and input guards with a controlled clock.
 function practice() {
-  const state = {tab:'words', options:{}, flatTargets:[{}], cursor:3, startTime:100};
+  const state = {tab:'words', options:{}, windowDrawerOpen:true, flatTargets:[{}], cursor:3, startTime:100};
   const env = {
-    state, now:200, variant:'standard', layout:'zhuyin', compact:false,
+    state, now:200, variant:'standard', layout:'zhuyin',
     activePanel:null, timedTest:{}, _lastKeyHitAt:100, pausedPractice:null,
-    document:{fullscreenElement:null}, window:{matchMedia:()=>({matches:env.compact})},
-    Date:{now:()=>env.now}, persistData:()=>{}, floatingDrawer:()=>!!env.floating,
+    document:{fullscreenElement:null},
+    Date:{now:()=>env.now}, persistData:()=>{},
     setDrawerOpen:open=>{env.open=open;}, getActiveLayout:()=>env.layout,
     getActiveKbVariant:()=>env.variant,
     switchTab(tab, line, resume) {
@@ -27,7 +27,7 @@ function practice() {
       assert.ok(start >= 0, name);
       return app.slice(start, app.indexOf('\n}', start) + 2);
     });
-  const values = app.match(/^const (?:practiceTabs|compactQuery) = .*;$/gm);
+  const values = app.match(/^const practiceTabs = .*;$/gm);
   runInNewContext([...values,...funcs].join('\n'),env);
   return env;
 }
@@ -59,12 +59,10 @@ test('controls and layered panels own their keys, timed sessions keep running', 
   for (const e of [{target:{closest:()=>({})}}, {ctrlKey:true}, {defaultPrevented:true}]) {
     assert.equal(p.practiceOwnsKey(e),false);
   }
-  p.floating = true;
+  p.activePanel = {};
   p.syncPracticeClock();
   assert.equal(p.practiceOwnsKey({}),false);
   p.now += 150;
-  p.activePanel = {};
-  p.floating = false;
   p.syncPracticeClock();
   assert.equal(p.practiceOwnsKey({}),false);
   p.now += 100;
@@ -78,17 +76,32 @@ test('controls and layered panels own their keys, timed sessions keep running', 
   assert.equal(p.state.startTime,350);
 });
 
-test('only practice modes persist and compact or fullscreen views leave desktop preference intact', () => {
+test('normal windows open on return and keep the user choice through fullscreen', () => {
   const p = practice();
-  assert.equal(p.preferredPractice(),'lessons');
-  p.rememberPractice('phrases',true);
-  p.rememberPractice('reports',false);
-  p.rememberPractice('options',false);
+  p.state.options.drawerOpen = false; // v010 also saved false after onboarding
+  p.restoreDrawer();
+  assert.equal(p.open,true);
+  p.rememberPractice('phrases');
+  p.rememberPractice('reports');
+  p.rememberPractice('options');
   assert.equal(p.preferredPractice(),'phrases');
-  for (const [compact,fs,expected] of [[true,null,false],[false,{},false],[false,null,true]]) {
-    p.compact = compact;
-    p.document.fullscreenElement = fs;
+  for (const open of [true, false]) {
+    p.state.windowDrawerOpen = open;
+    p.document.fullscreenElement = {};
     p.restoreDrawer();
-    assert.equal(p.open,expected);
+    assert.equal(p.open,false);
+    p.document.fullscreenElement = null;
+    p.restoreDrawer();
+    assert.equal(p.open,open);
+  }
+});
+
+test('practice tabs and reselecting the current mode leave the menu accessible', () => {
+  const p = practice();
+  p.restoreDrawer();
+  for (const mode of ['words','lessons','words','phrases','phrases']) {
+    p.navigateTab(mode);
+    assert.equal(p.open,true);
+    assert.equal(p.practiceOwnsKey({code:'KeyF'}),true);
   }
 });

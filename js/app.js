@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * 核心打字引擎、頂部自動收縮浮層、固定高度單行縮放、統計與設定
+ * 核心打字引擎、頂部選單、固定高度單行縮放、統計與設定
  * ============================================================
  */
 
@@ -973,9 +973,8 @@ const state = {
   errorCount: 0,
   combo: 0,
 
-  // 頂部抽屜狀態
-  drawerPinned: false,
-  drawerCloseTimer: null,
+  // 本次一般視窗的手動展開狀態，與全螢幕分開。
+  windowDrawerOpen: true,
   bannerTimer: null,
   selectedMiniKeyCode: null,
 
@@ -3202,7 +3201,7 @@ function closeOnboarding(markDone = true) {
   if (modal) modal.classList.add('hidden');
   if (onboardingState.firstVisit) {
     onboardingState.firstVisit = false;
-    rememberPractice('words', false);
+    rememberPractice('words');
     setDrawerOpen(false);
     switchTab('words', introWordsForLayout(getActiveLayout()));
   }
@@ -3230,7 +3229,7 @@ function handleOnboardingKey(e) {
     }
     updateOnboardingUI();
     if (onboardingState.fDone && onboardingState.jDone) {
-      if (onboardingState.firstVisit) rememberPractice('words', false);
+      if (onboardingState.firstVisit) rememberPractice('words');
       state.options.onboardingDone = true;
       persistData();
       if (state.options.gamification && typeof spawnConfetti === 'function') {
@@ -3514,7 +3513,7 @@ let activePanel = null;
 function syncPracticeClock() {
   if (!state.startTime || state.activeHomework || timedTest.running ||
       (typeof MpState !== 'undefined' && MpState.status === 'racing')) return;
-  if (activePanel || floatingDrawer() || !practiceTabs.includes(state.tab)) {
+  if (activePanel || !practiceTabs.includes(state.tab)) {
     state.practicePausedAt ??= Date.now();
   } else if (state.practicePausedAt != null) {
     state.startTime += Date.now() - state.practicePausedAt;
@@ -3524,7 +3523,7 @@ function syncPracticeClock() {
 }
 
 function practiceOwnsKey(e) {
-  if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || activePanel || floatingDrawer()) return false;
+  if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || activePanel) return false;
   if (!practiceTabs.includes(state.tab)) return false;
   return !e.target?.closest?.('input, textarea, select, button, a, summary, [contenteditable], [role="button"]');
 }
@@ -3589,9 +3588,6 @@ function initPanelKeys() {
       const close = activePanel.querySelector('[id^="btn-close-"], #btn-hw-brief-cancel, #btn-hw-close-done, [id$="-close"]');
       if (close) close.click();
       else if (activePanel.id.endsWith('-popover')) activePanel.classList.add('hidden');
-    } else if (floatingDrawer()) {
-      setDrawerOpen(false);
-      document.activeElement?.blur();
     } else if (state.tab === 'options' || state.tab === 'reports') {
       document.activeElement?.blur();
       navigateTab(state.lastPracticeTab || 'lessons');
@@ -3981,35 +3977,22 @@ function showBanner(msg) {
   state.bannerTimer = setTimeout(() => banner.classList.add('hidden'), 5000);
 }
 
-// ==================== 7. 頂部自動收縮抽屜、主題與全螢幕控制 ====================
-// 只保存日常練習偏好。小視窗的浮層與全螢幕自動收合不覆蓋桌面選擇。
+// ==================== 7. 頂部選單、主題與全螢幕控制 ====================
+// 只儲存練習模式。舊版的 drawerOpen 也可能來自首次引導，不能當成手動偏好。
 const practiceTabs = ['lessons', 'words', 'phrases'];
 function preferredPractice() {
   return practiceTabs.includes(state.options.practiceTab) ? state.options.practiceTab : 'lessons';
 }
 
-function rememberPractice(tab, open = state.options.drawerOpen === true) {
+function rememberPractice(tab) {
   if (!practiceTabs.includes(tab) || state.activeHomework) return;
-  if (state.options.practiceTab === tab && state.options.drawerOpen === open) return;
+  if (state.options.practiceTab === tab) return;
   state.options.practiceTab = tab;
-  state.options.drawerOpen = open;
   persistData();
 }
 
-const compactQuery = '(max-height: 680px), (max-width: 980px)';
-function floatingDrawer() {
-  return document.body.classList.contains('floating-drawer');
-}
-
 function restoreDrawer() {
-  const show = state.options.drawerOpen === true && !window.matchMedia(compactQuery).matches;
-  setDrawerOpen(!document.fullscreenElement && show);
-}
-
-function limitDrawerHeight() {
-  if (!floatingDrawer()) return;
-  const top = document.getElementById('keyboard-stage').getBoundingClientRect().top;
-  document.getElementById('top-drawer').style.setProperty('--drawer-limit', Math.max(144, top) + 'px');
+  setDrawerOpen(!document.fullscreenElement && state.windowDrawerOpen);
 }
 
 function syncRow1QuickActions() {
@@ -4031,15 +4014,6 @@ function syncRow1QuickActions() {
 function setDrawerOpen(open) {
   const drawer = document.getElementById('top-drawer');
   if (!drawer) return;
-  clearTimeout(state.drawerCloseTimer);
-  const float = open && !document.fullscreenElement && practiceTabs.includes(state.tab) &&
-    window.matchMedia(compactQuery).matches;
-  if (float && !drawer.classList.contains('drawer-open')) {
-    document.body.style.setProperty('--practice-bar-height', drawer.getBoundingClientRect().height + 'px');
-  }
-  document.body.classList.toggle('floating-drawer', float);
-  syncPracticeClock();
-  if (float) limitDrawerHeight();
   if (!open) drawer.scrollTop = 0;
   drawer.classList.toggle('drawer-open', open);
   const toggleBtn = document.getElementById('btn-toggle-header-rows');
@@ -4050,24 +4024,12 @@ function setDrawerOpen(open) {
     toggleBtn.textContent = t(key) || (open ? '▲ 收合' : '▼ 展開');
   }
   syncRow1QuickActions();
-  // 浮層沒有改變鍵盤位置，避免重畫時重啟指尖動畫。
-  if (float) return;
   requestAnimationFrame(() => {
     if (typeof fitKeyboardToStage === 'function') fitKeyboardToStage();
     if (typeof buildFloatingHandsSVG === 'function') buildFloatingHandsSVG();
     if (typeof fitPromptToSingleLine === 'function') fitPromptToSingleLine();
     if (typeof updateKeyboardVisuals === 'function') updateKeyboardVisuals();
   });
-}
-
-function scheduleDrawerClose() {
-  if (state.drawerPinned) return;
-  const activeTag = document.activeElement ? document.activeElement.tagName : '';
-  if (activeTag === 'SELECT') return;
-  clearTimeout(state.drawerCloseTimer);
-  state.drawerCloseTimer = setTimeout(() => {
-    setDrawerOpen(false);
-  }, 240);
 }
 
 const THEMES = [
@@ -4278,7 +4240,6 @@ function syncFullscreenButton() {
 // 僅一般導覽可以續打。作業、特訓、重置等直接呼叫 switchTab 時仍會產生新題。
 let pausedPractice = null;
 function navigateTab(tabName) {
-  if (practiceTabs.includes(tabName) && floatingDrawer()) setDrawerOpen(false);
   if (tabName === state.tab) return;
   const layout = getActiveLayout();
   const variant = getActiveKbVariant(layout);
@@ -4299,6 +4260,7 @@ function navigateTab(tabName) {
 function switchTab(tabName, firstLine = null, resume = false) {
   state.tab = tabName;
   if (tabName === 'reports' || tabName === 'options') {
+    syncPracticeClock();
     setDrawerOpen(true);
   }
   syncRow1QuickActions();
@@ -5060,9 +5022,6 @@ function applyUiLanguage() {
   renderLangKeyboardWalls();
   updateOnboardingUI();
 
-  const btnPin = document.getElementById('btn-pin-drawer');
-  if (btnPin) btnPin.textContent = state.drawerPinned ? t('pinActive') : t('pinIdle');
-
   populateLessonSelect();
   populateDeckSelects();
   buildThemeSwatchesUI();
@@ -5363,6 +5322,7 @@ function switchProfile(profileId) {
   applyUiLanguage();
   syncAccountUI();
 
+  state.windowDrawerOpen = true;
   if (practiceTabs.includes(state.tab)) {
     switchTab(preferredPractice());
     restoreDrawer();
@@ -5641,21 +5601,10 @@ function init() {
   btnToggleRows?.addEventListener('click', (e) => {
     e.stopPropagation();
     const isOpen = drawer?.classList.contains('drawer-open');
+    if (!document.fullscreenElement) state.windowDrawerOpen = !isOpen;
     setDrawerOpen(!isOpen);
-    if (!document.fullscreenElement && !window.matchMedia(compactQuery).matches) {
-      rememberPractice(state.tab, !isOpen);
-    }
     e.currentTarget.blur();
   });
-  window.matchMedia(compactQuery).addEventListener('change', () => {
-    if (!document.fullscreenElement && practiceTabs.includes(state.tab)) restoreDrawer();
-  });
-  document.querySelector('main').addEventListener('pointerdown', e => {
-    if (!floatingDrawer() || activePanel) return;
-    e.preventDefault();
-    e.stopPropagation();
-    setDrawerOpen(false);
-  }, true);
 
   // 帳號管理彈窗
   const accountModal = document.getElementById('account-modal');
@@ -6070,7 +6019,6 @@ function init() {
   // 換一行與關閉橫幅
   const triggerNewLine = (e) => {
     e.target.blur();
-    if (floatingDrawer()) setDrawerOpen(false);
     if (state.tab === 'lessons') generateLessonDrill();
     else if (state.tab === 'words') generateWordsDrill();
     else if (state.tab === 'phrases') loadTravelPhrase(true, false);
@@ -6328,7 +6276,6 @@ function init() {
 
   // 視窗縮放時重新對齊浮動雙手與單行縮放
   window.addEventListener('resize', () => {
-    limitDrawerHeight();
     fitKeyboardToStage();
     buildFloatingHandsSVG();
     fitPromptToSingleLine();
@@ -6381,8 +6328,8 @@ function init() {
   applyUiLanguage();
   switchTab(firstVisit ? 'lessons' : preferredPractice());
   initTeacherAndShareStudio();
-  if (firstVisit) setDrawerOpen(false);
-  else restoreDrawer();
+  state.windowDrawerOpen = !firstVisit;
+  restoreDrawer();
   if (firstVisit) openOnboarding(true);
   requestAnimationFrame(() => {
     buildFloatingHandsSVG();
@@ -6559,7 +6506,7 @@ function startHomeworkAssignment(hw) {
 
   document.getElementById('teacher-modal')?.classList.add('hidden');
   document.getElementById('hw-complete-modal')?.classList.add('hidden');
-  setDrawerOpen(false);
+  restoreDrawer();
 }
 
 function getSavedStudentLabel() {
@@ -6803,6 +6750,7 @@ function openShareCardStudio(hwSummaryOrNull) {
   const modal = document.getElementById('share-card-modal');
   if (!modal) return;
   modal.classList.remove('hidden');
+  document.getElementById('share-card-body').scrollTop = 0;
   document.getElementById('share-card-status').textContent = '';
   syncShareCardStudioUI();
 }
@@ -8663,7 +8611,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v010';
+  const APP_VERSION = 'v011';
   const labels = {
   "en": ["Help","Check for updates and install","Checking…","Already up to date.","Update saved. It will apply next time you open the app.","Update failed. Try again when online.","Your browser checks for updates when you open this page.","To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.","The HTML file never updates itself, even online. Download it again for a newer version."],
   "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。","主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"],

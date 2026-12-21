@@ -1,4 +1,4 @@
-// 17 國 6 大生活情境實戰短句庫（每種鍵盤 18 句，共 306 句日常高頻整句）
+// 17 種練習鍵盤的起始例句。下方依情境補齊每種鍵盤 6 × 100 句。
 const TRAVEL_PHRASES_DB = {
   zhuyin: [
     { cat: 'greet', text: '你好很高興認識你請問你叫什麼名字', en: 'Hello! Nice to meet you. What is your name?', zh: '打招呼與認識新朋友' },
@@ -81,24 +81,24 @@ const TRAVEL_PHRASES_DB = {
     { cat: 'daily', text: '주말에 같이 카페에서 공부할래요', zh: '週末要不要一起在咖啡廳唸書？', en: 'Want to study at a cafe this weekend?' }
   ],
   es_qwerty: [
-    { cat: 'greet', text: 'Hola mucho gusto como estas hoy hace muy buen dia', zh: '你好很高興認識你，今天天氣真好。', en: 'Hello nice to meet you, what a nice day.' },
-    { cat: 'greet', text: 'Buenos dias a todos muchas gracias por venir hoy', zh: '大家早安，非常感謝各位今天前來。', en: 'Good morning everyone, thank you for coming.' },
-    { cat: 'greet', text: 'Cuanto tiempo sin verte me alegra mucho saludarte', zh: '好久不見，真高興能見到你。', en: 'Long time no see, so glad to see you.' },
-    { cat: 'cafe', text: 'Por favor quiero un cafe con leche y una tostada', zh: '請問可以給我一杯拿鐵和一片烤吐司嗎？', en: 'A latte and toast please.' },
-    { cat: 'cafe', text: 'Disculpa nos puedes traer la carta y dos aguas', zh: '不好意思，可以幫我們拿菜單和兩杯水嗎？', en: 'Could you bring the menu and two waters?' },
-    { cat: 'cafe', text: 'Todo estaba delicioso nos traes la cuenta por favor', zh: '每道菜都很美味，麻煩幫我們結帳。', en: 'Everything was delicious, the check please.' },
-    { cat: 'trip', text: 'Disculpa donde esta la estacion de metro mas cercana', zh: '不好意思，請問最近的地鐵站在哪裡？', en: 'Where is the nearest subway station?' },
-    { cat: 'trip', text: 'Este autobus va directamente al aeropuerto internacional', zh: '這班公車直達國際機場嗎？', en: 'Does this bus go straight to the airport?' },
-    { cat: 'trip', text: 'Cuanto tiempo se tarda en llegar al centro caminando', zh: '走路到市中心大概要多久？', en: 'How long is the walk to downtown?' },
-    { cat: 'shop', text: 'Cuanto cuesta esta camiseta tienes una talla mas grande', zh: '這件上衣多少錢？有大一號的尺寸嗎？', en: 'How much is this shirt? Larger size?' },
-    { cat: 'shop', text: 'Se puede pagar con tarjeta de credito aqui gracias', zh: '請問這裡可以刷信用卡嗎？謝謝。', en: 'Can I pay by credit card here?' },
-    { cat: 'shop', text: 'No necesito bolsa gracias traigo mi propia mochila', zh: '不用袋子謝謝，我有帶自己的背包。', en: 'No bag needed, I have my own backpack.' },
-    { cat: 'hotel', text: 'Hola tengo una reserva y quisiera hacer el registro', zh: '你好，我有訂房，想辦理入住。', en: 'Hello, I have a reservation and want to check in.' },
-    { cat: 'hotel', text: 'Puedo dejar mi maleta en recepcion hasta la tarde', zh: '可以把行李寄放在櫃檯到下午嗎？', en: 'Can I leave my suitcase at reception?' },
-    { cat: 'hotel', text: 'A que hora sirven el desayuno en el hotel', zh: '請問飯店早餐是幾點供應？', en: 'What time is breakfast served?' },
-    { cat: 'daily', text: 'Practica mecanografia diez minutos cada dia para mejorar', zh: '每天練習盲打十分鐘就會持續進步。', en: 'Practice typing ten minutes every day.' },
-    { cat: 'daily', text: 'Muchas gracias por tu ayuda hablamos manana temprano', zh: '非常謝謝你的幫忙，我們明天早點聊。', en: 'Thanks for your help, talk tomorrow.' },
-    { cat: 'daily', text: 'Vamos a tomar un cafe despues de clases hoy', zh: '今天下課後我們一起去喝杯咖啡吧。', en: 'Let us grab a coffee after class today.' }
+    { cat: 'greet', text: 'Hola, mucho gusto. ¿Cómo estás hoy? Hace muy buen día.', zh: '你好很高興認識你，今天天氣真好。', en: 'Hello nice to meet you, what a nice day.' },
+    { cat: 'greet', text: 'Buenos días a todos. Muchas gracias por venir hoy.', zh: '大家早安，非常感謝各位今天前來。', en: 'Good morning everyone, thank you for coming.' },
+    { cat: 'greet', text: '¡Cuánto tiempo sin verte! Me alegra mucho saludarte.', zh: '好久不見，真高興能見到你。', en: 'Long time no see, so glad to see you.' },
+    { cat: 'cafe', text: 'Por favor, quiero un café con leche y una tostada.', zh: '請問可以給我一杯拿鐵和一片烤吐司嗎？', en: 'A latte and toast please.' },
+    { cat: 'cafe', text: 'Disculpa, ¿nos puedes traer la carta y dos vasos de agua?', zh: '不好意思，可以幫我們拿菜單和兩杯水嗎？', en: 'Could you bring the menu and two waters?' },
+    { cat: 'cafe', text: 'Todo estaba delicioso. ¿Nos traes la cuenta, por favor?', zh: '每道菜都很美味，麻煩幫我們結帳。', en: 'Everything was delicious, the check please.' },
+    { cat: 'trip', text: 'Disculpa, ¿dónde está la estación de metro más cercana?', zh: '不好意思，請問最近的地鐵站在哪裡？', en: 'Where is the nearest subway station?' },
+    { cat: 'trip', text: '¿Este autobús va directamente al aeropuerto internacional?', zh: '這班公車直達國際機場嗎？', en: 'Does this bus go straight to the airport?' },
+    { cat: 'trip', text: '¿Cuánto se tarda en llegar al centro a pie?', zh: '走路到市中心大概要多久？', en: 'How long is the walk to downtown?' },
+    { cat: 'shop', text: '¿Cuánto cuesta esta camiseta? ¿Tienes una talla más grande?', zh: '這件上衣多少錢？有大一號的尺寸嗎？', en: 'How much is this shirt? Larger size?' },
+    { cat: 'shop', text: '¿Se puede pagar con tarjeta de crédito aquí? Gracias.', zh: '請問這裡可以刷信用卡嗎？謝謝。', en: 'Can I pay by credit card here?' },
+    { cat: 'shop', text: 'No necesito bolsa, gracias. Traigo mi propia mochila.', zh: '不用袋子謝謝，我有帶自己的背包。', en: 'No bag needed, I have my own backpack.' },
+    { cat: 'hotel', text: 'Hola, tengo una reserva y quisiera registrarme.', zh: '你好，我有訂房，想辦理入住。', en: 'Hello, I have a reservation and want to check in.' },
+    { cat: 'hotel', text: '¿Puedo dejar mi maleta en recepción hasta la tarde?', zh: '可以把行李寄放在櫃檯到下午嗎？', en: 'Can I leave my suitcase at reception?' },
+    { cat: 'hotel', text: '¿A qué hora sirven el desayuno en el hotel?', zh: '請問飯店早餐是幾點供應？', en: 'What time is breakfast served?' },
+    { cat: 'daily', text: 'Practica mecanografía diez minutos cada día para mejorar.', zh: '每天練習盲打十分鐘就會持續進步。', en: 'Practice typing ten minutes every day.' },
+    { cat: 'daily', text: 'Muchas gracias por tu ayuda. Hablamos mañana temprano.', zh: '非常謝謝你的幫忙，我們明天早點聊。', en: 'Thanks for your help, talk tomorrow.' },
+    { cat: 'daily', text: '¿Vamos a tomar un café después de clase hoy?', zh: '今天下課後我們一起去喝杯咖啡吧。', en: 'Let us grab a coffee after class today.' }
   ],
   pt_qwerty: [
     { cat: 'greet', text: 'Ola prazer em conhecer voce tudo bem hoje', zh: '你好很高興認識你，今天一切都好嗎？', en: 'Hello, nice to meet you, how are you?' },
@@ -181,44 +181,44 @@ const TRAVEL_PHRASES_DB = {
     { cat: 'daily', text: 'cuối tuần này chúng ta đi uống cà phê nhé', zh: '這個週末我們一起去喝咖啡吧！', en: 'Let us get coffee this weekend.' }
   ],
   de_qwertz: [
-    { cat: 'greet', text: 'Hallo freut mich dich kennenzulernen wie geht es dir heute', zh: '你好很高興認識你，今天好嗎？', en: 'Hello, nice to meet you, how are you?' },
-    { cat: 'greet', text: 'Guten Morgen zusammen vielen Dank dass ihr heute da seid', zh: '大家早安，非常感謝各位今天前來。', en: 'Good morning everyone, thanks for being here.' },
-    { cat: 'greet', text: 'Lange nicht gesehen ich freue mich dich wiederzusehen', zh: '好久不見，真高興再見到你。', en: 'Long time no see, glad to see you again.' },
-    { cat: 'cafe', text: 'Ich möchte bitte einen Kaffee und ein frisches Brötchen', zh: '請給我一杯咖啡和一個新鮮麵包。', en: 'A coffee and fresh roll please.' },
-    { cat: 'cafe', text: 'Entschuldigung könnten wir bitte die Speisekarte sehen', zh: '不好意思，可以看一下菜單嗎？', en: 'Excuse me, could we see the menu?' },
-    { cat: 'cafe', text: 'Es hat wunderbar geschmeckt wir möchten bitte zahlen', zh: '非常美味，我們想要結帳。', en: 'It was wonderful, check please.' },
-    { cat: 'trip', text: 'Entschuldigung wo ist der nächste Bahnhof bitte', zh: '不好意思，請問最近的火車站在哪裡？', en: 'Where is the nearest train station?' },
-    { cat: 'trip', text: 'Fährt dieser Zug direkt zum Flughafen', zh: '這班火車直達機場嗎？', en: 'Does this train go direct to the airport?' },
-    { cat: 'trip', text: 'Wie lange dauert es zu Fuß ins Stadtzentrum', zh: '走路到市中心需要多久？', en: 'How long is the walk to city center?' },
-    { cat: 'shop', text: 'Wie viel kostet diese Jacke gibt es sie größer', zh: '這件外套多少錢？有大一號嗎？', en: 'How much is this jacket? Larger size?' },
-    { cat: 'shop', text: 'Kann ich hier mit Karte bezahlen vielen Dank', zh: '請問這裡可以刷卡嗎？謝謝。', en: 'Can I pay by card here? Thanks.' },
-    { cat: 'shop', text: 'Ich brauche keine Tüte danke ich habe eine Tasche', zh: '不用袋子謝謝，我有帶包包。', en: 'No bag needed, I have my own.' },
-    { cat: 'hotel', text: 'Guten Tag ich habe ein Zimmer reserviert und möchte einchecken', zh: '你好，我有訂房想辦理入住。', en: 'Hello, I booked a room and want to check in.' },
-    { cat: 'hotel', text: 'Kann ich mein Gepäck bis zum Abend hier lassen', zh: '可以把行李寄放到晚上嗎？', en: 'Can I leave my luggage until evening?' },
-    { cat: 'hotel', text: 'Ab wann gibt es morgens Frühstück im Hotel', zh: '請問飯店早上幾點供應早餐？', en: 'When does breakfast start?' },
-    { cat: 'daily', text: 'Zehn Minuten täglich üben macht das Tippen viel schneller', zh: '每天練習十分鐘就能打得快很多。', en: '10 minutes daily practice builds real speed.' },
-    { cat: 'daily', text: 'Vielen Dank für deine Hilfe bis morgen früh', zh: '非常謝謝你的幫忙，明早見！', en: 'Thanks for your help, see you tomorrow.' },
-    { cat: 'daily', text: 'Wollen wir am Wochenende zusammen spazieren gehen', zh: '週末我們一起去散步好嗎？', en: 'Shall we take a walk this weekend?' }
+    { cat: 'greet', text: 'Hallo, freut mich, dich kennenzulernen. Wie geht es dir heute?', zh: '你好很高興認識你，今天好嗎？', en: 'Hello, nice to meet you, how are you?' },
+    { cat: 'greet', text: 'Guten Morgen zusammen! Vielen Dank, dass ihr heute da seid.', zh: '大家早安，非常感謝各位今天前來。', en: 'Good morning everyone, thanks for being here.' },
+    { cat: 'greet', text: 'Lange nicht gesehen! Ich freue mich, dich wiederzusehen.', zh: '好久不見，真高興再見到你。', en: 'Long time no see, glad to see you again.' },
+    { cat: 'cafe', text: 'Ich möchte bitte einen Kaffee und ein frisches Brötchen.', zh: '請給我一杯咖啡和一個新鮮麵包。', en: 'A coffee and fresh roll please.' },
+    { cat: 'cafe', text: 'Entschuldigung, könnten wir bitte die Speisekarte sehen?', zh: '不好意思，可以看一下菜單嗎？', en: 'Excuse me, could we see the menu?' },
+    { cat: 'cafe', text: 'Es hat wunderbar geschmeckt. Wir möchten bitte zahlen.', zh: '非常美味，我們想要結帳。', en: 'It was wonderful, check please.' },
+    { cat: 'trip', text: 'Entschuldigung, wo ist der nächste Bahnhof?', zh: '不好意思，請問最近的火車站在哪裡？', en: 'Where is the nearest train station?' },
+    { cat: 'trip', text: 'Fährt dieser Zug direkt zum Flughafen?', zh: '這班火車直達機場嗎？', en: 'Does this train go direct to the airport?' },
+    { cat: 'trip', text: 'Wie lange dauert es zu Fuß bis ins Stadtzentrum?', zh: '走路到市中心需要多久？', en: 'How long is the walk to city center?' },
+    { cat: 'shop', text: 'Wie viel kostet diese Jacke? Gibt es sie auch eine Nummer größer?', zh: '這件外套多少錢？有大一號嗎？', en: 'How much is this jacket? Larger size?' },
+    { cat: 'shop', text: 'Kann ich hier mit Karte bezahlen? Vielen Dank!', zh: '請問這裡可以刷卡嗎？謝謝。', en: 'Can I pay by card here? Thanks.' },
+    { cat: 'shop', text: 'Ich brauche keine Tüte, danke. Ich habe eine Tasche dabei.', zh: '不用袋子謝謝，我有帶包包。', en: 'No bag needed, I have my own.' },
+    { cat: 'hotel', text: 'Guten Tag, ich habe ein Zimmer reserviert und möchte einchecken.', zh: '你好，我有訂房想辦理入住。', en: 'Hello, I booked a room and want to check in.' },
+    { cat: 'hotel', text: 'Kann ich mein Gepäck bis zum Abend hier lassen?', zh: '可以把行李寄放到晚上嗎？', en: 'Can I leave my luggage until evening?' },
+    { cat: 'hotel', text: 'Ab wann gibt es morgens Frühstück im Hotel?', zh: '請問飯店早上幾點供應早餐？', en: 'When does breakfast start?' },
+    { cat: 'daily', text: 'Wer jeden Tag zehn Minuten übt, tippt bald viel schneller.', zh: '每天練習十分鐘就能打得快很多。', en: '10 minutes daily practice builds real speed.' },
+    { cat: 'daily', text: 'Vielen Dank für deine Hilfe. Bis morgen früh!', zh: '非常謝謝你的幫忙，明早見！', en: 'Thanks for your help, see you tomorrow.' },
+    { cat: 'daily', text: 'Wollen wir am Wochenende zusammen spazieren gehen?', zh: '週末我們一起去散步好嗎？', en: 'Shall we take a walk this weekend?' }
   ],
   fr_azerty: [
-    { cat: 'greet', text: 'Bonjour ravi de vous rencontrer comment allez vous', zh: '你好很高興認識你，今天好嗎？', en: 'Hello, pleased to meet you, how are you?' },
-    { cat: 'greet', text: 'Bonjour tout le monde merci beaucoup de venir ici', zh: '大家早安，非常感謝各位前來。', en: 'Good morning everyone, thanks for coming.' },
-    { cat: 'greet', text: 'Cela fait longtemps je suis content de te revoir', zh: '好久不見，真高興再見到你。', en: 'Long time no see, glad to see you again.' },
-    { cat: 'cafe', text: 'Je voudrais un café crème et un croissant merci', zh: '請給我一杯拿鐵和一個可頌，謝謝。', en: 'A coffee and croissant please, thank you.' },
-    { cat: 'cafe', text: 'Excusez moi pouvons nous voir le menu et de leau', zh: '不好意思，可以看菜單並給我們水嗎？', en: 'Could we see the menu and have water?' },
-    { cat: 'cafe', text: 'Tout était délicieux laddition sil vous plaît', zh: '每道菜都很美味，麻煩結帳。', en: 'Everything was delicious, the bill please.' },
-    { cat: 'trip', text: 'Excusez moi où est la gare la plus proche merci', zh: '不好意思，請問最近的火車站在哪裡？', en: 'Where is the nearest train station?' },
-    { cat: 'trip', text: 'Est ce que ce train va directement à laéroport', zh: '請問這班火車直達機場嗎？', en: 'Does this train go direct to the airport?' },
-    { cat: 'trip', text: 'Combien de temps faut il à pied pour le centre', zh: '走路到市中心需要多久時間？', en: 'How long to walk to downtown?' },
-    { cat: 'shop', text: 'Combien coûte cette veste avez vous une taille moyenne', zh: '這件外套多少錢？有中號嗎？', en: 'How much is this jacket? Medium size?' },
-    { cat: 'shop', text: 'Puis je payer par carte bancaire ici merci', zh: '請問這裡可以刷銀行卡嗎？謝謝。', en: 'Can I pay by card here? Thanks.' },
-    { cat: 'shop', text: 'Je nai pas besoin de sac merci jai le mien', zh: '不用袋子謝謝，我有帶自己的。', en: 'No bag needed, I have my own.' },
-    { cat: 'hotel', text: 'Bonjour jai une réservation pour cette nuit merci', zh: '你好，我今晚有預訂房間。', en: 'Hello, I have a reservation for tonight.' },
-    { cat: 'hotel', text: 'Puis je laisser ma valise à la réception ce soir', zh: '可以把行李寄放在櫃檯到今晚嗎？', en: 'May I leave my bag at reception?' },
-    { cat: 'hotel', text: 'À quelle heure est servi le petit déjeuner ici', zh: '請問這裡早餐幾點開始供應？', en: 'What time is breakfast served?' },
-    { cat: 'daily', text: 'Pratiquez dix minutes chaque jour pour taper plus vite', zh: '每天練習十分鐘就能越打越快。', en: 'Practice 10 minutes daily to type faster.' },
-    { cat: 'daily', text: 'Merci beaucoup pour votre aide à demain matin', zh: '非常謝謝你的幫忙，明天早上見！', en: 'Thanks for your help, see you tomorrow.' },
-    { cat: 'daily', text: 'On va prendre un café ensemble ce week end', zh: '這個週末我們一起去喝咖啡吧！', en: 'Let us get coffee together this weekend.' }
+    { cat: 'greet', text: 'Bonjour, ravi de vous rencontrer. Comment allez-vous ?', zh: '你好很高興認識你，今天好嗎？', en: 'Hello, pleased to meet you, how are you?' },
+    { cat: 'greet', text: 'Bonjour tout le monde. Merci beaucoup d’être venus.', zh: '大家早安，非常感謝各位前來。', en: 'Good morning everyone, thanks for coming.' },
+    { cat: 'greet', text: 'Ça fait longtemps ! Je suis content de te revoir.', zh: '好久不見，真高興再見到你。', en: 'Long time no see, glad to see you again.' },
+    { cat: 'cafe', text: 'Je voudrais un café crème et un croissant, merci.', zh: '請給我一杯拿鐵和一個可頌，謝謝。', en: 'A coffee and croissant please, thank you.' },
+    { cat: 'cafe', text: 'Excusez-moi, on pourrait avoir la carte et de l’eau ?', zh: '不好意思，可以看菜單並給我們水嗎？', en: 'Could we see the menu and have water?' },
+    { cat: 'cafe', text: 'Tout était délicieux. L’addition, s’il vous plaît.', zh: '每道菜都很美味，麻煩結帳。', en: 'Everything was delicious, the bill please.' },
+    { cat: 'trip', text: 'Excusez-moi, où est la gare la plus proche ?', zh: '不好意思，請問最近的火車站在哪裡？', en: 'Where is the nearest train station?' },
+    { cat: 'trip', text: 'Est-ce que ce train va directement à l’aéroport ?', zh: '請問這班火車直達機場嗎？', en: 'Does this train go direct to the airport?' },
+    { cat: 'trip', text: 'Combien de temps faut-il pour aller au centre à pied ?', zh: '走路到市中心需要多久時間？', en: 'How long to walk to downtown?' },
+    { cat: 'shop', text: 'Combien coûte cette veste ? Vous l’avez en taille moyenne ?', zh: '這件外套多少錢？有中號嗎？', en: 'How much is this jacket? Medium size?' },
+    { cat: 'shop', text: 'Je peux payer par carte bancaire ? Merci.', zh: '請問這裡可以刷銀行卡嗎？謝謝。', en: 'Can I pay by card here? Thanks.' },
+    { cat: 'shop', text: 'Je n’ai pas besoin de sac, merci. J’ai le mien.', zh: '不用袋子謝謝，我有帶自己的。', en: 'No bag needed, I have my own.' },
+    { cat: 'hotel', text: 'Bonjour, j’ai une réservation pour cette nuit.', zh: '你好，我今晚有預訂房間。', en: 'Hello, I have a reservation for tonight.' },
+    { cat: 'hotel', text: 'Je peux laisser ma valise à la réception ce soir ?', zh: '可以把行李寄放在櫃檯到今晚嗎？', en: 'May I leave my bag at reception?' },
+    { cat: 'hotel', text: 'À quelle heure servez-vous le petit déjeuner ?', zh: '請問這裡早餐幾點開始供應？', en: 'What time is breakfast served?' },
+    { cat: 'daily', text: 'Entraînez-vous dix minutes par jour pour taper plus vite.', zh: '每天練習十分鐘就能越打越快。', en: 'Practice 10 minutes daily to type faster.' },
+    { cat: 'daily', text: 'Merci beaucoup pour votre aide. À demain matin !', zh: '非常謝謝你的幫忙，明天早上見！', en: 'Thanks for your help, see you tomorrow.' },
+    { cat: 'daily', text: 'On va prendre un café ensemble ce week-end ?', zh: '這個週末我們一起去喝咖啡吧！', en: 'Let us get coffee together this weekend.' }
   ],
   it_qwerty: [
     { cat: 'greet', text: 'Ciao piacere di conoscerti come stai oggi tutto bene', zh: '你好很高興認識你，今天好嗎？', en: 'Hi, nice to meet you, how are you?' },
@@ -545,84 +545,185 @@ const PHRASE_MATRIX_BY_KB = {
   }
 };
 
-// 為其餘 15 國提供結構化 6 大情境 × 10 句型 × 10 詞槽 = 100 句/類（600 句/語）
-const GLOBAL_PHRASE_SEEDS = {
-  ja_romaji: {
-    greet: {
-      t: ['{A} {B} で あえて うれしい です', '{A} きょう は {B} に いきますか', 'はじめまして {B} から きました {A}', '{A} また {B} で あいましょう', 'おげんき です か {B} は たのしい です か', '{A} {B} の てんき は いい です ね', 'よろしく おねがいします {B} が すき です', 'おひさしぶり {B} に よく きますか', '{A} {B} へ ようこそ いらっしゃいました', 'きょう は {B} に きて ありがとう {A}'],
-      A: ['おはようございます', 'こんにちは', 'こんばんは', 'きょうは', 'しゅうまつは', 'らいしゅうも', 'いつも', 'まいにち', 'これから', 'きょうも'],
-      B: ['とうきょう', 'おおさか', 'きょうと', 'こうえん', 'かふぇ', 'えき', 'がっこう', 'としょかん', 'ほんや', 'うみ']
-    },
-    cafe: {
-      t: ['すみません {A} を {B} ください', '{A} と {B} を おねがいします', 'おすすめ の {A} は {B} です か', 'この {A} は とても おいしい です {B}', '{A} を もちかえり で {B} おねがいします', 'てんない で {A} と {B} を たべます', 'もう いちど {A} を {B} ください', '{A} は {B} に できますか', 'ごちそうさま {A} も {B} も さいこう', 'おかいけい おねがいします {A} と {B}'],
-      A: ['こーひー', 'らて', 'まっちゃ', 'こうちゃ', 'らーめん', 'すし', 'かれー', 'ぱん', 'けーき', 'じゅーす'],
-      B: ['ひとつ', 'ふたつ', 'つめたくて', 'あたたかく', 'おおもりで', 'すくなめで', 'おみずも', 'さとうなし', 'みるくいり', 'ありがとう']
-    },
-    trip: {
-      t: ['すみません {A} は どこ ですか {B}', 'この でんしゃ は {A} に とまりますか {B}', '{A} まで {B} で どのくらい ですか', '{A} へ いく {B} を おしえて ください', '{A} の ちかく で {B} を さがしています', '{A} から {B} まで あるいて いけますか', 'つぎ の {A} は なんじ ですか {B}', 'ちず で {A} と {B} を みせて ください', '{A} の でぐち は {B} です か', 'ありがとう {A} へ {B} で いきます'],
-      A: ['えき', 'くうこう', 'しんかんせん', 'ちかてつ', 'ばすてい', 'びじゅつかん', 'こうえん', 'ほてる', 'いちば', 'みなと'],
-      B: ['あるいて', 'でんしゃ', 'ばす', 'たくしー', 'ちず', 'きっぷ', 'のりかえ', 'まっすぐ', 'みぎがわ', 'ひだりがわ']
-    },
-    shop: {
-      t: ['これ は いくら ですか {A} の {B}', '{A} の {B} は あります か', '{A} を かいます {B} で はらえますか', 'すみません {A} を みても いいですか {B}', 'この {A} は {B} で とても すてき', '{A} の べつ の {B} を ください', 'ふくろ は いりません {A} と {B}', '{A} を ぷれぜんと よう に {B}', 'ありがとう {A} は {B} が ぴったり', '{A} は めんぜい に なりますか {B}'],
-      A: ['しゃつ', 'かばん', 'くつ', 'ぼうし', 'おみやげ', 'ほん', 'とけい', 'かさ', 'まふらー', 'きーぼーど'],
-      B: ['おおきめ', 'ちいさめ', 'かーど', 'げんきん', 'あおい', 'しろい', 'くろい', 'しんさく', 'れしーと', 'ありがとう']
-    },
-    hotel: {
-      t: ['ちぇっくいん を おねがいします {A} と {B}', '{A} は なんじ から ですか {B}', 'にもつ を あずけたい です {A} まで {B}', 'へや の {A} を みて ください {B}', '{A} を もう ひとつ ください {B}', 'ちぇっくあうと の あと {A} を {B}', 'ちかく に {A} は あります か {B}', 'あした の {A} に {B} を よやく したい', '{A} の ぱすわーど は どれ ですか {B}', 'ありがとう とても かいてき な {A} と {B}'],
-      A: ['あさごはん', 'へやのかぎ', 'たおる', 'わいふぁい', 'にもつ', 'たくしー', 'えあこん', 'どらいやー', 'しずかなへや', 'よやく'],
-      B: ['おねがいします', 'ありがとう', 'ゆうがた', 'あさはやく', 'ふろんと', 'ろびー', 'りょうしゅうしょ', 'ぱすぽーと', 'ちず', 'たすかります']
-    },
-    daily: {
-      t: ['まいにち {A} を れんしゅう して {B}', 'きょう は {A} を おわらせて {B}', 'いっしょ に {A} と {B} を べんきょう しよう', '{A} の じゅんび が できたら {B}', 'しゅうまつ は {A} で {B} を たのしむ', 'ありがとう {A} の おかげ で {B}', 'あした の {A} は {B} に しましょう', 'すこし やすんで から {A} と {B}', 'もくひょう は {A} を つづけて {B}', 'おつかれさま また あした {A} と {B}'],
-      A: ['たいぴんぐ', 'にほんご', 'えいご', 'しごと', 'べんきょう', 'どくしょ', 'さんぽ', 'りょうり', 'ぷろじぇくと', 'のーと'],
-      B: ['はやくなる', 'たのしい', 'がんばろう', 'すすめる', 'かくにん', 'れんしゅう', 'せいちょう', 'きゅうけい', 'たっせい', 'よろしく']
-    }
+// 每列依序為中、英、日、韓、西、德、法。各情境使用同一語法角色的詞組，
+// 例如德文商品用受格，韓文名詞後避開須依尾音變化的助詞。譯文同步代入。
+const PHRASE_COLUMN = { ja_romaji: 2, ko_2set: 3, es_qwerty: 4, de_qwertz: 5, fr_azerty: 6 };
+const ALIGNED_PHRASES = {
+  greet: {
+    words: [
+      ["安娜","Anna","あんな","안나","Ana","Anna","Anna"],
+      ["路易","Louis","るい","루이","Luis","Luis","Louis"],
+      ["真理","Mari","まり","마리","Mari","Mari","Mari"],
+      ["莉娜","Lina","りな","리나","Lina","Lina","Lina"],
+      ["優娜","Yuna","ゆな","유나","Yuna","Yuna","Yuna"],
+      ["諾亞","Noah","のあ","노아","Noa","Noah","Noah"],
+      ["美奈","Mina","みな","미나","Mina","Mina","Mina"],
+      ["艾瑪","Emma","えま","엠마","Emma","Emma","Emma"],
+      ["里歐","Leo","れお","레오","Leo","Leo","Léo"],
+      ["莎拉","Sara","さら","사라","Sara","Sara","Sara"]
+    ],
+    patterns: [
+      ["早安，@！睡得好嗎？","Morning, @! Did you sleep well?","@さん おはよう よく ねむれた","@ 씨 좋은 아침이에요 잘 잤어요","Buenos días, @. ¿Dormiste bien?","Guten Morgen, @. Hast du gut geschlafen?","Bonjour @, tu as bien dormi ?"],
+      ["你好，我叫@，很高興認識你。","Hi, I'm @. Nice to meet you.","はじめまして @です よろしく おねがいします","안녕하세요 저는 @입니다 만나서 반갑습니다","Hola, me llamo @. Mucho gusto.","Hallo, ich bin @. Freut mich, dich kennenzulernen.","Bonjour, je m'appelle @. Quel plaisir de vous rencontrer !"],
+      ["@，好久不見，最近好嗎？","@, it's been a while. How are you?","@さん ひさしぶり げんきだった","@ 씨 오랜만이에요 잘 지냈어요","¡Cuánto tiempo, @! ¿Cómo estás?","Lange nicht gesehen, @. Wie geht es dir?","Ça fait longtemps, @. Comment vas-tu ?"],
+      ["@，謝謝你來。","Thanks for coming, @.","@さん きてくれて ありがとう","@ 씨 와 줘서 고마워요","Gracias por venir, @.","Danke, dass du gekommen bist, @.","Merci d'être là, @."],
+      ["@，要不要一起吃午餐？","@, shall we have lunch together?","@さん いっしょに おひるを たべませんか","@ 씨 같이 점심 먹을까요","¿Comemos juntos, @?","Wollen wir zusammen Mittag essen, @?","On déjeune ensemble, @ ?"],
+      ["@，我來介紹一下我的朋友。","@, let me introduce you to my friends.","@さん ともだちを しょうかいしますね","@ 씨 제 친구들을 소개할게요","@, te presento a mis amigos.","@, ich stelle dir meine Freunde vor.","@, je te présente mes amis."],
+      ["@，很高興又見到你。","Good to see you again, @.","@さん また あえて うれしいです","@ 씨 다시 만나서 반가워요","Qué alegría volver a verte, @.","Schön, dich wiederzusehen, @.","Ça fait plaisir de te revoir, @."],
+      ["@，明天學校見。","See you at school tomorrow, @.","@さん また あした がっこうでね","@ 씨 내일 학교에서 봐요","Hasta mañana en la escuela, @.","Bis morgen in der Schule, @.","À demain à l'école, @ !"],
+      ["@，你週末過得怎麼樣？","How was your weekend, @?","@さん しゅうまつは どうでしたか","@ 씨 주말은 어땠어요","¿Qué tal el fin de semana, @?","Wie war dein Wochenende, @?","Tu as passé un bon week-end, @ ?"],
+      ["@，祝你今天愉快！","Have a lovely day, @!","@さん よい いちにちを","@ 씨 좋은 하루 보내세요","¡Que tengas un buen día, @!","Einen schönen Tag noch, @!","Bonne journée, @ !"]
+    ]
   },
-  ko_2set: {
-    greet: {
-      t: ['{A} 만나서 반갑습니다 {B}에서 왔어요', '{A} 오늘 {B} 날씨가 정말 좋네요', '오랜만이에요 요즘 {B}에서 잘 지내요', '{A} {B}에 처음 오셨나요 반가워요', '{B}에 초대해 주셔서 정말 감사해요 {A}', '오늘 {B}에서 즐거운 시간 보내세요 {A}', '안녕하세요 저는 {B} 근처에 살아요', '{A} 다음에 {B}에서 또 만나요', '{B}에서 이야기해서 정말 즐거웠어요', '{A} 오늘도 {B}에서 파이팅하세요'],
-      A: ['안녕하세요', '좋은 아침이에요', '반가워요', '오늘', '주말에', '요즘', '항상', '매일', '이번 주', '내일'],
-      B: ['서울', '부산', '제주', '카페', '공원', '학교', '도서관', '회사', '서점', '지하철역']
-    },
-    cafe: {
-      t: ['{A} 한 잔 {B} 주세요 감사합니다', '여기 {A}하고 {B} 주문할게요', '추천하는 {A} 메뉴가 {B} 맞나요', '이 {A} 정말 맛있어요 {B} 최고예요', '{A} 포장해 주세요 {B} 부탁해요', '매장에서 {A}랑 {B} 먹고 갈게요', '혹시 {A}에 {B} 추가할 수 있나요', '오늘 {A} 나오나요 {B}로 주세요', '잘 먹었습니다 {A}랑 {B} 계산할게요', '죄송하지만 {A}에 {B} 좀 더 주세요'],
-      A: ['아메리카노', '카페라떼', '녹차라떼', '밀크티', '비빔밥', '김치찌개', '불고기', '크루아상', '케이크', '주스'],
-      B: ['아이스로', '따뜻하게', '덜 달게', '포장으로', '물 한 잔', '영수증', '시럽 빼고', '큰 사이즈', '두 개', '감사합니다']
-    },
-    trip: {
-      t: ['실례지만 {A}에 가려면 {B} 타야 하나요', '{A}까지 {B}로 얼마나 걸리나요', '이 길로 가면 {A} 나오나요 {B}', '{A} 가는 {B} 어디서 타나요', '{A} 출구가 {B} 쪽에 있나요', '지도에서 {A}하고 {B} 위치 알려 주세요', '{A}에서 {B}까지 걸어갈 수 있어요', '막차가 {A}에서 몇 시에 있나요 {B}', '도움 주셔서 감사해요 {A}로 {B}', '처음 왔는데 {A} 근처 {B} 추천해 주세요'],
-      A: ['지하철역', '공항', '서울역', '버스정류장', '박물관', '시장', '공원', '호텔', '시내', '바다'],
-      B: ['지하철', '버스', '택시', '도보', '환승', '직진', '오른쪽', '왼쪽', '지도', '표']
-    },
-    shop: {
-      t: ['이 {A} 얼마인가요 {B} 있나요', '{A} 찾고 있어요 {B} 보여 주세요', '이 {A} 살게요 {B} 결제되나요', '혹시 {A} 다른 {B}도 있나요', '이 {A} 정말 예쁘네요 {B} 입어 볼게요', '봉투는 괜찮아요 {A}만 {B} 주세요', '이 {A} 선물용으로 {B} 가능한가요', '{A} 코너가 {B} 층에 있나요', '할인되는 {A}랑 {B} 추천해 주세요', '감사합니다 이 {A} {B} 마음에 들어요'],
-      A: ['자켓', '가방', '운동화', '모자', '선물', '책', '시계', '우산', '키보드', '티셔츠'],
-      B: ['큰 사이즈', '중간 사이즈', '카드로', '현금으로', '파란색', '검은색', '영수증', '포장', '교환', '할인']
-    },
-    hotel: {
-      t: ['체크인하고 싶어요 {A} 확인해 주세요 {B}', '{A} 몇 시부터 시작하나요 {B}', '짐을 잠깐 맡길 수 있나요 {A} {B}', '방에 {A} 확인 좀 부탁드려요 {B}', '{A} 하나 더 주실 수 있나요 {B}', '체크아웃 후에 {A} 이용 가능한가요 {B}', '근처에 {A} 어디에 있나요 {B}', '내일 아침 {A} 예약하고 싶어요 {B}', '{A} 비밀번호가 어떻게 되나요 {B}', '덕분에 {A}하고 {B} 편하게 쉬었어요'],
-      A: ['예약', '조식', '수건', '와이파이', '짐 보관', '택시', '에어컨', '드라이기', '방 열쇠', '영수증'],
-      B: ['감사합니다', '부탁해요', '오후까지', '아침 일찍', '프런트', '로비', '여권', '지도', '조용한 방', '체크아웃']
-    },
-    daily: {
-      t: ['매일 십 분씩 {A} 연습하면 {B}', '오늘 {A} 끝내고 {B} 준비할게요', '주말에 같이 {A}하면서 {B} 이야기해요', '{A} 자료 보냈어요 {B} 확인해 주세요', '이번 주 목표는 {A}하고 {B} 완성하기', '도서관에서 {A} 공부하고 {B} 정리했어요', '잠깐 쉬고 다시 {A}랑 {B} 시작해요', '도와줘서 정말 고마워요 {A} {B}', '내일 회의 전에 {A}하고 {B} 맞춰 봐요', '오늘도 수고 많으셨어요 {A} {B}'],
-      A: ['타자 연습', '영어 단어', '발표 자료', '보고서', '코딩', '독서', '산책', '한국어', '프로젝트', '노트 정리'],
-      B: ['빨라져요', '정확도', '화이팅', '내일 봐요', '목표 달성', '시간 관리', '복습', '팀 회의', '새로운 시작', '감사합니다']
-    }
+  cafe: {
+    words: [
+      ["紅茶","black tea","こうちゃ","홍차","té negro","schwarzen Tee","du thé noir"],
+      ["綠茶","green tea","りょくちゃ","녹차","té verde","grünen Tee","du thé vert"],
+      ["蘋果汁","apple juice","りんごじゅうす","사과 주스","zumo de manzana","Apfelsaft","du jus de pomme"],
+      ["柳橙汁","orange juice","おれんじじゅうす","오렌지 주스","zumo de naranja","Orangensaft","du jus d'orange"],
+      ["牛奶","milk","ぎゅうにゅう","우유","leche","Milch","du lait"],
+      ["冰茶","iced tea","あいすてぃー","아이스티","té helado","Eistee","du thé glacé"],
+      ["葡萄汁","grape juice","ぶどうじゅうす","포도 주스","zumo de uva","Traubensaft","du jus de raisin"],
+      ["礦泉水","mineral water","みねらるうぉーたー","생수","agua mineral","Mineralwasser","de l'eau minérale"],
+      ["番茄汁","tomato juice","とまとじゅうす","토마토 주스","zumo de tomate","Tomatensaft","du jus de tomate"],
+      ["鳳梨汁","pineapple juice","ぱいなっぷるじゅうす","파인애플 주스","zumo de piña","Ananassaft","du jus d'ananas"]
+    ],
+    patterns: [
+      ["請問有@嗎？","Do you have @?","@は ありますか","@ 있어요","¿Tienen @?","Haben Sie @?","Vous avez @ ?"],
+      ["麻煩給我一杯@。","I'd like some @, please.","@を ひとつ おねがいします","@ 한 잔 주세요","Quisiera @, por favor.","Ich hätte gern @, bitte.","Je voudrais @, s'il vous plaît."],
+      ["可以外帶@嗎？","Can I get @ to go?","@は もちかえり できますか","@ 포장할 수 있나요","¿Puedo pedir @ para llevar?","Kann ich @ zum Mitnehmen bestellen?","Je peux prendre @ à emporter ?"],
+      ["我想點@和一份三明治。","I'd like @ and a sandwich.","@と さんどいっちを ください","@ 한 잔하고 샌드위치 하나 주세요","Quiero @ y un sándwich, por favor.","Ich nehme @ und ein Sandwich.","Je prends @ et un sandwich."],
+      ["早餐可以選@嗎？","Can I have @ with breakfast?","あさごはんに @を えらべますか","아침 식사 때 @ 마셔도 되나요","¿Puedo tomar @ con el desayuno?","Kann ich zum Frühstück @ bekommen?","Je peux avoir @ au petit déjeuner ?"],
+      ["我點的是@。","I ordered @.","わたしが たのんだのは @です","제가 주문한 건 @예요","He pedido @.","Ich habe @ bestellt.","J'ai commandé @."],
+      ["這裡也賣@嗎？","Do you also sell @ here?","ここでは @も うっていますか","여기서 @도 파나요","¿Aquí también venden @?","Verkaufen Sie hier auch @?","Vous vendez aussi @ ici ?"],
+      ["我想再喝一點@。","I'd like some more @.","もうすこし @を ください","@ 조금 더 주세요","Quisiera un poco más de @.","Ich hätte gern noch etwas @.","Je voudrais encore un peu de @."],
+      ["你要喝@嗎？","Would you like some @?","@を のみませんか","@ 드실래요","¿Te apetece tomar @?","Möchtest du @ trinken?","Tu veux @ ?"],
+      ["我們還在等@。","We're still waiting for the @.","まだ @を まっています","아직 @ 기다리고 있어요","Todavía estamos esperando el pedido de @.","Wir warten noch auf @.","On a aussi commandé @, mais on attend toujours."]
+    ]
+  },
+  trip: {
+    words: [
+      ["東京","Tokyo","とうきょう","도쿄","Tokio","Tokio","Tokyo"],
+      ["京都","Kyoto","きょうと","교토","Kioto","Kyoto","Kyoto"],
+      ["大阪","Osaka","おおさか","오사카","Osaka","Osaka","Osaka"],
+      ["名古屋","Nagoya","なごや","나고야","Nagoya","Nagoya","Nagoya"],
+      ["廣島","Hiroshima","ひろしま","히로시마","Hiroshima","Hiroshima","Hiroshima"],
+      ["福岡","Fukuoka","ふくおか","후쿠오카","Fukuoka","Fukuoka","Fukuoka"],
+      ["橫濱","Yokohama","よこはま","요코하마","Yokohama","Yokohama","Yokohama"],
+      ["神戶","Kobe","こうべ","고베","Kobe","Kobe","Kobe"],
+      ["仙台","Sendai","せんだい","센다이","Sendai","Sendai","Sendai"],
+      ["長野","Nagano","ながの","나가노","Nagano","Nagano","Nagano"]
+    ],
+    patterns: [
+      ["下一班去@的火車幾點開？","When is the next train to @?","@ゆきの つぎの でんしゃは なんじですか","@행 다음 열차는 몇 시에 출발하나요","¿A qué hora sale el próximo tren a @?","Wann fährt der nächste Zug nach @?","À quelle heure part le prochain train pour @ ?"],
+      ["去@要在哪裡轉車？","Where do I change trains for @?","@へ いくには どこで のりかえますか","@에 가려면 어디서 갈아타야 해요","¿Dónde hago transbordo para ir a @?","Wo muss ich auf dem Weg nach @ umsteigen?","Où faut-il changer de train pour aller à @ ?"],
+      ["請給我一張到@的單程票。","One single ticket to @, please.","@まで かたみち いちまい ください","@까지 편도 한 장 주세요","Un billete de ida a @, por favor.","Eine einfache Fahrt nach @, bitte.","Un aller simple pour @, s'il vous plaît."],
+      ["到@還要多久？","How much longer until we reach @?","@まで あと どれくらいですか","@까지 얼마나 더 걸려요","¿Cuánto falta para llegar a @?","Wie lange dauert es noch bis @?","On arrive à @ dans combien de temps ?"],
+      ["這班車會停靠@嗎？","Does this train stop in @?","この でんしゃは @に とまりますか","이 열차는 @에 서나요","¿Este tren para en @?","Hält dieser Zug in @?","Ce train s'arrête à @ ?"],
+      ["有去@的夜間巴士嗎？","Is there a night bus to @?","@ゆきの やこうばすは ありますか","@에 가는 야간 버스가 있나요","¿Hay un autobús nocturno a @?","Gibt es einen Nachtbus nach @?","Il y a un bus de nuit pour @ ?"],
+      ["我們明天早上到@。","We arrive in @ tomorrow morning.","あしたの あさ @に つきます","내일 아침에 @에 도착해요","Llegamos a @ mañana por la mañana.","Wir kommen morgen früh in @ an.","On arrive à @ demain matin."],
+      ["去@的火車在第幾月台？","Which platform is the train to @ on?","@ゆきは なんばんせんですか","@행 열차는 몇 번 승강장에서 타나요","¿De qué andén sale el tren a @?","Von welchem Gleis fährt der Zug nach @ ab?","Le train pour @ part de quelle voie ?"],
+      ["我想預訂去@的座位。","I'd like to reserve a seat to @.","@まで せきを よやくしたいです","@까지 좌석을 예약하고 싶어요","Quisiera reservar un asiento para ir a @.","Ich möchte einen Sitzplatz für die Fahrt nach @ reservieren.","Je voudrais réserver une place pour @."],
+      ["我們在@車站碰面吧。","Let's meet at the station in @.","@の えきで あいましょう","@역에서 만나요","Nos vemos en la estación de @.","Treffen wir uns am Bahnhof in @.","On se retrouve à la gare de @."]
+    ]
+  },
+  shop: {
+    words: [
+      ["這件外套","this jacket","この うわぎ","이 재킷","esta chaqueta","diese Jacke","cette veste"],
+      ["這件襯衫","this shirt","この しゃつ","이 셔츠","esta camisa","dieses Hemd","cette chemise"],
+      ["這件裙子","this skirt","この すかーと","이 치마","esta falda","diesen Rock","cette jupe"],
+      ["這件洋裝","this dress","この わんぴーす","이 원피스","este vestido","dieses Kleid","cette robe"],
+      ["這頂帽子","this hat","この ぼうし","이 모자","este sombrero","diesen Hut","ce chapeau"],
+      ["這件毛衣","this sweater","この せーたー","이 스웨터","este jersey","diesen Pullover","ce pull"],
+      ["這件大衣","this coat","この こーと","이 코트","este abrigo","diesen Mantel","ce manteau"],
+      ["這件上衣","this blouse","この ぶらうす","이 블라우스","esta blusa","diese Bluse","ce chemisier"],
+      ["這頂棒球帽","this cap","この きゃっぷ","이 야구 모자","esta gorra","diese Kappe","cette casquette"],
+      ["這件背心","this vest","この べすと","이 조끼","este chaleco","diese Weste","ce gilet"]
+    ],
+    patterns: [
+      ["可以試穿@嗎？","May I try on @?","@を しちゃくしても いいですか","@ 한번 착용해 봐도 될까요","¿Puedo probarme @?","Darf ich @ anprobieren?","Je peux essayer @ ?"],
+      ["@還有別的顏色嗎？","Do you have @ in another color?","@の いろちがいは ありますか","@ 다른 색도 있나요","¿Tienen @ en otro color?","Haben Sie @ auch in einer anderen Farbe?","Vous avez @ dans une autre couleur ?"],
+      ["我就買@。","I'll take @.","@に します","@ 살게요","Me llevo @.","Ich nehme @.","Je prends @."],
+      ["@可以換貨嗎？","Can I exchange @?","@は こうかん できますか","@ 교환할 수 있나요","¿Puedo cambiar @?","Kann ich @ umtauschen?","Je peux échanger @ ?"],
+      ["我想把@當禮物送人。","I'd like to give @ as a gift.","@を ぷれぜんとに したいです","@ 선물로 주고 싶어요","Me gustaría regalar @.","Ich möchte @ verschenken.","Je voudrais offrir @ en cadeau."],
+      ["@有大一號的嗎？","Do you have @ one size larger?","@の もう ひとつ おおきい さいずは ありますか","@ 한 사이즈 큰 것도 있나요","¿Tienen @ en una talla más grande?","Gibt es @ eine Nummer größer?","Vous avez @ dans la taille au-dessus ?"],
+      ["能幫我把@留到明天嗎？","Can you hold @ for me until tomorrow?","@を あしたまで とっておいて もらえますか","@ 내일까지 맡아 주실 수 있나요","¿Me pueden guardar @ hasta mañana?","Können Sie mir @ bis morgen zurücklegen?","Vous pouvez me mettre @ de côté jusqu'à demain ?"],
+      ["我可以上網買到@嗎？","Can I buy @ online?","@は ねっとでも かえますか","@ 온라인에서도 살 수 있나요","¿Puedo comprar @ por internet?","Kann ich @ auch online kaufen?","Je peux acheter @ en ligne ?"],
+      ["我昨天在這裡買了@。","I bought @ here yesterday.","きのう ここで @を かいました","어제 여기서 @ 샀어요","Ayer compré @ aquí.","Ich habe gestern hier @ gekauft.","J'ai acheté @ ici hier."],
+      ["@有小一號的嗎？","Do you have @ one size smaller?","@の もう ひとつ ちいさい さいずは ありますか","@ 한 사이즈 작은 것도 있나요","¿Tienen @ en una talla más pequeña?","Haben Sie @ eine Nummer kleiner?","Vous avez @ dans la taille en dessous ?"]
+    ]
+  },
+  hotel: {
+    words: [
+      ["毛巾","towel","たおる","수건","una toalla","ein Handtuch","une serviette"],
+      ["枕頭","pillow","まくら","베개","una almohada","ein Kissen","un oreiller"],
+      ["毯子","blanket","もうふ","담요","una manta","eine Decke","une couverture"],
+      ["牙刷","toothbrush","はぶらし","칫솔","un cepillo de dientes","eine Zahnbürste","une brosse à dents"],
+      ["吹風機","hair dryer","どらいやー","드라이어","un secador de pelo","einen Föhn","un sèche-cheveux"],
+      ["衣架","hanger","はんがー","옷걸이","una percha","einen Kleiderbügel","un cintre"],
+      ["浴巾","bath towel","ばすたおる","목욕 수건","una toalla de baño","ein Badetuch","une serviette de bain"],
+      ["浴袍","bathrobe","ばすろーぶ","목욕 가운","un albornoz","einen Bademantel","un peignoir"],
+      ["床單","sheet","しーつ","시트","una sábana","ein Bettlaken","un drap"],
+      ["浴帽","shower cap","しゃわーきゃっぷ","샤워 캡","un gorro de ducha","eine Duschhaube","un bonnet de douche"]
+    ],
+    patterns: [
+      ["可以給我@嗎？","May I have a @?","@を いただけますか","@ 좀 주실 수 있나요","¿Me pueden dar @?","Kann ich bitte @ bekommen?","Je pourrais avoir @ ?"],
+      ["能送@到房間嗎？","Can you bring a @ to my room?","へやまで @を とどけて もらえますか","방으로 @ 좀 가져다주시겠어요","¿Pueden traerme @ a la habitación?","Können Sie mir @ aufs Zimmer bringen?","Vous pouvez apporter @ dans ma chambre ?"],
+      ["我在房間裡找不到@。","I can't find a @ in my room.","へやに @が みあたりません","방에 @ 어디 있는지 모르겠어요","No encuentro @ en la habitación.","Ich suche @ in meinem Zimmer, bisher ohne Erfolg.","J'ai cherché @ dans ma chambre, sans succès."],
+      ["我可以在哪裡拿到@？","Where can I get a @?","@は どこで もらえますか","@ 어디서 받을 수 있나요","¿Dónde puedo conseguir @?","Wo bekomme ich @?","Où puis-je trouver @ ?"],
+      ["我剛才要了@。","I asked for a @ earlier.","さきほど @を おねがいしました","아까 @ 부탁드렸어요","Hace un rato pedí @.","Ich habe vorhin um @ gebeten.","J'ai demandé @ tout à l'heure."],
+      ["能幫我準備@嗎？","Could you get a @ ready for me?","@を よういして もらえますか","@ 준비해 주실 수 있나요","¿Pueden prepararme @?","Können Sie mir @ bereitlegen?","Pouvez-vous me préparer @ ?"],
+      ["房間裡有@嗎？","Is there a @ in the room?","へやに @は ありますか","방에 @ 있나요","¿Hay @ en la habitación?","Gibt es im Zimmer @?","Il y a @ dans la chambre ?"],
+      ["我還需要@。","I also need a @.","@も ひつようです","@도 필요해요","También necesito @.","Ich brauche auch noch @.","Il me faut aussi @."],
+      ["能在櫃檯領取@嗎？","Can I pick up a @ at reception?","ふろんとで @を うけとれますか","프런트에서 @ 받을 수 있나요","¿Puedo recoger @ en recepción?","Kann ich an der Rezeption @ abholen?","Je peux récupérer @ à la réception ?"],
+      ["您可以在這裡拿@。","You can get a @ here.","ここで @を もらえますよ","여기서 @ 받으시면 돼요","Aquí puede conseguir @.","Hier bekommen Sie @.","Vous pouvez prendre @ ici."]
+    ]
+  },
+  daily: {
+    words: [
+      ["星期一","on Monday","げつようび","월요일에","el lunes","am Montag","lundi"],
+      ["星期二","on Tuesday","かようび","화요일에","el martes","am Dienstag","mardi"],
+      ["星期三","on Wednesday","すいようび","수요일에","el miércoles","am Mittwoch","mercredi"],
+      ["星期四","on Thursday","もくようび","목요일에","el jueves","am Donnerstag","jeudi"],
+      ["星期五","on Friday","きんようび","금요일에","el viernes","am Freitag","vendredi"],
+      ["明天","tomorrow","あした","내일","mañana","morgen","demain"],
+      ["後天","the day after tomorrow","あさって","모레","pasado mañana","übermorgen","après-demain"],
+      ["今天下午","this afternoon","きょうの ごご","오늘 오후에","esta tarde","heute Nachmittag","cet après-midi"],
+      ["明天早上","tomorrow morning","あしたの あさ","내일 아침에","mañana por la mañana","morgen früh","demain matin"],
+      ["下週","next week","らいしゅう","다음 주에","la semana que viene","nächste Woche","la semaine prochaine"]
+    ],
+    patterns: [
+      ["我們@一起練打字吧。","Let's practise typing together @.","@ いっしょに たいぴんぐの れんしゅうを しましょう","@ 같이 타자 연습해요","Vamos a practicar mecanografía juntos @.","Lass uns @ zusammen tippen üben.","On s'entraîne à taper au clavier ensemble @ ?"],
+      ["我@要去圖書館。","I'm going to the library @.","@ としょかんに いきます","@ 도서관에 갈 거예요","Voy a la biblioteca @.","Ich gehe @ in die Bibliothek.","Je vais à la bibliothèque @."],
+      ["我們@有考試。","We have a test @.","@ てすとが あります","@ 시험이 있어요","Tenemos un examen @.","Wir schreiben @ einen Test.","On a un contrôle @."],
+      ["你@有空嗎？","Are you free @?","@ じかんは ありますか","@ 시간 있어요","¿Tienes tiempo @?","Hast du @ Zeit?","Tu es libre @ ?"],
+      ["我@會帶筆記來。","I'll bring my notes @.","@ のーとを もってきます","@ 필기한 노트를 가져올게요","Traeré mis apuntes @.","Ich bringe @ meine Notizen mit.","J'apporte mes notes @."],
+      ["我們@一起複習吧。","Let's revise together @.","@ いっしょに ふくしゅうしましょう","@ 같이 복습해요","¿Repasamos juntos @?","Wollen wir @ zusammen lernen?","On révise ensemble @ ?"],
+      ["我@要交報告。","I have to hand in my report @.","@ れぽーとを だします","@ 보고서를 내야 해요","Tengo que entregar el informe @.","Ich muss @ meinen Bericht abgeben.","Je dois rendre mon rapport @."],
+      ["我們@有會議。","We have a meeting @.","@ かいぎが あります","@ 회의가 있어요","Tenemos una reunión @.","Wir haben @ eine Besprechung.","On a une réunion @."],
+      ["你能@把檔案傳給我嗎？","Can you send me the file @?","@ ふぁいるを おくって もらえますか","@ 파일을 보내 줄 수 있나요","¿Me puedes enviar el archivo @?","Kannst du mir @ die Datei schicken?","Tu peux m'envoyer le fichier @ ?"],
+      ["我@會還書。","I'll return the book @.","@ ほんを かえします","@ 책을 반납할게요","Devolveré el libro @.","Ich gebe @ das Buch zurück.","Je rendrai le livre @."]
+    ]
   }
 };
 
-// 通用 13 語系母版生成器（確保西/葡/簡中/印尼/越/德/法/義/土/俄/阿/印地/泰全數各達 600 句自然實用短句）
+function fillAlignedPhrases(cat, column, list, seen) {
+  const { words, patterns } = ALIGNED_PHRASES[cat];
+  for (let round = 0; round < words.length; round++) {
+    for (const [i, pattern] of patterns.entries()) {
+      if (list.length >= 100) return;
+      const word = words[(round + i) % words.length];
+      const render = lang => pattern[lang].replace('@', () => word[lang]);
+      const text = render(column);
+      if (seen.has(text)) continue;
+      seen.add(text);
+      list.push({ cat, text, zh: render(0), en: render(1) });
+    }
+  }
+}
+
+// 其他十種鍵盤使用原有情境詞槽。
 const EXTRA_KB_SLOTS = {
-  es_qwerty: {
-    greet: [['Hola {A} mucho gusto verte en {B}', 'Buenos dias {A} que tal todo por {B}', 'Cuanto tiempo {A} nos vemos en {B}', 'Bienvenido a {B} que tengas buen {A}', 'Gracias por venir a {B} este {A}', 'Me alegra saludarte en {B} hoy {A}', 'Es tu primera vez en {B} este {A}', 'Que bonito dia en {B} verdad {A}', 'Hablamos pronto en {B} buen {A}', 'Un placer conocerte aqui en {B} {A}'], ['amigo', 'familia', 'equipo', 'lunes', 'viernes', 'verano', 'viaje', 'dia', 'tarde', 'semana'], ['Madrid', 'Barcelona', 'el parque', 'la oficina', 'el cafe', 'la escuela', 'la plaza', 'el museo', 'la libreria', 'la estacion']],
-    cafe: [['Por favor quiero {A} con {B} gracias', 'Nos puedes traer {A} y {B} por favor', 'Esta delicioso este {A} con {B}', 'Para llevar quiero {A} y {B} gracias', 'Tienen {A} fresco con {B} hoy', 'Quisiera pedir dos {A} con {B}', 'Me encanta tomar {A} con {B}', 'Podemos agregar {A} y {B} a la mesa', 'La cuenta por favor del {A} y {B}', 'Muchas gracias por el {A} y {B}'], ['un cafe', 'un te', 'un jugo', 'un bocadillo', 'una tostada', 'una sopa', 'una ensalada', 'un pastel', 'un batido', 'agua fria'], ['leche', 'poco hielo', 'sin azucar', 'pan fresco', 'queso', 'miel', 'limon', 'canela', 'hielo', 'servilleta']],
-    trip: [['Disculpa donde esta {A} para ir en {B}', 'Cuanto se tarda hasta {A} en {B}', 'Este camino lleva directo a {A} en {B}', 'Donde compro el boleto para {A} en {B}', 'Puedo llegar a {A} usando {B} hoy', 'A que hora sale el ultimo {B} a {A}', 'Me muestras {A} en el mapa para {B}', 'Cual salida tomo para {A} desde {B}', 'Gracias por guiarme hacia {A} en {B}', 'Hay un buen lugar cerca de {A} en {B}'], ['la estacion', 'el aeropuerto', 'el metro', 'el centro', 'el museo', 'la playa', 'el hotel', 'el mercado', 'el parque', 'el puerto'], ['tren', 'autobus', 'taxi', 'pie', 'metro', 'bicicleta', 'mapa', 'boleto', 'ruta', 'puerta']],
-    shop: [['Cuanto cuesta este {A} en {B} gracias', 'Tienes este {A} disponible en {B}', 'Quiero llevar este {A} pagando con {B}', 'Puedo probarme este {A} de {B}', 'Este {A} tiene descuento con {B}', 'Busco un {A} bonito en {B}', 'No necesito bolsa para el {A} {B}', 'Puedo cambiar este {A} con {B}', 'Me recomiendas este {A} en {B}', 'Gracias me encanta este {A} de {B}'], ['abrigo', 'zapato', 'bolso', 'libro', 'reloj', 'regalo', 'teclado', 'camisa', 'sombrero', 'termo'], ['talla media', 'azul', 'tarjeta', 'efectivo', 'recibo', 'oferta', 'regalo', 'garantia', 'negro', 'blanco']],
-    hotel: [['Hola tengo reserva para {A} con {B}', 'A que hora empieza {A} en {B}', 'Puedo dejar mi {A} en {B} hoy', 'Necesito ayuda con {A} en {B}', 'Me das extra {A} para {B} por favor', 'Cual es la clave de {A} en {B}', 'Hay algun {A} cerca de {B}', 'Quiero reservar {A} para {B} manana', 'Muchas gracias por {A} y {B}', 'Todo perfecto con {A} y {B} aqui'], ['el registro', 'el desayuno', 'la maleta', 'la toalla', 'el wifi', 'la llave', 'el taxi', 'el aire', 'la salida', 'la habitacion'], ['recepcion', 'el lobby', 'pasaporte', 'la tarde', 'la manana', 'el recibo', 'el mapa', 'el vuelo', 'silencio', 'gracias']],
-    daily: [['Practico diez minutos de {A} para {B}', 'Hoy termine {A} y sigo con {B}', 'Gracias por ayudar con {A} y {B}', 'Estudiamos juntos {A} y {B} hoy', 'Antes de salir revisa {A} y {B}', 'Mi meta semanal es mejorar {A} y {B}', 'Te envio mis notas de {A} y {B}', 'Descansa un poco entre {A} y {B}', 'Aprendi mucho sobre {A} en {B}', 'Buen trabajo hoy con {A} y {B}'], ['mecanografia', 'vocabulario', 'el informe', 'la clase', 'el codigo', 'la lectura', 'el proyecto', 'el resumen', 'el idioma', 'la practica'], ['velocidad', 'precision', 'manana', 'el equipo', 'la meta', 'el examen', 'la reunion', 'fluidez', 'enfoque', 'exito']]
-  },
   pt_qwerty: {
     greet: [['Ola {A} que prazer encontrar voce em {B}', 'Bom dia {A} tudo bem por {B}', 'Quanto tempo {A} nos vemos em {B}', 'Bem vindo a {B} tenha otimo {A}', 'Obrigado por vir a {B} neste {A}', 'Que alegria ver voce em {B} {A}', 'Primeira vez em {B} neste {A}', 'Dia lindo em {B} nao e {A}', 'A gente se fala em {B} bom {A}', 'Prazer conhecer voce aqui em {B} {A}'], ['amigo', 'pessoal', 'turma', 'dia', 'tarde', 'noite', 'fim de semana', 'verao', 'viagem', 'semana'], ['Sao Paulo', 'Rio', 'o parque', 'o cafe', 'a escola', 'o escritorio', 'a praca', 'o museu', 'a livraria', 'a estacao']],
     cafe: [['Por favor quero {A} com {B} obrigado', 'Pode trazer {A} e {B} por favor', 'Esta uma delicia este {A} com {B}', 'Para viagem quero {A} e {B}', 'Tem {A} fresquinho com {B} hoje', 'Queria pedir dois {A} com {B}', 'Adoro tomar {A} com {B}', 'Pode acrescentar {A} e {B} na mesa', 'A conta por favor do {A} e {B}', 'Muito obrigado pelo {A} e {B}'], ['um cafe', 'um cha', 'um suco', 'um pao', 'um bolo', 'uma sopa', 'uma salada', 'um lanche', 'agua gelada', 'um expresso'], ['leite', 'pouco gelo', 'sem acucar', 'queijo', 'mel', 'limao', 'canela', 'manteiga', 'gelo', 'guardanapo']],
@@ -654,22 +755,6 @@ const EXTRA_KB_SLOTS = {
     shop: [['cái {A} màu {B} này bao nhiêu tiền', 'ở đây có {A} cỡ {B} không', 'tôi mua {A} này trả bằng {B}', 'cho tôi thử {A} cỡ {B} nhé', 'món {A} này có giảm giá {B} không', 'tôi đang tìm {A} kiểu {B}', 'không cần túi cho {A} cảm ơn {B}', 'có thể đổi {A} này với {B} không', 'bạn thấy {A} màu {B} này đẹp không', 'cảm ơn tôi rất thích {A} {B}'], ['áo khoác', 'giày', 'ba lô', 'sách', 'đồng hồ', 'quà tặng', 'bàn phím', 'áo sơ mi', 'mũ', 'bình nước'], ['trung bình', 'xanh dương', 'thẻ', 'tiền mặt', 'hóa đơn', 'ưu đãi', 'gói quà', 'bảo hành', 'đen', 'trắng']],
     hotel: [['xin chào tôi đặt {A} tại {B} rồi', 'mấy giờ bắt đầu {A} ở {B}', 'tôi gửi {A} tại {B} được không', 'nhờ kiểm tra giúp {A} trong {B}', 'cho tôi xin thêm {A} ở {B}', 'mật khẩu của {A} tại {B} là gì', 'gần {B} có chỗ nào {A} không', 'ngày mai tôi muốn đặt {A} ở {B}', 'cảm ơn dịch vụ {A} và {B} rất tốt', 'mọi thứ về {A} và {B} đều tuyệt'], ['phòng', 'bữa sáng', 'hành lý', 'khăn tắm', 'wifi', 'chìa khóa', 'taxi', 'điều hòa', 'trả phòng', 'gối'], ['lễ tân', 'sảnh', 'hộ chiếu', 'buổi chiều', 'sáng mai', 'hóa đơn', 'bản đồ', 'sân bay', 'yên tĩnh', 'cảm ơn']],
     daily: [['luyện mười phút {A} mỗi ngày tăng {B}', 'hôm nay xong {A} sẽ làm {B}', 'cảm ơn bạn giúp {A} và {B}', 'cùng nhau học {A} và {B} nhé', 'trước khi họp xem lại {A} và {B}', 'mục tiêu tuần này là {A} và {B}', 'tôi đã gửi ghi chú {A} và {B}', 'nghỉ ngơi chút giữa {A} và {B}', 'học được nhiều điều về {A} từ {B}', 'hôm nay làm tốt lắm {A} và {B}'], ['gõ phím', 'từ vựng', 'báo cáo', 'bài thuyết trình', 'mã nguồn', 'đọc sách', 'dự án', 'tóm tắt', 'ngoại ngữ', 'thực hành'], ['tốc độ', 'chính xác', 'ngày mai', 'cả nhóm', 'mục tiêu', 'kỳ thi', 'cuộc họp', 'trôi chảy', 'tập trung', 'thành công']]
-  },
-  de_qwertz: {
-    greet: [['Hallo {A} schön dich in {B} zu sehen', 'Guten {A} wie läuft es in {B}', 'Lange nicht gesehen in {B} {A}', 'Willkommen in {B} schönen {A} noch', 'Danke für deinen Besuch in {B} {A}', 'Es freut mich dich in {B} zu treffen {A}', 'Bist du zum ersten Mal in {B} {A}', 'Tolles Wetter heute in {B} {A}', 'Bis bald wieder in {B} {A}', 'Freut mich ich wohne nahe {B} {A}'], ['Morgen', 'Tag', 'Abend', 'Freund', 'zusammen', 'Wochenende', 'heute', 'Woche', 'Sommer', 'Urlaub'], ['Berlin', 'München', 'dem Park', 'dem Café', 'der Schule', 'dem Büro', 'dem Bahnhof', 'dem Museum', 'der Bibliothek', 'dem Zentrum']],
-    cafe: [['Ich möchte bitte {A} mit {B} danke', 'Könnten wir {A} und {B} bestellen', 'Dieser {A} mit {B} schmeckt wunderbar', 'Zum Mitnehmen bitte {A} und {B}', 'Gibt es heute frischen {A} mit {B}', 'Wir nehmen zweimal {A} und {B}', 'Ich trinke gern {A} mit {B}', 'Dürfen wir noch {A} und {B} haben', 'Wir möchten zahlen für {A} und {B}', 'Vielen Dank für {A} und {B}'], ['Kaffee', 'Tee', 'Kuchen', 'Brötchen', 'Suppe', 'Salat', 'Saft', 'Wasser', 'Kakao', 'Keks'], ['Hafermilch', 'wenig Eis', 'ohne Zucker', 'warm', 'Käse', 'Honig', 'Zitrone', 'Zimt', 'Butter', 'Serviette']],
-    trip: [['Entschuldigung wie komme ich zum {A} mit {B}', 'Wie lange dauert es zum {A} mit {B}', 'Fährt diese Linie direkt zum {A} mit {B}', 'Wo kaufe ich ein Ticket zum {A} für {B}', 'Kann man zum {A} gut mit {B} fahren', 'Wann fährt der letzte {B} zum {A}', 'Zeigen Sie mir {A} auf der Karte für {B}', 'Welcher Ausgang führt zum {A} am {B}', 'Danke für den Weg zum {A} mit {B}', 'Gibt es etwas Schönes nahe {A} mit {B}'], ['Bahnhof', 'Flughafen', 'Zentrum', 'Museum', 'Park', 'Hotel', 'Markt', 'Hafen', 'Rathaus', 'Strand'], ['Zug', 'Bus', 'Taxi', 'Fuß', 'U-Bahn', 'Fahrrad', 'Karte', 'Ticket', 'Linie', 'Ausgang']],
-    shop: [['Wie viel kostet dieser {A} in {B}', 'Haben Sie diesen {A} auch in {B}', 'Ich nehme diesen {A} zahle mit {B}', 'Darf ich diesen {A} in {B} probieren', 'Ist dieser {A} im Angebot mit {B}', 'Ich suche einen schönen {A} in {B}', 'Keine Tüte nötig für {A} danke {B}', 'Kann ich diesen {A} mit {B} umtauschen', 'Empfehlen Sie diesen {A} in {B}', 'Danke mir gefällt dieser {A} in {B}'], ['Mantel', 'Schuh', 'Rucksack', 'Buch', 'Uhr', 'Geschenk', 'Tastatur', 'Hemd', 'Hut', 'Flasche'], ['Größe M', 'Blau', 'Karte', 'Bargeld', 'Quittung', 'Rabatt', 'Geschenk', 'Garantie', 'Schwarz', 'Weiß']],
-    hotel: [['Guten Tag ich habe {A} reserviert am {B}', 'Ab wann gibt es {A} im {B}', 'Kann ich mein {A} am {B} lassen', 'Bitte helfen Sie uns mit {A} im {B}', 'Dürfen wir extra {A} für {B} haben', 'Wie lautet das Passwort für {A} im {B}', 'Gibt es ein {A} in der Nähe vom {B}', 'Ich möchte {A} für morgen am {B} buchen', 'Vielen Dank für {A} und {B} hier', 'Alles wunderbar mit {A} und {B}'], ['ein Zimmer', 'Frühstück', 'Gepäck', 'Handtuch', 'WLAN', 'Schlüssel', 'Taxi', 'Heizung', 'Check-out', 'Kissen'], ['Empfang', 'Lobby', 'Ausweis', 'Abend', 'Morgen', 'Rechnung', 'Karte', 'Flughafen', 'Ruhe', 'Danke']],
-    daily: [['Zehn Minuten {A} täglich verbessern {B}', 'Heute schaffe ich {A} dann {B}', 'Danke für deine Hilfe bei {A} und {B}', 'Lernen wir zusammen {A} und {B}', 'Vor dem Termin prüfen wir {A} und {B}', 'Mein Ziel diese Woche ist {A} und {B}', 'Ich schicke dir Notizen zu {A} und {B}', 'Mach eine Pause zwischen {A} und {B}', 'Ich habe viel über {A} gelernt bei {B}', 'Gute Arbeit heute mit {A} und {B}'], ['Tippen', 'Vokabeln', 'Bericht', 'Vortrag', 'Code', 'Lesen', 'Projekt', 'Notizen', 'Sprache', 'Übung'], ['Tempo', 'Genauigkeit', 'morgen', 'Team', 'Ziel', 'Prüfung', 'Treffen', 'Flüssigkeit', 'Fokus', 'Erfolg']]
-  },
-  fr_azerty: {
-    greet: [['Bonjour {A} ravi de vous voir à {B}', 'Salut {A} comment ça va à {B}', 'Ça fait longtemps à {B} {A}', 'Bienvenue à {B} passez une belle {A}', 'Merci d être venu à {B} cette {A}', 'Content de discuter à {B} {A}', 'Première visite à {B} cette {A}', 'Il fait beau à {B} aujourd hui {A}', 'À très bientôt à {B} {A}', 'Enchanté j habite près de {B} {A}'], ['matin', 'journée', 'soirée', 'ami', 'tout le monde', 'semaine', 'week-end', 'été', 'voyage', 'lundi'], ['Paris', 'Lyon', 'le parc', 'le café', 'l école', 'le bureau', 'la gare', 'le musée', 'la librairie', 'le centre']],
-    cafe: [['Je voudrais {A} avec {B} merci', 'Pouvons nous commander {A} et {B}', 'Ce {A} avec {B} est délicieux', 'À emporter je prends {A} et {B}', 'Avez vous du {A} frais avec {B}', 'Nous prenons deux {A} et {B}', 'J aime beaucoup {A} avec {B}', 'Pouvons nous ajouter {A} et {B}', 'L addition sil vous plaît pour {A} et {B}', 'Merci beaucoup pour {A} et {B}'], ['un café', 'un thé', 'un croissant', 'une soupe', 'une salade', 'un jus', 'un gâteau', 'un sandwich', 'de leau', 'un chocolat'], ['du lait', 'peu de glace', 'sans sucre', 'chaud', 'du fromage', 'du miel', 'du citron', 'du beurre', 'frais', 'serviette']],
-    trip: [['Excusez moi où est {A} en {B}', 'Combien de temps jusqu à {A} en {B}', 'Cette ligne va directe à {A} en {B}', 'Où acheter un billet pour {A} en {B}', 'Peut on aller à {A} en {B}', 'À quelle heure part le dernier {B} vers {A}', 'Montrez moi {A} sur la carte pour {B}', 'Quelle sortie prendre pour {A} au {B}', 'Merci pour le chemin vers {A} en {B}', 'Un joli coin près de {A} en {B}'], ['la gare', 'laéroport', 'le métro', 'le centre', 'le musée', 'la plage', 'lhôtel', 'le marché', 'le parc', 'le port'], ['train', 'bus', 'taxi', 'pied', 'métro', 'vélo', 'carte', 'billet', 'ligne', 'sortie']],
-    shop: [['Combien coûte ce {A} en {B} merci', 'Avez vous ce {A} en taille {B}', 'Je prends ce {A} je paie par {B}', 'Puis je essayer ce {A} en {B}', 'Ce {A} est en solde avec {B}', 'Je cherche un joli {A} en {B}', 'Pas besoin de sac pour {A} merci {B}', 'Puis je échanger ce {A} avec {B}', 'Recommandez vous ce {A} en {B}', 'Merci jadore ce {A} en {B}'], ['manteau', 'sac', 'livre', 'montre', 'cadeau', 'clavier', 'pull', 'chapeau', 'parapluie', 'gourde'], ['moyenne', 'bleu', 'carte', 'espèces', 'reçu', 'remise', 'cadeau', 'garantie', 'noir', 'blanc']],
-    hotel: [['Bonjour jai réservé {A} à {B}', 'À quelle heure commence {A} à {B}', 'Puis je laisser ma {A} à {B}', 'Besoin daide avec {A} dans {B}', 'Pouvons nous avoir extra {A} pour {B}', 'Quel est le code du {A} à {B}', 'Y a t il un {A} près de {B}', 'Je veux réserver {A} pour {B} demain', 'Merci beaucoup pour {A} et {B}', 'Tout est parfait avec {A} et {B}'], ['une chambre', 'le petit déjeuner', 'la valise', 'la serviette', 'le wifi', 'la clé', 'un taxi', 'le chauffage', 'le départ', 'un oreiller'], ['la réception', 'le hall', 'passeport', 'ce soir', 'demain matin', 'la facture', 'la carte', 'laéroport', 'calme', 'merci']],
-    daily: [['Dix minutes de {A} chaque jour améliorent {B}', 'Aujourdhui jai fini {A} puis {B}', 'Merci pour ton aide sur {A} et {B}', 'Étudions ensemble {A} et {B} ici', 'Avant la réunion vérifions {A} et {B}', 'Mon objectif cette semaine est {A} et {B}', 'Je tenvoie mes notes sur {A} et {B}', 'Fais une pause entre {A} et {B}', 'Jai beaucoup appris sur {A} avec {B}', 'Bravo à tous aujourdhui pour {A} et {B}'], ['frappe', 'vocabulaire', 'rapport', 'exposé', 'code', 'lecture', 'projet', 'résumé', 'langue', 'pratique'], ['vitesse', 'précision', 'demain', 'équipe', 'objectif', 'examen', 'réunion', 'aisance', 'focus', 'succès']]
   },
   it_qwerty: {
     greet: [['Ciao {A} che piacere vederti a {B}', 'Buongiorno {A} come va a {B}', 'Quanto tempo a {B} caro {A}', 'Benvenuto a {B} buona {A} oggi', 'Grazie per essere venuto a {B} {A}', 'Felice di incontrarti a {B} {A}', 'Prima volta a {B} questa {A}', 'Che bella giornata a {B} vero {A}', 'Ci vediamo presto a {B} {A}', 'Piacere abito vicino a {B} {A}'], ['amico', 'ragazzi', 'tutti', 'giornata', 'serata', 'settimana', 'estate', 'viaggio', 'mattina', 'festa'], ['Roma', 'Milano', 'il parco', 'il bar', 'la scuola', 'lufficio', 'la stazione', 'il museo', 'la libreria', 'il centro']],
@@ -738,14 +823,16 @@ function getTravelPhrasesForLayout(layoutId, cat) {
     });
 
     const richSpec = PHRASE_MATRIX_BY_KB[normKb];
-    const seedSpec = GLOBAL_PHRASE_SEEDS[normKb];
+    const column = PHRASE_COLUMN[normKb];
     const extraSpec = EXTRA_KB_SLOTS[normKb];
     const catZhMap = { greet: '打招呼與自我介紹', cafe: '咖啡廳與餐廳點餐', trip: '旅遊問路與交通', shop: '購物與結帳', hotel: '飯店與緊急求助', daily: '日常生活與校園職場' };
     const catEnMap = { greet: 'Greetings', cafe: 'Cafe & Dining', trip: 'Travel & Transit', shop: 'Shopping', hotel: 'Hotel & Help', daily: 'Daily & Work' };
 
     cats.forEach(c => {
       const targetList = byCat[c];
-      if (richSpec && richSpec[c]) {
+      if (column !== undefined) {
+        fillAlignedPhrases(c, column, targetList, seen);
+      } else if (richSpec && richSpec[c]) {
         const { tpl, A, B } = richSpec[c];
         for (let i = 0; i < A.length && targetList.length < 100; i++) {
           for (let j = 0; j < tpl.length && targetList.length < 100; j++) {
@@ -763,10 +850,8 @@ function getTravelPhrasesForLayout(layoutId, cat) {
             }
           }
         }
-      } else if ((seedSpec && seedSpec[c]) || (extraSpec && extraSpec[c])) {
-        const tpls = seedSpec ? seedSpec[c].t : extraSpec[c][0];
-        const A = seedSpec ? seedSpec[c].A : extraSpec[c][1];
-        const B = seedSpec ? seedSpec[c].B : extraSpec[c][2];
+      } else if (extraSpec && extraSpec[c]) {
+        const [tpls, A, B] = extraSpec[c];
         for (let i = 0; i < A.length && targetList.length < 100; i++) {
           for (let j = 0; j < tpls.length && targetList.length < 100; j++) {
             const bVal = B[(i + j) % B.length];

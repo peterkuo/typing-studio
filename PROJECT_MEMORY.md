@@ -1,24 +1,20 @@
 # PROJECT_MEMORY.md — 多語盲打入門 (Typing Studio) 專案記憶與開發脈絡
 
-## 手動更新與頂端檢查
+## v012 接手摘要
 
-本次列入 [webApps](https://peterkuo.github.io/webApps/) 公開目錄，README 加入回程連結。首次成功快取後，僅在問號內按「檢查更新並安裝」才查版。新版下次啟動生效。後續版本需同步遞增 js/app.js 的 APP_VERSION，再執行 node build.js。
+近期規則與授權範圍請先查 [AGENTS.md](AGENTS.md) 及 [交接紀錄](docs/HANDOFF.md)。專案目錄為 typing-studio，正式入口為 [多語盲打](https://peterkuo.github.io/typing-studio/)。以下第 3 至第 5 節保留 2026-12-14 當時的開發脈絡與舊數量，現況以此節與交接紀錄為準。
 
-Edge 模擬手機、平板直橫向與安全區，測過重開、復線不換版、更新失敗保留原版，以及安裝後斷網重開。仍需在 iPhone、iPad 的 Safari 和主畫面實測頂端清晰度及工具列伸縮，Android 手機和平板 Chrome 亦待實機確認。
-
-> 最後更新：2026-12-14  
-> 新專案路徑：`C:\projects\webApp\typingStudio`（原路徑：`C:\antigravityProject`）<br>
-> 線上網址：`https://peterkuo.github.io/typing-studio/`  
-> GitHub Repo：`https://github.com/peterkuo/typing-studio`
-
----
+- v008 首次 F/J 引導後進詞彙實戰，依鍵盤選「打字、進步、快樂」。v011 回訪展開，沿用帳號的練習模式。標題和關閉鍵固定，報告內容可捲動。
+- v009 分開網頁與下載版。一般分頁開啟自動查版，安裝版透過問號手動更新，下載版不更新。歷史版本與偏好隔離。手機安裝、藍牙和 HDMI 聽測須實機。
+- v012 恢復提示前兩字、移除震屏、自訂指法依實際鍵位停靠。日韓西德法短句改用對應情境與雙語譯文。17 個語言入口各有固定統計路徑，入口語言無法代表國籍。
+- 目前載入流程包含 js/i18n_bn.js、sw.js 和 versions.js。測試在 tests/，封存在 history/，產製及發布由 build.js 和 tools/ 處理。
 
 ## 一、專案定位與核心原則
 
 **多語盲打入門 | Typing Studio** 是一款「免費、零廣告、全螢幕極致舒適、100% 離線單檔」的多語盲打與跨語詞彙學習工具：
 
-1. **15 國鍵盤 × 15 國介面 × 15×15 跨語詞彙釋義**完全解耦、自由組合。
-2. **純前端零外部 CDN 依賴**：由 `node build.js` 產出單一完整 `index.html`，支援學校斷網電腦 `Ctrl+S` 離線雙擊即用。
+1. **17 種鍵盤 × 18 種介面 × 17×17 跨語詞彙釋義**完全解耦、自由組合。
+2. **純前端零外部 CDN 依賴**：由 `node build.js` 產出 `index.html` 與 `offline.html`，學校電腦可直接開啟下載單檔練習。
 3. **本國人與外國人雙軌思維**：
    - **本國人學本國鍵盤**：以母語者最真實習慣的完整鍵盤為主，不再死綁 41 鍵（已開放動態右翼 3 鍵與 `Shift` 組合鍵，並讓新增鍵位皆可自訂慣用手指）。
    - **外國人學本國鍵盤**：提供符合外國人習慣或本國標準的切換開關（如中文注音 vs 拼音繁／簡、日文赫本式 vs 訓令式，以及第三階段的俄／越／法／德模式切換）。
@@ -27,13 +23,7 @@ Edge 模擬手機、平板直橫向與安全區，測過重開、復線不換版
 
 ## 二、使用者指定的開發與 Git 節奏（務必遵守）
 
-1. **平常修改只改程式＋執行 `node build.js` 打包**，**不要自動 `git commit` 或 `git push`**，讓使用者直接重新整理本機 `index.html` 快速實測。
-2. **僅在使用者明確說「存檔」或「存檔並發布」時**，才執行 `git add`、`git commit`（兩條指令必須拆開執行，不可用 `;` 串接）。
-3. **僅在使用者明確說「發布」時**，才執行推送至 `origin/main`。
-4. **Windows HTTPS 推送備忘**：本機已設定 `git config --global http.sslBackend openssl`，直接執行標準 `git push origin main` 即可（若換新電腦遇到 `schannel: SEC_E_UNTRUSTED_ROOT`，再補上 `-c http.sslBackend=openssl`，切勿關閉 SSL 驗證）。
-5. **切勿直接手動編輯根目錄 `index.html`**，一律改 `src/index.template.html`、`css/style.css`、`js/*.js` 後跑 `node build.js`。
-
----
+先討論並取得實作同意，再改來源、編預覽號、建置及測試。另獲明確同意才提交或發布。依 AGENTS.md 分別驗收 Pages、下載單檔、歷史版本和兩份清單，清單交維護中心協調。不要關閉 TLS 憑證驗證。
 
 ## 三、已完成功能里程碑
 

@@ -1,6 +1,6 @@
 /**
  * 打包腳本：將 src/index.template.html + css/tailwind.min.css + css/style.css + js/*.js
- * 合併為 100% 離線、零外部 CDN 依賴的單一 index.html（供 GitHub Pages 與 Ctrl+S 另存新檔離線使用）
+ * 產生網頁 index.html 與無統計、無更新的獨立下載檔 offline.html
  */
 const fs = require('fs');
 const path = require('path');
@@ -12,9 +12,11 @@ const customCss = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8')
   .replace(/@import\s+url\([^)]+\);\s*/g, ''); // 移除外部 Google Fonts 連線，離線零等待
 
 const jsFiles = ['js/i18n.js', 'js/i18n_bn.js', 'js/keyboard.js', 'js/corpus.js', 'js/corpus_en.js', 'js/corpus_ja.js', 'js/corpus_ko.js', 'js/corpus_es.js', 'js/corpus_global_1.js', 'js/corpus_global_2.js', 'js/corpus_global_3.js', 'js/corpus_global_4.js', 'js/i18n_global_full.js', 'js/gloss_matrix.js', 'js/teacher.js', 'js/share_cards.js', 'js/gamify_plugins.js', 'js/gamify_pets.js', 'js/multiplayer.js', 'js/travel_phrases.js', 'js/app.js'];
+const { buildSeoAssets, pageViewScript } = require('./scripts/build_seo_pages');
 const combinedJs = jsFiles
   .map(f => `/* === ${f} === */\n` + fs.readFileSync(path.join(root, f), 'utf8'))
   .join('\n\n')
+  .replace('/* __PAGE_VIEW__ */', () => pageViewScript())
   .replace(/<\/script>/gi, '<\\/script>');
 
 let out = templateHtml;
@@ -81,5 +83,4 @@ fs.writeFileSync(path.join(root, 'index.html'), out);
 console.log('Built', version, 'index.html and offline.html', Buffer.byteLength(offline), 'offline bytes');
 
 // 同步產出 17 國多語系 SEO 入口頁 + sitemap.xml + robots.txt
-const { buildSeoAssets } = require('./scripts/build_seo_pages');
 buildSeoAssets(root);

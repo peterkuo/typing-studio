@@ -14,6 +14,10 @@ Combina libremente **17 teclados × 18 idiomas de interfaz × matriz de traducci
 
 ---
 
+Al terminar u omitir la guía F/J, empiezas con tres palabras y el menú cerrado. Al volver, el menú se abre en el último modo de práctica. El dictado permite mostrar las dos primeras letras de cada palabra. En zhuyin y coreano se muestran los dos primeros símbolos de entrada. Pulsa Tab para ver la respuesta durante 1,5 segundos. Si reasignas teclas, los dedos afectados se sitúan en el centro de las teclas visibles que les corresponden. El globo estalla en su sitio y la aplicación respeta la opción del sistema para reducir el movimiento.
+
+Hay **17 teclados y 18 idiomas de interfaz**. La interfaz en bengalí usa el teclado QWERTY inglés. Las frases de japonés, coreano, español, alemán y francés incluyen traducciones al chino y al inglés. Aún falta la revisión de todas las combinaciones por hablantes nativos. En el sitio oficial, GoatCounter distingue las páginas de entrada de cada idioma y la página principal mediante rutas fijas. El archivo sin conexión no registra visitas.
+
 ## ✨ Características Principales
 
 - **🌍 17 Teclados × 18 Interfaces × Matriz de Vocabulario 17×17**
@@ -41,7 +45,7 @@ Combina libremente **17 teclados × 18 idiomas de interfaz × matriz de traducci
   - Lectura **WPM + kpm**, mazo **💻 Números y Código**, **🔥 Meta Diaria**, **📖 Cuaderno de Errores** y **modo de una mano / dedos activos / barra espaciadora con ambos pulgares**.
 - **🏫 Modo Aula y 100% Offline (`Ctrl + S` / PWA)**
   - **Interfaz disponible en 18 idiomas, incluido el bengalí**. Creación de tareas por enlace sin servidor y corrección masiva en 10 segundos.
-  - Pulsa `Ctrl + S` para guardar un **único archivo HTML (~3,3 MB)** que funciona sin Internet en cualquier aula de informática, o instálalo como **aplicación de escritorio PWA** desde Chrome/Edge.
+  - Pulsa `Ctrl + S` para guardar un **único archivo HTML (~3,9 MB)** que funciona sin Internet en cualquier aula de informática, o instálalo como **aplicación de escritorio PWA** desde Chrome/Edge.
 
 ---
 

@@ -1255,7 +1255,7 @@ function renderGamifyPluginsUI() {
 }
 
 function fireConfetti() {
-  if (!state.options.gamification) return;
+  if (!state.options.gamification || reduceMotion()) return;
   const canvas = document.getElementById('confetti-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -1280,6 +1280,7 @@ function fireConfetti() {
 
   let frame = 0;
   const tick = () => {
+    if (reduceMotion()) { canvas.classList.add('hidden'); return; }
     frame++;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     let alive = false;
@@ -2061,8 +2062,8 @@ function renderPrompt() {
 
     const curLayout = getActiveLayout();
     const curGPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(curLayout) : null;
+    maybeAutoSpeakDictationWord(currentTarget, curLayout);
     if (curLayout === 'ja_romaji' || (curGPack && curGPack.mode === 'phonetic')) {
-      if (typeof maybeAutoSpeakDictationWord === 'function') maybeAutoSpeakDictationWord(currentTarget, curLayout);
       wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
         if (!wItem || !Array.isArray(wItem.letters)) return '';
         const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
@@ -2111,7 +2112,6 @@ function renderPrompt() {
     }
 
     if (curLayout === 'en_qwerty' || curLayout === 'es_qwerty' || (curGPack && curGPack.mode === 'direct')) {
-      if (typeof maybeAutoSpeakDictationWord === 'function') maybeAutoSpeakDictationWord(currentTarget, curLayout);
       wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
         if (!wItem || !Array.isArray(wItem.letters)) return '';
         const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
@@ -2178,6 +2178,11 @@ function renderPrompt() {
     wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
       if (!wItem || !Array.isArray(wItem.chars)) return '';
       const isActiveWord = currentTarget && currentTarget.wordIdx === wIdx;
+      // 注音和韓文按整個詞的輸入順序計算提示，換字時不重新計數。
+      const dictating = getDictationMode() !== 'off' && !isDictationPeeking();
+      const symbols = dictating ? wItem.chars.flatMap(ch => ch.codes.map(c => c.sym)) : [];
+      const spelling = symbols.join('');
+      let symbolIndex = 0;
       const charsHtml = wItem.chars.map((ch, cIdx) => {
         const isCurrentChar = isActiveWord && currentTarget.charIdx === cIdx;
         const allDone = ch.codes.every(c => c.targetIndex < state.cursor);
@@ -2198,12 +2203,13 @@ function renderPrompt() {
             subCls += 'opacity-60';
           }
           const shiftPrefix = (c.shift && c.targetIndex === state.cursor) ? '⇧' : '';
-          return `<span id="pt-${c.targetIndex}" class="${subCls}">${shiftPrefix}${c.sym}</span>`;
+          const masked = dictating && shouldMaskDictationChar(symbolIndex++, c.targetIndex, symbols.length, c.sym, spelling);
+          return `<span id="pt-${c.targetIndex}" class="${subCls}">${shiftPrefix}${masked ? '＿' : c.sym}</span>`;
         }).join('');
 
         return `
           <div class="flex flex-col items-center px-1.5 py-0.5 rounded-lg ${isCurrentChar ? 'ring-1 ring-amber-400/70' : ''}">
-            <div class="word-char-main text-2xl sm:text-3xl font-bold leading-tight ${charCls}">${ch.c}</div>
+            <div class="word-char-main text-2xl sm:text-3xl font-bold leading-tight ${charCls}">${dictating && !allDone ? '？' : ch.c}</div>
             <div class="word-zhuyin-sub text-xs sm:text-sm font-mono-zh mt-0.5 tracking-tight flex items-center gap-0.5">${zhHtml}</div>
           </div>
         `;
@@ -6981,7 +6987,7 @@ function initTeacherAndShareStudio() {
     const compat = renderHwCompatCheck(data);
     if (compat.status === 'error') {
       document.getElementById('hw-create-output')?.classList.add('hidden');
-      document.getElementById('hw-compat-banner')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('hw-compat-banner')?.scrollIntoView({ behavior: reduceMotion() ? 'instant' : 'smooth', block: 'nearest' });
       return;
     }
     if (data.lv === 1 && compat.maxLs) {
@@ -7003,7 +7009,7 @@ function initTeacherAndShareStudio() {
     }
     const compat = renderHwCompatCheck(data);
     if (compat.status === 'error') {
-      document.getElementById('hw-compat-banner')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('hw-compat-banner')?.scrollIntoView({ behavior: reduceMotion() ? 'instant' : 'smooth', block: 'nearest' });
       return;
     }
     if (data.lv === 1 && compat.maxLs) {
@@ -8555,26 +8561,7 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   // Count public page visits only. Keep URL parameters and application data private.
-  (() => {
-    const path = '/typing-studio/';
-    if (typeof window === 'undefined' || location.origin !== 'https://peterkuo.github.io' ||
-        (location.pathname !== path && location.pathname !== path + 'index.html') ||
-        window.top !== window.self || !navigator.onLine) return;
-
-    function countVisit() {
-      if (document.visibilityState !== 'visible' || document.prerendering) return;
-      document.removeEventListener('visibilitychange', countVisit);
-      if (!navigator.onLine) return;
-      const endpoint = 'https://taione.goatcounter.com/count?p=' + path +
-        '&t=typing-studio&rnd=' + Math.random().toString(36).slice(2);
-      fetch(endpoint, {
-        mode: 'no-cors', credentials: 'omit', referrerPolicy: 'origin',
-        cache: 'no-store'
-      }).catch(() => {}); // A blocked counter must not affect the tool.
-    }
-    document.addEventListener('visibilitychange', countVisit);
-    countVisit();
-  })();
+  /* __PAGE_VIEW__ */
   // End page count.
 
   (() => {
@@ -8611,7 +8598,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v011';
+  const APP_VERSION = 'v012';
   const labels = {
   "en": ["Help","Check for updates and install","Checking…","Already up to date.","Update saved. It will apply next time you open the app.","Update failed. Try again when online.","Your browser checks for updates when you open this page.","To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.","The HTML file never updates itself, even online. Download it again for a newer version."],
   "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。","主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"],

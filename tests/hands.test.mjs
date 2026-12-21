@@ -1,0 +1,42 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+test('only reassigned fingers follow the centroid of their visible keys', () => {
+  const svg = {dataset:{}};
+  const source = readFileSync(new URL('../js/keyboard.js', import.meta.url), 'utf8');
+  const centers = {};
+  const api = runInNewContext(source + `
+    alignSpacebarToPhysicalSpan = () => {};
+    getKeyCenterInWrapper = code => centers[code];
+    ({KEY_ROWS, buildFloatingHandsSVG, buildOneHandOverrides, getAssignedCodesByFinger})
+  `, { centers, document:{getElementById: id => id === 'floating-hands-svg' ? svg : null} });
+  api.KEY_ROWS.forEach((row,y) => row.forEach(({code},x) => {
+    centers[code] = {x:40*x+10*y, y:40*y, w:code==='Space'?240:38, h:38};
+  }));
+  centers.Space.x = (centers.KeyF.x + centers.KeyJ.x) / 2;
+  function draw(overrides, disabled = []) {
+    api.buildFloatingHandsSVG(overrides,disabled);
+    const dots = svg.innerHTML.matchAll(/data-tip="(\w+)" cx="([\d.-]+)" cy="([\d.-]+)"/g);
+    return Object.fromEntries(Array.from(dots, ([,id,x,y]) => [id,[+x,+y]]));
+  }
+  const standard = draw({});
+  for (const [finger,code] of [['li','KeyF'],['ri','KeyJ']]) {
+    assert.deepEqual(standard[finger],[centers[code].x,centers[code].y]);
+  }
+  assert.ok(standard.lthumb[0] < standard.rthumb[0]);
+  const changes = {KeyQ:'li', KeyD:'rthumb'};
+  const assigned = api.getAssignedCodesByFinger(changes);
+  const custom = draw(changes);
+  for (const finger of ['li','lp','lm','rthumb']) {
+    const points = assigned[finger].map(code=>centers[code]).filter(Boolean);
+    const expected = ['x','y'].map(k=>points.reduce((s,p)=>s+p[k],0)/points.length);
+    assert.ok(custom[finger].every((v,i)=>Math.abs(v-expected[i])<0.06),finger);
+  }
+  assert.deepEqual(custom.ri,standard.ri);
+  assert.equal(draw(changes,['lm']).lm,undefined);
+  assert.equal(draw(api.buildOneHandOverrides('left')).ri,undefined);
+  assert.equal(draw(api.buildOneHandOverrides('right')).li,undefined);
+  assert.deepEqual(draw({}),standard);
+});

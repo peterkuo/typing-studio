@@ -515,7 +515,6 @@ body.is-fullscreen .key-cap.key-shift-mod {
   background-color: #ef4444 !important;
   color: #ffffff !important;
   border-color: #b91c1c !important;
-  transform: translateY(1px);
 }
 
 /* 👁️ 色覺友善模式 (WCAG 1.4.1 非顏色雙重編碼：差異邊框＋右上幾何角標＋斜紋錯誤提示) */
@@ -834,7 +833,7 @@ body.is-fullscreen .key-en {
   80%  { opacity: 1; transform: translate(-50%, -34px) scale(1); }
   100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
 }
-/* 壓力氣球（單顆慢速升空，錯誤 1~4 次逐步膨脹顫抖，第 5 次爆炸＋全畫面震動） */
+/* 壓力氣球（單顆慢速升空，錯誤 1~4 次逐步膨脹顫抖，第 5 次局部爆破） */
 .fx-pressure-balloon {
   position: fixed;
   right: 22px;
@@ -874,7 +873,7 @@ body.is-fullscreen .key-en {
 }
 .fx-pressure-balloon.is-popping .fx-pressure-balloon-icon {
   font-size: 140px;
-  animation: fxPopOut 0.36s ease-out forwards !important;
+  animation: fxPopOut 0.36s ease-out forwards;
 }
 @keyframes fxBalloonTremble {
   0%, 100% { transform: scale(var(--b-scale, 1.85)) rotate(-4deg); }
@@ -883,19 +882,20 @@ body.is-fullscreen .key-en {
 .fx-pressure-balloon.stage-3 .fx-pressure-balloon-icon { --b-scale: 1.84; }
 .fx-pressure-balloon.stage-4 .fx-pressure-balloon-icon { --b-scale: 2.18; }
 
-/* 全畫面震動特效（氣球爆炸時觸發，不改變版面尺寸） */
-body.fx-screen-shake {
-  animation: fxScreenShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+/* 使用者切換系統偏好時即時生效。保留鍵位著色與錯誤提示。 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .fx-pressure-balloon .fx-pressure-balloon-icon {
+    transform: none !important;
+    font-size: 42px !important;
+  }
+  .key-cap.pressed-ok, .key-cap.wrong-flash { transform: none !important; }
 }
-@keyframes fxScreenShake {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  12% { transform: translate3d(-10px, -6px, 0) rotate(-0.4deg); }
-  25% { transform: translate3d(10px, 7px, 0) rotate(0.4deg); }
-  38% { transform: translate3d(-8px, 5px, 0) rotate(-0.3deg); }
-  52% { transform: translate3d(8px, -5px, 0) rotate(0.3deg); }
-  66% { transform: translate3d(-5px, 3px, 0); }
-  82% { transform: translate3d(4px, -2px, 0); }
-}
+
 .fx-popper-cannon {
   position: absolute;
   bottom: 14px;

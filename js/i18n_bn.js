@@ -365,7 +365,7 @@ I18N.bn = {
   "modTaunts": "ঠাট্টা",
   "modTauntsDesc": "মজার মন্তব্য শুনুন",
   "modBalloons": "বেলুন",
-  "modBalloonsDesc": "টাইপ করে বেলুন ফাটান",
+  "modBalloonsDesc": "প্রতি ভুলে বেলুন ফুলবে। পঞ্চম ভুলে ফেটে যাবে।",
   "modFxSound": "শব্দের প্রভাব",
   "modFxSoundDesc": "খেলার শব্দ শোনান",
   "modTestSfx": "শুনে দেখুন",

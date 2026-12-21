@@ -672,12 +672,6 @@ function alignSpacebarToPhysicalSpan() {
 }
 
 const ALL_10_FINGERS = ['lp', 'lr', 'lm', 'li', 'lthumb', 'rthumb', 'ri', 'rm', 'rr', 'rp'];
-const STD_HOME_KEY_BY_FINGER = {
-  lp: 'KeyA', lr: 'KeyS', lm: 'KeyD', li: 'KeyF',
-  ri: 'KeyJ', rm: 'KeyK', rr: 'KeyL', rp: 'Semicolon'
-};
-const HOME_ROW_CODES = new Set(['KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK','KeyL','Semicolon','Quote']);
-
 function getAssignedCodesByFinger(fingerOverrides) {
   const map = {};
   ALL_10_FINGERS.forEach(f => { map[f] = []; });
@@ -780,7 +774,7 @@ function buildOverridesForActiveFingers(activeFingerIds, currentOverrides) {
  * 1. 標準 10 指時精準停在 A S D F / J K L ; / Space
  * 2. 若某根手指沒有分配到任何鍵位，完全不繪製該手指
  * 3. 若整隻手都沒有任何用到的手指，完全不繪製該手掌
- * 4. 若手指的按鍵已重新分配（如單手／缺指），自動將手指停在所負責基準排鍵位的幾何中心
+ * 4. 若手指的按鍵已重新分配（如單手／缺指），只對分工改變的手指計算實際可見鍵位的幾何中心
  */
 function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
   const effOverrides = (fingerOverrides !== undefined)
@@ -813,28 +807,26 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
   const thumbBy = knuckleY + Math.round(kA.h * 0.56);
 
   const assigned = getAssignedCodesByFinger(effOverrides);
-  const hasAnyCustom = !!(effOverrides && Object.keys(effOverrides).length > 0);
+  const standard = getAssignedCodesByFinger({});
   const stdPos = { lp: kA, lr: kS, lm: kD, li: kF, ri: kJ, rm: kK, rr: kL, rp: kSemi };
   const bxOffMap = { lp: 12, lr: 7, lm: -1, li: -12, ri: 12, rm: 1, rr: -7, rp: -12 };
   const byOffMap = { lp: 8, lr: 0, lm: -2, li: 5, ri: 5, rm: -2, rr: 0, rp: 8 };
 
+  // 只移動分工改變的手指。隱藏鍵無 DOM 中心，不納入計算。
   const computeFingerRestPos = (fid) => {
     if (disabledSet.has(fid)) return null;
-    const codes = assigned[fid] || [];
-    if (codes.length === 0) return null;
-    const stdKey = STD_HOME_KEY_BY_FINGER[fid];
-    if (stdPos[fid] && (!hasAnyCustom || (codes.includes(stdKey) && codes.length <= 6))) {
-      return { x: stdPos[fid].x, y: stdPos[fid].y };
+    const codes = assigned[fid];
+    if (!codes.length) return null;
+    const usual = standard[fid];
+    if (codes.length === usual.length && codes.every((code, i) => code === usual[i])) {
+      return stdPos[fid] || null;
     }
-    const homeCodes = codes.filter(c => HOME_ROW_CODES.has(c));
-    const sample = homeCodes.length > 0 ? homeCodes : codes;
-    const pts = sample.map(c => getKeyCenterInWrapper(c)).filter(Boolean);
-    if (pts.length === 0) return stdPos[fid] ? { x: stdPos[fid].x, y: stdPos[fid].y } : null;
-    const avgX = pts.reduce((s, p) => s + p.x, 0) / pts.length;
-    const avgY = homeCodes.length > 0
-      ? kA.y
-      : Math.min(kSp.y - kA.h * 0.3, Math.max(kA.y - kA.h * 0.9, pts.reduce((s, p) => s + p.y, 0) / pts.length));
-    return { x: avgX, y: avgY };
+    const points = codes.map(getKeyCenterInWrapper).filter(Boolean);
+    if (!points.length) return null;
+    return {
+      x: points.reduce((sum, p) => sum + p.x, 0) / points.length,
+      y: points.reduce((sum, p) => sum + p.y, 0) / points.length
+    };
   };
 
   const buildHandData = (side) => {
@@ -879,7 +871,9 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
       const tTx = isLeft
         ? Math.max(tBx + kA.w * 0.42, kSp.x - kSp.w * 0.17)
         : Math.min(tBx - kA.w * 0.42, kSp.x + kSp.w * 0.17);
-      const thumbObj = { id: thumbId, tx: tTx, ty: kSp.y + 1, bx: tBx, by: thumbBy, rT: fingerR * 1.04, rB: baseR * 1.08 };
+      // 空白鍵由一隻或兩隻拇指負責時仍保持自然分距。
+      const rest = assigned[thumbId].some(code => code !== 'Space') ? computeFingerRestPos(thumbId) : null;
+      const thumbObj = { id: thumbId, tx: rest?.x ?? tTx, ty: rest?.y ?? (kSp.y + 1), bx: tBx, by: thumbBy, rT: fingerR * 1.04, rB: baseR * 1.08 };
       if (isLeft) fingers.push(thumbObj);
       else fingers.unshift(thumbObj);
     }

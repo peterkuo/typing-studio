@@ -12,14 +12,14 @@
 五大設計靈魂：
 
 1. **全螢幕零干擾、極致視覺舒適**
-   - 嚴格 `100vh` 單頁零捲動構圖；練習時頂部工具列自動收縮（Overlay 浮層，展開絕不推動下方排版）。
+   - 嚴格 `100vh` 單頁零捲動構圖；一般視窗只在首次 F/J 引導後收合，重開預設展開，保留帳號的練習模式。選主分頁、細項或換行均不收合。低頻選項用浮層，小視窗主工具列可捲動，鍵盤配合剩餘高度縮放。進入全螢幕沉浸才切換專用排版，退出還原手動選擇。
    - 題目區**嚴格固定高度**，搭配水平＋垂直雙向等比縮放（`fitPromptToSingleLine`），絕不因題目字數多寡或開啟雙語釋義而撐開高度、晃動下方鍵盤。
-   - 預設極簡護眼（6 款低眩光配色）；**遊戲化激勵（連擊、星等、彩帶、等級、徽章）必須維持「可開關且預設關閉」**，不強迫干擾專注者。
+   - 預設極簡護眼（12 款主題）；**遊戲化激勵（連擊、星等、彩帶、等級、徽章）必須維持「可開關且預設關閉」**，不強迫干擾專注者。打錯只改色、不震屏。尊重系統減少動態效果，避免輸入時字重、寬度或位置跳動。
 2. **直覺且尊重人體工學的指法引導**
-   - 浮動半透明雙手必須依實際鍵盤 DOM 座標動態生成，讓 10 根手指平常**精準停在正確休息鍵位**（`A S D F` / `J K L ;` / `Space`），不因視窗縮放偏移。
+   - 浮動半透明雙手必須依實際鍵盤 DOM 座標動態生成，讓 10 根手指平常**精準停在正確休息鍵位**（`A S D F` / `J K L ;` / `Space`），不因視窗縮放偏移。只有分工改變的手指改用其可見負責鍵的中心平均，停用手指不畫。雙拇指共用空白鍵時保留自然分距。
    - 開啟浮動手形時自動隱藏多餘的指法文字提示；左手食指（薄荷綠）與右手食指（珊瑚粉）必須獨立分色。
    - 尊重小手、大手與個人習慣差異：以「標準教科書」為一鍵基準，同時允許逐鍵微調與 41 鍵迷你鍵盤任意自訂，且鍵盤分色、浮動手形與指尖連線箭頭永遠同步。
-3. **「練習鍵盤」與「介面語言」完全分離（全球化架構）**
+3. **17 種練習鍵盤、18 種介面、17 種釋義獨立選擇（全球化架構）**
    - 使用者可以自由組合「想練的鍵盤」與「習慣的介面語言」（例如：台灣學生用繁體中文介面練英文打字；外籍學習者用英文介面練台灣注音）。
    - 雙向詞彙學習：英文詞卡可勾選顯示簡短中文釋義，中文詞卡可勾選顯示簡短英文釋義，且兩者字體大小與視覺層級保持一致。
 4. **真實統計語料＋詞頻機率抽選**
@@ -34,7 +34,7 @@
 ## 二、專案結構與建置規則（務必遵守！）
 
 ```text
-typingStudio/
+typing-studio/
 ├── src/
 │   └── index.template.html      # HTML 原始碼模板（修改頁面結構一律改這裡！）
 ├── css/
@@ -42,7 +42,8 @@ typingStudio/
 │   └── style.css                # 12 款護眼／深色／高對比／WCAG AAA 色覺友善主題與動畫
 ├── js/
 │   ├── i18n.js                  # 主多語系字典（zh-TW / en / ja / ko / es）與 t()
-│   ├── i18n_global_full.js      # 全 17 國介面 100% 翻譯補丁（578+ keys）
+│   ├── i18n_global_full.js      # 多語系介面與動態文字補充
+│   ├── i18n_bn.js               # 孟加拉文僅介面，預設英文 QWERTY
 │   ├── keyboard.js              # 17 國鍵盤定義、Shift 層、缺指自適應雙手與對稱手掌 SVG
 │   ├── corpus.js / corpus_en.js # 台灣注音（7,505 詞）與英文（10,274 詞＋程式符號）
 │   ├── corpus_ja.js / ko / es   # 日文、韓文、西班牙文主詞庫（各 3,000+ 詞）
@@ -58,7 +59,12 @@ typingStudio/
 ├── scripts/
 │   └── build_seo_pages.js       # 自動產出 17 國 SEO 入口頁（lang/*/）＋ sitemap.xml ＋ robots.txt
 ├── build.js                     # 單檔打包腳本：產出 100% 離線 index.html（含 vm.Script 驗證）
-├── index.html                   # 【自動產出物】GitHub Pages 與 Ctrl+S 離線單檔（切勿手改！）
+├── index.html / offline.html    # 網頁與獨立下載檔，均由 build.js 產生
+├── js/download.js               # Ctrl+S、⌘S 與問號下載共用同一份乾淨檔案
+├── sw.js / versions.js          # 分頁與安裝快取隔離、歷史版本入口
+├── tools/                       # publish.mjs、history.mjs、語料校驗
+├── tests/ / history/            # 測試與已審查封存
+├── docs/HANDOFF.md              # 近期決策與驗收依據
 ├── CONTRIBUTING.md              # 歡迎魔改＆AI 協作開發指南（含可直接複製的 AI Prompt）
 ├── CLAUDE.md                    # 給 Claude Code / Codex / Cursor 等 AI 的快速接手入口
 ├── KEYBOARD_NOTES.md            # 各國鍵盤設計與字元拆解備忘
@@ -78,23 +84,24 @@ typingStudio/
    ```bash
    node --check js/app.js
    node build.js
+   node --test
+   node tools/verify-corpora.mjs
    ```
-4. **線上統計保護鎖**：GoatCounter 統計僅限 `location.hostname === 'peterkuo.github.io'` 載入，離線 `Ctrl + S` 單檔維持 0 外部請求。
-5. **本機實測滿意後才統一 commit／發布（重要！）**：
-   - 每次修改並執行 `node build.js` 驗證無外部 CDN 連線後，**不要自動執行 `git commit` 或 `git push`**，讓使用者直接重新整理本機 `index.html` 快速實測。
-   - **僅在使用者明確指示「存檔／commit」或「發布」時**，才分開執行 `git add`、`git commit` 與 `git push origin main`。
+4. **統計與離線**。主頁和 17 個入口由 scripts/build_seo_pages.js 產生固定路徑與標題，只在正式站前景連線時送計數，不含參數、片段或練習資料。下載檔在無快取斷網環境測試，不含更新、統計或私人資料。
+5. **先討論，再分開確認實作與發布**。依當輪指示和共用規範取得寫入鎖，預覽前先編下一版。明確同意實作後才修改、建置、測試與預覽。只同意存檔時僅提交核對過的檔案。另獲發布同意才用 node tools/publish.mjs，核對 GitHub main、Pages 部署與線上內容。使用者指定維護中心通知本機與公開清單負責人，交接時分別記錄更新結果。
+6. **驗收範圍**。共用邏輯變更須檢查 17 鍵盤的課程、詞彙、短句與聽寫選項，另查 18 語、12 主題、全螢幕及大字彈窗。檢查本機路徑、私人資料與授權。分開記錄模擬、實機、後台證據。保留五份 README 的開發故事，功能說明同步維護。
 
 ---
 
 ## 三、不可破壞的關鍵技術細節
 
 - **實體鍵位直讀（IME 免疫）**：`handleKeyDown` 必須繼續以 `KeyboardEvent.code` 判斷按鍵，不可改用 `e.key`，否則 Windows/macOS 中文輸入法選字框會干擾練習。
-- **零外部網路請求**：最終 `index.html` 不得引入任何外部 CDN（如 `cdn.tailwindcss.com`、`fonts.googleapis.com`、`jsdelivr`），確保斷網電腦秒開不跑版。
+- **離線檔零外部網路請求**：最終 `index.html` 不得引入任何外部 CDN（如 `cdn.tailwindcss.com`、`fonts.googleapis.com`、`jsdelivr`），確保斷網電腦秒開不跑版。
 - **音效規範**：
   - 本產品已核准在前景開啟音效時，保留 Web Audio 20 Hz、−100 dB 訊號（`startAudioKeepAlive`），降低 Windows 藍牙／HDMI 喇叭休眠漏音的機率。隱藏即停止訊號、暫停音訊，回前景依偏好預熱，首鍵只播一次。
   - 英文模式的 `Space` 永遠靜音。
-  - 「詞彙實戰」在語音模式（`zhuyin` / Voice TTS）下**不逐鍵發音**，只在拼完整個詞彙／單字時朗讀整個字詞。
-- **全站多語系規範**：任何新增的介面文字都必須在 `js/i18n.js` 同時補齊 `zh-TW` 與 `en`（並於 HTML 加上 `data-i18n` / `data-i18n-html` / `data-i18n-placeholder`，或在動態渲染中呼叫 `t()`），不可寫死單一語言。
+  - 「詞彙實戰」與「實境短句」在語音模式（`zhuyin` / Voice TTS）下**不逐鍵發音**，只在拼完整個詞彙／單字時朗讀整個字詞。
+- **全站多語系規範**：所有新增介面文字同步補齊 18 語，核對 `js/i18n.js`、`js/i18n_global_full.js`、`js/i18n_bn.js`（並於 HTML 加上 `data-i18n` / `data-i18n-html` / `data-i18n-placeholder`，或在動態渲染中呼叫 `t()`），不可寫死單一語言。
 - **資料向下相容**：`normalizeUserData()` 必須安全相容舊版 `localStorage` 與舊版 `.json` 帳號備份檔，不可因為新增欄位導致既有使用者進度遺失。
 
 ---
@@ -105,6 +112,6 @@ typingStudio/
   1. 在 `js/keyboard.js` 的 `LESSONS_BY_LAYOUT`、`buildKeyboardDOM()` 與符號映射表加入新鍵盤設定。
   2. 新增對應真實詞頻語料檔（如 `js/corpus_ja.js`）並於 `build.js` 與 `src/index.template.html` 引入。
   3. 在 `js/app.js` 的 `unlockedLessonByLayout`、`generateLessonDrill()`、`generateWordsDrill()` 與語音朗讀加入對應分支。
-- **新增介面語言**（如日文 `ja`、韓文 `ko`、西文 `es`）：
+- **新增介面語言**：
   1. 在 `js/i18n.js` 的 `UI_LANGUAGES` 與 `I18N` 補齊對應語系字典。
-  2. 在 `src/index.template.html` 的 `#drawer-uilang-select` 與 `#opt-uilang-select` 加上選項即可全站生效。
+  2. 同步歡迎頁、設定、安裝資訊、更新與下載說明。新增完整練習語言還需鍵盤、至少 3,000 個適齡真實詞彙、釋義、短句及權利證據。

@@ -186,6 +186,41 @@ function buildHreflangLinks() {
   return lines.join('\n');
 }
 
+// Only pass build-time paths to the counter. Never forward the query, fragment or document title.
+function countPublicVisit(path, title, entrances) {
+  if (location.origin !== 'https://peterkuo.github.io' ||
+      (location.pathname !== path && location.pathname !== path + 'index.html') ||
+      window.top !== window.self || !navigator.onLine) return;
+
+  // The language page already counted this navigation. A later reload is a new view.
+  if (entrances && document.referrer && window.performance?.getEntriesByType?.('navigation')[0]?.type !== 'reload') {
+    const from = new URL(document.referrer);
+    if (from.origin === location.origin && entrances.includes(from.pathname.replace(/index\.html$/, ''))) return;
+  }
+
+  function countVisit() {
+    if (document.visibilityState !== 'visible' || document.prerendering) return;
+    document.removeEventListener('visibilitychange', countVisit);
+    if (!navigator.onLine) return;
+    const endpoint = 'https://taione.goatcounter.com/count?p=' + path +
+      '&t=' + title + '&rnd=' + Math.random().toString(36).slice(2);
+    fetch(endpoint, {
+      mode: 'no-cors', credentials: 'omit', referrerPolicy: 'origin', cache: 'no-store'
+    }).catch(() => {});
+  }
+  document.addEventListener('visibilitychange', countVisit);
+  countVisit();
+}
+
+function pageViewScript(slug) {
+  const root = new URL(SITE_BASE).pathname + '/';
+  const paths = SEO_PAGES.map(p => root + 'lang/' + p.slug + '/');
+  const path = slug ? root + 'lang/' + slug + '/' : root;
+  const title = slug ? 'typing-studio-' + slug : 'typing-studio';
+  const args = [path, title, slug ? null : paths].map(v => JSON.stringify(v)).join(', ');
+  return '(' + countPublicVisit.toString() + ')(' + args + ');';
+}
+
 function buildSeoPageHtml(page) {
   const canonicalUrl = `${SITE_BASE}/lang/${page.slug}/`;
   const appUrl = `../../index.html?lang=${encodeURIComponent(page.uiLang)}&kb=${encodeURIComponent(page.kb)}`;
@@ -276,13 +311,7 @@ ${buildHreflangLinks()}
     </article>
   </main>
   <script>
-    if (location.hostname === 'peterkuo.github.io') {
-      var gc = document.createElement('script');
-      gc.async = true;
-      gc.setAttribute('data-goatcounter', 'https://taione.goatcounter.com/count');
-      gc.src = 'https://gc.zgo.at/count.js';
-      document.head.appendChild(gc);
-    }
+    ${pageViewScript(page.slug)}
   </script>
 </body>
 </html>
@@ -330,4 +359,4 @@ if (require.main === module) {
   buildSeoAssets();
 }
 
-module.exports = { buildSeoAssets, SEO_PAGES };
+module.exports = { buildSeoAssets, SEO_PAGES, pageViewScript };

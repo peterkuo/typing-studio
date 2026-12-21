@@ -30,11 +30,15 @@ The welcome screen matches the interface and practice keyboard to your browser�
 
 ---
 
+The first F/J exercise starts with three words and a collapsed toolbar. When you return, the toolbar opens in your last practice mode. Dictation can reveal the first two letters of each word. For Zhuyin and Korean, the hint shows the first two input symbols. Press Tab to reveal the word for 1.5 seconds. Reassigning keys moves the affected fingertips to the center of their assigned visible keys. The pressure balloon pops in place. Enable reduced motion in your system to limit animation.
+
+There are **17 practice keyboards and 18 interface languages**. Bengali uses English QWERTY. Japanese, Korean, Spanish, German and French phrases now pair practice patterns with corresponding Chinese and English glosses. These combinations have not all been reviewed by native speakers.
+
 ## Privacy and page views
 
 Practice records are stored in this browser. Results, classroom links and online races can disclose information to others. Multiplayer uses public MQTT brokers operated by EMQX or HiveMQ. Use a nickname and keep personal information out of shared content.
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/typing-studio/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under fixed paths for the main page and the 17 language entry pages. When the browser identifies a same-site language entry as the referrer, opening the main page from there counts just the entry. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
 
 ## 🎯 Why Typing Studio?
 
@@ -47,7 +51,7 @@ On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) co
    - Host a room with a **6-char Room Code** & 1-click invite link (`?room=XXXXXX`)—no backend setup, zero external JS CDN, and zero network requests during normal offline practice.
    - Choose from **4 race modes** across all 17 keyboards: High-Freq Words, Full-Deck Pro Race, Beginner Home-Row (Lessons 1–3), or Custom Article Sprint, with synchronized **3-2-1 countdown**, live multi-lane F1 cars, and instant podium.
 3. **🎮 Opt-In Modular Gamification Plugins & 13 LINE-Sticker Desktop Pets / Cultural Mascots (Default OFF)**
-   - Keep the eye-care minimalist UI by default, or enable modular plugins: **Last 10s Live Burst Meter**, **30-Combo Full-Screen Poppers & Fireworks**, **Pressure Balloon (5 misses = BOOM + screen shake)**, **Performance-Linked Cheers / Playful Trash-Talk**, **60fps Adaptive F1 Ghost Racer**, **Local Top 10 Leaderboard**, and **13 Cel-Shaded LINE-Sticker Desktop Pets & World Cultural Mascots** (Cat, Shiba Puppy, Baby Dino, Hamster, Capybara, Penguin, Panda, UFO, 🇯🇵 Ninja, 🇹🇼 Taiwan Boba, 🇰🇷 Taekwondo Tiger, 🇮🇳 Festive Elephant, 🇺🇸 Cowboy).
+   - Keep the eye-care minimalist UI by default, or enable modular plugins: **Last 10s Live Burst Meter**, **30-Combo Full-Screen Poppers & Fireworks**, **Pressure Balloon (pops on the fifth miss)**, **Performance-Linked Cheers / Playful Trash-Talk**, **60fps Adaptive F1 Ghost Racer**, **Local Top 10 Leaderboard**, and **13 Cel-Shaded LINE-Sticker Desktop Pets & World Cultural Mascots** (Cat, Shiba Puppy, Baby Dino, Hamster, Capybara, Penguin, Panda, UFO, 🇯🇵 Ninja, 🇹🇼 Taiwan Boba, 🇰🇷 Taekwondo Tiger, 🇮🇳 Festive Elephant, 🇺🇸 Cowboy).
 4. **Serverless Teacher Assignment Studio, 10-Second Batch Grader & Class Leaderboard Posters**
    - Create **Lv.1–Lv.4 assignments** (including **Lv.4 Full Article Typing** across all 17 keyboards) with real-time compatibility checks and 1-click cleanup.
    - Students submit tamper-evident codes (`TS1|...`); teachers batch-grade the whole class in 10 seconds, export Excel `.csv`, download **Class Leaderboard Poster PNGs**, or share static **`#lb=...` podium links**.
@@ -63,7 +67,7 @@ On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) co
    - **WCAG 1.4.1 AAA Colorblind-Safe Mode (`👁️`)**: Triple-encoded with **Okabe-Ito hues × alternating column luminance × non-color geometric markers & border styles (`●▲■◆★`, dashed/double/solid)** + striped error feedback—fully accessible for **Protanopia, Deuteranopia, Tritanopia, and Achromatopsia (grayscale)**.
    - **🖐️ Adaptive Missing-Finger, One-Handed Touch Typing & 3-Way Spacebar Thumbs**: 1-click **Left-Hand Only / Right-Hand Only** presets, **Left / Right / Both-Thumbs Spacebar selector**, and **10-finger active toggle** with automatic key reassignment. Unused fingers and empty palms are **completely hidden**, and active fingers dynamically rest at the ergonomic centroid of their assigned keys—plus **Fullscreen Immersion**, **iPad/tablet touch**, and **41-Key Mastery Heatmaps**.
 8. **True 100% Offline Single File (`Ctrl + S`), PWA Desktop App & Persistent Custom Decks**
-   - No third-party scripts or ads. The offline copy has no telemetry. Press `Ctrl + S` on the live page to save a single portable `.html` file (~3.3 MB) for USB drives or air-gapped computer labs, or install it as a standalone **PWA Desktop App** in Chrome / Edge.
+   - No third-party scripts or ads. The offline copy has no telemetry. Press `Ctrl + S` on the live page to save a single portable `.html` file (~3.9 MB) for USB drives or air-gapped computer labs, or install it as a standalone **PWA Desktop App** in Chrome / Edge.
    - Custom imported wordlists (`apple,蘋果`) persist automatically per keyboard in `localStorage` and travel with `.json` profile backups.
 
 ---

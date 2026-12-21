@@ -98,13 +98,30 @@
     </article>
   </main>
   <script>
-    if (location.hostname === 'peterkuo.github.io') {
-      var gc = document.createElement('script');
-      gc.async = true;
-      gc.setAttribute('data-goatcounter', 'https://taione.goatcounter.com/count');
-      gc.src = 'https://gc.zgo.at/count.js';
-      document.head.appendChild(gc);
-    }
+    (function countPublicVisit(path, title, entrances) {
+  if (location.origin !== 'https://peterkuo.github.io' ||
+      (location.pathname !== path && location.pathname !== path + 'index.html') ||
+      window.top !== window.self || !navigator.onLine) return;
+
+  // The language page already counted this navigation. A later reload is a new view.
+  if (entrances && document.referrer && window.performance?.getEntriesByType?.('navigation')[0]?.type !== 'reload') {
+    const from = new URL(document.referrer);
+    if (from.origin === location.origin && entrances.includes(from.pathname.replace(/index\.html$/, ''))) return;
+  }
+
+  function countVisit() {
+    if (document.visibilityState !== 'visible' || document.prerendering) return;
+    document.removeEventListener('visibilitychange', countVisit);
+    if (!navigator.onLine) return;
+    const endpoint = 'https://taione.goatcounter.com/count?p=' + path +
+      '&t=' + title + '&rnd=' + Math.random().toString(36).slice(2);
+    fetch(endpoint, {
+      mode: 'no-cors', credentials: 'omit', referrerPolicy: 'origin', cache: 'no-store'
+    }).catch(() => {});
+  }
+  document.addEventListener('visibilitychange', countVisit);
+  countVisit();
+})("/typing-studio/lang/it/", "typing-studio-it", null);
   </script>
 </body>
 </html>

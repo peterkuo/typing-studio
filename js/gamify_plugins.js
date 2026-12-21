@@ -3,7 +3,7 @@
  * Typing Studio — 模組化遊戲激勵外掛系統 (Event Bus + 分組單選外掛)
  * 100% 純前端離線（零外部 CDN、Web Audio 即時合成音效）
  * 分組設計（避免畫面過花）：
- *   - 視覺特效組 (visualFx, 單選)：'off' | 'fireworks' (每30連擊滿屏拉炮煙花) | 'balloons' (壓力氣球：慢速升空、錯5次爆炸震屏)
+ *   - 視覺特效組 (visualFx, 單選)：'off' | 'fireworks' (每30連擊滿屏拉炮煙花) | 'balloons' (壓力氣球：慢速升空、錯5次局部爆破)
  *   - 語氣彈幕組 (voiceFx,  單選)：'off' | 'cheers' (表現連動陽光加油) | 'taunts' (表現連動可愛垃圾話)
  *   - 獨立開關：rolling10s (過去10秒即時爆發儀表)、fxSound (特效合成音效)
  * ============================================================
@@ -72,7 +72,7 @@ const GamifyRuntime = {
   balloon: {
     el: null,
     yRatio: 0,      // 0 = 底部, 1 = 頂部飛走
-    mistakes: 0,    // 0..5（達 5 爆炸震屏）
+    mistakes: 0,    // 0..5（達 5 局部爆破）
     popping: false,
     respawnAt: 0,
     side: 'right'
@@ -286,6 +286,16 @@ function updateRolling10sHUD() {
 }
 
 // ==================== 模組 2：🎆 30 連擊滿屏雙側拉炮＋多點煙花秀 ====================
+const motionPreference = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)');
+function reduceMotion() {
+  return !!motionPreference?.matches;
+}
+motionPreference?.addEventListener?.('change', () => {
+  updatePressureBalloonPosition();
+  syncGamifyPetRuntime();
+  updateGhostRacerTrack();
+});
+
 const FxCanvasEngine = {
   canvas: null,
   ctx: null,
@@ -311,7 +321,7 @@ const FxCanvasEngine = {
     return this.ctx;
   },
   addParticles(list) {
-    if (!this.ensure()) return;
+    if (reduceMotion() || !this.ensure()) return;
     this.particles.push(...list);
     if (this.particles.length > 420) {
       this.particles.splice(0, this.particles.length - 420);
@@ -324,6 +334,7 @@ const FxCanvasEngine = {
     const w = this.canvas.width;
     const h = this.canvas.height;
     ctx.clearRect(0, 0, w, h);
+    if (reduceMotion()) { this.particles.length = 0; this.rafId = null; return; }
 
     const alive = [];
     for (let i = 0; i < this.particles.length; i++) {
@@ -444,6 +455,7 @@ function spawnFireworkShell(cx, cy) {
 }
 
 function spawnFireworkBurst() {
+  if (reduceMotion()) return;
   const w = window.innerWidth;
   const h = window.innerHeight;
   spawnFullScreenPoppers();
@@ -452,7 +464,7 @@ function spawnFireworkBurst() {
   setTimeout(() => spawnFireworkShell(w * (0.38 + Math.random() * 0.24), h * (0.14 + Math.random() * 0.14)), 320);
 }
 
-// ==================== 模組 3：🎈 壓力氣球挑戰（固定氣球形狀・慢速升空・錯 5 次爆炸震屏） ====================
+// ==================== 模組 3：🎈 壓力氣球挑戰（固定氣球形狀・慢速升空・錯 5 次局部爆破） ====================
 function removePressureBalloon() {
   const b = GamifyRuntime.balloon;
   if (b.el) {
@@ -491,16 +503,13 @@ function spawnPressureBalloon() {
 function updatePressureBalloonPosition() {
   const b = GamifyRuntime.balloon;
   if (!b.el || b.popping) return;
+  if (reduceMotion()) {
+    b.el.style.transform = 'translateY(-150px)';
+    return;
+  }
   const travelPx = (window.innerHeight + 160) * b.yRatio;
   const swayPx = Math.sin(b.yRatio * Math.PI * 5) * 14;
   b.el.style.transform = `translate3d(${swayPx.toFixed(1)}px, -${travelPx.toFixed(1)}px, 0)`;
-}
-
-function triggerScreenShake() {
-  document.body.classList.remove('fx-screen-shake');
-  void document.body.offsetWidth;
-  document.body.classList.add('fx-screen-shake');
-  setTimeout(() => document.body.classList.remove('fx-screen-shake'), 520);
 }
 
 function handlePressureBalloonMistake() {
@@ -516,36 +525,13 @@ function handlePressureBalloonMistake() {
     if (badge) badge.textContent = `${b.mistakes} / 5`;
     playGamifySynth('inflate', { stage: b.mistakes });
   } else {
-    // 第 5 次錯誤：大爆炸＋碎屑四散＋全畫面震動！
+    // 第 5 次錯誤只在氣球原地爆破。
     b.popping = true;
-    const r = b.el.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height / 2;
-    const colors = ['#ef4444', '#f97316', '#facc15', '#fb7185', '#ffffff'];
-    const shards = [];
-    for (let i = 0; i < 30; i++) {
-      const ang = (Math.PI * 2 * i) / 30 + (Math.random() - 0.5) * 0.25;
-      const spd = 6 + Math.random() * 11;
-      shards.push({
-        x: cx, y: cy,
-        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 2,
-        drag: 0.94, gravity: 0.24,
-        w: 8 + Math.random() * 6, h: 12 + Math.random() * 8,
-        size: 5 + Math.random() * 4,
-        rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.35,
-        flipSpeed: 0.2,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        shape: i % 2 === 0 ? 'ribbon' : 'circle',
-        age: 0, life: 42 + Math.floor(Math.random() * 18)
-      });
-    }
-    FxCanvasEngine.addParticles(shards);
     const icon = b.el.querySelector('.fx-pressure-balloon-icon');
     if (icon) icon.textContent = '💥';
     if (badge) badge.textContent = 'BOOM!';
     b.el.classList.add('is-popping');
     playGamifySynth('boom');
-    triggerScreenShake();
     const deadEl = b.el;
     setTimeout(() => {
       deadEl.remove();
@@ -811,7 +797,7 @@ TypingEventBus.on('mistake', ({ prevCombo, now }) => {
   if (isGamifyPluginEnabled('rolling10s')) updateRolling10sHUD();
   if (isGamifyPluginEnabled('ghostRacer')) updateGhostRacerTrack();
 
-  // 🎈 壓力氣球：累積錯誤膨脹，第 5 次爆炸＋全畫面震動
+  // 🎈 壓力氣球：累積錯誤膨脹，第 5 次局部爆破
   if (getActiveVisualFx() === 'balloons') {
     handlePressureBalloonMistake();
   }
@@ -869,10 +855,10 @@ function getGhostBaseKpm() {
 }
 
 function ensureGhostRafLoop() {
-  if (GamifyRuntime.ghost.rafId) return;
+  if (reduceMotion() || GamifyRuntime.ghost.rafId) return;
   const step = () => {
     if (
-      !isGamifyPluginEnabled('ghostRacer')
+      reduceMotion() || !isGamifyPluginEnabled('ghostRacer')
       || typeof state === 'undefined'
       || !state.startTime
       || (state.tab !== 'lessons' && state.tab !== 'words')

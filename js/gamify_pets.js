@@ -1185,7 +1185,6 @@ const PetEngine = {
           if (this.activeType === 'dino' && this.state === 'sprint') {
             this.enterState('bonk', 760);
             if (typeof playGamifySynth === 'function') playGamifySynth('boom');
-            if (typeof triggerScreenShake === 'function') triggerScreenShake();
           } else {
             this.dir = -this.dir;
           }
@@ -1205,7 +1204,7 @@ const PetEngine = {
 function syncGamifyPetRuntime() {
   if (typeof getGamifyPluginsState !== 'function') return;
   const p = getGamifyPluginsState();
-  PetEngine.setType(p.petFx || 'off');
+  PetEngine.setType(reduceMotion() ? 'off' : (p.petFx || 'off'));
 }
 
 if (typeof TypingEventBus !== 'undefined') {

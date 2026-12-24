@@ -242,6 +242,8 @@ function buildSeoPageHtml(page) {
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Any (Web Browser, Offline HTML)',
     isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: { '@type': 'Person', name: 'TaiOne', url: 'https://peterkuo.github.io/' },
     inLanguage: page.htmlLang,
     description: page.desc
   });
@@ -250,12 +252,14 @@ function buildSeoPageHtml(page) {
 <html lang="${page.htmlLang}"${dirAttr}>
 <head>
   <meta charset="UTF-8">
+  <meta name="author" content="TaiOne">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(page.title)}</title>
   <meta name="description" content="${escapeHtml(page.desc)}">
   <link rel="canonical" href="${canonicalUrl}">
 ${buildHreflangLinks()}
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TaiOne · Typing Studio">
   <meta property="og:title" content="${escapeHtml(page.title)}">
   <meta property="og:description" content="${escapeHtml(page.desc)}">
   <meta property="og:url" content="${canonicalUrl}">

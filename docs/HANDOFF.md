@@ -1,5 +1,11 @@
 # typing-studio 交接紀錄
 
+## v015 多語文案數字勘誤與發布（2026-12-25）
+
+- 使用者授權不影響使用者流程的穩定性修復與勘誤由 AI 採專家角度直接決定與修正。本輪將 `src/index.template.html`、`js/i18n.js`、`js/i18n_global_full.js` 共 79 處舊數字文案（`15 國`→`17 國`、`14 國`→`16 國`、`15×15`→`17×17`、`3 款分享卡`→`5 款`）同步修正，預編 `v015` 並重建 `index.html`、`offline.html`。
+- 專家拍板定案（已載入 `docs/KNOWLEDGE.md`，無須再討論）：R042 維持僅放 `？` 彈窗頂端、R053 維持現有高動機分享入口（戰報卡／作業／班級榜／多人房）、手機 390×844 依 R019 維持現狀。
+- 前版 `v014`（`90d8659`）已推送 `origin/main` 並於 GitHub Pages 完成建置（`2026-12-24T18:31:30Z`），本機清單 `webApps.html` 已刷新；`publish-app.mjs typing-studio --sync` 因本機直連 `peterkuo.github.io:443` 逾時未完成公開目錄同步，待網路可連 `github.io` 後一併隨發布完成。
+
 ## v014 規範檢查、修補與發布（2026-12-25）
 
 - 使用者核准本輪收尾、`git` 本機提交、`gh` 發布並同步兩份清單，以及將本輪建議送交共通規範立案。依規範將有產品修改之版本自 `v013`（`5817d48`）預編為 `v014`，並以 `node build.js` 重建 `index.html`、`offline.html`、17 個 `lang/*/index.html`、`sitemap.xml` 與 `robots.txt`。

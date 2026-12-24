@@ -861,7 +861,7 @@
 
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div class="flex-1">
-            <div data-i18n="optGlossTitle" class="font-bold">詞彙釋義語言（15×15 跨語對照）</div>
+            <div data-i18n="optGlossTitle" class="font-bold">詞彙釋義語言（17×17 跨語對照）</div>
             <div data-i18n="optGlossDesc" class="text-xs opacity-65">自動模式：鍵盤與介面同語言時預設關閉、不同語言時自動顯示介面語言；亦可手動指定任意語言或關閉。</div>
           </div>
           <select id="opt-gloss-select" class="text-xs sm:text-sm font-bold rounded-xl px-3 py-1.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer shrink-0"></select>
@@ -1214,7 +1214,7 @@
         <!-- Lv.4 完整文章輸入 -->
         <label id="hw-create-article-wrap" class="flex flex-col gap-1">
           <div class="flex items-center justify-between gap-2">
-            <span data-i18n="hwFieldArticle" class="font-bold">貼上要學生完整抄打的文章（支援 15 國語言，中文自動轉注音鍵位）</span>
+            <span data-i18n="hwFieldArticle" class="font-bold">貼上要學生完整抄打的文章（支援 17 國語言，中文自動轉注音鍵位）</span>
             <button id="btn-hw-sample-article" type="button" data-i18n="hwSampleBtn" class="px-2 py-0.5 rounded-lg border border-slate-400/30 hover:border-sky-500 text-[11px] font-bold transition">✨ 填入範例文章</button>
           </div>
           <textarea id="hw-create-article" rows="4" data-i18n-placeholder="hwArticlePh" placeholder="請貼上文章全文（例如：今天天氣很好，我們一起去圖書館看書並練習盲打。）" class="rounded-xl p-3 border border-slate-400/30 bg-transparent text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
@@ -1517,13 +1517,13 @@
       <div id="about-pane-guide" class="flex flex-col gap-3 text-xs leading-relaxed">
         <!-- 重點專區：發音與音效完整說明 -->
         <div class="rounded-xl p-4 border border-sky-500/35 bg-sky-500/10 flex flex-col gap-1.5">
-          <div data-i18n="guideVoiceTitle" class="font-bold text-sm text-sky-700 dark:text-sky-300">🔊 語音朗讀與 15 國發音完整說明</div>
+          <div data-i18n="guideVoiceTitle" class="font-bold text-sm text-sky-700 dark:text-sky-300">🔊 語音朗讀與 17 國發音完整說明</div>
           <div data-i18n-html="guideVoiceBodyHtml" class="opacity-90 flex flex-col gap-1.5">
             <div><b>・三種音效模式</b>（第 3 列或「⚙️ 設定 → 音效回饋」可切換）：<b>語音朗讀</b>（課程念符號／字母；「詞彙實戰」不在逐鍵發音，而是<b>拼完整個字詞時自動朗讀母語發音</b>）、<b>鋼琴音階</b>（悅耳音高提示）、<b>輕快敲擊音</b>（零延遲專注；英文空白鍵一律靜音）。</div>
-            <div><b>・隨時重聽發音與退回上詞</b>：開啟「按鍵語音」時，虛擬鍵盤右側會出現 <b>ENTER 🔊</b>，空白鍵也會標示 🔊。<b>英／日／韓／歐等 14 國</b>打字中按 <b>Space</b> 聽「目前單字」、隨時按 <b>Enter</b> 重聽「上一個剛打完的單字」（就算已手快進到下一個詞或新行也能聽）；<b>台灣注音</b>兩鍵相反：按 <b>Enter</b> 聽「目前詞彙」、剛進新詞尚未打注音前按 <b>Space</b> 重聽「上一個詞」（不扣分）。詞彙實戰隨時按 <b>Backspace（⌫）</b>可退回上一個詞，並記憶最近 10 行可跨行回退！</div>
+            <div><b>・隨時重聽發音與退回上詞</b>：開啟「按鍵語音」時，虛擬鍵盤右側會出現 <b>ENTER 🔊</b>，空白鍵也會標示 🔊。<b>英／日／韓／歐等 16 國</b>打字中按 <b>Space</b> 聽「目前單字」、隨時按 <b>Enter</b> 重聽「上一個剛打完的單字」（就算已手快進到下一個詞或新行也能聽）；<b>台灣注音</b>兩鍵相反：按 <b>Enter</b> 聽「目前詞彙」、剛進新詞尚未打注音前按 <b>Space</b> 重聽「上一個詞」（不扣分）。詞彙實戰隨時按 <b>Backspace（⌫）</b>可退回上一個詞，並記憶最近 10 行可跨行回退！</div>
             <div><b>・為什麼某個語言沒發音？</b> 本工具 100% 純前端離線，發音使用瀏覽器與作業系統內建語音引擎；若本機尚未安裝該國語音包，程式會自動改回敲擊音提示。</div>
-            <div><b>・啟用 15 國母語發音最快方法</b>：<br>
-              &nbsp;&nbsp;1. <b>首推免安裝（連網）</b>：改用 Windows 內建 <b>Microsoft Edge</b> 開啟，免裝套件即內建全部 15 國自然雲端語音！<br>
+            <div><b>・啟用 17 國母語發音最快方法</b>：<br>
+              &nbsp;&nbsp;1. <b>首推免安裝（連網）</b>：改用 Windows 內建 <b>Microsoft Edge</b> 開啟，免裝套件即內建全部 17 國自然雲端語音！<br>
               &nbsp;&nbsp;2. <b>Windows 10/11 離線語音包</b>：按 <b>Win+I</b> → 時間與語言 → 語音 →「<b>管理語音</b>」→ 新增語音（安裝完完全重開瀏覽器）。<br>
               &nbsp;&nbsp;3. <b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音。
             </div>
@@ -1537,8 +1537,8 @@
             <div data-i18n="guideCard1Body" class="opacity-80">「課程練習」從基準鍵 F／J 循序練完 41 鍵；「詞彙實戰」採用真實詞頻語料抽選，還可在詞庫選單點「＋自訂匯入」貼上自己的單字表（支援「apple,蘋果」或「圖書館,library」格式）。</div>
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
-            <div data-i18n="guideCard2Title" class="font-bold text-sm">🌐 15×15×15 自由混搭與語言精簡</div>
-            <div data-i18n="guideCard2Body" class="opacity-80">第 1 列「⌨️ 鍵盤」與「🌐 語系」完全獨立，可自由混搭 15 國鍵盤、介面與詞彙釋義（例如中文介面練日文並看中文釋義）。若只想練特定幾種語言，可在「設定 → 顯示語言篩選」精簡選單。</div>
+            <div data-i18n="guideCard2Title" class="font-bold text-sm">🌐 17×17×17 自由混搭與語言精簡</div>
+            <div data-i18n="guideCard2Body" class="opacity-80">第 1 列「⌨️ 鍵盤」與「🌐 語系」完全獨立，可自由混搭 17 國鍵盤、介面與詞彙釋義（例如中文介面練日文並看中文釋義）。若只想練特定幾種語言，可在「設定 → 顯示語言篩選」精簡選單。</div>
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
             <div data-i18n="guideCard3Title" class="font-bold text-sm">⌨️ 實體鍵位直讀與輸入法提醒</div>
@@ -1546,7 +1546,7 @@
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
             <div data-i18n="guideCard4Title" class="font-bold text-sm">🖐️ 個人指法自訂與分鍵盤獨立熱圖</div>
-            <div data-i18n="guideCard4Body" class="opacity-80">在「設定」可調整大手／小手慣用指法或點 41 鍵迷你鍵盤自由改鍵，鍵盤分色與浮動雙手即時同步；「學習報告」為 15 國鍵盤各自獨立記錄 41 鍵紅黃綠熟練度熱圖與弱點一鍵特訓。</div>
+            <div data-i18n="guideCard4Body" class="opacity-80">在「設定」可調整大手／小手慣用指法或點 41 鍵迷你鍵盤自由改鍵，鍵盤分色與浮動雙手即時同步；「學習報告」為 17 國鍵盤各自獨立記錄 41 鍵紅黃綠熟練度熱圖與弱點一鍵特訓。</div>
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
             <div data-i18n="guideCard5Title" class="font-bold text-sm">🎨 12 款護眼配色、全螢幕與專注收合</div>
@@ -1557,7 +1557,7 @@
             <div data-i18n="guideCard6Body" class="opacity-80">免註冊、免後端！支援 Lv.1 基礎鍵位～Lv.4 完整文章抄打，一鍵產生分享連結或離線作業檔；收回學生防篡改交卷碼貼上即可 10 秒批次批改並匯出 Excel (.csv)。</div>
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
-            <div data-i18n="guideCard7Title" class="font-bold text-sm">📸 3 款成績單分享圖卡（16:9／9:16）</div>
+            <div data-i18n="guideCard7Title" class="font-bold text-sm">📸 5 款成績單分享圖卡（16:9／9:16）</div>
             <div data-i18n="guideCard7Body" class="opacity-80">支援「正式學園獎狀」、「遊戲段位戰報」與「文青文章打卡」，可一鍵切換橫式 16:9 或直式 9:16 限動版，100% 離線下載高畫質 PNG。</div>
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">

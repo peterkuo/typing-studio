@@ -2286,7 +2286,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
 
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div class="flex-1">
-            <div data-i18n="optGlossTitle" class="font-bold">詞彙釋義語言（15×15 跨語對照）</div>
+            <div data-i18n="optGlossTitle" class="font-bold">詞彙釋義語言（17×17 跨語對照）</div>
             <div data-i18n="optGlossDesc" class="text-xs opacity-65">自動模式：鍵盤與介面同語言時預設關閉、不同語言時自動顯示介面語言；亦可手動指定任意語言或關閉。</div>
           </div>
           <select id="opt-gloss-select" class="text-xs sm:text-sm font-bold rounded-xl px-3 py-1.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer shrink-0"></select>
@@ -2639,7 +2639,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
         <!-- Lv.4 完整文章輸入 -->
         <label id="hw-create-article-wrap" class="flex flex-col gap-1">
           <div class="flex items-center justify-between gap-2">
-            <span data-i18n="hwFieldArticle" class="font-bold">貼上要學生完整抄打的文章（支援 15 國語言，中文自動轉注音鍵位）</span>
+            <span data-i18n="hwFieldArticle" class="font-bold">貼上要學生完整抄打的文章（支援 17 國語言，中文自動轉注音鍵位）</span>
             <button id="btn-hw-sample-article" type="button" data-i18n="hwSampleBtn" class="px-2 py-0.5 rounded-lg border border-slate-400/30 hover:border-sky-500 text-[11px] font-bold transition">✨ 填入範例文章</button>
           </div>
           <textarea id="hw-create-article" rows="4" data-i18n-placeholder="hwArticlePh" placeholder="請貼上文章全文（例如：今天天氣很好，我們一起去圖書館看書並練習盲打。）" class="rounded-xl p-3 border border-slate-400/30 bg-transparent text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
@@ -2919,13 +2919,13 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
       <div id="about-pane-guide" class="flex flex-col gap-3 text-xs leading-relaxed">
         <!-- 重點專區：發音與音效完整說明 -->
         <div class="rounded-xl p-4 border border-sky-500/35 bg-sky-500/10 flex flex-col gap-1.5">
-          <div data-i18n="guideVoiceTitle" class="font-bold text-sm text-sky-700 dark:text-sky-300">🔊 語音朗讀與 15 國發音完整說明</div>
+          <div data-i18n="guideVoiceTitle" class="font-bold text-sm text-sky-700 dark:text-sky-300">🔊 語音朗讀與 17 國發音完整說明</div>
           <div data-i18n-html="guideVoiceBodyHtml" class="opacity-90 flex flex-col gap-1.5">
             <div><b>・三種音效模式</b>（第 3 列或「⚙️ 設定 → 音效回饋」可切換）：<b>語音朗讀</b>（課程念符號／字母；「詞彙實戰」不在逐鍵發音，而是<b>拼完整個字詞時自動朗讀母語發音</b>）、<b>鋼琴音階</b>（悅耳音高提示）、<b>輕快敲擊音</b>（零延遲專注；英文空白鍵一律靜音）。</div>
-            <div><b>・隨時重聽發音與退回上詞</b>：開啟「按鍵語音」時，虛擬鍵盤右側會出現 <b>ENTER 🔊</b>，空白鍵也會標示 🔊。<b>英／日／韓／歐等 14 國</b>打字中按 <b>Space</b> 聽「目前單字」、隨時按 <b>Enter</b> 重聽「上一個剛打完的單字」（就算已手快進到下一個詞或新行也能聽）；<b>台灣注音</b>兩鍵相反：按 <b>Enter</b> 聽「目前詞彙」、剛進新詞尚未打注音前按 <b>Space</b> 重聽「上一個詞」（不扣分）。詞彙實戰隨時按 <b>Backspace（⌫）</b>可退回上一個詞，並記憶最近 10 行可跨行回退！</div>
+            <div><b>・隨時重聽發音與退回上詞</b>：開啟「按鍵語音」時，虛擬鍵盤右側會出現 <b>ENTER 🔊</b>，空白鍵也會標示 🔊。<b>英／日／韓／歐等 16 國</b>打字中按 <b>Space</b> 聽「目前單字」、隨時按 <b>Enter</b> 重聽「上一個剛打完的單字」（就算已手快進到下一個詞或新行也能聽）；<b>台灣注音</b>兩鍵相反：按 <b>Enter</b> 聽「目前詞彙」、剛進新詞尚未打注音前按 <b>Space</b> 重聽「上一個詞」（不扣分）。詞彙實戰隨時按 <b>Backspace（⌫）</b>可退回上一個詞，並記憶最近 10 行可跨行回退！</div>
             <div><b>・為什麼某個語言沒發音？</b> 本工具 100% 純前端離線，發音使用瀏覽器與作業系統內建語音引擎；若本機尚未安裝該國語音包，程式會自動改回敲擊音提示。</div>
-            <div><b>・啟用 15 國母語發音最快方法</b>：<br>
-              &nbsp;&nbsp;1. <b>首推免安裝（連網）</b>：改用 Windows 內建 <b>Microsoft Edge</b> 開啟，免裝套件即內建全部 15 國自然雲端語音！<br>
+            <div><b>・啟用 17 國母語發音最快方法</b>：<br>
+              &nbsp;&nbsp;1. <b>首推免安裝（連網）</b>：改用 Windows 內建 <b>Microsoft Edge</b> 開啟，免裝套件即內建全部 17 國自然雲端語音！<br>
               &nbsp;&nbsp;2. <b>Windows 10/11 離線語音包</b>：按 <b>Win+I</b> → 時間與語言 → 語音 →「<b>管理語音</b>」→ 新增語音（安裝完完全重開瀏覽器）。<br>
               &nbsp;&nbsp;3. <b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音。
             </div>
@@ -2939,8 +2939,8 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
             <div data-i18n="guideCard1Body" class="opacity-80">「課程練習」從基準鍵 F／J 循序練完 41 鍵；「詞彙實戰」採用真實詞頻語料抽選，還可在詞庫選單點「＋自訂匯入」貼上自己的單字表（支援「apple,蘋果」或「圖書館,library」格式）。</div>
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
-            <div data-i18n="guideCard2Title" class="font-bold text-sm">🌐 15×15×15 自由混搭與語言精簡</div>
-            <div data-i18n="guideCard2Body" class="opacity-80">第 1 列「⌨️ 鍵盤」與「🌐 語系」完全獨立，可自由混搭 15 國鍵盤、介面與詞彙釋義（例如中文介面練日文並看中文釋義）。若只想練特定幾種語言，可在「設定 → 顯示語言篩選」精簡選單。</div>
+            <div data-i18n="guideCard2Title" class="font-bold text-sm">🌐 17×17×17 自由混搭與語言精簡</div>
+            <div data-i18n="guideCard2Body" class="opacity-80">第 1 列「⌨️ 鍵盤」與「🌐 語系」完全獨立，可自由混搭 17 國鍵盤、介面與詞彙釋義（例如中文介面練日文並看中文釋義）。若只想練特定幾種語言，可在「設定 → 顯示語言篩選」精簡選單。</div>
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
             <div data-i18n="guideCard3Title" class="font-bold text-sm">⌨️ 實體鍵位直讀與輸入法提醒</div>
@@ -2948,7 +2948,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
             <div data-i18n="guideCard4Title" class="font-bold text-sm">🖐️ 個人指法自訂與分鍵盤獨立熱圖</div>
-            <div data-i18n="guideCard4Body" class="opacity-80">在「設定」可調整大手／小手慣用指法或點 41 鍵迷你鍵盤自由改鍵，鍵盤分色與浮動雙手即時同步；「學習報告」為 15 國鍵盤各自獨立記錄 41 鍵紅黃綠熟練度熱圖與弱點一鍵特訓。</div>
+            <div data-i18n="guideCard4Body" class="opacity-80">在「設定」可調整大手／小手慣用指法或點 41 鍵迷你鍵盤自由改鍵，鍵盤分色與浮動雙手即時同步；「學習報告」為 17 國鍵盤各自獨立記錄 41 鍵紅黃綠熟練度熱圖與弱點一鍵特訓。</div>
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
             <div data-i18n="guideCard5Title" class="font-bold text-sm">🎨 12 款護眼配色、全螢幕與專注收合</div>
@@ -2959,7 +2959,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
             <div data-i18n="guideCard6Body" class="opacity-80">免註冊、免後端！支援 Lv.1 基礎鍵位～Lv.4 完整文章抄打，一鍵產生分享連結或離線作業檔；收回學生防篡改交卷碼貼上即可 10 秒批次批改並匯出 Excel (.csv)。</div>
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
-            <div data-i18n="guideCard7Title" class="font-bold text-sm">📸 3 款成績單分享圖卡（16:9／9:16）</div>
+            <div data-i18n="guideCard7Title" class="font-bold text-sm">📸 5 款成績單分享圖卡（16:9／9:16）</div>
             <div data-i18n="guideCard7Body" class="opacity-80">支援「正式學園獎狀」、「遊戲段位戰報」與「文青文章打卡」，可一鍵切換橫式 16:9 或直式 9:16 限動版，100% 離線下載高畫質 PNG。</div>
           </div>
           <div class="rounded-xl p-3.5 border border-slate-400/20 flex flex-col gap-1" style="background:var(--bg-surface-alt);">
@@ -4149,7 +4149,7 @@ const UI_LANGUAGES = [
 
 const I18N = {
   'zh-TW': {
-    docTitle: '多語盲打入門 | Typing Studio — 15 國鍵盤盲打與跨語詞彙學習',
+    docTitle: '多語盲打入門 | Typing Studio — 17 國鍵盤盲打與跨語詞彙學習',
     appTitle: '多語盲打入門',
     kbZhuyin: '🇹🇼 注音打字 (大千)',
     kbEnQwerty: '🔤 英文打字 (QWERTY)',
@@ -4176,21 +4176,21 @@ const I18N = {
     aboutTabAbout: 'ℹ️ 關於、隱私與授權',
     aboutSpiritTitle: '🇹🇼 來自臺灣的善意・永久免費・歡迎自由魔改',
     aboutSpiritBody: '這套軟體永久免費、絕不收費、零廣告，程式碼完全開源，非常歡迎大家自由魔改、客製化給學校或孩子使用！本專案來自臺灣，希望大家能多多喜歡臺灣，也願我們一起多做善事、傳遞善念，把好用與溫暖分享給世界。',
-    guideVoiceTitle: '🔊 語音朗讀與 15 國發音完整說明',
-    guideVoiceBodyHtml: '<div><b>・三種音效模式</b>（第 3 列或「⚙️ 設定 → 音效回饋」可切換）：<b>語音朗讀</b>（課程念符號／字母；「詞彙實戰」不在逐鍵發音，而是<b>拼完整個字詞時自動朗讀母語發音</b>）、<b>鋼琴音階</b>（悅耳音高提示）、<b>輕快敲擊音</b>（零延遲專注；英文空白鍵一律靜音）。</div><div><b>・隨時重聽發音與退回上詞</b>：開啟「按鍵語音」時，虛擬鍵盤右側會出現 <b>ENTER 🔊</b>，空白鍵也會標示 🔊。<b>英／日／韓／歐等 14 國</b>打字中按 <b>Space</b> 聽「目前單字」、隨時按 <b>Enter</b> 重聽「上一個剛打完的單字」（就算已手快進到下一個詞或新行也能聽）；<b>台灣注音</b>兩鍵相反：按 <b>Enter</b> 聽「目前詞彙」、剛進新詞尚未打注音前按 <b>Space</b> 重聽「上一個詞」（不扣分）。詞彙實戰隨時按 <b>Backspace（⌫）</b>可退回上一個詞，並記憶最近 10 行可跨行回退！</div><div><b>・為什麼某個語言沒發音？</b> 本工具 100% 純前端離線，發音使用瀏覽器與作業系統內建語音引擎；若本機尚未安裝該國語音包，程式會自動改回敲擊音提示。</div><div><b>・啟用 15 國母語發音最快方法</b>：<br>&nbsp;&nbsp;1. <b>首推免安裝（連網）</b>：改用 Windows 內建 <b>Microsoft Edge</b> 開啟，免裝套件即內建全部 15 國自然雲端語音！<br>&nbsp;&nbsp;2. <b>Windows 10/11 離線語音包</b>：按 <b>Win+I</b> → 時間與語言 → 語音 →「<b>管理語音</b>」→ 新增語音（安裝完完全重開瀏覽器）。<br>&nbsp;&nbsp;3. <b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音。</div><div><b>・立即測試</b>：點「⚙️ 設定」→ 音效回饋旁的「<b>🔊 試聽</b>」即可用該鍵盤語言念一句招呼語，確認發音是否就緒（亦內建防喇叭休眠保活，避免藍牙／HDMI 吃音）。</div>',
+    guideVoiceTitle: '🔊 語音朗讀與 17 國發音完整說明',
+    guideVoiceBodyHtml: '<div><b>・三種音效模式</b>（第 3 列或「⚙️ 設定 → 音效回饋」可切換）：<b>語音朗讀</b>（課程念符號／字母；「詞彙實戰」不在逐鍵發音，而是<b>拼完整個字詞時自動朗讀母語發音</b>）、<b>鋼琴音階</b>（悅耳音高提示）、<b>輕快敲擊音</b>（零延遲專注；英文空白鍵一律靜音）。</div><div><b>・隨時重聽發音與退回上詞</b>：開啟「按鍵語音」時，虛擬鍵盤右側會出現 <b>ENTER 🔊</b>，空白鍵也會標示 🔊。<b>英／日／韓／歐等 16 國</b>打字中按 <b>Space</b> 聽「目前單字」、隨時按 <b>Enter</b> 重聽「上一個剛打完的單字」（就算已手快進到下一個詞或新行也能聽）；<b>台灣注音</b>兩鍵相反：按 <b>Enter</b> 聽「目前詞彙」、剛進新詞尚未打注音前按 <b>Space</b> 重聽「上一個詞」（不扣分）。詞彙實戰隨時按 <b>Backspace（⌫）</b>可退回上一個詞，並記憶最近 10 行可跨行回退！</div><div><b>・為什麼某個語言沒發音？</b> 本工具 100% 純前端離線，發音使用瀏覽器與作業系統內建語音引擎；若本機尚未安裝該國語音包，程式會自動改回敲擊音提示。</div><div><b>・啟用 17 國母語發音最快方法</b>：<br>&nbsp;&nbsp;1. <b>首推免安裝（連網）</b>：改用 Windows 內建 <b>Microsoft Edge</b> 開啟，免裝套件即內建全部 17 國自然雲端語音！<br>&nbsp;&nbsp;2. <b>Windows 10/11 離線語音包</b>：按 <b>Win+I</b> → 時間與語言 → 語音 →「<b>管理語音</b>」→ 新增語音（安裝完完全重開瀏覽器）。<br>&nbsp;&nbsp;3. <b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音。</div><div><b>・立即測試</b>：點「⚙️ 設定」→ 音效回饋旁的「<b>🔊 試聽</b>」即可用該鍵盤語言念一句招呼語，確認發音是否就緒（亦內建防喇叭休眠保活，避免藍牙／HDMI 吃音）。</div>',
     guideCard1Title: '🎯 課程練習、詞彙實戰與自訂匯入',
     guideCard1Body: '「課程練習」從基準鍵 F／J 循序練完 41 鍵；「詞彙實戰」採用真實詞頻語料抽選，還可在詞庫選單點「＋自訂匯入」貼上自己的單字表（支援「apple,蘋果」或「圖書館,library」格式）。',
     guideCard2Title: '🌐 17×17×17 自由混搭與語言精簡',
-    guideCard2Body: '第 1 列「⌨️ 鍵盤」與「🌐 語系」完全獨立，可自由混搭 15 國鍵盤、介面與詞彙釋義（例如中文介面練日文並看中文釋義）。若只想練特定幾種語言，可在「設定 → 顯示語言篩選」精簡選單。',
+    guideCard2Body: '第 1 列「⌨️ 鍵盤」與「🌐 語系」完全獨立，可自由混搭 17 國鍵盤、介面與詞彙釋義（例如中文介面練日文並看中文釋義）。若只想練特定幾種語言，可在「設定 → 顯示語言篩選」精簡選單。',
     guideCard3Title: '⌨️ 實體鍵位直讀與輸入法提醒',
     guideCard3Body: '直接偵測實體按鍵位置，一般情況不需切換輸入法；若系統輸入法（如注音、無蝦米）仍跳出選字框攔截按鍵，請先切回系統「英文／直接輸入」模式即可順暢練習。',
     guideCard4Title: '🖐️ 個人指法自訂與分鍵盤獨立熱圖',
-    guideCard4Body: '在「設定」可調整大手／小手慣用指法或點 41 鍵迷你鍵盤自由改鍵，鍵盤分色與浮動雙手即時同步；「學習報告」為 15 國鍵盤各自獨立記錄 41 鍵紅黃綠熟練度熱圖與弱點一鍵特訓。',
+    guideCard4Body: '在「設定」可調整大手／小手慣用指法或點 41 鍵迷你鍵盤自由改鍵，鍵盤分色與浮動雙手即時同步；「學習報告」為 17 國鍵盤各自獨立記錄 41 鍵紅黃綠熟練度熱圖與弱點一鍵特訓。',
     guideCard5Title: '🎨 12 款護眼配色、全螢幕與專注收合',
     guideCard5Body: '提供柔和淺色、深色護眼、高對比與色覺友善等 12 款主題，並可自訂無障礙調色盤；點左上「▲ 收合」或第 3 列「⛶ 全螢幕」可無干擾專注練習，並隨時開關浮動手形、大字體與遊戲激勵。',
     guideCard6Title: '👩‍🏫 老師出作業（Lv.1～4）與 10 秒批次批改',
     guideCard6Body: '免註冊、免後端！支援 Lv.1 基礎鍵位～Lv.4 完整文章抄打，一鍵產生分享連結或離線作業檔；收回學生防篡改交卷碼貼上即可 10 秒批次批改並匯出 Excel (.csv)。',
-    guideCard7Title: '📸 3 款成績單分享圖卡（16:9／9:16）',
+    guideCard7Title: '📸 5 款成績單分享圖卡（16:9／9:16）',
     guideCard7Body: '支援「正式學園獎狀」、「遊戲段位戰報」與「文青文章打卡」，可一鍵切換橫式 16:9 或直式 9:16 限動版，100% 離線下載高畫質 PNG。',
     guideCard8Title: '💾 網址參數與帳號移轉',
     guideCard8Body: '線上版支援網址直達參數 ?lang=介面語系&kb=鍵盤（例：?lang=zh-TW&kb=zhuyin、?lang=zh-TW&kb=ja_romaji）與 #hw=作業碼；右上角「👤 帳號」支援多學生與 .json 移轉。',
@@ -4225,7 +4225,7 @@ const I18N = {
     hwFieldPassSpeed: '最低速度門檻 (0=不限)',
     hwFieldWords: '指定生字／單字表（選填，留空則自動抽內建詞庫）',
     hwWordsPh: 'apple,蘋果\nlibrary,圖書館',
-    hwFieldArticle: '貼上要學生完整抄打的文章（支援 15 國語言，中文自動轉注音鍵位）',
+    hwFieldArticle: '貼上要學生完整抄打的文章（支援 17 國語言，中文自動轉注音鍵位）',
     hwSampleBtn: '✨ 填入範例文章',
     hwArticlePh: '請貼上文章全文（例如：今天天氣很好，我們一起去圖書館看書並練習盲打。）',
     hwLockHands: '考試鎖定：隱藏浮動手形',
@@ -4620,7 +4620,7 @@ const I18N = {
     optSoundTitle: '音效回饋 (對應按鍵發音)',
     optSoundDesc: '可選擇朗讀對應語音、每鍵專屬琴鍵音階，或清脆敲擊音；按錯發出低沉提示音。',
     optSoundTest: '🔊 測試',
-    optVoiceMissingHtml: '<b>💡 目前瀏覽器與本機皆未偵測到 {lang} 語音</b>（自動改用敲擊音回饋）。如需母語發音：<br>・<b>首推免安裝（連網）</b>：直接改用 Windows 內建的 <b>Microsoft Edge</b> 開啟，免裝套件即支援全部 15 國雲端語音<br>・<b>Windows 10/11 本機語音</b>：按 <b>Win+I</b> 開啟設定 → 時間與語言 → 語音 → 往下滑「<b>管理語音</b>」→ 新增語音（安裝後重開瀏覽器；部分語系 Windows 未提供離線包）<br>・<b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音',
+    optVoiceMissingHtml: '<b>💡 目前瀏覽器與本機皆未偵測到 {lang} 語音</b>（自動改用敲擊音回饋）。如需母語發音：<br>・<b>首推免安裝（連網）</b>：直接改用 Windows 內建的 <b>Microsoft Edge</b> 開啟，免裝套件即支援全部 17 國雲端語音<br>・<b>Windows 10/11 本機語音</b>：按 <b>Win+I</b> 開啟設定 → 時間與語言 → 語音 → 往下滑「<b>管理語音</b>」→ 新增語音（安裝後重開瀏覽器；部分語系 Windows 未提供離線包）<br>・<b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音',
     optVoiceTroubleshootTitle: '🛠️ 語音疑難排解：Windows 10/11 PowerShell 安裝離線語音包（可自選語言）',
     optVoiceTroubleshootDesc: '若在 Windows 10/11「設定」中找不到或無法安裝語音包，可以<b>系統管理員身分</b>開啟 PowerShell（按 <b>Win+X</b> → 終端機 (系統管理員)）貼上以下英文指令稿安裝，完成後<b>完全重開瀏覽器</b>（Chrome 可輸入 <code>chrome://restart</code>）。<br><b>✏️ 不必全裝 15 個語言</b>：只要保留 <code>$locales</code> 中你有興趣的語言行（把不需要的行刪除或在行首加上 <code>#</code> 註解）即可大幅節省下載時間。',
     optVoiceCopyBtn: '📋 複製指令稿',
@@ -4779,7 +4779,7 @@ const I18N = {
     aboutSpiritTitle: '🇹🇼 Made with Love in Taiwan · Free Forever · Fork & Mod Welcome',
     aboutSpiritBody: 'This app is 100% free forever with zero ads, and completely open source — feel free to fork, remix, and customize it for your classroom or community! Crafted in Taiwan; we hope you come to love Taiwan, and may we all do good deeds and pass kindness forward.',
     guideVoiceTitle: '🔊 Speech Pronunciation & 15-Language Audio Guide',
-    guideVoiceBodyHtml: '<div><b>• 3 Audio Modes</b> (switch in Row 3 or <b>⚙️ Options → Sound Feedback</b>): <b>Voice Readout</b> (speaks symbols/letters in Lessons; in Word Drills it stays silent per key and <b>pronounces the full word automatically upon completion</b>), <b>Piano Scale</b> (melodic pitch cues), and <b>Soft Click</b> (zero-latency focus; English Spacebar is always silent).</div><div><b>• Voice Replay &amp; Previous-Word Keys</b>: In Voice Readout mode, <b>ENTER 🔊</b> and <b>Space 🔊</b> appear. For <b>14 languages</b>, press <b>Space</b> mid-word to hear the <b>current word</b>, and press <b>Enter</b> anytime (on Space or even after moving into the next word/line) to replay the <b>previous word</b>. For <b>Taiwan Zhuyin</b>, the two keys swap: <b>Enter</b> speaks the current word, and <b>Space</b> before starting a new word replays the previous word (zero error penalty). Press <b>Backspace (⌫)</b> anytime in Word Drills to step back (remembers the last 10 lines!).</div><div><b>• Why is a language silent or falling back to clicks?</b> Because this app runs 100% client-side offline, speech uses your browser/OS built-in voice engine (Web Speech API). If a language pack is not installed yet, it automatically falls back to soft clicks.</div><div><b>• Fastest way to enable all 15 native voices</b>:<br>&nbsp;&nbsp;1. <b>Zero-install (online)</b>: Open in <b>Microsoft Edge</b> — built-in natural cloud voices work for all 15 languages out of the box!<br>&nbsp;&nbsp;2. <b>Windows 10/11 offline packs</b>: Press <b>Win+I</b> → Time &amp; language → Speech → <b>Manage voices</b> → Add voices, then restart your browser.<br>&nbsp;&nbsp;3. <b>macOS</b>: System Settings → Accessibility → Spoken Content → System Voice → Manage Voices.</div><div><b>• Test immediately</b>: Click <b>🔊 Test</b> in <b>⚙️ Options → Sound Feedback</b> to hear a native greeting in your active keyboard language (includes anti-sleep keep-alive for Bluetooth/HDMI speakers).</div>',
+    guideVoiceBodyHtml: '<div><b>• 3 Audio Modes</b> (switch in Row 3 or <b>⚙️ Options → Sound Feedback</b>): <b>Voice Readout</b> (speaks symbols/letters in Lessons; in Word Drills it stays silent per key and <b>pronounces the full word automatically upon completion</b>), <b>Piano Scale</b> (melodic pitch cues), and <b>Soft Click</b> (zero-latency focus; English Spacebar is always silent).</div><div><b>• Voice Replay &amp; Previous-Word Keys</b>: In Voice Readout mode, <b>ENTER 🔊</b> and <b>Space 🔊</b> appear. For <b>16 languages</b>, press <b>Space</b> mid-word to hear the <b>current word</b>, and press <b>Enter</b> anytime (on Space or even after moving into the next word/line) to replay the <b>previous word</b>. For <b>Taiwan Zhuyin</b>, the two keys swap: <b>Enter</b> speaks the current word, and <b>Space</b> before starting a new word replays the previous word (zero error penalty). Press <b>Backspace (⌫)</b> anytime in Word Drills to step back (remembers the last 10 lines!).</div><div><b>• Why is a language silent or falling back to clicks?</b> Because this app runs 100% client-side offline, speech uses your browser/OS built-in voice engine (Web Speech API). If a language pack is not installed yet, it automatically falls back to soft clicks.</div><div><b>• Fastest way to enable all 15 native voices</b>:<br>&nbsp;&nbsp;1. <b>Zero-install (online)</b>: Open in <b>Microsoft Edge</b> — built-in natural cloud voices work for all 17 languages out of the box!<br>&nbsp;&nbsp;2. <b>Windows 10/11 offline packs</b>: Press <b>Win+I</b> → Time &amp; language → Speech → <b>Manage voices</b> → Add voices, then restart your browser.<br>&nbsp;&nbsp;3. <b>macOS</b>: System Settings → Accessibility → Spoken Content → System Voice → Manage Voices.</div><div><b>• Test immediately</b>: Click <b>🔊 Test</b> in <b>⚙️ Options → Sound Feedback</b> to hear a native greeting in your active keyboard language (includes anti-sleep keep-alive for Bluetooth/HDMI speakers).</div>',
     guideCard1Title: '🎯 Lessons, Word Drills & Custom Import',
     guideCard1Body: 'Master all 41 keys step by step from home row (F / J), then practice real frequency-weighted vocabulary. Click “+ Custom Import” in Word Drills to paste your own lists (supports “apple,蘋果” or “圖書館,library”).',
     guideCard2Title: '🌐 17×17×17 Mix & Match + Language Filter',
@@ -4827,7 +4827,7 @@ const I18N = {
     hwFieldPassSpeed: 'Min Speed (0 = none)',
     hwFieldWords: 'Custom Word List (optional; leave blank for built-in deck)',
     hwWordsPh: 'apple,fruit\nlibrary,place with books',
-    hwFieldArticle: 'Paste the full article for students to type (all 15 languages supported)',
+    hwFieldArticle: 'Paste the full article for students to type (all 17 languages supported)',
     hwSampleBtn: '✨ Insert Sample Article',
     hwArticlePh: 'Paste the passage here...',
     hwLockHands: 'Exam Lock: Hide floating hands',
@@ -5222,9 +5222,9 @@ const I18N = {
     optSoundTitle: 'Audio Feedback',
     optSoundDesc: 'Choose Voice TTS pronunciation, per-key Piano scale, or crisp Key Click.',
     optSoundTest: '🔊 Test',
-    optVoiceMissingHtml: '<b>💡 No {lang} voice detected in browser or OS</b> (using key-click fallback). To enable native pronunciation:<br>・<b>Recommended (online, no install)</b>: Open in <b>Microsoft Edge</b> for built-in cloud voices covering all 15 languages<br>・<b>Windows 10/11 local voice</b>: Press <b>Win+I</b> → Time &amp; language → Speech → scroll to <b>Manage voices</b> → Add voices (restart browser; some languages have no offline Windows pack)<br>・<b>macOS</b>: System Settings → Accessibility → Spoken Content → System Voice → Manage Voices',
+    optVoiceMissingHtml: '<b>💡 No {lang} voice detected in browser or OS</b> (using key-click fallback). To enable native pronunciation:<br>・<b>Recommended (online, no install)</b>: Open in <b>Microsoft Edge</b> for built-in cloud voices covering all 17 languages<br>・<b>Windows 10/11 local voice</b>: Press <b>Win+I</b> → Time &amp; language → Speech → scroll to <b>Manage voices</b> → Add voices (restart browser; some languages have no offline Windows pack)<br>・<b>macOS</b>: System Settings → Accessibility → Spoken Content → System Voice → Manage Voices',
     optVoiceTroubleshootTitle: '🛠️ Voice Troubleshooting: Windows 10/11 PowerShell Offline Voice Pack Installer',
-    optVoiceTroubleshootDesc: 'If you cannot find or install voices in Windows Settings, open PowerShell as <b>Administrator</b> (<b>Win+X</b> → Terminal (Admin)), paste and run the script below, then <b>fully restart your browser</b> (type <code>chrome://restart</code> in Chrome).<br><b>✏️ No need to install all 15 languages</b>: edit <code>$locales</code> to keep only the languages you want (delete unused lines or prefix them with <code>#</code>) to save time and disk space.',
+    optVoiceTroubleshootDesc: 'If you cannot find or install voices in Windows Settings, open PowerShell as <b>Administrator</b> (<b>Win+X</b> → Terminal (Admin)), paste and run the script below, then <b>fully restart your browser</b> (type <code>chrome://restart</code> in Chrome).<br><b>✏️ No need to install all 17 languages</b>: edit <code>$locales</code> to keep only the languages you want (delete unused lines or prefix them with <code>#</code>) to save time and disk space.',
     optVoiceCopyBtn: '📋 Copy Script',
     optVoiceCopiedBtn: '✅ Copied!',
     optEnLegendsTitle: 'Show English Key Legends',
@@ -5581,7 +5581,7 @@ const I18N = {
     localLbTitle: '🏆 このPCのトップ10ランキング',
     navMp: '🏁 対戦',
     mpTitle: '🏁 リアルタイム対戦レース',
-    optGlossDesc: '自動：キーボードとUIが同じ言語なら非表示、異なる言語ならUI言語で訳を表示。任意の15言語も手動選択できます。',
+    optGlossDesc: '自動：キーボードとUIが同じ言語なら非表示、異なる言語ならUI言語で訳を表示。任意の17言語も手動選択できます。',
     optZhEnTitle: '単語の下に英語訳を表示',
     optZhEnDesc: '単語練習で意味も一緒に覚えられます。',
     optEnZhTitle: '英単語の下に訳を表示',
@@ -5904,9 +5904,9 @@ const I18N = {
     optSoundTitle: '사운드 피드백',
     optSoundDesc: '음성 읽기, 피아노 음계, 경쾌한 타자음 중 선택할 수 있습니다.',
     optSoundTest: '🔊 테스트',
-    optVoiceMissingHtml: '<b>💡 브라우저와 OS에 {lang} 음성이 없습니다</b>(현재 타자음으로 대체 중). 원어민 발음을 들으려면:<br>・<b>추천(설치 불필요·온라인)</b>: <b>Microsoft Edge</b>로 열면 15개 언어 클라우드 음성이 모두 기본 지원됩니다<br>・<b>Windows 10/11 로컬 음성</b>: <b>Win+I</b> → 시간 및 언어 → 음성 → 아래 <b>음성 관리</b> → 음성 추가 (브라우저 재시작 필요, 일부 언어는 오프라인 팩 미지원)<br>・<b>macOS</b>: 시스템 설정 → 손쉬운 사용 → 콘텐츠 말하기 → 시스템 음성 → 음성 관리',
+    optVoiceMissingHtml: '<b>💡 브라우저와 OS에 {lang} 음성이 없습니다</b>(현재 타자음으로 대체 중). 원어민 발음을 들으려면:<br>・<b>추천(설치 불필요·온라인)</b>: <b>Microsoft Edge</b>로 열면 17개 언어 클라우드 음성이 모두 기본 지원됩니다<br>・<b>Windows 10/11 로컬 음성</b>: <b>Win+I</b> → 시간 및 언어 → 음성 → 아래 <b>음성 관리</b> → 음성 추가 (브라우저 재시작 필요, 일부 언어는 오프라인 팩 미지원)<br>・<b>macOS</b>: 시스템 설정 → 손쉬운 사용 → 콘텐츠 말하기 → 시스템 음성 → 음성 관리',
     optVoiceTroubleshootTitle: '🛠️ 음성 문제 해결: Windows 10/11 PowerShell 오프라인 음성 팩 설치 스크립트',
-    optVoiceTroubleshootDesc: 'Windows 설정에서 음성 팩을 찾을 수 없다면 <b>관리자 권한</b>으로 PowerShell을 열고(<b>Win+X</b> → 터미널(관리자)) 아래 스크립트를 실행한 뒤 <b>브라우저를 완전히 재시작</b>하세요(Chrome은 <code>chrome://restart</code>).<br><b>✏️ 15개 언어를 모두 설치할 필요는 없습니다</b>: <code>$locales</code>에서 원하는 언어만 남기고 나머지는 삭제하거나 앞에 <code>#</code>을 붙여 주석 처리하세요.',
+    optVoiceTroubleshootDesc: 'Windows 설정에서 음성 팩을 찾을 수 없다면 <b>관리자 권한</b>으로 PowerShell을 열고(<b>Win+X</b> → 터미널(관리자)) 아래 스크립트를 실행한 뒤 <b>브라우저를 완전히 재시작</b>하세요(Chrome은 <code>chrome://restart</code>).<br><b>✏️ 17개 언어를 모두 설치할 필요는 없습니다</b>: <code>$locales</code>에서 원하는 언어만 남기고 나머지는 삭제하거나 앞에 <code>#</code>을 붙여 주석 처리하세요.',
     optVoiceCopyBtn: '📋 스크립트 복사',
     optVoiceCopiedBtn: '✅ 복사됨!',
     optEnLegendsTitle: '영문 각인 표시',
@@ -5923,7 +5923,7 @@ const I18N = {
     localLbTitle: '🏆 이 PC TOP 10 명예의 전당',
     navMp: '🏁 대전',
     mpTitle: '🏁 실시간 멀티플레이어 타자 대전',
-    optGlossDesc: '자동: 키보드와 UI 언어가 같으면 숨기고, 다르면 UI 언어로 뜻을 표시합니다. 원하는 15개 언어를 직접 고를 수도 있습니다.',
+    optGlossDesc: '자동: 키보드와 UI 언어가 같으면 숨기고, 다르면 UI 언어로 뜻을 표시합니다. 원하는 17개 언어를 직접 고를 수도 있습니다.',
     optZhEnTitle: '단어 아래 영어 뜻 표시',
     optZhEnDesc: '낱말 연습 시 영어 의미를 함께 표시합니다.',
     optEnZhTitle: '영단어 아래 뜻 표시',
@@ -6061,7 +6061,7 @@ const I18N = {
     optAboutDesc: 'Consulta la guía de funciones, uso sin conexión, privacidad local y créditos de corpus.',
     optAboutBtn: 'ℹ️ Ayuda / Acerca de',
     aboutModalTitle: 'ℹ️ Ayuda y Acerca de Typing Studio',
-    aboutModalSub: 'Gratis, sin anuncios y 100 % sin conexión — mecanografía y vocabulario en 15 idiomas.',
+    aboutModalSub: 'Gratis, sin anuncios y 100 % sin conexión — mecanografía y vocabulario en 17 idiomas.',
     aboutTabGuide: '📖 Guía rápida',
     aboutTabAbout: 'ℹ️ Acerca de, privacidad y licencias',
     aboutSpiritTitle: '🇹🇼 Hecho con cariño en Taiwán · Gratis para siempre · Libre para modificar',
@@ -6324,9 +6324,9 @@ const I18N = {
     optSoundTitle: 'Sonido',
     optSoundDesc: 'Elige entre lectura por voz, escala de piano o clic mecánico.',
     optSoundTest: '🔊 Probar',
-    optVoiceMissingHtml: '<b>💡 No se detectó voz para {lang} en el navegador ni en el sistema</b> (usando clic de tecla). Para activar pronunciación nativa:<br>・<b>Recomendado (en línea, sin instalar)</b>: Abre en <b>Microsoft Edge</b>, con voces en la nube para los 15 idiomas<br>・<b>Voz local en Windows 10/11</b>: Pulsa <b>Win+I</b> → Hora e idioma → Voz → baja a <b>Administrar voces</b> → Agregar voces (reinicia el navegador; algunos idiomas no tienen paquete sin conexión)<br>・<b>macOS</b>: Ajustes del Sistema → Accesibilidad → Contenido leído → Voz del sistema → Gestionar voces',
+    optVoiceMissingHtml: '<b>💡 No se detectó voz para {lang} en el navegador ni en el sistema</b> (usando clic de tecla). Para activar pronunciación nativa:<br>・<b>Recomendado (en línea, sin instalar)</b>: Abre en <b>Microsoft Edge</b>, con voces en la nube para los 17 idiomas<br>・<b>Voz local en Windows 10/11</b>: Pulsa <b>Win+I</b> → Hora e idioma → Voz → baja a <b>Administrar voces</b> → Agregar voces (reinicia el navegador; algunos idiomas no tienen paquete sin conexión)<br>・<b>macOS</b>: Ajustes del Sistema → Accesibilidad → Contenido leído → Voz del sistema → Gestionar voces',
     optVoiceTroubleshootTitle: '🛠️ Solución de problemas de voz: Script PowerShell para instalar voces en Windows 10/11',
-    optVoiceTroubleshootDesc: 'Si no puedes instalar voces desde Configuración de Windows, abre PowerShell como <b>Administrador</b> (<b>Win+X</b> → Terminal (Administrador)), pega y ejecuta el script, y luego <b>reinicia por completo el navegador</b> (<code>chrome://restart</code> en Chrome).<br><b>✏️ No necesitas instalar los 15 idiomas</b>: edita <code>$locales</code> y deja solo los idiomas que te interesen (borra o comenta con <code>#</code> los demás).',
+    optVoiceTroubleshootDesc: 'Si no puedes instalar voces desde Configuración de Windows, abre PowerShell como <b>Administrador</b> (<b>Win+X</b> → Terminal (Administrador)), pega y ejecuta el script, y luego <b>reinicia por completo el navegador</b> (<code>chrome://restart</code> en Chrome).<br><b>✏️ No necesitas instalar los 17 idiomas</b>: edita <code>$locales</code> y deja solo los idiomas que te interesen (borra o comenta con <code>#</code> los demás).',
     optVoiceCopyBtn: '📋 Copiar script',
     optVoiceCopiedBtn: '✅ ¡Copiado!',
     optEnLegendsTitle: 'Mostrar letras guía',
@@ -34928,8 +34928,8 @@ const GLOBAL_I18N_EXTRA = {
     aboutModalTitle: 'ℹ️ 使用说明与关于 多语盲打入门',
     aboutModalSub: '免费、零广告、100% 离线可用 — 为全球学习者打造的多语盲打入门工具。',
     aboutTabGuide: '📖 完整使用说明',
-    guideVoiceTitle: '🔊 语音朗读与 15 国发音完整说明',
-    guideVoiceBodyHtml: '<div><b>・三种音效模式</b>（第 3 列或「⚙️ 设置 → 音效反馈」可切换）：<b>语音朗读</b>（课程念符号／字母；「词汇实战」不在逐键发音，而是<b>拼完整个字词时自动朗读母语发音</b>）、<b>钢琴音阶</b>（悦耳音高提示）、<b>轻快敲击音</b>（零延迟专注；英文空格键一律静音）。</div><div><b>・随时重听发音与退回上词</b>：开启「按键语音」时，虚拟键盘右侧会出现 <b>ENTER 🔊</b>，空格键也会标示 🔊。打字中按 <b>Space</b> 听「当前单词」、随时按 <b>Enter</b> 重听「上一个刚打完的单词」（即使已进入下一个词或新行也可重听；台湾注音则两键相反：<b>Enter</b> 听当前词、新词前按 <b>Space</b> 重听前一词，均不扣分）。词汇实战随时按 <b>Backspace（⌫）</b>可退回上一个词，并记忆最近 10 行可跨行回退！</div><div><b>・为什么某个语言没发音？</b> 本工具 100% 纯前端离线，发音使用浏览器与操作系统内置语音引擎；若本机尚未安装该国语音包，程序会自动改回敲击音提示。</div><div><b>・启用 15 国母语发音最快方法</b>：<br>&nbsp;&nbsp;1. <b>首推免安装（联网）</b>：改用 Windows 内置 <b>Microsoft Edge</b> 打开，免装套件即内置全部 15 国自然云端语音！<br>&nbsp;&nbsp;2. <b>Windows 10/11 离线语音包</b>：按 <b>Win+I</b> → 时间和语言 → 语音 →「<b>管理语音</b>」→ 添加语音（安装完完全重启浏览器）。<br>&nbsp;&nbsp;3. <b>macOS</b>：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音。</div><div><b>・立即测试</b>：点「⚙️ 设置」→ 音效反馈旁的「<b>🔊 试听</b>」即可用该键盘语言念一句招呼语，确认发音是否就绪。</div>',
+    guideVoiceTitle: '🔊 语音朗读与 17 国发音完整说明',
+    guideVoiceBodyHtml: '<div><b>・三种音效模式</b>（第 3 列或「⚙️ 设置 → 音效反馈」可切换）：<b>语音朗读</b>（课程念符号／字母；「词汇实战」不在逐键发音，而是<b>拼完整个字词时自动朗读母语发音</b>）、<b>钢琴音阶</b>（悦耳音高提示）、<b>轻快敲击音</b>（零延迟专注；英文空格键一律静音）。</div><div><b>・随时重听发音与退回上词</b>：开启「按键语音」时，虚拟键盘右侧会出现 <b>ENTER 🔊</b>，空格键也会标示 🔊。打字中按 <b>Space</b> 听「当前单词」、随时按 <b>Enter</b> 重听「上一个刚打完的单词」（即使已进入下一个词或新行也可重听；台湾注音则两键相反：<b>Enter</b> 听当前词、新词前按 <b>Space</b> 重听前一词，均不扣分）。词汇实战随时按 <b>Backspace（⌫）</b>可退回上一个词，并记忆最近 10 行可跨行回退！</div><div><b>・为什么某个语言没发音？</b> 本工具 100% 纯前端离线，发音使用浏览器与操作系统内置语音引擎；若本机尚未安装该国语音包，程序会自动改回敲击音提示。</div><div><b>・启用 17 国母语发音最快方法</b>：<br>&nbsp;&nbsp;1. <b>首推免安装（联网）</b>：改用 Windows 内置 <b>Microsoft Edge</b> 打开，免装套件即内置全部 17 国自然云端语音！<br>&nbsp;&nbsp;2. <b>Windows 10/11 离线语音包</b>：按 <b>Win+I</b> → 时间和语言 → 语音 →「<b>管理语音</b>」→ 添加语音（安装完完全重启浏览器）。<br>&nbsp;&nbsp;3. <b>macOS</b>：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音。</div><div><b>・立即测试</b>：点「⚙️ 设置」→ 音效反馈旁的「<b>🔊 试听</b>」即可用该键盘语言念一句招呼语，确认发音是否就绪。</div>',
     theme_light: '☀ 柔和米白', theme_sage: '🌿 护眼豆沙绿', theme_sakura: '🌸 柔雾樱粉',
     theme_dark: '☾ 静谧深蓝', theme_forest: '🌲 深夜松林', theme_warmdark: '☕ 暖夜咖啡',
     theme_hc_dark: '♿ 高对比黑黄', theme_hc_light: '♿ 高对比白黑',
@@ -34939,7 +34939,7 @@ const GLOBAL_I18N_EXTRA = {
     repExportDesc: '自动包含姓名、日期时间、41 键热图与防篡改验证码，100% 离线生成高清 PNG。',
     repExportBtn: '📸 导出成绩单 (.png)', repExportDone: '📸 已下载学习成绩单图片！',
     repCardTitle: '盲打学习成绩单',
-    optVoiceMissingHtml: '<b>💡 当前浏览器与本机均未检测到 {lang} 语音</b>（自动改用敲击音反馈）。如需母语发音：<br>・<b>首推免安装（联网）</b>：直接改用 Windows 内置的 <b>Microsoft Edge</b> 打开，免装套件即支持全部 15 国云端语音<br>・<b>Windows 10/11 本机语音</b>：按 <b>Win+I</b> 打开设置 → 时间和语言 → 语音 → 往下滑「<b>管理语音</b>」→ 添加语音（安装后重启浏览器；部分语系 Windows 未提供离线包）<br>・<b>macOS</b>：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音',
+    optVoiceMissingHtml: '<b>💡 当前浏览器与本机均未检测到 {lang} 语音</b>（自动改用敲击音反馈）。如需母语发音：<br>・<b>首推免安装（联网）</b>：直接改用 Windows 内置的 <b>Microsoft Edge</b> 打开，免装套件即支持全部 17 国云端语音<br>・<b>Windows 10/11 本机语音</b>：按 <b>Win+I</b> 打开设置 → 时间和语言 → 语音 → 往下滑「<b>管理语音</b>」→ 添加语音（安装后重启浏览器；部分语系 Windows 未提供离线包）<br>・<b>macOS</b>：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音',
     optVoiceTroubleshootTitle: '🛠️ 语音疑难排解：Windows 10/11 PowerShell 安装离线语音包（可自选语言）',
     optVoiceTroubleshootDesc: '若在 Windows 10/11「设置」中找不到或无法安装语音包，可以<b>管理员身份</b>打开 PowerShell（按 <b>Win+X</b> → 终端 (管理员)）粘贴以下英文脚本安装，完成后<b>完全重启浏览器</b>（Chrome 可输入 <code>chrome://restart</code>）。<br><b>✏️ 不必全装 15 个语言</b>：只需保留 <code>$locales</code> 中你有兴趣的语言行（删除不需要的行或在行首加 <code>#</code> 注释）即可大幅节省下载时间。',
     optVoiceCopyBtn: '📋 复制脚本',
@@ -35469,7 +35469,7 @@ const GLOBAL_I18N_EXTRA = {
       gamifyTitles: ['🌱 Iniciante', '🌿 Aprendiz', '🍃 Constante', '🔥 Veloz', '⚡ Mestre', '👑 Lenda'],
       wordsHudEn: 'Palavras EN', wordsHudJa: 'Palavras JA', wordsHudKo: 'Palavras KO', wordsHudEs: 'Palavras ES', wordsHudZh: 'Palavras ZH',
       histTagEn: 'EN', histTagJa: 'JA', histTagKo: 'KO', histTagEs: 'ES', histTagZh: 'ZH',
-      optVoiceMissingHtml: '<b>💡 Nenhuma voz {lang} detectada no navegador ou sistema</b> (usando som de tecla). Para ativar pronúncia nativa:<br>・<b>Recomendado (online, sem instalar)</b>: Abra no <b>Microsoft Edge</b>, com vozes na nuvem para todos os 15 idiomas<br>・<b>Windows 10/11</b>: Pressione <b>Win+I</b> → Hora e idioma → Fala → <b>Gerenciar vozes</b> → Adicionar vozes (reinicie o navegador)<br>・<b>macOS</b>: Ajustes do Sistema → Acessibilidade → Conteúdo Falado → Voz do Sistema → Gerenciar Vozes',
+      optVoiceMissingHtml: '<b>💡 Nenhuma voz {lang} detectada no navegador ou sistema</b> (usando som de tecla). Para ativar pronúncia nativa:<br>・<b>Recomendado (online, sem instalar)</b>: Abra no <b>Microsoft Edge</b>, com vozes na nuvem para todos os 17 idiomas<br>・<b>Windows 10/11</b>: Pressione <b>Win+I</b> → Hora e idioma → Fala → <b>Gerenciar vozes</b> → Adicionar vozes (reinicie o navegador)<br>・<b>macOS</b>: Ajustes do Sistema → Acessibilidade → Conteúdo Falado → Voz do Sistema → Gerenciar Vozes',
       optVoiceTroubleshootTitle: '🛠️ Solução de voz: Instalar pacotes offline via PowerShell (Windows 10/11)',
       optVoiceTroubleshootDesc: 'Se não encontrar a voz nas Configurações do Windows, abra o PowerShell como <b>Administrador</b> (<b>Win+X</b> → Terminal (Admin)), cole o script e <b>reinicie o navegador</b>.<br><b>✏️ Dica</b>: Mantenha em <code>$locales</code> apenas os idiomas desejados (remova ou comente com <code>#</code>).',
       optVoiceCopyBtn: '📋 Copiar script', optVoiceCopiedBtn: '✅ Copiado!'
@@ -35484,7 +35484,7 @@ const GLOBAL_I18N_EXTRA = {
       bannerLessonNext: '🎉 Pelajaran {n} selesai! Lanjut ke Pelajaran {next}.', bannerDrillDone: '✅ Latihan selesai!', bannerSwitchedProfile: '👤 Beralih ke profil: {name}',
       impMsgEmpty: 'Masukkan atau pilih file daftar kata.', impMsgNoValid: 'Tidak ada kata yang valid.', impMsgReplaced: '✅ Diganti dengan {n} kata.', impMsgMerged: '✅ Ditambahkan {n} kata.', impMsgLoadedFile: '📂 File dimuat ({n} baris).', impMsgRestored: '↺ Daftar kata bawaan dipulihkan.',
       accMsgRenameHint: 'Masukkan nama baru.', accMsgRenamed: '✅ Nama profil diubah.', accMsgDeleted: '🗑️ Profil dihapus.', accMsgEnterName: 'Masukkan nama profil.', accMsgExported: '✅ Cadangan (.json) diekspor.', accMsgImported: '✅ Profil diimpor!', accMsgImportFail: '❌ File cadangan tidak valid.',
-      optVoiceMissingHtml: '<b>💡 Suara {lang} tidak terdeteksi di browser atau OS</b> (menggunakan bunyi ketukan). Untuk suara penutur asli:<br>・<b>Disarankan (online, tanpa instal)</b>: Buka di <b>Microsoft Edge</b> untuk suara cloud bawaan 15 bahasa<br>・<b>Windows 10/11</b>: Tekan <b>Win+I</b> → Waktu &amp; bahasa → Ucapan → <b>Kelola suara</b> → Tambahkan suara (mulai ulang browser)<br>・<b>macOS</b>: Pengaturan Sistem → Aksesibilitas → Konten Lisan → Suara Sistem → Kelola Suara',
+      optVoiceMissingHtml: '<b>💡 Suara {lang} tidak terdeteksi di browser atau OS</b> (menggunakan bunyi ketukan). Untuk suara penutur asli:<br>・<b>Disarankan (online, tanpa instal)</b>: Buka di <b>Microsoft Edge</b> untuk suara cloud bawaan 17 bahasa<br>・<b>Windows 10/11</b>: Tekan <b>Win+I</b> → Waktu &amp; bahasa → Ucapan → <b>Kelola suara</b> → Tambahkan suara (mulai ulang browser)<br>・<b>macOS</b>: Pengaturan Sistem → Aksesibilitas → Konten Lisan → Suara Sistem → Kelola Suara',
       optVoiceTroubleshootTitle: '🛠️ Pemecahan Masalah Suara: Instal paket suara offline via PowerShell (Windows 10/11)',
       optVoiceTroubleshootDesc: 'Jika paket suara tidak ditemukan di Pengaturan Windows, buka PowerShell sebagai <b>Administrator</b> (<b>Win+X</b> → Terminal (Admin)), tempel skrip, lalu <b>mulai ulang browser</b>.<br><b>✏️ Tips</b>: Sisakan hanya bahasa yang diinginkan di <code>$locales</code> (hapus atau beri <code>#</code>).',
       optVoiceCopyBtn: '📋 Salin skrip', optVoiceCopiedBtn: '✅ Disalin!'
@@ -35499,7 +35499,7 @@ const GLOBAL_I18N_EXTRA = {
       bannerLessonNext: '🎉 Hoàn thành bài {n}! Chuyển sang bài {next}.', bannerDrillDone: '✅ Hoàn thành lượt luyện!', bannerSwitchedProfile: '👤 Đã chuyển hồ sơ: {name}',
       impMsgEmpty: 'Vui lòng nhập hoặc chọn tệp từ vựng.', impMsgNoValid: 'Không tìm thấy từ hợp lệ.', impMsgReplaced: '✅ Đã thay bằng {n} từ.', impMsgMerged: '✅ Đã thêm {n} từ.', impMsgLoadedFile: '📂 Đã tải tệp ({n} dòng).', impMsgRestored: '↺ Đã khôi phục bộ từ mặc định.',
       accMsgRenameHint: 'Nhập tên mới.', accMsgRenamed: '✅ Đã đổi tên hồ sơ.', accMsgDeleted: '🗑️ Đã xóa hồ sơ.', accMsgEnterName: 'Vui lòng nhập tên hồ sơ.', accMsgExported: '✅ Đã xuất bản sao lưu (.json).', accMsgImported: '✅ Đã nhập hồ sơ!', accMsgImportFail: '❌ Tệp sao lưu không hợp lệ.',
-      optVoiceMissingHtml: '<b>💡 Không tìm thấy giọng {lang} trên trình duyệt hoặc hệ thống</b> (đang dùng âm gõ phím). Để nghe phát âm bản xứ:<br>・<b>Khuyên dùng (trực tuyến, không cần cài)</b>: Mở bằng <b>Microsoft Edge</b> có sẵn giọng đám mây cho cả 15 ngôn ngữ<br>・<b>Windows 10/11</b>: Nhấn <b>Win+I</b> → Giờ &amp; ngôn ngữ → Giọng nói → <b>Quản lý giọng nói</b> → Thêm giọng nói (khởi động lại trình duyệt)<br>・<b>macOS</b>: Cài đặt Hệ thống → Trợ năng → Nội dung được đọc → Giọng nói hệ thống → Quản lý giọng nói',
+      optVoiceMissingHtml: '<b>💡 Không tìm thấy giọng {lang} trên trình duyệt hoặc hệ thống</b> (đang dùng âm gõ phím). Để nghe phát âm bản xứ:<br>・<b>Khuyên dùng (trực tuyến, không cần cài)</b>: Mở bằng <b>Microsoft Edge</b> có sẵn giọng đám mây cho cả 17 ngôn ngữ<br>・<b>Windows 10/11</b>: Nhấn <b>Win+I</b> → Giờ &amp; ngôn ngữ → Giọng nói → <b>Quản lý giọng nói</b> → Thêm giọng nói (khởi động lại trình duyệt)<br>・<b>macOS</b>: Cài đặt Hệ thống → Trợ năng → Nội dung được đọc → Giọng nói hệ thống → Quản lý giọng nói',
       optVoiceTroubleshootTitle: '🛠️ Khắc phục giọng nói: Cài gói giọng offline bằng PowerShell (Windows 10/11)',
       optVoiceTroubleshootDesc: 'Nếu không cài được trong Cài đặt Windows, hãy mở PowerShell với quyền <b>Quản trị viên</b> (<b>Win+X</b> → Terminal (Admin)), dán lệnh rồi <b>khởi động lại trình duyệt</b>.<br><b>✏️ Mẹo</b>: Chỉ giữ lại ngôn ngữ bạn cần trong <code>$locales</code> (xóa hoặc thêm <code>#</code> đầu dòng).',
       optVoiceCopyBtn: '📋 Sao chép lệnh', optVoiceCopiedBtn: '✅ Đã sao chép!'
@@ -35514,7 +35514,7 @@ const GLOBAL_I18N_EXTRA = {
       bannerLessonNext: '🎉 Lektion {n} geschafft! Weiter mit Lektion {next}.', bannerDrillDone: '✅ Übung abgeschlossen!', bannerSwitchedProfile: '👤 Profil gewechselt: {name}',
       impMsgEmpty: 'Bitte Wörter eingeben oder Datei wählen.', impMsgNoValid: 'Keine gültigen Wörter gefunden.', impMsgReplaced: '✅ Durch {n} Wörter ersetzt.', impMsgMerged: '✅ {n} Wörter hinzugefügt.', impMsgLoadedFile: '📂 Datei geladen ({n} Zeilen).', impMsgRestored: '↺ Standardliste wiederhergestellt.',
       accMsgRenameHint: 'Neuen Namen eingeben.', accMsgRenamed: '✅ Profil umbenannt.', accMsgDeleted: '🗑️ Profil gelöscht.', accMsgEnterName: 'Bitte Profilnamen eingeben.', accMsgExported: '✅ Backup (.json) exportiert.', accMsgImported: '✅ Profil importiert!', accMsgImportFail: '❌ Ungültige Backup-Datei.',
-      optVoiceMissingHtml: '<b>💡 Keine {lang}-Stimme in Browser oder System gefunden</b> (Tastenklick-Fallback aktiv). Für muttersprachliche Aussprache:<br>・<b>Empfohlen (online, ohne Installation)</b>: In <b>Microsoft Edge</b> öffnen – integrierte Cloud-Stimmen für alle 15 Sprachen<br>・<b>Windows 10/11</b>: <b>Win+I</b> → Zeit &amp; Sprache → Spracherkennung → <b>Stimmen verwalten</b> → Stimmen hinzufügen (Browser neu starten)<br>・<b>macOS</b>: Systemeinstellungen → Bedienungshilfen → Gesprochene Inhalte → Systemstimme → Stimmen verwalten',
+      optVoiceMissingHtml: '<b>💡 Keine {lang}-Stimme in Browser oder System gefunden</b> (Tastenklick-Fallback aktiv). Für muttersprachliche Aussprache:<br>・<b>Empfohlen (online, ohne Installation)</b>: In <b>Microsoft Edge</b> öffnen – integrierte Cloud-Stimmen für alle 17 Sprachen<br>・<b>Windows 10/11</b>: <b>Win+I</b> → Zeit &amp; Sprache → Spracherkennung → <b>Stimmen verwalten</b> → Stimmen hinzufügen (Browser neu starten)<br>・<b>macOS</b>: Systemeinstellungen → Bedienungshilfen → Gesprochene Inhalte → Systemstimme → Stimmen verwalten',
       optVoiceTroubleshootTitle: '🛠️ Sprach-Hilfe: Offline-Stimmen per PowerShell installieren (Windows 10/11)',
       optVoiceTroubleshootDesc: 'Falls Stimmen in den Windows-Einstellungen fehlen, PowerShell als <b>Administrator</b> öffnen (<b>Win+X</b> → Terminal (Admin)), Skript einfügen und <b>Browser neu starten</b>.<br><b>✏️ Tipp</b>: Behalte in <code>$locales</code> nur gewünschte Sprachen (andere löschen oder mit <code>#</code> auskommentieren).',
       optVoiceCopyBtn: '📋 Skript kopieren', optVoiceCopiedBtn: '✅ Kopiert!'
@@ -35529,7 +35529,7 @@ const GLOBAL_I18N_EXTRA = {
       bannerLessonNext: '🎉 Lezione {n} completata! Passa alla lezione {next}.', bannerDrillDone: '✅ Esercizio completato!', bannerSwitchedProfile: '👤 Profilo attivo: {name}',
       impMsgEmpty: 'Inserisci o seleziona un file di parole.', impMsgNoValid: 'Nessuna parola valida trovata.', impMsgReplaced: '✅ Sostituito con {n} parole.', impMsgMerged: '✅ Aggiunte {n} parole.', impMsgLoadedFile: '📂 File caricato ({n} righe).', impMsgRestored: '↺ Elenco predefinito ripristinato.',
       accMsgRenameHint: 'Inserisci un nuovo nome.', accMsgRenamed: '✅ Profilo rinominato.', accMsgDeleted: '🗑️ Profilo eliminato.', accMsgEnterName: 'Inserisci un nome profilo.', accMsgExported: '✅ Backup (.json) esportato.', accMsgImported: '✅ Profilo importato!', accMsgImportFail: '❌ File di backup non valido.',
-      optVoiceMissingHtml: '<b>💡 Nessuna voce {lang} rilevata nel browser o nel sistema</b> (uso clic tasto). Per la pronuncia nativa:<br>・<b>Consigliato (online, senza installare)</b>: Apri in <b>Microsoft Edge</b> con voci cloud integrate per tutte le 15 lingue<br>・<b>Windows 10/11</b>: Premi <b>Win+I</b> → Data/ora e lingua → Riconoscimento vocale → <b>Gestisci voci</b> → Aggiungi voci (riavvia il browser)<br>・<b>macOS</b>: Impostazioni di Sistema → Accessibilità → Contenuto letto ad alta voce → Voce di sistema → Gestisci voci',
+      optVoiceMissingHtml: '<b>💡 Nessuna voce {lang} rilevata nel browser o nel sistema</b> (uso clic tasto). Per la pronuncia nativa:<br>・<b>Consigliato (online, senza installare)</b>: Apri in <b>Microsoft Edge</b> con voci cloud integrate per tutte le 17 lingue<br>・<b>Windows 10/11</b>: Premi <b>Win+I</b> → Data/ora e lingua → Riconoscimento vocale → <b>Gestisci voci</b> → Aggiungi voci (riavvia il browser)<br>・<b>macOS</b>: Impostazioni di Sistema → Accessibilità → Contenuto letto ad alta voce → Voce di sistema → Gestisci voci',
       optVoiceTroubleshootTitle: '🛠️ Risoluzione voce: Installa pacchetti offline con PowerShell (Windows 10/11)',
       optVoiceTroubleshootDesc: 'Se non trovi la voce nelle Impostazioni Windows, apri PowerShell come <b>Amministratore</b> (<b>Win+X</b> → Terminale (Admin)), incolla lo script e <b>riavvia il browser</b>.<br><b>✏️ Suggerimento</b>: Lascia in <code>$locales</code> solo le lingue desiderate (rimuovi o commenta con <code>#</code>).',
       optVoiceCopyBtn: '📋 Copia script', optVoiceCopiedBtn: '✅ Copiato!'
@@ -35544,7 +35544,7 @@ const GLOBAL_I18N_EXTRA = {
       bannerLessonNext: '🎉 Leçon {n} terminée ! Passage à la leçon {next}.', bannerDrillDone: '✅ Série terminée !', bannerSwitchedProfile: '👤 Profil actif : {name}',
       impMsgEmpty: 'Veuillez saisir ou choisir un fichier.', impMsgNoValid: 'Aucun mot valide trouvé.', impMsgReplaced: '✅ Remplacé par {n} mots.', impMsgMerged: '✅ {n} mots ajoutés.', impMsgLoadedFile: '📂 Fichier chargé ({n} lignes).', impMsgRestored: '↺ Liste par défaut restaurée.',
       accMsgRenameHint: 'Saisissez un nouveau nom.', accMsgRenamed: '✅ Profil renommé.', accMsgDeleted: '🗑️ Profil supprimé.', accMsgEnterName: 'Saisissez un nom de profil.', accMsgExported: '✅ Sauvegarde (.json) exportée.', accMsgImported: '✅ Profil importé !', accMsgImportFail: '❌ Fichier de sauvegarde invalide.',
-      optVoiceMissingHtml: '<b>💡 Aucune voix {lang} détectée dans le navigateur ou le système</b> (clic clavier utilisé). Pour la prononciation native :<br>・<b>Recommandé (en ligne, sans installation)</b> : Ouvrez dans <b>Microsoft Edge</b> (voix cloud intégrées pour les 15 langues)<br>・<b>Windows 10/11</b> : Appuyez sur <b>Win+I</b> → Heure et langue → Voix → <b>Gérer les voix</b> → Ajouter des voix (redémarrez le navigateur)<br>・<b>macOS</b> : Réglages Système → Accessibilité → Contenu énoncé → Voix système → Gérer les voix',
+      optVoiceMissingHtml: '<b>💡 Aucune voix {lang} détectée dans le navigateur ou le système</b> (clic clavier utilisé). Pour la prononciation native :<br>・<b>Recommandé (en ligne, sans installation)</b> : Ouvrez dans <b>Microsoft Edge</b> (voix cloud intégrées pour les 17 langues)<br>・<b>Windows 10/11</b> : Appuyez sur <b>Win+I</b> → Heure et langue → Voix → <b>Gérer les voix</b> → Ajouter des voix (redémarrez le navigateur)<br>・<b>macOS</b> : Réglages Système → Accessibilité → Contenu énoncé → Voix système → Gérer les voix',
       optVoiceTroubleshootTitle: '🛠️ Dépannage vocal : Installer des voix hors ligne via PowerShell (Windows 10/11)',
       optVoiceTroubleshootDesc: 'Si les voix n’apparaissent pas dans Windows, ouvrez PowerShell en <b>Administrateur</b> (<b>Win+X</b> → Terminal (Admin)), collez le script puis <b>redémarrez le navigateur</b>.<br><b>✏️ Astuce</b> : Ne gardez que vos langues dans <code>$locales</code> (supprimez ou préfixez avec <code>#</code>).',
       optVoiceCopyBtn: '📋 Copier le script', optVoiceCopiedBtn: '✅ Copié !'
@@ -35559,7 +35559,7 @@ const GLOBAL_I18N_EXTRA = {
       bannerLessonNext: '🎉 Ders {n} tamamlandı! Ders {next} başlıyor.', bannerDrillDone: '✅ Alıştırma tamamlandı!', bannerSwitchedProfile: '👤 Profil değiştirildi: {name}',
       impMsgEmpty: 'Lütfen kelime girin veya dosya seçin.', impMsgNoValid: 'Geçerli kelime bulunamadı.', impMsgReplaced: '✅ {n} kelime ile değiştirildi.', impMsgMerged: '✅ {n} kelime eklendi.', impMsgLoadedFile: '📂 Dosya yüklendi ({n} satır).', impMsgRestored: '↺ Varsayılan liste geri yüklendi.',
       accMsgRenameHint: 'Yeni ad girin.', accMsgRenamed: '✅ Profil yeniden adlandırıldı.', accMsgDeleted: '🗑️ Profil silindi.', accMsgEnterName: 'Profil adı girin.', accMsgExported: '✅ Yedek (.json) dışa aktarıldı.', accMsgImported: '✅ Profil içe aktarıldı!', accMsgImportFail: '❌ Geçersiz yedek dosyası.',
-      optVoiceMissingHtml: '<b>💡 Tarayıcıda veya sistemde {lang} sesi bulunamadı</b> (tuş sesi kullanılıyor). Ana dil telaffuzu için:<br>・<b>Önerilen (çevrimiçi, kurulumsuz)</b>: 15 dilin tümünde yerleşik bulut sesleri sunan <b>Microsoft Edge</b> ile açın<br>・<b>Windows 10/11</b>: <b>Win+I</b> → Saat ve dil → Konuşma → <b>Sesleri yönet</b> → Ses ekle (tarayıcıyı yeniden başlatın)<br>・<b>macOS</b>: Sistem Ayarları → Erişilebilirlik → Sesli İçerik → Sistem Sesi → Sesleri Yönet',
+      optVoiceMissingHtml: '<b>💡 Tarayıcıda veya sistemde {lang} sesi bulunamadı</b> (tuş sesi kullanılıyor). Ana dil telaffuzu için:<br>・<b>Önerilen (çevrimiçi, kurulumsuz)</b>: 17 dilin tümünde yerleşik bulut sesleri sunan <b>Microsoft Edge</b> ile açın<br>・<b>Windows 10/11</b>: <b>Win+I</b> → Saat ve dil → Konuşma → <b>Sesleri yönet</b> → Ses ekle (tarayıcıyı yeniden başlatın)<br>・<b>macOS</b>: Sistem Ayarları → Erişilebilirlik → Sesli İçerik → Sistem Sesi → Sesleri Yönet',
       optVoiceTroubleshootTitle: '🛠️ Ses Sorun Giderme: PowerShell ile Çevrimdışı Ses Paketi Kurulumu (Windows 10/11)',
       optVoiceTroubleshootDesc: 'Windows Ayarlarında ses paketi görünmüyorsa PowerShell’i <b>Yönetici</b> olarak açın (<b>Win+X</b> → Terminal (Yönetici)), komutu yapıştırıp <b>tarayıcıyı yeniden başlatın</b>.<br><b>✏️ İpucu</b>: <code>$locales</code> içinde yalnızca istediğiniz dilleri bırakın (diğerlerini silin veya başına <code>#</code> ekleyin).',
       optVoiceCopyBtn: '📋 Komutu kopyala', optVoiceCopiedBtn: '✅ Kopyalandı!'
@@ -35574,7 +35574,7 @@ const GLOBAL_I18N_EXTRA = {
       bannerLessonNext: '🎉 Урок {n} пройден! Переход к уроку {next}.', bannerDrillDone: '✅ Упражнение завершено!', bannerSwitchedProfile: '👤 Активный профиль: {name}',
       impMsgEmpty: 'Введите слова или выберите файл.', impMsgNoValid: 'Подходящие слова не найдены.', impMsgReplaced: '✅ Заменено на {n} слов.', impMsgMerged: '✅ Добавлено {n} слов.', impMsgLoadedFile: '📂 Файл загружен ({n} строк).', impMsgRestored: '↺ Список по умолчанию восстановлен.',
       accMsgRenameHint: 'Введите новое имя.', accMsgRenamed: '✅ Профиль переименован.', accMsgDeleted: '🗑️ Профиль удалён.', accMsgEnterName: 'Введите имя профиля.', accMsgExported: '✅ Резервная копия (.json) сохранена.', accMsgImported: '✅ Профиль импортирован!', accMsgImportFail: '❌ Неверный файл резервной копии.',
-      optVoiceMissingHtml: '<b>💡 Голос {lang} не найден в браузере и системе</b> (используется звук клавиш). Для озвучки носителя:<br>・<b>Рекомендуется (онлайн, без установки)</b>: Откройте в <b>Microsoft Edge</b> — встроенные облачные голоса для всех 15 языков<br>・<b>Windows 10/11</b>: Нажмите <b>Win+I</b> → Время и язык → Речь → <b>Управление голосами</b> → Добавить голоса (перезапустите браузер)<br>・<b>macOS</b>: Системные настройки → Универсальный доступ → Устный контент → Системный голос → Управление голосами',
+      optVoiceMissingHtml: '<b>💡 Голос {lang} не найден в браузере и системе</b> (используется звук клавиш). Для озвучки носителя:<br>・<b>Рекомендуется (онлайн, без установки)</b>: Откройте в <b>Microsoft Edge</b> — встроенные облачные голоса для всех 17 языков<br>・<b>Windows 10/11</b>: Нажмите <b>Win+I</b> → Время и язык → Речь → <b>Управление голосами</b> → Добавить голоса (перезапустите браузер)<br>・<b>macOS</b>: Системные настройки → Универсальный доступ → Устный контент → Системный голос → Управление голосами',
       optVoiceTroubleshootTitle: '🛠️ Устранение проблем: установка офлайн-голосов через PowerShell (Windows 10/11)',
       optVoiceTroubleshootDesc: 'Если голоса не устанавливаются в настройках Windows, откройте PowerShell от имени <b>администратора</b> (<b>Win+X</b> → Терминал (Админ)), вставьте скрипт и <b>перезапустите браузер</b>.<br><b>✏️ Совет</b>: Оставьте в <code>$locales</code> только нужные языки (удалите или поставьте <code>#</code>).',
       optVoiceCopyBtn: '📋 Копировать скрипт', optVoiceCopiedBtn: '✅ Скопировано!'
@@ -35607,16 +35607,16 @@ const GLOBAL_I18N_EXTRA = {
       aboutModalTitle: 'ℹ️ 使用说明与关于 Typing Studio', aboutModalSub: '免费、零广告、100% 离线可用 — 全方位多语言打字练习工具。',
       aboutTabGuide: '📖 快速使用说明', aboutTabAbout: 'ℹ️ 关于、隐私与授权',
       aboutSpiritTitle: '🇹🇼 来自台湾的善意・永久免费・欢迎自由魔改', aboutSpiritBody: '这套软件永久免费、绝不收费、零广告，代码完全开源，非常欢迎大家自由魔改、定制给学校或孩子使用！本项目来自台湾，希望大家多多喜欢台湾，也愿我们一起多做善事、传递善念。',
-      guideCard1Title: '🎯 课程练习、词汇实战与自定义导入', guideCard1Body: '“课程练习”从基准键 F／J 循序练完 41 键；“词汇实战”内置 15 国各 3,000+ 词并支持 6 段自由复选，亦可导入自定义词表（支持「apple,苹果」）。',
+      guideCard1Title: '🎯 课程练习、词汇实战与自定义导入', guideCard1Body: '“课程练习”从基准键 F／J 循序练完 41 键；“词汇实战”内置 17 国各 3,000+ 词并支持 6 段自由复选，亦可导入自定义词表（支持「apple,苹果」）。',
       guideCard2Title: '🌐 17×17×15 自由混搭与语言精简', guideCard2Body: '第 1 列“⌨️ 键盘”与“🌐 语系”完全独立，可自由混搭 17 国键盘、界面与词汇释义；也可在“设置”精简只显示常用语言。',
       gamifyModsBtn: '🧩 外挂模组', modGhostRacer: '幽灵对手赛跑',
       modPetCat: '捣蛋橘猫', modPetDog: '呆萌柴犬', modPetDino: '暴走小恐龙',
       localLbTitle: '🏆 本机电脑 Top 10 龙虎榜', navMp: '🏁 多人对战', mpTitle: '🏁 多人实时赛车对战',
       guideCard3Title: '⌨️ 实体键位直读与输入法提醒', guideCard3Body: '直接读取物理键位；若系统输入法弹出选词框拦截，请切换回“英文／直接输入”模式即可顺畅练习。',
-      guideCard4Title: '🖐️ 个人指法自定义与分键盘独立热图', guideCard4Body: '可在“设置”中微调大手／小手指法或点击 41 键迷你键盘改键，并在“学习报告”查看 15 国各自独立的 41 键热图与弱点特训。',
+      guideCard4Title: '🖐️ 个人指法自定义与分键盘独立热图', guideCard4Body: '可在“设置”中微调大手／小手指法或点击 41 键迷你键盘改键，并在“学习报告”查看 17 国各自独立的 41 键热图与弱点特训。',
       guideCard5Title: '🎨 12 款护眼配色、全屏与专注收起', guideCard5Body: '提供浅色、深色护眼、高对比与色觉友善共 12 款主题；点“▲ 收起”或“⛶ 全屏”即可沉浸放大专注练习。',
       guideCard6Title: '👩‍🏫 老师出作业（Lv.1～4）与 10 秒批量批改', guideCard6Body: '免注册免后端！支持 Lv.1～Lv.4 完整文章抄打与实时兼容性检查，收回交卷码即可 10 秒批量批改并导出 Excel。',
-      guideCard7Title: '📸 3 款成绩单分享图卡（16:9／9:16）', guideCard7Body: '支持学园奖状、游戏段位战报与文青文章卡，可选单次课程与自定义评分标准，横式 16:9 / 竖式 9:16 离线导出高清 PNG。',
+      guideCard7Title: '📸 5 款成绩单分享图卡（16:9／9:16）', guideCard7Body: '支持学园奖状、游戏段位战报与文青文章卡，可选单次课程与自定义评分标准，横式 16:9 / 竖式 9:16 离线导出高清 PNG。',
       guideCard8Title: '💾 网址参数与账号迁移', guideCard8Body: '在线版支持 ?lang=语系&kb=键盘（如 ?lang=zh-CN&kb=zh_pinyin）与 #hw=作业码直达链接；自定义词库与账号支持本地保存及 .json 迁移。',
       aboutPrivacyTitle: '🔒 100% 本机隐私・零追踪・零广告', aboutPrivacyBody: '所有进度、配色与账号均仅存储在浏览器本地 localStorage 中，绝不上传任何服务器。',
       aboutOpenSourceTitle: '🌟 开源项目与授权 (MIT License)', aboutCreditsTitle: '📚 开放语料与第三方致谢',
@@ -35677,8 +35677,8 @@ const GLOBAL_I18N_EXTRA = {
     'ko': {
       headerCollapseBtn: '▲ 접기', headerExpandBtn: '▼ 펼치기',
       wordBandsLabel: '구간:', wordBandsAll: '전체',
-      guideVoiceTitle: '🔊 음성 발음 및 15개국 오디오 가이드',
-      guideVoiceBodyHtml: '<div><b>• 3가지 사운드 모드</b>: <b>음성 읽기</b>(단어 완성 시 원어민 발음), <b>피아노 음계</b>, <b>경쾌한 클릭음</b>.</div><div><b>• 발음 다시 듣기 &amp; 이전 단어 이동</b>: 음성 모드에서 입력 중 <b>Space</b>로 「현재 단어」 듣기, 언제든 <b>Enter</b>로 「직전 단어」 다시 듣기(감점 없음). 단어 연습 중 <b>Backspace(⌫)</b>로 이전 단어 및 최근 10줄까지 되돌아갈 수 있습니다.</div><div><b>• 발음이 나오지 않을 때</b>: 100% 오프라인 웹앱이므로 OS/브라우저 내장 음성을 사용합니다. <b>Microsoft Edge</b>로 열면 설치 없이 15개국 자연스러운 음성을 바로 들을 수 있으며, Windows는 <b>Win+I → 시간 및 언어 → 음성 → 음성 관리</b>, macOS는 <b>손쉬운 사용 → 콘텐츠 말하기</b>에서 음성을 추가할 수 있습니다.</div><div><b>• 즉시 테스트</b>: ⚙️ 설정의 <b>🔊 테스트</b> 버튼으로 바로 확인하세요.</div>',
+      guideVoiceTitle: '🔊 음성 발음 및 17개국 오디오 가이드',
+      guideVoiceBodyHtml: '<div><b>• 3가지 사운드 모드</b>: <b>음성 읽기</b>(단어 완성 시 원어민 발음), <b>피아노 음계</b>, <b>경쾌한 클릭음</b>.</div><div><b>• 발음 다시 듣기 &amp; 이전 단어 이동</b>: 음성 모드에서 입력 중 <b>Space</b>로 「현재 단어」 듣기, 언제든 <b>Enter</b>로 「직전 단어」 다시 듣기(감점 없음). 단어 연습 중 <b>Backspace(⌫)</b>로 이전 단어 및 최근 10줄까지 되돌아갈 수 있습니다.</div><div><b>• 발음이 나오지 않을 때</b>: 100% 오프라인 웹앱이므로 OS/브라우저 내장 음성을 사용합니다. <b>Microsoft Edge</b>로 열면 설치 없이 17개국 자연스러운 음성을 바로 들을 수 있으며, Windows는 <b>Win+I → 시간 및 언어 → 음성 → 음성 관리</b>, macOS는 <b>손쉬운 사용 → 콘텐츠 말하기</b>에서 음성을 추가할 수 있습니다.</div><div><b>• 즉시 테스트</b>: ⚙️ 설정의 <b>🔊 테스트</b> 버튼으로 바로 확인하세요.</div>',
       hwCreateGuideSummary: '💡 30초 안내: 서버 없는 과제 배포·호환성 검사·제출 흐름',
       hwGradeGuideTitle: '📖 일괄 채점 및 위변조 검증 안내',
       hwJoinGuideHtml: '<b>👋 학생 3단계</b>: ① 학번·이름 입력 → ② 선생님 링크/코드(또는 <code>.hw.json</code>) 붙여넣기 → ③ 완료 후 제출 코드(<code>TS1|...</code>) 복사하여 제출!',
@@ -35690,7 +35690,7 @@ const GLOBAL_I18N_EXTRA = {
     'es': {
       headerCollapseBtn: '▲ Ocultar', headerExpandBtn: '▼ Menú',
       wordBandsLabel: 'Bloques:', wordBandsAll: 'Todo',
-      guideVoiceTitle: '🔊 Pronunciación y guía de audio (15 idiomas)',
+      guideVoiceTitle: '🔊 Pronunciación y guía de audio (17 idiomas)',
       guideVoiceBodyHtml: '<div><b>• 3 modos de audio</b>: <b>Voz TTS</b> (pronuncia cada palabra al completarla), <b>Escala de piano</b> y <b>Clic suave</b>.</div><div><b>• Repetir voz y volver atrás</b>: en modo Voz, pulsa <b>Space</b> mientras escribes para oír la palabra actual, <b>Enter</b> en cualquier momento para repetir la palabra anterior, y <b>Backspace (⌫)</b> para volver atrás (recuerda las últimas 10 líneas).</div><div><b>• ¿Sin voz en algún idioma?</b> Al ser 100 % sin conexión, usa las voces del navegador/sistema. Abre en <b>Microsoft Edge</b> para obtener las 15 voces al instante sin instalar nada, o añade paquetes en <b>Win+I → Hora e idioma → Voz</b> (Windows) / <b>Contenido leído</b> (macOS).</div>',
       hwCreateGuideSummary: '💡 Guía rápida: tareas sin servidor, verificación y entrega',
       hwGradeGuideTitle: '📖 Corrección masiva y verificación antimanipulación',
@@ -35703,8 +35703,8 @@ const GLOBAL_I18N_EXTRA = {
     'pt': {
       hudKbPrefix: 'Teclado', hudLangPrefix: 'Idioma', headerCollapseBtn: '▲ Ocultar', headerExpandBtn: '▼ Menu',
       wordBandsLabel: 'Faixas:', wordBandsAll: 'Tudo',
-      guideVoiceTitle: '🔊 Pronúncia por voz e guia de áudio (15 idiomas)',
-      guideVoiceBodyHtml: '<div><b>• 3 modos de som</b>: <b>Voz TTS</b> (lê a palavra ao concluir), <b>Piano</b> e <b>Clique suave</b>.</div><div><b>• Repetir voz e voltar</b>: no modo Voz, <b>Space</b> lê a palavra atual durante a digitação, <b>Enter</b> repete a palavra anterior a qualquer momento, e <b>Backspace (⌫)</b> volta à palavra anterior (até 10 linhas anteriores).</div><div><b>• Sem voz?</b> Use o <b>Microsoft Edge</b> para ouvir os 15 idiomas sem instalar nada, ou adicione vozes em <b>Win+I → Hora e idioma → Fala</b> / <b>macOS → Conteúdo Falado</b>.</div>',
+      guideVoiceTitle: '🔊 Pronúncia por voz e guia de áudio (17 idiomas)',
+      guideVoiceBodyHtml: '<div><b>• 3 modos de som</b>: <b>Voz TTS</b> (lê a palavra ao concluir), <b>Piano</b> e <b>Clique suave</b>.</div><div><b>• Repetir voz e voltar</b>: no modo Voz, <b>Space</b> lê a palavra atual durante a digitação, <b>Enter</b> repete a palavra anterior a qualquer momento, e <b>Backspace (⌫)</b> volta à palavra anterior (até 10 linhas anteriores).</div><div><b>• Sem voz?</b> Use o <b>Microsoft Edge</b> para ouvir os 17 idiomas sem instalar nada, ou adicione vozes em <b>Win+I → Hora e idioma → Fala</b> / <b>macOS → Conteúdo Falado</b>.</div>',
       hwCreateGuideSummary: '💡 Guia rápido: tarefas sem servidor e verificação automática',
       hwGradeGuideTitle: '📖 Correção em lote e verificação de integridade',
       hwJoinGuideHtml: '<b>👋 3 passos</b>: ① Digite seu nome → ② Cole o link/código do professor → ③ Copie o código <code>TS1|...</code> ao concluir.',
@@ -35716,8 +35716,8 @@ const GLOBAL_I18N_EXTRA = {
     'id': {
       hudKbPrefix: 'Keyboard', hudLangPrefix: 'Bahasa', headerCollapseBtn: '▲ Tutup', headerExpandBtn: '▼ Menu',
       wordBandsLabel: 'Tahap:', wordBandsAll: 'Semua',
-      guideVoiceTitle: '🔊 Panduan Suara & Pelafalan 15 Bahasa',
-      guideVoiceBodyHtml: '<div><b>• 3 Mode Suara</b>: <b>Suara TTS</b> (membacakan kata saat selesai), <b>Piano</b>, dan <b>Klik Halus</b>.</div><div><b>• Ulangi Suara &amp; Kembali</b>: di mode Suara, tekan <b>Space</b> saat mengetik untuk mendengar kata saat ini, <b>Enter</b> kapan saja untuk mengulang kata sebelumnya, dan <b>Backspace (⌫)</b> untuk kembali ke kata sebelumnya (hingga 10 baris terakhir).</div><div><b>• Suara belum aktif?</b> Buka di <b>Microsoft Edge</b> untuk 15 bahasa langsung tanpa instal, atau tambah suara di <b>Win+I → Time &amp; language → Speech</b> / <b>macOS → Spoken Content</b>.</div>',
+      guideVoiceTitle: '🔊 Panduan Suara & Pelafalan 17 Bahasa',
+      guideVoiceBodyHtml: '<div><b>• 3 Mode Suara</b>: <b>Suara TTS</b> (membacakan kata saat selesai), <b>Piano</b>, dan <b>Klik Halus</b>.</div><div><b>• Ulangi Suara &amp; Kembali</b>: di mode Suara, tekan <b>Space</b> saat mengetik untuk mendengar kata saat ini, <b>Enter</b> kapan saja untuk mengulang kata sebelumnya, dan <b>Backspace (⌫)</b> untuk kembali ke kata sebelumnya (hingga 10 baris terakhir).</div><div><b>• Suara belum aktif?</b> Buka di <b>Microsoft Edge</b> untuk 17 bahasa langsung tanpa instal, atau tambah suara di <b>Win+I → Time &amp; language → Speech</b> / <b>macOS → Spoken Content</b>.</div>',
       hwCreateGuideSummary: '💡 Panduan 30 detik: tugas tanpa server & cek kompatibilitas',
       hwGradeGuideTitle: '📖 Penilaian Massal & Verifikasi Anti-Ubah',
       hwJoinGuideHtml: '<b>👋 3 Langkah Siswa</b>: ① Isi nama → ② Tempel tautan/kode guru → ③ Salin kode <code>TS1|...</code> setelah selesai.',
@@ -35729,7 +35729,7 @@ const GLOBAL_I18N_EXTRA = {
     'vi': {
       hudKbPrefix: 'Bàn phím', hudLangPrefix: 'Ngôn ngữ', headerCollapseBtn: '▲ Thu gọn', headerExpandBtn: '▼ Mở rộng',
       wordBandsLabel: 'Phần:', wordBandsAll: 'Tất cả',
-      guideVoiceTitle: '🔊 Hướng dẫn Phát âm & Giọng đọc 15 Ngôn ngữ',
+      guideVoiceTitle: '🔊 Hướng dẫn Phát âm & Giọng đọc 17 Ngôn ngữ',
       guideVoiceBodyHtml: '<div><b>• 3 chế độ âm thanh</b>: <b>Giọng đọc TTS</b> (đọc cả từ khi gõ xong), <b>Piano</b> và <b>Tiếng gõ nhẹ</b>.</div><div><b>• Nghe lại &amp; quay lại từ trước</b>: ở chế độ Giọng đọc, nhấn <b>Space</b> khi đang gõ để nghe từ hiện tại, <b>Enter</b> bất cứ lúc nào để nghe lại từ trước đó, và <b>Backspace (⌫)</b> để quay lại từ trước (nhớ 10 dòng gần nhất).</div><div><b>• Chưa có giọng đọc?</b> Mở bằng <b>Microsoft Edge</b> để dùng ngay 15 giọng tự nhiên không cần cài, hoặc thêm gói giọng trong <b>Win+I → Speech</b> / <b>macOS → Spoken Content</b>.</div>',
       hwCreateGuideSummary: '💡 Hướng dẫn nhanh: giao bài không cần máy chủ & kiểm tra phím',
       hwGradeGuideTitle: '📖 Chấm bài hàng loạt & xác thực chống sửa điểm',
@@ -35755,7 +35755,7 @@ const GLOBAL_I18N_EXTRA = {
     'it': {
       hudKbPrefix: 'Tastiera', hudLangPrefix: 'Lingua', headerCollapseBtn: '▲ Riduci', headerExpandBtn: '▼ Menu',
       wordBandsLabel: 'Fasce:', wordBandsAll: 'Tutte',
-      guideVoiceTitle: '🔊 Pronuncia vocale e guida audio (15 lingue)',
+      guideVoiceTitle: '🔊 Pronuncia vocale e guida audio (17 lingue)',
       guideVoiceBodyHtml: '<div><b>• 3 modalità audio</b>: <b>Voce TTS</b> (legge la parola completata), <b>Pianoforte</b> e <b>Clic leggero</b>.</div><div><b>• Riascolta e torna indietro</b>: in modalità Voce, premi <b>Space</b> mentre digiti per ascoltare la parola corrente, <b>Enter</b> in qualsiasi momento per riascoltare la parola precedente e <b>Backspace (⌫)</b> per tornare indietro (ricorda le ultime 10 righe).</div><div><b>• Voce non disponibile?</b> Usa <b>Microsoft Edge</b> per avere subito tutte le 15 voci senza installazioni, oppure aggiungi le voci in <b>Win+I → Voce</b> / <b>macOS → Contenuto letto</b>.</div>',
       hwCreateGuideSummary: '💡 Guida rapida: compiti senza server e verifica compatibilità',
       hwGradeGuideTitle: '📖 Correzione rapida e verifica anti-manomissione',
@@ -35768,7 +35768,7 @@ const GLOBAL_I18N_EXTRA = {
     'fr': {
       hudKbPrefix: 'Clavier', hudLangPrefix: 'Langue', headerCollapseBtn: '▲ Réduire', headerExpandBtn: '▼ Menu',
       wordBandsLabel: 'Paliers:', wordBandsAll: 'Tout',
-      guideVoiceTitle: '🔊 Prononciation vocale et guide audio (15 langues)',
+      guideVoiceTitle: '🔊 Prononciation vocale et guide audio (17 langues)',
       guideVoiceBodyHtml: '<div><b>• 3 modes audio</b> : <b>Voix TTS</b> (prononce chaque mot terminé), <b>Piano</b> et <b>Clic discret</b>.</div><div><b>• Réécouter et revenir</b> : en mode Voix, appuyez sur <b>Space</b> pendant la saisie pour écouter le mot en cours, sur <b>Enter</b> à tout moment pour réécouter le mot précédent, et sur <b>Backspace (⌫)</b> pour revenir en arrière (mémorise les 10 dernières lignes).</div><div><b>• Pas de voix ?</b> Ouvrez dans <b>Microsoft Edge</b> pour profiter des 15 voix sans installation, ou ajoutez des voix dans <b>Win+I → Voix</b> / <b>macOS → Contenu énoncé</b>.</div>',
       hwCreateGuideSummary: '💡 Guide 30s : devoirs sans serveur et contrôle clavier',
       hwGradeGuideTitle: '📖 Correction par lot et vérification anti-fraude',
@@ -35782,7 +35782,7 @@ const GLOBAL_I18N_EXTRA = {
       hudKbPrefix: 'Klavye', hudLangPrefix: 'Dil', headerCollapseBtn: '▲ Daralt', headerExpandBtn: '▼ Menü',
       wordBandsLabel: 'Bölüm:', wordBandsAll: 'Tümü',
       guideVoiceTitle: '🔊 Sesli Okuma ve 15 Dil Telaffuz Rehberi',
-      guideVoiceBodyHtml: '<div><b>• 3 Ses Modu</b>: <b>Sesli Okuma</b> (kelime bitince okur), <b>Piyano</b> ve <b>Hafif Tıklama</b>.</div><div><b>• Tekrar Dinle &amp; Geri Dön</b>: Ses modunda yazarken <b>Space</b> mevcut kelimeyi okur, <b>Enter</b> her an önceki kelimeyi tekrarlar ve <b>Backspace (⌫)</b> önceki kelimeye döner (son 10 satırı hatırlar).</div><div><b>• Ses çıkmıyorsa?</b> <b>Microsoft Edge</b> ile kurulumsuz 15 dilde doğal ses kullanabilir veya <b>Win+I → Konuşma</b> / <b>macOS → Seslendirilen İçerik</b> bölümünden ses ekleyebilirsiniz.</div>',
+      guideVoiceBodyHtml: '<div><b>• 3 Ses Modu</b>: <b>Sesli Okuma</b> (kelime bitince okur), <b>Piyano</b> ve <b>Hafif Tıklama</b>.</div><div><b>• Tekrar Dinle &amp; Geri Dön</b>: Ses modunda yazarken <b>Space</b> mevcut kelimeyi okur, <b>Enter</b> her an önceki kelimeyi tekrarlar ve <b>Backspace (⌫)</b> önceki kelimeye döner (son 10 satırı hatırlar).</div><div><b>• Ses çıkmıyorsa?</b> <b>Microsoft Edge</b> ile kurulumsuz 17 dilde doğal ses kullanabilir veya <b>Win+I → Konuşma</b> / <b>macOS → Seslendirilen İçerik</b> bölümünden ses ekleyebilirsiniz.</div>',
       hwCreateGuideSummary: '💡 30 sn rehber: sunucusuz ödev, uyumluluk kontrolü ve teslim',
       hwGradeGuideTitle: '📖 Toplu Değerlendirme ve Güvenlik Doğrulaması',
       hwJoinGuideHtml: '<b>👋 3 Adım</b>: ① Adınızı yazın → ② Öğretmen bağlantısını/kodunu yapıştırın → ③ Bitince <code>TS1|...</code> kodunu kopyalayıp gönderin.',
@@ -35794,7 +35794,7 @@ const GLOBAL_I18N_EXTRA = {
     'ru': {
       hudKbPrefix: 'Клавиатура', hudLangPrefix: 'Язык', headerCollapseBtn: '▲ Свернуть', headerExpandBtn: '▼ Меню',
       wordBandsLabel: 'Блоки:', wordBandsAll: 'Все',
-      guideVoiceTitle: '🔊 Озвучка и руководство по произношению (15 языков)',
+      guideVoiceTitle: '🔊 Озвучка и руководство по произношению (17 языков)',
       guideVoiceBodyHtml: '<div><b>• 3 режима звука</b>: <b>Голос TTS</b> (озвучивает слово после набора), <b>Пианино</b> и <b>Лёгкий клик</b>.</div><div><b>• Повтор озвучки и возврат</b>: в голосовом режиме <b>Space</b> во время ввода озвучивает текущее слово, <b>Enter</b> в любой момент повторяет предыдущее слово, а <b>Backspace (⌫)</b> возвращает назад (помнит последние 10 строк).</div><div><b>• Нет голоса?</b> Откройте в <b>Microsoft Edge</b> для мгновенной озвучки на всех 15 языках без установки, либо добавьте голоса в <b>Win+I → Речь</b> / <b>macOS → Устный контент</b>.</div>',
       hwCreateGuideSummary: '💡 Краткая инструкция: задания без сервера и проверка раскладки',
       hwGradeGuideTitle: '📖 Массовая проверка и защита от подделки',
@@ -35807,7 +35807,7 @@ const GLOBAL_I18N_EXTRA = {
     'ar': {
       hudKbPrefix: 'لوحة', hudLangPrefix: 'اللغة', headerCollapseBtn: '▲ طيّ', headerExpandBtn: '▼ القائمة',
       wordBandsLabel: 'المجموعات:', wordBandsAll: 'الكل',
-      guideVoiceTitle: '🔊 دليل النطق الصوتي لـ 15 لغة',
+      guideVoiceTitle: '🔊 دليل النطق الصوتي لـ 17 لغة',
       guideVoiceBodyHtml: '<div><b>• 3 أوضاع للصوت</b>: <b>النطق الصوتي</b> (ينطق الكلمة عند إكمالها)، <b>البيانو</b>، و<b>نقرة هادئة</b>.</div><div><b>• إعادة النطق والعودة للكلمة السابقة</b>: في وضع الصوت اضغط <b>Space</b> أثناء الكتابة لسماع الكلمة الحالية، و<b>Enter</b> في أي وقت لإعادة نطق الكلمة السابقة، و<b>Backspace (⌫)</b> للعودة للخلف (يتذكر آخر 10 أسطر).</div><div><b>• لا يوجد صوت؟</b> افتح التطبيق في <b>Microsoft Edge</b> للحصول على جميع الأصوات الـ 15 مباشرة دون تثبيت، أو أضف حزم الصوت من <b>Win+I → الكلام</b> / <b>macOS → المحتوى المنطوق</b>.</div>',
       hwCreateGuideSummary: '💡 دليل سريع: إرسال الواجبات دون خادم وفحص توافق اللوحة',
       hwGradeGuideTitle: '📖 التصحيح الجماعي والتحقق من السلامة',
@@ -35892,7 +35892,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "最低速度要求 (0 = 不限)",
     "hwFieldWords": "自定义词表（选填；留空则使用内置词库）",
     "hwWordsPh": "apple,水果\nlibrary,图书馆",
-    "hwFieldArticle": "粘贴供学生打字练习的完整文章（支持全部 15 种语言）",
+    "hwFieldArticle": "粘贴供学生打字练习的完整文章（支持全部 17 种语言）",
     "hwSampleBtn": "✨ 插入示例文章",
     "hwArticlePh": "请在此粘贴文章...",
     "hwLockHands": "考试锁定：隐藏浮动双手",
@@ -36060,7 +36060,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "最低速度 (0 = 制限なし)",
     "hwFieldWords": "カスタム単語リスト（任意・空欄なら内蔵単語帳を使用）",
     "hwWordsPh": "apple,りんご\nlibrary,図書館",
-    "hwFieldArticle": "生徒に入力させる長文を貼り付け（全15言語対応）",
+    "hwFieldArticle": "生徒に入力させる長文を貼り付け（全17言語対応）",
     "hwSampleBtn": "✨ サンプル文章を挿入",
     "hwArticlePh": "ここに文章を貼り付けてください...",
     "hwLockHands": "試験ロック：手ガイドを非表示",
@@ -36207,7 +36207,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "최소 속도 (0 = 제한 없음)",
     "hwFieldWords": "사용자 단어 목록 (선택 · 비워두면 기본 단어장 사용)",
     "hwWordsPh": "apple,사과\nlibrary,도서관",
-    "hwFieldArticle": "학생이 입력할 전체 글 붙여넣기 (15개 언어 모두 지원)",
+    "hwFieldArticle": "학생이 입력할 전체 글 붙여넣기 (17개 언어 모두 지원)",
     "hwSampleBtn": "✨ 예시 글 넣기",
     "hwArticlePh": "여기에 본문을 붙여넣으세요...",
     "hwLockHands": "시험 잠금: 손가락 가이드 숨기기",
@@ -36354,7 +36354,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "Velocidad mínima (0 = sin límite)",
     "hwFieldWords": "Lista de palabras personalizada (opcional; deja vacío para el mazo integrado)",
     "hwWordsPh": "manzana,fruta\nbiblioteca,lugar con libros",
-    "hwFieldArticle": "Pega el artículo completo para que escriban los alumnos (admite los 15 idiomas)",
+    "hwFieldArticle": "Pega el artículo completo para que escriban los alumnos (admite los 17 idiomas)",
     "hwSampleBtn": "✨ Insertar artículo de ejemplo",
     "hwArticlePh": "Pega el texto aquí...",
     "hwLockHands": "Bloqueo de examen: ocultar manos flotantes",
@@ -36498,7 +36498,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "Velocidade mínima (0 = sem limite)",
     "hwFieldWords": "Lista de palavras personalizada (opcional; deixe em branco para usar o baralho padrão)",
     "hwWordsPh": "maçã,fruta\nbiblioteca,lugar com livros",
-    "hwFieldArticle": "Cole o artigo completo para os alunos digitarem (suporte aos 15 idiomas)",
+    "hwFieldArticle": "Cole o artigo completo para os alunos digitarem (suporte aos 17 idiomas)",
     "hwSampleBtn": "✨ Inserir artigo de exemplo",
     "hwArticlePh": "Cole o texto aqui...",
     "hwLockHands": "Trava de exame: ocultar mãos flutuantes",
@@ -36729,7 +36729,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "Vitesse min. (0 = aucune)",
     "hwFieldWords": "Liste de mots personnalisée (facultatif ; laisser vide pour le paquet intégré)",
     "hwWordsPh": "pomme,fruit\nbibliothèque,lieu avec des livres",
-    "hwFieldArticle": "Collez l’article complet à saisir par les élèves (les 15 langues sont prises en charge)",
+    "hwFieldArticle": "Collez l’article complet à saisir par les élèves (les 17 langues sont prises en charge)",
     "hwSampleBtn": "✨ Insérer un article exemple",
     "hwArticlePh": "Collez le texte ici...",
     "hwLockHands": "Verrou d’examen : masquer les mains flottantes",
@@ -36961,7 +36961,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "Mindesttempo (0 = keins)",
     "hwFieldWords": "Eigene Wortliste (optional; leer lassen für Standard-Deck)",
     "hwWordsPh": "apple,Frucht\nlibrary,Ort mit Büchern",
-    "hwFieldArticle": "Ganzen Artikel zum Abtippen einfügen (alle 15 Sprachen unterstützt)",
+    "hwFieldArticle": "Ganzen Artikel zum Abtippen einfügen (alle 17 Sprachen unterstützt)",
     "hwSampleBtn": "✨ Beispielartikel einfügen",
     "hwArticlePh": "Text hier einfügen...",
     "hwLockHands": "Prüfungssperre: Schwebende Hände ausblenden",
@@ -37193,7 +37193,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "Velocità Min (0 = nessuna)",
     "hwFieldWords": "Lista Parole Personalizzata (opzionale; lascia vuoto per il mazzo integrato)",
     "hwWordsPh": "apple,frutto\nlibrary,luogo con libri",
-    "hwFieldArticle": "Incolla l’articolo completo da far digitare (tutte le 15 lingue supportate)",
+    "hwFieldArticle": "Incolla l’articolo completo da far digitare (tutte le 17 lingue supportate)",
     "hwSampleBtn": "✨ Inserisci Articolo di Esempio",
     "hwArticlePh": "Incolla qui il brano...",
     "hwLockHands": "Blocco Esame: Nascondi mani fluttuanti",
@@ -37425,7 +37425,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "Min. Hız (0 = yok)",
     "hwFieldWords": "Özel Kelime Listesi (isteğe bağlı; yerleşik deste için boş bırakın)",
     "hwWordsPh": "apple,meyve\nlibrary,kitaplı yer",
-    "hwFieldArticle": "Öğrencilerin yazacağı tam metni yapıştırın (15 dilin tümü desteklenir)",
+    "hwFieldArticle": "Öğrencilerin yazacağı tam metni yapıştırın (17 dilin tümü desteklenir)",
     "hwSampleBtn": "✨ Örnek Metin Ekle",
     "hwArticlePh": "Metni buraya yapıştırın...",
     "hwLockHands": "Sınav Kilidi: Yüzen elleri gizle",
@@ -37657,7 +37657,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "Kecepatan Min. (0 = bebas)",
     "hwFieldWords": "Daftar Kata Kustom (opsional; kosongkan untuk dek bawaan)",
     "hwWordsPh": "apple,buah\nlibrary,tempat dengan buku",
-    "hwFieldArticle": "Tempel artikel lengkap untuk diketik siswa (mendukung semua 15 bahasa)",
+    "hwFieldArticle": "Tempel artikel lengkap untuk diketik siswa (mendukung semua 17 bahasa)",
     "hwSampleBtn": "✨ Masukkan Contoh Artikel",
     "hwArticlePh": "Tempel teks bacaan di sini...",
     "hwLockHands": "Kunci Ujian: Sembunyikan tangan mengambang",
@@ -37889,7 +37889,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "Tốc độ tối thiểu (0 = không giới hạn)",
     "hwFieldWords": "Danh sách từ tùy chỉnh (tùy chọn; để trống để dùng bộ từ có sẵn)",
     "hwWordsPh": "apple,quả táo\nlibrary,thư viện",
-    "hwFieldArticle": "Dán toàn bộ bài viết cho học sinh gõ (hỗ trợ cả 15 ngôn ngữ)",
+    "hwFieldArticle": "Dán toàn bộ bài viết cho học sinh gõ (hỗ trợ cả 17 ngôn ngữ)",
     "hwSampleBtn": "✨ Chèn bài viết mẫu",
     "hwArticlePh": "Dán đoạn văn vào đây...",
     "hwLockHands": "Khóa thi: Ẩn bàn tay nổi",
@@ -38121,7 +38121,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "Мин. скорость (0 = без огр.)",
     "hwFieldWords": "Свой список слов (необяз.; оставьте пустым для встроенной колоды)",
     "hwWordsPh": "apple,яблоко\nlibrary,библиотека",
-    "hwFieldArticle": "Вставьте полную статью для набора учениками (поддерживаются все 15 языков)",
+    "hwFieldArticle": "Вставьте полную статью для набора учениками (поддерживаются все 17 языков)",
     "hwSampleBtn": "✨ Вставить пример статьи",
     "hwArticlePh": "Вставьте текст сюда...",
     "hwLockHands": "Блокировка экзамена: скрыть плавающие руки",
@@ -38589,7 +38589,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "न्यूनतम गति (0 = कोई नहीं)",
     "hwFieldWords": "कस्टम शब्द सूची (वैकल्पिक; अंतर्निहित डेक के लिए खाली छोड़ें)",
     "hwWordsPh": "apple,fruit\nlibrary,place with books",
-    "hwFieldArticle": "छात्रों के टाइप करने के लिए पूरा लेख पेस्ट करें (सभी 15 भाषाएँ समर्थित)",
+    "hwFieldArticle": "छात्रों के टाइप करने के लिए पूरा लेख पेस्ट करें (सभी 17 भाषाएँ समर्थित)",
     "hwSampleBtn": "✨ नमूना लेख डालें",
     "hwArticlePh": "यहाँ अनुच्छेद पेस्ट करें...",
     "hwLockHands": "परीक्षा लॉक: फ़्लोटिंग हाथ छिपाएँ",
@@ -38820,7 +38820,7 @@ const GLOBAL_I18N_EXTRA = {
     "optSoundTest": "🔊 परीक्षण",
     "optVoiceMissingHtml": "<b>💡 ब्राउज़र या OS में {lang} की कोई आवाज़ नहीं मिली</b> (कुंजी-क्लिक फ़ॉलबैक उपयोग हो रहा है)। मूल उच्चारण सक्षम करने के लिए:<br>・<b>अनुशंसित (ऑनलाइन, बिना इंस्टॉल)</b>: सभी 15 भाषाओं की अंतर्निहित क्लाउड आवाज़ों के लिए <b>Microsoft Edge</b> में खोलें<br>・<b>Windows 10/11 स्थानीय आवाज़</b>: <b>Win+I</b> दबाएँ → समय और भाषा → वाक् → नीचे स्क्रॉल कर <b>आवाज़ें प्रबंधित करें</b> → आवाज़ें जोड़ें (ब्राउज़र रीस्टार्ट करें; कुछ भाषाओं का ऑफ़लाइन Windows पैक नहीं है)<br>・<b>macOS</b>: सिस्टम सेटिंग्स → सुगम्यता → बोली जाने वाली सामग्री → सिस्टम वॉइस → आवाज़ें प्रबंधित करें",
     "optVoiceTroubleshootTitle": "🛠️ वॉइस समस्या निवारण: Windows 10/11 PowerShell ऑफ़लाइन वॉइस पैक इंस्टॉलर",
-    "optVoiceTroubleshootDesc": "यदि आपको Windows सेटिंग्स में आवाज़ें नहीं मिलतीं या इंस्टॉल नहीं होतीं, तो PowerShell को <b>व्यवस्थापक (Administrator)</b> के रूप में खोलें (<b>Win+X</b> → Terminal (Admin)), नीचे दी गई स्क्रिप्ट पेस्ट कर चलाएँ, फिर <b>अपना ब्राउज़र पूरी तरह रीस्टार्ट करें</b> (Chrome में <code>chrome://restart</code> टाइप करें)।<br><b>✏️ सभी 15 भाषाएँ इंस्टॉल करने की आवश्यकता नहीं</b>: समय और डिस्क स्थान बचाने के लिए <code>$locales</code> संपादित कर केवल अपनी इच्छित भाषाएँ रखें (अनावश्यक पंक्तियाँ हटाएँ या उनके आगे <code>#</code> लगाएँ)।",
+    "optVoiceTroubleshootDesc": "यदि आपको Windows सेटिंग्स में आवाज़ें नहीं मिलतीं या इंस्टॉल नहीं होतीं, तो PowerShell को <b>व्यवस्थापक (Administrator)</b> के रूप में खोलें (<b>Win+X</b> → Terminal (Admin)), नीचे दी गई स्क्रिप्ट पेस्ट कर चलाएँ, फिर <b>अपना ब्राउज़र पूरी तरह रीस्टार्ट करें</b> (Chrome में <code>chrome://restart</code> टाइप करें)।<br><b>✏️ सभी 17 भाषाएँ इंस्टॉल करने की आवश्यकता नहीं</b>: समय और डिस्क स्थान बचाने के लिए <code>$locales</code> संपादित कर केवल अपनी इच्छित भाषाएँ रखें (अनावश्यक पंक्तियाँ हटाएँ या उनके आगे <code>#</code> लगाएँ)।",
     "optVoiceCopyBtn": "📋 स्क्रिप्ट कॉपी करें",
     "optVoiceCopiedBtn": "✅ कॉपी हो गया!",
     "optEnLegendsTitle": "अंग्रेज़ी कुंजी लेबल दिखाएँ",
@@ -38954,7 +38954,7 @@ const GLOBAL_I18N_EXTRA = {
     "aboutTabAbout": "ℹ️ เกี่ยวกับ ความเป็นส่วนตัว และลิขสิทธิ์",
     "aboutSpiritTitle": "🇹🇼 สร้างด้วยรักจากไต้หวัน · ฟรีตลอดไป · ยินดีให้ Fork และปรับแต่ง",
     "aboutSpiritBody": "แอปนี้ฟรี 100% ตลอดไป ไม่มีโฆษณา และเป็นโอเพนซอร์สโดยสมบูรณ์ — ยินดีให้คุณ fork, remix และปรับแต่งสำหรับห้องเรียนหรือชุมชนของคุณ! สร้างขึ้นในไต้หวัน เราหวังว่าคุณจะหลงรักไต้หวัน และขอให้ทุกคนทำความดีและส่งต่อความเมตตา",
-    "guideVoiceBodyHtml": "<div><b>• โหมดเสียง 3 แบบ</b> (สลับในแถว 3 หรือ <b>⚙️ ตัวเลือก → เสียงตอบสนอง</b>): <b>เสียงอ่าน</b> (อ่านสัญลักษณ์/ตัวอักษรในบทเรียน; ในโหมดฝึกคำศัพท์จะเงียบเมื่อกดแต่ละแป้นและ<b>อ่านออกเสียงทั้งคำอัตโนมัติเมื่อพิมพ์จบ</b>), <b>สเกลเปียโน</b> (เสียงโน้ตไพเราะตามแป้น), และ <b>เสียงคลิกนุ่ม</b> (โฟกัสไร้ดีเลย์; แป้น Space ภาษาอังกฤษจะเงียบเสมอ)</div><div><b>• ปุ่มเล่นเสียงซ้ำและคำก่อนหน้า</b>: ในโหมดเสียงอ่าน จะแสดง <b>ENTER 🔊</b> และ <b>Space 🔊</b> สำหรับ <b>14 ภาษา</b> กด <b>Space</b> ระหว่างพิมพ์เพื่อฟัง<b>คำปัจจุบัน</b> และกด <b>Enter</b> ได้ทุกเมื่อ (ตอนอยู่ที่ Space หรือแม้ขึ้นคำ/บรรทัดถัดไปแล้ว) เพื่อเล่นเสียง<b>คำก่อนหน้า</b> สำหรับ <b>จู้อินไต้หวัน</b> สองปุ่มนี้จะสลับกัน: <b>Enter</b> อ่านคำปัจจุบัน และ <b>Space</b> ก่อนเริ่มคำใหม่จะเล่นคำก่อนหน้าซ้ำ (ไม่หักคะแนนผิด) กด <b>Backspace (⌫)</b> ในโหมดฝึกคำศัพท์ได้ทุกเมื่อเพื่อย้อนกลับ (จำได้ถึง 10 บรรทัดล่าสุด!)</div><div><b>• ทำไมบางภาษาถึงเงียบหรือสลับเป็นเสียงคลิก?</b> เนื่องจากแอปทำงานแบบออฟไลน์ฝั่งไคลเอนต์ 100% เสียงพูดจึงใช้เอนจินเสียงในเบราว์เซอร์/ระบบปฏิบัติการ (Web Speech API) หากยังไม่ได้ติดตั้งแพ็กภาษา ระบบจะสลับเป็นเสียงคลิกนุ่มโดยอัตโนมัติ</div><div><b>• วิธีเปิดใช้เสียงเจ้าของภาษาทั้ง 15 ภาษาที่เร็วที่สุด</b>:<br>&nbsp;&nbsp;1. <b>ไม่ต้องติดตั้ง (ออนไลน์)</b>: เปิดใน <b>Microsoft Edge</b> — มีเสียงคลาวด์ธรรมชาติในตัวครบทั้ง 15 ภาษาใช้งานได้ทันที!<br>&nbsp;&nbsp;2. <b>แพ็กออฟไลน์ Windows 10/11</b>: กด <b>Win+I</b> → เวลาและภาษา → คำพูด → <b>จัดการเสียง</b> → เพิ่มเสียง แล้วรีสตาร์ตเบราว์เซอร์<br>&nbsp;&nbsp;3. <b>macOS</b>: การตั้งค่าระบบ → การช่วยการเข้าถึง → เนื้อหาเสียงพูด → เสียงของระบบ → จัดการเสียง</div><div><b>• ทดสอบทันที</b>: คลิก <b>🔊 ทดสอบ</b> ใน <b>⚙️ ตัวเลือก → เสียงตอบสนอง</b> เพื่อฟังคำทักทายเจ้าของภาษาตามแป้นพิมพ์ที่ใช้อยู่ (รวมระบบป้องกันลำโพง Bluetooth/HDMI หลับ)</div>",
+    "guideVoiceBodyHtml": "<div><b>• โหมดเสียง 3 แบบ</b> (สลับในแถว 3 หรือ <b>⚙️ ตัวเลือก → เสียงตอบสนอง</b>): <b>เสียงอ่าน</b> (อ่านสัญลักษณ์/ตัวอักษรในบทเรียน; ในโหมดฝึกคำศัพท์จะเงียบเมื่อกดแต่ละแป้นและ<b>อ่านออกเสียงทั้งคำอัตโนมัติเมื่อพิมพ์จบ</b>), <b>สเกลเปียโน</b> (เสียงโน้ตไพเราะตามแป้น), และ <b>เสียงคลิกนุ่ม</b> (โฟกัสไร้ดีเลย์; แป้น Space ภาษาอังกฤษจะเงียบเสมอ)</div><div><b>• ปุ่มเล่นเสียงซ้ำและคำก่อนหน้า</b>: ในโหมดเสียงอ่าน จะแสดง <b>ENTER 🔊</b> และ <b>Space 🔊</b> สำหรับ <b>14 ภาษา</b> กด <b>Space</b> ระหว่างพิมพ์เพื่อฟัง<b>คำปัจจุบัน</b> และกด <b>Enter</b> ได้ทุกเมื่อ (ตอนอยู่ที่ Space หรือแม้ขึ้นคำ/บรรทัดถัดไปแล้ว) เพื่อเล่นเสียง<b>คำก่อนหน้า</b> สำหรับ <b>จู้อินไต้หวัน</b> สองปุ่มนี้จะสลับกัน: <b>Enter</b> อ่านคำปัจจุบัน และ <b>Space</b> ก่อนเริ่มคำใหม่จะเล่นคำก่อนหน้าซ้ำ (ไม่หักคะแนนผิด) กด <b>Backspace (⌫)</b> ในโหมดฝึกคำศัพท์ได้ทุกเมื่อเพื่อย้อนกลับ (จำได้ถึง 10 บรรทัดล่าสุด!)</div><div><b>• ทำไมบางภาษาถึงเงียบหรือสลับเป็นเสียงคลิก?</b> เนื่องจากแอปทำงานแบบออฟไลน์ฝั่งไคลเอนต์ 100% เสียงพูดจึงใช้เอนจินเสียงในเบราว์เซอร์/ระบบปฏิบัติการ (Web Speech API) หากยังไม่ได้ติดตั้งแพ็กภาษา ระบบจะสลับเป็นเสียงคลิกนุ่มโดยอัตโนมัติ</div><div><b>• วิธีเปิดใช้เสียงเจ้าของภาษาทั้ง 17 ภาษาที่เร็วที่สุด</b>:<br>&nbsp;&nbsp;1. <b>ไม่ต้องติดตั้ง (ออนไลน์)</b>: เปิดใน <b>Microsoft Edge</b> — มีเสียงคลาวด์ธรรมชาติในตัวครบทั้ง 17 ภาษาใช้งานได้ทันที!<br>&nbsp;&nbsp;2. <b>แพ็กออฟไลน์ Windows 10/11</b>: กด <b>Win+I</b> → เวลาและภาษา → คำพูด → <b>จัดการเสียง</b> → เพิ่มเสียง แล้วรีสตาร์ตเบราว์เซอร์<br>&nbsp;&nbsp;3. <b>macOS</b>: การตั้งค่าระบบ → การช่วยการเข้าถึง → เนื้อหาเสียงพูด → เสียงของระบบ → จัดการเสียง</div><div><b>• ทดสอบทันที</b>: คลิก <b>🔊 ทดสอบ</b> ใน <b>⚙️ ตัวเลือก → เสียงตอบสนอง</b> เพื่อฟังคำทักทายเจ้าของภาษาตามแป้นพิมพ์ที่ใช้อยู่ (รวมระบบป้องกันลำโพง Bluetooth/HDMI หลับ)</div>",
     "guideCard1Title": "🎯 บทเรียน ฝึกคำศัพท์ และนำเข้าแบบกำหนดเอง",
     "guideCard1Body": "ฝึกครบทั้ง 41 แป้นทีละขั้นจากแถวเหย้า (F / J) แล้วฝึกคำศัพท์จริงแบบถ่วงน้ำหนักความถี่ คลิก “+ นำเข้าเอง” ในโหมดฝึกคำศัพท์เพื่อวางรายการของคุณเอง (รองรับ “apple,蘋果” หรือ “圖書館,library”)",
     "guideCard2Title": "🌐 จับคู่อิสระ 17×17×17 + ตัวกรองภาษา",
@@ -38999,7 +38999,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwFieldPassSpeed": "ความเร็วขั้นต่ำ (0 = ไม่จำกัด)",
     "hwFieldWords": "รายการคำกำหนดเอง (ไม่บังคับ; เว้นว่างเพื่อใช้ชุดคำในตัว)",
     "hwWordsPh": "apple,fruit\nlibrary,place with books",
-    "hwFieldArticle": "วางบทความเต็มให้นักเรียนพิมพ์ (รองรับทั้ง 15 ภาษา)",
+    "hwFieldArticle": "วางบทความเต็มให้นักเรียนพิมพ์ (รองรับทั้ง 17 ภาษา)",
     "hwSampleBtn": "✨ ใส่บทความตัวอย่าง",
     "hwArticlePh": "วางบทความที่นี่...",
     "hwLockHands": "ล็อกการสอบ: ซ่อนมือลอย",
@@ -39228,9 +39228,9 @@ const GLOBAL_I18N_EXTRA = {
     "optSoundTitle": "เสียงตอบสนอง",
     "optSoundDesc": "เลือกเสียงอ่าน TTS, สเกลเปียโนตามแป้น หรือเสียงคลิกคมชัด",
     "optSoundTest": "🔊 ทดสอบ",
-    "optVoiceMissingHtml": "<b>💡 ไม่พบเสียงภาษา {lang} ในเบราว์เซอร์หรือระบบปฏิบัติการ</b> (กำลังใช้เสียงคลิกแทน) วิธีเปิดใช้เสียงเจ้าของภาษา:<br>・<b>แนะนำ (ออนไลน์ ไม่ต้องติดตั้ง)</b>: เปิดใน <b>Microsoft Edge</b> เพื่อใช้เสียงคลาวด์ในตัวครบทั้ง 15 ภาษา<br>・<b>เสียงในเครื่อง Windows 10/11</b>: กด <b>Win+I</b> → เวลาและภาษา → คำพูด → เลื่อนลงไปที่ <b>จัดการเสียง</b> → เพิ่มเสียง (รีสตาร์ตเบราว์เซอร์; บางภาษาไม่มีแพ็กออฟไลน์ของ Windows)<br>・<b>macOS</b>: การตั้งค่าระบบ → การช่วยการเข้าถึง → เนื้อหาเสียงพูด → เสียงของระบบ → จัดการเสียง",
+    "optVoiceMissingHtml": "<b>💡 ไม่พบเสียงภาษา {lang} ในเบราว์เซอร์หรือระบบปฏิบัติการ</b> (กำลังใช้เสียงคลิกแทน) วิธีเปิดใช้เสียงเจ้าของภาษา:<br>・<b>แนะนำ (ออนไลน์ ไม่ต้องติดตั้ง)</b>: เปิดใน <b>Microsoft Edge</b> เพื่อใช้เสียงคลาวด์ในตัวครบทั้ง 17 ภาษา<br>・<b>เสียงในเครื่อง Windows 10/11</b>: กด <b>Win+I</b> → เวลาและภาษา → คำพูด → เลื่อนลงไปที่ <b>จัดการเสียง</b> → เพิ่มเสียง (รีสตาร์ตเบราว์เซอร์; บางภาษาไม่มีแพ็กออฟไลน์ของ Windows)<br>・<b>macOS</b>: การตั้งค่าระบบ → การช่วยการเข้าถึง → เนื้อหาเสียงพูด → เสียงของระบบ → จัดการเสียง",
     "optVoiceTroubleshootTitle": "🛠️ แก้ปัญหาเสียง: ตัวติดตั้งแพ็กเสียงออฟไลน์ Windows 10/11 ด้วย PowerShell",
-    "optVoiceTroubleshootDesc": "หากหาไม่เจอหรือติดตั้งเสียงในการตั้งค่า Windows ไม่ได้ ให้เปิด PowerShell ในฐานะ<b>ผู้ดูแลระบบ (Administrator)</b> (<b>Win+X</b> → Terminal (Admin)) วางและรันสคริปต์ด้านล่าง จากนั้น<b>รีสตาร์ตเบราว์เซอร์ทั้งหมด</b> (พิมพ์ <code>chrome://restart</code> ใน Chrome)<br><b>✏️ ไม่จำเป็นต้องติดตั้งครบทั้ง 15 ภาษา</b>: แก้ไข <code>$locales</code> เพื่อเก็บไว้เฉพาะภาษาที่ต้องการ (ลบบรรทัดที่ไม่ใช้หรือใส่ <code>#</code> ข้างหน้า) เพื่อประหยัดเวลาและพื้นที่ดิสก์",
+    "optVoiceTroubleshootDesc": "หากหาไม่เจอหรือติดตั้งเสียงในการตั้งค่า Windows ไม่ได้ ให้เปิด PowerShell ในฐานะ<b>ผู้ดูแลระบบ (Administrator)</b> (<b>Win+X</b> → Terminal (Admin)) วางและรันสคริปต์ด้านล่าง จากนั้น<b>รีสตาร์ตเบราว์เซอร์ทั้งหมด</b> (พิมพ์ <code>chrome://restart</code> ใน Chrome)<br><b>✏️ ไม่จำเป็นต้องติดตั้งครบทั้ง 17 ภาษา</b>: แก้ไข <code>$locales</code> เพื่อเก็บไว้เฉพาะภาษาที่ต้องการ (ลบบรรทัดที่ไม่ใช้หรือใส่ <code>#</code> ข้างหน้า) เพื่อประหยัดเวลาและพื้นที่ดิสก์",
     "optVoiceCopyBtn": "📋 คัดลอกสคริปต์",
     "optVoiceCopiedBtn": "✅ คัดลอกแล้ว!",
     "optEnLegendsTitle": "แสดงอักษรอังกฤษบนแป้นพิมพ์",
@@ -57083,7 +57083,7 @@ function detectInitialLocaleOptions() {
 
 function loadProfilesStore() {
   try {
-    const raw = localStorage.getItem('offline:typingStudio:v014:' + PROFILES_STORAGE_KEY);
+    const raw = localStorage.getItem('offline:typingStudio:v015:' + PROFILES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.profiles && Object.keys(parsed.profiles).length > 0) {
@@ -57105,7 +57105,7 @@ function loadProfilesStore() {
 
     // 自動無痛遷移舊版單人進度至第一個帳號
     let migratedData = structuredClone(defaultSavedData);
-    const legacyRaw = localStorage.getItem('offline:typingStudio:v014:' + LEGACY_STORAGE_KEY);
+    const legacyRaw = localStorage.getItem('offline:typingStudio:v015:' + LEGACY_STORAGE_KEY);
     if (legacyRaw) {
       try {
         migratedData = normalizeUserData(JSON.parse(legacyRaw));
@@ -57219,7 +57219,7 @@ function persistData() {
     saved.options = state.options;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
-    localStorage.setItem('offline:typingStudio:v014:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
+    localStorage.setItem('offline:typingStudio:v015:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
@@ -62727,7 +62727,7 @@ function startHomeworkAssignment(hw) {
 
 function getSavedStudentLabel() {
   try {
-    const v = localStorage.getItem('offline:typingStudio:v014:' + 'typing_studio_student_label');
+    const v = localStorage.getItem('offline:typingStudio:v015:' + 'typing_studio_student_label');
     if (v && v.trim()) return v.trim();
   } catch (_) {}
   const prof = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
@@ -62736,7 +62736,7 @@ function getSavedStudentLabel() {
 
 function saveStudentLabel(val) {
   try {
-    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v014:' + 'typing_studio_student_label', val.trim().slice(0, 32));
+    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v015:' + 'typing_studio_student_label', val.trim().slice(0, 32));
   } catch (_) {}
 }
 
@@ -64696,7 +64696,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v014';
+  const APP_VERSION = 'v015';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

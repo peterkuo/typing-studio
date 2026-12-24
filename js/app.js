@@ -1953,8 +1953,10 @@ function renderPrompt() {
   // Lv.4 完整文章抄打模式（固定高度單行滑動視窗，絕不撐開鍵盤）
   if (state.articleData && articleEl) {
     lessonsEl.classList.add('hidden');
+    lessonsEl.innerHTML = '';
     wordsEl.classList.add('hidden');
     wordsEl.classList.remove('flex');
+    wordsEl.innerHTML = '';
     articleEl.classList.remove('hidden');
     articleEl.classList.add('flex');
     const isMpRace = (typeof isMultiplayerActive === 'function' && isMultiplayerActive()) || (typeof MpState !== 'undefined' && MpState.status === 'finished');
@@ -2012,7 +2014,7 @@ function renderPrompt() {
         let cls = `${spanDisp} rounded font-mono-zh text-2xl sm:text-3xl font-bold `;
         if (allDone) cls += 'opacity-30';
         else if (c && c.targetIndex === state.cursor) cls += 'bg-[#facc15] text-[#0f172a] shadow-sm';
-        htmlParts.push(`<span id="pt-${c ? c.targetIndex : ''}" class="${cls}">${disp}</span>`);
+        htmlParts.push(`<span ${c ? `id="pt-${c.targetIndex}"` : ''} class="${cls}">${disp}</span>`);
       }
     }
     articleEl.innerHTML = htmlParts.join('');
@@ -2037,6 +2039,8 @@ function renderPrompt() {
     lessonsEl.classList.remove('hidden');
     wordsEl.classList.add('hidden');
     wordsEl.classList.remove('flex');
+    wordsEl.innerHTML = '';
+    if (articleEl) articleEl.innerHTML = '';
 
     lessonsEl.innerHTML = state.flatTargets.map((t, idx) => {
       const isSpace = t.code === 'Space';
@@ -2055,6 +2059,8 @@ function renderPrompt() {
     requestAnimationFrame(fitPromptToSingleLine);
   } else if (state.tab === 'words') {
     lessonsEl.classList.add('hidden');
+    lessonsEl.innerHTML = '';
+    if (articleEl) articleEl.innerHTML = '';
     wordsEl.classList.remove('hidden');
     wordsEl.classList.add('flex');
 
@@ -8598,7 +8604,27 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v013';
+  const APP_VERSION = 'v014';
+  const moreAppsLabels = {
+  "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
+  "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],
+  "zh-CN": ["查看 TaiOne 的其他应用 ↗", "查看 TaiOne 的其他应用（在新标签页中打开）"],
+  "ja": ["TaiOne のほかのアプリを見る ↗", "TaiOne のほかのアプリを見る（新しいタブで開きます）"],
+  "ko": ["TaiOne의 다른 앱 보기 ↗", "TaiOne의 다른 앱 보기 (새 탭에서 열림)"],
+  "es": ["Ver más apps de TaiOne ↗", "Ver más apps de TaiOne (se abre en una nueva pestaña)"],
+  "pt": ["Ver mais apps de TaiOne ↗", "Ver mais apps de TaiOne (abre em uma nova aba)"],
+  "fr": ["Voir les autres applis de TaiOne ↗", "Voir les autres applis de TaiOne (ouvre un nouvel onglet)"],
+  "de": ["Weitere Apps von TaiOne ansehen ↗", "Weitere Apps von TaiOne ansehen (öffnet in einem neuen Tab)"],
+  "it": ["Scopri altre app di TaiOne ↗", "Scopri altre app di TaiOne (si apre in una nuova scheda)"],
+  "ru": ["Другие приложения TaiOne ↗", "Другие приложения TaiOne (откроется в новой вкладке)"],
+  "tr": ["TaiOne’ın diğer uygulamalarını gör ↗", "TaiOne’ın diğer uygulamalarını gör (yeni sekmede açılır)"],
+  "ar": ["تصفّح تطبيقات TaiOne الأخرى ↗", "تصفّح تطبيقات TaiOne الأخرى (يُفتح في علامة تبويب جديدة)"],
+  "hi": ["TaiOne के अन्य ऐप देखें ↗", "TaiOne के अन्य ऐप देखें (नए टैब में खुलता है)"],
+  "bn": ["TaiOne-এর আরও অ্যাপ দেখুন ↗", "TaiOne-এর আরও অ্যাপ দেখুন (নতুন ট্যাবে খুলবে)"],
+  "id": ["Lihat aplikasi lain dari TaiOne ↗", "Lihat aplikasi lain dari TaiOne (terbuka di tab baru)"],
+  "vi": ["Xem thêm ứng dụng của TaiOne ↗", "Xem thêm ứng dụng của TaiOne (mở trong tab mới)"],
+  "th": ["ดูแอปอื่นของ TaiOne ↗", "ดูแอปอื่นของ TaiOne (เปิดในแท็บใหม่)"]
+};
   const labels = {
   "en": ["Help","Check for updates and install","Checking…","Already up to date.","Update saved. It will apply next time you open the app.","Update failed. Try again when online.","Your browser checks for updates when you open this page.","To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.","The HTML file never updates itself, even online. Download it again for a newer version."],
   "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。","主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"],
@@ -8636,6 +8662,14 @@ window.addEventListener('DOMContentLoaded', () => {
     const t = text();
     help.setAttribute('aria-label', t[0]);
     el('appVersion').textContent = APP_VERSION;
+    const moreApps = el('moreApps');
+    if (moreApps) {
+      const code = language();
+      const pair = moreAppsLabels[code] || moreAppsLabels[code.split('-')[0]] ||
+        (/^zh/i.test(code) ? moreAppsLabels[/Hans|CN/i.test(code) ? 'zh-CN' : 'zh-TW'] : moreAppsLabels.en);
+      moreApps.textContent = pair[0];
+      moreApps.setAttribute('aria-label', pair[1]);
+    }
     button.textContent = t[1];
     status.textContent = t[message] || (location.protocol === 'file:' ? t[8] : installedMode && "serviceWorker" in navigator ? t[7] : t[6]);
   }

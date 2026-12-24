@@ -1498,7 +1498,7 @@
         </div>
         <button id="btn-close-about" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
-      <div class="app-release"><b id="appVersion"></b> <button type="button" id="update" hidden>Check for updates and install</button><div id="updateStatus" role="status"></div>
+      <div class="app-release"><span class="app-release-sig" dir="ltr"><b id="appVersion"></b> <span class="author-sig">by TaiOne</span></span> <button type="button" id="update" hidden>Check for updates and install</button><div id="updateStatus" role="status"></div>
         <!-- web-only -->
         <div class="offline-download">
           <a id="downloadOffline" href="./offline.html" download="typingStudio-__RELEASE__.html" aria-describedby="downloadInfo">Download offline HTML</a>
@@ -1602,7 +1602,11 @@
         </div>
       </div>
 
-      <div class="flex justify-end pt-2 border-t border-slate-400/15">
+      <div class="more-apps-row pt-2 border-t border-slate-400/15">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" aria-label="Explore more apps by TaiOne (opens in a new tab)">Explore more apps by TaiOne ↗</a>
+      </div>
+
+      <div class="flex justify-end pt-1">
         <button id="btn-close-about-footer" data-i18n="bannerDismiss" type="button" class="px-4 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">知道了</button>
       </div>
     </div>

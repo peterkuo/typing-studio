@@ -1,5 +1,26 @@
 # typing-studio 交接紀錄
 
+## v014 規範檢查、修補與發布（2026-12-25）
+
+- 使用者核准本輪收尾、`git` 本機提交、`gh` 發布並同步兩份清單，以及將本輪建議送交共通規範立案。依規範將有產品修改之版本自 `v013`（`5817d48`）預編為 `v014`，並以 `node build.js` 重建 `index.html`、`offline.html`、17 個 `lang/*/index.html`、`sitemap.xml` 與 `robots.txt`。
+- **已送出共通規範提案**：
+  - `R079`（回條 #2751）：發布前低 Token 無頭驗證納入切換模式後之執行期重複 DOM ID 檢查。
+  - `R080`（回條 #2752）：R042 18 語公開清單連結標準譯文納入範本並釐清全螢幕極簡頁首署名位置。
+- **已自動修補**：
+  1. **重複 DOM ID 與錯誤紅閃 Bug（`js/app.js`）**：`renderPrompt()` 切換 `lessons` / `words` / `article` 時先前僅加 `hidden` 未清空舊容器 `innerHTML`，造成實測時 `pt-0`～`pt-18` 在 DOM 內重複 2 次，且 `document.getElementById('pt-' + state.cursor)`（錯誤紅閃）誤命中隱藏中的 `#prompt-lessons`。已改為清空非當前容器 `innerHTML`，並於 `c` 為空時略過空 `id="pt-"`。
+  2. **R042 署名與公開清單連結（`src/index.template.html`、`css/style.css`、`js/app.js`）**：在 `？` 彈窗 `.app-release` 版號旁補上不可點擊、可選取之純文字 `by TaiOne`（`dir="ltr"`、`#appVersion` 維持純 `v014`）；於 `？` 彈窗底部新增 18 語系 `moreApps` 原生連結指向 `https://peterkuo.github.io/webApps/`（`target="_blank"`、`rel="noopener noreferrer"`、含另開新分頁 `aria-label`、觸控高度 44px）。
+  3. **建立專案知識庫（`docs/KNOWLEDGE.md`）**：依範本三層結構整理既有原則、關鍵決策與踩坑（精簡版，不含全域共通規範）。
+- **已驗證**：
+  - `node --check` 檢查 26 個 JS 檔 0 錯誤；`src/index.template.html`、`index.html`、`offline.html` 靜態重複 ID 0 筆、無外部 CDN 或根相對路徑、`offline.html` 無 GoatCounter／下載鈕／SW。
+  - `node --test` 31/31 通過；`node tools/verify-corpora.mjs` 通過。
+  - 無頭 Microsoft Edge（Playwright）：桌機 `1280x800`、手機 `390x844` 及 `file://` 開啟 `offline.html` 均 0 筆 `console.error`、`pageerror`、失敗請求或外部請求；切換 `words` → `lessons` → `phrases` → `words` 均 0 筆重複 DOM ID，且 `pt-0` 皆位於當前可見容器；R042 18 語連結切換全過；深色主題與略過引導 `localStorage` 重整保留；桌機主鍵盤可見無水平溢位、手機收合／展開／說明彈窗皆無水平溢位。
+- **待討論（未擅自改動）**：
+  1. R042 主畫面頂部署名：目前主畫面第 1 列無版號顯示（僅於 `？` 彈窗頂端顯示 `v014 by TaiOne`），待確認是否保留現狀或評估新增對全螢幕二分搜尋字級與窄螢幕之影響。
+  2. R053 分享按鈕配置：現有 5 款戰報分享卡、作業 `#hw=`、班級英雄榜 `#lb=` 與多人對戰 `?room=`，但主頁／`？` 頂端無單獨「分享本工具連結」按鈕，待確認歸類與是否補位。
+  3. 18 語舊數字文案：`src/index.template.html`、`js/i18n.js`（15 處）與 `js/i18n_global_full.js`（10 處）仍留「15 國／15×15×15／3 款分享卡」（實際為 17 鍵盤／18 介面／17×17 釋義／5 款分享卡），待確認批次校對。
+  4. 手機 `390x844` 展開工具列高 349px（無水平溢位，收合後主鍵盤可見），因本專案採實體鍵盤優先（R019），留待確認維持現狀。
+- **待實機與外部審校**：iPhone／iPad／Android 安裝與外接鍵盤、實體藍牙／HDMI 首音喚醒（保留 R020 前景音訊特例）、macOS 實體 `⌘S`、孟加拉文及日韓西德法短句母語審校。
+
 ## v012 存檔與發布（2026-12-21）
 
 - 使用者於預覽驗收後另行核准 v012 存檔並發布。專案直接委託批次 #415，接續下方預覽。正式入口 https://peterkuo.github.io/typing-studio/ ，GitHub peterkuo/typing-studio 的 main 根目錄。兩份清單依先前指示交維護中心統籌。

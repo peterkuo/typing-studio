@@ -1,5 +1,10 @@
 # typing-studio 交接紀錄
 
+## v020 詞彙工具列排序與日／韓／西 3,000 詞庫顯示名稱修復（2026-12-25）
+
+- 依使用者回饋將 `#word-controls` 改為 `[詞庫選擇]` → `[⚙️ 詞庫設定 ▾]` 緊鄰排列，後方再接 `[👁️ 正常顯示]` 與 `[🎯 弱鍵強化]`。
+- 修復日／韓／西 3,000 詞大詞庫（`ja_daily_3000`、`ko_daily_3000`、`es_daily_3000`）在下拉選單印出原始 i18n key 字串的問題：`populateDeckSelects()` 加上安全 fallback（查無翻譯時退回 `d.label`），並於 `js/i18n_global_full.js` 補上多語顯示名稱。
+
 ## v019 全站彈窗高度與 `✕` 關閉鈕可點擊修復（2026-12-25）
 
 - 修復使用者實機回報 `#teacher-modal` 標題列與右上角 `✕` 頂出畫面上緣按不到的問題（根因：靜態 `css/tailwind.min.css` 未收錄 `max-h-[90vh]` 等任意值高度，高內容彈窗被 `flex items-center` 頂出視窗上方）。

@@ -57,3 +57,4 @@
 - `2026-12-25`｜v017 已完成 R2 規範升級、UI 打磨、CI、封存 v016 並推送 `origin/main`；共通規範提案 `R079`（#2751）與 `R080`（#2752）待追蹤；待實機驗收：行動裝置安裝、藍牙／HDMI 首音、macOS `⌘S`、GSC 提交與外語母語審校。
 - `2026-12-25`｜v018 上線（`42667af`）：修復浮動雙手基準鍵位偏移、升級 `world_core_100` 為「出國生存護照」、新增 `?timed=` SEO 測速直達與醒目 WPM、`#btn-quick-weak`、`Tab+Enter` 秒重開、老師作業純前端 SVG QR Code 與設定頁 12 主題收合減壓。
 - `2026-12-25`｜v019 全站彈窗高度與 `✕` 防護：靜態 Tailwind 缺 `max-h-[90vh]` 任意值導致 `#teacher-modal` 等高彈窗頂部被 `flex items-center` 頂出視窗上方；於 `css/style.css` 統一加 `[id$="-modal"]:not(#share-card-modal) > .surface-card { max-height: calc(100dvh - 1.5rem); overflow-y: auto; }` 並設 `sticky` 標題列與 44px 關閉鈕。
+- `2026-12-25`｜v020 詞彙控制列緊鄰與選單 key 防護：`[詞庫選擇]` 與 `[⚙️ 詞庫設定 ▾]` 緊鄰；`populateDeckSelects()` 加 `tr !== key ? tr : d.label` 防呆並補齊 `ja_daily_3000` / `ko_daily_3000` / `es_daily_3000` 名稱，不再印出原始 key。

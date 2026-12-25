@@ -5472,3 +5472,47 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
+
+
+// === V020_DAILY3000_DECK_LABELS ===
+(function () {
+  const deck3kPatch = {
+    'zh-TW': {
+      jaDeck_ja_daily_3000: '🇯🇵 日語日常高頻 3,000 詞 (真實詞頻)',
+      koDeck_ko_daily_3000: '🇰🇷 韓語日常高頻 3,000 詞 (真實詞頻)',
+      esDeck_es_daily_3000: '🇪🇸 西班牙語日常高頻 3,000 詞 (真實詞頻)'
+    },
+    'en': {
+      jaDeck_ja_daily_3000: '🇯🇵 Japanese Daily 3,000 Words (Real Freq)',
+      koDeck_ko_daily_3000: '🇰🇷 Korean Daily 3,000 Words (Real Freq)',
+      esDeck_es_daily_3000: '🇪🇸 Spanish Daily 3,000 Words (Real Freq)'
+    },
+    'zh-CN': {
+      jaDeck_ja_daily_3000: '🇯🇵 日语日常高频 3,000 词 (真实词频)',
+      koDeck_ko_daily_3000: '🇰🇷 韩语日常高频 3,000 词 (真实词频)',
+      esDeck_es_daily_3000: '🇪🇸 西班牙语日常高频 3,000 词 (真实词频)'
+    },
+    'ja': {
+      jaDeck_ja_daily_3000: '🇯🇵 日本語 日常高頻度 3,000語',
+      koDeck_ko_daily_3000: '🇰🇷 韓国語 日常高頻度 3,000語',
+      esDeck_es_daily_3000: '🇪🇸 スペイン語 日常高頻度 3,000語'
+    },
+    'ko': {
+      jaDeck_ja_daily_3000: '🇯🇵 일본어 일상 고빈도 3,000단어',
+      koDeck_ko_daily_3000: '🇰🇷 한국어 일상 고빈도 3,000단어',
+      esDeck_es_daily_3000: '🇪🇸 스페인어 일상 고빈도 3,000단어'
+    },
+    'es': {
+      jaDeck_ja_daily_3000: '🇯🇵 Japonés Diario 3,000 Palabras',
+      koDeck_ko_daily_3000: '🇰🇷 Coreano Diario 3,000 Palabras',
+      esDeck_es_daily_3000: '🇪🇸 Español Diario 3,000 Palabras (Frecuencia Real)'
+    }
+  };
+  for (const [lang, obj] of Object.entries(deck3kPatch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();

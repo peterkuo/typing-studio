@@ -4983,27 +4983,32 @@ function populateLessonSelect() {
 }
 
 function populateDeckSelects() {
+  const deckLabel = (prefix, d) => {
+    const key = prefix + d.id;
+    const tr = t(key);
+    return (tr && tr !== key) ? tr : (d.label || d.id);
+  };
   const coreOpt = typeof WORLD_CORE_DECK_ID !== 'undefined'
     ? `<option value="${WORLD_CORE_DECK_ID}">${t('worldCoreDeck')}</option>`
     : '';
   const zhDeckSel = document.getElementById('zh-deck-select');
   if (zhDeckSel && typeof ZH_DECKS_META !== 'undefined') {
     zhDeckSel.innerHTML = coreOpt + ZH_DECKS_META
-      .map(d => `<option value="${d.id}">${t('zhDeck_' + d.id)}</option>`)
+      .map(d => `<option value="${d.id}">${deckLabel('zhDeck_', d)}</option>`)
       .join('');
     zhDeckSel.value = state.options.zhDeckId || 'tbcl_3000';
   }
   const enDeckSel = document.getElementById('en-deck-select');
   if (enDeckSel && typeof EN_DECKS_META !== 'undefined') {
     enDeckSel.innerHTML = coreOpt + EN_DECKS_META
-      .map(d => `<option value="${d.id}">${t('enDeck_' + d.id)}</option>`)
+      .map(d => `<option value="${d.id}">${deckLabel('enDeck_', d)}</option>`)
       .join('');
     enDeckSel.value = state.options.enDeckId || 'tw_junior';
   }
   const jaDeckSel = document.getElementById('ja-deck-select');
   if (jaDeckSel && typeof JA_DECKS_META !== 'undefined') {
     jaDeckSel.innerHTML = coreOpt + JA_DECKS_META
-      .map(d => `<option value="${d.id}">${t('jaDeck_' + d.id)}</option>`)
+      .map(d => `<option value="${d.id}">${deckLabel('jaDeck_', d)}</option>`)
       .join('');
     jaDeckSel.value = state.options.jaDeckId || 'ja_kana_basic';
   }
@@ -5014,14 +5019,14 @@ function populateDeckSelects() {
   const koDeckSel = document.getElementById('ko-deck-select');
   if (koDeckSel && typeof KO_DECKS_META !== 'undefined') {
     koDeckSel.innerHTML = coreOpt + KO_DECKS_META
-      .map(d => `<option value="${d.id}">${t('koDeck_' + d.id)}</option>`)
+      .map(d => `<option value="${d.id}">${deckLabel('koDeck_', d)}</option>`)
       .join('');
     koDeckSel.value = state.options.koDeckId || 'ko_basic';
   }
   const esDeckSel = document.getElementById('es-deck-select');
   if (esDeckSel && typeof ES_DECKS_META !== 'undefined') {
     esDeckSel.innerHTML = coreOpt + ES_DECKS_META
-      .map(d => `<option value="${d.id}">${t('esDeck_' + d.id)}</option>`)
+      .map(d => `<option value="${d.id}">${deckLabel('esDeck_', d)}</option>`)
       .join('');
     esDeckSel.value = state.options.esDeckId || 'es_basic';
   }
@@ -9114,7 +9119,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v019';
+  const APP_VERSION = 'v020';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

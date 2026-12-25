@@ -706,6 +706,10 @@ body.projector-mode .word-zhuyin-sub {
   gap: 0.5rem;
   align-items: stretch;
 }
+.theme-swatch-btn {
+  height: 100%;
+  box-sizing: border-box;
+}
 @media (min-width: 640px) {
   .theme-swatch-row {
     grid-template-columns: repeat(4, minmax(0, 1fr));

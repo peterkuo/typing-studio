@@ -1,5 +1,20 @@
 # typing-studio 交接紀錄
 
+## v016 全球生活核心 100 詞、SEO/GEO、精簡語系、智慧弱鍵與注音音節課（2026-12-25）
+
+- 使用者明確授權本波實作並直接 `git & gh` 上線，同時點名願景：「我很在意世界語的核心詞庫。希望熟練這軟體的人，能自然成為在全球很多地方，都能靠基本詞彙生活。」
+- **主要實作項目**：
+  1. **🌍 全球生活核心 100 詞（CEFR A1，`js/core_world_vocab.js`）**：全新原創 MIT 詞庫，100 個跨國生活基本溝通概念 × 17 種鍵盤完整平行對照（含 17×17 精準平行釋義），已接入全部 17 種鍵盤的詞庫選單（`world_core_100`），不改動任何既有第三方語料檔。
+  2. **SEO ＋ Google AI 搜尋（GEO）升級**：強化 `scripts/build_seo_pages.js`、`src/index.template.html`、`README.zh-TW.md` 與 `README.md`；`lang/zh-tw/` 補齊「中打練習、中文打字練習、注音打字練習、英打練習、盲打、測打字速度」與 5 題靜態可見 FAQ＋`FAQPage` JSON-LD，`lang/en/` 同步補齊 4 題 FAQ＋`FAQPage` JSON-LD。
+  3. **防誤觸精簡語系與分享連結**：支援 `?only=zh-TW,en`（亦接受鍵盤 ID 如 `zhuyin,en_qwerty`）作為當次連線精簡顯示，不覆寫既有儲存設定；語言浮層新增「只留目前語言／顯示全部」與「🔗 複製精簡連結」（離線單檔自動移除）。
+  4. **Keybr 靈魂「🎯 智慧弱鍵自適應」＋ 詞庫編號開關**：詞彙實戰抽題新增 `weak` 模式，依每鍵錯誤率與慢鍵延遲（ms）動態加權抽詞；顯示選單新增 `#toggle-show-rank`（`showWordRank`，預設開啟）可切換顯示／隱藏 `#rank` 標籤，並於 tooltip 標示 `#rank / 總詞數`。
+  5. **🇹🇼 注音第 10 課「音節拼合過渡」＋ 配色卡片對齊 ＋ 18 語補譯**：`LESSONS_BY_LAYOUT.zhuyin` 新增第 10 課（聲母＋介音＋韻母＋聲調連貫拼讀）；`.theme-swatch-btn` 補齊等高對齊；`js/i18n_global_full.js` 補齊 18 語新文案。
+- **已驗證**：
+  - `node --check` 檢查全部異動 JS 檔 0 錯誤；`node build.js` 產出 `v016` `index.html`、`offline.html`（3,991,491 bytes）、17 份 `lang/*/index.html`、`sitemap.xml`、`robots.txt`。
+  - `node --test` **33/33 通過**（含新增 `tests/v016-features.test.mjs` 驗證 17 鍵盤 × 100 詞 = 1,700 詞 100% 可打、17×17 釋義、18 語新 key、注音第 10 課、`FAQPage` Schema）；`node tools/verify-corpora.mjs` 通過。
+  - 無頭 Microsoft Edge（Playwright）：桌機 `1280×800`（`?lang=zh-TW&kb=zhuyin&only=zh-TW,en` 僅顯示 2 鍵盤、`world_core_100` 100/100 詞、`weak` 模式、編號開關 `5→0`、注音第 10 課 23 鍵、模式切換 0 重複 DOM ID、無水平溢位）、手機 `390×844` 無水平溢位、`file://` 開啟 `offline.html` 0 外部請求且無統計／線上連結外洩。
+- **待實機與外部項目**：Google Search Console 提交 `sitemap.xml` 與 `lang/zh-tw/` 建立索引、實機行動裝置／藍牙／HDMI／macOS `⌘S` 與母語審校。
+
 ## v015 多語文案數字勘誤與發布（2026-12-25）
 
 - 使用者授權不影響使用者流程的穩定性修復與勘誤由 AI 採專家角度直接決定與修正。本輪將 `src/index.template.html`、`js/i18n.js`、`js/i18n_global_full.js` 共 79 處舊數字文案（`15 國`→`17 國`、`14 國`→`16 國`、`15×15`→`17×17`、`3 款分享卡`→`5 款`）同步修正，預編 `v015` 並重建 `index.html`、`offline.html`。

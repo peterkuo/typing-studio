@@ -5014,3 +5014,161 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
+
+
+// === V016_CORE_WEAK_COMPACT_I18N ===
+(function () {
+  const v016Patch = {
+    'zh-TW': {
+      worldCoreDeck: '🌍 全球生活核心 100 詞 (A1 基本溝通)',
+      freqWeak: '🎯 智慧弱鍵自適應 (Keybr 模式)',
+      toggleShowWordRank: '🔢 顯示詞庫編號',
+      copyCompactLinkBtn: '🔗 複製精簡連結',
+      copyCompactLinkDone: '✅ 已複製精簡連結！',
+      zh_l10: '第 10 課：注音音節拼合過渡 (聲母＋介音＋韻母＋聲調)'
+    },
+    'en': {
+      worldCoreDeck: '🌍 World Survival Core 100 Words (A1)',
+      freqWeak: '🎯 Smart Weak-Key Adaptive (Keybr)',
+      toggleShowWordRank: '🔢 Show Word Rank',
+      copyCompactLinkBtn: '🔗 Copy Compact Link',
+      copyCompactLinkDone: '✅ Compact link copied!',
+      zh_l10: 'Lesson 10: Zhuyin Syllable Blending (Initial + Medial + Final + Tone)'
+    },
+    'zh-CN': {
+      worldCoreDeck: '🌍 全球生活核心 100 词 (A1 基础沟通)',
+      freqWeak: '🎯 智能弱键自适应 (Keybr 模式)',
+      toggleShowWordRank: '🔢 显示词库编号',
+      copyCompactLinkBtn: '🔗 复制精简链接',
+      copyCompactLinkDone: '✅ 已复制精简链接！',
+      zh_l10: '第 10 课：注音音节拼合过渡 (声母＋介音＋韵母＋声调)'
+    },
+    'ja': {
+      worldCoreDeck: '🌍 世界サバイバル基本100語 (A1)',
+      freqWeak: '🎯 苦手キー自動強化 (Keybr風)',
+      toggleShowWordRank: '🔢 単語番号を表示',
+      copyCompactLinkBtn: '🔗 絞り込みリンクをコピー',
+      copyCompactLinkDone: '✅ 絞り込みリンクをコピーしました！',
+      zh_l10: '第10課：注音音節ブレンド練習（声母＋介音＋韻母＋声調）'
+    },
+    'ko': {
+      worldCoreDeck: '🌍 글로벌 생활 핵심 100단어 (A1)',
+      freqWeak: '🎯 스마트 취약 키 적응형 (Keybr)',
+      toggleShowWordRank: '🔢 단어 순위 번호 표시',
+      copyCompactLinkBtn: '🔗 간편 언어 링크 복사',
+      copyCompactLinkDone: '✅ 간편 링크가 복사되었습니다!',
+      zh_l10: '10단계: 주음 음절 조합 연습 (성모+개음+운모+성조)'
+    },
+    'es': {
+      worldCoreDeck: '🌍 100 Palabras Esenciales del Mundo (A1)',
+      freqWeak: '🎯 Adaptativo de Teclas Débiles (Keybr)',
+      toggleShowWordRank: '🔢 Mostrar número de palabra',
+      copyCompactLinkBtn: '🔗 Copiar enlace simplificado',
+      copyCompactLinkDone: '✅ ¡Enlace simplificado copiado!',
+      zh_l10: 'Lección 10: Sílabas Zhuyin (Inicial + Medial + Final + Tono)'
+    },
+    'pt': {
+      worldCoreDeck: '🌍 100 Palavras Essenciais do Mundo (A1)',
+      freqWeak: '🎯 Adaptativo de Teclas Fracas (Keybr)',
+      toggleShowWordRank: '🔢 Mostrar número da palavra',
+      copyCompactLinkBtn: '🔗 Copiar link simplificado',
+      copyCompactLinkDone: '✅ Link simplificado copiado!',
+      zh_l10: 'Lição 10: Combinação de Sílabas Zhuyin'
+    },
+    'id': {
+      worldCoreDeck: '🌍 100 Kata Inti Kehidupan Global (A1)',
+      freqWeak: '🎯 Adaptif Tombol Lemah (Keybr)',
+      toggleShowWordRank: '🔢 Tampilkan Nomor Kata',
+      copyCompactLinkBtn: '🔗 Salin Tautan Ringkas',
+      copyCompactLinkDone: '✅ Tautan ringkas disalin!',
+      zh_l10: 'Pelajaran 10: Gabungan Suku Kata Zhuyin'
+    },
+    'vi': {
+      worldCoreDeck: '🌍 100 Từ Cốt Lõi Giao Tiếp Toàn Cầu (A1)',
+      freqWeak: '🎯 Thích Ứng Phím Yếu Thông Minh (Keybr)',
+      toggleShowWordRank: '🔢 Hiện Số Thứ Tự Từ',
+      copyCompactLinkBtn: '🔗 Sao Chép Liên Kết Gọn',
+      copyCompactLinkDone: '✅ Đã sao chép liên kết gọn!',
+      zh_l10: 'Bài 10: Ghép Vần Chú Âm Zhuyin'
+    },
+    'de': {
+      worldCoreDeck: '🌍 100 Welt-Überlebenswörter (A1)',
+      freqWeak: '🎯 Adaptives Schwachtasten-Training (Keybr)',
+      toggleShowWordRank: '🔢 Wortnummer anzeigen',
+      copyCompactLinkBtn: '🔗 Kompakt-Link kopieren',
+      copyCompactLinkDone: '✅ Kompakt-Link kopiert!',
+      zh_l10: 'Lektion 10: Zhuyin-Silbenverbindung'
+    },
+    'fr': {
+      worldCoreDeck: '🌍 100 Mots Essentiels du Monde (A1)',
+      freqWeak: '🎯 Adaptatif Touches Faibles (Keybr)',
+      toggleShowWordRank: '🔢 Afficher le rang du mot',
+      copyCompactLinkBtn: '🔗 Copier le lien simplifié',
+      copyCompactLinkDone: '✅ Lien simplifié copié !',
+      zh_l10: 'Leçon 10 : Syllabes Zhuyin combinées'
+    },
+    'it': {
+      worldCoreDeck: '🌍 100 Parole Essenziali nel Mondo (A1)',
+      freqWeak: '🎯 Adattivo Tasti Deboli (Keybr)',
+      toggleShowWordRank: '🔢 Mostra numero parola',
+      copyCompactLinkBtn: '🔗 Copia link compatto',
+      copyCompactLinkDone: '✅ Link compatto copiato!',
+      zh_l10: 'Lezione 10: Sillabe Zhuyin combinate'
+    },
+    'tr': {
+      worldCoreDeck: '🌍 Dünya Temel Yaşam 100 Kelime (A1)',
+      freqWeak: '🎯 Akıllı Zayıf Tuş Uyarlaması (Keybr)',
+      toggleShowWordRank: '🔢 Kelime Sırasını Göster',
+      copyCompactLinkBtn: '🔗 Sade Bağlantıyı Kopyala',
+      copyCompactLinkDone: '✅ Sade bağlantı kopyalandı!',
+      zh_l10: 'Ders 10: Zhuyin Hece Birleştirme'
+    },
+    'ru': {
+      worldCoreDeck: '🌍 100 базовых слов для жизни (A1)',
+      freqWeak: '🎯 Умная тренировка слабых клавиш (Keybr)',
+      toggleShowWordRank: '🔢 Показывать номер слова',
+      copyCompactLinkBtn: '🔗 Копировать короткую ссылку',
+      copyCompactLinkDone: '✅ Ссылка скопирована!',
+      zh_l10: 'Урок 10: Сочетание слогов Чжуинь'
+    },
+    'ar': {
+      worldCoreDeck: '🌍 أهم 100 كلمة للحياة العالمية (A1)',
+      freqWeak: '🎯 تدريب ذكي للمفاتيح الضعيفة (Keybr)',
+      toggleShowWordRank: '🔢 إظهار رقم الكلمة',
+      copyCompactLinkBtn: '🔗 نسخ رابط مختصر',
+      copyCompactLinkDone: '✅ تم نسخ الرابط المختصر!',
+      zh_l10: 'الدرس 10: دمج مقاطع جويين الصوتية'
+    },
+    'hi': {
+      worldCoreDeck: '🌍 विश्व जीवन मुख्य 100 शब्द (A1)',
+      freqWeak: '🎯 स्मार्ट कमज़ोर कुंजी अभ्यास (Keybr)',
+      toggleShowWordRank: '🔢 शब्द क्रम दिखाएँ',
+      copyCompactLinkBtn: '🔗 सरल लिंक कॉपी करें',
+      copyCompactLinkDone: '✅ सरल लिंक कॉपी हो गया!',
+      zh_l10: 'पाठ 10: झुयिन शब्दांश संयोजन'
+    },
+    'th': {
+      worldCoreDeck: '🌍 100 คำศัพท์หลักใช้ชีวิตทั่วโลก (A1)',
+      freqWeak: '🎯 ฝึกปุ่มอ่อนอัจฉริยะ (Keybr)',
+      toggleShowWordRank: '🔢 แสดงลำดับคำศัพท์',
+      copyCompactLinkBtn: '🔗 คัดลอกลิงก์แบบกระชับ',
+      copyCompactLinkDone: '✅ คัดลอกลิงก์แล้ว!',
+      zh_l10: 'บทที่ 10: ผสมพยางค์จู้อิน (Zhuyin)'
+    },
+    'bn': {
+      worldCoreDeck: '🌍 বিশ্ব জীবনযাত্রার মূল ১০০ শব্দ (A1)',
+      freqWeak: '🎯 স্মার্ট দুর্বল কী অনুশীলন (Keybr)',
+      toggleShowWordRank: '🔢 শব্দের ক্রম দেখান',
+      copyCompactLinkBtn: '🔗 সংক্ষিপ্ত লিংক কপি করুন',
+      copyCompactLinkDone: '✅ সংক্ষিপ্ত লিংক কপি হয়েছে!',
+      zh_l10: 'পাঠ ১০: ঝুয়িন সিলেবল সংযোগ'
+    }
+  };
+  for (const [lang, obj] of Object.entries(v016Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();

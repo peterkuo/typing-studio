@@ -12,8 +12,8 @@ Browser tabs check for a newer release each time you open or reload the page. In
 
 ![Typing Studio Preview](og-preview.jpg)
 
-> **Master Touch Typing & 3,000+ Daily Words Across 17 Languages — Together!**
-> **Free forever, zero ads, 100% offline single-file HTML (`Ctrl + S`), with live multiplayer F1 typing races, opt-in gamification plugins & Q-version desktop pets, and serverless teacher assignments & 10-second batch grading.**
+> **Master Touch Typing, WPM Speed Tests & CEFR A1 World Survival Core 100 + 3,000+ Daily Words Across 17 Languages — Together!**
+> **Free forever, zero ads, 100% offline single-file HTML (`Ctrl + S`), with Keybr-style Smart Weak-Key Adaptive drills, compact language links (`?only=zh-TW,en`), live multiplayer F1 typing races, opt-in gamification plugins & Q-version desktop pets, and serverless teacher assignments & 10-second batch grading.**
 
 **Typing Studio** helps students, self-learners, and classrooms build real blind-typing muscle memory from Day 1—without ever looking down at the keyboard. By decoupling **17 practice keyboards, 18 interface languages and 17 gloss languages**, learners can practice touch typing and memorize 3,000+ frequency-ranked daily words simultaneously through sight, touch, and native voice pronunciation.
 

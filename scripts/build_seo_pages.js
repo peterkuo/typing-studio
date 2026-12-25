@@ -15,21 +15,49 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const SEO_PAGES = [
   {
     slug: 'zh-tw', hreflang: 'zh-Hant', htmlLang: 'zh-TW', uiLang: 'zh-TW', kb: 'zhuyin', flag: '🇹🇼', name: '繁體中文 (注音)',
-    title: '免費注音打字練習・十指盲打入門 | Typing Studio（100% 離線零廣告）',
-    desc: '免費、零廣告、免註冊的台灣注音與多國盲打練習網站。9 課漸進指法、浮動雙手引導、國教院 TBCL 真實詞頻詞庫，支援 Ctrl+S 離線單檔與學校電腦教室。',
-    h1: '免費注音打字練習與十指盲打教學',
+    title: '中打練習・免費注音打字練習＆英打盲打教學｜Typing Studio（免註冊、離線可用）',
+    desc: '專為台灣國小學生與初學者設計的免費線上中打練習、中文打字練習、注音打字練習與英打盲打網站。獨創浮動雙手與手指連線指法提示、台灣常用詞頻隨機題庫、17 國生活核心 100 詞與限時測打字速度（WPM），支援 Ctrl+S 單檔離線使用，零廣告、免註冊。',
+    h1: '免費線上中打練習、注音打字練習與英打十指盲打教學',
     cta: '▶ 立即開始注音打字練習',
-    altLinks: [{ label: '🇺🇸 用繁中介面練英文打字', query: '?lang=zh-TW&kb=en_qwerty' }],
-    bullets: ['台灣大千注音 41 鍵＋實體鍵位直讀，不干擾輸入法', '浮動雙手與指尖連線動態引導，可自訂 10 指習慣鍵位', '內建國教院 TBCL 與 108 課綱真實詞頻詞庫，支援老師出作業與批次批改']
+    altLinks: [
+      { label: '🇺🇸 用繁中介面練英文打字', query: '?lang=zh-TW&kb=en_qwerty' },
+      { label: '✨ 精簡雙語版（只留注音＋英文）', query: '?lang=zh-TW&kb=zhuyin&only=zh-TW,en' }
+    ],
+    bullets: [
+      '台灣大千注音 41 鍵＋第 10 課音節拼合過渡，實體鍵位直讀不被輸入法選字框干擾',
+      '浮動半透明雙手與手指連線指法提示，從第一天養成不低頭看鍵盤的盲打習慣，小手也可自訂每鍵手指',
+      '內建國教院 TBCL、108 課綱 6,000 詞台灣常用詞頻隨機題庫、17 國生活核心 100 詞（A1）與智慧弱鍵特訓',
+      '支援 30 秒／1 分鐘／3 分鐘測打字速度（WPM）、免後端老師出作業與 10 秒批次批改，Ctrl+S 單檔 100% 離線'
+    ],
+    faqTitle: '常見問題：中打練習與注音盲打指南',
+    faqs: [
+      { q: '小朋友或初學者怎麼從零開始練注音盲打？', a: '開啟 Typing Studio 後先按 F 與 J 定位食指，接著依序練習第 1～9 課分區鍵位與第 10 課「注音音節拼合過渡」，全程看著螢幕上的浮動雙手與手指連線提示操作、不低頭看鍵盤，熟練後再進入「詞彙實戰」用台灣常用詞頻題庫練出速度。' },
+      { q: '為什麼在這裡練中打不會被 Windows／macOS 注音輸入法選字框干擾？', a: '本工具直接讀取實體鍵盤按鍵碼（KeyboardEvent.code），即使系統開著中文注音輸入法，也能精準辨識 41 個注音鍵位與聲調鍵，非常適合剛背鍵位的國小學生。' },
+      { q: '學校電腦教室沒有網路，也能用來做中打練習與英打練習嗎？', a: '可以。在線頁按 Ctrl+S（macOS 按 ⌘S）或點右上角「？」→「下載離線單檔 HTML」，即可存成單一可攜檔案放進隨身碟，在完全斷網的電腦雙擊就能使用完整詞庫與指法引導。' },
+      { q: '除了注音中打練習，可以同時練英打、測打字速度或學外語單字嗎？', a: '可以。本工具支援 17 種世界鍵盤與 18 種介面自由搭配，內建 30 秒／60 秒／3 分鐘限時測速（WPM），以及專為跨國生活溝通整理的「🌍 全球生活核心 100 詞（A1）」與 17×17 跨語釋義。' },
+      { q: '覺得 17 國選單太多、怕小朋友誤觸怎麼辦？', a: '在語言選單點「只留目前語言」或直接使用 ?lang=zh-TW&kb=zhuyin&only=zh-TW,en 精簡連結，畫面就會只保留繁體中文注音與英文，乾淨不誤觸。' }
+    ]
   },
   {
     slug: 'en', hreflang: 'en', htmlLang: 'en', uiLang: 'en', kb: 'en_qwerty', flag: '🇺🇸', name: 'English (QWERTY)',
-    title: 'Free Touch Typing Practice & Speed Test (100% Offline, No Ads) | Typing Studio',
-    desc: 'Learn touch typing for free with zero ads and no sign-up. 9 progressive QWERTY lessons, floating hands finger guide, real-frequency vocabulary drills, and 17 world keyboards.',
-    h1: 'Free Touch Typing Practice — 100% Offline & Ad-Free',
+    title: 'Free Touch Typing Practice & Typing Speed Test (100% Offline, No Ads) | Typing Studio',
+    desc: 'Learn touch typing and take a free WPM typing speed test with zero ads and no sign-up. 9 progressive QWERTY lessons, floating hands finger guide, smart weak-key adaptive drills, CEFR A1 World Core 100 vocabulary, and 17 world keyboards in one offline HTML file.',
+    h1: 'Free Touch Typing Practice & WPM Speed Test — 100% Offline',
     cta: '▶ Start English Typing Practice',
     altLinks: [{ label: '🇹🇼 Practice Taiwan Zhuyin (Bopomofo)', query: '?lang=en&kb=zhuyin' }],
-    bullets: ['9 progressive home-row to full-keyboard lessons with visual finger guides', 'Real-frequency English word drills (3,000+ everyday words) and voice TTS', 'Works 100% offline in a single HTML file — ideal for schools, exams, and self-study']
+    bullets: [
+      '9 progressive home-row to full-keyboard lessons with real-time floating hands and finger guides',
+      'Smart weak-key adaptive drills (Keybr-style), 30s / 60s / 3m WPM speed tests, and 3,000+ frequency-ranked words',
+      'CEFR A1 World Survival Core 100 vocabulary across 17 keyboards with 17×17 parallel cross-language glosses',
+      'Works 100% offline in a single HTML file (Ctrl+S) — ideal for schools, exams, and self-study with zero ads'
+    ],
+    faqTitle: 'Frequently Asked Questions',
+    faqs: [
+      { q: 'Is Typing Studio completely free and ad-free?', a: 'Yes. Typing Studio is 100% free, open-source, has zero ads, and requires no account or sign-up. All practice progress stays locally in your browser.' },
+      { q: 'Can I use Typing Studio offline in a school computer lab?', a: 'Yes. Press Ctrl+S (or open Help ? -> Download offline HTML) to save a single self-contained HTML file that runs without internet access.' },
+      { q: 'How does it help improve weak keys and WPM typing speed?', a: 'Typing Studio tracks per-key error rates and response latency (ms), offering Smart Weak-Key Adaptive word sampling alongside 30s, 60s, and 3-minute WPM speed tests.' },
+      { q: 'Can I practice foreign keyboards and essential travel vocabulary?', a: 'Yes. You can decouple 17 practice keyboards, 18 UI languages, and 17 gloss languages, and train with the built-in World Survival Core 100 (A1) deck across all 17 languages.' }
+    ]
   },
   {
     slug: 'hi', hreflang: 'hi', htmlLang: 'hi', uiLang: 'hi', kb: 'hi_inscript', flag: '🇮🇳', name: 'हिन्दी (InScript)',
@@ -248,6 +276,21 @@ function buildSeoPageHtml(page) {
     description: page.desc
   });
 
+  const faqJsonLd = Array.isArray(page.faqs) && page.faqs.length > 0
+    ? `\n  <script type="application/ld+json">${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: page.faqs.map(f => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a }
+        }))
+      })}</script>`
+    : '';
+  const faqHtml = Array.isArray(page.faqs) && page.faqs.length > 0
+    ? `\n      <section class="faq">\n        <h2>${escapeHtml(page.faqTitle || 'FAQ')}</h2>\n        ${page.faqs.map(f => `<details open><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('\n        ')}\n      </section>`
+    : '';
+
   return `<!DOCTYPE html>
 <html lang="${page.htmlLang}"${dirAttr}>
 <head>
@@ -271,7 +314,7 @@ ${buildHreflangLinks()}
   <link rel="icon" type="image/svg+xml" href="../../icon.svg">
   <link rel="manifest" href="../../manifest.json">
   <meta name="theme-color" content="#0284c7">
-  <script type="application/ld+json">${jsonLd}</script>
+  <script type="application/ld+json">${jsonLd}</script>${faqJsonLd}
   <style>
     :root { --bg:#f8f7f3; --card:#ffffff; --text:#1e293b; --muted:#475569; --accent:#0284c7; --accent-h:#0369a1; --border:#e2e8f0; }
     @media (prefers-color-scheme: dark) {
@@ -291,6 +334,11 @@ ${buildHreflangLinks()}
     .btn-sub:hover { border-color:var(--accent); color:var(--accent); }
     ul { margin:0; padding-inline-start:20px; color:var(--text); }
     li { margin-bottom:8px; }
+    .faq { margin-top:26px; padding-top:20px; border-top:1px solid var(--border); }
+    .faq h2 { margin:0 0 12px; font-size:18px; }
+    .faq details { border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:10px; }
+    .faq summary { font-weight:700; cursor:pointer; }
+    .faq p { margin:8px 0 0; color:var(--muted); font-size:14px; }
     .langs { margin-top:28px; padding-top:20px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:8px; }
     .langs a { font-size:13px; padding:5px 10px; border-radius:8px; border:1px solid var(--border); color:var(--muted); text-decoration:none; }
     .langs a:hover, .langs a.active { border-color:var(--accent); color:var(--accent); font-weight:700; }
@@ -308,7 +356,7 @@ ${buildHreflangLinks()}
       </div>
       <ul>
         ${bulletsHtml}
-      </ul>
+      </ul>${faqHtml}
       <nav class="langs" aria-label="Languages">
         ${langNavHtml}
       </nav>

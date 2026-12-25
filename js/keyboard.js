@@ -256,7 +256,8 @@ const LESSONS_BY_LAYOUT = {
     { id: 6, titleKey: 'zh_l6', title: '第 6 課：數字排聲韻母一 (ㄅㄉㄓㄚ)', titleEn: 'Lesson 6: Number Row I (ㄅㄉㄓㄚ)', newKeys: ['Digit1', 'Digit2', 'Digit5', 'Digit8'] },
     { id: 7, titleKey: 'zh_l7', title: '第 7 課：數字排聲韻母二 (ㄞㄢㄦ)', titleEn: 'Lesson 7: Number Row II (ㄞㄢㄦ)', newKeys: ['Digit9', 'Digit0', 'Minus'] },
     { id: 8, titleKey: 'zh_l8', title: '第 8 課：四聲與輕聲調鍵 (ˇˋˊ˙)', titleEn: 'Lesson 8: Tone Keys (ˇˋˊ˙)', newKeys: ['Digit3', 'Digit4', 'Digit6', 'Digit7'] },
-    { id: 9, titleKey: 'zh_l9', title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', newKeys: [] }
+    { id: 9, titleKey: 'zh_l9', title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', newKeys: [] },
+    { id: 10, titleKey: 'zh_l10', title: '第 10 課：注音音節拼合過渡 (聲母＋介音＋韻母＋聲調)', titleEn: 'Lesson 10: Zhuyin Syllable Blending (Initial + Medial + Final + Tone)', newKeys: [], isSyllableBridge: true }
   ],
   en_qwerty: [
     { id: 1, titleKey: 'en_l1', title: '第 1 課：基準排指法 (A S D F J K L ;)', titleEn: 'Lesson 1: Home Row (A S D F J K L ;)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },

@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="author" content="TaiOne">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Typing Studio — Free Offline Touch Typing Tutor (17 Keyboards, No Ads)</title>
-  <meta name="description" content="Free, ad-free, 100% offline touch typing tutor by TaiOne. Practice 17 world keyboards with floating guided hands, real-frequency vocabulary, and zero sign-up.">
-  <meta name="keywords" content="touch typing tutor, free typing practice, offline typing, ad-free typing, 17 keyboards, Zhuyin typing, Bopomofo, WPM, TaiOne">
+  <title>Typing Studio — Free Offline Touch Typing Tutor &amp; Speed Test (17 Keyboards, No Ads)</title>
+  <meta name="description" content="Free, ad-free, 100% offline touch typing tutor and typing speed test by TaiOne. Practice 17 world keyboards with floating guided hands, CEFR A1 World Core 100 vocabulary, real-frequency drills, and zero sign-up.">
+  <meta name="keywords" content="touch typing tutor, typing test, typing speed test, free typing practice, offline typing, ad-free typing, 17 keyboards, Zhuyin typing, 中打練習, 注音打字練習, Bopomofo, WPM, TaiOne">
   <meta name="google-site-verification" content="sS6SFQzbdphaP0U0rp6P0CCp102t5rl9diOV5Gc1uXQ">
   <link rel="canonical" href="https://peterkuo.github.io/typing-studio/">
   <link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/">
@@ -293,6 +293,12 @@
         </div>
         <div id="pop-keyboard-pills" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
       </div>
+      <div class="flex items-center justify-center gap-2 flex-wrap pt-2.5 border-t border-slate-400/20 text-xs">
+        <button id="btn-pop-compact-toggle" type="button" class="px-3 py-1 rounded-lg border border-slate-400/35 hover:border-sky-500 font-bold transition cursor-pointer"></button>
+        <!-- web-only -->
+        <button id="btn-pop-copy-compact-link" type="button" data-i18n="copyCompactLinkBtn" class="px-3 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 border border-sky-500/35 font-bold transition cursor-pointer">🔗 複製精簡連結</button>
+        <!-- /web-only -->
+      </div>
     </div>
   </div>
 
@@ -307,6 +313,7 @@
         <span data-i18n="wordFreqLabel" class="opacity-75 shrink-0">抽題方式</span>
         <select id="word-freq-mode" class="flex-1 max-w-[230px] text-xs sm:text-sm font-bold rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
           <option value="zipf" data-i18n="freqZipf">依真實詞頻機率抽選 (預設)</option>
+          <option value="weak" data-i18n="freqWeak">🎯 智慧弱鍵自適應 (Keybr)</option>
           <option value="uniform" data-i18n="freqUniform">完全均等亂數</option>
           <option value="rare" data-i18n="freqRare">進階中低頻加強</option>
         </select>
@@ -355,6 +362,10 @@
       <label class="flex items-center justify-between gap-2 cursor-pointer py-0.5 hover:opacity-100 opacity-90">
         <span data-i18n="toggleBlankKeycaps">🕶️ 無刻鍵帽</span>
         <input type="checkbox" id="toggle-blank-keycaps" class="w-4 h-4 accent-sky-600 cursor-pointer">
+      </label>
+      <label class="flex items-center justify-between gap-2 cursor-pointer py-0.5 hover:opacity-100 opacity-90">
+        <span data-i18n="toggleShowWordRank">🔢 顯示詞庫編號</span>
+        <input type="checkbox" id="toggle-show-rank" checked class="w-4 h-4 accent-sky-600 cursor-pointer">
       </label>
     </div>
   </div>
@@ -1779,6 +1790,7 @@
   <script src="js/i18n_global_full.js"></script>
   <script src="js/gloss_matrix.js"></script>
   <script src="js/teacher.js"></script>
+  <script src="js/core_world_vocab.js"></script>
   <script src="js/share_cards.js"></script>
   <script src="js/gamify_plugins.js"></script>
   <script src="js/gamify_pets.js"></script>

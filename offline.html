@@ -23,9 +23,9 @@
   <meta charset="UTF-8">
   <meta name="author" content="TaiOne">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Typing Studio — Free Offline Touch Typing Tutor (17 Keyboards, No Ads)</title>
-  <meta name="description" content="Free, ad-free, 100% offline touch typing tutor by TaiOne. Practice 17 world keyboards with floating guided hands, real-frequency vocabulary, and zero sign-up.">
-  <meta name="keywords" content="touch typing tutor, free typing practice, offline typing, ad-free typing, 17 keyboards, Zhuyin typing, Bopomofo, WPM, TaiOne">
+  <title>Typing Studio — Free Offline Touch Typing Tutor &amp; Speed Test (17 Keyboards, No Ads)</title>
+  <meta name="description" content="Free, ad-free, 100% offline touch typing tutor and typing speed test by TaiOne. Practice 17 world keyboards with floating guided hands, CEFR A1 World Core 100 vocabulary, real-frequency drills, and zero sign-up.">
+  <meta name="keywords" content="touch typing tutor, typing test, typing speed test, free typing practice, offline typing, ad-free typing, 17 keyboards, Zhuyin typing, 中打練習, 注音打字練習, Bopomofo, WPM, TaiOne">
 
 
 
@@ -778,6 +778,10 @@ body.projector-mode .word-zhuyin-sub {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
   align-items: stretch;
+}
+.theme-swatch-btn {
+  height: 100%;
+  box-sizing: border-box;
 }
 @media (min-width: 640px) {
   .theme-swatch-row {
@@ -1718,6 +1722,10 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
         </div>
         <div id="pop-keyboard-pills" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
       </div>
+      <div class="flex items-center justify-center gap-2 flex-wrap pt-2.5 border-t border-slate-400/20 text-xs">
+        <button id="btn-pop-compact-toggle" type="button" class="px-3 py-1 rounded-lg border border-slate-400/35 hover:border-sky-500 font-bold transition cursor-pointer"></button>
+
+      </div>
     </div>
   </div>
 
@@ -1732,6 +1740,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
         <span data-i18n="wordFreqLabel" class="opacity-75 shrink-0">抽題方式</span>
         <select id="word-freq-mode" class="flex-1 max-w-[230px] text-xs sm:text-sm font-bold rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
           <option value="zipf" data-i18n="freqZipf">依真實詞頻機率抽選 (預設)</option>
+          <option value="weak" data-i18n="freqWeak">🎯 智慧弱鍵自適應 (Keybr)</option>
           <option value="uniform" data-i18n="freqUniform">完全均等亂數</option>
           <option value="rare" data-i18n="freqRare">進階中低頻加強</option>
         </select>
@@ -1780,6 +1789,10 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
       <label class="flex items-center justify-between gap-2 cursor-pointer py-0.5 hover:opacity-100 opacity-90">
         <span data-i18n="toggleBlankKeycaps">🕶️ 無刻鍵帽</span>
         <input type="checkbox" id="toggle-blank-keycaps" class="w-4 h-4 accent-sky-600 cursor-pointer">
+      </label>
+      <label class="flex items-center justify-between gap-2 cursor-pointer py-0.5 hover:opacity-100 opacity-90">
+        <span data-i18n="toggleShowWordRank">🔢 顯示詞庫編號</span>
+        <input type="checkbox" id="toggle-show-rank" checked class="w-4 h-4 accent-sky-600 cursor-pointer">
       </label>
     </div>
   </div>
@@ -7426,7 +7439,8 @@ const LESSONS_BY_LAYOUT = {
     { id: 6, titleKey: 'zh_l6', title: '第 6 課：數字排聲韻母一 (ㄅㄉㄓㄚ)', titleEn: 'Lesson 6: Number Row I (ㄅㄉㄓㄚ)', newKeys: ['Digit1', 'Digit2', 'Digit5', 'Digit8'] },
     { id: 7, titleKey: 'zh_l7', title: '第 7 課：數字排聲韻母二 (ㄞㄢㄦ)', titleEn: 'Lesson 7: Number Row II (ㄞㄢㄦ)', newKeys: ['Digit9', 'Digit0', 'Minus'] },
     { id: 8, titleKey: 'zh_l8', title: '第 8 課：四聲與輕聲調鍵 (ˇˋˊ˙)', titleEn: 'Lesson 8: Tone Keys (ˇˋˊ˙)', newKeys: ['Digit3', 'Digit4', 'Digit6', 'Digit7'] },
-    { id: 9, titleKey: 'zh_l9', title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', newKeys: [] }
+    { id: 9, titleKey: 'zh_l9', title: '第 9 課：全鍵位綜合挑戰 (41 鍵)', titleEn: 'Lesson 9: All 41 Keys Challenge', newKeys: [] },
+    { id: 10, titleKey: 'zh_l10', title: '第 10 課：注音音節拼合過渡 (聲母＋介音＋韻母＋聲調)', titleEn: 'Lesson 10: Zhuyin Syllable Blending (Initial + Medial + Final + Tone)', newKeys: [], isSyllableBridge: true }
   ],
   en_qwerty: [
     { id: 1, titleKey: 'en_l1', title: '第 1 課：基準排指法 (A S D F J K L ;)', titleEn: 'Lesson 1: Home Row (A S D F J K L ;)', newKeys: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'] },
@@ -39883,6 +39897,164 @@ const GLOBAL_I18N_EXTRA = {
 })();
 
 
+// === V016_CORE_WEAK_COMPACT_I18N ===
+(function () {
+  const v016Patch = {
+    'zh-TW': {
+      worldCoreDeck: '🌍 全球生活核心 100 詞 (A1 基本溝通)',
+      freqWeak: '🎯 智慧弱鍵自適應 (Keybr 模式)',
+      toggleShowWordRank: '🔢 顯示詞庫編號',
+      copyCompactLinkBtn: '🔗 複製精簡連結',
+      copyCompactLinkDone: '✅ 已複製精簡連結！',
+      zh_l10: '第 10 課：注音音節拼合過渡 (聲母＋介音＋韻母＋聲調)'
+    },
+    'en': {
+      worldCoreDeck: '🌍 World Survival Core 100 Words (A1)',
+      freqWeak: '🎯 Smart Weak-Key Adaptive (Keybr)',
+      toggleShowWordRank: '🔢 Show Word Rank',
+      copyCompactLinkBtn: '🔗 Copy Compact Link',
+      copyCompactLinkDone: '✅ Compact link copied!',
+      zh_l10: 'Lesson 10: Zhuyin Syllable Blending (Initial + Medial + Final + Tone)'
+    },
+    'zh-CN': {
+      worldCoreDeck: '🌍 全球生活核心 100 词 (A1 基础沟通)',
+      freqWeak: '🎯 智能弱键自适应 (Keybr 模式)',
+      toggleShowWordRank: '🔢 显示词库编号',
+      copyCompactLinkBtn: '🔗 复制精简链接',
+      copyCompactLinkDone: '✅ 已复制精简链接！',
+      zh_l10: '第 10 课：注音音节拼合过渡 (声母＋介音＋韵母＋声调)'
+    },
+    'ja': {
+      worldCoreDeck: '🌍 世界サバイバル基本100語 (A1)',
+      freqWeak: '🎯 苦手キー自動強化 (Keybr風)',
+      toggleShowWordRank: '🔢 単語番号を表示',
+      copyCompactLinkBtn: '🔗 絞り込みリンクをコピー',
+      copyCompactLinkDone: '✅ 絞り込みリンクをコピーしました！',
+      zh_l10: '第10課：注音音節ブレンド練習（声母＋介音＋韻母＋声調）'
+    },
+    'ko': {
+      worldCoreDeck: '🌍 글로벌 생활 핵심 100단어 (A1)',
+      freqWeak: '🎯 스마트 취약 키 적응형 (Keybr)',
+      toggleShowWordRank: '🔢 단어 순위 번호 표시',
+      copyCompactLinkBtn: '🔗 간편 언어 링크 복사',
+      copyCompactLinkDone: '✅ 간편 링크가 복사되었습니다!',
+      zh_l10: '10단계: 주음 음절 조합 연습 (성모+개음+운모+성조)'
+    },
+    'es': {
+      worldCoreDeck: '🌍 100 Palabras Esenciales del Mundo (A1)',
+      freqWeak: '🎯 Adaptativo de Teclas Débiles (Keybr)',
+      toggleShowWordRank: '🔢 Mostrar número de palabra',
+      copyCompactLinkBtn: '🔗 Copiar enlace simplificado',
+      copyCompactLinkDone: '✅ ¡Enlace simplificado copiado!',
+      zh_l10: 'Lección 10: Sílabas Zhuyin (Inicial + Medial + Final + Tono)'
+    },
+    'pt': {
+      worldCoreDeck: '🌍 100 Palavras Essenciais do Mundo (A1)',
+      freqWeak: '🎯 Adaptativo de Teclas Fracas (Keybr)',
+      toggleShowWordRank: '🔢 Mostrar número da palavra',
+      copyCompactLinkBtn: '🔗 Copiar link simplificado',
+      copyCompactLinkDone: '✅ Link simplificado copiado!',
+      zh_l10: 'Lição 10: Combinação de Sílabas Zhuyin'
+    },
+    'id': {
+      worldCoreDeck: '🌍 100 Kata Inti Kehidupan Global (A1)',
+      freqWeak: '🎯 Adaptif Tombol Lemah (Keybr)',
+      toggleShowWordRank: '🔢 Tampilkan Nomor Kata',
+      copyCompactLinkBtn: '🔗 Salin Tautan Ringkas',
+      copyCompactLinkDone: '✅ Tautan ringkas disalin!',
+      zh_l10: 'Pelajaran 10: Gabungan Suku Kata Zhuyin'
+    },
+    'vi': {
+      worldCoreDeck: '🌍 100 Từ Cốt Lõi Giao Tiếp Toàn Cầu (A1)',
+      freqWeak: '🎯 Thích Ứng Phím Yếu Thông Minh (Keybr)',
+      toggleShowWordRank: '🔢 Hiện Số Thứ Tự Từ',
+      copyCompactLinkBtn: '🔗 Sao Chép Liên Kết Gọn',
+      copyCompactLinkDone: '✅ Đã sao chép liên kết gọn!',
+      zh_l10: 'Bài 10: Ghép Vần Chú Âm Zhuyin'
+    },
+    'de': {
+      worldCoreDeck: '🌍 100 Welt-Überlebenswörter (A1)',
+      freqWeak: '🎯 Adaptives Schwachtasten-Training (Keybr)',
+      toggleShowWordRank: '🔢 Wortnummer anzeigen',
+      copyCompactLinkBtn: '🔗 Kompakt-Link kopieren',
+      copyCompactLinkDone: '✅ Kompakt-Link kopiert!',
+      zh_l10: 'Lektion 10: Zhuyin-Silbenverbindung'
+    },
+    'fr': {
+      worldCoreDeck: '🌍 100 Mots Essentiels du Monde (A1)',
+      freqWeak: '🎯 Adaptatif Touches Faibles (Keybr)',
+      toggleShowWordRank: '🔢 Afficher le rang du mot',
+      copyCompactLinkBtn: '🔗 Copier le lien simplifié',
+      copyCompactLinkDone: '✅ Lien simplifié copié !',
+      zh_l10: 'Leçon 10 : Syllabes Zhuyin combinées'
+    },
+    'it': {
+      worldCoreDeck: '🌍 100 Parole Essenziali nel Mondo (A1)',
+      freqWeak: '🎯 Adattivo Tasti Deboli (Keybr)',
+      toggleShowWordRank: '🔢 Mostra numero parola',
+      copyCompactLinkBtn: '🔗 Copia link compatto',
+      copyCompactLinkDone: '✅ Link compatto copiato!',
+      zh_l10: 'Lezione 10: Sillabe Zhuyin combinate'
+    },
+    'tr': {
+      worldCoreDeck: '🌍 Dünya Temel Yaşam 100 Kelime (A1)',
+      freqWeak: '🎯 Akıllı Zayıf Tuş Uyarlaması (Keybr)',
+      toggleShowWordRank: '🔢 Kelime Sırasını Göster',
+      copyCompactLinkBtn: '🔗 Sade Bağlantıyı Kopyala',
+      copyCompactLinkDone: '✅ Sade bağlantı kopyalandı!',
+      zh_l10: 'Ders 10: Zhuyin Hece Birleştirme'
+    },
+    'ru': {
+      worldCoreDeck: '🌍 100 базовых слов для жизни (A1)',
+      freqWeak: '🎯 Умная тренировка слабых клавиш (Keybr)',
+      toggleShowWordRank: '🔢 Показывать номер слова',
+      copyCompactLinkBtn: '🔗 Копировать короткую ссылку',
+      copyCompactLinkDone: '✅ Ссылка скопирована!',
+      zh_l10: 'Урок 10: Сочетание слогов Чжуинь'
+    },
+    'ar': {
+      worldCoreDeck: '🌍 أهم 100 كلمة للحياة العالمية (A1)',
+      freqWeak: '🎯 تدريب ذكي للمفاتيح الضعيفة (Keybr)',
+      toggleShowWordRank: '🔢 إظهار رقم الكلمة',
+      copyCompactLinkBtn: '🔗 نسخ رابط مختصر',
+      copyCompactLinkDone: '✅ تم نسخ الرابط المختصر!',
+      zh_l10: 'الدرس 10: دمج مقاطع جويين الصوتية'
+    },
+    'hi': {
+      worldCoreDeck: '🌍 विश्व जीवन मुख्य 100 शब्द (A1)',
+      freqWeak: '🎯 स्मार्ट कमज़ोर कुंजी अभ्यास (Keybr)',
+      toggleShowWordRank: '🔢 शब्द क्रम दिखाएँ',
+      copyCompactLinkBtn: '🔗 सरल लिंक कॉपी करें',
+      copyCompactLinkDone: '✅ सरल लिंक कॉपी हो गया!',
+      zh_l10: 'पाठ 10: झुयिन शब्दांश संयोजन'
+    },
+    'th': {
+      worldCoreDeck: '🌍 100 คำศัพท์หลักใช้ชีวิตทั่วโลก (A1)',
+      freqWeak: '🎯 ฝึกปุ่มอ่อนอัจฉริยะ (Keybr)',
+      toggleShowWordRank: '🔢 แสดงลำดับคำศัพท์',
+      copyCompactLinkBtn: '🔗 คัดลอกลิงก์แบบกระชับ',
+      copyCompactLinkDone: '✅ คัดลอกลิงก์แล้ว!',
+      zh_l10: 'บทที่ 10: ผสมพยางค์จู้อิน (Zhuyin)'
+    },
+    'bn': {
+      worldCoreDeck: '🌍 বিশ্ব জীবনযাত্রার মূল ১০০ শব্দ (A1)',
+      freqWeak: '🎯 স্মার্ট দুর্বল কী অনুশীলন (Keybr)',
+      toggleShowWordRank: '🔢 শব্দের ক্রম দেখান',
+      copyCompactLinkBtn: '🔗 সংক্ষিপ্ত লিংক কপি করুন',
+      copyCompactLinkDone: '✅ সংক্ষিপ্ত লিংক কপি হয়েছে!',
+      zh_l10: 'পাঠ ১০: ঝুয়িন সিলেবল সংযোগ'
+    }
+  };
+  for (const [lang, obj] of Object.entries(v016Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();
+
+
 /* === js/gloss_matrix.js === */
 // =============================================================================
 // 17x17 跨語言詞彙釋義矩陣 (Cross-Language Word Gloss Matrix)
@@ -51147,6 +51319,271 @@ function stripUntypableHomeworkContent(data, romajiStyle = 'hepburn') {
 }
 
 
+/* === js/core_world_vocab.js === */
+/**
+ * ============================================================
+ * 全球生活核心 100 詞（CEFR A1 World Survival Vocabulary）
+ * 17 種練習語言平行對照：人稱問答、核心動詞、飲食餐廳、交通地點、時間數字、緊急狀態
+ * 100% 原創整理（MIT License），零第三方授權限制。
+ * 熟練這 100 個跨語言基本概念，即可在世界各地以基本詞彙溝通生活。
+ * ============================================================
+ */
+
+const WORLD_CORE_DECK_ID = 'world_core_100';
+
+// 欄位順序：[en, [zhTW, [zhuyin...]], [ja, kana], ko, es, [zhCN, pinyin], pt, id, vi, de, fr, it, tr, ru, ar, hi, th]
+const WORLD_CORE_100_RAW = [
+  // ── 1. 人稱、問答與禮貌 (18) ──
+  ['hello',      ['你好', ['ㄋㄧˇ','ㄏㄠˇ']],       ['こんにちは', 'こんにちは'], '안녕',     'hola',       ['你好', 'nihao'],       'olá',       'halo',      'chào',      'hallo',     'bonjour',   'ciao',      'merhaba',   'привет',    'مرحبا',     'नमस्ते',    'สวัสดี'],
+  ['thanks',     ['謝謝', ['ㄒㄧㄝˋ','ㄒㄧㄝ˙']],   ['ありがとう', 'ありがとう'], '감사',     'gracias',    ['谢谢', 'xiexie'],      'obrigado',  'terima',    'cảm ơn',    'danke',     'merci',     'grazie',    'teşekkür',  'спасибо',   'شكرا',      'धन्यवाद',   'ขอบคุณ'],
+  ['sorry',      ['對不起', ['ㄉㄨㄟˋ','ㄅㄨˋ','ㄑㄧˇ']], ['すみません', 'すみません'], '미안', 'perdón',     ['对不起', 'duibuqi'],   'desculpa',  'maaf',      'xin lỗi',   'entschuldigung', 'pardon', 'scusa',   'özür',      'извини',    'آسف',       'माफ़',      'ขอโทษ'],
+  ['please',     ['請問', ['ㄑㄧㄥˇ','ㄨㄣˋ']],     ['お願いします', 'おねがいします'], '제발', 'porfavor', ['请问', 'qingwen'],     'favor',     'tolong',    'làm ơn',    'bitte',     'svp',       'prego',     'lütfen',    'пожалуйста','منفضلك',    'कृपया',     'กรุณา'],
+  ['yes',        ['是', ['ㄕˋ']],                   ['はい', 'はい'],             '네',       'sí',         ['是', 'shi'],           'sim',       'ya',        'vâng',      'ja',        'oui',       'sì',        'evet',      'да',        'نعم',       'हाँ',       'ใช่'],
+  ['no',         ['不是', ['ㄅㄨˊ','ㄕˋ']],         ['いいえ', 'いいえ'],         '아니요',   'no',         ['不是', 'bushi'],       'não',       'tidak',     'không',     'nein',      'non',       'no',        'hayır',     'нет',       'لا',        'नहीं',      'ไม่'],
+  ['okay',       ['好', ['ㄏㄠˇ']],                 ['大丈夫', 'だいじょうぶ'],   '좋아',     'bien',       ['好', 'hao'],           'certo',     'baik',      'được',      'gut',       'accord',    'bene',      'tamam',     'ладно',     'حسنا',      'ठीक',       'ตกลง'],
+  ['me',         ['我', ['ㄨㄛˇ']],                 ['私', 'わたし'],             '나',       'yo',         ['我', 'wo'],            'eu',        'saya',      'tôi',       'ich',       'moi',       'io',        'ben',       'я',         'أنا',       'मैं',       'ฉัน'],
+  ['you',        ['你', ['ㄋㄧˇ']],                 ['あなた', 'あなた'],         '너',       'tú',         ['你', 'ni'],            'você',      'kamu',      'bạn',       'du',        'toi',       'tu',        'sen',       'ты',        'أنت',       'तुम',       'คุณ'],
+  ['we',         ['我們', ['ㄨㄛˇ','ㄇㄣ˙']],       ['私たち', 'わたしたち'],     '우리',     'nosotros',   ['我们', 'women'],       'nós',       'kami',      'chúng tôi', 'wir',       'nous',      'noi',       'biz',       'мы',        'نحن',       'हम',        'พวกเรา'],
+  ['he',         ['他', ['ㄊㄚ ']],                 ['彼', 'かれ'],               '그',       'él',         ['他', 'ta'],            'ele',       'dia',       'anh ấy',    'er',        'lui',       'lui',       'o',         'он',        'هو',        'वह',        'เขา'],
+  ['she',        ['她', ['ㄊㄚ ']],                 ['彼女', 'かのじょ'],         '그녀',     'ella',       ['她', 'ta'],            'ela',       'ia',        'cô ấy',     'sie',       'elle',      'lei',       'kadın',     'она',       'هي',        'उसने',      'เธอ'],
+  ['what',       ['什麼', ['ㄕㄣˊ','ㄇㄜ˙']],       ['何', 'なに'],               '무엇',     'qué',        ['什么', 'shenme'],      'que',       'apa',       'gì',        'was',       'quoi',      'cosa',      'ne',        'что',       'ماذا',      'क्या',      'อะไร'],
+  ['who',        ['誰', ['ㄕㄟˊ']],                 ['誰', 'だれ'],               '누구',     'quién',      ['谁', 'shei'],          'quem',      'siapa',     'ai',        'wer',       'qui',       'chi',       'kim',       'кто',       'من',        'कौन',       'ใคร'],
+  ['where',      ['哪裡', ['ㄋㄚˇ','ㄌㄧˇ']],       ['どこ', 'どこ'],             '어디',     'dónde',      ['哪里', 'nali'],        'onde',      'mana',      'đâu',       'wo',        'où',        'dove',      'nerede',    'где',       'أين',       'कहाँ',      'ที่ไหน'],
+  ['when',       ['何時', ['ㄏㄜˊ','ㄕˊ']],         ['いつ', 'いつ'],             '언제',     'cuándo',     ['何时', 'heshi'],       'quando',    'kapan',     'khi nào',   'wann',      'quand',     'quando',    'ne zaman',  'когда',     'متى',       'कब',        'เมื่อไหร่'],
+  ['why',        ['為什麼', ['ㄨㄟˋ','ㄕㄣˊ','ㄇㄜ˙']], ['なぜ', 'なぜ'],         '왜',       'porque',     ['为什么', 'weishenme'], 'porque',    'kenapa',    'tại sao',   'warum',     'pourquoi',  'perché',    'neden',     'почему',    'لماذا',     'क्यों',     'ทำไม'],
+  ['how',        ['怎麼', ['ㄗㄣˇ','ㄇㄜ˙']],       ['どう', 'どう'],             '어떻게',   'cómo',       ['怎么', 'zenme'],       'como',      'bagaimana', 'thế nào',   'wie',       'comment',   'come',      'nasıl',     'как',       'كيف',       'कैसे',      'อย่างไร'],
+
+  // ── 2. 核心生活動詞 (22) ──
+  ['want',       ['想要', ['ㄒㄧㄤˇ','ㄧㄠˋ']],     ['欲しい', 'ほしい'],         '원하다',   'querer',     ['想要', 'xiangyao'],    'querer',    'mau',       'muốn',      'wollen',    'vouloir',   'volere',    'istemek',   'хотеть',    'أريد',      'चाहना',     'อยาก'],
+  ['need',       ['需要', ['ㄒㄩ ','ㄧㄠˋ']],       ['必要', 'ひつよう'],         '필요',     'necesitar',  ['需要', 'xuyao'],       'precisar',  'perlu',     'cần',       'brauchen',  'besoin',    'bisogno',   'gerek',     'нужно',     'أحتاج',     'ज़रूरत',    'ต้องการ'],
+  ['have',       ['有', ['ㄧㄡˇ']],                 ['ある', 'ある'],             '있다',     'tener',      ['有', 'you'],           'ter',       'punya',     'có',        'haben',     'avoir',     'avere',     'var',       'иметь',     'لدي',       'पास',       'มี'],
+  ['go',         ['去', ['ㄑㄩˋ']],                 ['行く', 'いく'],             '가다',     'ir',         ['去', 'qu'],            'ir',        'pergi',     'đi',        'gehen',     'aller',     'andare',    'gitmek',    'идти',      'اذهب',      'जाना',      'ไป'],
+  ['come',       ['來', ['ㄌㄞˊ']],                 ['来る', 'くる'],             '오다',     'venir',      ['来', 'lai'],           'vir',       'datang',    'đến',       'kommen',    'venir',     'venire',    'gelmek',    'прийти',    'تعال',      'आना',       'มา'],
+  ['eat',        ['吃', ['ㄔ ']],                   ['食べる', 'たべる'],         '먹다',     'comer',      ['吃', 'chi'],           'comer',     'makan',     'ăn',        'essen',     'manger',    'mangiare',  'yemek',     'есть',      'أكل',       'खाना',      'กิน'],
+  ['drink',      ['喝', ['ㄏㄜ ']],                 ['飲む', 'のむ'],             '마시다',   'beber',      ['喝', 'he'],            'beber',     'minum',     'uống',      'trinken',   'boire',     'bere',      'içmek',     'пить',      'شرب',       'पीना',      'ดื่ม'],
+  ['buy',        ['買', ['ㄇㄞˇ']],                 ['買う', 'かう'],             '사다',     'comprar',    ['买', 'mai'],           'comprar',   'beli',      'mua',       'kaufen',    'acheter',   'comprare',  'almak',     'купить',    'شراء',      'खरीदना',    'ซื้อ'],
+  ['pay',        ['付款', ['ㄈㄨˋ','ㄎㄨㄢˇ']],     ['払う', 'はらう'],           '결제',     'pagar',      ['付款', 'fukuan'],      'pagar',     'bayar',     'trả tiền',  'zahlen',    'payer',     'pagare',    'ödemek',    'платить',   'دفع',       'भुगतान',    'จ่าย'],
+  ['look',       ['看', ['ㄎㄢˋ']],                 ['見る', 'みる'],             '보다',     'mirar',      ['看', 'kan'],           'olhar',     'lihat',     'xem',       'sehen',     'regarder',  'guardare',  'bakmak',    'смотреть',  'انظر',      'देखना',     'ดู'],
+  ['listen',     ['聽', ['ㄊㄧㄥ ']],               ['聞く', 'きく'],             '듣다',     'escuchar',   ['听', 'ting'],          'ouvir',     'dengar',    'nghe',      'hören',     'écouter',   'ascoltare', 'dinlemek',  'слушать',   'اسمع',      'सुनना',     'ฟัง'],
+  ['speak',      ['說', ['ㄕㄨㄛ ']],               ['話す', 'はなす'],           '말하다',   'hablar',     ['说', 'shuo'],          'falar',     'bicara',    'nói',       'sprechen',  'parler',    'parlare',   'konuşmak',  'говорить',  'تكلم',      'बोलना',     'พูด'],
+  ['know',       ['知道', ['ㄓ ','ㄉㄠˋ']],         ['知る', 'しる'],             '알다',     'saber',      ['知道', 'zhidao'],      'saber',     'tahu',      'biết',      'wissen',    'savoir',    'sapere',    'bilmek',    'знать',     'أعرف',      'जानना',     'รู้'],
+  ['understand', ['了解', ['ㄌㄧㄠˇ','ㄐㄧㄝˇ']],   ['わかる', 'わかる'],         '이해',     'entender',   ['了解', 'liaojie'],     'entender',  'mengerti',  'hiểu',      'verstehen', 'comprendre','capire',    'anlamak',   'понимать',  'أفهم',      'समझना',     'เข้าใจ'],
+  ['help',       ['幫忙', ['ㄅㄤ ','ㄇㄤˊ']],       ['助ける', 'たすける'],       '도움',     'ayuda',      ['帮忙', 'bangmang'],    'ajuda',     'bantu',     'giúp',      'hilfe',     'aide',      'aiuto',     'yardım',    'помощь',    'مساعدة',    'मदद',       'ช่วย'],
+  ['wait',       ['等', ['ㄉㄥˇ']],                 ['待つ', 'まつ'],             '기다리다', 'esperar',    ['等', 'deng'],          'esperar',   'tunggu',    'đợi',       'warten',    'attendre',  'aspettare', 'beklemek',  'ждать',     'انتظر',     'रुकना',     'รอ'],
+  ['stop',       ['停止', ['ㄊㄧㄥˊ','ㄓˇ']],       ['止まる', 'とまる'],         '멈추다',   'parar',      ['停止', 'tingzhi'],     'parar',     'berhenti',  'dừng',      'stopp',     'arrêter',   'fermare',   'dur',       'стоп',      'توقف',      'रुकिए',     'หยุด'],
+  ['open',       ['打開', ['ㄉㄚˇ','ㄎㄞ ']],       ['開ける', 'あける'],         '열다',     'abrir',      ['打开', 'dakai'],       'abrir',     'buka',      'mở',        'öffnen',    'ouvrir',    'aprire',    'açmak',     'открыть',   'افتح',      'खोलना',     'เปิด'],
+  ['close',      ['關閉', ['ㄍㄨㄢ ','ㄅㄧˋ']],     ['閉める', 'しめる'],         '닫다',     'cerrar',     ['关闭', 'guanbi'],      'fechar',    'tutup',     'đóng',      'schließen', 'fermer',    'chiudere',  'kapatmak',  'закрыть',   'أغلق',      'बंद',       'ปิด'],
+  ['give',       ['給', ['ㄍㄟˇ']],                 ['あげる', 'あげる'],         '주다',     'dar',        ['给', 'gei'],           'dar',       'beri',      'cho',       'geben',     'donner',    'dare',      'vermek',    'дать',      'أعطني',     'देना',      'ให้'],
+  ['take',       ['拿', ['ㄋㄚˊ']],                 ['取る', 'とる'],             '받다',     'tomar',      ['拿', 'na'],            'pegar',     'ambil',     'lấy',       'nehmen',    'prendre',   'prendere',  'almak',     'взять',     'خذ',        'लेना',      'เอา'],
+  ['find',       ['找', ['ㄓㄠˇ']],                 ['探す', 'さがす'],           '찾다',     'buscar',     ['找', 'zhao'],          'achar',     'cari',      'tìm',       'finden',    'trouver',   'trovare',   'bulmak',    'найти',     'ابحث',      'खोजना',     'หา'],
+
+  // ── 3. 飲食與餐廳 (16) ──
+  ['water',      ['水', ['ㄕㄨㄟˇ']],               ['水', 'みず'],               '물',       'agua',       ['水', 'shui'],          'água',      'air',       'nước',      'wasser',    'eau',       'acqua',     'su',        'вода',      'ماء',       'पानी',      'น้ำ'],
+  ['food',       ['食物', ['ㄕˊ','ㄨˋ']],           ['食べ物', 'たべもの'],       '음식',     'comida',     ['食物', 'shiwu'],       'comida',    'makanan',   'đồ ăn',     'essen',     'repas',     'cibo',      'yemek',     'еда',       'طعام',      'भोजन',      'อาหาร'],
+  ['rice',       ['飯', ['ㄈㄢˋ']],                 ['ご飯', 'ごはん'],           '밥',       'arroz',      ['饭', 'fan'],           'arroz',     'nasi',      'cơm',       'reis',      'riz',       'riso',      'pilav',     'рис',       'أرز',       'चावल',      'ข้าว'],
+  ['bread',      ['麵包', ['ㄇㄧㄢˋ','ㄅㄠ ']],     ['パン', 'ぱん'],             '빵',       'pan',        ['面包', 'mianbao'],     'pão',       'roti',      'bánh mì',   'brot',      'pain',      'pane',      'ekmek',     'хлеб',      'خبز',       'रोटी',      'ขนมปัง'],
+  ['meat',       ['肉', ['ㄖㄡˋ']],                 ['肉', 'にく'],               '고기',     'carne',      ['肉', 'rou'],           'carne',     'daging',    'thịt',      'fleisch',   'viande',    'carne',     'et',        'мясо',      'لحم',       'मांस',      'เนื้อ'],
+  ['fish',       ['魚', ['ㄩˊ']],                   ['魚', 'さかな'],             '생선',     'pescado',    ['鱼', 'yu'],            'peixe',     'ikan',      'cá',        'fisch',     'poisson',   'pesce',     'balık',     'рыба',      'سمك',       'मछली',      'ปลา'],
+  ['vegetable',  ['蔬菜', ['ㄕㄨ ','ㄘㄞˋ']],       ['野菜', 'やさい'],           '야채',     'verdura',    ['蔬菜', 'shucai'],      'legume',    'sayur',     'rau',       'gemüse',    'légume',    'verdura',   'sebze',     'овощи',     'خضار',      'सब्ज़ी',     'ผัก'],
+  ['fruit',      ['水果', ['ㄕㄨㄟˇ','ㄍㄨㄛˇ']],   ['果物', 'くだもの'],         '과일',     'fruta',      ['水果', 'shuiguo'],     'fruta',     'buah',      'trái cây',  'obst',      'fruit',     'frutta',    'meyve',     'фрукт',     'فاكهة',     'फल',        'ผลไม้'],
+  ['coffee',     ['咖啡', ['ㄎㄚ ','ㄈㄟ ']],       ['コーヒー', 'こーひー'],     '커피',     'café',       ['咖啡', 'kafei'],       'café',      'kopi',      'cà phê',    'kaffee',    'café',      'caffè',     'kahve',     'кофе',      'قهوة',      'काफ़ी',     'กาแฟ'],
+  ['tea',        ['茶', ['ㄔㄚˊ']],                 ['お茶', 'おちゃ'],           '차',       'té',         ['茶', 'cha'],           'chá',       'teh',       'trà',       'tee',       'thé',       'tè',        'çay',       'чай',       'شاي',       'चाय',       'ชา'],
+  ['milk',       ['牛奶', ['ㄋㄧㄡˊ','ㄋㄞˇ']],     ['牛乳', 'ぎゅうにゅう'],     '우유',     'leche',      ['牛奶', 'niunai'],      'leite',     'susu',      'sữa',       'milch',     'lait',      'latte',     'süt',       'молоко',    'حليب',      'दूध',       'นม'],
+  ['hot',        ['熱', ['ㄖㄜˋ']],                 ['熱い', 'あつい'],           '뜨겁다',   'caliente',   ['热', 're'],            'quente',    'panas',     'nóng',      'heiß',      'chaud',     'caldo',     'sıcak',     'горячий',   'ساخن',      'गरम',       'ร้อน'],
+  ['cold',       ['冷', ['ㄌㄥˇ']],                 ['冷たい', 'つめたい'],       '차갑다',   'frío',       ['冷', 'leng'],          'frio',      'dingin',    'lạnh',      'kalt',      'froid',     'freddo',    'soğuk',     'холодный',  'بارد',      'ठंडा',      'เย็น'],
+  ['delicious',  ['好吃', ['ㄏㄠˇ','ㄔ ']],         ['美味しい', 'おいしい'],     '맛있다',   'rico',       ['好吃', 'haochi'],      'gostoso',   'enak',      'ngon',      'lecker',    'délicieux', 'buono',     'lezzetli',  'вкусно',    'لذيذ',      'स्वादिष्ट',  'อร่อย'],
+  ['menu',       ['菜單', ['ㄘㄞˋ','ㄉㄢ ']],       ['メニュー', 'めにゅー'],     '메뉴',     'menú',       ['菜单', 'caidan'],      'cardápio',  'menu',      'thực đơn',  'speisekarte','menu',     'menu',      'menü',      'меню',      'قائمة',     'मेनू',      'เมนู'],
+  ['bill',       ['帳單', ['ㄓㄤˋ','ㄉㄢ ']],       ['お会計', 'おかいけい'],     '계산서',   'cuenta',     ['账单', 'zhangdan'],    'conta',     'tagihan',   'hóa đơn',   'rechnung',  'addition',  'conto',     'hesap',     'счет',      'فاتورة',    'बिल',       'เช็คบิล'],
+
+  // ── 4. 交通、方向與地點 (18) ──
+  ['left',       ['左邊', ['ㄗㄨㄛˇ','ㄅㄧㄢ ']],   ['左', 'ひだり'],             '왼쪽',     'izquierda',  ['左边', 'zuobian'],     'esquerda',  'kiri',      'trái',      'links',     'gauche',    'sinistra',  'sol',       'налево',    'يسار',      'बाएँ',      'ซ้าย'],
+  ['right',      ['右邊', ['ㄧㄡˋ','ㄅㄧㄢ ']],     ['右', 'みぎ'],               '오른쪽',   'derecha',    ['右边', 'youbian'],     'direita',   'kanan',     'phải',      'rechts',    'droite',    'destra',    'sağ',       'направо',   'يمين',      'दाएँ',      'ขวา'],
+  ['straight',   ['直走', ['ㄓˊ','ㄗㄡˇ']],         ['まっすぐ', 'まっすぐ'],     '직진',     'recto',      ['直走', 'zhizou'],      'reto',      'lurus',     'thẳng',     'geradeaus', 'toutdroit', 'dritto',    'düz',       'прямо',     'مستقيم',    'सीधे',      'ตรงไป'],
+  ['near',       ['附近', ['ㄈㄨˋ','ㄐㄧㄣˋ']],     ['近い', 'ちかい'],           '가깝다',   'cerca',      ['附近', 'fujin'],       'perto',     'dekat',     'gần',       'nah',       'proche',    'vicino',    'yakın',     'рядом',     'قريب',      'पास',       'ใกล้'],
+  ['far',        ['遠', ['ㄩㄢˇ']],                 ['遠い', 'とおい'],           '멀다',     'lejos',      ['远', 'yuan'],          'longe',     'jauh',      'xa',        'weit',      'loin',      'lontano',   'uzak',      'далеко',    'بعيد',      'दूर',       'ไกล'],
+  ['here',       ['這裡', ['ㄓㄜˋ','ㄌㄧˇ']],       ['ここ', 'ここ'],             '여기',     'aquí',       ['这里', 'zheli'],       'aqui',      'sini',      'đây',       'hier',      'ici',       'qui',       'burada',    'здесь',     'هنا',       'यहाँ',      'ที่นี่'],
+  ['there',      ['那裡', ['ㄋㄚˋ','ㄌㄧˇ']],       ['そこ', 'そこ'],             '거기',     'allí',       ['那里', 'nali'],        'lá',        'sana',      'đó',        'dort',      'là',        'lì',        'orada',     'там',       'هناك',      'वहाँ',      'ที่นั่น'],
+  ['station',    ['車站', ['ㄔㄜ ','ㄓㄢˋ']],       ['駅', 'えき'],               '역',       'estación',   ['车站', 'chezhan'],     'estação',   'stasiun',   'ga',        'bahnhof',   'gare',      'stazione',  'istasyon',  'вокзал',    'محطة',      'स्टेशन',    'สถานี'],
+  ['airport',    ['機場', ['ㄐㄧ ','ㄔㄤˇ']],       ['空港', 'くうこう'],         '공항',     'aeropuerto', ['机场', 'jichang'],     'aeroporto', 'bandara',   'sân bay',   'flughafen', 'aéroport',  'aeroporto', 'havalimanı','аэропорт',  'مطار',      'हवाईअड्डा', 'สนามบิน'],
+  ['bus',        ['公車', ['ㄍㄨㄥ ','ㄔㄜ ']],     ['バス', 'ばす'],             '버스',     'autobús',    ['公交', 'gongjiao'],    'ônibus',    'bus',       'xe buýt',   'bus',       'bus',       'autobus',   'otobüs',    'автобус',   'حافلة',     'बस',        'รถเมล์'],
+  ['train',      ['火車', ['ㄏㄨㄛˇ','ㄔㄜ ']],     ['電車', 'でんしゃ'],         '기차',     'tren',       ['火车', 'huoche'],      'trem',      'kereta',    'tàu',       'zug',       'train',     'treno',     'tren',      'поезд',     'قطار',      'ट्रेन',     'รถไฟ'],
+  ['taxi',       ['計程車', ['ㄐㄧˋ','ㄔㄥˊ','ㄔㄜ ']], ['タクシー', 'たくしー'], '택시',     'taxi',       ['出租车', 'chuzuche'],  'táxi',      'taksi',     'taxi',      'taxi',      'taxi',      'taxi',      'taksi',     'такси',     'تاكسي',     'टैक्सी',    'แท็กซี่'],
+  ['hotel',      ['飯店', ['ㄈㄢˋ','ㄉㄧㄢˋ']],     ['ホテル', 'ほてる'],         '호텔',     'hotel',      ['酒店', 'jiudian'],     'hotel',     'hotel',     'khách sạn', 'hotel',     'hôtel',     'albergo',   'otel',      'отель',     'فندق',      'होटल',      'โรงแรม'],
+  ['hospital',   ['醫院', ['ㄧ ','ㄩㄢˋ']],         ['病院', 'びょういん'],       '병원',     'hospital',   ['医院', 'yiyuan'],      'hospital',  'rumah sakit','bệnh viện','krankenhaus','hôpital',  'ospedale',  'hastane',   'больница',  'مستشفى',    'अस्पताल',   'โรงพยาบาล'],
+  ['toilet',     ['廁所', ['ㄘㄜˋ','ㄙㄨㄛˇ']],     ['トイレ', 'といれ'],         '화장실',   'baño',       ['厕所', 'cesuo'],       'banheiro',  'toilet',    'nhà vệ sinh','toilette', 'toilettes', 'bagno',     'tuvalet',   'туалет',    'حمام',      'शौचालय',    'ห้องน้ำ'],
+  ['shop',       ['商店', ['ㄕㄤ ','ㄉㄧㄢˋ']],     ['店', 'みせ'],               '가게',     'tienda',     ['商店', 'shangdian'],   'loja',      'toko',      'cửa hàng',  'laden',     'magasin',   'negozio',   'mağaza',    'магазин',   'متجر',      'दुकान',     'ร้านค้า'],
+  ['bank',       ['銀行', ['ㄧㄣˊ','ㄏㄤˊ']],       ['銀行', 'ぎんこう'],         '은행',     'banco',      ['银行', 'yinhang'],     'banco',     'bank',      'ngân hàng', 'bank',      'banque',    'banca',     'banka',     'банк',      'بنك',       'बैंक',      'ธนาคาร'],
+  ['map',        ['地圖', ['ㄉㄧˋ','ㄊㄨˊ']],       ['地図', 'ちず'],             '지도',     'mapa',       ['地图', 'ditu'],        'mapa',      'peta',      'bản đồ',    'karte',     'carte',     'mappa',     'harita',    'карта',     'خريطة',     'नक्शा',     'แผนที่'],
+
+  // ── 5. 時間、數字與購物 (14) ──
+  ['today',      ['今天', ['ㄐㄧㄣ ','ㄊㄧㄢ ']],   ['今日', 'きょう'],           '오늘',     'hoy',        ['今天', 'jintian'],     'hoje',      'hari ini',  'hôm nay',   'heute',     'aujourd',   'oggi',      'bugün',     'сегодня',   'اليوم',     'आज',        'วันนี้'],
+  ['tomorrow',   ['明天', ['ㄇㄧㄥˊ','ㄊㄧㄢ ']],   ['明日', 'あした'],           '내일',     'mañana',     ['明天', 'mingtian'],    'amanhã',    'besok',     'ngày mai',  'morgen',    'demain',    'domani',    'yarın',     'завтра',    'غدا',       'कल',        'พรุ่งนี้'],
+  ['yesterday',  ['昨天', ['ㄗㄨㄛˊ','ㄊㄧㄢ ']],   ['昨日', 'きのう'],           '어제',     'ayer',       ['昨天', 'zuotian'],     'ontem',     'kemarin',   'hôm qua',   'gestern',   'hier',      'ieri',      'dün',       'вчера',     'أمس',       'बीताकल',    'เมื่อวาน'],
+  ['now',        ['現在', ['ㄒㄧㄢˋ','ㄗㄞˋ']],     ['今', 'いま'],               '지금',     'ahora',      ['现在', 'xianzai'],     'agora',     'sekarang',  'bây giờ',   'jetzt',     'maintenant','adesso',    'şimdi',     'сейчас',    'الآن',      'अभी',       'ตอนนี้'],
+  ['morning',    ['早上', ['ㄗㄠˇ','ㄕㄤˋ']],       ['朝', 'あさ'],               '아침',     'mañana',     ['早上', 'zaoshang'],    'manhã',     'pagi',      'buổi sáng', 'morgen',    'matin',     'mattina',   'sabah',     'утро',      'صباح',      'सुबह',      'เช้า'],
+  ['night',      ['晚上', ['ㄨㄢˇ','ㄕㄤˋ']],       ['夜', 'よる'],               '밤',       'noche',      ['晚上', 'wanshang'],    'noite',     'malam',     'buổi tối',  'nacht',     'nuit',      'notte',     'gece',      'ночь',      'ليل',       'रात',       'กลางคืน'],
+  ['time',       ['時間', ['ㄕˊ','ㄐㄧㄢ ']],       ['時間', 'じかん'],           '시간',     'tiempo',     ['时间', 'shijian'],     'tempo',     'waktu',     'thời gian', 'zeit',      'temps',     'tempo',     'zaman',     'время',     'وقت',       'समय',       'เวลา'],
+  ['one',        ['一', ['ㄧ ']],                   ['一', 'いち'],               '하나',     'uno',        ['一', 'yi'],            'um',        'satu',      'một',       'eins',      'un',        'uno',       'bir',       'один',      'واحد',      'एक',        'หนึ่ง'],
+  ['two',        ['二', ['ㄦˋ']],                   ['二', 'に'],                 '둘',       'dos',        ['二', 'er'],            'dois',      'dua',       'hai',       'zwei',      'deux',      'due',       'iki',       'два',       'اثنان',     'दो',        'สอง'],
+  ['three',      ['三', ['ㄙㄢ ']],                 ['三', 'さん'],               '셋',       'tres',       ['三', 'san'],           'três',      'tiga',      'ba',        'drei',      'trois',     'tre',       'üç',        'три',       'ثلاثة',     'तीन',       'สาม'],
+  ['price',      ['價格', ['ㄐㄧㄚˋ','ㄍㄜˊ']],     ['値段', 'ねだん'],           '가격',     'precio',     ['价格', 'jiage'],       'preço',     'harga',     'giá',       'preis',     'prix',      'prezzo',    'fiyat',     'цена',      'سعر',       'कीमत',      'ราคา'],
+  ['cheap',      ['便宜', ['ㄆㄧㄢˊ','ㄧˊ']],       ['安い', 'やすい'],           '싸다',     'barato',     ['便宜', 'pianyi'],      'barato',    'murah',     'rẻ',        'billig',    'pascher',   'economico', 'ucuz',      'дешево',    'رخيص',      'सस्ता',     'ถูก'],
+  ['expensive',  ['貴', ['ㄍㄨㄟˋ']],               ['高い', 'たかい'],           '비싸다',   'caro',       ['贵', 'gui'],           'caro',      'mahal',     'đắt',       'teuer',     'cher',      'caro',      'pahalı',    'дорого',    'غالي',      'महँगा',     'แพง'],
+  ['money',      ['錢', ['ㄑㄧㄢˊ']],               ['お金', 'おかね'],           '돈',       'dinero',     ['钱', 'qian'],          'dinheiro',  'uang',      'tiền',      'geld',      'argent',    'soldi',     'para',      'деньги',    'مال',       'पैसा',      'เงิน'],
+
+  // ── 6. 狀態與緊急需求 (12) ──
+  ['good',       ['好的', ['ㄏㄠˇ','ㄉㄜ˙']],       ['良い', 'よい'],             '좋다',     'bueno',      ['好的', 'haode'],       'bom',       'bagus',     'tốt',       'gut',       'bon',       'buono',     'iyi',       'хорошо',    'جيد',       'अच्छा',     'ดี'],
+  ['bad',        ['不好', ['ㄅㄨˋ','ㄏㄠˇ']],       ['悪い', 'わるい'],           '나쁘다',   'malo',       ['不好', 'buhao'],       'ruim',      'buruk',     'xấu',       'schlecht',  'mauvais',   'cattivo',   'kötü',      'плохо',     'سيء',       'बुरा',      'ไม่ดี'],
+  ['big',        ['大', ['ㄉㄚˋ']],                 ['大きい', 'おおきい'],       '크다',     'grande',     ['大', 'da'],            'grande',    'besar',     'lớn',       'groß',      'grand',     'grande',    'büyük',     'большой',   'كبير',      'बड़ा',      'ใหญ่'],
+  ['small',      ['小', ['ㄒㄧㄠˇ']],               ['小さい', 'ちいさい'],       '작다',     'pequeño',    ['小', 'xiao'],          'pequeno',   'kecil',     'nhỏ',       'klein',     'petit',     'piccolo',   'küçük',     'маленький', 'صغير',      'छोटा',      'เล็ก'],
+  ['new',        ['新', ['ㄒㄧㄣ ']],               ['新しい', 'あたらしい'],     '새롭다',   'nuevo',      ['新', 'xin'],           'novo',      'baru',      'mới',       'neu',       'nouveau',   'nuovo',     'yeni',      'новый',     'جديد',      'नया',       'ใหม่'],
+  ['old',        ['舊', ['ㄐㄧㄡˋ']],               ['古い', 'ふるい'],           '오래되다', 'viejo',      ['旧', 'jiu'],           'velho',     'lama',      'cũ',        'alt',       'vieux',     'vecchio',   'eski',      'старый',    'قديم',      'पुराना',    'เก่า'],
+  ['fast',       ['快', ['ㄎㄨㄞˋ']],               ['速い', 'はやい'],           '빠르다',   'rápido',     ['快', 'kuai'],          'rápido',    'cepat',     'nhanh',     'schnell',   'rapide',    'veloce',    'hızlı',     'быстро',    'سريع',      'तेज़',      'เร็ว'],
+  ['slow',       ['慢', ['ㄇㄢˋ']],                 ['遅い', 'おそい'],           '느리다',   'lento',      ['慢', 'man'],           'lento',     'lambat',    'chậm',      'langsam',   'lent',      'lento',     'yavaş',     'медленно',  'بطيء',      'धीमा',      'ช้า'],
+  ['safe',       ['安全', ['ㄢ ','ㄑㄩㄢˊ']],       ['安全', 'あんぜん'],         '안전',     'seguro',     ['安全', 'anquan'],      'seguro',    'aman',      'an toàn',   'sicher',    'sûr',       'sicuro',    'güvenli',   'безопасно', 'آمن',       'सुरक्षित',  'ปลอดภัย'],
+  ['sick',       ['生病', ['ㄕㄥ ','ㄅㄧㄥˋ']],     ['病気', 'びょうき'],         '아프다',   'enfermo',    ['生病', 'shengbing'],   'doente',    'sakit',     'ốm',        'krank',     'malade',    'malato',    'hasta',     'больной',   'مريض',      'बीमार',     'ป่วย'],
+  ['lost',       ['迷路', ['ㄇㄧˊ','ㄌㄨˋ']],       ['迷子', 'まいご'],           '길잃음',   'perdido',    ['迷路', 'milu'],        'perdido',   'tersesat',  'lạc đường', 'verloren',  'perdu',     'perso',     'kayıp',     'потерялся', 'تائه',      'खोया',      'หลงทาง'],
+  ['friend',     ['朋友', ['ㄆㄥˊ','ㄧㄡˇ']],       ['友達', 'ともだち'],         '친구',     'amigo',      ['朋友', 'pengyou'],     'amigo',     'teman',     'bạn bè',    'freund',    'ami',       'amico',     'arkadaş',   'друг',      'صديق',      'दोस्त',     'เพื่อน']
+];
+
+const WORLD_CORE_LANG_COL = {
+  'en': 0, 'zh-TW': 1, 'ja': 2, 'ko': 3, 'es': 4, 'zh-CN': 5,
+  'pt': 6, 'id': 7, 'vi': 8, 'de': 9, 'fr': 10, 'it': 11,
+  'tr': 12, 'ru': 13, 'ar': 14, 'hi': 15, 'th': 16
+};
+
+function _worldCoreWordAt(row, lang) {
+  const col = WORLD_CORE_LANG_COL[lang];
+  if (col === undefined) return '';
+  const val = row[col];
+  return Array.isArray(val) ? val[0] : String(val || '');
+}
+
+function _buildWorldCoreGlossMap(row) {
+  const map = {};
+  for (const lang of Object.keys(WORLD_CORE_LANG_COL)) {
+    map[lang] = _worldCoreWordAt(row, lang);
+  }
+  return map;
+}
+
+/**
+ * 依據目標練習鍵盤產出 100% 鍵盤可打的「全球生活核心 100 詞」詞庫
+ */
+function buildWorldCorePoolForLayout(layoutId, jaStyle) {
+  const out = [];
+  const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
+
+  for (let i = 0; i < WORLD_CORE_100_RAW.length; i++) {
+    const row = WORLD_CORE_100_RAW[i];
+    const rank = i + 1;
+    const freq = 1000 - i * 8;
+    const enPivot = row[0];
+    const glossMap = _buildWorldCoreGlossMap(row);
+
+    if (layoutId === 'zhuyin') {
+      const [word, syls] = row[1];
+      const chars = Array.from(word).map((c, idx) => ({ c, z: syls[idx] || '' }));
+      if (chars.every(ch => ch.z && Array.from(ch.z).every(sym => !!ZH_TO_CODE[sym]))) {
+        out.push({ word, chars, rank, freq, en: enPivot, gloss: enPivot, glossMap });
+      }
+      continue;
+    }
+
+    if (layoutId === 'en_qwerty') {
+      const word = row[0];
+      if (Array.from(word).every(ch => !!EN_CHAR_TO_CODE[ch.toLowerCase()])) {
+        out.push({ word, rank, freq, zh: row[1][0], gloss: row[1][0], glossMap });
+      }
+      continue;
+    }
+
+    if (layoutId === 'ja_romaji') {
+      const [word, kana] = row[2];
+      const romaji = (typeof kanaToRomaji === 'function') ? kanaToRomaji(kana, jaStyle || 'hepburn') : '';
+      if (romaji && Array.from(romaji).every(ch => !!EN_CHAR_TO_CODE[ch.toLowerCase()])) {
+        out.push({ word, kana, romaji, rank, freq, gloss: enPivot, glossMap });
+      }
+      continue;
+    }
+
+    if (layoutId === 'ko_2set') {
+      const word = row[3];
+      const chars = (typeof hangulWordToSpec === 'function') ? hangulWordToSpec(word) : null;
+      if (chars && chars.length > 0) {
+        out.push({ word, chars, rank, freq, gloss: enPivot, glossMap });
+      }
+      continue;
+    }
+
+    if (layoutId === 'es_qwerty') {
+      const word = row[4];
+      const ok = Array.from(word).every(ch => typeof esCharToCode === 'function' && !!esCharToCode(ch));
+      if (ok) {
+        out.push({ word, rank, freq, gloss: enPivot, glossMap });
+      }
+      continue;
+    }
+
+    if (gPack) {
+      const nativeLang = gPack.uiLang;
+      const col = WORLD_CORE_LANG_COL[nativeLang];
+      if (col === undefined) continue;
+      const raw = row[col];
+      const activeOv = (typeof getEffectiveKeyOverrides === 'function')
+        ? getEffectiveKeyOverrides(gPack)
+        : (gPack.keyOverrides || {});
+
+      if (gPack.mode === 'phonetic') {
+        let word = Array.isArray(raw) ? raw[0] : String(raw || '');
+        let typing = Array.isArray(raw) ? raw[1] : '';
+        if (layoutId === 'vi_telex') {
+          const compact = word.replace(/\s+/g, '');
+          const isVni = (typeof getActiveKbVariant === 'function') && getActiveKbVariant('vi_telex') === 'vni';
+          typing = isVni && typeof viWordToVni === 'function'
+            ? viWordToVni(compact)
+            : (typeof viCharToTelexSeq === 'function' ? Array.from(compact, viCharToTelexSeq).join('') : '');
+        }
+        const codes = [];
+        let ok = !!typing;
+        for (const ch of Array.from(typing)) {
+          const c = (typeof mapLatinCharWithOverrides === 'function') ? mapLatinCharWithOverrides(ch, activeOv) : null;
+          if (!c) { ok = false; break; }
+          codes.push(c);
+        }
+        if (ok && codes.length > 0) {
+          out.push({ word, typing, codes, rank, freq, gloss: enPivot, glossMap });
+        }
+      } else {
+        const word = String(raw || '').replace(/\s+/g, '');
+        const codes = [];
+        const shifts = [];
+        let hasShift = false;
+        let ok = !!word;
+        for (const ch of Array.from(word)) {
+          const spec = (typeof resolveGlobalCharSpec === 'function')
+            ? resolveGlobalCharSpec(gPack, ch)
+            : (() => {
+                const c = gPack.charToCode ? gPack.charToCode(ch) : (typeof mapLatinCharWithOverrides === 'function' ? mapLatinCharWithOverrides(ch, activeOv) : null);
+                return c ? { code: c, shift: false } : null;
+              })();
+          if (!spec || !spec.code) { ok = false; break; }
+          codes.push(spec.code);
+          shifts.push(!!spec.shift);
+          if (spec.shift) hasShift = true;
+        }
+        if (ok && codes.length > 0) {
+          const entry = { word, codes, rank, freq, gloss: enPivot, glossMap };
+          if (hasShift) entry.shifts = shifts;
+          out.push(entry);
+        }
+      }
+    }
+  }
+  return out;
+}
+
+
 /* === js/share_cards.js === */
 // =============================================================================
 // Typing Studio — Multi-Style Shareable Report Card Studio (100% Offline Canvas)
@@ -56745,6 +57182,7 @@ const defaultSavedData = {
     sound: true,
     soundMode: 'zhuyin', // 'zhuyin' | 'piano' | 'click'
     enLegends: true,
+    showWordRank: true,
     glossLang: 'auto', // 'auto' | 'off' | any UI language id ('zh-TW', 'en', 'ja', ...)
     visibleLangs: [], // [] = 全部 15 國顯示；非空陣列 = 僅顯示使用者勾選的語言 ID（如 ['zh-TW','en','ja']）
     showZhEn: false,
@@ -57083,7 +57521,7 @@ function detectInitialLocaleOptions() {
 
 function loadProfilesStore() {
   try {
-    const raw = localStorage.getItem('offline:typingStudio:v015:' + PROFILES_STORAGE_KEY);
+    const raw = localStorage.getItem('offline:typingStudio:v016:' + PROFILES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.profiles && Object.keys(parsed.profiles).length > 0) {
@@ -57105,7 +57543,7 @@ function loadProfilesStore() {
 
     // 自動無痛遷移舊版單人進度至第一個帳號
     let migratedData = structuredClone(defaultSavedData);
-    const legacyRaw = localStorage.getItem('offline:typingStudio:v015:' + LEGACY_STORAGE_KEY);
+    const legacyRaw = localStorage.getItem('offline:typingStudio:v016:' + LEGACY_STORAGE_KEY);
     if (legacyRaw) {
       try {
         migratedData = normalizeUserData(JSON.parse(legacyRaw));
@@ -57219,7 +57657,7 @@ function persistData() {
     saved.options = state.options;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
-    localStorage.setItem('offline:typingStudio:v015:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
+    localStorage.setItem('offline:typingStudio:v016:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
@@ -57535,6 +57973,39 @@ function generateLessonDrill() {
   const layout = getActiveLayout();
   const lessonsList = getLessonsForLayout(layout);
   const lesson = lessonsList.find(l => l.id === state.currentLesson) || lessonsList[0];
+
+  // 🇹🇼 第 10 課：注音音節拼合過渡課（聲母＋介音＋韻母＋聲調連貫練習，銜接單鍵與詞彙）
+  if (layout === 'zhuyin' && lesson && lesson.isSyllableBridge && !state.weakDrillMode) {
+    const ZHUYIN_BRIDGE_SYLLABLES = [
+      'ㄓㄨㄥ ', 'ㄒㄩㄝˊ', 'ㄊㄞˊ', 'ㄨㄢ ', 'ㄉㄚˇ', 'ㄗˋ', 'ㄆㄥˊ', 'ㄧㄡˇ',
+      'ㄌㄠˇ', 'ㄕ ', 'ㄏㄠˇ', 'ㄒㄧㄝˋ', 'ㄎㄨㄞˋ', 'ㄌㄜˋ', 'ㄐㄧㄣˋ', 'ㄅㄨˋ',
+      'ㄨㄣˊ', 'ㄕㄨㄛ ', 'ㄏㄨㄚˋ', 'ㄔ ', 'ㄈㄢˋ', 'ㄏㄜ ', 'ㄕㄨㄟˇ', 'ㄑㄩˋ',
+      'ㄌㄞˊ', 'ㄒㄧㄤˇ', 'ㄧㄠˋ', 'ㄇㄞˇ', 'ㄎㄢˋ', 'ㄊㄧㄥ ', 'ㄒㄧㄝˇ', 'ㄉㄨˊ',
+      'ㄗㄨㄛˋ', 'ㄍㄟˇ', 'ㄋㄚˊ', 'ㄅㄤ ', 'ㄇㄤˊ', 'ㄉㄥˇ', 'ㄨㄣˋ', 'ㄐㄧㄚ '
+    ];
+    const targets = [];
+    const pool = [...ZHUYIN_BRIDGE_SYLLABLES];
+    const groupCount = 6;
+    for (let g = 0; g < groupCount; g++) {
+      const idx = Math.floor(Math.random() * pool.length);
+      const syl = pool.splice(idx, 1)[0] || ZHUYIN_BRIDGE_SYLLABLES[g];
+      for (const sym of Array.from(syl)) {
+        const code = ZH_TO_CODE[sym];
+        if (code) {
+          targets.push({ code, displayZh: sym === ' ' ? '␣' : sym });
+        }
+      }
+      if (g < groupCount - 1 && !syl.endsWith(' ')) {
+        targets.push({ code: 'Space', displayZh: ' ' });
+      }
+    }
+    state.flatTargets = targets;
+    resetRoundStats();
+    renderPrompt();
+    updateUI();
+    return;
+  }
+
   const activeLayoutCodes = new Set(
     ((typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(layout).flat() : KEY_ROWS.flat()).map(k => k.code)
   );
@@ -57584,8 +58055,28 @@ function generateLessonDrill() {
   updateUI();
 }
 
+function getActiveDeckIdForLayout(layout = getActiveLayout()) {
+  if (layout === 'zhuyin') return state.options.zhDeckId || 'tbcl_3000';
+  if (layout === 'en_qwerty') return state.options.enDeckId || 'tw_junior';
+  if (layout === 'ja_romaji') return state.options.jaDeckId || 'ja_kana_basic';
+  if (layout === 'ko_2set') return state.options.koDeckId || 'ko_basic';
+  if (layout === 'es_qwerty') return state.options.esDeckId || 'es_basic';
+  return (state.options.globalDeckByLayout && state.options.globalDeckByLayout[layout]) || '';
+}
+
+const _worldCorePoolCache = {};
+
 function getActiveWordSourcePool() {
   const layout = getActiveLayout();
+  if (typeof WORLD_CORE_DECK_ID !== 'undefined' && getActiveDeckIdForLayout(layout) === WORLD_CORE_DECK_ID && typeof buildWorldCorePoolForLayout === 'function') {
+    const variant = (typeof getActiveKbVariant === 'function') ? (getActiveKbVariant(layout) || '') : '';
+    const jaStyle = layout === 'ja_romaji' ? (state.options.jaRomajiStyle || 'hepburn') : '';
+    const cacheKey = `${layout}|${variant}|${jaStyle}`;
+    if (!_worldCorePoolCache[cacheKey]) {
+      _worldCorePoolCache[cacheKey] = buildWorldCorePoolForLayout(layout, jaStyle);
+    }
+    return _worldCorePoolCache[cacheKey];
+  }
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
   return gPack
     ? (globalWordPools[layout] || [])
@@ -57598,6 +58089,71 @@ function getActiveWordSourcePool() {
           : layout === 'es_qwerty'
             ? activeEsWordPool
             : activeWordPool;
+}
+
+// 🎯 借鏡 Keybr：依目前鍵盤的每鍵錯誤率與平均延遲，為詞彙計算智慧弱鍵加權分數
+function buildWeakKeyScoreFn(layout) {
+  const ls = getLayoutStats(layout);
+  const weakMap = (ls && ls.weakKeys) || {};
+  const ksMap = (ls && ls.keyStats) || {};
+  const keyScores = {};
+  let hasAny = false;
+
+  for (const [code, errs] of Object.entries(weakMap)) {
+    const e = Number(errs) || 0;
+    if (e > 0) {
+      keyScores[code] = (keyScores[code] || 0) + Math.min(3, Math.log2(e + 1));
+      hasAny = true;
+    }
+  }
+  for (const [code, ks] of Object.entries(ksMap)) {
+    if (!ks || !ks.hits) continue;
+    const errRate = (ks.errs || 0) / Math.max(1, ks.hits);
+    const avgMs = ks.hits >= 3 && ks.totalMs ? (ks.totalMs / ks.hits) : 0;
+    let s = 0;
+    if (errRate > 0.08) s += Math.min(3, errRate * 10);
+    if (avgMs > 280) s += Math.min(2.5, (avgMs - 280) / 200);
+    if (s > 0) {
+      keyScores[code] = (keyScores[code] || 0) + s;
+      hasAny = true;
+    }
+  }
+  if (!hasAny) return null;
+
+  return (item) => {
+    if (!item) return 0;
+    let score = 0;
+    if (Array.isArray(item.codes) && item.codes.length > 0) {
+      for (const c of item.codes) score += keyScores[c] || 0;
+      return score / Math.sqrt(item.codes.length);
+    }
+    if (Array.isArray(item.chars) && item.chars.length > 0) {
+      let cnt = 0;
+      for (const ch of item.chars) {
+        if (Array.isArray(ch.codes)) {
+          for (const ck of ch.codes) { score += keyScores[ck.code] || 0; cnt++; }
+        } else if (typeof ch.z === 'string') {
+          for (const sym of Array.from(ch.z)) {
+            const c = ZH_TO_CODE[sym];
+            if (c) { score += keyScores[c] || 0; cnt++; }
+          }
+        }
+      }
+      return cnt > 0 ? score / Math.sqrt(cnt) : 0;
+    }
+    const str = item.romaji || item.typing || item.word || '';
+    if (str) {
+      let cnt = 0;
+      for (const ch of Array.from(str)) {
+        const c = (layout === 'es_qwerty' && typeof esCharToCode === 'function')
+          ? esCharToCode(ch)
+          : EN_CHAR_TO_CODE[ch.toLowerCase()];
+        if (c) { score += keyScores[c] || 0; cnt++; }
+      }
+      return cnt > 0 ? score / Math.sqrt(cnt) : 0;
+    }
+    return 0;
+  };
 }
 
 function getWordBandMeta() {
@@ -57680,6 +58236,32 @@ function introWordsForLayout(layout) {
   });
 }
 
+function sampleWordIndex(pool, mode, weakScoreFn) {
+  const n = pool.length;
+  if (n <= 1) return 0;
+  if (mode !== 'weak' || typeof weakScoreFn !== 'function') {
+    return sampleWeightedIndex(pool, mode === 'weak' ? 'zipf' : mode);
+  }
+  let totalWeight = 0;
+  const weights = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    const item = pool[i];
+    const base = item.explicitFreq
+      ? Math.max(Math.sqrt(item.explicitFreq), 1)
+      : 1 / Math.pow((item.rank || (i + 1)) + 12, 0.55);
+    const weakBoost = Math.max(0, Number(weakScoreFn(item)) || 0);
+    const w = base * (1 + weakBoost * 8);
+    weights[i] = w;
+    totalWeight += w;
+  }
+  let r = Math.random() * totalWeight;
+  for (let i = 0; i < n; i++) {
+    r -= weights[i];
+    if (r <= 0) return i;
+  }
+  return n - 1;
+}
+
 function generateWordsDrill(firstLine = null) {
   const layout = getActiveLayout();
   // 記憶最近 10 行詞彙實戰內容，讓 Backspace 可跨行退回上一行最後一個詞
@@ -57706,6 +58288,7 @@ function generateWordsDrill(firstLine = null) {
   const box = document.getElementById('typing-display-box');
   const availWidth = (box && box.clientWidth > 200) ? (box.clientWidth - 72) : 820;
   const isProjector = state.options.projector;
+  const weakScoreFn = state.wordFreqMode === 'weak' ? buildWeakKeyScoreFn(layout) : null;
 
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
   if (gPack) {
@@ -57722,7 +58305,7 @@ function generateWordsDrill(firstLine = null) {
 
     while (candidatePool.length > 0 && chosen.length < maxWords && totalKeys < maxTotalKeys && attempts < 80) {
       attempts++;
-      const idx = sampleWeightedIndex(candidatePool, state.wordFreqMode);
+      const idx = sampleWordIndex(candidatePool, state.wordFreqMode, weakScoreFn);
       const picked = candidatePool.splice(idx, 1)[0];
       if (!picked || !picked.word) continue;
       const keyStr = isPhonetic ? picked.typing : picked.word;
@@ -57777,6 +58360,7 @@ function generateWordsDrill(firstLine = null) {
         freq: item.freq,
         zh: item.gloss || '',
         gloss: item.gloss || '',
+        glossMap: item.glossMap || null,
         letters,
         spaceTargetIndex
       };
@@ -57804,7 +58388,7 @@ function generateWordsDrill(firstLine = null) {
 
     while (candidatePool.length > 0 && chosen.length < maxWords && totalChars < maxTotalChars && attempts < 80) {
       attempts++;
-      const idx = sampleWeightedIndex(candidatePool, state.wordFreqMode);
+      const idx = sampleWordIndex(candidatePool, state.wordFreqMode, weakScoreFn);
       const picked = candidatePool.splice(idx, 1)[0];
       if (!picked || !picked.chars) continue;
 
@@ -57836,7 +58420,7 @@ function generateWordsDrill(firstLine = null) {
         });
         return { c: ch.c, codes };
       });
-      return { word: item.word, rank: item.rank, freq: item.freq, en: item.gloss || '', chars };
+      return { word: item.word, rank: item.rank, freq: item.freq, en: item.gloss || '', glossMap: item.glossMap || null, chars };
     });
 
     state.wordItems = wordItems;
@@ -57861,7 +58445,7 @@ function generateWordsDrill(firstLine = null) {
 
     while (candidatePool.length > 0 && chosen.length < maxWords && totalKeys < maxTotalKeys && attempts < 80) {
       attempts++;
-      const idx = sampleWeightedIndex(candidatePool, state.wordFreqMode);
+      const idx = sampleWordIndex(candidatePool, state.wordFreqMode, weakScoreFn);
       const picked = candidatePool.splice(idx, 1)[0];
       if (!picked || !picked.romaji) continue;
 
@@ -57902,6 +58486,7 @@ function generateWordsDrill(firstLine = null) {
         rank: item.rank,
         freq: item.freq,
         gloss: item.gloss || '',
+        glossMap: item.glossMap || null,
         letters,
         spaceTargetIndex
       };
@@ -57930,7 +58515,7 @@ function generateWordsDrill(firstLine = null) {
 
     while (candidatePool.length > 0 && chosen.length < maxWords && totalChars < maxTotalChars && attempts < 80) {
       attempts++;
-      const idx = sampleWeightedIndex(candidatePool, state.wordFreqMode);
+      const idx = sampleWordIndex(candidatePool, state.wordFreqMode, weakScoreFn);
       const picked = candidatePool.splice(idx, 1)[0];
       if (!picked || !picked.word) continue;
 
@@ -57939,7 +58524,7 @@ function generateWordsDrill(firstLine = null) {
       if (chosen.length > 0 && (totalChars + cLen > maxTotalChars || usedWidth + estW > availWidth)) {
         continue;
       }
-      chosen.push({ word: picked.word, rank: picked.rank, freq: picked.explicitFreq || picked.freq, zh: isEs ? (picked.gloss || '') : (picked.zh || '') });
+      chosen.push({ word: picked.word, rank: picked.rank, freq: picked.explicitFreq || picked.freq, zh: isEs ? (picked.gloss || '') : (picked.zh || ''), glossMap: picked.glossMap || null });
       totalChars += cLen;
       usedWidth += estW;
     }
@@ -57967,7 +58552,7 @@ function generateWordsDrill(firstLine = null) {
       // 每個單字結尾皆加入空白鍵目標（含行末最後一詞，維持手順節奏一致）
       const spaceTargetIndex = targets.length;
       targets.push({ code: 'Space', displayZh: ' ', wordIdx: wIdx, charIdx: letters.length, isWordSpace: true });
-      return { word: item.word, rank: item.rank, freq: item.freq, zh: item.zh || '', letters, spaceTargetIndex, isEn: true };
+      return { word: item.word, rank: item.rank, freq: item.freq, zh: item.zh || '', glossMap: item.glossMap || null, letters, spaceTargetIndex, isEn: true };
     });
 
     state.wordItems = wordItems;
@@ -57993,9 +58578,11 @@ function generateWordsDrill(firstLine = null) {
     if (chosen.length > 0 && (availWidth - usedWidth) < minTwoCharW) break;
     attempts++;
 
-    const idx = sampleWeightedIndex(candidatePool, state.wordFreqMode);
+    const idx = sampleWordIndex(candidatePool, state.wordFreqMode, weakScoreFn);
     const pickedMeta = candidatePool.splice(idx, 1)[0];
-    const converted = wordToZhuyinItem(pickedMeta.word);
+    const converted = (pickedMeta && Array.isArray(pickedMeta.chars))
+      ? pickedMeta
+      : wordToZhuyinItem(pickedMeta.word);
     if (!converted) continue;
 
     const cLen = converted.chars.length;
@@ -58004,7 +58591,7 @@ function generateWordsDrill(firstLine = null) {
     if (chosen.length > 0 && (totalChars + cLen > maxChars || usedWidth + estW > availWidth)) {
       continue;
     }
-    chosen.push({ ...converted, rank: pickedMeta.rank, freq: pickedMeta.explicitFreq, en: pickedMeta.en || '' });
+    chosen.push({ ...converted, rank: pickedMeta.rank, freq: pickedMeta.explicitFreq || pickedMeta.freq, en: pickedMeta.en || '', glossMap: pickedMeta.glossMap || null });
     totalChars += cLen;
     usedWidth += estW;
   }
@@ -58039,7 +58626,7 @@ function generateWordsDrill(firstLine = null) {
       }
       return { c: ch.c, codes };
     });
-    return { word: item.word, rank: item.rank, freq: item.freq, en: item.en || '', chars };
+    return { word: item.word, rank: item.rank, freq: item.freq, en: item.en || '', glossMap: item.glossMap || null, chars };
   });
 
   state.wordItems = wordItems;
@@ -58272,6 +58859,8 @@ function renderPrompt() {
 
     const curLayout = getActiveLayout();
     const curGPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(curLayout) : null;
+    const showRank = state.options.showWordRank !== false;
+    const deckTotal = getActiveWordSourcePool().length;
     maybeAutoSpeakDictationWord(currentTarget, curLayout);
     if (curLayout === 'ja_romaji' || (curGPack && curGPack.mode === 'phonetic')) {
       wordsEl.innerHTML = state.wordItems.map((wItem, wIdx) => {
@@ -58306,8 +58895,10 @@ function renderPrompt() {
 
         return `
           <div class="flex items-center">
-            <div title="${escapeHtml(wItem.word)} (${escapeHtml(wItem.romaji)})${resolvedGloss ? ' · ' + escapeHtml(resolvedGloss) : (wItem.gloss ? ' · ' + escapeHtml(wItem.gloss) : '')}" class="relative shrink-0 flex flex-col items-center px-3 pt-2 pb-1.5 rounded-xl border"
+            <div title="${escapeHtml(wItem.word)} (${escapeHtml(wItem.romaji)})${wItem.rank ? ` · #${wItem.rank}/${deckTotal}` : ''}${resolvedGloss ? ' · ' + escapeHtml(resolvedGloss) : (wItem.gloss ? ' · ' + escapeHtml(wItem.gloss) : '')}" class="relative shrink-0 flex flex-col items-center px-3 pt-2 pb-1.5 rounded-xl border"
                  style="background:${isActiveWord ? 'var(--prompt-word-active)' : 'var(--prompt-word-bg)'}; border-color:var(--prompt-word-border);">
+              ${showRank && wItem.rank ? `<span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
+                    style="background:var(--prompt-card-bg); border-color:var(--prompt-word-border);">#${wItem.rank}</span>` : ''}
               <div class="word-char-main text-xl sm:text-2xl font-bold leading-tight ${allDone ? 'opacity-30' : isActiveWord ? 'text-amber-500' : ''}">${isDictating ? '🎧 ???' : escapeHtml(wItem.word)}${kanaSub}</div>
               <div class="text-sm sm:text-base tracking-wide mt-0.5 flex items-center">${romajiHtml}</div>
               ${glossSub}
@@ -58345,8 +58936,8 @@ function renderPrompt() {
 
         const resolvedGloss = getWordDisplayGloss(wItem, curLayout);
         const freqTip = !wItem.rank ? escapeHtml(resolvedGloss) : wItem.freq
-          ? `#${wItem.rank} (${Math.round(wItem.freq).toLocaleString()})${resolvedGloss ? ' · ' + resolvedGloss : ''}`
-          : `Rank #${wItem.rank}${resolvedGloss ? ' · ' + resolvedGloss : ''}`;
+          ? `#${wItem.rank} / ${deckTotal.toLocaleString()} (${Math.round(wItem.freq).toLocaleString()})${resolvedGloss ? ' · ' + resolvedGloss : ''}`
+          : `#${wItem.rank} / ${deckTotal.toLocaleString()}${resolvedGloss ? ' · ' + resolvedGloss : ''}`;
 
         // 🇮🇳🇹🇭 印地語 InScript / 泰文 Kedmanee 複合字元按鍵拆解氣泡（非聽寫遮罩時顯示）
         const isDictOn = (typeof getDictationMode === 'function') && getDictationMode() !== 'off';
@@ -58370,7 +58961,7 @@ function renderPrompt() {
           <div class="flex items-center">
             <div title="${freqTip}" class="relative shrink-0 flex flex-col items-center px-3 pt-2 pb-1.5 rounded-xl border"
                  style="background:${isActiveWord ? 'var(--prompt-word-active)' : 'var(--prompt-word-bg)'}; border-color:var(--prompt-word-border);">
-              ${wItem.rank ? `<span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
+              ${showRank && wItem.rank ? `<span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
                     style="background:var(--prompt-card-bg); border-color:var(--prompt-word-border);">#${wItem.rank}</span>` : ''}
               <div class="word-char-main text-2xl sm:text-3xl font-bold tracking-wide flex items-center leading-tight">${lettersHtml}</div>
               ${breakdownHtml}
@@ -58435,7 +59026,7 @@ function renderPrompt() {
       return `
         <div title="${freqTip}" class="relative shrink-0 flex flex-col items-center px-2.5 pt-2 pb-1.5 rounded-xl border"
              style="background:${isActiveWord ? 'var(--prompt-word-active)' : 'var(--prompt-word-bg)'}; border-color:var(--prompt-word-border);">
-          ${wItem.rank ? `<span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
+          ${showRank && wItem.rank ? `<span class="absolute -top-2 right-2 text-[10px] font-mono px-1.5 rounded border opacity-70"
                 style="background:var(--prompt-card-bg); border-color:var(--prompt-word-border);">#${wItem.rank}</span>` : ''}
           <div class="flex items-center gap-0.5">${charsHtml}</div>
           ${enSubHtml}
@@ -58652,7 +59243,7 @@ function updateUI() {
     wordControls.classList.remove('hidden');
 
     const filteredLen = getFilteredWordPool().length;
-    const totalLen = (gPack ? (globalWordPools[layout] || []) : isEnLayout ? activeEnWordPool : isJaLayout ? activeJaWordPool : isKoLayout ? activeKoWordPool : isEsLayout ? activeEsWordPool : activeWordPool).length;
+    const totalLen = getActiveWordSourcePool().length;
     const zhDeckSel = document.getElementById('zh-deck-select');
     if (zhDeckSel) {
       zhDeckSel.classList.toggle('hidden', layout !== 'zhuyin');
@@ -58688,7 +59279,10 @@ function updateUI() {
       gDeckSel.classList.toggle('hidden', !gPack);
       if (gPack) {
         const curId = (state.options.globalDeckByLayout && state.options.globalDeckByLayout[layout]) || gPack.decks[0]?.id;
-        gDeckSel.innerHTML = gPack.decks.map(d => `<option value="${d.id}">${d.label}</option>`).join('');
+        const coreOpt = typeof WORLD_CORE_DECK_ID !== 'undefined'
+          ? `<option value="${WORLD_CORE_DECK_ID}">${t('worldCoreDeck')}</option>`
+          : '';
+        gDeckSel.innerHTML = gPack.decks.map(d => `<option value="${d.id}">${d.label}</option>`).join('') + coreOpt;
         gDeckSel.value = curId;
       }
     }
@@ -60910,25 +61504,28 @@ function populateLessonSelect() {
 }
 
 function populateDeckSelects() {
+  const coreOpt = typeof WORLD_CORE_DECK_ID !== 'undefined'
+    ? `<option value="${WORLD_CORE_DECK_ID}">${t('worldCoreDeck')}</option>`
+    : '';
   const zhDeckSel = document.getElementById('zh-deck-select');
   if (zhDeckSel && typeof ZH_DECKS_META !== 'undefined') {
     zhDeckSel.innerHTML = ZH_DECKS_META
       .map(d => `<option value="${d.id}">${t('zhDeck_' + d.id)}</option>`)
-      .join('');
+      .join('') + coreOpt;
     zhDeckSel.value = state.options.zhDeckId || 'tbcl_3000';
   }
   const enDeckSel = document.getElementById('en-deck-select');
   if (enDeckSel && typeof EN_DECKS_META !== 'undefined') {
     enDeckSel.innerHTML = EN_DECKS_META
       .map(d => `<option value="${d.id}">${t('enDeck_' + d.id)}</option>`)
-      .join('');
+      .join('') + coreOpt;
     enDeckSel.value = state.options.enDeckId || 'tw_junior';
   }
   const jaDeckSel = document.getElementById('ja-deck-select');
   if (jaDeckSel && typeof JA_DECKS_META !== 'undefined') {
     jaDeckSel.innerHTML = JA_DECKS_META
       .map(d => `<option value="${d.id}">${t('jaDeck_' + d.id)}</option>`)
-      .join('');
+      .join('') + coreOpt;
     jaDeckSel.value = state.options.jaDeckId || 'ja_kana_basic';
   }
   const jaStyleSel = document.getElementById('ja-romaji-style-select');
@@ -60939,14 +61536,14 @@ function populateDeckSelects() {
   if (koDeckSel && typeof KO_DECKS_META !== 'undefined') {
     koDeckSel.innerHTML = KO_DECKS_META
       .map(d => `<option value="${d.id}">${t('koDeck_' + d.id)}</option>`)
-      .join('');
+      .join('') + coreOpt;
     koDeckSel.value = state.options.koDeckId || 'ko_basic';
   }
   const esDeckSel = document.getElementById('es-deck-select');
   if (esDeckSel && typeof ES_DECKS_META !== 'undefined') {
     esDeckSel.innerHTML = ES_DECKS_META
       .map(d => `<option value="${d.id}">${t('esDeck_' + d.id)}</option>`)
-      .join('');
+      .join('') + coreOpt;
     esDeckSel.value = state.options.esDeckId || 'es_basic';
   }
 }
@@ -60961,9 +61558,13 @@ function getDefaultLayoutForUiLang(langId) {
   return gPack ? gPack.layoutId : 'en_qwerty';
 }
 
+let urlOnlyLangs = null;
+
 function getVisibleLangSet() {
-  const list = Array.isArray(state.options.visibleLangs) ? state.options.visibleLangs : [];
-  if (list.length === 0) return null; // null 代表顯示全部 15 國
+  const list = Array.isArray(urlOnlyLangs) && urlOnlyLangs.length > 0
+    ? urlOnlyLangs
+    : (Array.isArray(state.options.visibleLangs) ? state.options.visibleLangs : []);
+  if (list.length === 0) return null; // null 代表顯示全部語系
   const set = new Set(list);
   // 永遠保留目前使用中的介面語言與練習鍵盤語言，避免把自己鎖在外面
   set.add(state.options.uiLang || 'zh-TW');
@@ -61095,6 +61696,11 @@ function renderLangKeyboardWalls() {
   select.setAttribute('aria-label', t('hudLangPrefix'));
   renderUiPills('pop-uilang-pills');
   renderKbPills('pop-keyboard-pills');
+  const popCompactBtn = document.getElementById('btn-pop-compact-toggle');
+  if (popCompactBtn) {
+    const isFiltered = !!getVisibleLangSet();
+    popCompactBtn.textContent = isFiltered ? t('visibleLangsAllBtn') : t('visibleLangsCurrentBtn');
+  }
   renderVisibleLangsPicker();
 }
 
@@ -61141,6 +61747,14 @@ function getWordDisplayGloss(wItem, curLayout) {
 
   // 非自訂詞庫絕不顯示與目前鍵盤相同的語言釋義
   if (targetLang === kbLang) return '';
+
+  // 🌍 全球生活核心 100 詞自帶 17×17 精準平行釋義表
+  if (wItem && wItem.glossMap && wItem.glossMap[targetLang]) {
+    const directParallel = String(wItem.glossMap[targetLang]).trim();
+    if (directParallel && (!wItem.word || directParallel.toLowerCase() !== String(wItem.word).trim().toLowerCase())) {
+      return directParallel;
+    }
+  }
 
   let enConcept = '';
   let directFallback = '';
@@ -61651,6 +62265,15 @@ function init() {
         if (!state.options.kbVariantByLayout) state.options.kbVariantByLayout = {};
         state.options.kbVariantByLayout[activeKbForUrl] = qVar;
       }
+    }
+    const qOnly = params.get('only');
+    if (qOnly) {
+      const parsedOnly = qOnly.split(',').map(s => s.trim()).filter(Boolean).map(tok => {
+        if (validUiCode(tok)) return tok;
+        if (Object.hasOwn(LESSONS_BY_LAYOUT, tok)) return getLayoutNativeLang(tok);
+        return null;
+      }).filter(Boolean);
+      if (parsedOnly.length > 0) urlOnlyLangs = [...new Set(parsedOnly)];
     }
     const qMods = params.get('mods');
     if (qMods && typeof normalizeGamifyPlugins === 'function') {
@@ -62727,7 +63350,7 @@ function startHomeworkAssignment(hw) {
 
 function getSavedStudentLabel() {
   try {
-    const v = localStorage.getItem('offline:typingStudio:v015:' + 'typing_studio_student_label');
+    const v = localStorage.getItem('offline:typingStudio:v016:' + 'typing_studio_student_label');
     if (v && v.trim()) return v.trim();
   } catch (_) {}
   const prof = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
@@ -62736,7 +63359,7 @@ function getSavedStudentLabel() {
 
 function saveStudentLabel(val) {
   try {
-    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v015:' + 'typing_studio_student_label', val.trim().slice(0, 32));
+    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v016:' + 'typing_studio_student_label', val.trim().slice(0, 32));
   } catch (_) {}
 }
 
@@ -63531,16 +64154,52 @@ function initTeacherAndShareStudio() {
   window.addEventListener('hashchange', checkHomeworkUrlHash);
 
   document.getElementById('btn-visible-langs-all')?.addEventListener('click', (e) => {
+    urlOnlyLangs = null;
     state.options.visibleLangs = [];
     persistData();
     applyUiLanguage();
     e.target.blur();
   });
   document.getElementById('btn-visible-langs-current')?.addEventListener('click', (e) => {
+    urlOnlyLangs = null;
     const keep = [...new Set([state.options.uiLang || 'zh-TW', getLayoutNativeLang(getActiveLayout())])];
     state.options.visibleLangs = keep;
     persistData();
     applyUiLanguage();
+    e.target.blur();
+  });
+  document.getElementById('btn-pop-compact-toggle')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (getVisibleLangSet()) {
+      urlOnlyLangs = null;
+      state.options.visibleLangs = [];
+    } else {
+      urlOnlyLangs = null;
+      state.options.visibleLangs = [...new Set([state.options.uiLang || 'zh-TW', getLayoutNativeLang(getActiveLayout())])];
+    }
+    persistData();
+    applyUiLanguage();
+    e.target.blur();
+  });
+  document.getElementById('btn-pop-copy-compact-link')?.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const ui = state.options.uiLang || 'zh-TW';
+    const kb = getActiveLayout();
+    const visSet = getVisibleLangSet();
+    const onlyList = visSet ? [...visSet] : [...new Set([ui, getLayoutNativeLang(kb)])];
+    const base = (location.protocol === 'http:' || location.protocol === 'https:')
+      ? (location.origin + location.pathname)
+      : 'https://peterkuo.github.io/typing-studio/';
+    const shareUrl = `${base}?lang=${encodeURIComponent(ui)}&kb=${encodeURIComponent(kb)}&only=${encodeURIComponent(onlyList.join(','))}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      const btn = e.currentTarget;
+      const old = btn.textContent;
+      btn.textContent = t('copyCompactLinkDone');
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    } catch {
+      window.prompt(t('copyCompactLinkBtn'), shareUrl);
+    }
     e.target.blur();
   });
 
@@ -64461,6 +65120,18 @@ function initPhase3Features() {
     persistData();
     e.target.blur();
   });
+
+  // 3. 詞庫編號顯示開關
+  const rankCb = document.getElementById('toggle-show-rank');
+  if (rankCb) {
+    rankCb.checked = state.options.showWordRank !== false;
+    rankCb.addEventListener('change', (e) => {
+      state.options.showWordRank = !!e.target.checked;
+      persistData();
+      if (state.tab === 'words') renderPrompt();
+      e.target.blur();
+    });
+  }
 }
 
 // =============================================================================
@@ -64696,7 +65367,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v015';
+  const APP_VERSION = 'v016';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

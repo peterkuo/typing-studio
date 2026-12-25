@@ -1034,7 +1034,7 @@
           <h3 data-i18n="accTitle" class="font-bold text-base">使用者帳號切換與管理</h3>
           <p data-i18n="accSubtitle" class="text-[11px] opacity-65">每位使用者獨立儲存課程進度、弱點分析與個人慣用指法。</p>
         </div>
-        <button id="btn-close-account" type="button" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/20 text-sm font-bold">✕</button>
+        <button id="btn-close-account" type="button" aria-label="Close" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/20 text-sm font-bold">✕</button>
       </div>
 
       <div class="flex items-center gap-2">
@@ -1068,7 +1068,7 @@
     <div class="surface-card rounded-2xl shadow-2xl max-w-xl w-full p-5 sm:p-6 flex flex-col gap-4">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-2.5">
         <h3 data-i18n="impTitle" class="font-bold text-base">匯入自訂詞頻表 / 貼上課文</h3>
-        <button id="btn-close-import" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/20 text-sm font-bold">✕</button>
+        <button id="btn-close-import" type="button" aria-label="Close" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/20 text-sm font-bold">✕</button>
       </div>
       <div data-i18n-html="impHelpHtml" class="text-xs opacity-75 leading-relaxed"></div>
       <textarea id="custom-import-text" data-i18n-placeholder="impPlaceholder" rows="5" class="w-full text-xs p-3 rounded-xl border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono-zh"></textarea>
@@ -1148,7 +1148,7 @@
           <h3 data-i18n="hwModalTitle" class="text-lg font-black">👩‍🏫 作業派發與批次批改中心</h3>
           <p data-i18n="hwModalSub" class="text-xs opacity-65">免註冊、免後端：30 秒出題產生專屬連結，10 秒批次批改全班交卷碼並匯出 Excel。</p>
         </div>
-        <button id="btn-close-teacher" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
+        <button id="btn-close-teacher" type="button" aria-label="Close" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
 
       <!-- 3 頁籤切換 -->
@@ -1418,7 +1418,7 @@
     <div class="surface-card rounded-2xl shadow-2xl max-w-4xl w-full flex flex-col">
       <div class="share-card-header flex items-center justify-between border-b border-slate-400/20">
         <h3 id="share-card-title" data-i18n="shareModalTitle" class="text-lg font-black">🎨 分享戰報與獎狀工作室</h3>
-        <button id="btn-close-share" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
+        <button id="btn-close-share" type="button" aria-label="Close" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
       <div id="share-card-body" class="flex flex-col gap-4">
       <p data-i18n="shareModalSub" class="text-xs opacity-65">5 款炫彩風格 × 橫式／直式 9:16 限動版，支援高畫質 PNG 與一鍵分享各大社群。</p>
@@ -1500,16 +1500,22 @@
   </div>
 
   <!-- ==================== ℹ️ 使用說明與關於 (Help & About Modal) ==================== -->
-  <div id="about-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+  <div id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="surface-card rounded-2xl shadow-2xl max-w-3xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-3 gap-2">
         <div>
-          <h3 data-i18n="aboutModalTitle" class="text-lg font-black">ℹ️ 使用說明與關於 多語盲打入門</h3>
+          <h3 id="about-modal-title" data-i18n="aboutModalTitle" class="text-lg font-black">ℹ️ 使用說明與關於 多語盲打入門</h3>
           <p data-i18n="aboutModalSub" class="text-xs opacity-65">免費、零廣告、100% 離線可用 — 為台灣與全球學習者打造的多語盲打入門工具。</p>
         </div>
-        <button id="btn-close-about" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
+        <button id="btn-close-about" type="button" aria-label="Close" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
-      <div class="app-release"><span class="app-release-sig" dir="ltr"><b id="appVersion"></b> <span class="author-sig">by TaiOne</span></span> <button type="button" id="update" hidden>Check for updates and install</button><div id="updateStatus" role="status"></div>
+      <div class="app-release">
+        <div class="app-release-top">
+          <span class="app-release-sig" dir="ltr"><b id="appVersion"></b> <span class="author-sig">by TaiOne</span></span>
+          <button type="button" id="btn-share-app" class="app-share-btn" data-i18n="shareAppBtn">🔗 分享工具</button>
+        </div>
+        <button type="button" id="update" hidden>Check for updates and install</button>
+        <div id="updateStatus" role="status"></div>
         <!-- web-only -->
         <div class="offline-download">
           <a id="downloadOffline" href="./offline.html" download="typingStudio-__RELEASE__.html" aria-describedby="downloadInfo">Download offline HTML</a>
@@ -1631,7 +1637,7 @@
           <h3 data-i18n="mpTitle" class="text-xl font-black text-rose-600 dark:text-rose-400">🏁 多人即時賽車對戰</h3>
           <p data-i18n="mpSubtitle" class="text-xs opacity-70 mt-0.5">免安裝、零伺服器！房主開房分享房號或連結，2～20 人即時同步 3-2-1 飆速對決。</p>
         </div>
-        <button id="btn-close-mp" type="button" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+        <button id="btn-close-mp" type="button" aria-label="Close" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
       </div>
 
       <!-- 尚未連線：開房 / 加入房間 -->
@@ -1729,7 +1735,7 @@
     <div class="surface-card rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-amber-500/40 flex flex-col gap-4" style="max-height: 85vh; overflow-y: auto;">
       <div class="flex items-center justify-between">
         <h3 data-i18n="mpPodiumTitle" class="text-xl font-black text-amber-600 dark:text-amber-400">🏆 對戰即時頒獎台</h3>
-        <button id="btn-close-mp-podium" type="button" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+        <button id="btn-close-mp-podium" type="button" aria-label="Close" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
       </div>
       <div id="mp-podium-top3" class="grid grid-cols-3 gap-2 items-end pt-2"></div>
       <div id="mp-podium-rest" class="flex flex-col gap-1.5"></div>
@@ -1751,7 +1757,7 @@
           <h3 id="class-lb-modal-title" data-i18n="classLbTitle" class="text-xl font-black text-amber-600 dark:text-amber-400">🏆 班級打字英雄榜</h3>
           <p id="class-lb-modal-meta" class="text-xs opacity-70 mt-0.5"></p>
         </div>
-        <button id="btn-close-class-lb" type="button" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+        <button id="btn-close-class-lb" type="button" aria-label="Close" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
       </div>
       <div id="class-lb-podium" class="grid grid-cols-3 gap-2 items-end pt-2"></div>
       <div id="class-lb-rest" class="flex flex-col gap-1.5"></div>
@@ -1766,7 +1772,7 @@
     <div id="gamify-mods-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 shadow-2xl border border-amber-500/35 max-w-md w-full flex flex-col gap-2.5" style="max-height: 75vh; overflow-y: auto;">
       <div class="flex items-center justify-between gap-2">
         <div data-i18n="gamifyModsPanelTitle" class="text-xs font-black text-amber-700 dark:text-amber-300">🧩 可選加掛遊戲化模組</div>
-        <button type="button" id="btn-close-gamify-mods" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/15 text-xs font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+        <button type="button" id="btn-close-gamify-mods" aria-label="Close" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/15 text-xs font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
       </div>
       <div id="pop-gamify-plugins-list" class="flex flex-col gap-1.5"></div>
     </div>
@@ -1774,6 +1780,18 @@
 
   <!-- 遊戲化特效固定浮層（純視覺不攔截滑鼠、絕不推動排版） -->
   <div id="fx-layer" class="pointer-events-none fixed inset-0 overflow-hidden" style="z-index: 60;"></div>
+
+  <!-- 不擠動版面的 1.8 秒複製／分享提示 Toast -->
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- 全域錯誤逃生出口（平時隱藏，發生未預期錯誤才顯示自救按鈕） -->
+  <div id="app-error-banner" class="app-error-banner" role="alert" hidden>
+    <span id="app-error-text">Something unexpected happened. Your practice data is kept safe.</span>
+    <div class="app-error-actions">
+      <button type="button" id="btn-err-reset">Reset settings</button>
+      <button type="button" id="btn-err-reload" class="is-primary">Reload</button>
+    </div>
+  </div>
 
   <script src="js/i18n.js"></script>
   <script src="js/i18n_bn.js"></script>

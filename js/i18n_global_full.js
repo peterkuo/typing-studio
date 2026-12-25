@@ -5172,3 +5172,197 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
+
+
+// === V017_R053_SHARE_AND_ERROR_I18N ===
+(function () {
+  const v017Patch = {
+    'zh-TW': {
+      shareAppBtn: '🔗 分享工具',
+      shareAppCopied: '✅ 已複製正式網址',
+      shareAppText: '免費、零廣告、100% 離線的 17 國多語盲打練習工具 — Typing Studio',
+      shareAppFail: '無法自動複製，請手動分享網址',
+      errTitle: '畫面發生未預期錯誤，您的練習進度仍安全保存。',
+      errReloadBtn: '重新載入',
+      errResetBtn: '重設設定',
+      errResetConfirm: '確定要清除本機練習設定與帳號資料並重新載入嗎？'
+    },
+    'en': {
+      shareAppBtn: '🔗 Share',
+      shareAppCopied: '✅ Link copied',
+      shareAppText: 'Free, ad-free, 100% offline 17-keyboard touch typing tutor — Typing Studio',
+      shareAppFail: 'Could not copy automatically. Please copy the URL manually.',
+      errTitle: 'Something unexpected happened. Your practice data is kept safe.',
+      errReloadBtn: 'Reload',
+      errResetBtn: 'Reset settings',
+      errResetConfirm: 'Reset all saved local settings and profiles and reload?'
+    },
+    'zh-CN': {
+      shareAppBtn: '🔗 分享工具',
+      shareAppCopied: '✅ 已复制正式网址',
+      shareAppText: '免费、零广告、100% 离线的 17 国多语盲打练习工具 — Typing Studio',
+      shareAppFail: '无法自动复制，请手动分享网址',
+      errTitle: '页面发生意外错误，您的练习进度仍安全保存。',
+      errReloadBtn: '重新加载',
+      errResetBtn: '重置设置',
+      errResetConfirm: '确定要清除本机练习设置与账号数据并重新加载吗？'
+    },
+    'ja': {
+      shareAppBtn: '🔗 共有',
+      shareAppCopied: '✅ リンクをコピーしました',
+      shareAppText: '無料・広告なし・完全オフラインの17キーボード対応タッチタイピング練習 — Typing Studio',
+      shareAppFail: '自動コピーできませんでした。URLを手動でコピーしてください。',
+      errTitle: '予期しないエラーが発生しました。練習データは保持されています。',
+      errReloadBtn: '再読み込み',
+      errResetBtn: '設定をリセット',
+      errResetConfirm: '保存された設定とプロフィールを消去して再読み込みしますか？'
+    },
+    'ko': {
+      shareAppBtn: '🔗 공유',
+      shareAppCopied: '✅ 링크를 복사했습니다',
+      shareAppText: '무료·무광고·100% 오프라인 17개 키보드 타자 연습 — Typing Studio',
+      shareAppFail: '자동으로 복사할 수 없습니다. 주소를 직접 복사해 주세요.',
+      errTitle: '예기치 않은 오류가 발생했습니다. 연습 데이터는 안전하게 유지됩니다.',
+      errReloadBtn: '새로 고침',
+      errResetBtn: '설정 초기화',
+      errResetConfirm: '저장된 로컬 설정과 프로필을 초기화하고 다시 불러올까요?'
+    },
+    'es': {
+      shareAppBtn: '🔗 Compartir',
+      shareAppCopied: '✅ Enlace copiado',
+      shareAppText: 'Práctica de mecanografía gratuita, sin anuncios y 100% offline con 17 teclados — Typing Studio',
+      shareAppFail: 'No se pudo copiar automáticamente.',
+      errTitle: 'Ocurrió un error inesperado. Tu progreso sigue guardado.',
+      errReloadBtn: 'Recargar',
+      errResetBtn: 'Restablecer',
+      errResetConfirm: '¿Restablecer los ajustes y perfiles locales y recargar?'
+    },
+    'pt': {
+      shareAppBtn: '🔗 Compartilhar',
+      shareAppCopied: '✅ Link copiado',
+      shareAppText: 'Prática de digitação gratuita, sem anúncios e 100% offline com 17 teclados — Typing Studio',
+      shareAppFail: 'Não foi possível copiar automaticamente.',
+      errTitle: 'Ocorreu um erro inesperado. Seu progresso continua salvo.',
+      errReloadBtn: 'Recarregar',
+      errResetBtn: 'Redefinir',
+      errResetConfirm: 'Redefinir ajustes e perfis locais e recarregar?'
+    },
+    'id': {
+      shareAppBtn: '🔗 Bagikan',
+      shareAppCopied: '✅ Tautan disalin',
+      shareAppText: 'Latihan mengetik gratis, tanpa iklan, 100% offline untuk 17 papan ketik — Typing Studio',
+      shareAppFail: 'Tidak dapat menyalin otomatis.',
+      errTitle: 'Terjadi kesalahan tak terduga. Progres latihan Anda tetap aman.',
+      errReloadBtn: 'Muat ulang',
+      errResetBtn: 'Atur ulang',
+      errResetConfirm: 'Hapus pengaturan serta profil lokal dan muat ulang?'
+    },
+    'vi': {
+      shareAppBtn: '🔗 Chia sẻ',
+      shareAppCopied: '✅ Đã sao chép liên kết',
+      shareAppText: 'Luyện gõ phím miễn phí, không quảng cáo, 100% ngoại tuyến 17 bàn phím — Typing Studio',
+      shareAppFail: 'Không thể tự động sao chép liên kết.',
+      errTitle: 'Đã xảy ra lỗi ngoài ý muốn. Dữ liệu luyện tập vẫn được giữ an toàn.',
+      errReloadBtn: 'Tải lại',
+      errResetBtn: 'Đặt lại',
+      errResetConfirm: 'Đặt lại toàn bộ cài đặt và hồ sơ cục bộ rồi tải lại?'
+    },
+    'de': {
+      shareAppBtn: '🔗 Teilen',
+      shareAppCopied: '✅ Link kopiert',
+      shareAppText: 'Kostenloser, werbefreier 100%-Offline-Tippkurs für 17 Tastaturen — Typing Studio',
+      shareAppFail: 'Automatisches Kopieren nicht möglich.',
+      errTitle: 'Ein unerwarteter Fehler ist aufgetreten. Deine Fortschritte bleiben erhalten.',
+      errReloadBtn: 'Neu laden',
+      errResetBtn: 'Zurücksetzen',
+      errResetConfirm: 'Lokale Einstellungen und Profile zurücksetzen und neu laden?'
+    },
+    'fr': {
+      shareAppBtn: '🔗 Partager',
+      shareAppCopied: '✅ Lien copié',
+      shareAppText: 'Apprentissage de la dactylo gratuit, sans pub et 100 % hors ligne (17 claviers) — Typing Studio',
+      shareAppFail: 'Impossible de copier automatiquement.',
+      errTitle: 'Une erreur inattendue est survenue. Vos données restent enregistrées.',
+      errReloadBtn: 'Recharger',
+      errResetBtn: 'Réinitialiser',
+      errResetConfirm: 'Réinitialiser les réglages et profils locaux puis recharger ?'
+    },
+    'it': {
+      shareAppBtn: '🔗 Condividi',
+      shareAppCopied: '✅ Link copiato',
+      shareAppText: 'Corso di dattilografia gratuito, senza pubblicità e 100% offline (17 tastiere) — Typing Studio',
+      shareAppFail: 'Impossibile copiare automaticamente.',
+      errTitle: 'Si è verificato un errore imprevisto. I tuoi dati restano salvati.',
+      errReloadBtn: 'Ricarica',
+      errResetBtn: 'Ripristina',
+      errResetConfirm: 'Ripristinare impostazioni e profili locali e ricaricare?'
+    },
+    'tr': {
+      shareAppBtn: '🔗 Paylaş',
+      shareAppCopied: '✅ Bağlantı kopyalandı',
+      shareAppText: 'Ücretsiz, reklamsız, %100 çevrimdışı 17 klavyeli on parmak dersi — Typing Studio',
+      shareAppFail: 'Otomatik kopyalanamadı.',
+      errTitle: 'Beklenmeyen bir hata oluştu. Verileriniz güvende.',
+      errReloadBtn: 'Yeniden yükle',
+      errResetBtn: 'Sıfırla',
+      errResetConfirm: 'Yerel ayarları ve profilleri sıfırlayıp yeniden yüklemek istiyor musunuz?'
+    },
+    'ru': {
+      shareAppBtn: '🔗 Поделиться',
+      shareAppCopied: '✅ Ссылка скопирована',
+      shareAppText: 'Бесплатный тренажёр слепой печати без рекламы и 100% офлайн (17 раскладок) — Typing Studio',
+      shareAppFail: 'Не удалось скопировать автоматически.',
+      errTitle: 'Произошла непредвиденная ошибка. Данные сохранены.',
+      errReloadBtn: 'Перезагрузить',
+      errResetBtn: 'Сбросить',
+      errResetConfirm: 'Сбросить локальные настройки и профили и перезагрузить?'
+    },
+    'ar': {
+      shareAppBtn: '🔗 مشاركة',
+      shareAppCopied: '✅ تم نسخ الرابط',
+      shareAppText: 'مدرب طباعة مجاني بلا إعلانات ويعمل بالكامل دون اتصال لـ 17 لوحة مفاتيح — Typing Studio',
+      shareAppFail: 'تعذر النسخ تلقائيًا.',
+      errTitle: 'حدث خطأ غير متوقع. بياناتك لا تزال محفوظة بأمان.',
+      errReloadBtn: 'إعادة التحميل',
+      errResetBtn: 'إعادة ضبط',
+      errResetConfirm: 'هل تريد إعادة ضبط الإعدادات والملفات المحلية وإعادة التحميل؟'
+    },
+    'hi': {
+      shareAppBtn: '🔗 साझा करें',
+      shareAppCopied: '✅ लिंक कॉपी हो गया',
+      shareAppText: 'मुफ़्त, विज्ञापन-रहित, 100% ऑफ़लाइन 17-कीबोर्ड टाइपिंग अभ्यास — Typing Studio',
+      shareAppFail: 'स्वतः कॉपी नहीं हो सका।',
+      errTitle: 'एक अनपेक्षित त्रुटि हुई। आपका डेटा सुरक्षित है।',
+      errReloadBtn: 'पुनः लोड करें',
+      errResetBtn: 'रीसेट करें',
+      errResetConfirm: 'स्थानीय सेटिंग्स और प्रोफ़ाइल रीसेट करके पुनः लोड करें?'
+    },
+    'th': {
+      shareAppBtn: '🔗 แชร์',
+      shareAppCopied: '✅ คัดลอกลิงก์แล้ว',
+      shareAppText: 'ฝึกพิมพ์สัมผัสฟรี ไร้โฆษณา ออฟไลน์ 100% รองรับ 17 คีย์บอร์ด — Typing Studio',
+      shareAppFail: 'ไม่สามารถคัดลอกอัตโนมัติได้',
+      errTitle: 'เกิดข้อผิดพลาดที่ไม่คาดคิด ข้อมูลการฝึกของคุณยังปลอดภัย',
+      errReloadBtn: 'โหลดใหม่',
+      errResetBtn: 'รีเซ็ตการตั้งค่า',
+      errResetConfirm: 'ต้องการล้างการตั้งค่าและโปรไฟล์ในเครื่องแล้วโหลดใหม่หรือไม่?'
+    },
+    'bn': {
+      shareAppBtn: '🔗 শেয়ার করুন',
+      shareAppCopied: '✅ লিংক কপি হয়েছে',
+      shareAppText: 'বিনামূল্যে, বিজ্ঞাপনমুক্ত ও ১০০% অফলাইন ১৭-কীবোর্ড টাইপিং অনুশীলন — Typing Studio',
+      shareAppFail: 'স্বয়ংক্রিয়ভাবে কপি করা যায়নি।',
+      errTitle: 'একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। আপনার অনুশীলনের তথ্য সুরক্ষিত আছে।',
+      errReloadBtn: 'পুনরায় লোড করুন',
+      errResetBtn: 'রিসেট করুন',
+      errResetConfirm: 'স্থানীয় সেটিংস ও প্রোফাইল রিসেট করে আবার লোড করবেন?'
+    }
+  };
+  for (const [lang, obj] of Object.entries(v017Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();

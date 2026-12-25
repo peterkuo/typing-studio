@@ -91,6 +91,14 @@
   --prompt-word-bg: rgba(45, 38, 28, 0.035);
   --prompt-word-active: rgba(250, 204, 21, 0.22);
   --prompt-word-border: rgba(45, 38, 28, 0.13);
+  /* 共用 Design Tokens 別名（對齊 webapp-kit d6540e5 規範，確保 WCAG AA ≥ 4.5:1 對比） */
+  --bg: var(--bg-page);
+  --surface: var(--bg-surface);
+  --ink: var(--text-main);
+  --accent: #0369a1;
+  --line: var(--border-subtle);
+  --radius: 12px;
+  --tap-min: 44px;
   --palm-fill: rgba(100, 116, 139, 0.13);
   --palm-stroke: rgba(71, 85, 105, 0.48);
   --finger-fill: rgba(255, 255, 255, 0.28);
@@ -192,6 +200,7 @@ html.theme-dark {
   --prompt-word-active: rgba(250, 204, 21, 0.18);
   --prompt-word-border: rgba(125, 175, 245, 0.24);
   --palm-fill: rgba(147, 197, 253, 0.11);
+  --accent: #38bdf8;
   --palm-stroke: rgba(147, 197, 253, 0.45);
   --finger-fill: rgba(255, 255, 255, 0.07);
   --finger-stroke: rgba(147, 197, 253, 0.50);
@@ -217,6 +226,7 @@ html.theme-forest {
   --prompt-word-active: rgba(250, 204, 21, 0.18);
   --prompt-word-border: rgba(110, 231, 183, 0.24);
   --palm-fill: rgba(110, 231, 183, 0.11);
+  --accent: #6ee7b7;
   --palm-stroke: rgba(110, 231, 183, 0.46);
   --finger-fill: rgba(255, 255, 255, 0.07);
   --finger-stroke: rgba(110, 231, 183, 0.50);
@@ -242,6 +252,7 @@ html.theme-warmdark {
   --prompt-word-active: rgba(250, 204, 21, 0.20);
   --prompt-word-border: rgba(245, 204, 168, 0.24);
   --palm-fill: rgba(245, 204, 168, 0.11);
+  --accent: #fdba74;
   --palm-stroke: rgba(245, 204, 168, 0.45);
   --finger-fill: rgba(255, 255, 255, 0.07);
   --finger-stroke: rgba(245, 204, 168, 0.50);
@@ -267,6 +278,7 @@ html.theme-lavender_dark {
   --prompt-word-active: rgba(192, 132, 252, 0.26);
   --prompt-word-border: rgba(216, 180, 254, 0.26);
   --palm-fill: rgba(216, 180, 254, 0.12);
+  --accent: #d8b4fe;
   --palm-stroke: rgba(216, 180, 254, 0.48);
   --finger-fill: rgba(255, 255, 255, 0.08);
   --finger-stroke: rgba(216, 180, 254, 0.52);
@@ -292,6 +304,7 @@ html.theme-hc_dark {
   --prompt-word-active: rgba(255, 234, 0, 0.30);
   --prompt-word-border: rgba(255, 234, 0, 0.70);
   --palm-fill: rgba(255, 234, 0, 0.09);
+  --accent: #ffea00;
   --palm-stroke: rgba(255, 234, 0, 0.60);
   --finger-fill: rgba(255, 234, 0, 0.07);
   --finger-stroke: rgba(255, 234, 0, 0.70);
@@ -342,6 +355,7 @@ html.theme-amber_dark {
   --prompt-word-active: rgba(255, 195, 70, 0.26);
   --prompt-word-border: rgba(255, 195, 70, 0.34);
   --palm-fill: rgba(255, 195, 70, 0.11);
+  --accent: #ffd166;
   --palm-stroke: rgba(255, 195, 70, 0.48);
   --finger-fill: rgba(255, 195, 70, 0.07);
   --finger-stroke: rgba(255, 195, 70, 0.54);
@@ -367,6 +381,7 @@ html.theme-colorblind {
   --prompt-word-active: rgba(240, 228, 66, 0.42);
   --prompt-word-border: rgba(0, 114, 178, 0.28);
   --palm-fill: rgba(15, 23, 42, 0.11);
+  --accent: #005a9e;
   --palm-stroke: rgba(15, 23, 42, 0.50);
   --finger-fill: rgba(255, 255, 255, 0.34);
   --finger-stroke: rgba(15, 23, 42, 0.56);
@@ -734,8 +749,8 @@ body.projector-mode .word-zhuyin-sub {
 }
 #btn-close-share {
   flex: none;
-  min-width: 40px;
-  min-height: 40px;
+  min-width: var(--tap-min, 44px);
+  min-height: var(--tap-min, 44px);
 }
 #share-card-body {
   min-height: 0;
@@ -1311,19 +1326,139 @@ html.theme-amber_dark .rolling-10s-fever {
 
 #top-drawer { padding-top: calc(env(safe-area-inset-top,0px) + clamp(10px,3svh,32px)) }
 .app-release { font: 16px/1.5 system-ui; text-align: start; overflow-wrap: anywhere }
-.app-release-sig { display: inline-flex; align-items: baseline; gap: 0.35em; line-height: 44px; margin-inline-end: 12px; user-select: text; -webkit-user-select: text }
+.app-release-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem }
+.app-release-sig { display: inline-flex; align-items: baseline; gap: 0.35em; line-height: var(--tap-min, 44px); user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums }
 #appVersion { line-height: inherit }
-.author-sig { font-weight: 400; opacity: 0.72; text-decoration: none }
+.author-sig { font-weight: 400; opacity: 0.76; text-decoration: none }
+.app-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: var(--tap-min, 44px);
+  min-width: var(--tap-min, 44px);
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius, 12px);
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+.app-share-btn:hover { background: color-mix(in srgb, var(--accent) 20%, var(--surface)); border-color: var(--accent) }
+.app-share-btn:active { transform: translateY(1px) }
+/* 全站統一 :focus-visible 可見焦點環與彈窗關閉鈕最小 44×44px 觸控區 */
+:where(button, select, input, textarea, a, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#btn-close-about,
+#btn-close-account,
+#btn-close-import,
+#btn-close-teacher,
+#btn-close-mp,
+#btn-close-mp-podium,
+#btn-close-class-lb,
+#btn-close-gamify-mods {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min, 44px);
+  min-height: var(--tap-min, 44px);
+  border-radius: 10px;
+  cursor: pointer;
+}
+#btn-close-about-footer { min-height: var(--tap-min, 44px); padding-inline: 1.1rem }
 .more-apps-row { display: flex; justify-content: flex-start }
-#moreApps { display: inline-flex; align-items: center; min-height: 44px; padding: 0.35rem 0.5rem; border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px }
+#moreApps { display: inline-flex; align-items: center; min-height: var(--tap-min, 44px); padding: 0.35rem 0.5rem; border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px }
 #moreApps:hover { opacity: 0.8 }
-#moreApps:focus-visible { outline: 2px solid #0284c7; outline-offset: 2px }
-#update:not([hidden]) { display: block; padding: 10px 16px; font: inherit; background: #206150; color: white; border: 0; border-radius: 12px; cursor: pointer; min-height: 44px }
-#updateStatus:not(:empty) { margin-top: 8px }
-.offline-download { border-top: 1px solid currentColor; margin-top: .75rem; padding-top: .625rem }
-.offline-download a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border-radius: .75rem; background: #206150; color: white; font-weight: 600 }
-.offline-download kbd { font-size: .85em; white-space: nowrap }
-#downloadInfo { margin-top: .4rem }
+#moreApps:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+#update:not([hidden]) { display: block; padding: 10px 16px; font: inherit; background: #206150; color: white; border: 0; border-radius: var(--radius, 12px); cursor: pointer; min-height: var(--tap-min, 44px); margin-top: 0.5rem }
+#updateStatus:not(:empty) { margin-top: 8px; font-size: 0.875rem; opacity: 0.88 }
+.offline-download { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .625rem }
+.offline-download a { display: inline-flex; align-items: center; min-height: var(--tap-min, 44px); padding: .5rem 1rem; border-radius: var(--radius, 12px); background: #206150; color: white; font-weight: 600; text-decoration: none; margin-inline-end: 0.5rem }
+.offline-download a:hover { background: #194d3f }
+.offline-download kbd { font-size: .85em; white-space: nowrap; opacity: 0.8 }
+#downloadInfo { margin-top: .4rem; font-size: 0.875rem; opacity: 0.88 }
+/* 觸控裝置加強主工具列與浮層按鍵的最小觸控區 */
+@media (pointer: coarse) {
+  body:not(.is-fullscreen) #header-row-1 button,
+  body:not(.is-fullscreen) #header-row-1 select,
+  body:not(.is-fullscreen) #header-row-2 button {
+    min-height: 40px;
+  }
+}
+/* 不擠動版面的浮動 Toast（1.8 秒自動淡出） */
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  z-index: 95;
+  transform: translate(-50%, 10px);
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--surface) 22%, transparent);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: calc(100vw - 2rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.app-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* 全域執行期錯誤逃生出口（平時隱藏，不影響正常畫面） */
+.app-error-banner {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: 100;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius, 12px);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid #dc2626;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.app-error-banner[hidden] { display: none !important }
+.app-error-actions { display: flex; flex-wrap: wrap; gap: 0.5rem }
+.app-error-actions button {
+  min-height: var(--tap-min, 44px);
+  padding: 0.4rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-alt);
+  color: var(--ink);
+}
+.app-error-actions button.is-primary {
+  background: #0369a1;
+  border-color: #0369a1;
+  color: #ffffff;
+}
 
 /* 首次進入只露出一個語言選項，保留原生鍵盤操作。 */
 #ob-title:focus { outline: none; }
@@ -2461,7 +2596,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
           <h3 data-i18n="accTitle" class="font-bold text-base">使用者帳號切換與管理</h3>
           <p data-i18n="accSubtitle" class="text-[11px] opacity-65">每位使用者獨立儲存課程進度、弱點分析與個人慣用指法。</p>
         </div>
-        <button id="btn-close-account" type="button" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/20 text-sm font-bold">✕</button>
+        <button id="btn-close-account" type="button" aria-label="Close" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/20 text-sm font-bold">✕</button>
       </div>
 
       <div class="flex items-center gap-2">
@@ -2495,7 +2630,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
     <div class="surface-card rounded-2xl shadow-2xl max-w-xl w-full p-5 sm:p-6 flex flex-col gap-4">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-2.5">
         <h3 data-i18n="impTitle" class="font-bold text-base">匯入自訂詞頻表 / 貼上課文</h3>
-        <button id="btn-close-import" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/20 text-sm font-bold">✕</button>
+        <button id="btn-close-import" type="button" aria-label="Close" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/20 text-sm font-bold">✕</button>
       </div>
       <div data-i18n-html="impHelpHtml" class="text-xs opacity-75 leading-relaxed"></div>
       <textarea id="custom-import-text" data-i18n-placeholder="impPlaceholder" rows="5" class="w-full text-xs p-3 rounded-xl border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono-zh"></textarea>
@@ -2575,7 +2710,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
           <h3 data-i18n="hwModalTitle" class="text-lg font-black">👩‍🏫 作業派發與批次批改中心</h3>
           <p data-i18n="hwModalSub" class="text-xs opacity-65">免註冊、免後端：30 秒出題產生專屬連結，10 秒批次批改全班交卷碼並匯出 Excel。</p>
         </div>
-        <button id="btn-close-teacher" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
+        <button id="btn-close-teacher" type="button" aria-label="Close" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
 
       <!-- 3 頁籤切換 -->
@@ -2845,7 +2980,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
     <div class="surface-card rounded-2xl shadow-2xl max-w-4xl w-full flex flex-col">
       <div class="share-card-header flex items-center justify-between border-b border-slate-400/20">
         <h3 id="share-card-title" data-i18n="shareModalTitle" class="text-lg font-black">🎨 分享戰報與獎狀工作室</h3>
-        <button id="btn-close-share" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
+        <button id="btn-close-share" type="button" aria-label="Close" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
       <div id="share-card-body" class="flex flex-col gap-4">
       <p data-i18n="shareModalSub" class="text-xs opacity-65">5 款炫彩風格 × 橫式／直式 9:16 限動版，支援高畫質 PNG 與一鍵分享各大社群。</p>
@@ -2910,16 +3045,22 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
   </div>
 
   <!-- ==================== ℹ️ 使用說明與關於 (Help & About Modal) ==================== -->
-  <div id="about-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+  <div id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="surface-card rounded-2xl shadow-2xl max-w-3xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-3 gap-2">
         <div>
-          <h3 data-i18n="aboutModalTitle" class="text-lg font-black">ℹ️ 使用說明與關於 多語盲打入門</h3>
+          <h3 id="about-modal-title" data-i18n="aboutModalTitle" class="text-lg font-black">ℹ️ 使用說明與關於 多語盲打入門</h3>
           <p data-i18n="aboutModalSub" class="text-xs opacity-65">免費、零廣告、100% 離線可用 — 為台灣與全球學習者打造的多語盲打入門工具。</p>
         </div>
-        <button id="btn-close-about" type="button" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
+        <button id="btn-close-about" type="button" aria-label="Close" class="text-xl opacity-60 hover:opacity-100 px-2">✕</button>
       </div>
-      <div class="app-release"><span class="app-release-sig" dir="ltr"><b id="appVersion"></b> <span class="author-sig">by TaiOne</span></span> <button type="button" id="update" hidden>Check for updates and install</button><div id="updateStatus" role="status"></div>
+      <div class="app-release">
+        <div class="app-release-top">
+          <span class="app-release-sig" dir="ltr"><b id="appVersion"></b> <span class="author-sig">by TaiOne</span></span>
+          <button type="button" id="btn-share-app" class="app-share-btn" data-i18n="shareAppBtn">🔗 分享工具</button>
+        </div>
+        <button type="button" id="update" hidden>Check for updates and install</button>
+        <div id="updateStatus" role="status"></div>
 
       </div>
 
@@ -3998,7 +4139,7 @@ Creative Commons may be contacted at creativecommons.org.
           <h3 data-i18n="mpTitle" class="text-xl font-black text-rose-600 dark:text-rose-400">🏁 多人即時賽車對戰</h3>
           <p data-i18n="mpSubtitle" class="text-xs opacity-70 mt-0.5">免安裝、零伺服器！房主開房分享房號或連結，2～20 人即時同步 3-2-1 飆速對決。</p>
         </div>
-        <button id="btn-close-mp" type="button" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+        <button id="btn-close-mp" type="button" aria-label="Close" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
       </div>
 
       <!-- 尚未連線：開房 / 加入房間 -->
@@ -4096,7 +4237,7 @@ Creative Commons may be contacted at creativecommons.org.
     <div class="surface-card rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-amber-500/40 flex flex-col gap-4" style="max-height: 85vh; overflow-y: auto;">
       <div class="flex items-center justify-between">
         <h3 data-i18n="mpPodiumTitle" class="text-xl font-black text-amber-600 dark:text-amber-400">🏆 對戰即時頒獎台</h3>
-        <button id="btn-close-mp-podium" type="button" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+        <button id="btn-close-mp-podium" type="button" aria-label="Close" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
       </div>
       <div id="mp-podium-top3" class="grid grid-cols-3 gap-2 items-end pt-2"></div>
       <div id="mp-podium-rest" class="flex flex-col gap-1.5"></div>
@@ -4118,7 +4259,7 @@ Creative Commons may be contacted at creativecommons.org.
           <h3 id="class-lb-modal-title" data-i18n="classLbTitle" class="text-xl font-black text-amber-600 dark:text-amber-400">🏆 班級打字英雄榜</h3>
           <p id="class-lb-modal-meta" class="text-xs opacity-70 mt-0.5"></p>
         </div>
-        <button id="btn-close-class-lb" type="button" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+        <button id="btn-close-class-lb" type="button" aria-label="Close" class="px-2.5 py-1 rounded-lg hover:bg-slate-400/15 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
       </div>
       <div id="class-lb-podium" class="grid grid-cols-3 gap-2 items-end pt-2"></div>
       <div id="class-lb-rest" class="flex flex-col gap-1.5"></div>
@@ -4133,7 +4274,7 @@ Creative Commons may be contacted at creativecommons.org.
     <div id="gamify-mods-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 shadow-2xl border border-amber-500/35 max-w-md w-full flex flex-col gap-2.5" style="max-height: 75vh; overflow-y: auto;">
       <div class="flex items-center justify-between gap-2">
         <div data-i18n="gamifyModsPanelTitle" class="text-xs font-black text-amber-700 dark:text-amber-300">🧩 可選加掛遊戲化模組</div>
-        <button type="button" id="btn-close-gamify-mods" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/15 text-xs font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+        <button type="button" id="btn-close-gamify-mods" aria-label="Close" class="px-2 py-0.5 rounded-lg hover:bg-slate-400/15 text-xs font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
       </div>
       <div id="pop-gamify-plugins-list" class="flex flex-col gap-1.5"></div>
     </div>
@@ -4141,6 +4282,18 @@ Creative Commons may be contacted at creativecommons.org.
 
   <!-- 遊戲化特效固定浮層（純視覺不攔截滑鼠、絕不推動排版） -->
   <div id="fx-layer" class="pointer-events-none fixed inset-0 overflow-hidden" style="z-index: 60;"></div>
+
+  <!-- 不擠動版面的 1.8 秒複製／分享提示 Toast -->
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- 全域錯誤逃生出口（平時隱藏，發生未預期錯誤才顯示自救按鈕） -->
+  <div id="app-error-banner" class="app-error-banner" role="alert" hidden>
+    <span id="app-error-text">Something unexpected happened. Your practice data is kept safe.</span>
+    <div class="app-error-actions">
+      <button type="button" id="btn-err-reset">Reset settings</button>
+      <button type="button" id="btn-err-reload" class="is-primary">Reload</button>
+    </div>
+  </div>
 
   <script>
 /* === js/i18n.js === */
@@ -40055,6 +40208,200 @@ const GLOBAL_I18N_EXTRA = {
 })();
 
 
+// === V017_R053_SHARE_AND_ERROR_I18N ===
+(function () {
+  const v017Patch = {
+    'zh-TW': {
+      shareAppBtn: '🔗 分享工具',
+      shareAppCopied: '✅ 已複製正式網址',
+      shareAppText: '免費、零廣告、100% 離線的 17 國多語盲打練習工具 — Typing Studio',
+      shareAppFail: '無法自動複製，請手動分享網址',
+      errTitle: '畫面發生未預期錯誤，您的練習進度仍安全保存。',
+      errReloadBtn: '重新載入',
+      errResetBtn: '重設設定',
+      errResetConfirm: '確定要清除本機練習設定與帳號資料並重新載入嗎？'
+    },
+    'en': {
+      shareAppBtn: '🔗 Share',
+      shareAppCopied: '✅ Link copied',
+      shareAppText: 'Free, ad-free, 100% offline 17-keyboard touch typing tutor — Typing Studio',
+      shareAppFail: 'Could not copy automatically. Please copy the URL manually.',
+      errTitle: 'Something unexpected happened. Your practice data is kept safe.',
+      errReloadBtn: 'Reload',
+      errResetBtn: 'Reset settings',
+      errResetConfirm: 'Reset all saved local settings and profiles and reload?'
+    },
+    'zh-CN': {
+      shareAppBtn: '🔗 分享工具',
+      shareAppCopied: '✅ 已复制正式网址',
+      shareAppText: '免费、零广告、100% 离线的 17 国多语盲打练习工具 — Typing Studio',
+      shareAppFail: '无法自动复制，请手动分享网址',
+      errTitle: '页面发生意外错误，您的练习进度仍安全保存。',
+      errReloadBtn: '重新加载',
+      errResetBtn: '重置设置',
+      errResetConfirm: '确定要清除本机练习设置与账号数据并重新加载吗？'
+    },
+    'ja': {
+      shareAppBtn: '🔗 共有',
+      shareAppCopied: '✅ リンクをコピーしました',
+      shareAppText: '無料・広告なし・完全オフラインの17キーボード対応タッチタイピング練習 — Typing Studio',
+      shareAppFail: '自動コピーできませんでした。URLを手動でコピーしてください。',
+      errTitle: '予期しないエラーが発生しました。練習データは保持されています。',
+      errReloadBtn: '再読み込み',
+      errResetBtn: '設定をリセット',
+      errResetConfirm: '保存された設定とプロフィールを消去して再読み込みしますか？'
+    },
+    'ko': {
+      shareAppBtn: '🔗 공유',
+      shareAppCopied: '✅ 링크를 복사했습니다',
+      shareAppText: '무료·무광고·100% 오프라인 17개 키보드 타자 연습 — Typing Studio',
+      shareAppFail: '자동으로 복사할 수 없습니다. 주소를 직접 복사해 주세요.',
+      errTitle: '예기치 않은 오류가 발생했습니다. 연습 데이터는 안전하게 유지됩니다.',
+      errReloadBtn: '새로 고침',
+      errResetBtn: '설정 초기화',
+      errResetConfirm: '저장된 로컬 설정과 프로필을 초기화하고 다시 불러올까요?'
+    },
+    'es': {
+      shareAppBtn: '🔗 Compartir',
+      shareAppCopied: '✅ Enlace copiado',
+      shareAppText: 'Práctica de mecanografía gratuita, sin anuncios y 100% offline con 17 teclados — Typing Studio',
+      shareAppFail: 'No se pudo copiar automáticamente.',
+      errTitle: 'Ocurrió un error inesperado. Tu progreso sigue guardado.',
+      errReloadBtn: 'Recargar',
+      errResetBtn: 'Restablecer',
+      errResetConfirm: '¿Restablecer los ajustes y perfiles locales y recargar?'
+    },
+    'pt': {
+      shareAppBtn: '🔗 Compartilhar',
+      shareAppCopied: '✅ Link copiado',
+      shareAppText: 'Prática de digitação gratuita, sem anúncios e 100% offline com 17 teclados — Typing Studio',
+      shareAppFail: 'Não foi possível copiar automaticamente.',
+      errTitle: 'Ocorreu um erro inesperado. Seu progresso continua salvo.',
+      errReloadBtn: 'Recarregar',
+      errResetBtn: 'Redefinir',
+      errResetConfirm: 'Redefinir ajustes e perfis locais e recarregar?'
+    },
+    'id': {
+      shareAppBtn: '🔗 Bagikan',
+      shareAppCopied: '✅ Tautan disalin',
+      shareAppText: 'Latihan mengetik gratis, tanpa iklan, 100% offline untuk 17 papan ketik — Typing Studio',
+      shareAppFail: 'Tidak dapat menyalin otomatis.',
+      errTitle: 'Terjadi kesalahan tak terduga. Progres latihan Anda tetap aman.',
+      errReloadBtn: 'Muat ulang',
+      errResetBtn: 'Atur ulang',
+      errResetConfirm: 'Hapus pengaturan serta profil lokal dan muat ulang?'
+    },
+    'vi': {
+      shareAppBtn: '🔗 Chia sẻ',
+      shareAppCopied: '✅ Đã sao chép liên kết',
+      shareAppText: 'Luyện gõ phím miễn phí, không quảng cáo, 100% ngoại tuyến 17 bàn phím — Typing Studio',
+      shareAppFail: 'Không thể tự động sao chép liên kết.',
+      errTitle: 'Đã xảy ra lỗi ngoài ý muốn. Dữ liệu luyện tập vẫn được giữ an toàn.',
+      errReloadBtn: 'Tải lại',
+      errResetBtn: 'Đặt lại',
+      errResetConfirm: 'Đặt lại toàn bộ cài đặt và hồ sơ cục bộ rồi tải lại?'
+    },
+    'de': {
+      shareAppBtn: '🔗 Teilen',
+      shareAppCopied: '✅ Link kopiert',
+      shareAppText: 'Kostenloser, werbefreier 100%-Offline-Tippkurs für 17 Tastaturen — Typing Studio',
+      shareAppFail: 'Automatisches Kopieren nicht möglich.',
+      errTitle: 'Ein unerwarteter Fehler ist aufgetreten. Deine Fortschritte bleiben erhalten.',
+      errReloadBtn: 'Neu laden',
+      errResetBtn: 'Zurücksetzen',
+      errResetConfirm: 'Lokale Einstellungen und Profile zurücksetzen und neu laden?'
+    },
+    'fr': {
+      shareAppBtn: '🔗 Partager',
+      shareAppCopied: '✅ Lien copié',
+      shareAppText: 'Apprentissage de la dactylo gratuit, sans pub et 100 % hors ligne (17 claviers) — Typing Studio',
+      shareAppFail: 'Impossible de copier automatiquement.',
+      errTitle: 'Une erreur inattendue est survenue. Vos données restent enregistrées.',
+      errReloadBtn: 'Recharger',
+      errResetBtn: 'Réinitialiser',
+      errResetConfirm: 'Réinitialiser les réglages et profils locaux puis recharger ?'
+    },
+    'it': {
+      shareAppBtn: '🔗 Condividi',
+      shareAppCopied: '✅ Link copiato',
+      shareAppText: 'Corso di dattilografia gratuito, senza pubblicità e 100% offline (17 tastiere) — Typing Studio',
+      shareAppFail: 'Impossibile copiare automaticamente.',
+      errTitle: 'Si è verificato un errore imprevisto. I tuoi dati restano salvati.',
+      errReloadBtn: 'Ricarica',
+      errResetBtn: 'Ripristina',
+      errResetConfirm: 'Ripristinare impostazioni e profili locali e ricaricare?'
+    },
+    'tr': {
+      shareAppBtn: '🔗 Paylaş',
+      shareAppCopied: '✅ Bağlantı kopyalandı',
+      shareAppText: 'Ücretsiz, reklamsız, %100 çevrimdışı 17 klavyeli on parmak dersi — Typing Studio',
+      shareAppFail: 'Otomatik kopyalanamadı.',
+      errTitle: 'Beklenmeyen bir hata oluştu. Verileriniz güvende.',
+      errReloadBtn: 'Yeniden yükle',
+      errResetBtn: 'Sıfırla',
+      errResetConfirm: 'Yerel ayarları ve profilleri sıfırlayıp yeniden yüklemek istiyor musunuz?'
+    },
+    'ru': {
+      shareAppBtn: '🔗 Поделиться',
+      shareAppCopied: '✅ Ссылка скопирована',
+      shareAppText: 'Бесплатный тренажёр слепой печати без рекламы и 100% офлайн (17 раскладок) — Typing Studio',
+      shareAppFail: 'Не удалось скопировать автоматически.',
+      errTitle: 'Произошла непредвиденная ошибка. Данные сохранены.',
+      errReloadBtn: 'Перезагрузить',
+      errResetBtn: 'Сбросить',
+      errResetConfirm: 'Сбросить локальные настройки и профили и перезагрузить?'
+    },
+    'ar': {
+      shareAppBtn: '🔗 مشاركة',
+      shareAppCopied: '✅ تم نسخ الرابط',
+      shareAppText: 'مدرب طباعة مجاني بلا إعلانات ويعمل بالكامل دون اتصال لـ 17 لوحة مفاتيح — Typing Studio',
+      shareAppFail: 'تعذر النسخ تلقائيًا.',
+      errTitle: 'حدث خطأ غير متوقع. بياناتك لا تزال محفوظة بأمان.',
+      errReloadBtn: 'إعادة التحميل',
+      errResetBtn: 'إعادة ضبط',
+      errResetConfirm: 'هل تريد إعادة ضبط الإعدادات والملفات المحلية وإعادة التحميل؟'
+    },
+    'hi': {
+      shareAppBtn: '🔗 साझा करें',
+      shareAppCopied: '✅ लिंक कॉपी हो गया',
+      shareAppText: 'मुफ़्त, विज्ञापन-रहित, 100% ऑफ़लाइन 17-कीबोर्ड टाइपिंग अभ्यास — Typing Studio',
+      shareAppFail: 'स्वतः कॉपी नहीं हो सका।',
+      errTitle: 'एक अनपेक्षित त्रुटि हुई। आपका डेटा सुरक्षित है।',
+      errReloadBtn: 'पुनः लोड करें',
+      errResetBtn: 'रीसेट करें',
+      errResetConfirm: 'स्थानीय सेटिंग्स और प्रोफ़ाइल रीसेट करके पुनः लोड करें?'
+    },
+    'th': {
+      shareAppBtn: '🔗 แชร์',
+      shareAppCopied: '✅ คัดลอกลิงก์แล้ว',
+      shareAppText: 'ฝึกพิมพ์สัมผัสฟรี ไร้โฆษณา ออฟไลน์ 100% รองรับ 17 คีย์บอร์ด — Typing Studio',
+      shareAppFail: 'ไม่สามารถคัดลอกอัตโนมัติได้',
+      errTitle: 'เกิดข้อผิดพลาดที่ไม่คาดคิด ข้อมูลการฝึกของคุณยังปลอดภัย',
+      errReloadBtn: 'โหลดใหม่',
+      errResetBtn: 'รีเซ็ตการตั้งค่า',
+      errResetConfirm: 'ต้องการล้างการตั้งค่าและโปรไฟล์ในเครื่องแล้วโหลดใหม่หรือไม่?'
+    },
+    'bn': {
+      shareAppBtn: '🔗 শেয়ার করুন',
+      shareAppCopied: '✅ লিংক কপি হয়েছে',
+      shareAppText: 'বিনামূল্যে, বিজ্ঞাপনমুক্ত ও ১০০% অফলাইন ১৭-কীবোর্ড টাইপিং অনুশীলন — Typing Studio',
+      shareAppFail: 'স্বয়ংক্রিয়ভাবে কপি করা যায়নি।',
+      errTitle: 'একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। আপনার অনুশীলনের তথ্য সুরক্ষিত আছে।',
+      errReloadBtn: 'পুনরায় লোড করুন',
+      errResetBtn: 'রিসেট করুন',
+      errResetConfirm: 'স্থানীয় সেটিংস ও প্রোফাইল রিসেট করে আবার লোড করবেন?'
+    }
+  };
+  for (const [lang, obj] of Object.entries(v017Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();
+
+
 /* === js/gloss_matrix.js === */
 // =============================================================================
 // 17x17 跨語言詞彙釋義矩陣 (Cross-Language Word Gloss Matrix)
@@ -57153,8 +57500,10 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
 // ==================== 2. 多帳號狀態與 localStorage 儲存 ====================
 const LEGACY_STORAGE_KEY = 'zhuyin_typing_junior_v6_data';
 const PROFILES_STORAGE_KEY = 'zhuyin_typing_junior_v6_profiles';
+const DATA_SCHEMA_VERSION = 2;
 
 const defaultSavedData = {
+  schemaVersion: DATA_SCHEMA_VERSION,
   unlockedLesson: 1,
   unlockedLessonByLayout: {
     zhuyin: 1,
@@ -57225,6 +57574,7 @@ function normalizeUserData(parsed) {
   return {
     ...structuredClone(defaultSavedData),
     ...parsed,
+    schemaVersion: DATA_SCHEMA_VERSION,
     unlockedLessonByLayout: {
       zhuyin: legacyUnlocked,
       en_qwerty: 1,
@@ -57521,29 +57871,32 @@ function detectInitialLocaleOptions() {
 
 function loadProfilesStore() {
   try {
-    const raw = localStorage.getItem('offline:typingStudio:v016:' + PROFILES_STORAGE_KEY);
+    const raw = localStorage.getItem('offline:typingStudio:v017:' + PROFILES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.profiles && Object.keys(parsed.profiles).length > 0) {
+      if (parsed && typeof parsed === 'object' && parsed.profiles && typeof parsed.profiles === 'object' && Object.keys(parsed.profiles).length > 0) {
         const profiles = {};
         for (const [id, prof] of Object.entries(parsed.profiles)) {
+          if (!prof || typeof prof !== 'object') continue;
           profiles[id] = {
             id,
             name: String(prof.name || '使用者').slice(0, 20),
-            createdAt: prof.createdAt || new Date().toISOString(),
+            createdAt: typeof prof.createdAt === 'string' ? prof.createdAt : new Date().toISOString(),
             data: normalizeUserData(prof.data)
           };
         }
-        const activeId = profiles[parsed.activeProfileId]
-          ? parsed.activeProfileId
-          : Object.keys(profiles)[0];
-        return { activeProfileId: activeId, profiles };
+        if (Object.keys(profiles).length > 0) {
+          const activeId = profiles[parsed.activeProfileId]
+            ? parsed.activeProfileId
+            : Object.keys(profiles)[0];
+          return { schemaVersion: DATA_SCHEMA_VERSION, activeProfileId: activeId, profiles };
+        }
       }
     }
 
     // 自動無痛遷移舊版單人進度至第一個帳號
     let migratedData = structuredClone(defaultSavedData);
-    const legacyRaw = localStorage.getItem('offline:typingStudio:v016:' + LEGACY_STORAGE_KEY);
+    const legacyRaw = localStorage.getItem('offline:typingStudio:v017:' + LEGACY_STORAGE_KEY);
     if (legacyRaw) {
       try {
         migratedData = normalizeUserData(JSON.parse(legacyRaw));
@@ -57558,6 +57911,7 @@ function loadProfilesStore() {
     }
     const defaultId = 'user_default';
     return {
+      schemaVersion: DATA_SCHEMA_VERSION,
       activeProfileId: defaultId,
       profiles: {
         [defaultId]: {
@@ -57573,6 +57927,7 @@ function loadProfilesStore() {
     const data = structuredClone(defaultSavedData);
     Object.assign(data.options, detectInitialLocaleOptions());
     return {
+      schemaVersion: DATA_SCHEMA_VERSION,
       activeProfileId: defaultId,
       profiles: {
         [defaultId]: {
@@ -57654,10 +58009,12 @@ function getActiveProfile() {
 
 function persistData() {
   try {
+    saved.schemaVersion = DATA_SCHEMA_VERSION;
     saved.options = state.options;
+    profilesStore.schemaVersion = DATA_SCHEMA_VERSION;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
-    localStorage.setItem('offline:typingStudio:v016:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
+    localStorage.setItem('offline:typingStudio:v017:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
@@ -60392,6 +60749,17 @@ function initPanelKeys() {
         (e.shiftKey ? items.at(-1) : items[0])?.focus();
       }
     }
+    if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !activePanel) {
+      const targetEl = e.target;
+      const inEditable = targetEl && typeof targetEl.closest === 'function' && targetEl.closest('input, textarea, select, [contenteditable="true"]');
+      const curTarget = state.flatTargets && state.flatTargets[state.cursor];
+      const expectsQuestion = curTarget && (curTarget.displayZh === '?' || curTarget.sym === '?' || (curTarget.code === 'Slash' && curTarget.shift));
+      if (!inEditable && !expectsQuestion) {
+        e.preventDefault();
+        document.getElementById('btn-open-about')?.click();
+        return;
+      }
+    }
     if (e.code !== 'Escape') return;
     if (activePanel) {
       // 走既有取消路徑，保留作業、分享與對戰的清理行為。
@@ -60786,6 +61154,43 @@ function showBanner(msg) {
   clearTimeout(state.bannerTimer);
   state.bannerTimer = setTimeout(() => banner.classList.add('hidden'), 5000);
 }
+
+let _toastTimer = null;
+function showAppToast(msg, durationMs = 1800) {
+  const toastEl = document.getElementById('app-toast');
+  if (!toastEl || !msg) return;
+  toastEl.textContent = String(msg);
+  toastEl.classList.add('is-visible');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => {
+    toastEl.classList.remove('is-visible');
+  }, durationMs);
+}
+
+async function copyTextSafe(text) {
+  const str = String(text ?? '');
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(str);
+      return true;
+    }
+  } catch { /* fallback below */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return !!ok;
+  } catch {
+    return false;
+  }
+}
+
+const OFFICIAL_SHARE_URL = 'https://peterkuo.github.io/typing-studio/';
 
 // ==================== 7. 頂部選單、主題與全螢幕控制 ====================
 // 只儲存練習模式。舊版的 drawerOpen 也可能來自首次引導，不能當成手動偏好。
@@ -62199,7 +62604,8 @@ function exportCurrentProfile() {
   if (!prof) return;
   const payload = {
     app: 'zhuyin-typing-junior',
-    version: 1,
+    version: DATA_SCHEMA_VERSION,
+    schemaVersion: DATA_SCHEMA_VERSION,
     exportedAt: new Date().toISOString(),
     profile: prof
   };
@@ -62941,7 +63347,7 @@ function init() {
     ja_romaji: 'こんにちは',
     ko_2set: '안녕하세요',
     es_qwerty: 'hola',
-    pt_br: 'olá',
+    pt_qwerty: 'olá',
     zh_pinyin: '你好',
     id_qwerty: 'halo',
     vi_telex: 'xin chào',
@@ -63350,7 +63756,7 @@ function startHomeworkAssignment(hw) {
 
 function getSavedStudentLabel() {
   try {
-    const v = localStorage.getItem('offline:typingStudio:v016:' + 'typing_studio_student_label');
+    const v = localStorage.getItem('offline:typingStudio:v017:' + 'typing_studio_student_label');
     if (v && v.trim()) return v.trim();
   } catch (_) {}
   const prof = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
@@ -63359,7 +63765,7 @@ function getSavedStudentLabel() {
 
 function saveStudentLabel(val) {
   try {
-    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v016:' + 'typing_studio_student_label', val.trim().slice(0, 32));
+    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v017:' + 'typing_studio_student_label', val.trim().slice(0, 32));
   } catch (_) {}
 }
 
@@ -64112,8 +64518,8 @@ function initTeacherAndShareStudio() {
   const getSharePublicUrl = () => {
     const kb = getActiveLayout();
     const langSlugMap = {
-      zh_zhuyin: 'zh-tw', en_qwerty: 'en', hi_inscript: 'hi', th_kedmanee: 'th',
-      pt_br: 'pt', es_qwerty: 'es', id_qwerty: 'id', ja_romaji: 'ja',
+      zhuyin: 'zh-tw', en_qwerty: 'en', hi_inscript: 'hi', th_kedmanee: 'th',
+      pt_qwerty: 'pt', es_qwerty: 'es', id_qwerty: 'id', ja_romaji: 'ja',
       ko_2set: 'ko', zh_pinyin: 'zh-cn', vi_telex: 'vi', de_qwertz: 'de',
       fr_azerty: 'fr', it_qwerty: 'it', tr_q: 'tr', ru_jcuken: 'ru', ar_101: 'ar'
     };
@@ -64189,19 +64595,81 @@ function initTeacherAndShareStudio() {
     const onlyList = visSet ? [...visSet] : [...new Set([ui, getLayoutNativeLang(kb)])];
     const base = (location.protocol === 'http:' || location.protocol === 'https:')
       ? (location.origin + location.pathname)
-      : 'https://peterkuo.github.io/typing-studio/';
+      : OFFICIAL_SHARE_URL;
     const shareUrl = `${base}?lang=${encodeURIComponent(ui)}&kb=${encodeURIComponent(kb)}&only=${encodeURIComponent(onlyList.join(','))}`;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      const btn = e.currentTarget;
-      const old = btn.textContent;
-      btn.textContent = t('copyCompactLinkDone');
-      setTimeout(() => { btn.textContent = old; }, 1800);
-    } catch {
-      window.prompt(t('copyCompactLinkBtn'), shareUrl);
-    }
+    const ok = await copyTextSafe(shareUrl);
+    showAppToast(ok ? (t('copyCompactLinkDone') || '✅ Link copied!') : (t('shareAppFail') || shareUrl), 1800);
     e.target.blur();
   });
+
+  // R053 全站分享按鈕（置於「？」說明彈窗頂端，零主頁干擾、零私密參數外洩）
+  document.getElementById('btn-share-app')?.addEventListener('click', async (e) => {
+    const url = OFFICIAL_SHARE_URL;
+    const title = t('appTitle') || 'Typing Studio';
+    const text = t('shareAppText') || 'Free, ad-free, 100% offline 17-keyboard touch typing tutor — Typing Studio';
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, text, url });
+        showAppToast(t('shareAppCopied') || '✅ Link shared', 1800);
+        e.currentTarget.blur();
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          e.currentTarget.blur();
+          return;
+        }
+      }
+    }
+    const ok = await copyTextSafe(url);
+    showAppToast(ok ? (t('shareAppCopied') || '✅ Link copied') : (t('shareAppFail') || 'Could not copy'), 1800);
+    e.currentTarget.blur();
+  });
+
+  // 全域錯誤逃生出口（未預期例外時顯示友善提示與重新載入／重設設定自救按鈕）
+  (() => {
+    const banner = document.getElementById('app-error-banner');
+    const textEl = document.getElementById('app-error-text');
+    const reloadBtn = document.getElementById('btn-err-reload');
+    const resetBtn = document.getElementById('btn-err-reset');
+    if (!banner || !textEl || !reloadBtn || !resetBtn) return;
+    let shown = false;
+    const shouldIgnore = (msg) => {
+      if (!msg) return false;
+      const s = String(msg);
+      return /ResizeObserver loop|Script error\.?$|AbortError/i.test(s);
+    };
+    const showEscape = () => {
+      if (shown) return;
+      shown = true;
+      textEl.textContent = (typeof t === 'function' && t('errTitle')) || 'Something unexpected happened. Your practice data is kept safe.';
+      reloadBtn.textContent = (typeof t === 'function' && t('errReloadBtn')) || 'Reload';
+      resetBtn.textContent = (typeof t === 'function' && t('errResetBtn')) || 'Reset settings';
+      banner.hidden = false;
+    };
+    window.addEventListener('error', (ev) => {
+      if (ev && shouldIgnore(ev.message)) return;
+      showEscape();
+    });
+    window.addEventListener('unhandledrejection', (ev) => {
+      const reason = ev && ev.reason;
+      const msg = reason && (reason.name || reason.message || String(reason));
+      if (shouldIgnore(msg)) return;
+      showEscape();
+    });
+    reloadBtn.addEventListener('click', () => {
+      location.reload();
+    });
+    resetBtn.addEventListener('click', () => {
+      const confirmMsg = (typeof t === 'function' && t('errResetConfirm')) || 'Reset all saved local settings and profiles and reload?';
+      if (!window.confirm(confirmMsg)) return;
+      try {
+        localStorage.removeItem('offline:typingStudio:v017:' + PROFILES_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v017:' + LEGACY_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v017:' + 'typing_studio_student_label');
+      } catch { /* ignore storage errors */ }
+      location.reload();
+    });
+  })();
 
   // ℹ️ 使用說明與關於彈窗控制
   const aboutModal = document.getElementById('about-modal');
@@ -65367,7 +65835,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v016';
+  const APP_VERSION = 'v017';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

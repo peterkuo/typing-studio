@@ -512,8 +512,10 @@ function playTone(isCorrect, force = false, keyCode = null, completedWord = null
 // ==================== 2. 多帳號狀態與 localStorage 儲存 ====================
 const LEGACY_STORAGE_KEY = 'zhuyin_typing_junior_v6_data';
 const PROFILES_STORAGE_KEY = 'zhuyin_typing_junior_v6_profiles';
+const DATA_SCHEMA_VERSION = 2;
 
 const defaultSavedData = {
+  schemaVersion: DATA_SCHEMA_VERSION,
   unlockedLesson: 1,
   unlockedLessonByLayout: {
     zhuyin: 1,
@@ -584,6 +586,7 @@ function normalizeUserData(parsed) {
   return {
     ...structuredClone(defaultSavedData),
     ...parsed,
+    schemaVersion: DATA_SCHEMA_VERSION,
     unlockedLessonByLayout: {
       zhuyin: legacyUnlocked,
       en_qwerty: 1,
@@ -883,20 +886,23 @@ function loadProfilesStore() {
     const raw = localStorage.getItem(PROFILES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.profiles && Object.keys(parsed.profiles).length > 0) {
+      if (parsed && typeof parsed === 'object' && parsed.profiles && typeof parsed.profiles === 'object' && Object.keys(parsed.profiles).length > 0) {
         const profiles = {};
         for (const [id, prof] of Object.entries(parsed.profiles)) {
+          if (!prof || typeof prof !== 'object') continue;
           profiles[id] = {
             id,
             name: String(prof.name || '使用者').slice(0, 20),
-            createdAt: prof.createdAt || new Date().toISOString(),
+            createdAt: typeof prof.createdAt === 'string' ? prof.createdAt : new Date().toISOString(),
             data: normalizeUserData(prof.data)
           };
         }
-        const activeId = profiles[parsed.activeProfileId]
-          ? parsed.activeProfileId
-          : Object.keys(profiles)[0];
-        return { activeProfileId: activeId, profiles };
+        if (Object.keys(profiles).length > 0) {
+          const activeId = profiles[parsed.activeProfileId]
+            ? parsed.activeProfileId
+            : Object.keys(profiles)[0];
+          return { schemaVersion: DATA_SCHEMA_VERSION, activeProfileId: activeId, profiles };
+        }
       }
     }
 
@@ -917,6 +923,7 @@ function loadProfilesStore() {
     }
     const defaultId = 'user_default';
     return {
+      schemaVersion: DATA_SCHEMA_VERSION,
       activeProfileId: defaultId,
       profiles: {
         [defaultId]: {
@@ -932,6 +939,7 @@ function loadProfilesStore() {
     const data = structuredClone(defaultSavedData);
     Object.assign(data.options, detectInitialLocaleOptions());
     return {
+      schemaVersion: DATA_SCHEMA_VERSION,
       activeProfileId: defaultId,
       profiles: {
         [defaultId]: {
@@ -1013,7 +1021,9 @@ function getActiveProfile() {
 
 function persistData() {
   try {
+    saved.schemaVersion = DATA_SCHEMA_VERSION;
     saved.options = state.options;
+    profilesStore.schemaVersion = DATA_SCHEMA_VERSION;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
     localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
@@ -3751,6 +3761,17 @@ function initPanelKeys() {
         (e.shiftKey ? items.at(-1) : items[0])?.focus();
       }
     }
+    if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !activePanel) {
+      const targetEl = e.target;
+      const inEditable = targetEl && typeof targetEl.closest === 'function' && targetEl.closest('input, textarea, select, [contenteditable="true"]');
+      const curTarget = state.flatTargets && state.flatTargets[state.cursor];
+      const expectsQuestion = curTarget && (curTarget.displayZh === '?' || curTarget.sym === '?' || (curTarget.code === 'Slash' && curTarget.shift));
+      if (!inEditable && !expectsQuestion) {
+        e.preventDefault();
+        document.getElementById('btn-open-about')?.click();
+        return;
+      }
+    }
     if (e.code !== 'Escape') return;
     if (activePanel) {
       // 走既有取消路徑，保留作業、分享與對戰的清理行為。
@@ -4145,6 +4166,43 @@ function showBanner(msg) {
   clearTimeout(state.bannerTimer);
   state.bannerTimer = setTimeout(() => banner.classList.add('hidden'), 5000);
 }
+
+let _toastTimer = null;
+function showAppToast(msg, durationMs = 1800) {
+  const toastEl = document.getElementById('app-toast');
+  if (!toastEl || !msg) return;
+  toastEl.textContent = String(msg);
+  toastEl.classList.add('is-visible');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => {
+    toastEl.classList.remove('is-visible');
+  }, durationMs);
+}
+
+async function copyTextSafe(text) {
+  const str = String(text ?? '');
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(str);
+      return true;
+    }
+  } catch { /* fallback below */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return !!ok;
+  } catch {
+    return false;
+  }
+}
+
+const OFFICIAL_SHARE_URL = 'https://peterkuo.github.io/typing-studio/';
 
 // ==================== 7. 頂部選單、主題與全螢幕控制 ====================
 // 只儲存練習模式。舊版的 drawerOpen 也可能來自首次引導，不能當成手動偏好。
@@ -5558,7 +5616,8 @@ function exportCurrentProfile() {
   if (!prof) return;
   const payload = {
     app: 'zhuyin-typing-junior',
-    version: 1,
+    version: DATA_SCHEMA_VERSION,
+    schemaVersion: DATA_SCHEMA_VERSION,
     exportedAt: new Date().toISOString(),
     profile: prof
   };
@@ -6300,7 +6359,7 @@ function init() {
     ja_romaji: 'こんにちは',
     ko_2set: '안녕하세요',
     es_qwerty: 'hola',
-    pt_br: 'olá',
+    pt_qwerty: 'olá',
     zh_pinyin: '你好',
     id_qwerty: 'halo',
     vi_telex: 'xin chào',
@@ -7471,8 +7530,8 @@ function initTeacherAndShareStudio() {
   const getSharePublicUrl = () => {
     const kb = getActiveLayout();
     const langSlugMap = {
-      zh_zhuyin: 'zh-tw', en_qwerty: 'en', hi_inscript: 'hi', th_kedmanee: 'th',
-      pt_br: 'pt', es_qwerty: 'es', id_qwerty: 'id', ja_romaji: 'ja',
+      zhuyin: 'zh-tw', en_qwerty: 'en', hi_inscript: 'hi', th_kedmanee: 'th',
+      pt_qwerty: 'pt', es_qwerty: 'es', id_qwerty: 'id', ja_romaji: 'ja',
       ko_2set: 'ko', zh_pinyin: 'zh-cn', vi_telex: 'vi', de_qwertz: 'de',
       fr_azerty: 'fr', it_qwerty: 'it', tr_q: 'tr', ru_jcuken: 'ru', ar_101: 'ar'
     };
@@ -7626,19 +7685,81 @@ function initTeacherAndShareStudio() {
     const onlyList = visSet ? [...visSet] : [...new Set([ui, getLayoutNativeLang(kb)])];
     const base = (location.protocol === 'http:' || location.protocol === 'https:')
       ? (location.origin + location.pathname)
-      : 'https://peterkuo.github.io/typing-studio/';
+      : OFFICIAL_SHARE_URL;
     const shareUrl = `${base}?lang=${encodeURIComponent(ui)}&kb=${encodeURIComponent(kb)}&only=${encodeURIComponent(onlyList.join(','))}`;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      const btn = e.currentTarget;
-      const old = btn.textContent;
-      btn.textContent = t('copyCompactLinkDone');
-      setTimeout(() => { btn.textContent = old; }, 1800);
-    } catch {
-      window.prompt(t('copyCompactLinkBtn'), shareUrl);
-    }
+    const ok = await copyTextSafe(shareUrl);
+    showAppToast(ok ? (t('copyCompactLinkDone') || '✅ Link copied!') : (t('shareAppFail') || shareUrl), 1800);
     e.target.blur();
   });
+
+  // R053 全站分享按鈕（置於「？」說明彈窗頂端，零主頁干擾、零私密參數外洩）
+  document.getElementById('btn-share-app')?.addEventListener('click', async (e) => {
+    const url = OFFICIAL_SHARE_URL;
+    const title = t('appTitle') || 'Typing Studio';
+    const text = t('shareAppText') || 'Free, ad-free, 100% offline 17-keyboard touch typing tutor — Typing Studio';
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, text, url });
+        showAppToast(t('shareAppCopied') || '✅ Link shared', 1800);
+        e.currentTarget.blur();
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          e.currentTarget.blur();
+          return;
+        }
+      }
+    }
+    const ok = await copyTextSafe(url);
+    showAppToast(ok ? (t('shareAppCopied') || '✅ Link copied') : (t('shareAppFail') || 'Could not copy'), 1800);
+    e.currentTarget.blur();
+  });
+
+  // 全域錯誤逃生出口（未預期例外時顯示友善提示與重新載入／重設設定自救按鈕）
+  (() => {
+    const banner = document.getElementById('app-error-banner');
+    const textEl = document.getElementById('app-error-text');
+    const reloadBtn = document.getElementById('btn-err-reload');
+    const resetBtn = document.getElementById('btn-err-reset');
+    if (!banner || !textEl || !reloadBtn || !resetBtn) return;
+    let shown = false;
+    const shouldIgnore = (msg) => {
+      if (!msg) return false;
+      const s = String(msg);
+      return /ResizeObserver loop|Script error\.?$|AbortError/i.test(s);
+    };
+    const showEscape = () => {
+      if (shown) return;
+      shown = true;
+      textEl.textContent = (typeof t === 'function' && t('errTitle')) || 'Something unexpected happened. Your practice data is kept safe.';
+      reloadBtn.textContent = (typeof t === 'function' && t('errReloadBtn')) || 'Reload';
+      resetBtn.textContent = (typeof t === 'function' && t('errResetBtn')) || 'Reset settings';
+      banner.hidden = false;
+    };
+    window.addEventListener('error', (ev) => {
+      if (ev && shouldIgnore(ev.message)) return;
+      showEscape();
+    });
+    window.addEventListener('unhandledrejection', (ev) => {
+      const reason = ev && ev.reason;
+      const msg = reason && (reason.name || reason.message || String(reason));
+      if (shouldIgnore(msg)) return;
+      showEscape();
+    });
+    reloadBtn.addEventListener('click', () => {
+      location.reload();
+    });
+    resetBtn.addEventListener('click', () => {
+      const confirmMsg = (typeof t === 'function' && t('errResetConfirm')) || 'Reset all saved local settings and profiles and reload?';
+      if (!window.confirm(confirmMsg)) return;
+      try {
+        localStorage.removeItem(PROFILES_STORAGE_KEY);
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
+        localStorage.removeItem('typing_studio_student_label');
+      } catch { /* ignore storage errors */ }
+      location.reload();
+    });
+  })();
 
   // ℹ️ 使用說明與關於彈窗控制
   const aboutModal = document.getElementById('about-modal');
@@ -8838,7 +8959,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v016';
+  const APP_VERSION = 'v017';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

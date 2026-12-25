@@ -18,6 +18,14 @@
   --prompt-word-bg: rgba(45, 38, 28, 0.035);
   --prompt-word-active: rgba(250, 204, 21, 0.22);
   --prompt-word-border: rgba(45, 38, 28, 0.13);
+  /* 共用 Design Tokens 別名（對齊 webapp-kit d6540e5 規範，確保 WCAG AA ≥ 4.5:1 對比） */
+  --bg: var(--bg-page);
+  --surface: var(--bg-surface);
+  --ink: var(--text-main);
+  --accent: #0369a1;
+  --line: var(--border-subtle);
+  --radius: 12px;
+  --tap-min: 44px;
   --palm-fill: rgba(100, 116, 139, 0.13);
   --palm-stroke: rgba(71, 85, 105, 0.48);
   --finger-fill: rgba(255, 255, 255, 0.28);
@@ -119,6 +127,7 @@ html.theme-dark {
   --prompt-word-active: rgba(250, 204, 21, 0.18);
   --prompt-word-border: rgba(125, 175, 245, 0.24);
   --palm-fill: rgba(147, 197, 253, 0.11);
+  --accent: #38bdf8;
   --palm-stroke: rgba(147, 197, 253, 0.45);
   --finger-fill: rgba(255, 255, 255, 0.07);
   --finger-stroke: rgba(147, 197, 253, 0.50);
@@ -144,6 +153,7 @@ html.theme-forest {
   --prompt-word-active: rgba(250, 204, 21, 0.18);
   --prompt-word-border: rgba(110, 231, 183, 0.24);
   --palm-fill: rgba(110, 231, 183, 0.11);
+  --accent: #6ee7b7;
   --palm-stroke: rgba(110, 231, 183, 0.46);
   --finger-fill: rgba(255, 255, 255, 0.07);
   --finger-stroke: rgba(110, 231, 183, 0.50);
@@ -169,6 +179,7 @@ html.theme-warmdark {
   --prompt-word-active: rgba(250, 204, 21, 0.20);
   --prompt-word-border: rgba(245, 204, 168, 0.24);
   --palm-fill: rgba(245, 204, 168, 0.11);
+  --accent: #fdba74;
   --palm-stroke: rgba(245, 204, 168, 0.45);
   --finger-fill: rgba(255, 255, 255, 0.07);
   --finger-stroke: rgba(245, 204, 168, 0.50);
@@ -194,6 +205,7 @@ html.theme-lavender_dark {
   --prompt-word-active: rgba(192, 132, 252, 0.26);
   --prompt-word-border: rgba(216, 180, 254, 0.26);
   --palm-fill: rgba(216, 180, 254, 0.12);
+  --accent: #d8b4fe;
   --palm-stroke: rgba(216, 180, 254, 0.48);
   --finger-fill: rgba(255, 255, 255, 0.08);
   --finger-stroke: rgba(216, 180, 254, 0.52);
@@ -219,6 +231,7 @@ html.theme-hc_dark {
   --prompt-word-active: rgba(255, 234, 0, 0.30);
   --prompt-word-border: rgba(255, 234, 0, 0.70);
   --palm-fill: rgba(255, 234, 0, 0.09);
+  --accent: #ffea00;
   --palm-stroke: rgba(255, 234, 0, 0.60);
   --finger-fill: rgba(255, 234, 0, 0.07);
   --finger-stroke: rgba(255, 234, 0, 0.70);
@@ -269,6 +282,7 @@ html.theme-amber_dark {
   --prompt-word-active: rgba(255, 195, 70, 0.26);
   --prompt-word-border: rgba(255, 195, 70, 0.34);
   --palm-fill: rgba(255, 195, 70, 0.11);
+  --accent: #ffd166;
   --palm-stroke: rgba(255, 195, 70, 0.48);
   --finger-fill: rgba(255, 195, 70, 0.07);
   --finger-stroke: rgba(255, 195, 70, 0.54);
@@ -294,6 +308,7 @@ html.theme-colorblind {
   --prompt-word-active: rgba(240, 228, 66, 0.42);
   --prompt-word-border: rgba(0, 114, 178, 0.28);
   --palm-fill: rgba(15, 23, 42, 0.11);
+  --accent: #005a9e;
   --palm-stroke: rgba(15, 23, 42, 0.50);
   --finger-fill: rgba(255, 255, 255, 0.34);
   --finger-stroke: rgba(15, 23, 42, 0.56);
@@ -661,8 +676,8 @@ body.projector-mode .word-zhuyin-sub {
 }
 #btn-close-share {
   flex: none;
-  min-width: 40px;
-  min-height: 40px;
+  min-width: var(--tap-min, 44px);
+  min-height: var(--tap-min, 44px);
 }
 #share-card-body {
   min-height: 0;
@@ -1238,19 +1253,139 @@ html.theme-amber_dark .rolling-10s-fever {
 
 #top-drawer { padding-top: calc(env(safe-area-inset-top,0px) + clamp(10px,3svh,32px)) }
 .app-release { font: 16px/1.5 system-ui; text-align: start; overflow-wrap: anywhere }
-.app-release-sig { display: inline-flex; align-items: baseline; gap: 0.35em; line-height: 44px; margin-inline-end: 12px; user-select: text; -webkit-user-select: text }
+.app-release-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem }
+.app-release-sig { display: inline-flex; align-items: baseline; gap: 0.35em; line-height: var(--tap-min, 44px); user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums }
 #appVersion { line-height: inherit }
-.author-sig { font-weight: 400; opacity: 0.72; text-decoration: none }
+.author-sig { font-weight: 400; opacity: 0.76; text-decoration: none }
+.app-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: var(--tap-min, 44px);
+  min-width: var(--tap-min, 44px);
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius, 12px);
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+.app-share-btn:hover { background: color-mix(in srgb, var(--accent) 20%, var(--surface)); border-color: var(--accent) }
+.app-share-btn:active { transform: translateY(1px) }
+/* 全站統一 :focus-visible 可見焦點環與彈窗關閉鈕最小 44×44px 觸控區 */
+:where(button, select, input, textarea, a, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#btn-close-about,
+#btn-close-account,
+#btn-close-import,
+#btn-close-teacher,
+#btn-close-mp,
+#btn-close-mp-podium,
+#btn-close-class-lb,
+#btn-close-gamify-mods {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min, 44px);
+  min-height: var(--tap-min, 44px);
+  border-radius: 10px;
+  cursor: pointer;
+}
+#btn-close-about-footer { min-height: var(--tap-min, 44px); padding-inline: 1.1rem }
 .more-apps-row { display: flex; justify-content: flex-start }
-#moreApps { display: inline-flex; align-items: center; min-height: 44px; padding: 0.35rem 0.5rem; border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px }
+#moreApps { display: inline-flex; align-items: center; min-height: var(--tap-min, 44px); padding: 0.35rem 0.5rem; border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px }
 #moreApps:hover { opacity: 0.8 }
-#moreApps:focus-visible { outline: 2px solid #0284c7; outline-offset: 2px }
-#update:not([hidden]) { display: block; padding: 10px 16px; font: inherit; background: #206150; color: white; border: 0; border-radius: 12px; cursor: pointer; min-height: 44px }
-#updateStatus:not(:empty) { margin-top: 8px }
-.offline-download { border-top: 1px solid currentColor; margin-top: .75rem; padding-top: .625rem }
-.offline-download a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border-radius: .75rem; background: #206150; color: white; font-weight: 600 }
-.offline-download kbd { font-size: .85em; white-space: nowrap }
-#downloadInfo { margin-top: .4rem }
+#moreApps:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+#update:not([hidden]) { display: block; padding: 10px 16px; font: inherit; background: #206150; color: white; border: 0; border-radius: var(--radius, 12px); cursor: pointer; min-height: var(--tap-min, 44px); margin-top: 0.5rem }
+#updateStatus:not(:empty) { margin-top: 8px; font-size: 0.875rem; opacity: 0.88 }
+.offline-download { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .625rem }
+.offline-download a { display: inline-flex; align-items: center; min-height: var(--tap-min, 44px); padding: .5rem 1rem; border-radius: var(--radius, 12px); background: #206150; color: white; font-weight: 600; text-decoration: none; margin-inline-end: 0.5rem }
+.offline-download a:hover { background: #194d3f }
+.offline-download kbd { font-size: .85em; white-space: nowrap; opacity: 0.8 }
+#downloadInfo { margin-top: .4rem; font-size: 0.875rem; opacity: 0.88 }
+/* 觸控裝置加強主工具列與浮層按鍵的最小觸控區 */
+@media (pointer: coarse) {
+  body:not(.is-fullscreen) #header-row-1 button,
+  body:not(.is-fullscreen) #header-row-1 select,
+  body:not(.is-fullscreen) #header-row-2 button {
+    min-height: 40px;
+  }
+}
+/* 不擠動版面的浮動 Toast（1.8 秒自動淡出） */
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  z-index: 95;
+  transform: translate(-50%, 10px);
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--surface) 22%, transparent);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: calc(100vw - 2rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.app-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* 全域執行期錯誤逃生出口（平時隱藏，不影響正常畫面） */
+.app-error-banner {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: 100;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius, 12px);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid #dc2626;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.app-error-banner[hidden] { display: none !important }
+.app-error-actions { display: flex; flex-wrap: wrap; gap: 0.5rem }
+.app-error-actions button {
+  min-height: var(--tap-min, 44px);
+  padding: 0.4rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-alt);
+  color: var(--ink);
+}
+.app-error-actions button.is-primary {
+  background: #0369a1;
+  border-color: #0369a1;
+  color: #ffffff;
+}
 
 /* 首次進入只露出一個語言選項，保留原生鍵盤操作。 */
 #ob-title:focus { outline: none; }

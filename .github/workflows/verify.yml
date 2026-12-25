@@ -1,0 +1,37 @@
+name: Verify Web App
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: JS syntax check
+        run: |
+          for f in build.js sw.js versions.js scripts/build_seo_pages.js js/*.js; do
+            node --check "$f"
+          done
+      - name: Unit, standalone, history, rights & i18n tests
+        run: node --test
+      - name: Local vocabulary integrity check
+        run: node tools/verify-corpora.mjs
+      - name: Post-deploy Pages smoke check (public main push)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+        continue-on-error: true
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          URL="https://${OWNER}.github.io/${REPO}/"
+          EXPECTED="$(node -e "const fs=require('fs');const m=fs.readFileSync('js/app.js','utf8').match(/const APP_VERSION\s*=\s*'([^']+)'/);console.log(m?m[1]:'');")"
+          sleep 20
+          BODY="$(curl -fsSL "$URL")"
+          echo "$BODY" | grep -q "const APP_VERSION = '${EXPECTED}'"
+          echo "Pages OK: ${URL} (${EXPECTED})"

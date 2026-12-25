@@ -1546,3 +1546,30 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
   body:not(.is-fullscreen) #top-drawer ~ main { padding-block: 6px; }
   body:not(.is-fullscreen) #view-practice { gap: 6px; }
 }
+
+
+/* 全站彈窗視窗高度防護：避免靜態 Tailwind 缺 max-h-[*] 把標題與 ✕ 頂出畫面上緣 */
+[id$="-modal"]:not(#share-card-modal) > .surface-card {
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#teacher-modal > .surface-card > div:first-child,
+#about-modal > .surface-card > div:first-child {
+  position: sticky;
+  top: -1.25rem;
+  z-index: 10;
+  background: var(--bg-surface);
+  padding-top: 0.75rem;
+  margin-top: -0.75rem;
+}
+#btn-close-teacher,
+#btn-close-about {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.625rem;
+}

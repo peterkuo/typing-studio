@@ -55,4 +55,5 @@
 > 日常討論拍板、解坑、換題、收尾或點名記錄時自動追加於此；滿 10 則、超過 180 行、滿 30 天或里程碑完成時壓縮上移並清空。
 
 - `2026-12-25`｜v017 已完成 R2 規範升級、UI 打磨、CI、封存 v016 並推送 `origin/main`；共通規範提案 `R079`（#2751）與 `R080`（#2752）待追蹤；待實機驗收：行動裝置安裝、藍牙／HDMI 首音、macOS `⌘S`、GSC 提交與外語母語審校。
-- `2026-12-25`｜v018 本機預覽完成（待確認 `git & gh`）：依 50 角色實測與使用者截圖修復浮動雙手休息鍵位偏移（微調數字排或上下排時只要手指仍負責標準基準鍵且非單手跨區接管 ≥3 顆基準排鍵，指尖穩停 `A S D F / J K L ;`）；升級 `world_core_100` 為「出國生存護照（`🌍 X/100`＋6 主題快篩＋修正 4 處西／法拼字＋置頂選單）」；新增 `?timed=30/60/180` SEO 測速直達與醒目 WPM、`#btn-quick-weak` 弱鍵快切、`Tab+Enter` 秒重開、老師作業純前端 SVG QR Code（MIT `@paulmillr/qr`）與設定頁 12 主題收合減壓。
+- `2026-12-25`｜v018 上線（`42667af`）：修復浮動雙手基準鍵位偏移、升級 `world_core_100` 為「出國生存護照」、新增 `?timed=` SEO 測速直達與醒目 WPM、`#btn-quick-weak`、`Tab+Enter` 秒重開、老師作業純前端 SVG QR Code 與設定頁 12 主題收合減壓。
+- `2026-12-25`｜v019 全站彈窗高度與 `✕` 防護：靜態 Tailwind 缺 `max-h-[90vh]` 任意值導致 `#teacher-modal` 等高彈窗頂部被 `flex items-center` 頂出視窗上方；於 `css/style.css` 統一加 `[id$="-modal"]:not(#share-card-modal) > .surface-card { max-height: calc(100dvh - 1.5rem); overflow-y: auto; }` 並設 `sticky` 標題列與 44px 關閉鈕。

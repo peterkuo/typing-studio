@@ -1620,6 +1620,33 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
   body:not(.is-fullscreen) #view-practice { gap: 6px; }
 }
 
+
+/* 全站彈窗視窗高度防護：避免靜態 Tailwind 缺 max-h-[*] 把標題與 ✕ 頂出畫面上緣 */
+[id$="-modal"]:not(#share-card-modal) > .surface-card {
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#teacher-modal > .surface-card > div:first-child,
+#about-modal > .surface-card > div:first-child {
+  position: sticky;
+  top: -1.25rem;
+  z-index: 10;
+  background: var(--bg-surface);
+  padding-top: 0.75rem;
+  margin-top: -0.75rem;
+}
+#btn-close-teacher,
+#btn-close-about {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.625rem;
+}
+
 </style>
 
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBlYTVlOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzAyODRjNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMzY5YTEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImtleUdsb3ciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMGYyZmUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFjY2VudE1pbnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMzRkMzk5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzEwYjk4MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYWNjZW50Q29yYWwiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmI3MTg1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y0M2Y1ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPCEtLSBSb3VuZGVkIEFwcCBJY29uIEJhY2tncm91bmQgLS0+CiAgPHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNDY0IiBoZWlnaHQ9IjQ2NCIgcng9IjEwOCIgZmlsbD0idXJsKCNiZykiLz4KICA8IS0tIFN1YnRsZSBpbm5lciByaW0gLS0+CiAgPHJlY3QgeD0iMzQiIHk9IjM0IiB3aWR0aD0iNDQ0IiBoZWlnaHQ9IjQ0NCIgcng9Ijk4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjE4IiBzdHJva2Utd2lkdGg9IjQiLz4KCiAgPCEtLSBLZXlib2FyZCBEZWNrIEJhc2UgLS0+CiAgPHJlY3QgeD0iNzYiIHk9IjEzOCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyNDgiIHJ4PSIzNCIgZmlsbD0iIzBjNGE2ZSIgZmlsbC1vcGFjaXR5PSIwLjQyIi8+CiAgPHJlY3QgeD0iNzYiIHk9IjEzMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyNDgiIHJ4PSIzNCIgZmlsbD0iI2Y4ZmFmYyIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjI4IiBzdHJva2Utd2lkdGg9IjMiLz4KCiAgPCEtLSBSb3cgMTogNSBLZXlzIC0tPgogIDxyZWN0IHg9IjEwNCIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgogIDxyZWN0IHg9IjE2OCIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgogIDxyZWN0IHg9IjIzMiIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgogIDxyZWN0IHg9IjI5NiIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgogIDxyZWN0IHg9IjM2MCIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgoKICA8IS0tIFJvdyAyIChIb21lIFJvdyk6IExlZnQgSW5kZXggTWludCAoRikgJiBSaWdodCBJbmRleCBDb3JhbCAoSikgLS0+CiAgPHJlY3QgeD0iMTA0IiB5PSIyMjQiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1MCIgcng9IjEyIiBmaWxsPSJ1cmwoI2tleUdsb3cpIiBmaWxsLW9wYWNpdHk9IjAuOTIiLz4KICA8cmVjdCB4PSIxNjgiIHk9IjIyNCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9InVybCgjYWNjZW50TWludCkiLz4KICA8cmVjdCB4PSIyMzIiIHk9IjIyNCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9InVybCgja2V5R2xvdykiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgogIDxyZWN0IHg9IjI5NiIgeT0iMjI0IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNhY2NlbnRDb3JhbCkiLz4KICA8cmVjdCB4PSIzNjAiIHk9IjIyNCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9InVybCgja2V5R2xvdykiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgoKICA8IS0tIFRhY3RpbGUgSG9tZSBSb3cgQnVtcHMgb24gRiAmIEogLS0+CiAgPHJlY3QgeD0iMTg0IiB5PSIyNjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0LjUiIHJ4PSIyLjI1IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHJlY3QgeD0iMzEyIiB5PSIyNjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0LjUiIHJ4PSIyLjI1IiBmaWxsPSIjZmZmZmZmIi8+CgogIDwhLS0gS2V5Y2FwIExldHRlcnMgRiAmIEogLS0+CiAgPHRleHQgeD0iMTk0IiB5PSIyNTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sICdTZWdvZSBVSScsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiPkY8L3RleHQ+CiAgPHRleHQgeD0iMzIyIiB5PSIyNTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sICdTZWdvZSBVSScsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiPko8L3RleHQ+CgogIDwhLS0gUm93IDM6IFNwYWNlYmFyIC0tPgogIDxyZWN0IHg9IjE0OCIgeT0iMjk0IiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9InVybCgja2V5R2xvdykiLz4KICA8cmVjdCB4PSIyMjAiIHk9IjMxNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjciIHJ4PSIzLjUiIGZpbGw9IiMwMjg0YzciIGZpbGwtb3BhY2l0eT0iMC4zOCIvPgoKICA8IS0tIFRvcCBTcGFya2xlIC8gR2xvYmUgQWNjZW50IC0tPgogIDxjaXJjbGUgY3g9IjExNiIgY3k9Ijk2IiByPSIxMCIgZmlsbD0iIzM0ZDM5OSIvPgogIDxjaXJjbGUgY3g9IjE0NiIgY3k9Ijk2IiByPSIxMCIgZmlsbD0iI2ZiNzE4NSIvPgogIDxjaXJjbGUgY3g9IjE3NiIgY3k9Ijk2IiByPSIxMCIgZmlsbD0iI2ZkZTA0NyIvPgogIDx0ZXh0IHg9IjM5OCIgeT0iMTA2IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCAnU2Vnb2UgVUknLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjk1Ij4xNyBMQU5HPC90ZXh0Pgo8L3N2Zz4K"></head>
@@ -59147,7 +59174,7 @@ function detectInitialLocaleOptions() {
 
 function loadProfilesStore() {
   try {
-    const raw = localStorage.getItem('offline:typingStudio:v018:' + PROFILES_STORAGE_KEY);
+    const raw = localStorage.getItem('offline:typingStudio:v019:' + PROFILES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object' && parsed.profiles && typeof parsed.profiles === 'object' && Object.keys(parsed.profiles).length > 0) {
@@ -59172,7 +59199,7 @@ function loadProfilesStore() {
 
     // 自動無痛遷移舊版單人進度至第一個帳號
     let migratedData = structuredClone(defaultSavedData);
-    const legacyRaw = localStorage.getItem('offline:typingStudio:v018:' + LEGACY_STORAGE_KEY);
+    const legacyRaw = localStorage.getItem('offline:typingStudio:v019:' + LEGACY_STORAGE_KEY);
     if (legacyRaw) {
       try {
         migratedData = normalizeUserData(JSON.parse(legacyRaw));
@@ -59291,7 +59318,7 @@ function persistData() {
     profilesStore.schemaVersion = DATA_SCHEMA_VERSION;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
-    localStorage.setItem('offline:typingStudio:v018:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
+    localStorage.setItem('offline:typingStudio:v019:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
@@ -65090,7 +65117,7 @@ function startHomeworkAssignment(hw) {
 
 function getSavedStudentLabel() {
   try {
-    const v = localStorage.getItem('offline:typingStudio:v018:' + 'typing_studio_student_label');
+    const v = localStorage.getItem('offline:typingStudio:v019:' + 'typing_studio_student_label');
     if (v && v.trim()) return v.trim();
   } catch (_) {}
   const prof = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
@@ -65099,7 +65126,7 @@ function getSavedStudentLabel() {
 
 function saveStudentLabel(val) {
   try {
-    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v018:' + 'typing_studio_student_label', val.trim().slice(0, 32));
+    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v019:' + 'typing_studio_student_label', val.trim().slice(0, 32));
   } catch (_) {}
 }
 
@@ -66022,9 +66049,9 @@ function initTeacherAndShareStudio() {
       const confirmMsg = (typeof t === 'function' && t('errResetConfirm')) || 'Reset all saved local settings and profiles and reload?';
       if (!window.confirm(confirmMsg)) return;
       try {
-        localStorage.removeItem('offline:typingStudio:v018:' + PROFILES_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v018:' + LEGACY_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v018:' + 'typing_studio_student_label');
+        localStorage.removeItem('offline:typingStudio:v019:' + PROFILES_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v019:' + LEGACY_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v019:' + 'typing_studio_student_label');
       } catch { /* ignore storage errors */ }
       location.reload();
     });
@@ -67256,7 +67283,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v018';
+  const APP_VERSION = 'v019';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

@@ -1,6 +1,12 @@
 # typing-studio 交接紀錄
 
-## v018 50 角色實測五大升級 ＋ 浮動雙手基準鍵位偏移修復（2026-12-25，本機待確認提交）
+## v019 全站彈窗高度與 `✕` 關閉鈕可點擊修復（2026-12-25）
+
+- 修復使用者實機回報 `#teacher-modal` 標題列與右上角 `✕` 頂出畫面上緣按不到的問題（根因：靜態 `css/tailwind.min.css` 未收錄 `max-h-[90vh]` 等任意值高度，高內容彈窗被 `flex items-center` 頂出視窗上方）。
+- 於 `css/style.css` 新增全域 `[id$="-modal"]:not(#share-card-modal) > .surface-card` 的 `max-height: calc(100dvh - 1.5rem); overflow-y: auto;` 防護，並將 `#teacher-modal`、`#about-modal` 標題列設為 `sticky`、關閉鈕補齊 44px 觸控目標。
+- 驗證：`node build.js`、`node --test` 35/35 PASS、無頭 Edge 於 `1280×620` 與 `640×360` 實測 `#teacher-modal`、`#about-modal`、`#account-modal`、`#mp-modal` 開啟與向下捲動後 `✕` 均 `y >= 0` 且可直接點擊關閉。
+
+## v018 50 角色實測五大升級 ＋ 浮動雙手基準鍵位偏移修復（2026-12-25）
 
 - 接續 `v017`（`1560299`），依 50 位多元角色無頭瀏覽器實測與使用者截圖回報，完成本輪 `v018` 預編與完整驗證（尚未 `git` / `gh`，等使用者確認）：
   1. **🖐️ 修復浮動雙手休息鍵位偏移（`js/keyboard.js`、`tests/hands.test.mjs`）**：修正先前僅微調數字排或上下排指法（如小手預設）就把手指拉離 `A S D F / J K L ;` 的問題；現在只要該手指仍負責標準基準鍵且未單手接管 ≥3 顆基準排鍵，休息指尖就穩停在基準鍵正中央，只有失去基準鍵或單手跨區接管時才重算可見負責鍵中心。

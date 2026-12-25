@@ -1,5 +1,16 @@
 # typing-studio 交接紀錄
 
+## v021 CEFR A1 全球生活核心 600 詞（6 階 × 100 詞 × 17 國，2026-12-26）
+
+- 依使用者拍板（「CEFR A1 全球生活核心 600 詞（6 階 × 100 詞，100% 原創 MIT）一次規劃」＋「實做，git gh 收尾」），將原本 100 詞擴充為 600 詞 × 17 種鍵盤 = **10,200 筆原創 MIT 平行詞條**（17×17 精準平行釋義），未修改任何受 SHA-256 鎖定的第三方語料檔：
+  - 新增 `js/core_world_vocab_levels.js`（Lv.2–Lv.6 共 500 概念 × 17 語）並擴充 `js/core_world_vocab.js`（`WORLD_CORE_TOTAL_COUNT = 600`、`getWorldCoreRawAll()`、`getWorldCoreCategory()` 回傳 `lv1`–`lv6`）；同步修正印地語 InScript 不含 `ऑ`/`ॉ` 之 4 詞，10,200 詞條 100% 可打。
+  - `src/index.template.html`、`js/app.js`、`build.js`：護照進度條升級為 `🌍 X / 600`、6 階篩選（`all`、`lv1`–`lv6`）、新增 `#toggle-wc-unmastered`（「🎯 只練未掌握」，全掌握時自動回退該階詞池）、戰報卡門檻調整為 `X/600`（`>=500` S+、`>=300` S、`>=150` A），版號升至 `v021`。
+  - `js/i18n_global_full.js` 補齊 18 語介面文案（`worldCoreDeck`、`wcCatAll`、`wcLv1`–`wcLv6`、`wcUnmasteredOnly`）；更新 `scripts/build_seo_pages.js`、`README.zh-TW.md`、`README.md` 與 `tests/v016-features.test.mjs`。
+- **已驗證**：
+  - `node --check` 全部異動 JS 檔 0 錯誤；`node build.js` 產出 `v021` `index.html`、`offline.html`（4,255,972 bytes）與 17 國 SEO 入口頁。
+  - `node --test` **35 / 35 PASS**（含 17 鍵盤 × 600 詞 = 10,200 詞可打與 17×17 釋義、18 語鍵值檢查）；`node tools/verify-corpora.mjs` PASS。
+  - 無頭 Microsoft Edge（Playwright）：桌機 `1280×800` 驗 `world_core_100` 顯示 `🌍 0 / 600`、6 階選單 `all,lv1..lv6`、`lv2` 出題正常、`#toggle-wc-unmastered` 可勾選、0 錯誤／0 重複 ID／0 水平溢位；手機 `390×844` 0 錯誤／0 水平溢位；`file://` `offline.html` 為 `v021`、0 外部請求、無 GoatCounter 外洩。
+
 ## v020 詞彙工具列排序與日／韓／西 3,000 詞庫顯示名稱修復（2026-12-25）
 
 - 依使用者回饋將 `#word-controls` 改為 `[詞庫選擇]` → `[⚙️ 詞庫設定 ▾]` 緊鄰排列，後方再接 `[👁️ 正常顯示]` 與 `[🎯 弱鍵強化]`。

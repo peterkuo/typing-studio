@@ -5,7 +5,7 @@
   <meta name="author" content="TaiOne">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Typing Studio — Free Offline Touch Typing Tutor &amp; Speed Test (17 Keyboards, No Ads)</title>
-  <meta name="description" content="Free, ad-free, 100% offline touch typing tutor and typing speed test by TaiOne. Practice 17 world keyboards with floating guided hands, CEFR A1 World Core 100 vocabulary, real-frequency drills, and zero sign-up.">
+  <meta name="description" content="Free, ad-free, 100% offline touch typing tutor and typing speed test by TaiOne. Practice 17 world keyboards with floating guided hands, CEFR A1 World Survival Core 600 vocabulary, real-frequency drills, and zero sign-up.">
   <meta name="keywords" content="touch typing tutor, typing test, typing speed test, free typing practice, offline typing, ad-free typing, 17 keyboards, Zhuyin typing, 中打練習, 注音打字練習, Bopomofo, WPM, TaiOne">
   <meta name="google-site-verification" content="sS6SFQzbdphaP0U0rp6P0CCp102t5rl9diOV5Gc1uXQ">
   <link rel="canonical" href="https://peterkuo.github.io/typing-studio/">
@@ -177,18 +177,22 @@
           <button id="btn-quick-weak" type="button" data-i18n="quickWeakBtn" class="px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:border-amber-500 text-xs sm:text-sm font-bold transition cursor-pointer">🎯 弱鍵強化</button>
         </div>
 
-        <!-- 🌍 全球生活核心 100 詞「出國生存護照」專屬進度與 6 大主題快篩列（僅選中 world_core_100 時顯示） -->
+        <!-- 🌍 CEFR A1 全球生活核心 600 詞「出國生存護照」專屬進度、6 階篩選與只練未掌握開關 -->
         <div id="world-core-bar" class="hidden flex items-center justify-center gap-2 flex-wrap text-xs">
-          <span id="world-core-progress-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 font-black tabular-nums">🌍 0 / 100</span>
+          <span id="world-core-progress-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 font-black tabular-nums">🌍 0 / 600</span>
           <select id="world-core-cat-select" class="text-xs font-bold rounded-lg px-2 py-0.5 border border-emerald-500/35 bg-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
-            <option value="all" data-i18n="wcCatAll">🌍 全部 100 詞</option>
-            <option value="greet" data-i18n="wcCatGreet">👋 禮貌與問答 (18)</option>
-            <option value="verb" data-i18n="wcCatVerb">⚡ 核心動詞 (22)</option>
-            <option value="food" data-i18n="wcCatFood">🍜 飲食餐廳 (16)</option>
-            <option value="place" data-i18n="wcCatPlace">🚆 交通地點 (18)</option>
-            <option value="time" data-i18n="wcCatTime">🕒 時間購物 (14)</option>
-            <option value="state" data-i18n="wcCatState">🆘 狀態緊急 (12)</option>
+            <option value="all" data-i18n="wcCatAll">🌍 全部 600 詞 (CEFR A1)</option>
+            <option value="lv1" data-i18n="wcLv1">Lv.1 落地生存 (1–100)</option>
+            <option value="lv2" data-i18n="wcLv2">Lv.2 數字時間與餐桌 (101–200)</option>
+            <option value="lv3" data-i18n="wcLv3">Lv.3 旅行交通與住宿 (201–300)</option>
+            <option value="lv4" data-i18n="wcLv4">Lv.4 身體看病與求助 (301–400)</option>
+            <option value="lv5" data-i18n="wcLv5">Lv.5 居家家人與天氣 (401–500)</option>
+            <option value="lv6" data-i18n="wcLv6">Lv.6 對話黏著與表達 (501–600)</option>
           </select>
+          <label class="inline-flex items-center gap-1 cursor-pointer select-none px-2 py-0.5 rounded-lg border border-slate-400/30 hover:border-emerald-500 font-bold">
+            <input type="checkbox" id="toggle-wc-unmastered" class="w-3.5 h-3.5 accent-emerald-600 cursor-pointer">
+            <span data-i18n="wcUnmasteredOnly">🎯 只練未掌握</span>
+          </label>
           <button id="btn-world-core-share" type="button" data-i18n="wcShareBtn" class="px-2.5 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/35 font-bold transition cursor-pointer">✨ 曬生存護照</button>
         </div>
 
@@ -1843,6 +1847,7 @@
   <script src="js/gloss_matrix.js"></script>
   <script src="js/qr_encode.js"></script>
   <script src="js/teacher.js"></script>
+  <script src="js/core_world_vocab_levels.js"></script>
   <script src="js/core_world_vocab.js"></script>
   <script src="js/share_cards.js"></script>
   <script src="js/gamify_plugins.js"></script>

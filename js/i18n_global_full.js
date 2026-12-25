@@ -5516,3 +5516,135 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
+
+
+// === V021_CEFR_A1_600_I18N ===
+(function () {
+  const v021Patch = {
+    'zh-TW': {
+      worldCoreDeck: '🌍 全球生活核心 600 詞 (CEFR A1)',
+      wcCatAll: '🌍 全部 600 詞 (CEFR A1)',
+      wcLv1: 'Lv.1 落地生存 (1–100)',
+      wcLv2: 'Lv.2 數字時間與餐桌 (101–200)',
+      wcLv3: 'Lv.3 旅行交通與住宿 (201–300)',
+      wcLv4: 'Lv.4 身體看病與求助 (301–400)',
+      wcLv5: 'Lv.5 居家家人與天氣 (401–500)',
+      wcLv6: 'Lv.6 對話黏著與表達 (501–600)',
+      wcUnmasteredOnly: '🎯 只練未掌握'
+    },
+    'en': {
+      worldCoreDeck: '🌍 World Survival Core 600 Words (CEFR A1)',
+      wcCatAll: '🌍 All 600 Words (CEFR A1)',
+      wcLv1: 'Lv.1 Arrival & Survival (1–100)',
+      wcLv2: 'Lv.2 Numbers, Time & Dining (101–200)',
+      wcLv3: 'Lv.3 Travel, Transit & Stay (201–300)',
+      wcLv4: 'Lv.4 Body, Health & Help (301–400)',
+      wcLv5: 'Lv.5 Home, Family & Weather (401–500)',
+      wcLv6: 'Lv.6 Conversation Glue (501–600)',
+      wcUnmasteredOnly: '🎯 Unmastered Only'
+    },
+    'zh-CN': {
+      worldCoreDeck: '🌍 全球生活核心 600 词 (CEFR A1)', wcCatAll: '🌍 全部 600 词 (CEFR A1)',
+      wcLv1: 'Lv.1 落地生存 (1–100)', wcLv2: 'Lv.2 数字时间与餐桌 (101–200)', wcLv3: 'Lv.3 旅行交通与住宿 (201–300)',
+      wcLv4: 'Lv.4 身体看病与求助 (301–400)', wcLv5: 'Lv.5 居家家人与天气 (401–500)', wcLv6: 'Lv.6 对话粘着与表达 (501–600)',
+      wcUnmasteredOnly: '🎯 只练未掌握'
+    },
+    'ja': {
+      worldCoreDeck: '🌍 世界サバイバル基本600語 (CEFR A1)', wcCatAll: '🌍 全600語 (CEFR A1)',
+      wcLv1: 'Lv.1 到着・サバイバル (1–100)', wcLv2: 'Lv.2 数字・時間・食事 (101–200)', wcLv3: 'Lv.3 旅行・交通・宿泊 (201–300)',
+      wcLv4: 'Lv.4 体・病院・緊急 (301–400)', wcLv5: 'Lv.5 家・家族・天気 (401–500)', wcLv6: 'Lv.6 会話表現・接続 (501–600)',
+      wcUnmasteredOnly: '🎯 未習得のみ'
+    },
+    'ko': {
+      worldCoreDeck: '🌍 글로벌 생활 핵심 600단어 (CEFR A1)', wcCatAll: '🌍 전체 600단어 (CEFR A1)',
+      wcLv1: 'Lv.1 기초 생존 (1–100)', wcLv2: 'Lv.2 숫자·시간·식사 (101–200)', wcLv3: 'Lv.3 여행·교통·숙소 (201–300)',
+      wcLv4: 'Lv.4 신체·병원·긴급 (301–400)', wcLv5: 'Lv.5 집·가족·날씨 (401–500)', wcLv6: 'Lv.6 대화 연결·표현 (501–600)',
+      wcUnmasteredOnly: '🎯 미숙달만 연습'
+    },
+    'es': {
+      worldCoreDeck: '🌍 600 Palabras Esenciales (CEFR A1)', wcCatAll: '🌍 Todas 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Supervivencia (1–100)', wcLv2: 'Lv.2 Números y Comida (101–200)', wcLv3: 'Lv.3 Viaje y Hotel (201–300)',
+      wcLv4: 'Lv.4 Salud y Ayuda (301–400)', wcLv5: 'Lv.5 Hogar y Clima (401–500)', wcLv6: 'Lv.6 Conversación (501–600)',
+      wcUnmasteredOnly: '🎯 Solo pendientes'
+    },
+    'pt': {
+      worldCoreDeck: '🌍 600 Palavras Essenciais (CEFR A1)', wcCatAll: '🌍 Todas 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Sobrevivência (1–100)', wcLv2: 'Lv.2 Números e Mesa (101–200)', wcLv3: 'Lv.3 Viagem e Hotel (201–300)',
+      wcLv4: 'Lv.4 Saúde e Ajuda (301–400)', wcLv5: 'Lv.5 Casa e Clima (401–500)', wcLv6: 'Lv.6 Conversação (501–600)',
+      wcUnmasteredOnly: '🎯 Só não dominadas'
+    },
+    'id': {
+      worldCoreDeck: '🌍 600 Kata Inti Kehidupan (CEFR A1)', wcCatAll: '🌍 Semua 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Bertahan (1–100)', wcLv2: 'Lv.2 Angka & Makan (101–200)', wcLv3: 'Lv.3 Wisata & Hotel (201–300)',
+      wcLv4: 'Lv.4 Tubuh & Darurat (301–400)', wcLv5: 'Lv.5 Rumah & Cuaca (401–500)', wcLv6: 'Lv.6 Percakapan (501–600)',
+      wcUnmasteredOnly: '🎯 Belum dikuasai'
+    },
+    'vi': {
+      worldCoreDeck: '🌍 600 Từ Cốt Lõi Giao Tiếp (CEFR A1)', wcCatAll: '🌍 Tất cả 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Sinh tồn (1–100)', wcLv2: 'Lv.2 Số & Ẩm thực (101–200)', wcLv3: 'Lv.3 Du lịch & Lưu trú (201–300)',
+      wcLv4: 'Lv.4 Sức khỏe & Khẩn cấp (301–400)', wcLv5: 'Lv.5 Gia đình & Thời tiết (401–500)', wcLv6: 'Lv.6 Kết nối hội thoại (501–600)',
+      wcUnmasteredOnly: '🎯 Chỉ từ chưa thuộc'
+    },
+    'de': {
+      worldCoreDeck: '🌍 600 Welt-Grundwörter (CEFR A1)', wcCatAll: '🌍 Alle 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Ankunft (1–100)', wcLv2: 'Lv.2 Zahlen & Essen (101–200)', wcLv3: 'Lv.3 Reise & Hotel (201–300)',
+      wcLv4: 'Lv.4 Körper & Hilfe (301–400)', wcLv5: 'Lv.5 Familie & Wetter (401–500)', wcLv6: 'Lv.6 Gespräch (501–600)',
+      wcUnmasteredOnly: '🎯 Nur offene Wörter'
+    },
+    'fr': {
+      worldCoreDeck: '🌍 600 Mots Essentiels (CEFR A1)', wcCatAll: '🌍 Les 600 mots (CEFR A1)',
+      wcLv1: 'Lv.1 Survie (1–100)', wcLv2: 'Lv.2 Chiffres & Repas (101–200)', wcLv3: 'Lv.3 Voyage & Hôtel (201–300)',
+      wcLv4: 'Lv.4 Santé & Secours (301–400)', wcLv5: 'Lv.5 Maison & Météo (401–500)', wcLv6: 'Lv.6 Conversation (501–600)',
+      wcUnmasteredOnly: '🎯 Non maîtrisés'
+    },
+    'it': {
+      worldCoreDeck: '🌍 600 Parole Essenziali (CEFR A1)', wcCatAll: '🌍 Tutte 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Sopravvivenza (1–100)', wcLv2: 'Lv.2 Numeri e Tavola (101–200)', wcLv3: 'Lv.3 Viaggio e Hotel (201–300)',
+      wcLv4: 'Lv.4 Salute e Aiuto (301–400)', wcLv5: 'Lv.5 Casa e Meteo (401–500)', wcLv6: 'Lv.6 Conversazione (501–600)',
+      wcUnmasteredOnly: '🎯 Solo da imparare'
+    },
+    'tr': {
+      worldCoreDeck: '🌍 600 Temel Yaşam Kelimesi (CEFR A1)', wcCatAll: '🌍 Tümü 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Hayatta Kalma (1–100)', wcLv2: 'Lv.2 Sayı ve Yemek (101–200)', wcLv3: 'Lv.3 Seyahat ve Otel (201–300)',
+      wcLv4: 'Lv.4 Sağlık ve Acil (301–400)', wcLv5: 'Lv.5 Ev ve Hava (401–500)', wcLv6: 'Lv.6 Sohbet Bağları (501–600)',
+      wcUnmasteredOnly: '🎯 Sadece bilmediklerim'
+    },
+    'ru': {
+      worldCoreDeck: '🌍 600 базовых слов для жизни (CEFR A1)', wcCatAll: '🌍 Все 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Выживание (1–100)', wcLv2: 'Lv.2 Числа и Еда (101–200)', wcLv3: 'Lv.3 Поездка и Отель (201–300)',
+      wcLv4: 'Lv.4 Здоровье (301–400)', wcLv5: 'Lv.5 Дом и Погода (401–500)', wcLv6: 'Lv.6 Общение (501–600)',
+      wcUnmasteredOnly: '🎯 Только неизученные'
+    },
+    'ar': {
+      worldCoreDeck: '🌍 أهم 600 كلمة للحياة (CEFR A1)', wcCatAll: '🌍 الكل 600 (CEFR A1)',
+      wcLv1: 'Lv.1 أساسيات (1–100)', wcLv2: 'Lv.2 الأرقام والطعام (101–200)', wcLv3: 'Lv.3 السفر والفندق (201–300)',
+      wcLv4: 'Lv.4 الصحة والطوارئ (301–400)', wcLv5: 'Lv.5 المنزل والطقس (401–500)', wcLv6: 'Lv.6 روابط المحادثة (501–600)',
+      wcUnmasteredOnly: '🎯 غير المتقنة فقط'
+    },
+    'hi': {
+      worldCoreDeck: '🌍 विश्व जीवन मुख्य 600 शब्द (CEFR A1)', wcCatAll: '🌍 सभी 600 (CEFR A1)',
+      wcLv1: 'Lv.1 बुनियादी (1–100)', wcLv2: 'Lv.2 संख्या व भोजन (101–200)', wcLv3: 'Lv.3 यात्रा व होटल (201–300)',
+      wcLv4: 'Lv.4 स्वास्थ्य व मदद (301–400)', wcLv5: 'Lv.5 घर व मौसम (401–500)', wcLv6: 'Lv.6 संवाद शब्द (501–600)',
+      wcUnmasteredOnly: '🎯 केवल अधूरे शब्द'
+    },
+    'th': {
+      worldCoreDeck: '🌍 600 คำศัพท์หลักใช้ชีวิตทั่วโลก (CEFR A1)', wcCatAll: '🌍 ทั้งหมด 600 (CEFR A1)',
+      wcLv1: 'Lv.1 เอาตัวรอด (1–100)', wcLv2: 'Lv.2 ตัวเลขและอาหาร (101–200)', wcLv3: 'Lv.3 เดินทางและที่พัก (201–300)',
+      wcLv4: 'Lv.4 ร่างกายและฉุกเฉิน (301–400)', wcLv5: 'Lv.5 บ้านและอากาศ (401–500)', wcLv6: 'Lv.6 คำเชื่อมสนทนา (501–600)',
+      wcUnmasteredOnly: '🎯 เฉพาะคำที่ยังไม่ผ่าน'
+    },
+    'bn': {
+      worldCoreDeck: '🌍 বিশ্ব জীবনযাত্রার মূল ৬০০ শব্দ (CEFR A1)', wcCatAll: '🌍 সব ৬০০ (CEFR A1)',
+      wcLv1: 'Lv.1 মৌলিক (1–100)', wcLv2: 'Lv.2 সংখ্যা ও খাবার (101–200)', wcLv3: 'Lv.3 ভ্রমণ ও হোটেল (201–300)',
+      wcLv4: 'Lv.4 স্বাস্থ্য ও সাহায্য (301–400)', wcLv5: 'Lv.5 বাড়ি ও আবহাওয়া (401–500)', wcLv6: 'Lv.6 কথোপকথন (501–600)',
+      wcUnmasteredOnly: '🎯 শুধু বাকি শব্দ'
+    }
+  };
+  for (const [lang, obj] of Object.entries(v021Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();

@@ -977,6 +977,7 @@ const state = {
   wordFreqMode: 'zipf',
   wordBands: null,
   worldCoreCat: 'all',
+  worldCoreUnmasteredOnly: false,
   recentWords: [],
   prevWordLines: [],
   prevWordLinesLayout: null,
@@ -1457,7 +1458,13 @@ function getActiveWordSourcePool() {
     }
     const fullCore = _worldCorePoolCache[cacheKey];
     const cat = state.worldCoreCat || 'all';
-    return cat === 'all' ? fullCore : fullCore.filter(it => it.cat === cat);
+    const byCat = cat === 'all' ? fullCore : fullCore.filter(it => it.cat === cat);
+    if (state.worldCoreUnmasteredOnly) {
+      const masteredMap = (saved.worldCoreMastered && saved.worldCoreMastered[layout]) || {};
+      const unmastered = byCat.filter(it => !masteredMap[it.word]);
+      if (unmastered.length > 0) return unmastered;
+    }
+    return byCat;
   }
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
   return gPack
@@ -2671,18 +2678,21 @@ function updateUI() {
     document.getElementById('word-pool-count').textContent =
       `${t('poolCountPrefix')}${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} ${t('poolCountUnit')}`;
 
-    // 🌍 全球生活核心 100 詞「出國生存護照」進度條與分類列
+    // 🌍 CEFR A1 全球生活核心 600 詞「出國生存護照」進度條與 6 階分類列
     const isWorldCore = typeof WORLD_CORE_DECK_ID !== 'undefined' && getActiveDeckIdForLayout(layout) === WORLD_CORE_DECK_ID;
     const wcBar = document.getElementById('world-core-bar');
     if (wcBar) {
       wcBar.classList.toggle('hidden', !isWorldCore);
       if (isWorldCore) {
+        const totalCore = typeof WORLD_CORE_TOTAL_COUNT !== 'undefined' ? WORLD_CORE_TOTAL_COUNT : 600;
         const masteredMap = (saved.worldCoreMastered && saved.worldCoreMastered[layout]) || {};
-        const masteredCount = Math.min(100, Object.keys(masteredMap).length);
+        const masteredCount = Math.min(totalCore, Object.keys(masteredMap).length);
         const pill = document.getElementById('world-core-progress-pill');
-        if (pill) pill.textContent = `🌍 ${masteredCount} / 100`;
+        if (pill) pill.textContent = `🌍 ${masteredCount} / ${totalCore}`;
         const catSel = document.getElementById('world-core-cat-select');
         if (catSel) catSel.value = state.worldCoreCat || 'all';
+        const unmCb = document.getElementById('toggle-wc-unmastered');
+        if (unmCb) unmCb.checked = !!state.worldCoreUnmasteredOnly;
       }
     }
     // 🎯 弱鍵強化快切鈕同步狀態
@@ -8799,33 +8809,40 @@ function initPhase3Features() {
     e.target.blur();
   });
 
-  // 5. 🌍 全球生活核心 100 詞主題篩選與曬生存護照
+  // 5. 🌍 CEFR A1 全球生活核心 600 詞 6 階篩選、只練未掌握與曬生存護照
   document.getElementById('world-core-cat-select')?.addEventListener('change', (e) => {
     state.worldCoreCat = e.target.value || 'all';
     state.recentWords = [];
     if (state.tab === 'words') generateWordsDrill();
     e.target.blur();
   });
+  document.getElementById('toggle-wc-unmastered')?.addEventListener('change', (e) => {
+    state.worldCoreUnmasteredOnly = !!e.target.checked;
+    state.recentWords = [];
+    if (state.tab === 'words') generateWordsDrill();
+    e.target.blur();
+  });
   document.getElementById('btn-world-core-share')?.addEventListener('click', (e) => {
     const kb = getActiveLayout();
+    const totalCore = typeof WORLD_CORE_TOTAL_COUNT !== 'undefined' ? WORLD_CORE_TOTAL_COUNT : 600;
     const masteredMap = (saved.worldCoreMastered && saved.worldCoreMastered[kb]) || {};
-    const count = Math.min(100, Object.keys(masteredMap).length);
+    const count = Math.min(totalCore, Object.keys(masteredMap).length);
     const profile = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
     const stuName = (profile && profile.name) || 'Traveler';
-    const grade = count >= 90 ? 'S+' : count >= 60 ? 'S' : count >= 30 ? 'A' : 'B';
+    const grade = count >= 500 ? 'S+' : count >= 300 ? 'S' : count >= 150 ? 'A' : 'B';
     if (typeof openShareCardStudio === 'function') {
       openShareCardStudio({
         preferredStyle: 'certificate',
         studentName: stuName,
-        hwTitle: `🌍 World Survival Passport (${count}/100)`,
+        hwTitle: `🌍 CEFR A1 Survival Passport (${count}/${totalCore})`,
         kb,
         acc: 100,
         speed: count,
         timeSec: 0,
         totalKeys: count,
         grade,
-        passed: count >= 20,
-        verifyCode: `PASSPORT-${kb.toUpperCase()}-${count}OF100`
+        passed: count >= 100,
+        verifyCode: `PASSPORT-${kb.toUpperCase()}-${count}OF${totalCore}`
       });
     }
     e.target.blur();
@@ -9119,7 +9136,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v020';
+  const APP_VERSION = 'v021';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

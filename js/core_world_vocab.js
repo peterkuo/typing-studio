@@ -8,6 +8,7 @@
  */
 
 const WORLD_CORE_DECK_ID = 'world_core_100';
+const WORLD_CORE_TOTAL_COUNT = 600;
 
 // 欄位順序：[en, [zhTW, [zhuyin...]], [ja, kana], ko, es, [zhCN, pinyin], pt, id, vi, de, fr, it, tr, ru, ar, hi, th]
 const WORLD_CORE_100_RAW = [
@@ -145,24 +146,36 @@ function _buildWorldCoreGlossMap(row) {
   return map;
 }
 
+function getWorldCoreRawAll() {
+  return [
+    ...WORLD_CORE_100_RAW,
+    ...(typeof WORLD_CORE_LV2_RAW !== 'undefined' ? WORLD_CORE_LV2_RAW : []),
+    ...(typeof WORLD_CORE_LV3_RAW !== 'undefined' ? WORLD_CORE_LV3_RAW : []),
+    ...(typeof WORLD_CORE_LV4_RAW !== 'undefined' ? WORLD_CORE_LV4_RAW : []),
+    ...(typeof WORLD_CORE_LV5_RAW !== 'undefined' ? WORLD_CORE_LV5_RAW : []),
+    ...(typeof WORLD_CORE_LV6_RAW !== 'undefined' ? WORLD_CORE_LV6_RAW : [])
+  ];
+}
+
 function getWorldCoreCategory(index0) {
-  if (index0 < 18) return 'greet';
-  if (index0 < 40) return 'verb';
-  if (index0 < 56) return 'food';
-  if (index0 < 74) return 'place';
-  if (index0 < 88) return 'time';
-  return 'state';
+  if (index0 < 100) return 'lv1';
+  if (index0 < 200) return 'lv2';
+  if (index0 < 300) return 'lv3';
+  if (index0 < 400) return 'lv4';
+  if (index0 < 500) return 'lv5';
+  return 'lv6';
 }
 
 /**
- * 依據目標練習鍵盤產出 100% 鍵盤可打的「全球生活核心 100 詞」詞庫
+ * 依據目標練習鍵盤產出 100% 鍵盤可打的「CEFR A1 全球生活核心 600 詞」詞庫
  */
 function buildWorldCorePoolForLayout(layoutId, jaStyle) {
   const out = [];
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
+  const allRows = getWorldCoreRawAll();
 
-  for (let i = 0; i < WORLD_CORE_100_RAW.length; i++) {
-    const row = WORLD_CORE_100_RAW[i];
+  for (let i = 0; i < allRows.length; i++) {
+    const row = allRows[i];
     const rank = i + 1;
     const cat = getWorldCoreCategory(i);
     const freq = 1000 - i * 8;

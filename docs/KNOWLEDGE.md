@@ -58,3 +58,4 @@
 - `2026-12-25`｜v018 上線（`42667af`）：修復浮動雙手基準鍵位偏移、升級 `world_core_100` 為「出國生存護照」、新增 `?timed=` SEO 測速直達與醒目 WPM、`#btn-quick-weak`、`Tab+Enter` 秒重開、老師作業純前端 SVG QR Code 與設定頁 12 主題收合減壓。
 - `2026-12-25`｜v019 全站彈窗高度與 `✕` 防護：靜態 Tailwind 缺 `max-h-[90vh]` 任意值導致 `#teacher-modal` 等高彈窗頂部被 `flex items-center` 頂出視窗上方；於 `css/style.css` 統一加 `[id$="-modal"]:not(#share-card-modal) > .surface-card { max-height: calc(100dvh - 1.5rem); overflow-y: auto; }` 並設 `sticky` 標題列與 44px 關閉鈕。
 - `2026-12-25`｜v020 詞彙控制列緊鄰與選單 key 防護：`[詞庫選擇]` 與 `[⚙️ 詞庫設定 ▾]` 緊鄰；`populateDeckSelects()` 加 `tr !== key ? tr : d.label` 防呆並補齊 `ja_daily_3000` / `ko_daily_3000` / `es_daily_3000` 名稱，不再印出原始 key。
+- `2026-12-26`｜v021 CEFR A1 全球生活核心 600 詞：新增 `js/core_world_vocab_levels.js`（Lv.2–Lv.6 共 500 概念 × 17 國），合計 600 詞 × 17 鍵盤 = 10,200 原創 MIT 詞條；護照升級 `X / 600`、6 階篩選與 `#toggle-wc-unmastered`「只練未掌握」開關；印地語 InScript 不映射 `ऑ`/`ॉ`（U+0949），新增印地語詞彙須避開該字元。

@@ -24,7 +24,7 @@
   <meta name="author" content="TaiOne">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Typing Studio — Free Offline Touch Typing Tutor &amp; Speed Test (17 Keyboards, No Ads)</title>
-  <meta name="description" content="Free, ad-free, 100% offline touch typing tutor and typing speed test by TaiOne. Practice 17 world keyboards with floating guided hands, CEFR A1 World Core 100 vocabulary, real-frequency drills, and zero sign-up.">
+  <meta name="description" content="Free, ad-free, 100% offline touch typing tutor and typing speed test by TaiOne. Practice 17 world keyboards with floating guided hands, CEFR A1 World Survival Core 600 vocabulary, real-frequency drills, and zero sign-up.">
   <meta name="keywords" content="touch typing tutor, typing test, typing speed test, free typing practice, offline typing, ad-free typing, 17 keyboards, Zhuyin typing, 中打練習, 注音打字練習, Bopomofo, WPM, TaiOne">
 
 
@@ -1768,18 +1768,22 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
           <button id="btn-quick-weak" type="button" data-i18n="quickWeakBtn" class="px-2.5 py-0.5 rounded-lg border border-slate-400/30 hover:border-amber-500 text-xs sm:text-sm font-bold transition cursor-pointer">🎯 弱鍵強化</button>
         </div>
 
-        <!-- 🌍 全球生活核心 100 詞「出國生存護照」專屬進度與 6 大主題快篩列（僅選中 world_core_100 時顯示） -->
+        <!-- 🌍 CEFR A1 全球生活核心 600 詞「出國生存護照」專屬進度、6 階篩選與只練未掌握開關 -->
         <div id="world-core-bar" class="hidden flex items-center justify-center gap-2 flex-wrap text-xs">
-          <span id="world-core-progress-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 font-black tabular-nums">🌍 0 / 100</span>
+          <span id="world-core-progress-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 font-black tabular-nums">🌍 0 / 600</span>
           <select id="world-core-cat-select" class="text-xs font-bold rounded-lg px-2 py-0.5 border border-emerald-500/35 bg-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
-            <option value="all" data-i18n="wcCatAll">🌍 全部 100 詞</option>
-            <option value="greet" data-i18n="wcCatGreet">👋 禮貌與問答 (18)</option>
-            <option value="verb" data-i18n="wcCatVerb">⚡ 核心動詞 (22)</option>
-            <option value="food" data-i18n="wcCatFood">🍜 飲食餐廳 (16)</option>
-            <option value="place" data-i18n="wcCatPlace">🚆 交通地點 (18)</option>
-            <option value="time" data-i18n="wcCatTime">🕒 時間購物 (14)</option>
-            <option value="state" data-i18n="wcCatState">🆘 狀態緊急 (12)</option>
+            <option value="all" data-i18n="wcCatAll">🌍 全部 600 詞 (CEFR A1)</option>
+            <option value="lv1" data-i18n="wcLv1">Lv.1 落地生存 (1–100)</option>
+            <option value="lv2" data-i18n="wcLv2">Lv.2 數字時間與餐桌 (101–200)</option>
+            <option value="lv3" data-i18n="wcLv3">Lv.3 旅行交通與住宿 (201–300)</option>
+            <option value="lv4" data-i18n="wcLv4">Lv.4 身體看病與求助 (301–400)</option>
+            <option value="lv5" data-i18n="wcLv5">Lv.5 居家家人與天氣 (401–500)</option>
+            <option value="lv6" data-i18n="wcLv6">Lv.6 對話黏著與表達 (501–600)</option>
           </select>
+          <label class="inline-flex items-center gap-1 cursor-pointer select-none px-2 py-0.5 rounded-lg border border-slate-400/30 hover:border-emerald-500 font-bold">
+            <input type="checkbox" id="toggle-wc-unmastered" class="w-3.5 h-3.5 accent-emerald-600 cursor-pointer">
+            <span data-i18n="wcUnmasteredOnly">🎯 只練未掌握</span>
+          </label>
           <button id="btn-world-core-share" type="button" data-i18n="wcShareBtn" class="px-2.5 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/35 font-bold transition cursor-pointer">✨ 曬生存護照</button>
         </div>
 
@@ -40614,6 +40618,138 @@ const GLOBAL_I18N_EXTRA = {
 })();
 
 
+// === V021_CEFR_A1_600_I18N ===
+(function () {
+  const v021Patch = {
+    'zh-TW': {
+      worldCoreDeck: '🌍 全球生活核心 600 詞 (CEFR A1)',
+      wcCatAll: '🌍 全部 600 詞 (CEFR A1)',
+      wcLv1: 'Lv.1 落地生存 (1–100)',
+      wcLv2: 'Lv.2 數字時間與餐桌 (101–200)',
+      wcLv3: 'Lv.3 旅行交通與住宿 (201–300)',
+      wcLv4: 'Lv.4 身體看病與求助 (301–400)',
+      wcLv5: 'Lv.5 居家家人與天氣 (401–500)',
+      wcLv6: 'Lv.6 對話黏著與表達 (501–600)',
+      wcUnmasteredOnly: '🎯 只練未掌握'
+    },
+    'en': {
+      worldCoreDeck: '🌍 World Survival Core 600 Words (CEFR A1)',
+      wcCatAll: '🌍 All 600 Words (CEFR A1)',
+      wcLv1: 'Lv.1 Arrival & Survival (1–100)',
+      wcLv2: 'Lv.2 Numbers, Time & Dining (101–200)',
+      wcLv3: 'Lv.3 Travel, Transit & Stay (201–300)',
+      wcLv4: 'Lv.4 Body, Health & Help (301–400)',
+      wcLv5: 'Lv.5 Home, Family & Weather (401–500)',
+      wcLv6: 'Lv.6 Conversation Glue (501–600)',
+      wcUnmasteredOnly: '🎯 Unmastered Only'
+    },
+    'zh-CN': {
+      worldCoreDeck: '🌍 全球生活核心 600 词 (CEFR A1)', wcCatAll: '🌍 全部 600 词 (CEFR A1)',
+      wcLv1: 'Lv.1 落地生存 (1–100)', wcLv2: 'Lv.2 数字时间与餐桌 (101–200)', wcLv3: 'Lv.3 旅行交通与住宿 (201–300)',
+      wcLv4: 'Lv.4 身体看病与求助 (301–400)', wcLv5: 'Lv.5 居家家人与天气 (401–500)', wcLv6: 'Lv.6 对话粘着与表达 (501–600)',
+      wcUnmasteredOnly: '🎯 只练未掌握'
+    },
+    'ja': {
+      worldCoreDeck: '🌍 世界サバイバル基本600語 (CEFR A1)', wcCatAll: '🌍 全600語 (CEFR A1)',
+      wcLv1: 'Lv.1 到着・サバイバル (1–100)', wcLv2: 'Lv.2 数字・時間・食事 (101–200)', wcLv3: 'Lv.3 旅行・交通・宿泊 (201–300)',
+      wcLv4: 'Lv.4 体・病院・緊急 (301–400)', wcLv5: 'Lv.5 家・家族・天気 (401–500)', wcLv6: 'Lv.6 会話表現・接続 (501–600)',
+      wcUnmasteredOnly: '🎯 未習得のみ'
+    },
+    'ko': {
+      worldCoreDeck: '🌍 글로벌 생활 핵심 600단어 (CEFR A1)', wcCatAll: '🌍 전체 600단어 (CEFR A1)',
+      wcLv1: 'Lv.1 기초 생존 (1–100)', wcLv2: 'Lv.2 숫자·시간·식사 (101–200)', wcLv3: 'Lv.3 여행·교통·숙소 (201–300)',
+      wcLv4: 'Lv.4 신체·병원·긴급 (301–400)', wcLv5: 'Lv.5 집·가족·날씨 (401–500)', wcLv6: 'Lv.6 대화 연결·표현 (501–600)',
+      wcUnmasteredOnly: '🎯 미숙달만 연습'
+    },
+    'es': {
+      worldCoreDeck: '🌍 600 Palabras Esenciales (CEFR A1)', wcCatAll: '🌍 Todas 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Supervivencia (1–100)', wcLv2: 'Lv.2 Números y Comida (101–200)', wcLv3: 'Lv.3 Viaje y Hotel (201–300)',
+      wcLv4: 'Lv.4 Salud y Ayuda (301–400)', wcLv5: 'Lv.5 Hogar y Clima (401–500)', wcLv6: 'Lv.6 Conversación (501–600)',
+      wcUnmasteredOnly: '🎯 Solo pendientes'
+    },
+    'pt': {
+      worldCoreDeck: '🌍 600 Palavras Essenciais (CEFR A1)', wcCatAll: '🌍 Todas 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Sobrevivência (1–100)', wcLv2: 'Lv.2 Números e Mesa (101–200)', wcLv3: 'Lv.3 Viagem e Hotel (201–300)',
+      wcLv4: 'Lv.4 Saúde e Ajuda (301–400)', wcLv5: 'Lv.5 Casa e Clima (401–500)', wcLv6: 'Lv.6 Conversação (501–600)',
+      wcUnmasteredOnly: '🎯 Só não dominadas'
+    },
+    'id': {
+      worldCoreDeck: '🌍 600 Kata Inti Kehidupan (CEFR A1)', wcCatAll: '🌍 Semua 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Bertahan (1–100)', wcLv2: 'Lv.2 Angka & Makan (101–200)', wcLv3: 'Lv.3 Wisata & Hotel (201–300)',
+      wcLv4: 'Lv.4 Tubuh & Darurat (301–400)', wcLv5: 'Lv.5 Rumah & Cuaca (401–500)', wcLv6: 'Lv.6 Percakapan (501–600)',
+      wcUnmasteredOnly: '🎯 Belum dikuasai'
+    },
+    'vi': {
+      worldCoreDeck: '🌍 600 Từ Cốt Lõi Giao Tiếp (CEFR A1)', wcCatAll: '🌍 Tất cả 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Sinh tồn (1–100)', wcLv2: 'Lv.2 Số & Ẩm thực (101–200)', wcLv3: 'Lv.3 Du lịch & Lưu trú (201–300)',
+      wcLv4: 'Lv.4 Sức khỏe & Khẩn cấp (301–400)', wcLv5: 'Lv.5 Gia đình & Thời tiết (401–500)', wcLv6: 'Lv.6 Kết nối hội thoại (501–600)',
+      wcUnmasteredOnly: '🎯 Chỉ từ chưa thuộc'
+    },
+    'de': {
+      worldCoreDeck: '🌍 600 Welt-Grundwörter (CEFR A1)', wcCatAll: '🌍 Alle 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Ankunft (1–100)', wcLv2: 'Lv.2 Zahlen & Essen (101–200)', wcLv3: 'Lv.3 Reise & Hotel (201–300)',
+      wcLv4: 'Lv.4 Körper & Hilfe (301–400)', wcLv5: 'Lv.5 Familie & Wetter (401–500)', wcLv6: 'Lv.6 Gespräch (501–600)',
+      wcUnmasteredOnly: '🎯 Nur offene Wörter'
+    },
+    'fr': {
+      worldCoreDeck: '🌍 600 Mots Essentiels (CEFR A1)', wcCatAll: '🌍 Les 600 mots (CEFR A1)',
+      wcLv1: 'Lv.1 Survie (1–100)', wcLv2: 'Lv.2 Chiffres & Repas (101–200)', wcLv3: 'Lv.3 Voyage & Hôtel (201–300)',
+      wcLv4: 'Lv.4 Santé & Secours (301–400)', wcLv5: 'Lv.5 Maison & Météo (401–500)', wcLv6: 'Lv.6 Conversation (501–600)',
+      wcUnmasteredOnly: '🎯 Non maîtrisés'
+    },
+    'it': {
+      worldCoreDeck: '🌍 600 Parole Essenziali (CEFR A1)', wcCatAll: '🌍 Tutte 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Sopravvivenza (1–100)', wcLv2: 'Lv.2 Numeri e Tavola (101–200)', wcLv3: 'Lv.3 Viaggio e Hotel (201–300)',
+      wcLv4: 'Lv.4 Salute e Aiuto (301–400)', wcLv5: 'Lv.5 Casa e Meteo (401–500)', wcLv6: 'Lv.6 Conversazione (501–600)',
+      wcUnmasteredOnly: '🎯 Solo da imparare'
+    },
+    'tr': {
+      worldCoreDeck: '🌍 600 Temel Yaşam Kelimesi (CEFR A1)', wcCatAll: '🌍 Tümü 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Hayatta Kalma (1–100)', wcLv2: 'Lv.2 Sayı ve Yemek (101–200)', wcLv3: 'Lv.3 Seyahat ve Otel (201–300)',
+      wcLv4: 'Lv.4 Sağlık ve Acil (301–400)', wcLv5: 'Lv.5 Ev ve Hava (401–500)', wcLv6: 'Lv.6 Sohbet Bağları (501–600)',
+      wcUnmasteredOnly: '🎯 Sadece bilmediklerim'
+    },
+    'ru': {
+      worldCoreDeck: '🌍 600 базовых слов для жизни (CEFR A1)', wcCatAll: '🌍 Все 600 (CEFR A1)',
+      wcLv1: 'Lv.1 Выживание (1–100)', wcLv2: 'Lv.2 Числа и Еда (101–200)', wcLv3: 'Lv.3 Поездка и Отель (201–300)',
+      wcLv4: 'Lv.4 Здоровье (301–400)', wcLv5: 'Lv.5 Дом и Погода (401–500)', wcLv6: 'Lv.6 Общение (501–600)',
+      wcUnmasteredOnly: '🎯 Только неизученные'
+    },
+    'ar': {
+      worldCoreDeck: '🌍 أهم 600 كلمة للحياة (CEFR A1)', wcCatAll: '🌍 الكل 600 (CEFR A1)',
+      wcLv1: 'Lv.1 أساسيات (1–100)', wcLv2: 'Lv.2 الأرقام والطعام (101–200)', wcLv3: 'Lv.3 السفر والفندق (201–300)',
+      wcLv4: 'Lv.4 الصحة والطوارئ (301–400)', wcLv5: 'Lv.5 المنزل والطقس (401–500)', wcLv6: 'Lv.6 روابط المحادثة (501–600)',
+      wcUnmasteredOnly: '🎯 غير المتقنة فقط'
+    },
+    'hi': {
+      worldCoreDeck: '🌍 विश्व जीवन मुख्य 600 शब्द (CEFR A1)', wcCatAll: '🌍 सभी 600 (CEFR A1)',
+      wcLv1: 'Lv.1 बुनियादी (1–100)', wcLv2: 'Lv.2 संख्या व भोजन (101–200)', wcLv3: 'Lv.3 यात्रा व होटल (201–300)',
+      wcLv4: 'Lv.4 स्वास्थ्य व मदद (301–400)', wcLv5: 'Lv.5 घर व मौसम (401–500)', wcLv6: 'Lv.6 संवाद शब्द (501–600)',
+      wcUnmasteredOnly: '🎯 केवल अधूरे शब्द'
+    },
+    'th': {
+      worldCoreDeck: '🌍 600 คำศัพท์หลักใช้ชีวิตทั่วโลก (CEFR A1)', wcCatAll: '🌍 ทั้งหมด 600 (CEFR A1)',
+      wcLv1: 'Lv.1 เอาตัวรอด (1–100)', wcLv2: 'Lv.2 ตัวเลขและอาหาร (101–200)', wcLv3: 'Lv.3 เดินทางและที่พัก (201–300)',
+      wcLv4: 'Lv.4 ร่างกายและฉุกเฉิน (301–400)', wcLv5: 'Lv.5 บ้านและอากาศ (401–500)', wcLv6: 'Lv.6 คำเชื่อมสนทนา (501–600)',
+      wcUnmasteredOnly: '🎯 เฉพาะคำที่ยังไม่ผ่าน'
+    },
+    'bn': {
+      worldCoreDeck: '🌍 বিশ্ব জীবনযাত্রার মূল ৬০০ শব্দ (CEFR A1)', wcCatAll: '🌍 সব ৬০০ (CEFR A1)',
+      wcLv1: 'Lv.1 মৌলিক (1–100)', wcLv2: 'Lv.2 সংখ্যা ও খাবার (101–200)', wcLv3: 'Lv.3 ভ্রমণ ও হোটেল (201–300)',
+      wcLv4: 'Lv.4 স্বাস্থ্য ও সাহায্য (301–400)', wcLv5: 'Lv.5 বাড়ি ও আবহাওয়া (401–500)', wcLv6: 'Lv.6 কথোপকথন (501–600)',
+      wcUnmasteredOnly: '🎯 শুধু বাকি শব্দ'
+    }
+  };
+  for (const [lang, obj] of Object.entries(v021Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();
+
+
 /* === js/gloss_matrix.js === */
 // =============================================================================
 // 17x17 跨語言詞彙釋義矩陣 (Cross-Language Word Gloss Matrix)
@@ -52993,6 +53129,538 @@ function stripUntypableHomeworkContent(data, romajiStyle = 'hepburn') {
 }
 
 
+/* === js/core_world_vocab_levels.js === */
+/**
+ * ============================================================
+ * CEFR A1 全球生活核心 600 詞 — Lv.2～Lv.6（第 101–600 詞 × 17 國平行對照）
+ * 100% 原創整理（MIT License），零第三方授權限制。
+ * 欄位順序：[en, [zhTW, [zhuyin...]], [ja, kana], ko, es, [zhCN, pinyin], pt, id, vi, de, fr, it, tr, ru, ar, hi, th]
+ * ============================================================
+ */
+
+// ── Lv.2（101–200）：數字、時間與餐桌 (100) ──
+const WORLD_CORE_LV2_RAW = [
+  ['zero',       ['零', ['ㄌㄧㄥˊ']],               ['ゼロ', 'ぜろ'],             '영',       'cero',       ['零', 'ling'],          'zero',      'nol',       'không',     'null',      'zéro',      'zero',      'sıfır',     'ноль',      'صفر',       'शून्य',     'ศูนย์'],
+  ['four',       ['四', ['ㄙˋ']],                   ['四', 'よん'],               '넷',       'cuatro',     ['四', 'si'],            'quatro',    'empat',     'bốn',       'vier',      'quatre',    'quattro',   'dört',      'четыре',    'أربعة',     'चार',       'สี่'],
+  ['five',       ['五', ['ㄨˇ']],                   ['五', 'ご'],                 '다섯',     'cinco',      ['五', 'wu'],            'cinco',     'lima',      'năm',       'fünf',      'cinq',      'cinque',    'beş',       'пять',      'خمسة',      'पाँच',      'ห้า'],
+  ['six',        ['六', ['ㄌㄧㄡˋ']],               ['六', 'ろく'],               '여섯',     'seis',       ['六', 'liu'],           'seis',      'enam',      'sáu',       'sechs',     'six',       'sei',       'altı',      'шесть',     'ستة',       'छह',        'หก'],
+  ['seven',      ['七', ['ㄑㄧ ']],                 ['七', 'なな'],               '일곱',     'siete',      ['七', 'qi'],            'sete',      'tujuh',     'bảy',       'sieben',    'sept',      'sette',     'yedi',      'семь',      'سبعة',      'सात',       'เจ็ด'],
+  ['eight',      ['八', ['ㄅㄚ ']],                 ['八', 'はち'],               '여덟',     'ocho',       ['八', 'ba'],            'oito',      'delapan',   'tám',       'acht',      'huit',      'otto',      'sekiz',     'восемь',    'ثمانية',    'आठ',        'แปด'],
+  ['nine',       ['九', ['ㄐㄧㄡˇ']],               ['九', 'きゅう'],             '아홉',     'nueve',      ['九', 'jiu'],           'nove',      'sembilan',  'chín',      'neun',      'neuf',      'nove',      'dokuz',     'девять',    'تسعة',      'नौ',        'เก้า'],
+  ['ten',        ['十', ['ㄕˊ']],                   ['十', 'じゅう'],             '열',       'diez',       ['十', 'shi'],           'dez',       'sepuluh',   'mười',      'zehn',      'dix',       'dieci',     'on',        'десять',    'عشرة',      'दस',        'สิบ'],
+  ['twenty',     ['二十', ['ㄦˋ','ㄕˊ']],           ['二十', 'にじゅう'],         '스물',     'veinte',     ['二十', 'ershi'],       'vinte',     'duapuluh',  'hai mươi',  'zwanzig',   'vingt',     'venti',     'yirmi',     'двадцать',  'عشرون',     'बीस',       'ยี่สิบ'],
+  ['fifty',      ['五十', ['ㄨˇ','ㄕˊ']],           ['五十', 'ごじゅう'],         '쉰',       'cincuenta',  ['五十', 'wushi'],       'cinquenta', 'limapuluh', 'năm mươi',  'fünfzig',   'cinquante', 'cinquanta', 'elli',      'пятьдесят', 'خمسون',     'पचास',      'ห้าสิบ'],
+  ['hundred',    ['百', ['ㄅㄞˇ']],                 ['百', 'ひゃく'],             '백',       'cien',       ['百', 'bai'],           'cem',       'seratus',   'trăm',      'hundert',   'cent',      'cento',     'yüz',       'сто',       'مائة',      'सौ',        'ร้อย'],
+  ['thousand',   ['千', ['ㄑㄧㄢ ']],               ['千', 'せん'],               '천',       'mil',        ['千', 'qian'],          'mil',       'seribu',    'nghìn',     'tausend',   'mille',     'mille',     'bin',       'тысяча',    'ألف',       'हज़ार',      'พัน'],
+  ['half',       ['一半', ['ㄧˊ','ㄅㄢˋ']],         ['半分', 'はんぶん'],         '절반',     'mitad',      ['一半', 'yiban'],       'metade',    'setengah',  'nửa',       'hälfte',    'moitié',    'metà',      'yarım',     'половина',  'نصف',       'आधा',       'ครึ่ง'],
+  ['first',      ['第一', ['ㄉㄧˋ','ㄧ ']],         ['最初', 'さいしょ'],         '첫째',     'primero',    ['第一', 'diyi'],        'primeiro',  'pertama',   'đầu tiên',  'erste',     'premier',   'primo',     'ilk',       'первый',    'أول',       'पहला',      'แรก'],
+  ['second',     ['第二', ['ㄉㄧˋ','ㄦˋ']],         ['二番', 'にばん'],           '둘째',     'segundo',    ['第二', 'dier'],        'segundo',   'kedua',     'thứ hai',   'zweite',    'deuxième',  'secondo',   'ikinci',    'второй',    'ثاني',      'दूसरा',     'ที่สอง'],
+  ['last',       ['最後', ['ㄗㄨㄟˋ','ㄏㄡˋ']],     ['最後', 'さいご'],           '마지막',   'último',     ['最后', 'zuihou'],      'último',    'terakhir',  'cuối cùng', 'letzte',    'dernier',   'ultimo',    'son',       'последний', 'أخير',      'अंतिम',     'สุดท้าย'],
+  ['monday',     ['星期一', ['ㄒㄧㄥ ','ㄑㄧˊ','ㄧ ']], ['月曜', 'げつよう'],     '월요일',   'lunes',      ['周一', 'zhouyi'],      'segunda',   'senin',     'thứ hai',   'montag',    'lundi',     'lunedì',    'pazartesi', 'понедельник','الاثنين',   'सोमवार',    'วันจันทร์'],
+  ['tuesday',    ['星期二', ['ㄒㄧㄥ ','ㄑㄧˊ','ㄦˋ']], ['火曜', 'かよう'],       '화요일',   'martes',     ['周二', 'zhouer'],      'terça',     'selasa',    'thứ ba',    'dienstag',  'mardi',     'martedì',   'salı',      'вторник',   'الثلاثاء',  'मंगलवार',   'วันอังคาร'],
+  ['wednesday',  ['星期三', ['ㄒㄧㄥ ','ㄑㄧˊ','ㄙㄢ ']], ['水曜', 'すいよう'],   '수요일',   'miércoles',  ['周三', 'zhousan'],     'quarta',    'rabu',      'thứ tư',    'mittwoch',  'mercredi',  'mercoledì', 'çarşamba',  'среда',     'الأربعاء',  'बुधवार',    'วันพุธ'],
+  ['thursday',   ['星期四', ['ㄒㄧㄥ ','ㄑㄧˊ','ㄙˋ']], ['木曜', 'もくよう'],     '목요일',   'jueves',     ['周四', 'zhousi'],      'quinta',    'kamis',     'thứ năm',   'donnerstag','jeudi',     'giovedì',   'perşembe',  'четверг',   'الخميس',    'गुरुवार',   'วันพฤหัส'],
+  ['friday',     ['星期五', ['ㄒㄧㄥ ','ㄑㄧˊ','ㄨˇ']], ['金曜', 'きんよう'],     '금요일',   'viernes',    ['周五', 'zhouwu'],      'sexta',     'jumat',     'thứ sáu',   'freitag',   'vendredi',  'venerdì',   'cuma',      'пятница',   'الجمعة',    'शुक्रवार',  'วันศุกร์'],
+  ['saturday',   ['星期六', ['ㄒㄧㄥ ','ㄑㄧˊ','ㄌㄧㄡˋ']], ['土曜', 'どよう'],   '토요일',   'sábado',     ['周六', 'zhouliu'],     'sábado',    'sabtu',     'thứ bảy',   'samstag',   'samedi',    'sabato',    'cumartesi', 'суббота',   'السبت',     'शनिवार',    'วันเสาร์'],
+  ['sunday',     ['星期日', ['ㄒㄧㄥ ','ㄑㄧˊ','ㄖˋ']], ['日曜', 'にちよう'],     '일요일',   'domingo',    ['周日', 'zhouri'],      'domingo',   'minggu',    'chủ nhật',  'sonntag',   'dimanche',  'domenica',  'pazar',     'воскресенье','الأحد',    'रविवार',    'วันอาทิตย์'],
+  ['week',       ['星期', ['ㄒㄧㄥ ','ㄑㄧˊ']],     ['週間', 'しゅうかん'],       '주',       'semana',     ['星期', 'xingqi'],      'semana',    'minggu',    'tuần',      'woche',     'semaine',   'settimana', 'hafta',     'неделя',    'أسبوع',     'सप्ताह',    'สัปดาห์'],
+  ['month',      ['月', ['ㄩㄝˋ']],                 ['月', 'つき'],               '달',       'mes',        ['月', 'yue'],           'mês',       'bulan',     'tháng',     'monat',     'mois',      'mese',      'ay',        'месяц',     'شهر',       'महीना',     'เดือน'],
+  ['year',       ['年', ['ㄋㄧㄢˊ']],               ['年', 'とし'],               '년',       'año',        ['年', 'nian'],          'ano',       'tahun',     'năm',       'jahr',      'année',     'anno',      'yıl',       'год',       'سنة',       'साल',       'ปี'],
+  ['hour',       ['小時', ['ㄒㄧㄠˇ','ㄕˊ']],       ['時間', 'じかん'],           '시간',     'hora',       ['小时', 'xiaoshi'],     'hora',      'jam',       'giờ',       'stunde',    'heure',     'ora',       'saat',      'час',       'ساعة',      'घंटा',      'ชั่วโมง'],
+  ['minute',     ['分鐘', ['ㄈㄣ ','ㄓㄨㄥ ']],     ['分', 'ふん'],               '분',       'minuto',     ['分钟', 'fenzhong'],    'minuto',    'menit',     'phút',      'minute',    'minute',    'minuto',    'dakika',    'минута',    'دقيقة',     'मिनट',      'นาที'],
+  ['afternoon',  ['下午', ['ㄒㄧㄚˋ','ㄨˇ']],       ['午後', 'ごご'],             '오후',     'tarde',      ['下午', 'xiawu'],       'tarde',     'sore',      'chiều',     'nachmittag','après',     'pomeriggio','öğleden',   'день',      'عصر',       'दोपहर',     'บ่าย'],
+  ['evening',    ['傍晚', ['ㄅㄤ ','ㄨㄢˇ']],       ['夕方', 'ゆうがた'],         '저녁',     'noche',      ['傍晚', 'bangwan'],     'noitinha',  'petang',    'tối',       'abend',     'soir',      'sera',      'akşam',     'вечер',     'مساء',      'शाम',       'เย็น'],
+  ['weekend',    ['週末', ['ㄓㄡ ','ㄇㄛˋ']],       ['週末', 'しゅうまつ'],       '주말',     'finde',      ['周末', 'zhoumo'],      'fim',       'akhir',     'cuối tuần', 'wochenende','weekend',   'finesettimana','haftasonu','выходные','عطلة',     'सप्ताहांत',  'สุดสัปดาห์'],
+  ['early',      ['早', ['ㄗㄠˇ']],                 ['早い', 'はやい'],           '일찍',     'temprano',   ['早', 'zao'],           'cedo',      'awal',      'sớm',       'früh',      'tôt',       'presto',    'erken',     'рано',      'مبكرا',     'जल्दी',     'เช้า'],
+  ['late',       ['晚', ['ㄨㄢˇ']],                 ['遅い', 'おそい'],           '늦다',     'tarde',      ['晚', 'wan'],           'atrasado',  'telat',     'muộn',      'spät',      'tard',      'tardi',     'geç',       'поздно',    'متأخر',     'देर',       'สาย'],
+  ['soon',       ['很快', ['ㄏㄣˇ','ㄎㄨㄞˋ']],     ['すぐ', 'すぐ'],             '곧',       'pronto',     ['很快', 'henkuai'],     'breve',     'segera',    'sắp',       'bald',      'bientôt',   'presto',    'yakında',   'скоро',     'قريبا',     'शीघ्र',     'เร็วๆนี้'],
+  ['spring',     ['春天', ['ㄔㄨㄣ ','ㄊㄧㄢ ']],   ['春', 'はる'],               '봄',       'primavera',  ['春天', 'chuntian'],    'primavera', 'semi',      'mùa xuân',  'frühling',  'printemps', 'primavera', 'ilkbahar',  'весна',     'ربيع',      'वसंत',      'ใบไม้ผลิ'],
+  ['summer',     ['夏天', ['ㄒㄧㄚˋ','ㄊㄧㄢ ']],   ['夏', 'なつ'],               '여름',     'verano',     ['夏天', 'xiatian'],     'verão',     'panas',     'mùa hè',    'sommer',    'été',       'estate',    'yaz',       'лето',      'صيف',       'गर्मी',     'ฤดูร้อน'],
+  ['autumn',     ['秋天', ['ㄑㄧㄡ ','ㄊㄧㄢ ']],   ['秋', 'あき'],               '가을',     'otoño',      ['秋天', 'qiutian'],     'outono',    'gugur',     'mùa thu',   'herbst',    'automne',   'autunno',   'sonbahar',  'осень',     'خريف',      'शरद',       'ใบไม้ร่วง'],
+  ['winter',     ['冬天', ['ㄉㄨㄥ ','ㄊㄧㄢ ']],   ['冬', 'ふゆ'],               '겨울',     'invierno',   ['冬天', 'dongtian'],    'inverno',   'dingin',    'mùa đông',  'winter',    'hiver',     'inverno',   'kış',       'зима',      'شتاء',      'सर्दी',     'ฤดูหนาว'],
+  ['breakfast',  ['早餐', ['ㄗㄠˇ','ㄘㄢ ']],       ['朝食', 'ちょうしょく'],     '아침밥',   'desayuno',   ['早餐', 'zaocan'],      'café',      'sarapan',   'bữa sáng',  'frühstück', 'déjeuner',  'colazione', 'kahvaltı',  'завтрак',   'فطور',      'नाश्ता',    'อาหารเช้า'],
+  ['lunch',      ['午餐', ['ㄨˇ','ㄘㄢ ']],         ['昼食', 'ちゅうしょく'],     '점심',     'almuerzo',   ['午餐', 'wucan'],       'almoço',    'siang',     'bữa trưa',  'mittag',    'repas',     'pranzo',    'öğle',      'обед',      'غداء',      'दोपहरभोजन', 'อาหารเที่ยง'],
+  ['dinner',     ['晚餐', ['ㄨㄢˇ','ㄘㄢ ']],       ['夕食', 'ゆうしょく'],       '저녁밥',   'cena',       ['晚餐', 'wancan'],      'jantar',    'malam',     'bữa tối',   'abendessen','dîner',     'cena',      'akşam',     'ужин',      'عشاء',      'रातभोजन',   'อาหารเย็น'],
+  ['restaurant', ['餐廳', ['ㄘㄢ ','ㄊㄧㄥ ']],     ['食堂', 'しょくどう'],       '식당',     'restaurante',['餐厅', 'canting'],     'restaurante','restoran', 'nhà hàng',  'lokal',     'bistro',    'trattoria', 'lokanta',   'ресторан',  'مطعم',      'रेस्तरां',  'ร้านอาหาร'],
+  ['cafe',       ['咖啡廳', ['ㄎㄚ ','ㄈㄟ ','ㄊㄧㄥ ']], ['カフェ', 'かふぇ'],   '카페',     'cafetería',  ['咖啡馆', 'kafeiguan'], 'cafeteria', 'kafe',      'quán cà phê','café',     'café',      'caffetteria','kafe',     'кафе',      'مقهى',      'कैफे',      'คาเฟ่'],
+  ['table',      ['桌子', ['ㄓㄨㄛ ','ㄗ˙']],       ['机', 'つくえ'],             '탁자',     'mesa',       ['桌子', 'zhuozi'],      'mesa',      'meja',      'bàn',       'tisch',     'table',     'tavolo',    'masa',      'стол',      'طاولة',     'मेज़',      'โต๊ะ'],
+  ['chair',      ['椅子', ['ㄧˇ','ㄗ˙']],           ['椅子', 'いす'],             '의자',     'silla',      ['椅子', 'yizi'],        'cadeira',   'kursi',     'ghế',       'stuhl',     'chaise',    'sedia',     'sandalye',  'стул',      'كرسي',      'कुर्सी',    'เก้าอี้'],
+  ['cup',        ['杯子', ['ㄅㄟ ','ㄗ˙']],         ['コップ', 'こっぷ'],         '컵',       'taza',       ['杯子', 'beizi'],       'copo',      'gelas',     'cốc',       'tasse',     'tasse',     'tazza',     'fincan',    'чашка',     'كوب',       'कप',        'แก้ว'],
+  ['plate',      ['盤子', ['ㄆㄢˊ','ㄗ˙']],         ['皿', 'さら'],               '접시',     'plato',      ['盘子', 'panzi'],       'prato',     'piring',    'đĩa',       'teller',    'assiette',  'piatto',    'tabak',     'тарелка',   'طبق',       'थाली',      'จาน'],
+  ['spoon',      ['湯匙', ['ㄊㄤ ','ㄔˊ']],         ['スプーン', 'すぷーん'],     '숟가락',   'cuchara',    ['勺子', 'shaozi'],      'colher',    'sendok',    'thìa',      'löffel',    'cuillère',  'cucchiaio', 'kaşık',     'ложка',     'ملعقة',     'चम्मच',     'ช้อน'],
+  ['fork',       ['叉子', ['ㄔㄚ ','ㄗ˙']],         ['フォーク', 'ふぉーく'],     '포크',     'tenedor',    ['叉子', 'chazi'],       'garfo',     'garpu',     'nĩa',       'gabel',     'fourchette','forchetta', 'çatal',     'вилка',     'شوكة',      'काँटा',     'ส้อม'],
+  ['knife',      ['刀子', ['ㄉㄠ ','ㄗ˙']],         ['ナイフ', 'ないふ'],         '칼',       'cuchillo',   ['刀子', 'daozi'],       'faca',      'pisau',     'dao',       'messer',    'couteau',   'coltello',  'bıçak',     'нож',       'سكين',      'चाकू',      'มีด'],
+  ['chopsticks', ['筷子', ['ㄎㄨㄞˋ','ㄗ˙']],       ['箸', 'はし'],               '젓가락',   'palillos',   ['筷子', 'kuaizi'],      'palitos',   'sumpit',    'đũa',       'stäbchen',  'baguettes', 'bacchette', 'çubuk',     'палочки',   'عيدان',     'चापस्टिक',   'ตะเกียบ'],
+  ['bottle',     ['瓶子', ['ㄆㄧㄥˊ','ㄗ˙']],       ['瓶', 'びん'],               '병',       'botella',    ['瓶子', 'pingzi'],      'garrafa',   'botol',     'chai',      'flasche',   'bouteille', 'bottiglia', 'şişe',      'бутылка',   'زجاجة',     'बोतल',      'ขวด'],
+  ['soup',       ['湯', ['ㄊㄤ ']],                 ['スープ', 'すーぷ'],         '국',       'sopa',       ['汤', 'tang'],          'sopa',      'sup',       'súp',       'suppe',     'soupe',     'zuppa',     'çorba',     'суп',       'حساء',      'सूप',       'ซุป'],
+  ['noodle',     ['麵', ['ㄇㄧㄢˋ']],               ['麺', 'めん'],               '면',       'fideo',      ['面条', 'miantiao'],    'macarrão',  'mie',       'mì',        'nudel',     'nouille',   'pasta',     'erişte',    'лапша',     'معكرونة',   'नूडल',      'ก๋วยเตี๋ยว'],
+  ['egg',        ['蛋', ['ㄉㄢˋ']],                 ['卵', 'たまご'],             '계란',     'huevo',      ['鸡蛋', 'jidan'],       'ovo',       'telur',     'trứng',     'ei',        'oeuf',      'uovo',      'yumurta',   'яйцо',      'بيض',       'अंडा',      'ไข่'],
+  ['chicken',    ['雞肉', ['ㄐㄧ ','ㄖㄡˋ']],       ['鶏肉', 'とりにく'],         '닭고기',   'pollo',      ['鸡肉', 'jirou'],       'frango',    'ayam',      'gà',        'huhn',      'poulet',    'pollo',     'tavuk',     'курица',    'دجاج',      'मुर्गी',    'ไก่'],
+  ['pork',       ['豬肉', ['ㄓㄨ ','ㄖㄡˋ']],       ['豚肉', 'ぶたにく'],         '돼지고기', 'cerdo',      ['猪肉', 'zhurou'],      'porco',     'babi',      'thịt heo',  'schwein',   'porc',      'maiale',    'domuz',     'свинина',   'خنزير',     'सूअर',      'หมู'],
+  ['beef',       ['牛肉', ['ㄋㄧㄡˊ','ㄖㄡˋ']],     ['牛肉', 'ぎゅうにく'],       '소고기',   'res',        ['牛肉', 'niurou'],      'bife',      'sapi',      'thịt bò',   'rind',      'boeuf',     'manzo',     'sığır',     'говядина',  'بقر',       'गोमांस',    'เนื้อวัว'],
+  ['shrimp',     ['蝦子', ['ㄒㄧㄚ ','ㄗ˙']],       ['海老', 'えび'],             '새우',     'camarón',    ['虾', 'xia'],           'camarão',   'udang',     'tôm',       'garnele',   'crevette',  'gambero',   'karides',   'креветка',  'جمبري',     'झींगा',     'กุ้ง'],
+  ['salad',      ['沙拉', ['ㄕㄚ ','ㄌㄚ ']],       ['サラダ', 'さらだ'],         '샐러드',   'ensalada',   ['沙拉', 'shala'],       'salada',    'salad',     'sa lát',    'salat',     'salade',    'insalata',  'salata',    'салат',     'سلطة',      'सलाद',      'สลัด'],
+  ['apple',      ['蘋果', ['ㄆㄧㄥˊ','ㄍㄨㄛˇ']],   ['林檎', 'りんご'],           '사과',     'manzana',    ['苹果', 'pingguo'],     'maçã',      'apel',      'táo',       'apfel',     'pomme',     'mela',      'elma',      'яблоко',    'تفاح',      'सेब',       'แอปเปิ้ล'],
+  ['banana',     ['香蕉', ['ㄒㄧㄤ ','ㄐㄧㄠ ']],   ['バナナ', 'ばなな'],         '바나나',   'plátano',    ['香蕉', 'xiangjiao'],   'banana',    'pisang',    'chuối',     'banane',    'banane',    'banana',    'muz',       'банан',     'موز',       'केला',      'กล้วย'],
+  ['orange',     ['柳橙', ['ㄌㄧㄡˇ','ㄔㄥˊ']],     ['オレンジ', 'おれんじ'],     '오렌지',   'naranja',    ['橙子', 'chengzi'],     'laranja',   'jeruk',     'cam',       'orange',    'orange',    'arancia',   'portakal',  'апельсин',  'برتقال',    'संतरा',     'ส้ม'],
+  ['sugar',      ['糖', ['ㄊㄤˊ']],                 ['砂糖', 'さとう'],           '설탕',     'azúcar',     ['糖', 'tang'],          'açúcar',    'gula',      'đường',     'zucker',    'sucre',     'zucchero',  'şeker',     'сахар',     'سكر',       'चीनी',      'น้ำตาล'],
+  ['salt',       ['鹽', ['ㄧㄢˊ']],                 ['塩', 'しお'],               '소금',     'sal',        ['盐', 'yan'],           'sal',       'garam',     'muối',      'salz',      'sel',       'sale',      'tuz',       'соль',      'ملح',       'नमक',       'เกลือ'],
+  ['pepper',     ['胡椒', ['ㄏㄨˊ','ㄐㄧㄠ ']],     ['胡椒', 'こしょう'],         '후추',     'pimienta',   ['胡椒', 'hujiao'],      'pimenta',   'lada',      'tiêu',      'pfeffer',   'poivre',    'pepe',      'biber',     'перец',     'فلفل',      'मिर्च',     'พริกไทย'],
+  ['oil',        ['油', ['ㄧㄡˊ']],                 ['油', 'あぶら'],             '기름',     'aceite',     ['油', 'you'],           'óleo',      'minyak',    'dầu',       'öl',        'huile',     'olio',      'yağ',       'масло',     'زيت',       'तेल',       'น้ำมัน'],
+  ['butter',     ['奶油', ['ㄋㄞˇ','ㄧㄡˊ']],       ['バター', 'ばたー'],         '버터',     'mantequilla',['黄油', 'huangyou'],    'manteiga',  'mentega',   'bơ',        'butter',    'beurre',    'burro',     'tereyağı',  'масло',     'زبدة',      'मक्खन',     'เนย'],
+  ['cheese',     ['起司', ['ㄑㄧˇ','ㄙ ']],         ['チーズ', 'ちーず'],         '치즈',     'queso',      ['奶酪', 'nailao'],      'queijo',    'keju',      'phô mai',   'käse',      'fromage',   'formaggio', 'peynir',    'сыр',       'جبن',       'पनीर',      'ชีส'],
+  ['cake',       ['蛋糕', ['ㄉㄢˋ','ㄍㄠ ']],       ['ケーキ', 'けーき'],         '케이크',   'pastel',     ['蛋糕', 'dangao'],      'bolo',      'kue',       'bánh ngọt', 'kuchen',    'gâteau',    'torta',     'pasta',     'торт',      'كعكة',      'केक',       'เค้ก'],
+  ['juice',      ['果汁', ['ㄍㄨㄛˇ','ㄓ ']],       ['ジュース', 'じゅーす'],     '주스',     'jugo',       ['果汁', 'guozhi'],      'suco',      'jus',       'nước ép',   'saft',      'jus',       'succo',     'meyve',     'сок',       'عصير',      'रस',        'น้ำผลไม้'],
+  ['beer',       ['啤酒', ['ㄆㄧˊ','ㄐㄧㄡˇ']],     ['ビール', 'びーる'],         '맥주',     'cerveza',    ['啤酒', 'pijiu'],       'cerveja',   'bir',       'bia',       'bier',      'bière',     'birra',     'bira',      'пиво',      'بيرة',      'बीयर',      'เบียร์'],
+  ['wine',       ['紅酒', ['ㄏㄨㄥˊ','ㄐㄧㄡˇ']],   ['ワイン', 'わいん'],         '와인',     'vino',       ['红酒', 'hongjiu'],     'vinho',     'anggur',    'rượu vang', 'wein',      'vin',       'vino',      'şarap',     'вино',      'نبيذ',      'शराब',      'ไวน์'],
+  ['ice',        ['冰', ['ㄅㄧㄥ ']],               ['氷', 'こおり'],             '얼음',     'hielo',      ['冰', 'bing'],          'gelo',      'es',        'đá',        'eis',       'glace',     'ghiaccio',  'buz',       'лед',       'ثلج',       'बर्फ़',     'น้ำแข็ง'],
+  ['spicy',      ['辣', ['ㄌㄚˋ']],                 ['辛い', 'からい'],           '맵다',     'picante',    ['辣', 'la'],            'picante',   'pedas',     'cay',       'scharf',    'épicé',     'piccante',  'acı',       'острый',    'حار',       'तीखा',      'เผ็ด'],
+  ['sweet',      ['甜', ['ㄊㄧㄢˊ']],               ['甘い', 'あまい'],           '달다',     'dulce',      ['甜', 'tian'],          'doce',      'manis',     'ngọt',      'süß',       'sucré',     'dolce',     'tatlı',     'сладкий',   'حلو',       'मीठा',      'หวาน'],
+  ['salty',      ['鹹', ['ㄒㄧㄢˊ']],               ['塩辛い', 'しおからい'],     '짜다',     'salado',     ['咸', 'xian'],          'salgado',   'asin',      'mặn',       'salzig',    'salé',      'salato',    'tuzlu',     'соленый',   'مالح',      'नमकीन',     'เค็ม'],
+  ['sour',       ['酸', ['ㄙㄨㄢ ']],               ['酸っぱい', 'すっぱい'],     '시다',     'ácido',      ['酸', 'suan'],          'azedo',     'asam',      'chua',      'sauer',     'acide',     'aspro',     'ekşi',      'кислый',    'حامض',      'खट्टा',     'เปรี้ยว'],
+  ['bitter',     ['苦', ['ㄎㄨˇ']],                 ['苦い', 'にがい'],           '쓰다',     'amargo',     ['苦', 'ku'],            'amargo',    'pahit',     'đắng',      'bitter',    'amer',      'amaro',     'acı',       'горький',   'مر',        'कड़वा',     'ขม'],
+  ['fresh',      ['新鮮', ['ㄒㄧㄣ ','ㄒㄧㄢ ']],   ['新鮮', 'しんせん'],         '신선한',   'fresco',     ['新鲜', 'xinxian'],     'fresco',    'segar',     'tươi',      'frisch',    'frais',     'fresco',    'taze',      'свежий',    'طازج',      'ताज़ा',     'สด'],
+  ['vegetarian', ['素食', ['ㄙㄨˋ','ㄕˊ']],         ['菜食', 'さいしょく'],       '채식',     'vegetariano',['素食', 'sushi'],       'vegetariano','vegetarian','chay',      'vegetarisch','végétarien','vegetariano','vejetaryen','веган',    'نباتي',     'शाकाहारी',  'มังสวิรัติ'],
+  ['allergy',    ['過敏', ['ㄍㄨㄛˋ','ㄇㄧㄣˇ']],   ['アレルギー', 'あれるぎー'], '알레르기', 'alergia',    ['过敏', 'guomin'],      'alergia',   'alergi',    'dị ứng',    'allergie',  'allergie',  'allergia',  'alerji',    'аллергия',  'حساسية',    'एलर्जी',    'แพ้อาหาร'],
+  ['hungry',     ['餓', ['ㄜˋ']],                   ['空腹', 'くうふく'],         '배고프다', 'hambre',     ['饿', 'e'],             'fome',      'lapar',     'đói',       'hungrig',   'faim',      'fame',      'aç',        'голодный',  'جائع',      'भूखा',      'หิว'],
+  ['thirsty',    ['渴', ['ㄎㄜˇ']],                 ['喉渇き', 'のどかわき'],     '목마르다', 'sed',        ['渴', 'ke'],            'sede',      'haus',      'khát',      'durstig',   'soif',      'sete',      'susuz',     'жажда',     'عطشان',     'प्यासा',    'กระหาย'],
+  ['full',       ['飽', ['ㄅㄠˇ']],                 ['満腹', 'まんぷく'],         '배부르다', 'lleno',      ['饱', 'bao'],           'cheio',     'kenyang',   'no',        'satt',      'plein',     'pieno',     'tok',       'сытый',     'شبعان',     'भरा',       'อิ่ม'],
+  ['order',      ['點餐', ['ㄉㄧㄢˇ','ㄘㄢ ']],     ['注文', 'ちゅうもん'],       '주문',     'pedir',      ['点餐', 'diancan'],     'pedir',     'pesan',     'gọi món',   'bestellen', 'commander', 'ordinare',  'sipariş',   'заказ',     'طلب',       'आर्डर',     'สั่งอาหาร'],
+  ['takeaway',   ['外帶', ['ㄨㄞˋ','ㄉㄞˋ']],       ['持帰り', 'もちかえり'],     '포장',     'llevar',     ['打包', 'dabao'],       'viagem',    'bungkus',   'mang về',   'mitnehmen', 'emporter',  'asporto',   'paket',     'навынос',   'سفري',      'पैक',       'กลับบ้าน'],
+  ['cash',       ['現金', ['ㄒㄧㄢˋ','ㄐㄧㄣ ']],   ['現金', 'げんきん'],         '현금',     'efectivo',   ['现金', 'xianjin'],     'dinheiro',  'tunai',     'tiền mặt',  'bargeld',   'espèces',   'contanti',  'nakit',     'наличные',  'نقدا',      'नकद',       'เงินสด'],
+  ['card',       ['卡片', ['ㄎㄚˇ','ㄆㄧㄢˋ']],     ['カード', 'かーど'],         '카드',     'tarjeta',    ['卡片', 'kapian'],      'cartão',    'kartu',     'thẻ',       'karte',     'carte',     'carta',     'kart',      'карта',     'بطاقة',     'कार्ड',     'บัตร'],
+  ['receipt',    ['收據', ['ㄕㄡ ','ㄐㄩˋ']],       ['領収書', 'りょうしゅうしょ'],'영수증',  'recibo',     ['收据', 'shouju'],      'recibo',    'struk',     'hóa đơn',   'quittung',  'reçu',      'ricevuta',  'fiş',       'чек',       'إيصال',     'रसीद',      'ใบเสร็จ'],
+  ['change',     ['零錢', ['ㄌㄧㄥˊ','ㄑㄧㄢˊ']],   ['お釣り', 'おつり'],         '잔돈',     'cambio',     ['零钱', 'lingqian'],    'troco',     'kembalian', 'tiền lẻ',   'wechselgeld','monnaie',  'resto',     'bozuk',     'сдача',     'فكة',       'खुल्ला',    'เงินทอน'],
+  ['discount',   ['折扣', ['ㄓㄜˊ','ㄎㄡˋ']],       ['割引', 'わりびき'],         '할인',     'descuento',  ['折扣', 'zhekou'],      'desconto',  'diskon',    'giảm giá',  'rabatt',    'remise',    'sconto',    'indirim',   'скидка',    'خصم',       'छूट',       'ส่วนลด'],
+  ['tax',        ['稅', ['ㄕㄨㄟˋ']],               ['税金', 'ぜいきん'],         '세금',     'impuesto',   ['税', 'shui'],          'imposto',   'pajak',     'thuế',      'steuer',    'taxe',      'tassa',     'vergi',     'налог',     'ضريبة',     'कर',        'ภาษี'],
+  ['free',       ['免費', ['ㄇㄧㄢˇ','ㄈㄟˋ']],     ['無料', 'むりょう'],         '무료',     'gratis',     ['免费', 'mianfei'],     'grátis',    'gratis',    'miễn phí',  'kostenlos', 'gratuit',   'gratis',    'ücretsiz',  'бесплатно', 'مجاني',     'मुफ़्त',    'ฟรี'],
+  ['bag',        ['袋子', ['ㄉㄞˋ','ㄗ˙']],         ['袋', 'ふくろ'],             '봉투',     'bolsa',      ['袋子', 'daizi'],       'sacola',    'tas',       'túi',       'tasche',    'sac',       'borsa',     'poşet',     'пакет',     'كيس',       'थैला',      'ถุง'],
+  ['size',       ['尺寸', ['ㄔˇ','ㄘㄨㄣˋ']],       ['サイズ', 'さいず'],         '사이즈',   'talla',      ['尺码', 'chima'],       'tamanho',   'ukuran',    'cỡ',        'größe',     'taille',    'taglia',    'beden',     'размер',    'مقاس',      'आकार',      'ขนาด'],
+  ['market',     ['市場', ['ㄕˋ','ㄔㄤˇ']],         ['市場', 'いちば'],           '시장',     'mercado',    ['市场', 'shichang'],    'mercado',   'pasar',     'chợ',       'markt',     'marché',    'mercato',   'pazar',     'рынок',     'سوق',       'बाज़ार',    'ตลาด'],
+  ['pharmacy',   ['藥局', ['ㄧㄠˋ','ㄐㄩˊ']],       ['薬局', 'やっきょく'],       '약국',     'farmacia',   ['药店', 'yaodian'],     'farmácia',  'apotek',    'nhà thuốc', 'apotheke',  'pharmacie', 'farmacia',  'eczane',    'аптека',    'صيدلية',    'दवाखाना',   'ร้านขายยา'],
+  ['bakery',     ['麵包店', ['ㄇㄧㄢˋ','ㄅㄠ ','ㄉㄧㄢˋ']], ['パン屋', 'ぱんや'], '빵집',     'panadería',  ['面包店', 'mianbaodian'],'padaria',  'toko roti', 'tiệm bánh', 'bäckerei',  'boulangerie','panificio', 'fırın',     'пекарня',   'مخبز',      'बेकरी',     'ร้านขนมปัง'],
+  ['tip',        ['小費', ['ㄒㄧㄠˇ','ㄈㄟˋ']],     ['チップ', 'ちっぷ'],         '팁',       'propina',    ['小费', 'xiaofei'],     'gorjeta',   'tip',       'tiền boa',  'trinkgeld', 'pourboire', 'mancia',    'bahşiş',    'чаевые',    'بقشيش',     'बख्शीश',    'ทิป']
+];
+
+// ── Lv.3（201–300）：旅行、交通與住宿 (100) ──
+const WORLD_CORE_LV3_RAW = [
+  ['passport',   ['護照', ['ㄏㄨˋ','ㄓㄠˋ']],       ['旅券', 'りょけん'],         '여권',     'pasaporte',  ['护照', 'huzhao'],      'passaporte','paspor',    'hộ chiếu',  'reisepass', 'passeport', 'passaporto','pasaport',  'паспорт',   'جواز',      'पासपोर्ट',  'หนังสือเดินทาง'],
+  ['visa',       ['簽證', ['ㄑㄧㄢ ','ㄓㄥˋ']],     ['ビザ', 'びざ'],             '비자',     'visa',       ['签证', 'qianzheng'],   'visto',     'visa',      'thị thực',  'visum',     'visa',      'visto',     'vize',      'виза',      'تأشيرة',    'वीज़ा',     'วีซ่า'],
+  ['ticket',     ['車票', ['ㄔㄜ ','ㄆㄧㄠˋ']],     ['切符', 'きっぷ'],           '표',       'boleto',     ['车票', 'chepiao'],     'bilhete',   'tiket',     'vé',        'fahrkarte', 'billet',    'biglietto', 'bilet',     'билет',     'تذكرة',     'टिकट',      'ตั๋ว'],
+  ['flight',     ['航班', ['ㄏㄤˊ','ㄅㄢ ']],       ['便', 'びん'],               '항공편',   'vuelo',      ['航班', 'hangban'],     'voo',       'penerbangan','chuyến bay','flug',      'vol',       'volo',      'uçuş',      'рейс',      'رحلة',      'उड़ान',     'เที่ยวบิน'],
+  ['plane',      ['飛機', ['ㄈㄟ ','ㄐㄧ ']],       ['飛行機', 'ひこうき'],       '비행기',   'avión',      ['飞机', 'feiji'],       'avião',     'pesawat',   'máy bay',   'flugzeug',  'avion',     'aereo',     'uçak',      'самолет',   'طائرة',     'विमान',     'เครื่องบิน'],
+  ['subway',     ['捷運', ['ㄐㄧㄝˊ','ㄩㄣˋ']],     ['地下鉄', 'ちかてつ'],       '지하철',   'metro',      ['地铁', 'ditie'],       'metrô',     'kereta',    'tàu điện',  'ubahn',     'métro',     'metro',     'metro',     'метро',     'مترو',      'मेट्रो',    'รถไฟฟ้า'],
+  ['car',        ['汽車', ['ㄑㄧˋ','ㄔㄜ ']],       ['車', 'くるま'],             '자동차',   'coche',      ['汽车', 'qiche'],       'carro',     'mobil',     'ô tô',      'auto',      'voiture',   'auto',      'araba',     'машина',    'سيارة',     'कार',       'รถยนต์'],
+  ['bike',       ['腳踏車', ['ㄐㄧㄠˇ','ㄊㄚˋ','ㄔㄜ ']], ['自転車', 'じてんしゃ'],'자전거',  'bicicleta',  ['自行车', 'zixingche'], 'bicicleta', 'sepeda',    'xe đạp',    'fahrrad',   'vélo',      'bici',      'bisiklet',  'велосипед', 'دراجة',     'साइकिल',    'จักรยาน'],
+  ['boat',       ['船', ['ㄔㄨㄢˊ']],               ['船', 'ふね'],               '배',       'barco',      ['船', 'chuan'],         'barco',     'kapal',     'thuyền',    'boot',      'bateau',    'barca',     'tekne',     'лодка',     'قارب',      'नाव',       'เรือ'],
+  ['seat',       ['座位', ['ㄗㄨㄛˋ','ㄨㄟˋ']],     ['座席', 'ざせき'],           '좌석',     'asiento',    ['座位', 'zuowei'],      'assento',   'kursi',     'ghế ngồi',  'sitz',      'siège',     'posto',     'koltuk',    'место',     'مقعد',      'सीट',       'ที่นั่ง'],
+  ['window',     ['窗戶', ['ㄔㄨㄤ ','ㄏㄨˋ']],     ['窓', 'まど'],               '창문',     'ventana',    ['窗户', 'chuanghu'],    'janela',    'jendela',   'cửa sổ',    'fenster',   'fenêtre',   'finestra',  'pencere',   'окно',      'نافذة',     'खिड़की',    'หน้าต่าง'],
+  ['aisle',      ['走道', ['ㄗㄡˇ','ㄉㄠˋ']],       ['通路', 'つうろ'],           '통로',     'pasillo',    ['过道', 'guodao'],      'corredor',  'lorong',    'lối đi',    'gang',      'allée',     'corridoio', 'koridor',   'проход',    'ممر',       'गलियारा',   'ทางเดิน'],
+  ['gate',       ['登機門', ['ㄉㄥ ','ㄐㄧ ','ㄇㄣˊ']], ['搭乗口', 'とうじょうぐち'],'게이트','puerta',     ['登机口', 'dengjikou'], 'portão',    'gerbang',   'cổng',      'gate',      'porte',     'uscita',    'kapı',      'выход',     'بوابة',     'द्वार',     'ประตู'],
+  ['platform',   ['月台', ['ㄩㄝˋ','ㄊㄞˊ']],       ['ホーム', 'ほーむ'],         '승강장',   'andén',      ['站台', 'zhantai'],     'plataforma','peron',     'sân ga',    'gleis',     'quai',      'binario',   'peron',     'платформа', 'رصيف',      'प्लेटफार्म','ชานชาลา'],
+  ['luggage',    ['行李', ['ㄒㄧㄥˊ','ㄌㄧˇ']],     ['荷物', 'にもつ'],           '짐',       'equipaje',   ['行李', 'xingli'],      'bagagem',   'bagasi',    'hành lý',   'gepäck',    'bagage',    'bagaglio',  'bagaj',     'багаж',     'أمتعة',     'सामान',     'กระเป๋า'],
+  ['backpack',   ['背包', ['ㄅㄟ ','ㄅㄠ ']],       ['リュック', 'りゅっく'],     '배낭',     'mochila',    ['背包', 'beibao'],      'mochila',   'ransel',    'ba lô',     'rucksack',  'sac',       'zaino',     'sırt',      'рюкзак',    'حقيبة',     'बस्ता',      'เป้'],
+  ['customs',    ['海關', ['ㄏㄞˇ','ㄍㄨㄢ ']],     ['税関', 'ぜいかん'],         '세관',     'aduana',     ['海关', 'haiguan'],     'alfândega', 'bea cukai', 'hải quan',  'zoll',      'douane',    'dogana',    'gümrük',    'таможня',   'جمارك',     'सीमाशुल्क', 'ศุลกากร'],
+  ['departure',  ['出發', ['ㄔㄨ ','ㄈㄚ ']],       ['出発', 'しゅっぱつ'],       '출발',     'salida',     ['出发', 'chufa'],       'partida',   'berangkat', 'khởi hành', 'abfahrt',   'départ',    'partenza',  'kalkış',    'вылет',     'مغادرة',    'प्रस्थान',  'ขาออก'],
+  ['arrival',    ['抵達', ['ㄉㄧˇ','ㄉㄚˊ']],       ['到着', 'とうちゃく'],       '도착',     'llegada',    ['到达', 'daoda'],       'chegada',   'tiba',      'đến nơi',   'ankunft',   'arrivée',   'arrivo',    'varış',     'прибытие',  'وصول',      'आगमन',      'ขาเข้า'],
+  ['delay',      ['延誤', ['ㄧㄢˊ','ㄨˋ']],         ['遅延', 'ちえん'],           '지연',     'retraso',    ['延误', 'yanwu'],       'atraso',    'terlambat', 'trễ',       'verspätung','retard',    'ritardo',   'gecikme',   'задержка',  'تأخير',     'देरी',      'ล่าช้า'],
+  ['cancel',     ['取消', ['ㄑㄩˇ','ㄒㄧㄠ ']],     ['取消', 'とりけし'],         '취소',     'cancelar',   ['取消', 'quxiao'],      'cancelar',  'batal',     'hủy',       'stornieren','annuler',   'annullare', 'iptal',     'отмена',    'إلغاء',     'रद्द',      'ยกเลิก'],
+  ['transfer',   ['轉車', ['ㄓㄨㄢˇ','ㄔㄜ ']],     ['乗換', 'のりかえ'],         '환승',     'transbordo', ['换乘', 'huancheng'],   'baldeação', 'transit',   'chuyển tàu','umsteigen', 'correspondance','cambio','aktarma',   'пересадка', 'تحويل',     'बदलना',     'เปลี่ยนรถ'],
+  ['entrance',   ['入口', ['ㄖㄨˋ','ㄎㄡˇ']],       ['入口', 'いりぐち'],         '입구',     'entrada',    ['入口', 'rukou'],       'entrada',   'masuk',     'lối vào',   'eingang',   'entrée',    'ingresso',  'giriş',     'вход',      'مدخل',      'प्रवेश',    'ทางเข้า'],
+  ['exit',       ['出口', ['ㄔㄨ ','ㄎㄡˇ']],       ['出口', 'でぐち'],           '출구',     'salida',     ['出口', 'chukou'],      'saída',     'keluar',    'lối ra',    'ausgang',   'sortie',    'uscita',    'çıkış',     'выход',     'مخرج',      'निकास',     'ทางออก'],
+  ['street',     ['街道', ['ㄐㄧㄝ ','ㄉㄠˋ']],     ['通り', 'とおり'],           '거리',     'calle',      ['街道', 'jiedao'],      'rua',       'jalan',     'đường',     'straße',    'rue',       'strada',    'cadde',     'улица',     'شارع',      'सड़क',      'ถนน'],
+  ['corner',     ['轉角', ['ㄓㄨㄢˇ','ㄐㄧㄠˇ']],   ['角', 'かど'],               '모퉁이',   'esquina',    ['拐角', 'guaijiao'],    'esquina',   'sudut',     'góc phố',   'ecke',      'coin',      'angolo',    'köşe',      'угол',      'زاوية',     'कोना',      'หัวมุม'],
+  ['bridge',     ['橋', ['ㄑㄧㄠˊ']],               ['橋', 'はし'],               '다리',     'puente',     ['桥', 'qiao'],          'ponte',     'jembatan',  'cầu',       'brücke',    'pont',      'ponte',     'köprü',     'мост',      'جسر',       'पुल',       'สะพาน'],
+  ['north',      ['北', ['ㄅㄟˇ']],                 ['北', 'きた'],               '북쪽',     'norte',      ['北', 'bei'],           'norte',     'utara',     'bắc',       'norden',    'nord',      'nord',      'kuzey',     'север',     'شمال',      'उत्तर',     'เหนือ'],
+  ['south',      ['南', ['ㄋㄢˊ']],                 ['南', 'みなみ'],             '남쪽',     'sur',        ['南', 'nan'],           'sul',       'selatan',   'nam',       'süden',     'sud',       'sud',       'güney',     'юг',        'جنوب',      'दक्षिण',    'ใต้'],
+  ['east',       ['東', ['ㄉㄨㄥ ']],               ['東', 'ひがし'],             '동쪽',     'este',       ['东', 'dong'],          'leste',     'timur',     'đông',      'osten',     'est',       'est',       'doğu',      'восток',    'شرق',       'पूर्व',     'ตะวันออก'],
+  ['west',       ['西', ['ㄒㄧ ']],                 ['西', 'にし'],               '서쪽',     'oeste',      ['西', 'xi'],            'oeste',     'barat',     'tây',       'westen',    'ouest',     'ovest',     'batı',      'запад',     'غرب',       'पश्चिम',    'ตะวันตก'],
+  ['front',      ['前面', ['ㄑㄧㄢˊ','ㄇㄧㄢˋ']],   ['前', 'まえ'],               '앞',       'frente',     ['前面', 'qianmian'],    'frente',    'depan',     'trước',     'vorne',     'devant',    'davanti',   'ön',        'впереди',   'أمام',      'आगे',       'ข้างหน้า'],
+  ['behind',     ['後面', ['ㄏㄡˋ','ㄇㄧㄢˋ']],     ['後ろ', 'うしろ'],           '뒤',       'detrás',     ['后面', 'houmian'],     'atrás',     'belakang',  'sau',       'hinten',    'derrière',  'dietro',    'arka',      'позади',    'خلف',       'पीछे',      'ข้างหลัง'],
+  ['inside',     ['裡面', ['ㄌㄧˇ','ㄇㄧㄢˋ']],     ['中', 'なか'],               '안',       'dentro',     ['里面', 'limian'],      'dentro',    'dalam',     'trong',     'innen',     'dedans',    'dentro',    'iç',        'внутри',    'داخل',      'अंदर',      'ข้างใน'],
+  ['outside',    ['外面', ['ㄨㄞˋ','ㄇㄧㄢˋ']],     ['外', 'そと'],               '밖',       'fuera',      ['外面', 'waimian'],     'fora',      'luar',      'ngoài',     'außen',     'dehors',    'fuori',     'dış',       'снаружи',   'خارج',      'बाहर',      'ข้างนอก'],
+  ['up',         ['上面', ['ㄕㄤˋ','ㄇㄧㄢˋ']],     ['上', 'うえ'],               '위',       'arriba',     ['上面', 'shangmian'],   'cima',      'atas',      'trên',      'oben',      'haut',      'sopra',     'yukarı',    'вверх',     'فوق',       'ऊपर',       'ข้างบน'],
+  ['down',       ['下面', ['ㄒㄧㄚˋ','ㄇㄧㄢˋ']],   ['下', 'した'],               '아래',     'abajo',      ['下面', 'xiamian'],     'baixo',     'bawah',     'dưới',      'unten',     'bas',       'sotto',     'aşağı',     'вниз',      'تحت',       'नीचे',      'ข้างล่าง'],
+  ['center',     ['中心', ['ㄓㄨㄥ ','ㄒㄧㄣ ']],   ['中心', 'ちゅうしん'],       '중심',     'centro',     ['中心', 'zhongxin'],    'centro',    'pusat',     'trung tâm', 'zentrum',   'centre',    'centro',    'merkez',    'центр',     'وسط',       'केंद्र',    'ใจกลาง'],
+  ['city',       ['城市', ['ㄔㄥˊ','ㄕˋ']],         ['都市', 'とし'],             '도시',     'ciudad',     ['城市', 'chengshi'],    'cidade',    'kota',      'thành phố', 'stadt',     'ville',     'città',     'şehir',     'город',     'مدينة',     'शहर',       'เมือง'],
+  ['town',       ['小鎮', ['ㄒㄧㄠˇ','ㄓㄣˋ']],     ['町', 'まち'],               '마을',     'pueblo',     ['小镇', 'xiaozhen'],    'vila',      'pekan',     'thị trấn',  'ort',       'bourg',     'paese',     'kasaba',    'городок',   'بلدة',      'कस्बा',     'ตำบล'],
+  ['park',       ['公園', ['ㄍㄨㄥ ','ㄩㄢˊ']],     ['公園', 'こうえん'],         '공원',     'parque',     ['公园', 'gongyuan'],    'parque',    'taman',     'công viên', 'park',      'parc',      'parco',     'park',      'парк',      'حديقة',     'पार्क',     'สวน'],
+  ['beach',      ['海灘', ['ㄏㄞˇ','ㄊㄢ ']],       ['砂浜', 'すなはま'],         '해변',     'playa',      ['海滩', 'haitan'],      'praia',     'pantai',    'bãi biển',  'strand',    'plage',     'spiaggia',  'plaj',      'пляж',      'شاطئ',      'तट',        'ชายหาด'],
+  ['mountain',   ['山', ['ㄕㄢ ']],                 ['山', 'やま'],               '산',       'montaña',    ['山', 'shan'],          'montanha',  'gunung',    'núi',       'berg',      'montagne',  'montagna',  'dağ',       'гора',      'جبل',       'पहाड़',     'ภูเขา'],
+  ['sea',        ['海', ['ㄏㄞˇ']],                 ['海', 'うみ'],               '바다',     'mar',        ['海', 'hai'],           'mar',       'laut',      'biển',      'meer',      'mer',       'mare',      'deniz',     'море',      'بحر',       'समुद्र',    'ทะเล'],
+  ['river',      ['河', ['ㄏㄜˊ']],                 ['川', 'かわ'],               '강',       'río',        ['河', 'he'],            'rio',       'sungai',    'sông',      'fluss',     'rivière',   'fiume',     'nehir',     'река',      'نهر',       'नदी',       'แม่น้ำ'],
+  ['museum',     ['博物館', ['ㄅㄛˊ','ㄨˋ','ㄍㄨㄢˇ']], ['博物館', 'はくぶつかん'],'박물관', 'museo',      ['博物馆', 'bowuguan'],  'museu',     'museum',    'bảo tàng',  'museum',    'musée',     'museo',     'müze',      'музей',     'متحف',      'संग्रहालय', 'พิพิธภัณฑ์'],
+  ['temple',     ['寺廟', ['ㄙˋ','ㄇㄧㄠˋ']],       ['お寺', 'おてら'],           '사찰',     'templo',     ['寺庙', 'simiao'],      'templo',    'kuil',      'chùa',      'tempel',    'temple',    'tempio',    'tapınak',   'храм',      'معبد',      'मंदिर',     'วัด'],
+  ['church',     ['教堂', ['ㄐㄧㄠˋ','ㄊㄤˊ']],     ['教会', 'きょうかい'],       '교회',     'iglesia',    ['教堂', 'jiaotang'],    'igreja',    'gereja',    'nhà thờ',   'kirche',    'église',    'chiesa',    'kilise',    'церковь',   'كنيسة',     'गिरजाघर',   'โบสถ์'],
+  ['school',     ['學校', ['ㄒㄩㄝˊ','ㄒㄧㄠˋ']],   ['学校', 'がっこう'],         '학교',     'escuela',    ['学校', 'xuexiao'],     'escola',    'sekolah',   'trường học','schule',    'école',     'scuola',    'okul',      'школа',     'مدرسة',     'स्कूल',     'โรงเรียน'],
+  ['library',    ['圖書館', ['ㄊㄨˊ','ㄕㄨ ','ㄍㄨㄢˇ']], ['図書館', 'としょかん'],'도서관', 'biblioteca', ['图书馆', 'tushuguan'], 'biblioteca','perpustakaan','thư viện', 'bibliothek','bibliothèque','biblioteca','kütüphane','библиотека','مكتبة',   'पुस्तकालय', 'ห้องสมุด'],
+  ['post',       ['郵局', ['ㄧㄡˊ','ㄐㄩˊ']],       ['郵便局', 'ゆうびんきょく'], '우체국',   'correo',     ['邮局', 'youju'],       'correio',   'pos',       'bưu điện',  'post',      'poste',     'posta',     'postane',   'почта',     'بريد',      'डाकघर',     'ไปรษณีย์'],
+  ['room',       ['房間', ['ㄈㄤˊ','ㄐㄧㄢ ']],     ['部屋', 'へや'],             '방',       'habitación', ['房间', 'fangjian'],    'quarto',    'kamar',     'phòng',     'zimmer',    'chambre',   'stanza',    'oda',       'комната',   'غرفة',      'कमरा',      'ห้อง'],
+  ['bed',        ['床', ['ㄔㄨㄤˊ']],               ['ベッド', 'べっど'],         '침대',     'cama',       ['床', 'chuang'],        'cama',      'kasur',     'giường',    'bett',      'lit',       'letto',     'yatak',     'кровать',   'سرير',      'बिस्तर',    'เตียง'],
+  ['key',        ['鑰匙', ['ㄧㄠˋ','ㄕ˙']],         ['鍵', 'かぎ'],               '열쇠',     'llave',      ['钥匙', 'yaoshi'],      'chave',     'kunci',     'chìa khóa', 'schlüssel', 'clé',       'chiave',    'anahtar',   'ключ',      'مفتاح',     'चाबी',      'กุญแจ'],
+  ['floor',      ['樓層', ['ㄌㄡˊ','ㄘㄥˊ']],       ['階', 'かい'],               '층',       'piso',       ['楼层', 'louceng'],     'andar',     'lantai',    'tầng',      'stock',     'étage',     'piano',     'kat',       'этаж',      'طابق',      'मंज़िल',    'ชั้น'],
+  ['elevator',   ['電梯', ['ㄉㄧㄢˋ','ㄊㄧ ']],     ['エレベーター', 'えれべーたー'],'엘리베이터','ascensor', ['电梯', 'dianti'],      'elevador',  'lift',      'thang máy', 'aufzug',    'ascenseur', 'ascensore', 'asansör',   'лифт',      'مصعد',      'लिफ्ट',     'ลิฟต์'],
+  ['stairs',     ['樓梯', ['ㄌㄡˊ','ㄊㄧ ']],       ['階段', 'かいだん'],         '계단',     'escalera',   ['楼梯', 'louti'],       'escada',    'tangga',    'cầu thang', 'treppe',    'escalier',  'scale',     'merdiven',  'лестница',  'درج',       'सीढ़ी',     'บันได'],
+  ['shower',     ['淋浴', ['ㄌㄧㄣˊ','ㄩˋ']],       ['シャワー', 'しゃわー'],     '샤워',     'ducha',      ['淋浴', 'linyu'],       'chuveiro',  'pancuran',  'vòi sen',   'dusche',    'douche',    'doccia',    'duş',       'душ',       'دش',        'शावर',      'ฝักบัว'],
+  ['towel',      ['毛巾', ['ㄇㄠˊ','ㄐㄧㄣ ']],     ['タオル', 'たおる'],         '수건',     'toalla',     ['毛巾', 'maojin'],      'toalha',    'handuk',    'khăn tắm',  'handtuch',  'serviette', 'asciugamano','havlu',    'полотенце', 'منشفة',     'तौलिया',    'ผ้าเช็ดตัว'],
+  ['soap',       ['肥皂', ['ㄈㄟˊ','ㄗㄠˋ']],       ['石鹸', 'せっけん'],         '비누',     'jabón',      ['肥皂', 'feizao'],      'sabão',     'sabun',     'xà phòng',  'seife',     'savon',     'sapone',    'sabun',     'мыло',      'صابون',     'साबुन',     'สบู่'],
+  ['pillow',     ['枕頭', ['ㄓㄣˇ','ㄊㄡˊ']],       ['枕', 'まくら'],             '베개',     'almohada',   ['枕头', 'zhentou'],     'travesseiro','bantal',   'gối',       'kissen',    'oreiller',  'cuscino',   'yastık',    'подушка',   'وسادة',     'तकिया',     'หมอน'],
+  ['blanket',    ['棉被', ['ㄇㄧㄢˊ','ㄅㄟˋ']],     ['毛布', 'もうふ'],           '이불',     'manta',      ['被子', 'beizi'],       'cobertor',  'selimut',   'chăn',      'decke',     'couverture','coperta',   'battaniye', 'одеяло',    'بطانية',    'कंबल',      'ผ้าห่ม'],
+  ['wifi',       ['網路', ['ㄨㄤˇ','ㄌㄨˋ']],       ['ワイファイ', 'わいふぁい'], '와이파이', 'wifi',       ['网络', 'wangluo'],     'wifi',      'wifi',      'wifi',      'wlan',      'wifi',      'wifi',      'wifi',      'интернет',  'واي فاي',   'इंटरनेट',   'อินเทอร์เน็ต'],
+  ['password',   ['密碼', ['ㄇㄧˋ','ㄇㄚˇ']],       ['暗証', 'あんしょう'],       '비밀번호', 'contraseña', ['密码', 'mima'],        'senha',     'sandi',     'mật khẩu',  'passwort',  'code',      'password',  'şifre',     'пароль',    'كلمة سر',   'पासवर्ड',   'รหัสผ่าน'],
+  ['charge',     ['充電', ['ㄔㄨㄥ ','ㄉㄧㄢˋ']],   ['充電', 'じゅうでん'],       '충전',     'cargar',     ['充电', 'chongdian'],   'carregar',  'isi daya',  'sạc pin',   'laden',     'charger',   'caricare',  'şarj',      'зарядка',   'شحن',       'चार्ज',     'ชาร์จ'],
+  ['battery',    ['電池', ['ㄉㄧㄢˋ','ㄔˊ']],       ['電池', 'でんち'],           '배터리',   'batería',    ['电池', 'dianchi'],     'bateria',   'baterai',   'pin',       'akku',      'batterie',  'batteria',  'pil',       'батарея',   'بطارية',    'बैटरी',     'แบตเตอรี่'],
+  ['plug',       ['插頭', ['ㄔㄚ ','ㄊㄡˊ']],       ['プラグ', 'ぷらぐ'],         '플러그',   'enchufe',    ['插头', 'chatou'],      'tomada',    'colokan',   'phích cắm', 'stecker',   'prise',     'spina',     'fiş',       'розетка',   'قابس',      'प्लग',      'ปลั๊ก'],
+  ['reservation',['預約', ['ㄩˋ','ㄩㄝ ']],         ['予約', 'よやく'],           '예약',     'reserva',    ['预约', 'yuyue'],       'reserva',   'reservasi', 'đặt chỗ',   'buchung',   'réservation','prenotazione','rezervasyon','бронь',  'حجز',       'आरक्षण',    'จอง'],
+  ['checkin',    ['入住', ['ㄖㄨˋ','ㄓㄨˋ']],       ['受付', 'うけつけ'],         '체크인',   'registro',   ['入住', 'ruzhu'],       'entrada',   'daftar',    'nhận phòng','anmelden',  'accueil',   'arrivo',    'giriş',     'заезд',     'تسجيل',     'चेकइन',     'เช็คอิน'],
+  ['checkout',   ['退房', ['ㄊㄨㄟˋ','ㄈㄤˊ']],     ['精算', 'せいさん'],         '체크아웃', 'salida',     ['退房', 'tuifang'],     'saída',     'keluar',    'trả phòng', 'abreise',   'départ',    'partenza',  'çıkış',     'выезд',     'مغادرة',    'चेकआउट',    'เช็คเอาท์'],
+  ['lobby',      ['大廳', ['ㄉㄚˋ','ㄊㄧㄥ ']],     ['ロビー', 'ろびー'],         '로비',     'vestíbulo',  ['大堂', 'datang'],      'saguão',    'lobi',      'sảnh',      'lobby',     'hall',      'atrio',     'lobi',      'холл',      'بهو',       'लाबी',      'ล็อบบี้'],
+  ['reception',  ['櫃檯', ['ㄍㄨㄟˋ','ㄊㄞˊ']],     ['フロント', 'ふろんと'],     '프런트',   'recepción',  ['前台', 'qiantai'],     'recepção',  'resepsionis','lễ tân',   'rezeption', 'réception', 'reception', 'resepsiyon','стойка',    'استقبال',   'स्वागत',    'แผนกต้อนรับ'],
+  ['clean',      ['乾淨', ['ㄍㄢ ','ㄐㄧㄥˋ']],     ['綺麗', 'きれい'],           '깨끗한',   'limpio',     ['干净', 'ganjing'],     'limpo',     'bersih',    'sạch',      'sauber',    'propre',    'pulito',    'temiz',     'чистый',    'نظيف',      'साफ़',      'สะอาด'],
+  ['dirty',      ['髒', ['ㄗㄤ ']],                 ['汚い', 'きたない'],         '더러운',   'sucio',      ['脏', 'zang'],          'sujo',      'kotor',     'bẩn',       'schmutzig', 'sale',      'sporco',    'kirli',     'грязный',   'وسخ',       'गंदा',      'สกปรก'],
+  ['quiet',      ['安靜', ['ㄢ ','ㄐㄧㄥˋ']],       ['静か', 'しずか'],           '조용한',   'tranquilo',  ['安静', 'anjing'],      'silencioso','tenang',    'yên tĩnh',  'ruhig',     'calme',     'calmo',     'sessiz',    'тихий',     'هادئ',      'शांत',      'เงียบ'],
+  ['noisy',      ['吵', ['ㄔㄠˇ']],                 ['煩い', 'うるさい'],         '시끄러운', 'ruidoso',    ['吵', 'chao'],          'barulhento','berisik',   'ồn ào',     'laut',      'bruyant',   'rumoroso',  'gürültülü', 'шумный',    'صاخب',      'शोर',       'เสียงดัง'],
+  ['empty',      ['空', ['ㄎㄨㄥ ']],               ['空', 'から'],               '빈',       'vacío',      ['空', 'kong'],          'vazio',     'kosong',    'trống',     'leer',      'vide',      'vuoto',     'boş',       'пустой',    'فارغ',      'खाली',      'ว่าง'],
+  ['crowded',    ['擁擠', ['ㄩㄥˇ','ㄐㄧˇ']],       ['混雑', 'こんざつ'],         '붐비는',   'lleno',      ['拥挤', 'yongji'],      'lotado',    'ramai',     'đông đúc',  'voll',      'bondé',     'affollato', 'kalabalık', 'тесно',     'مزدحم',     'भीड़',      'แออัด'],
+  ['photo',      ['照片', ['ㄓㄠˋ','ㄆㄧㄢˋ']],     ['写真', 'しゃしん'],         '사진',     'foto',       ['照片', 'zhaopian'],    'foto',      'foto',      'ảnh',       'foto',      'photo',     'foto',      'fotoğraf',  'фото',      'صورة',      'फोटो',      'รูปถ่าย'],
+  ['camera',     ['相機', ['ㄒㄧㄤˋ','ㄐㄧ ']],     ['カメラ', 'かめら'],         '카메라',   'cámara',     ['相机', 'xiangji'],     'câmera',    'kamera',    'máy ảnh',   'kamera',    'appareil',  'fotocamera','kamera',    'камера',    'كاميرا',    'कैमरा',     'กล้อง'],
+  ['guide',      ['導遊', ['ㄉㄠˇ','ㄧㄡˊ']],       ['案内', 'あんない'],         '가이드',   'guía',       ['导游', 'daoyou'],      'guia',      'pemandu',   'hướng dẫn', 'führer',    'guide',     'guida',     'rehber',    'гид',       'مرشد',      'गाइड',      'ไกด์'],
+  ['tour',       ['旅遊', ['ㄌㄩˇ','ㄧㄡˊ']],       ['旅行', 'りょこう'],         '여행',     'viaje',      ['旅游', 'lvyou'],       'viagem',    'wisata',    'du lịch',   'reise',     'voyage',    'viaggio',   'gezi',      'тур',       'سياحة',     'यात्रा',    'ท่องเที่ยว'],
+  ['distance',   ['距離', ['ㄐㄩˋ','ㄌㄧˊ']],       ['距離', 'きょり'],           '거리',     'distancia',  ['距离', 'juli'],        'distância', 'jarak',     'khoảng cách','abstand',  'distance',  'distanza',  'mesafe',    'расстояние','مسافة',     'दूरी',      'ระยะทาง'],
+  ['meter',      ['公尺', ['ㄍㄨㄥ ','ㄔˇ']],       ['メートル', 'めーとる'],     '미터',     'metro',      ['米', 'mi'],            'metro',     'meter',     'mét',       'meter',     'mètre',     'metro',     'metre',     'метр',      'متر',       'मीटर',      'เมตร'],
+  ['kilometer',  ['公里', ['ㄍㄨㄥ ','ㄌㄧˇ']],     ['キロ', 'きろ'],             '킬로',     'kilómetro',  ['公里', 'gongli'],      'quilômetro','kilometer', 'cây số',    'kilometer', 'kilomètre', 'chilometro','kilometre', 'километр',  'كيلومتر',   'किलोमीटर',  'กิโลเมตร'],
+  ['stopover',   ['轉機', ['ㄓㄨㄢˇ','ㄐㄧ ']],     ['乗継', 'のりつぎ'],         '경유',     'escala',     ['转机', 'zhuanji'],     'escala',    'singgah',   'quá cảnh',  'stopp',     'escale',    'scalo',     'aktarma',   'стыковка',  'توقف',      'ठहराव',     'ต่อเครื่อง'],
+  ['border',     ['邊境', ['ㄅㄧㄢ ','ㄐㄧㄥˋ']],   ['国境', 'こっきょう'],       '국경',     'frontera',   ['边境', 'bianjing'],    'fronteira', 'batas',     'biên giới', 'grenze',    'frontière', 'confine',   'sınır',     'граница',   'حدود',      'सीमा',      'ชายแดน'],
+  ['currency',   ['貨幣', ['ㄏㄨㄛˋ','ㄅㄧˋ']],     ['通貨', 'つうか'],           '통화',     'moneda',     ['货币', 'huobi'],       'moeda',     'mata uang', 'tiền tệ',   'währung',   'monnaie',   'valuta',    'para',      'валюта',    'عملة',      'मुद्रा',    'สกุลเงิน'],
+  ['exchange',   ['換錢', ['ㄏㄨㄢˋ','ㄑㄧㄢˊ']],   ['両替', 'りょうがえ'],       '환전',     'cambio',     ['换钱', 'huanqian'],    'câmbio',    'tukar',     'đổi tiền',  'wechseln',  'change',    'cambio',    'döviz',     'обмен',     'صرافة',     'विनिमय',    'แลกเงิน'],
+  ['atm',        ['提款機', ['ㄊㄧˊ','ㄎㄨㄢˇ','ㄐㄧ ']], ['銀行機', 'ぎんこうき'],'현금인출기','cajero',   ['取款机', 'qukuanji'],  'caixa',     'atm',       'máy rút tiền','automat', 'distributeur','bancomat','bankamatik','банкомат',  'صراف',      'एटीएम',     'เอทีเอ็ม'],
+  ['insurance',  ['保險', ['ㄅㄠˇ','ㄒㄧㄢˇ']],     ['保険', 'ほけん'],           '보험',     'seguro',     ['保险', 'baoxian'],     'seguro',    'asuransi',  'bảo hiểm',  'versicherung','assurance','assicurazione','sigorta','страховка', 'تأمين',     'बीमा',      'ประกัน'],
+  ['embassy',    ['大使館', ['ㄉㄚˋ','ㄕˇ','ㄍㄨㄢˇ']], ['大使館', 'たいしかん'], '대사관',   'embajada',   ['大使馆', 'dashiguan'], 'embaixada', 'kedutaan',  'đại sứ quán','botschaft','ambassade', 'ambasciata','elçilik',   'посольство','سفارة',     'दूतावास',   'สถานทูต'],
+  ['address',    ['地址', ['ㄉㄧˋ','ㄓˇ']],         ['住所', 'じゅうしょ'],       '주소',     'dirección',  ['地址', 'dizhi'],       'endereço',  'alamat',    'địa chỉ',   'adresse',   'adresse',   'indirizzo', 'adres',     'адрес',     'عنوان',     'पता',       'ที่อยู่'],
+  ['sign',       ['路標', ['ㄌㄨˋ','ㄅㄧㄠ ']],     ['標識', 'ひょうしき'],       '표지판',   'señal',      ['路标', 'lubiao'],      'placa',     'rambu',     'biển báo',  'schild',    'panneau',   'cartello',  'tabela',    'знак',      'لافتة',     'संकेत',     'ป้าย'],
+  ['traffic',    ['交通', ['ㄐㄧㄠ ','ㄊㄨㄥ ']],   ['交通', 'こうつう'],         '교통',     'tráfico',    ['交通', 'jiaotong'],    'trânsito',  'lalu lintas','giao thông','verkehr',  'trafic',    'traffico',  'trafik',    'движение',  'مرور',      'यातायात',   'จราจร'],
+  ['parking',    ['停車', ['ㄊㄧㄥˊ','ㄔㄜ ']],     ['駐車', 'ちゅうしゃ'],       '주차',     'estacionar', ['停车', 'tingche'],     'estacionar','parkir',    'đỗ xe',     'parken',    'parking',   'parcheggio','otopark',   'парковка',  'موقف',      'पार्किंग',   'จอดรถ'],
+  ['fuel',       ['加油', ['ㄐㄧㄚ ','ㄧㄡˊ']],     ['給油', 'きゅうゆ'],         '주유',     'gasolina',   ['加油', 'jiayou'],      'gasolina',  'bensin',    'xăng',      'benzin',    'essence',   'benzina',   'yakıt',     'бензин',    'وقود',      'ईंधन',      'น้ำมันรถ'],
+  ['driver',     ['司機', ['ㄙ ','ㄐㄧ ']],         ['運転手', 'うんてんしゅ'],   '기사',     'chofer',     ['司机', 'siji'],        'motorista', 'sopir',     'tài xế',    'fahrer',    'chauffeur', 'autista',   'şoför',     'водитель',  'سائق',      'चालक',      'คนขับรถ'],
+  ['passenger',  ['乘客', ['ㄔㄥˊ','ㄎㄜˋ']],       ['乗客', 'じょうきゃく'],     '승객',     'pasajero',   ['乘客', 'chengke'],     'passageiro','penumpang', 'hành khách','fahrgast',  'passager',  'passeggero','yolcu',     'пассажир',  'راكب',      'यात्री',    'ผู้โดยสาร'],
+  ['walk',       ['走路', ['ㄗㄡˇ','ㄌㄨˋ']],       ['歩く', 'あるく'],           '걷다',     'caminar',    ['走路', 'zoulu'],       'andar',     'jalan',     'đi bộ',     'gehen',     'marcher',   'camminare', 'yürümek',   'гулять',    'مشي',       'चलना',      'เดิน']
+];
+
+
+// ── Lv.4（301–400）：身體、看病與緊急求助 (100) ──
+const WORLD_CORE_LV4_RAW = [
+  ['body',       ['身體', ['ㄕㄣ ','ㄊㄧˇ']],       ['体', 'からだ'],             '몸',       'cuerpo',     ['身体', 'shenti'],      'corpo',     'tubuh',     'cơ thể',    'körper',    'corps',     'corpo',     'vücut',     'тело',      'جسم',       'शरीर',      'ร่างกาย'],
+  ['head',       ['頭', ['ㄊㄡˊ']],                 ['頭', 'あたま'],             '머리',     'cabeza',     ['头', 'tou'],           'cabeça',    'kepala',    'đầu',       'kopf',      'tête',      'testa',     'baş',       'голова',    'رأس',       'सिर',       'หัว'],
+  ['face',       ['臉', ['ㄌㄧㄢˇ']],               ['顔', 'かお'],               '얼굴',     'cara',       ['脸', 'lian'],          'rosto',     'wajah',     'mặt',       'gesicht',   'visage',    'viso',      'yüz',       'лицо',      'وجه',       'चेहरा',     'หน้า'],
+  ['eye',        ['眼睛', ['ㄧㄢˇ','ㄐㄧㄥ ']],     ['目', 'め'],                 '눈',       'ojo',        ['眼睛', 'yanjing'],     'olho',      'mata',      'mắt',       'auge',      'oeil',      'occhio',    'göz',       'глаз',      'عين',       'आँख',       'ตา'],
+  ['ear',        ['耳朵', ['ㄦˇ','ㄉㄨㄛ˙']],       ['耳', 'みみ'],               '귀',       'oreja',      ['耳朵', 'erduo'],       'orelha',    'telinga',   'tai',       'ohr',       'oreille',   'orecchio',  'kulak',     'ухо',       'أذن',       'कान',       'หู'],
+  ['nose',       ['鼻子', ['ㄅㄧˊ','ㄗ˙']],         ['鼻', 'はな'],               '코',       'nariz',      ['鼻子', 'bizi'],        'nariz',     'hidung',    'mũi',       'nase',      'nez',       'naso',      'burun',     'нос',       'أنف',       'नाक',       'จมูก'],
+  ['mouth',      ['嘴巴', ['ㄗㄨㄟˇ','ㄅㄚ ']],     ['口', 'くち'],               '입',       'boca',       ['嘴巴', 'zuiba'],       'boca',      'mulut',     'miệng',     'mund',      'bouche',    'bocca',     'ağız',      'рот',       'فم',        'मुँह',      'ปาก'],
+  ['tooth',      ['牙齒', ['ㄧㄚˊ','ㄔˇ']],         ['歯', 'は'],                 '치아',     'diente',     ['牙齿', 'yachi'],       'dente',     'gigi',      'răng',      'zahn',      'dent',      'dente',     'diş',       'зуб',       'سن',        'दाँत',      'ฟัน'],
+  ['throat',     ['喉嚨', ['ㄏㄡˊ','ㄌㄨㄥˊ']],     ['喉', 'のど'],               '목구멍',   'garganta',   ['喉咙', 'houlong'],     'garganta',  'tenggorokan','họng',     'hals',      'gorge',     'gola',      'boğaz',     'горло',     'حلق',       'गला',       'คอ'],
+  ['neck',       ['脖子', ['ㄅㄛˊ','ㄗ˙']],         ['首', 'くび'],               '목',       'cuello',     ['脖子', 'bozi'],        'pescoço',   'leher',     'cổ',        'nacken',    'cou',       'collo',     'boyun',     'шея',       'رقبة',      'गर्दन',     'ลำคอ'],
+  ['shoulder',   ['肩膀', ['ㄐㄧㄢ ','ㄅㄤˇ']],     ['肩', 'かた'],               '어깨',     'hombro',     ['肩膀', 'jianbang'],    'ombro',     'bahu',      'vai',       'schulter',  'épaule',    'spalla',    'omuz',      'плечо',     'كتف',       'कंधा',      'ไหล่'],
+  ['arm',        ['手臂', ['ㄕㄡˇ','ㄅㄧˋ']],       ['腕', 'うで'],               '팔',       'brazo',      ['手臂', 'shoubi'],      'braço',     'lengan',    'cánh tay',  'arm',       'bras',      'braccio',   'kol',       'рука',      'ذراع',      'बाँह',      'แขน'],
+  ['hand',       ['手', ['ㄕㄡˇ']],                 ['手', 'て'],                 '손',       'mano',       ['手', 'shou'],          'mão',       'tangan',    'bàn tay',   'hand',      'main',      'mano',      'el',        'кисть',     'يد',        'हाथ',       'มือ'],
+  ['finger',     ['手指', ['ㄕㄡˇ','ㄓˇ']],         ['指', 'ゆび'],               '손가락',   'dedo',       ['手指', 'shouzhi'],     'dedo',      'jari',      'ngón tay',  'finger',    'doigt',     'dito',      'parmak',    'палец',     'إصبع',      'उंगली',     'นิ้ว'],
+  ['chest',      ['胸部', ['ㄒㄩㄥ ','ㄅㄨˋ']],     ['胸', 'むね'],               '가슴',     'pecho',      ['胸部', 'xiongbu'],     'peito',     'dada',      'ngực',      'brust',     'poitrine',  'petto',     'göğüs',     'грудь',     'صدر',       'छाती',      'หน้าอก'],
+  ['back',       ['背', ['ㄅㄟˋ']],                 ['背中', 'せなか'],           '등',       'espalda',    ['背', 'bei'],           'costas',    'punggung',  'lưng',      'rücken',    'dos',       'schiena',   'sırt',      'спина',     'ظهر',       'पीठ',       'หลัง'],
+  ['stomach',    ['胃', ['ㄨㄟˋ']],                 ['胃', 'い'],                 '위',       'estómago',   ['胃', 'wei'],           'estômago',  'perut',     'dạ dày',    'magen',     'estomac',   'stomaco',   'mide',      'желудок',   'معدة',      'पेट',       'ท้อง'],
+  ['heart',      ['心臟', ['ㄒㄧㄣ ','ㄗㄤˋ']],     ['心臓', 'しんぞう'],         '심장',     'corazón',    ['心脏', 'xinzang'],     'coração',   'jantung',   'tim',       'herz',      'coeur',     'cuore',     'kalp',      'сердце',    'قلب',       'दिल',       'หัวใจ'],
+  ['leg',        ['腿', ['ㄊㄨㄟˇ']],               ['脚', 'あし'],               '다리',     'pierna',     ['腿', 'tui'],           'perna',     'kaki',      'chân',      'bein',      'jambe',     'gamba',     'bacak',     'нога',      'ساق',       'टाँग',      'ขา'],
+  ['knee',       ['膝蓋', ['ㄒㄧ ','ㄍㄞˋ']],       ['膝', 'ひざ'],               '무릎',     'rodilla',    ['膝盖', 'xigai'],       'joelho',    'lutut',     'đầu gối',   'knie',      'genou',     'ginocchio', 'diz',       'колено',    'ركبة',      'घुटना',     'เข่า'],
+  ['foot',       ['腳', ['ㄐㄧㄠˇ']],               ['足', 'あし'],               '발',       'pie',        ['脚', 'jiao'],          'pé',        'telapak',   'bàn chân',  'fuß',       'pied',      'piede',     'ayak',      'стопа',     'قدم',       'पैर',       'เท้า'],
+  ['skin',       ['皮膚', ['ㄆㄧˊ','ㄈㄨ ']],       ['肌', 'はだ'],               '피부',     'piel',       ['皮肤', 'pifu'],        'pele',      'kulit',     'da',        'haut',      'peau',      'pelle',     'cilt',      'кожа',      'جلد',       'त्वचा',     'ผิวหนัง'],
+  ['blood',      ['血', ['ㄒㄧㄝˇ']],               ['血', 'ち'],                 '피',       'sangre',     ['血', 'xue'],           'sangue',    'darah',     'máu',       'blut',      'sang',      'sangue',    'kan',       'кровь',     'دم',        'खून',       'เลือด'],
+  ['bone',       ['骨頭', ['ㄍㄨˇ','ㄊㄡ˙']],       ['骨', 'ほね'],               '뼈',       'hueso',      ['骨头', 'gutou'],       'osso',      'tulang',    'xương',     'knochen',   'os',        'osso',      'kemik',     'кость',     'عظم',       'हड्डी',     'กระดูก'],
+  ['hair',       ['頭髮', ['ㄊㄡˊ','ㄈㄚˇ']],       ['髪', 'かみ'],               '머리카락', 'pelo',       ['头发', 'toufa'],       'cabelo',    'rambut',    'tóc',       'haar',      'cheveu',    'capelli',   'saç',       'волосы',    'شعر',       'बाल',       'ผม'],
+  ['pain',       ['痛', ['ㄊㄨㄥˋ']],               ['痛み', 'いたみ'],           '통증',     'dolor',      ['痛', 'tong'],          'dor',       'nyeri',     'đau',       'schmerz',   'douleur',   'dolore',    'ağrı',      'боль',      'ألم',       'दर्द',      'ปวด'],
+  ['fever',      ['發燒', ['ㄈㄚ ','ㄕㄠ ']],       ['熱', 'ねつ'],               '열',       'fiebre',     ['发烧', 'fashao'],      'febre',     'demam',     'sốt',       'fieber',    'fièvre',    'febbre',    'ateş',      'жар',       'حمى',       'बुखार',     'ไข้'],
+  ['cough',      ['咳嗽', ['ㄎㄜˊ','ㄙㄡˋ']],       ['咳', 'せき'],               '기침',     'tos',        ['咳嗽', 'kesou'],       'tosse',     'batuk',     'ho',        'husten',    'toux',      'tosse',     'öksürük',   'кашель',    'سعال',      'खाँसी',     'ไอ'],
+  ['flu',        ['感冒', ['ㄍㄢˇ','ㄇㄠˋ']],       ['風邪', 'かぜ'],             '감기',     'gripe',      ['感冒', 'ganmao'],      'gripe',     'flu',       'cảm cúm',   'grippe',    'grippe',    'influenza', 'grip',      'грипп',     'إنفلونزا',  'जुकाम',     'หวัด'],
+  ['dizzy',      ['頭暈', ['ㄊㄡˊ','ㄩㄣ ']],       ['目眩', 'めまい'],           '어지럽다', 'mareo',      ['头晕', 'touyun'],      'tonto',     'pusing',    'chóng mặt', 'schwindel', 'vertige',   'vertigine', 'başdönmesi','головокружение','دوار',  'चक्कर',     'เวียนหัว'],
+  ['wound',      ['傷口', ['ㄕㄤ ','ㄎㄡˇ']],       ['傷', 'きず'],               '상처',     'herida',     ['伤口', 'shangkou'],    'ferida',    'luka',      'vết thương','wunde',     'plaie',     'ferita',    'yara',      'рана',      'جرح',       'घाव',       'แผล'],
+  ['burn',       ['燙傷', ['ㄊㄤˋ','ㄕㄤ ']],       ['火傷', 'やけど'],           '화상',     'quemadura',  ['烫伤', 'tangshang'],   'queimadura','luka bakar','bỏng',      'brandwunde','brûlure',   'ustione',   'yanık',     'ожог',      'حرق',       'जलन',       'แผลไหม้'],
+  ['bleed',      ['流血', ['ㄌㄧㄡˊ','ㄒㄧㄝˇ']],   ['出血', 'しゅっけつ'],       '출혈',     'sangrar',    ['流血', 'liuxue'],      'sangrar',   'berdarah',  'chảy máu',  'bluten',    'saigner',   'sanguinare','kanamak',   'кровоточить','نزيف',     'रक्तस्राव',  'เลือดออก'],
+  ['breath',     ['呼吸', ['ㄏㄨ ','ㄒㄧ ']],       ['息', 'いき'],               '호흡',     'respirar',   ['呼吸', 'huxi'],        'respirar',  'napas',     'hơi thở',   'atem',      'souffle',   'respiro',   'nefes',     'дыхание',   'تنفس',      'साँस',      'หายใจ'],
+  ['doctor',     ['醫生', ['ㄧ ','ㄕㄥ ']],         ['医者', 'いしゃ'],           '의사',     'médico',     ['医生', 'yisheng'],     'médico',    'dokter',    'bác sĩ',    'arzt',      'médecin',   'medico',    'doktor',    'врач',      'طبيب',      'चिकित्सक',   'หมอ'],
+  ['nurse',      ['護理師', ['ㄏㄨˋ','ㄌㄧˇ','ㄕ ']], ['看護師', 'かんごし'],     '간호사',   'enfermera',  ['护士', 'hushi'],       'enfermeiro','perawat',   'y tá',      'pfleger',   'infirmier', 'infermiere','hemşire',   'медсестра', 'ممرضة',     'नर्स',      'พยาบาล'],
+  ['dentist',    ['牙醫', ['ㄧㄚˊ','ㄧ ']],         ['歯医者', 'はいしゃ'],       '치과',     'dentista',   ['牙医', 'yayi'],        'dentista',  'dokter gigi','nha sĩ',   'zahnarzt',  'dentiste',  'dentista',  'dişçi',     'стоматолог','طبيب أسنان','दंतचिकित्सक','หมอฟัน'],
+  ['clinic',     ['診所', ['ㄓㄣˇ','ㄙㄨㄛˇ']],     ['医院', 'いいん'],           '의원',     'clínica',    ['诊所', 'zhensuo'],     'clínica',   'klinik',    'phòng khám','klinik',    'clinique',  'clinica',   'klinik',    'клиника',   'عيادة',     'क्लिनिक',   'คลินิก'],
+  ['medicine',   ['藥', ['ㄧㄠˋ']],                 ['薬', 'くすり'],             '약',       'medicina',   ['药', 'yao'],           'remédio',   'obat',      'thuốc',     'medizin',   'médicament','medicina',  'ilaç',      'лекарство', 'دواء',      'दवा',       'ยา'],
+  ['pill',       ['藥丸', ['ㄧㄠˋ','ㄨㄢˊ']],       ['錠剤', 'じょうざい'],       '알약',     'pastilla',   ['药片', 'yaopian'],     'comprimido','pil',       'viên thuốc','tablette',  'pilule',    'pillola',   'hap',       'таблетка',  'حبة',       'गोली',      'ยาเม็ด'],
+  ['bandage',    ['繃帶', ['ㄅㄥ ','ㄉㄞˋ']],       ['包帯', 'ほうたい'],         '붕대',     'venda',      ['绷带', 'bengdai'],     'curativo',  'perban',    'băng gạc',  'verband',   'bandage',   'benda',     'bandaj',    'бинт',      'ضمادة',     'पट्टी',     'ผ้าพันแผล'],
+  ['mask',       ['口罩', ['ㄎㄡˇ','ㄓㄠˋ']],       ['マスク', 'ますく'],         '마스크',   'mascarilla', ['口罩', 'kouzhao'],     'máscara',   'masker',    'khẩu trang','maske',     'masque',    'maschera',  'maske',     'маска',     'كمامة',     'मास्क',     'หน้ากาก'],
+  ['ambulance',  ['救護車', ['ㄐㄧㄡˋ','ㄏㄨˋ','ㄔㄜ ']], ['救急車', 'きゅうきゅうしゃ'],'구급차','ambulancia',['救护车', 'jiuhuche'],  'ambulância','ambulans',  'xe cứu thương','krankenwagen','ambulance','ambulanza','ambulans','скорая',    'إسعاف',     'एम्बुलेंस', 'รถพยาบาล'],
+  ['police',     ['警察', ['ㄐㄧㄥˇ','ㄔㄚˊ']],     ['警察', 'けいさつ'],         '경찰',     'policía',    ['警察', 'jingcha'],     'polícia',   'polisi',    'cảnh sát',  'polizei',   'police',    'polizia',   'polis',     'полиция',   'شرطة',      'पुलिस',     'ตำรวจ'],
+  ['fire',       ['火', ['ㄏㄨㄛˇ']],               ['火', 'ひ'],                 '불',       'fuego',      ['火', 'huo'],           'fogo',      'api',       'lửa',       'feuer',     'feu',       'fuoco',     'ateş',      'огонь',     'نار',       'आग',        'ไฟ'],
+  ['emergency',  ['緊急', ['ㄐㄧㄣˇ','ㄐㄧˊ']],     ['緊急', 'きんきゅう'],       '긴급',     'emergencia', ['紧急', 'jinji'],       'emergência','darurat',   'khẩn cấp',  'notfall',   'urgence',   'emergenza', 'acil',      'тревога',   'طوارئ',     'आपातकाल',   'ฉุกเฉิน'],
+  ['danger',     ['危險', ['ㄨㄟˊ','ㄒㄧㄢˇ']],     ['危険', 'きけん'],           '위험',     'peligro',    ['危险', 'weixian'],     'perigo',    'bahaya',    'nguy hiểm', 'gefahr',    'danger',    'pericolo',  'tehlike',   'опасность', 'خطر',       'खतरा',      'อันตราย'],
+  ['accident',   ['意外', ['ㄧˋ','ㄨㄞˋ']],         ['事故', 'じこ'],             '사고',     'accidente',  ['事故', 'shigu'],       'acidente',  'kecelakaan','tai nạn',   'unfall',    'accident',  'incidente', 'kaza',      'авария',    'حادث',      'दुर्घटना',  'อุบัติเหตุ'],
+  ['thief',      ['小偷', ['ㄒㄧㄠˇ','ㄊㄡ ']],     ['泥棒', 'どろぼう'],         '도둑',     'ladrón',     ['小偷', 'xiaotou'],     'ladrão',    'pencuri',   'kẻ trộm',   'dieb',      'voleur',    'ladro',     'hırsız',    'вор',       'لص',        'चोर',       'ขโมย'],
+  ['stolen',     ['被偷', ['ㄅㄟˋ','ㄊㄡ ']],       ['盗難', 'とうなん'],         '도난',     'robado',     ['被偷', 'beitou'],      'roubado',   'dicuri',    'bị trộm',   'gestohlen', 'volé',      'rubato',    'çalındı',   'украдено',  'مسروق',     'चोरी',      'ถูกขโมย'],
+  ['wallet',     ['錢包', ['ㄑㄧㄢˊ','ㄅㄠ ']],     ['財布', 'さいふ'],           '지갑',     'cartera',    ['钱包', 'qianbao'],     'carteira',  'dompet',    'ví tiền',   'geldbörse', 'portefeuille','portafoglio','cüzdan',  'кошелек',   'محفظة',     'बटुआ',      'กระเป๋าเงิน'],
+  ['phone',      ['手機', ['ㄕㄡˇ','ㄐㄧ ']],       ['携帯', 'けいたい'],         '휴대폰',   'teléfono',   ['手机', 'shouji'],      'celular',   'ponsel',    'điện thoại','handy',     'téléphone', 'telefono',  'telefon',   'телефон',   'هاتف',      'फ़ोन',      'โทรศัพท์'],
+  ['call',       ['打電話', ['ㄉㄚˇ','ㄉㄧㄢˋ','ㄏㄨㄚˋ']], ['電話', 'でんわ'],   '전화',     'llamar',     ['打电话', 'dadianhua'], 'ligar',     'telepon',   'gọi điện',  'anrufen',   'appeler',   'chiamare',  'aramak',    'звонить',   'اتصل',      'बुलाना',    'โทร'],
+  ['number',     ['號碼', ['ㄏㄠˋ','ㄇㄚˇ']],       ['番号', 'ばんごう'],         '번호',     'número',     ['号码', 'haoma'],       'número',    'nomor',     'số',        'nummer',    'numéro',    'numero',    'numara',    'номер',     'رقم',       'नंबर',      'เบอร์'],
+  ['name',       ['名字', ['ㄇㄧㄥˊ','ㄗ˙']],       ['名前', 'なまえ'],           '이름',     'nombre',     ['名字', 'mingzi'],      'nome',      'nama',      'tên',       'name',      'nom',       'nome',      'isim',      'имя',       'اسم',       'नाम',       'ชื่อ'],
+  ['age',        ['年齡', ['ㄋㄧㄢˊ','ㄌㄧㄥˊ']],   ['年齢', 'ねんれい'],         '나이',     'edad',       ['年龄', 'nianling'],    'idade',     'umur',      'tuổi',      'alter',     'âge',       'età',       'yaş',       'возраст',   'عمر',       'उम्र',      'อายุ'],
+  ['health',     ['健康', ['ㄐㄧㄢˋ','ㄎㄤ ']],     ['健康', 'けんこう'],         '건강',     'salud',      ['健康', 'jiankang'],    'saúde',     'sehat',     'sức khỏe',  'gesundheit','santé',     'salute',    'sağlık',    'здоровье',  'صحة',       'स्वास्थ्य', 'สุขภาพ'],
+  ['rest',       ['休息', ['ㄒㄧㄡ ','ㄒㄧˊ']],     ['休む', 'やすむ'],           '쉬다',     'descansar',  ['休息', 'xiuxi'],       'descansar', 'istirahat', 'nghỉ ngơi', 'ruhen',     'repos',     'riposo',    'dinlenmek', 'отдых',     'راحة',      'आराम',      'พักผ่อน'],
+  ['sleep',      ['睡覺', ['ㄕㄨㄟˋ','ㄐㄧㄠˋ']],   ['寝る', 'ねる'],             '자다',     'dormir',     ['睡觉', 'shuijiao'],    'dormir',    'tidur',     'ngủ',       'schlafen',  'dormir',    'dormire',   'uyumak',    'спать',     'نوم',       'सोना',      'นอน'],
+  ['tired',      ['累', ['ㄌㄟˋ']],                 ['疲れた', 'つかれた'],       '피곤하다', 'cansado',    ['累', 'lei'],           'cansado',   'lelah',     'mệt',       'müde',      'fatigué',   'stanco',    'yorgun',    'устал',     'متعب',      'थका',       'เหนื่อย'],
+  ['awake',      ['醒來', ['ㄒㄧㄥˇ','ㄌㄞˊ']],     ['起きる', 'おきる'],         '깨다',     'despierto',  ['醒来', 'xinglai'],     'acordado',  'bangun',    'thức dậy',  'wach',      'éveillé',   'sveglio',   'uyanık',    'проснуться','مستيقظ',    'जागा',      'ตื่น'],
+  ['wash',       ['洗', ['ㄒㄧˇ']],                 ['洗う', 'あらう'],           '씻다',     'lavar',      ['洗', 'xi'],            'lavar',     'cuci',      'rửa',       'waschen',   'laver',     'lavare',    'yıkamak',   'мыть',      'غسل',       'धोना',      'ล้าง'],
+  ['brush',      ['刷牙', ['ㄕㄨㄚ ','ㄧㄚˊ']],     ['歯磨き', 'はみがき'],       '양치',     'cepillar',   ['刷牙', 'shuaya'],      'escovar',   'sikat',     'đánh răng', 'putzen',    'brosser',   'lavarsi',   'fırçalamak','чистить',   'تنظيف',     'ब्रश',      'แปรงฟัน'],
+  ['glasses',    ['眼鏡', ['ㄧㄢˇ','ㄐㄧㄥˋ']],     ['眼鏡', 'めがね'],           '안경',     'gafas',      ['眼镜', 'yanjing'],     'óculos',    'kacamata',  'kính mắt',  'brille',    'lunettes',  'occhiali',  'gözlük',    'очки',      'نظارة',     'चश्मा',     'แว่นตา'],
+  ['tissue',     ['衛生紙', ['ㄨㄟˋ','ㄕㄥ ','ㄓˇ']], ['ティッシュ', 'てぃっしゅ'],'휴지',    'pañuelo',    ['纸巾', 'zhijin'],      'lenço',     'tisu',      'khăn giấy', 'taschentuch','mouchoir', 'fazzoletto','mendil',    'салфетка',  'منديل',     'रूमाल',     'ทิชชู่'],
+  ['pregnant',   ['懷孕', ['ㄏㄨㄞˊ','ㄩㄣˋ']],     ['妊娠', 'にんしん'],         '임신',     'embarazo',   ['怀孕', 'huaiyun'],     'grávida',   'hamil',     'mang thai', 'schwanger', 'enceinte',  'incinta',   'hamile',    'беременна', 'حامل',      'गर्भवती',   'ตั้งครรภ์'],
+  ['vaccine',    ['疫苗', ['ㄧˋ','ㄇㄧㄠˊ']],       ['ワクチン', 'わくちん'],     '백신',     'vacuna',     ['疫苗', 'yimiao'],      'vacina',    'vaksin',    'vắc xin',   'impfung',   'vaccin',    'vaccino',   'aşı',       'вакцина',   'لقاح',      'टीका',      'วัคซีน'],
+  ['feverish',   ['發冷', ['ㄈㄚ ','ㄌㄥˇ']],       ['寒気', 'さむけ'],           '오한',     'escalofrío', ['发冷', 'faleng'],      'calafrio',  'menggigil', 'ớn lạnh',   'schüttelfrost','frisson', 'brivido',   'üşüme',     'озноб',     'قشعريرة',   'कंपकंपी',   'หนาวสั่น'],
+  ['vomit',      ['嘔吐', ['ㄡˇ','ㄊㄨˋ']],         ['吐く', 'はく'],             '구토',     'vomitar',    ['呕吐', 'outu'],        'vomitar',   'muntah',    'nôn',       'erbrechen', 'vomir',     'vomitare',  'kusmak',    'рвота',     'تقيؤ',      'उल्टी',     'อาเจียน'],
+  ['diarrhea',   ['拉肚子', ['ㄌㄚ ','ㄉㄨˋ','ㄗ˙']], ['下痢', 'げり'],           '설사',     'diarrea',    ['拉肚子', 'laduzi'],    'diarreia',  'diare',     'tiêu chảy', 'durchfall', 'diarrhée',  'diarrea',   'ishal',     'диарея',    'إسهال',     'दस्त',      'ท้องเสีย'],
+  ['itch',       ['癢', ['ㄧㄤˇ']],                 ['痒い', 'かゆい'],           '가렵다',   'picazón',    ['痒', 'yang'],          'coceira',   'gatal',     'ngứa',      'juckreiz',  'démangeaison','prurito', 'kaşıntı',   'зуд',       'حكة',       'खुजली',     'คัน'],
+  ['swollen',    ['腫', ['ㄓㄨㄥˇ']],               ['腫れ', 'はれ'],             '부음',     'hinchado',   ['肿', 'zhong'],         'inchado',   'bengkak',   'sưng',      'geschwollen','enflé',    'gonfio',    'şiş',       'отек',      'متورم',     'सूजन',      'บวม'],
+  ['broken',     ['斷掉', ['ㄉㄨㄢˋ','ㄉㄧㄠˋ']],   ['折れた', 'おれた'],         '부러짐',   'roto',       ['断了', 'duanle'],      'quebrado',  'patah',     'gãy',       'gebrochen', 'cassé',     'rotto',     'kırık',     'сломан',    'مكسور',     'टूटा',      'หัก'],
+  ['checkup',    ['檢查', ['ㄐㄧㄢˇ','ㄔㄚˊ']],     ['検査', 'けんさ'],           '검사',     'examen',     ['检查', 'jiancha'],     'exame',     'periksa',   'khám bệnh', 'untersuchung','examen',  'visita',    'muayene',   'осмотр',    'فحص',       'जाँच',      'ตรวจ'],
+  ['prescription',['處方', ['ㄔㄨˇ','ㄈㄤ ']],      ['処方', 'しょほう'],         '처방전',   'receta',     ['处方', 'chufang'],     'receita',   'resep',     'đơn thuốc', 'rezept',    'ordonnance','ricetta',   'reçete',    'рецепт',    'وصفة',      'नुस्खा',    'ใบสั่งยา'],
+  ['injection',  ['打針', ['ㄉㄚˇ','ㄓㄣ ']],       ['注射', 'ちゅうしゃ'],       '주사',     'inyección',  ['打针', 'dazhen'],      'injeção',   'suntik',    'tiêm',      'spritze',   'piqûre',    'iniezione', 'iğne',      'укол',      'حقنة',      'सुई',       'ฉีดยา'],
+  ['temperature',['體溫', ['ㄊㄧˇ','ㄨㄣ ']],       ['体温', 'たいおん'],         '체온',     'temperatura',['体温', 'tiwen'],       'temperatura','suhu',     'nhiệt độ',  'temperatur','température','temperatura','sıcaklık', 'температура','حرارة',     'तापमान',    'อุณหภูมิ'],
+  ['weight',     ['體重', ['ㄊㄧˇ','ㄓㄨㄥˋ']],     ['体重', 'たいじゅう'],       '체중',     'peso',       ['体重', 'tizhong'],     'peso',      'berat',     'cân nặng',  'gewicht',   'poids',     'peso',      'kilo',      'вес',       'وزن',       'वज़न',      'น้ำหนัก'],
+  ['height',     ['身高', ['ㄕㄣ ','ㄍㄠ ']],       ['身長', 'しんちょう'],       '키',       'altura',     ['身高', 'shengao'],     'altura',    'tinggi',    'chiều cao', 'größe',     'taille',    'altezza',   'boy',       'рост',      'طول',       'ऊँचाई',     'ส่วนสูง'],
+  ['strong',     ['強壯', ['ㄑㄧㄤˊ','ㄓㄨㄤˋ']],   ['強い', 'つよい'],           '강하다',   'fuerte',     ['强壮', 'qiangzhuang'], 'forte',     'kuat',      'khỏe mạnh', 'stark',     'fort',      'forte',     'güçlü',     'сильный',   'قوي',       'मज़बूत',    'แข็งแรง'],
+  ['weak',       ['虛弱', ['ㄒㄩ ','ㄖㄨㄛˋ']],     ['弱い', 'よわい'],           '약하다',   'débil',      ['虚弱', 'xuruo'],       'fraco',     'lemah',     'yếu',       'schwach',   'faible',    'debole',    'zayıf',     'слабый',    'ضعيف',      'कमज़ोर',    'อ่อนแอ'],
+  ['alive',      ['活著', ['ㄏㄨㄛˊ','ㄓㄜ˙']],     ['生きる', 'いきる'],         '살아있다', 'vivo',       ['活着', 'huozhe'],      'vivo',      'hidup',     'sống',      'lebendig',  'vivant',    'vivo',      'canlı',     'живой',     'حي',        'जीवित',     'มีชีวิต'],
+  ['careful',    ['小心', ['ㄒㄧㄠˇ','ㄒㄧㄣ ']],   ['注意', 'ちゅうい'],         '조심',     'cuidado',    ['小心', 'xiaoxin'],     'cuidado',   'hati',      'cẩn thận',  'vorsicht',  'prudent',   'attento',   'dikkat',    'осторожно', 'حذر',       'सावधान',    'ระวัง'],
+  ['protect',    ['保護', ['ㄅㄠˇ','ㄏㄨˋ']],       ['守る', 'まもる'],           '보호',     'proteger',   ['保护', 'baohu'],       'proteger',  'lindung',   'bảo vệ',    'schützen',  'protéger',  'proteggere','korumak',   'защищать',  'حماية',     'रक्षा',     'ปกป้อง'],
+  ['rescue',     ['救援', ['ㄐㄧㄡˋ','ㄩㄢˊ']],     ['救助', 'きゅうじょ'],       '구조',     'rescate',    ['救援', 'jiuyuan'],     'resgate',   'selamat',   'cứu hộ',    'rettung',   'secours',   'soccorso',  'kurtarma',  'спасение',  'إنقاذ',     'बचाव',      'กู้ภัย'],
+  ['report',     ['報案', ['ㄅㄠˋ','ㄢˋ']],         ['通報', 'つうほう'],         '신고',     'denuncia',   ['报案', 'baoan'],       'boletim',   'lapor',     'báo cáo',   'melden',    'signaler',  'denuncia',  'ihbar',     'заявление', 'بلاغ',      'रिपोर्ट',   'แจ้งความ'],
+  ['contact',    ['聯絡', ['ㄌㄧㄢˊ','ㄌㄨㄛˋ']],   ['連絡', 'れんらく'],         '연락',     'contacto',   ['联系', 'lianxi'],      'contato',   'kontak',    'liên hệ',   'kontakt',   'contact',   'contatto',  'iletişim',  'контакт',   'تواصل',     'संपर्क',    'ติดต่อ'],
+  ['message',    ['訊息', ['ㄒㄩㄣˋ','ㄒㄧˊ']],     ['伝言', 'でんごん'],         '메시지',   'mensaje',    ['消息', 'xiaoxi'],      'mensagem',  'pesan',     'tin nhắn',  'nachricht', 'message',   'messaggio', 'mesaj',     'сообщение', 'رسالة',     'संदेश',     'ข้อความ'],
+  ['signal',     ['訊號', ['ㄒㄩㄣˋ','ㄏㄠˋ']],     ['電波', 'でんぱ'],           '신호',     'señal',      ['信号', 'xinhao'],      'sinal',     'sinyal',    'tín hiệu',  'signal',    'signal',    'segnale',   'sinyal',    'сигнал',    'إشارة',     'सिग्नल',    'สัญญาณ'],
+  ['alarm',      ['警報', ['ㄐㄧㄥˇ','ㄅㄠˋ']],     ['警報', 'けいほう'],         '경보',     'alarma',     ['警报', 'jingbao'],     'alarme',    'alarm',     'báo động',  'alarm',     'alarme',    'allarme',   'alarm',     'тревога',   'إنذار',     'अलार्म',    'สัญญาณเตือน'],
+  ['earthquake', ['地震', ['ㄉㄧˋ','ㄓㄣˋ']],       ['地震', 'じしん'],           '지진',     'terremoto',  ['地震', 'dizhen'],      'terremoto', 'gempa',     'động đất',  'erdbeben',  'séisme',    'terremoto', 'deprem',    'землетрясение','زلزال',   'भूकंप',     'แผ่นดินไหว'],
+  ['typhoon',    ['颱風', ['ㄊㄞˊ','ㄈㄥ ']],       ['台風', 'たいふう'],         '태풍',     'tifón',      ['台风', 'taifeng'],     'tufão',     'topan',     'bão',       'taifun',    'typhon',    'tifone',    'tayfun',    'тайфун',    'إعصار',     'तूफ़ान',    'พายุไต้ฝุ่น'],
+  ['flood',      ['淹水', ['ㄧㄢ ','ㄕㄨㄟˇ']],     ['洪水', 'こうずい'],         '홍수',     'inundación', ['洪水', 'hongshui'],    'enchente',  'banjir',    'lũ lụt',    'flut',      'inondation','alluvione', 'sel',       'потоп',     'فيضان',     'बाढ़',      'น้ำท่วม'],
+  ['shelter',    ['避難所', ['ㄅㄧˋ','ㄋㄢˋ','ㄙㄨㄛˇ']], ['避難所', 'ひなんじょ'],'대피소',  'refugio',    ['避难所', 'binansuo'],  'abrigo',    'pengungsian','nơi trú ẩn','schutzraum','abri',      'rifugio',   'sığınak',   'убежище',   'ملجأ',      'आश्रय',     'ศูนย์พักพิง'],
+  ['flashlight', ['手電筒', ['ㄕㄡˇ','ㄉㄧㄢˋ','ㄊㄨㄥˇ']], ['懐中電灯', 'かいちゅうでんとう'],'손전등','linterna',['手电筒', 'shoudiantong'],'lanterna','senter','đèn pin', 'taschenlampe','lampe',   'torcia',    'fener',     'фонарик',   'مصباح',     'टार्च',     'ไฟฉาย'],
+  ['umbrella',   ['雨傘', ['ㄩˇ','ㄙㄢˇ']],         ['傘', 'かさ'],               '우산',     'paraguas',   ['雨伞', 'yusan'],       'guardachuva','payung',   'cái ô',     'schirm',    'parapluie', 'ombrello',  'şemsiye',   'зонт',      'مظلة',      'छाता',      'ร่ม'],
+  ['sunscreen',  ['防曬', ['ㄈㄤˊ','ㄕㄞˋ']],       ['日焼け止', 'ひやけどめ'],   '선크림',   'protector',  ['防晒', 'fangshai'],    'protetor',  'tabir',     'kem chống nắng','sonnencreme','écran',  'crema',     'krem',      'крем',      'واقي',      'क्रीम',     'ครีมกันแดด'],
+  ['mosquito',   ['蚊子', ['ㄨㄣˊ','ㄗ˙']],         ['蚊', 'か'],                 '모기',     'mosquito',   ['蚊子', 'wenzi'],       'mosquito',  'nyamuk',    'muỗi',      'mücke',     'moustique', 'zanzara',   'sivrisinek','комар',     'بعوضة',     'मच्छर',     'ยุง'],
+  ['recover',    ['康復', ['ㄎㄤ ','ㄈㄨˋ']],       ['回復', 'かいふく'],         '회복',     'recuperar',  ['康复', 'kangfu'],      'recuperar', 'sembuh',    'hồi phục',  'erholen',   'guérir',    'guarire',   'iyileşmek', 'выздороветь','شفاء',     'स्वस्थ',    'หายดี'],
+  ['calm',       ['冷靜', ['ㄌㄥˇ','ㄐㄧㄥˋ']],     ['落ち着く', 'おちつく'],     '침착하다', 'calma',      ['冷静', 'lengjing'],    'calma',     'tenang',    'bình tĩnh', 'ruhig',     'calme',     'calmo',     'sakin',     'спокойно',  'هادئ',      'शांत',      'ใจเย็น']
+];
+
+// ── Lv.5（401–500）：居家、家人、天氣與日常 (100) ──
+const WORLD_CORE_LV5_RAW = [
+  ['family',     ['家人', ['ㄐㄧㄚ ','ㄖㄣˊ']],     ['家族', 'かぞく'],           '가족',     'familia',    ['家人', 'jiaren'],      'família',   'keluarga',  'gia đình',  'familie',   'famille',   'famiglia',  'aile',      'семья',     'عائلة',     'परिवार',    'ครอบครัว'],
+  ['father',     ['爸爸', ['ㄅㄚˋ','ㄅㄚ˙']],       ['父', 'ちち'],               '아버지',   'padre',      ['爸爸', 'baba'],        'pai',       'ayah',      'bố',        'vater',     'père',      'padre',     'baba',      'отец',      'أب',        'पिता',      'พ่อ'],
+  ['mother',     ['媽媽', ['ㄇㄚ ','ㄇㄚ˙']],       ['母', 'はは'],               '어머니',   'madre',      ['妈妈', 'mama'],        'mãe',       'ibu',       'mẹ',        'mutter',    'mère',      'madre',     'anne',      'мать',      'أم',        'माँ',       'แม่'],
+  ['child',      ['小孩', ['ㄒㄧㄠˇ','ㄏㄞˊ']],     ['子供', 'こども'],           '아이',     'niño',       ['小孩', 'xiaohai'],     'criança',   'anak',      'trẻ em',    'kind',      'enfant',    'bambino',   'çocuk',     'ребенок',   'طفل',       'बच्चा',     'เด็ก'],
+  ['son',        ['兒子', ['ㄦˊ','ㄗ˙']],           ['息子', 'むすこ'],           '아들',     'hijo',       ['儿子', 'erzi'],        'filho',     'putra',     'con trai',  'sohn',      'fils',      'figlio',    'oğul',      'сын',       'ابن',       'बेटा',      'ลูกชาย'],
+  ['daughter',   ['女兒', ['ㄋㄩˇ','ㄦˊ']],         ['娘', 'むすめ'],             '딸',       'hija',       ['女儿', 'nver'],        'filha',     'putri',     'con gái',   'tochter',   'fille',     'figlia',    'kız',       'дочь',      'ابنة',      'बेटी',      'ลูกสาว'],
+  ['brother',    ['兄弟', ['ㄒㄩㄥ ','ㄉㄧˋ']],     ['兄弟', 'きょうだい'],       '형제',     'hermano',    ['兄弟', 'xiongdi'],     'irmão',     'saudara',   'anh em',    'bruder',    'frère',     'fratello',  'kardeş',    'брат',      'أخ',        'भाई',       'พี่ชาย'],
+  ['sister',     ['姊妹', ['ㄗˇ','ㄇㄟˋ']],         ['姉妹', 'しまい'],           '자매',     'hermana',    ['姐妹', 'jiemei'],      'irmã',      'saudari',   'chị em',    'schwester', 'soeur',     'sorella',   'abla',      'сестра',    'أخت',       'बहन',       'พี่สาว'],
+  ['husband',    ['先生', ['ㄒㄧㄢ ','ㄕㄥ ']],     ['夫', 'おっと'],             '남편',     'esposo',     ['丈夫', 'zhangfu'],     'marido',    'suami',     'chồng',     'ehemann',   'mari',      'marito',    'koca',      'муж',       'زوج',       'पति',       'สามี'],
+  ['wife',       ['太太', ['ㄊㄞˋ','ㄊㄞ˙']],       ['妻', 'つま'],               '아내',     'esposa',     ['妻子', 'qizi'],        'esposa',    'istri',     'vợ',        'ehefrau',   'femme',     'moglie',    'eş',        'жена',      'زوجة',      'पत्नी',     'ภรรยา'],
+  ['baby',       ['寶寶', ['ㄅㄠˇ','ㄅㄠ˙']],       ['赤ちゃん', 'あかちゃん'],   '아기',     'bebé',       ['宝宝', 'baobao'],      'bebê',      'bayi',      'em bé',     'baby',      'bébé',      'neonato',   'bebek',     'малыш',     'رضيع',      'शिशु',      'ทารก'],
+  ['teacher',    ['老師', ['ㄌㄠˇ','ㄕ ']],         ['先生', 'せんせい'],         '선생님',   'profesor',   ['老师', 'laoshi'],      'professor', 'guru',      'giáo viên', 'lehrer',    'professeur','insegnante','öğretmen',  'учитель',   'معلم',      'शिक्षक',    'ครู'],
+  ['student',    ['學生', ['ㄒㄩㄝˊ','ㄕㄥ ']],     ['学生', 'がくせい'],         '학생',     'estudiante', ['学生', 'xuesheng'],    'aluno',     'siswa',     'học sinh',  'schüler',   'élève',     'studente',  'öğrenci',   'студент',   'طالب',      'छात्र',     'นักเรียน'],
+  ['neighbor',   ['鄰居', ['ㄌㄧㄣˊ','ㄐㄩ ']],     ['隣人', 'りんじん'],         '이웃',     'vecino',     ['邻居', 'linju'],       'vizinho',   'tetangga',  'hàng xóm',  'nachbar',   'voisin',    'vicino',    'komşu',     'сосед',     'جار',       'पड़ोसी',    'เพื่อนบ้าน'],
+  ['guest',      ['客人', ['ㄎㄜˋ','ㄖㄣˊ']],       ['客', 'きゃく'],             '손님',     'invitado',   ['客人', 'keren'],       'hóspede',   'tamu',      'khách',     'gast',      'invité',    'ospite',    'misafir',   'гость',     'ضيف',       'मेहमान',    'แขก'],
+  ['people',     ['人們', ['ㄖㄣˊ','ㄇㄣ˙']],       ['人々', 'ひとびと'],         '사람들',   'gente',      ['人们', 'renmen'],      'pessoas',   'orang',     'mọi người', 'leute',     'gens',      'persone',   'insanlar',  'люди',      'ناس',       'लोग',       'ผู้คน'],
+  ['man',        ['男人', ['ㄋㄢˊ','ㄖㄣˊ']],       ['男性', 'だんせい'],         '남자',     'hombre',     ['男人', 'nanren'],      'homem',     'pria',      'đàn ông',   'mann',      'homme',     'uomo',      'erkek',     'мужчина',   'رجل',       'आदमी',      'ผู้ชาย'],
+  ['woman',      ['女人', ['ㄋㄩˇ','ㄖㄣˊ']],       ['女性', 'じょせい'],         '여자',     'mujer',      ['女人', 'nvren'],       'mulher',    'wanita',    'phụ nữ',    'frau',      'femme',     'donna',     'kadın',     'женщина',   'امرأة',     'महिला',     'ผู้หญิง'],
+  ['house',      ['房子', ['ㄈㄤˊ','ㄗ˙']],         ['家', 'いえ'],               '집',       'casa',       ['房子', 'fangzi'],      'casa',      'rumah',     'ngôi nhà',  'haus',      'maison',    'casa',      'ev',        'дом',       'منزل',      'घर',        'บ้าน'],
+  ['apartment',  ['公寓', ['ㄍㄨㄥ ','ㄩˋ']],       ['アパート', 'あぱーと'],     '아파트',   'piso',       ['公寓', 'gongyu'],      'apartamento','apartemen','căn hộ',    'wohnung',   'appartement','appartamento','daire',  'квартира',  'شقة',       'फ्लैट',     'อพาร์ตเมนต์'],
+  ['kitchen',    ['廚房', ['ㄔㄨˊ','ㄈㄤˊ']],       ['台所', 'だいどころ'],       '부엌',     'cocina',     ['厨房', 'chufang'],     'cozinha',   'dapur',     'nhà bếp',   'küche',     'cuisine',   'cucina',    'mutfak',    'кухня',     'مطبخ',      'रसोई',      'ห้องครัว'],
+  ['bathroom',   ['浴室', ['ㄩˋ','ㄕˋ']],           ['風呂', 'ふろ'],             '욕실',     'baño',       ['浴室', 'yushi'],       'banheiro',  'kamar mandi','phòng tắm','bad',       'salledebain','bagno',   'banyo',     'ванная',    'حمام',      'स्नानघर',   'ห้องอาบน้ำ'],
+  ['door',       ['門', ['ㄇㄣˊ']],                 ['ドア', 'どあ'],             '문',       'puerta',     ['门', 'men'],           'porta',     'pintu',     'cửa',       'tür',       'porte',     'porta',     'kapı',      'дверь',     'باب',       'दरवाज़ा',   'ประตู'],
+  ['wall',       ['牆', ['ㄑㄧㄤˊ']],               ['壁', 'かべ'],               '벽',       'pared',      ['墙', 'qiang'],         'parede',    'dinding',   'tường',     'wand',      'mur',       'muro',      'duvar',     'стена',     'جدار',      'दीवार',     'ผนัง'],
+  ['light',      ['燈', ['ㄉㄥ ']],                 ['明かり', 'あかり'],         '불빛',     'luz',        ['灯', 'deng'],          'luz',       'lampu',     'đèn',       'licht',     'lumière',   'luce',      'ışık',      'свет',      'ضوء',       'रोशनी',     'ไฟ'],
+  ['clock',      ['時鐘', ['ㄕˊ','ㄓㄨㄥ ']],       ['時計', 'とけい'],           '시계',     'reloj',      ['时钟', 'shizhong'],    'relógio',   'jam',       'đồng hồ',   'uhr',       'horloge',   'orologio',  'saat',      'часы',      'ساعة',      'घड़ी',      'นาฬิกา'],
+  ['mirror',     ['鏡子', ['ㄐㄧㄥˋ','ㄗ˙']],       ['鏡', 'かがみ'],             '거울',     'espejo',     ['镜子', 'jingzi'],      'espelho',   'cermin',    'gương',     'spiegel',   'miroir',    'specchio',  'ayna',      'зеркало',   'مرآة',      'आईना',      'กระจก'],
+  ['fridge',     ['冰箱', ['ㄅㄧㄥ ','ㄒㄧㄤ ']],   ['冷蔵庫', 'れいぞうこ'],     '냉장고',   'nevera',     ['冰箱', 'bingxiang'],   'geladeira', 'kulkas',    'tủ lạnh',   'kühlschrank','frigo',    'frigo',     'buzdolabı', 'холодильник','ثلاجة',     'फ्रिज',     'ตู้เย็น'],
+  ['fan',        ['電扇', ['ㄉㄧㄢˋ','ㄕㄢˋ']],     ['扇風機', 'せんぷうき'],     '선풍기',   'ventilador', ['风扇', 'fengshan'],    'ventilador','kipas',     'quạt',      'ventilator','ventilateur','ventilatore','vantilatör','вентилятор','مروحة',   'पंखा',      'พัดลม'],
+  ['heater',     ['暖氣', ['ㄋㄨㄢˇ','ㄑㄧˋ']],     ['暖房', 'だんぼう'],         '난방',     'calefacción',['暖气', 'nuanqi'],      'aquecedor', 'pemanas',   'máy sưởi',  'heizung',   'chauffage', 'stufa',     'ısıtıcı',   'обогрев',   'مدفأة',     'हीटर',      'เครื่องทำความร้อน'],
+  ['trash',      ['垃圾', ['ㄌㄜˋ','ㄙㄜˋ']],       ['ゴミ', 'ごみ'],             '쓰레기',   'basura',     ['垃圾', 'laji'],        'lixo',      'sampah',    'rác',       'müll',      'déchet',    'rifiuti',   'çöp',       'мусор',     'قمامة',     'कचरा',      'ขยะ'],
+  ['book',       ['書', ['ㄕㄨ ']],                 ['本', 'ほん'],               '책',       'libro',      ['书', 'shu'],           'livro',     'buku',      'sách',      'buch',      'livre',     'libro',     'kitap',     'книга',     'كتاب',      'किताब',     'หนังสือ'],
+  ['pen',        ['筆', ['ㄅㄧˇ']],                 ['ペン', 'ぺん'],             '펜',       'bolígrafo',  ['笔', 'bi'],            'caneta',    'pena',      'bút',       'stift',     'stylo',     'penna',     'kalem',     'ручка',     'قلم',       'कलम',       'ปากกา'],
+  ['paper',      ['紙', ['ㄓˇ']],                   ['紙', 'かみ'],               '종이',     'papel',      ['纸', 'zhi'],           'papel',     'kertas',    'giấy',      'papier',    'papier',    'carta',     'kağıt',     'бумага',    'ورق',       'कागज़',     'กระดาษ'],
+  ['computer',   ['電腦', ['ㄉㄧㄢˋ','ㄋㄠˇ']],     ['パソコン', 'ぱそこん'],     '컴퓨터',   'ordenador',  ['电脑', 'diannao'],     'computador','komputer',  'máy tính',  'computer',  'ordinateur','computer',  'bilgisayar','компьютер', 'حاسوب',     'कंप्यूटर',  'คอมพิวเตอร์'],
+  ['email',      ['信箱', ['ㄒㄧㄣˋ','ㄒㄧㄤ ']],   ['メール', 'めーる'],         '이메일',   'correo',     ['邮箱', 'youxiang'],    'email',     'surel',     'email',     'email',     'courriel',  'email',     'eposta',    'почта',     'بريد',      'ईमेल',      'อีเมล'],
+  ['music',      ['音樂', ['ㄧㄣ ','ㄩㄝˋ']],       ['音楽', 'おんがく'],         '음악',     'música',     ['音乐', 'yinyue'],      'música',    'musik',     'âm nhạc',   'musik',     'musique',   'musica',    'müzik',     'музыка',    'موسيقى',    'संगीत',     'ดนตรี'],
+  ['movie',      ['電影', ['ㄉㄧㄢˋ','ㄧㄥˇ']],     ['映画', 'えいが'],           '영화',     'película',   ['电影', 'dianying'],    'filme',     'film',      'phim',      'film',      'film',      'film',      'film',      'фильм',     'فيلم',      'फ़िल्म',    'หนัง'],
+  ['game',       ['遊戲', ['ㄧㄡˊ','ㄒㄧˋ']],       ['ゲーム', 'げーむ'],         '게임',     'juego',      ['游戏', 'youxi'],       'jogo',      'gim',       'trò chơi',  'spiel',     'jeu',       'gioco',     'oyun',      'игра',      'لعبة',      'खेल',       'เกม'],
+  ['sport',      ['運動', ['ㄩㄣˋ','ㄉㄨㄥˋ']],     ['運動', 'うんどう'],         '운동',     'deporte',    ['运动', 'yundong'],     'esporte',   'olahraga',  'thể thao',  'sport',     'sport',     'sport',     'spor',      'спорт',     'رياضة',     'खेलकूद',    'กีฬา'],
+  ['clothes',    ['衣服', ['ㄧ ','ㄈㄨˊ']],         ['服', 'ふく'],               '옷',       'ropa',       ['衣服', 'yifu'],        'roupa',     'pakaian',   'quần áo',   'kleidung',  'vêtement',  'vestiti',   'kıyafet',   'одежда',    'ملابس',     'कपड़े',     'เสื้อผ้า'],
+  ['shirt',      ['襯衫', ['ㄔㄣˋ','ㄕㄢ ']],       ['シャツ', 'しゃつ'],         '셔츠',     'camisa',     ['衬衫', 'chenshan'],    'camisa',    'kemeja',    'áo sơ mi',  'hemd',      'chemise',   'camicia',   'gömlek',    'рубашка',   'قميص',      'कमीज़',     'เสื้อเชิ้ต'],
+  ['pants',      ['褲子', ['ㄎㄨˋ','ㄗ˙']],         ['ズボン', 'ずぼん'],         '바지',     'pantalón',   ['裤子', 'kuzi'],        'calça',     'celana',    'quần',      'hose',      'pantalon',  'pantaloni', 'pantolon',  'брюки',     'بنطال',     'पैंट',      'กางเกง'],
+  ['jacket',     ['外套', ['ㄨㄞˋ','ㄊㄠˋ']],       ['上着', 'うわぎ'],           '재킷',     'chaqueta',   ['外套', 'waitao'],      'jaqueta',   'jaket',     'áo khoác',  'jacke',     'veste',     'giacca',    'ceket',     'куртка',    'سترة',      'जैकेट',     'เสื้อคลุม'],
+  ['shoes',      ['鞋子', ['ㄒㄧㄝˊ','ㄗ˙']],       ['靴', 'くつ'],               '신발',     'zapatos',    ['鞋子', 'xiezi'],       'sapatos',   'sepatu',    'giày',      'schuhe',    'chaussures','scarpe',    'ayakkabı',  'обувь',     'أحذية',     'जूते',      'รองเท้า'],
+  ['socks',      ['襪子', ['ㄨㄚˋ','ㄗ˙']],         ['靴下', 'くつした'],         '양말',     'calcetines', ['袜子', 'wazi'],        'meias',     'kaus kaki', 'tất',       'socken',    'chaussettes','calze',   'çorap',     'носки',     'جوارب',     'मोज़े',     'ถุงเท้า'],
+  ['hat',        ['帽子', ['ㄇㄠˋ','ㄗ˙']],         ['帽子', 'ぼうし'],           '모자',     'sombrero',   ['帽子', 'maozi'],       'chapéu',    'topi',      'mũ',        'hut',       'chapeau',   'cappello',  'şapka',     'шапка',     'قبعة',      'टोपी',      'หมวก'],
+  ['weather',    ['天氣', ['ㄊㄧㄢ ','ㄑㄧˋ']],     ['天気', 'てんき'],           '날씨',     'clima',      ['天气', 'tianqi'],      'clima',     'cuaca',     'thời tiết', 'wetter',    'météo',     'meteo',     'hava',      'погода',    'طقس',       'मौसम',      'อากาศ'],
+  ['sun',        ['太陽', ['ㄊㄞˋ','ㄧㄤˊ']],       ['太陽', 'たいよう'],         '태양',     'sol',        ['太阳', 'taiyang'],     'sol',       'matahari',  'mặt trời',  'sonne',     'soleil',    'sole',      'güneş',     'солнце',    'شمس',       'सूरज',      'ดวงอาทิตย์'],
+  ['rain',       ['雨', ['ㄩˇ']],                   ['雨', 'あめ'],               '비',       'lluvia',     ['雨', 'yu'],            'chuva',     'hujan',     'mưa',       'regen',     'pluie',     'pioggia',   'yağmur',    'дождь',     'مطر',       'बारिश',     'ฝน'],
+  ['snow',       ['雪', ['ㄒㄩㄝˇ']],               ['雪', 'ゆき'],               '눈',       'nieve',      ['雪', 'xue'],           'neve',      'salju',     'tuyết',     'schnee',    'neige',     'neve',      'kar',       'снег',      'ثلج',       'हिम',       'หิมะ'],
+  ['wind',       ['風', ['ㄈㄥ ']],                 ['風', 'かぜ'],               '바람',     'viento',     ['风', 'feng'],          'vento',     'angin',     'gió',       'wind',      'vent',      'vento',     'rüzgar',    'ветер',     'رياح',      'हवा',       'ลม'],
+  ['cloud',      ['雲', ['ㄩㄣˊ']],                 ['雲', 'くも'],               '구름',     'nube',       ['云', 'yun'],           'nuvem',     'awan',      'mây',       'wolke',     'nuage',     'nuvola',    'bulut',     'облако',    'سحابة',     'बादल',      'เมฆ'],
+  ['warm',       ['溫暖', ['ㄨㄣ ','ㄋㄨㄢˇ']],     ['暖かい', 'あたたかい'],     '따뜻한',   'cálido',     ['温暖', 'wennuan'],     'morno',     'hangat',    'ấm áp',     'warm',      'tiède',     'tiepido',   'ılık',      'теплый',    'دافئ',      'गुनगुना',   'อบอุ่น'],
+  ['cool',       ['涼爽', ['ㄌㄧㄤˊ','ㄕㄨㄤˇ']],   ['涼しい', 'すずしい'],       '시원한',   'fresco',     ['凉爽', 'liangshuang'], 'fresco',    'sejuk',     'mát mẻ',    'kühl',      'frais',     'fresco',    'serin',     'прохладно', 'منعش',      'शीतल',      'เย็นสบาย'],
+  ['wet',        ['濕', ['ㄕ ']],                   ['濡れた', 'ぬれた'],         '젖은',     'mojado',     ['湿', 'shi'],           'molhado',   'basah',     'ướt',       'nass',      'mouillé',   'bagnato',   'ıslak',     'мокрый',    'مبلل',      'गीला',      'เปียก'],
+  ['dry',        ['乾', ['ㄍㄢ ']],                 ['乾いた', 'かわいた'],       '마른',     'seco',       ['干', 'gan'],           'seco',      'kering',    'khô',       'trocken',   'sec',       'asciutto',  'kuru',      'сухой',     'جاف',       'सूखा',      'แห้ง'],
+  ['red',        ['紅色', ['ㄏㄨㄥˊ','ㄙㄜˋ']],     ['赤', 'あか'],               '빨강',     'rojo',       ['红色', 'hongse'],      'vermelho',  'merah',     'đỏ',        'rot',       'rouge',     'rosso',     'kırmızı',   'красный',   'أحمر',      'लाल',       'สีแดง'],
+  ['blue',       ['藍色', ['ㄌㄢˊ','ㄙㄜˋ']],       ['青', 'あお'],               '파랑',     'azul',       ['蓝色', 'lanse'],       'azul',      'biru',      'xanh dương','blau',      'bleu',      'blu',       'mavi',      'синий',     'أزرق',      'नीला',      'สีน้ำเงิน'],
+  ['green',      ['綠色', ['ㄌㄩˋ','ㄙㄜˋ']],       ['緑', 'みどり'],             '초록',     'verde',      ['绿色', 'lvse'],        'verde',     'hijau',     'xanh lá',   'grün',      'vert',      'verde',     'yeşil',     'зеленый',   'أخضر',      'हरा',       'สีเขียว'],
+  ['yellow',     ['黃色', ['ㄏㄨㄤˊ','ㄙㄜˋ']],     ['黄', 'き'],                 '노랑',     'amarillo',   ['黄色', 'huangse'],     'amarelo',   'kuning',    'vàng',      'gelb',      'jaune',     'giallo',    'sarı',      'желтый',    'أصفر',      'पीला',      'สีเหลือง'],
+  ['white',      ['白色', ['ㄅㄞˊ','ㄙㄜˋ']],       ['白', 'しろ'],               '하양',     'blanco',     ['白色', 'baise'],       'branco',    'putih',     'trắng',     'weiß',      'blanc',     'bianco',    'beyaz',     'белый',     'أبيض',      'सफ़ेद',     'สีขาว'],
+  ['black',      ['黑色', ['ㄏㄟ ','ㄙㄜˋ']],       ['黒', 'くろ'],               '검정',     'negro',      ['黑色', 'heise'],       'preto',     'hitam',     'đen',       'schwarz',   'noir',      'nero',      'siyah',     'черный',    'أسود',      'काला',      'สีดำ'],
+  ['happy',      ['開心', ['ㄎㄞ ','ㄒㄧㄣ ']],     ['嬉しい', 'うれしい'],       '행복하다', 'feliz',      ['开心', 'kaixin'],      'feliz',     'senang',    'vui vẻ',    'glücklich', 'heureux',   'felice',    'mutlu',     'счастлив',  'سعيد',      'खुश',       'มีความสุข'],
+  ['sad',        ['難過', ['ㄋㄢˊ','ㄍㄨㄛˋ']],     ['悲しい', 'かなしい'],       '슬프다',   'triste',     ['难过', 'nanguo'],      'triste',    'sedih',     'buồn',      'traurig',   'triste',    'triste',    'üzgün',     'грустно',   'حزين',      'उदास',      'เศร้า'],
+  ['angry',      ['生氣', ['ㄕㄥ ','ㄑㄧˋ']],       ['怒る', 'おこる'],           '화나다',   'enojado',    ['生气', 'shengqi'],     'bravo',     'marah',     'tức giận',  'wütend',    'fâché',     'arrabbiato','kızgın',    'сердитый',  'غاضب',      'गुस्सा',    'โกรธ'],
+  ['afraid',     ['害怕', ['ㄏㄞˋ','ㄆㄚˋ']],       ['怖い', 'こわい'],           '무섭다',   'miedo',      ['害怕', 'haipa'],       'medo',      'takut',     'sợ hãi',    'angst',     'peur',      'paura',     'korku',     'страшно',   'خائف',      'डरा',       'กลัว'],
+  ['surprised',  ['驚訝', ['ㄐㄧㄥ ','ㄧㄚˋ']],     ['驚く', 'おどろく'],         '놀라다',   'sorpresa',   ['惊讶', 'jingya'],      'surpreso',  'kaget',     'ngạc nhiên','überrascht','surpris',   'sorpreso',  'şaşkın',    'удивлен',   'متفاجئ',    'हैरान',     'ตกใจ'],
+  ['bored',      ['無聊', ['ㄨˊ','ㄌㄧㄠˊ']],       ['退屈', 'たいくつ'],         '지루하다', 'aburrido',   ['无聊', 'wuliao'],      'entediado', 'bosan',     'chán',      'gelangweilt','ennuyé',   'annoiato',  'sıkılmış',  'скучно',    'ملل',       'ऊबा',       'เบื่อ'],
+  ['busy',       ['忙', ['ㄇㄤˊ']],                 ['忙しい', 'いそがしい'],     '바쁘다',   'ocupado',    ['忙', 'mang'],          'ocupado',   'sibuk',     'bận rộn',   'beschäftigt','occupé',   'occupato',  'meşgul',    'занят',     'مشغول',     'व्यस्त',    'ยุ่ง'],
+  ['ready',      ['準備好', ['ㄓㄨㄣˇ','ㄅㄟˋ','ㄏㄠˇ']], ['準備', 'じゅんび'],   '준비됨',   'listo',      ['准备好', 'zhunbeihao'],'pronto',    'siap',      'sẵn sàng',  'bereit',    'prêt',      'pronto',    'hazır',     'готов',     'جاهز',      'तैयार',     'พร้อม'],
+  ['beautiful',  ['漂亮', ['ㄆㄧㄠˋ','ㄌㄧㄤ˙']],   ['美しい', 'うつくしい'],     '아름답다', 'bonito',     ['漂亮', 'piaoliang'],   'bonito',    'indah',     'đẹp',       'schön',     'beau',      'bello',     'güzel',     'красивый',  'جميل',      'सुंदर',     'สวย'],
+  ['cute',       ['可愛', ['ㄎㄜˇ','ㄞˋ']],         ['可愛い', 'かわいい'],       '귀엽다',   'lindo',      ['可爱', 'keai'],        'fofo',      'lucu',      'dễ thương', 'süß',       'mignon',    'carino',    'sevimli',   'милый',     'لطيف',      'प्यारा',    'น่ารัก'],
+  ['kind',       ['親切', ['ㄑㄧㄣ ','ㄑㄧㄝˋ']],   ['親切', 'しんせつ'],         '친절하다', 'amable',     ['亲切', 'qinqie'],      'gentil',    'ramah',     'tử tế',     'freundlich','gentil',    'gentile',   'nazik',     'добрый',    'طيب',       'दयालु',     'ใจดี'],
+  ['polite',     ['有禮貌', ['ㄧㄡˇ','ㄌㄧˇ','ㄇㄠˋ']], ['丁寧', 'ていねい'],     '예의',     'educado',    ['礼貌', 'limao'],       'educado',   'sopan',     'lịch sự',   'höflich',   'poli',      'educato',   'kibar',     'вежливый',  'مؤدب',      'विनम्र',    'สุภาพ'],
+  ['easy',       ['簡單', ['ㄐㄧㄢˇ','ㄉㄢ ']],     ['簡単', 'かんたん'],         '쉽다',     'fácil',      ['简单', 'jiandan'],     'fácil',     'mudah',     'dễ',        'einfach',   'facile',    'facile',    'kolay',     'легко',     'سهل',       'आसान',      'ง่าย'],
+  ['difficult',  ['困難', ['ㄎㄨㄣˋ','ㄋㄢˊ']],     ['難しい', 'むずかしい'],     '어렵다',   'difícil',    ['困难', 'kunnan'],      'difícil',   'sulit',     'khó',       'schwer',    'difficile', 'difficile', 'zor',       'трудно',    'صعب',       'कठिन',      'ยาก'],
+  ['heavy',      ['重', ['ㄓㄨㄥˋ']],               ['重い', 'おもい'],           '무겁다',   'pesado',     ['重', 'zhong'],         'pesado',    'berat',     'nặng',      'schwer',    'lourd',     'pesante',   'ağır',      'тяжелый',   'ثقيل',      'भारी',      'หนัก'],
+  ['lightweight',['輕', ['ㄑㄧㄥ ']],               ['軽い', 'かるい'],           '가볍다',   'ligero',     ['轻', 'qing'],          'leve',      'ringan',    'nhẹ',       'leicht',    'léger',     'leggero',   'hafif',     'легкий',    'خفيف',      'हल्का',     'เบา'],
+  ['long',       ['長', ['ㄔㄤˊ']],                 ['長い', 'ながい'],           '길다',     'largo',      ['长', 'chang'],         'longo',     'panjang',   'dài',       'lang',      'long',      'lungo',     'uzun',      'длинный',   'طويل',      'लंबा',      'ยาว'],
+  ['short',      ['短', ['ㄉㄨㄢˇ']],               ['短い', 'みじかい'],         '짧다',     'corto',      ['短', 'duan'],          'curto',     'pendek',    'ngắn',      'kurz',      'court',     'corto',     'kısa',      'короткий',  'قصير',      'छोटा',      'สั้น'],
+  ['high',       ['高', ['ㄍㄠ ']],                 ['高い', 'たかい'],           '높다',     'alto',       ['高', 'gao'],           'alto',      'tinggi',    'cao',       'hoch',      'haut',      'alto',      'yüksek',    'высокий',   'عالي',      'ऊँचा',      'สูง'],
+  ['low',        ['低', ['ㄉㄧ ']],                 ['低い', 'ひくい'],           '낮다',     'bajo',       ['低', 'di'],            'baixo',     'rendah',    'thấp',      'niedrig',   'bas',       'basso',     'alçak',     'низкий',    'منخفض',     'नीचा',      'ต่ำ'],
+  ['wide',       ['寬', ['ㄎㄨㄢ ']],               ['広い', 'ひろい'],           '넓다',     'ancho',      ['宽', 'kuan'],          'largo',     'lebar',     'rộng',      'breit',     'large',     'largo',     'geniş',     'широкий',   'واسع',      'चौड़ा',     'กว้าง'],
+  ['narrow',     ['窄', ['ㄓㄞˇ']],                 ['狭い', 'せまい'],           '좁다',     'estrecho',   ['窄', 'zhai'],          'estreito',  'sempit',    'hẹp',       'eng',       'étroit',    'stretto',   'dar',       'узкий',     'ضيق',       'संकीर्ण',   'แคบ'],
+  ['bright',     ['亮', ['ㄌㄧㄤˋ']],               ['明るい', 'あかるい'],       '밝다',     'brillante',  ['亮', 'liang'],         'brilhante', 'terang',    'sáng',      'hell',      'clair',     'luminoso',  'parlak',    'яркий',     'مشرق',      'उज्ज्वल',   'สว่าง'],
+  ['dark',       ['暗', ['ㄢˋ']],                   ['暗い', 'くらい'],           '어둡다',   'oscuro',     ['暗', 'an'],            'escuro',    'gelap',     'tối',       'dunkel',    'sombre',    'scuro',     'karanlık',  'темный',    'مظلم',      'अँधेरा',    'มืด'],
+  ['hard',       ['硬', ['ㄧㄥˋ']],                 ['硬い', 'かたい'],           '단단하다', 'duro',       ['硬', 'ying'],          'duro',      'keras',     'cứng',      'hart',      'dur',       'duro',      'sert',      'твердый',   'صلب',       'कठोर',      'แข็ง'],
+  ['soft',       ['軟', ['ㄖㄨㄢˇ']],               ['柔らかい', 'やわらかい'],   '부드럽다', 'suave',      ['软', 'ruan'],          'macio',     'lembut',    'mềm',       'weich',     'doux',      'morbido',   'yumuşak',   'мягкий',    'ناعم',      'नरम',       'นุ่ม'],
+  ['dog',        ['狗', ['ㄍㄡˇ']],                 ['犬', 'いぬ'],               '개',       'perro',      ['狗', 'gou'],           'cachorro',  'anjing',    'chó',       'hund',      'chien',     'cane',      'köpek',     'собака',    'كلب',       'कुत्ता',    'สุนัข'],
+  ['cat',        ['貓', ['ㄇㄠ ']],                 ['猫', 'ねこ'],               '고양이',   'gato',       ['猫', 'mao'],           'gato',      'kucing',    'mèo',       'katze',     'chat',      'gatto',     'kedi',      'кошка',     'قطة',       'बिल्ली',    'แมว'],
+  ['bird',       ['鳥', ['ㄋㄧㄠˇ']],               ['鳥', 'とり'],               '새',       'pájaro',     ['鸟', 'niao'],          'pássaro',   'burung',    'chim',      'vogel',     'oiseau',    'uccello',   'kuş',       'птица',     'طائر',      'पक्षी',     'นก'],
+  ['tree',       ['樹', ['ㄕㄨˋ']],                 ['木', 'き'],                 '나무',     'árbol',      ['树', 'shu'],           'árvore',    'pohon',     'cây',       'baum',      'arbre',     'albero',    'ağaç',      'дерево',    'شجرة',      'पेड़',      'ต้นไม้'],
+  ['flower',     ['花', ['ㄏㄨㄚ ']],               ['花', 'はな'],               '꽃',       'flor',       ['花', 'hua'],           'flor',      'bunga',     'hoa',       'blume',     'fleur',     'fiore',     'çiçek',     'цветок',    'زهرة',      'फूल',       'ดอกไม้'],
+  ['gift',       ['禮物', ['ㄌㄧˇ','ㄨˋ']],         ['贈り物', 'おくりもの'],     '선물',     'regalo',     ['礼物', 'liwu'],        'presente',  'hadiah',    'quà tặng',  'geschenk',  'cadeau',    'regalo',    'hediye',    'подарок',   'هدية',      'उपहार',     'ของขวัญ'],
+  ['birthday',   ['生日', ['ㄕㄥ ','ㄖˋ']],         ['誕生日', 'たんじょうび'],   '생일',     'cumpleaños', ['生日', 'shengri'],     'aniversário','ulang tahun','sinh nhật', 'geburtstag','anniversaire','compleanno','doğumgünü','деньрождения','ميلاد',   'जन्मदिन',   'วันเกิด'],
+  ['holiday',    ['假期', ['ㄐㄧㄚˋ','ㄑㄧˊ']],     ['休日', 'きゅうじつ'],       '휴일',     'vacaciones', ['假期', 'jiaqi'],       'feriado',   'libur',     'kỳ nghỉ',   'urlaub',    'vacances',  'vacanza',   'tatil',     'отпуск',    'إجازة',     'छुट्टी',    'วันหยุด'],
+  ['party',      ['派對', ['ㄆㄞˋ','ㄉㄨㄟˋ']],     ['宴会', 'えんかい'],         '파티',     'fiesta',     ['派对', 'paidui'],      'festa',     'pesta',     'tiệc',      'feier',     'fête',      'festa',     'parti',     'вечеринка', 'حفلة',      'पार्टी',    'ปาร์ตี้'],
+  ['love',       ['愛', ['ㄞˋ']],                   ['愛', 'あい'],               '사랑',     'amor',       ['爱', 'ai'],            'amor',      'cinta',     'yêu',       'liebe',     'amour',     'amore',     'aşk',       'любовь',    'حب',        'प्यार',     'รัก'],
+  ['smile',      ['微笑', ['ㄨㄟˊ','ㄒㄧㄠˋ']],     ['笑顔', 'えがお'],           '미소',     'sonrisa',    ['微笑', 'weixiao'],     'sorriso',   'senyum',    'nụ cười',   'lächeln',   'sourire',   'sorriso',   'gülüş',     'улыбка',    'ابتسامة',   'मुस्कान',   'ยิ้ม']
+];
+
+
+// ── Lv.6（501–600）：對話黏著詞與核心表達 (100) ──
+const WORLD_CORE_LV6_RAW = [
+  ['start',      ['開始', ['ㄎㄞ ','ㄕˇ']],         ['始める', 'はじめる'],       '시작',     'empezar',    ['开始', 'kaishi'],      'começar',   'mulai',     'bắt đầu',   'anfangen',  'commencer', 'iniziare',  'başlamak',  'начать',    'ابدأ',      'शुरू',      'เริ่ม'],
+  ['finish',     ['結束', ['ㄐㄧㄝˊ','ㄕㄨˋ']],     ['終える', 'おえる'],         '끝내다',   'terminar',   ['结束', 'jieshu'],      'terminar',  'selesai',   'kết thúc',  'beenden',   'finir',     'finire',    'bitirmek',  'закончить', 'إنهاء',     'समाप्त',    'เสร็จ'],
+  ['try',        ['試試', ['ㄕˋ','ㄕˋ']],           ['試す', 'ためす'],           '시도',     'probar',     ['试试', 'shishi'],      'tentar',    'coba',      'thử',       'versuchen', 'essayer',   'provare',   'denemek',   'попробовать','جرب',      'कोशिश',     'ลอง'],
+  ['decide',     ['決定', ['ㄐㄩㄝˊ','ㄉㄧㄥˋ']],   ['決める', 'きめる'],         '결정',     'decidir',    ['决定', 'jueding'],     'decidir',   'putuskan',  'quyết định','entscheiden','décider',   'decidere',  'karar',     'решить',    'قرر',       'तय',        'ตัดสินใจ'],
+  ['choose',     ['選擇', ['ㄒㄩㄢˇ','ㄗㄜˊ']],     ['選ぶ', 'えらぶ'],           '선택',     'elegir',     ['选择', 'xuanze'],      'escolher',  'pilih',     'chọn',      'wählen',    'choisir',   'scegliere', 'seçmek',    'выбрать',   'اختر',      'चुनना',     'เลือก'],
+  ['think',      ['思考', ['ㄙ ','ㄎㄠˇ']],         ['考える', 'かんがえる'],     '생각',     'pensar',     ['思考', 'sikao'],       'pensar',    'pikir',     'nghĩ',      'denken',    'penser',    'pensare',   'düşünmek',  'думать',    'فكر',       'सोचना',     'คิด'],
+  ['believe',    ['相信', ['ㄒㄧㄤ ','ㄒㄧㄣˋ']],   ['信じる', 'しんじる'],       '믿다',     'creer',      ['相信', 'xiangxin'],    'acreditar', 'percaya',   'tin',       'glauben',   'croire',    'credere',   'inanmak',   'верить',    'أصدق',      'विश्वास',   'เชื่อ'],
+  ['hope',       ['希望', ['ㄒㄧ ','ㄨㄤˋ']],       ['望む', 'のぞむ'],           '바라다',   'esperar',    ['希望', 'xiwang'],      'esperar',   'harap',     'hy vọng',   'hoffen',    'espérer',   'sperare',   'ummak',     'надеяться', 'أمل',       'आशा',       'หวัง'],
+  ['remember',   ['記得', ['ㄐㄧˋ','ㄉㄜ˙']],       ['覚える', 'おぼえる'],       '기억',     'recordar',   ['记得', 'jide'],        'lembrar',   'ingat',     'nhớ',       'erinnern',  'rappeler',  'ricordare', 'hatırlamak','помнить',   'تذكر',      'याद',       'จำได้'],
+  ['forget',     ['忘記', ['ㄨㄤˋ','ㄐㄧˋ']],       ['忘れる', 'わすれる'],       '잊다',     'olvidar',    ['忘记', 'wangji'],      'esquecer',  'lupa',      'quên',      'vergessen', 'oublier',   'dimenticare','unutmak',  'забыть',    'نسى',       'भूलना',     'ลืม'],
+  ['learn',      ['學習', ['ㄒㄩㄝˊ','ㄒㄧˊ']],     ['学ぶ', 'まなぶ'],           '배우다',   'aprender',   ['学习', 'xuexi'],       'aprender',  'belajar',   'học',       'lernen',    'apprendre', 'imparare',  'öğrenmek',  'учиться',   'تعلم',      'सीखना',     'เรียน'],
+  ['teach',      ['教', ['ㄐㄧㄠ ']],               ['教える', 'おしえる'],       '가르치다', 'enseñar',    ['教', 'jiao'],          'ensinar',   'ajar',      'dạy',       'lehren',    'enseigner', 'insegnare', 'öğretmek',  'учить',     'علم',       'सिखाना',    'สอน'],
+  ['read',       ['閱讀', ['ㄩㄝˋ','ㄉㄨˊ']],       ['読む', 'よむ'],             '읽다',     'leer',       ['阅读', 'yuedu'],       'ler',       'baca',      'đọc',       'lesen',     'lire',      'leggere',   'okumak',    'читать',    'اقرأ',      'पढ़ना',     'อ่าน'],
+  ['write',      ['寫', ['ㄒㄧㄝˇ']],               ['書く', 'かく'],             '쓰다',     'escribir',   ['写', 'xie'],           'escrever',  'tulis',     'viết',      'schreiben', 'écrire',    'scrivere',  'yazmak',    'писать',    'اكتب',      'लिखना',     'เขียน'],
+  ['ask',        ['問', ['ㄨㄣˋ']],                 ['尋ねる', 'たずねる'],       '묻다',     'preguntar',  ['问', 'wen'],           'perguntar', 'tanya',     'hỏi',       'fragen',    'demander',  'chiedere',  'sormak',    'спросить',  'اسأل',      'पूछना',     'ถาม'],
+  ['answer',     ['回答', ['ㄏㄨㄟˊ','ㄉㄚˊ']],     ['答える', 'こたえる'],       '대답',     'responder',  ['回答', 'huida'],       'responder', 'jawab',     'trả lời',   'antworten', 'répondre',  'rispondere','cevap',     'ответить',  'أجب',       'जवाब',      'ตอบ'],
+  ['tell',       ['告訴', ['ㄍㄠˋ','ㄙㄨˋ']],       ['伝える', 'つたえる'],       '말해주다', 'decir',      ['告诉', 'gaosu'],       'contar',    'beritahu',  'kể',        'sagen',     'dire',      'dire',      'söylemek',  'сказать',   'أخبر',      'बताना',     'บอก'],
+  ['show',       ['給看', ['ㄍㄟˇ','ㄎㄢˋ']],       ['見せる', 'みせる'],         '보여주다', 'mostrar',    ['展示', 'zhanshi'],     'mostrar',   'tunjukkan', 'chỉ',       'zeigen',    'montrer',   'mostrare',  'göstermek', 'показать',  'أرني',      'दिखाना',    'แสดง'],
+  ['use',        ['使用', ['ㄕˇ','ㄩㄥˋ']],         ['使う', 'つかう'],           '사용',     'usar',       ['使用', 'shiyong'],     'usar',      'pakai',     'dùng',      'benutzen',  'utiliser',  'usare',     'kullanmak', 'использовать','استخدم',  'उपयोग',     'ใช้'],
+  ['make',       ['製作', ['ㄓˋ','ㄗㄨㄛˋ']],       ['作る', 'つくる'],           '만들다',   'hacer',      ['制作', 'zhizuo'],      'fazer',     'buat',      'làm',       'machen',    'faire',     'fare',      'yapmak',    'делать',    'صنع',       'बनाना',     'ทำ'],
+  ['work',       ['工作', ['ㄍㄨㄥ ','ㄗㄨㄛˋ']],   ['働く', 'はたらく'],         '일하다',   'trabajar',   ['工作', 'gongzuo'],     'trabalhar', 'kerja',     'làm việc',  'arbeiten',  'travailler','lavorare',  'çalışmak',  'работать',  'عمل',       'काम',       'ทำงาน'],
+  ['play',       ['玩', ['ㄨㄢˊ']],                 ['遊ぶ', 'あそぶ'],           '놀다',     'jugar',      ['玩', 'wan'],           'brincar',   'main',      'chơi',      'spielen',   'jouer',     'giocare',   'oynamak',   'играть',    'لعب',       'खेलना',     'เล่น'],
+  ['live',       ['居住', ['ㄐㄩ ','ㄓㄨˋ']],       ['住む', 'すむ'],             '살다',     'vivir',      ['居住', 'juzhu'],       'morar',     'tinggal',   'sống',      'wohnen',    'habiter',   'vivere',    'yaşamak',   'жить',      'عيش',       'रहना',      'อาศัย'],
+  ['stay',       ['停留', ['ㄊㄧㄥˊ','ㄌㄧㄡˊ']],   ['泊まる', 'とまる'],         '머물다',   'quedarse',   ['停留', 'tingliu'],     'ficar',     'menginap',  'ở lại',     'bleiben',   'rester',    'restare',   'kalmak',    'остаться',  'ابق',       'ठहरना',     'พัก'],
+  ['leave',      ['離開', ['ㄌㄧˊ','ㄎㄞ ']],       ['離れる', 'はなれる'],       '떠나다',   'salir',      ['离开', 'likai'],       'partir',    'pergi',     'rời đi',    'verlassen', 'partir',    'partire',   'ayrılmak',  'уйти',      'غادر',      'छोड़ना',    'ออกเดินทาง'],
+  ['return',     ['回來', ['ㄏㄨㄟˊ','ㄌㄞˊ']],     ['戻る', 'もどる'],           '돌아오다', 'volver',     ['回来', 'huilai'],      'voltar',    'kembali',   'quay lại',  'zurück',    'revenir',   'tornare',   'dönmek',    'вернуться', 'عودة',      'लौटना',     'กลับ'],
+  ['meet',       ['見面', ['ㄐㄧㄢˋ','ㄇㄧㄢˋ']],   ['会う', 'あう'],             '만나다',   'conocer',    ['见面', 'jianmian'],    'encontrar', 'bertemu',   'gặp',       'treffen',   'rencontrer','incontrare','buluşmak',  'встретить', 'قابل',      'मिलना',     'พบ'],
+  ['bring',      ['帶來', ['ㄉㄞˋ','ㄌㄞˊ']],       ['持参', 'じさん'],           '가져오다', 'traer',      ['带来', 'dailai'],      'trazer',    'bawa',      'mang theo', 'bringen',   'apporter',  'portare',   'getirmek',  'принести',  'أحضر',      'लाना',      'นำมา'],
+  ['send',       ['寄送', ['ㄐㄧˋ','ㄙㄨㄥˋ']],     ['送る', 'おくる'],           '보내다',   'enviar',     ['寄送', 'jisong'],      'enviar',    'kirim',     'gửi',       'senden',    'envoyer',   'inviare',   'göndermek', 'отправить', 'أرسل',      'भेजना',     'ส่ง'],
+  ['receive',    ['收到', ['ㄕㄡ ','ㄉㄠˋ']],       ['受取る', 'うけとる'],       '받다',     'recibir',    ['收到', 'shoudao'],     'receber',   'terima',    'nhận',      'erhalten',  'recevoir',  'ricevere',  'almak',     'получить',  'استلم',     'पाना',      'รับ'],
+  ['put',        ['放', ['ㄈㄤˋ']],                 ['置く', 'おく'],             '놓다',     'poner',      ['放', 'fang'],          'colocar',   'taruh',     'đặt',       'legen',     'mettre',    'mettere',   'koymak',    'положить',  'ضع',        'रखना',      'วาง'],
+  ['keep',       ['保留', ['ㄅㄠˇ','ㄌㄧㄡˊ']],     ['保つ', 'たもつ'],           '유지',     'guardar',    ['保留', 'baoliu'],      'guardar',   'simpan',    'giữ',       'behalten',  'garder',    'tenere',    'saklamak',  'хранить',   'احفظ',      'रखना',      'เก็บไว้'],
+  ['carry',      ['搬運', ['ㄅㄢ ','ㄩㄣˋ']],       ['運ぶ', 'はこぶ'],           '나르다',   'llevar',     ['搬运', 'banyun'],      'carregar',  'angkut',    'vác',       'tragen',    'porter',    'portare',   'taşımak',   'нести',     'حمل',       'ढोना',      'ถือ'],
+  ['push',       ['推', ['ㄊㄨㄟ ']],               ['押す', 'おす'],             '밀다',     'empujar',    ['推', 'tui'],           'empurrar',  'dorong',    'đẩy',       'drücken',   'pousser',   'spingere',  'itmek',     'толкать',   'ادفع',      'धकेलना',    'ผลัก'],
+  ['pull',       ['拉', ['ㄌㄚ ']],                 ['引く', 'ひく'],             '당기다',   'tirar',      ['拉', 'la'],            'puxar',     'tarik',     'kéo',       'ziehen',    'tirer',     'tirare',    'çekmek',    'тянуть',    'اسحب',      'खींचना',    'ดึง'],
+  ['turn',       ['轉彎', ['ㄓㄨㄢˇ','ㄨㄢ ']],     ['曲がる', 'まがる'],         '돌다',     'girar',      ['转弯', 'zhuanwan'],    'virar',     'belok',     'rẽ',        'abbiegen',  'tourner',   'girare',    'dönmek',    'повернуть', 'انعطف',     'मुड़ना',    'เลี้ยว'],
+  ['sit',        ['坐', ['ㄗㄨㄛˋ']],               ['座る', 'すわる'],           '앉다',     'sentarse',   ['坐', 'zuo'],           'sentar',    'duduk',     'ngồi',      'sitzen',    'asseoir',   'sedersi',   'oturmak',   'сидеть',    'اجلس',      'बैठना',     'นั่ง'],
+  ['stand',      ['站', ['ㄓㄢˋ']],                 ['立つ', 'たつ'],             '서다',     'estar',      ['站', 'zhan'],          'ficar',     'berdiri',   'đứng',      'stehen',    'debout',    'stare',     'durmak',    'стоять',    'قف',        'खड़ा',      'ยืน'],
+  ['run',        ['跑', ['ㄆㄠˇ']],                 ['走る', 'はしる'],           '달리다',   'correr',     ['跑', 'pao'],           'correr',    'lari',      'chạy',      'laufen',    'courir',    'correre',   'koşmak',    'бежать',    'اركض',      'दौड़ना',    'วิ่ง'],
+  ['follow',     ['跟隨', ['ㄍㄣ ','ㄙㄨㄟˊ']],     ['従う', 'したがう'],         '따르다',   'seguir',     ['跟随', 'gensui'],      'seguir',    'ikuti',     'theo',      'folgen',    'suivre',    'seguire',   'izlemek',   'следовать', 'اتبع',      'पीछा',      'ตาม'],
+  ['check',      ['確認', ['ㄑㄩㄝˋ','ㄖㄣˋ']],     ['確認', 'かくにん'],         '확인',     'revisar',    ['确认', 'queren'],      'verificar', 'cek',       'kiểm tra',  'prüfen',    'vérifier',  'verificare','kontrol',   'проверить', 'تحقق',      'जाँचना',    'ตรวจสอบ'],
+  ['fix',        ['修理', ['ㄒㄧㄡ ','ㄌㄧˇ']],     ['直す', 'なおす'],           '고치다',   'arreglar',   ['修理', 'xiuli'],       'consertar', 'perbaiki',  'sửa',       'reparieren','réparer',   'riparare',  'tamir',     'чинить',    'أصلح',      'सुधारना',   'ซ่อม'],
+  ['modify',     ['改變', ['ㄍㄞˇ','ㄅㄧㄢˋ']],     ['変える', 'かえる'],         '바꾸다',   'cambiar',    ['改变', 'gaibian'],     'mudar',     'ubah',      'thay đổi',  'ändern',    'changer',   'cambiare',  'değiştirmek','изменить', 'غير',       'बदलना',     'เปลี่ยน'],
+  ['share',      ['分享', ['ㄈㄣ ','ㄒㄧㄤˇ']],     ['共有', 'きょうゆう'],       '공유',     'compartir',  ['分享', 'fenxiang'],    'partilhar', 'bagikan',   'chia sẻ',   'teilen',    'partager',  'condividere','paylaşmak', 'делиться',  'شارك',      'साझा',      'แบ่งปัน'],
+  ['agree',      ['同意', ['ㄊㄨㄥˊ','ㄧˋ']],       ['賛成', 'さんせい'],         '동의',     'acuerdo',    ['同意', 'tongyi'],      'concordar', 'setuju',    'đồng ý',    'zustimmen', 'accord',    'accordo',   'katılmak',  'согласен',  'موافق',     'सहमत',      'เห็นด้วย'],
+  ['refuse',     ['拒絕', ['ㄐㄩˋ','ㄐㄩㄝˊ']],     ['断る', 'ことわる'],         '거절',     'rechazar',   ['拒绝', 'jujue'],       'recusar',   'tolak',     'từ chối',   'ablehnen',  'refuser',   'rifiutare', 'reddetmek', 'отказать',  'رفض',       'इंकार',      'ปฏิเสธ'],
+  ['like',       ['喜歡', ['ㄒㄧˇ','ㄏㄨㄢ ']],     ['好き', 'すき'],             '좋아하다', 'gustar',     ['喜欢', 'xihuan'],      'gostar',    'suka',      'thích',     'mögen',     'aimer',     'piacere',   'sevmek',    'нравится',  'أحب',       'पसंद',      'ชอบ'],
+  ['hate',       ['討厭', ['ㄊㄠˇ','ㄧㄢˋ']],       ['嫌い', 'きらい'],           '싫어하다', 'odiar',      ['讨厌', 'taoyan'],      'odiar',     'benci',     'ghét',      'hassen',    'détester',  'odiare',    'nefret',    'ненавидеть','أكره',      'नफ़रत',     'เกลียด'],
+  ['can',        ['可以', ['ㄎㄜˇ','ㄧˇ']],         ['できる', 'できる'],         '가능하다', 'poder',      ['可以', 'keyi'],        'poder',     'bisa',      'có thể',    'können',    'pouvoir',   'potere',    'yapabilmek','мочь',      'يمكن',      'सकना',      'ได้'],
+  ['must',       ['必須', ['ㄅㄧˋ','ㄒㄩ ']],       ['必要', 'ひつよう'],         '필수',     'deber',      ['必须', 'bixu'],        'dever',     'harus',     'phải',      'müssen',    'devoir',    'dovere',    'gerekli',   'должен',    'يجب',       'चाहिए',     'ต้อง'],
+  ['should',     ['應該', ['ㄧㄥ ','ㄍㄞ ']],       ['べき', 'べき'],             '마땅히',   'debería',    ['应该', 'yinggai'],     'deveria',   'sebaiknya', 'nên',       'sollen',    'devrait',   'dovrebbe',  'lazım',     'следует',   'ينبغي',     'चाहिए',     'ควรจะ'],
+  ['may',        ['也許', ['ㄧㄝˇ','ㄒㄩˇ']],       ['多分', 'たぶん'],           '아마',     'quizás',     ['也许', 'yexu'],        'talvez',    'mungkin',   'có lẽ',     'vielleicht','peutêtre',  'forse',     'belki',     'может',     'ربما',      'शायद',      'อาจจะ'],
+  ['and',        ['和', ['ㄏㄢˋ']],                 ['と', 'と'],                 '그리고',   'y',          ['和', 'he'],            'e',         'dan',       'và',        'und',       'et',        'e',         've',        'и',         'و',         'और',        'และ'],
+  ['or',         ['或者', ['ㄏㄨㄛˋ','ㄓㄜˇ']],     ['または', 'または'],         '또는',     'o',          ['或者', 'huozhe'],      'ou',        'atau',      'hoặc',      'oder',      'ou',        'o',         'veya',      'или',       'أو',        'या',        'หรือ'],
+  ['but',        ['但是', ['ㄉㄢˋ','ㄕˋ']],         ['でも', 'でも'],             '하지만',   'pero',       ['但是', 'danshi'],      'mas',       'tapi',      'nhưng',     'aber',      'mais',      'ma',        'ama',       'но',        'لكن',       'लेकिन',     'แต่'],
+  ['because',    ['因為', ['ㄧㄣ ','ㄨㄟˋ']],       ['理由', 'りゆう'],           '왜냐하면', 'porque',     ['因为', 'yinwei'],      'porque',    'karena',    'vì',        'weil',      'car',       'perché',    'çünkü',     'потому',    'لأن',       'क्योंकि',   'เพราะว่า'],
+  ['so',         ['所以', ['ㄙㄨㄛˇ','ㄧˇ']],       ['だから', 'だから'],         '그래서',   'así',        ['所以', 'suoyi'],       'então',     'jadi',      'nên',       'also',      'donc',      'quindi',    'bu',        'поэтому',   'لذلك',      'इसलिए',     'ดังนั้น'],
+  ['if',         ['如果', ['ㄖㄨˊ','ㄍㄨㄛˇ']],     ['もし', 'もし'],             '만약',     'si',         ['如果', 'ruguo'],       'se',        'jika',      'nếu',       'wenn',      'si',        'se',        'eğer',      'если',      'إذا',       'अगर',       'ถ้า'],
+  ['although',   ['雖然', ['ㄙㄨㄟ ','ㄖㄢˊ']],     ['けれど', 'けれど'],         '비록',     'aunque',     ['虽然', 'suiran'],      'embora',    'meski',     'mặc dù',    'obwohl',    'quoique',   'sebbene',   'rağmen',    'хотя',      'رغم',       'हालांकि',   'ถึงแม้ว่า'],
+  ['then',       ['然後', ['ㄖㄢˊ','ㄏㄡˋ']],       ['それから', 'それから'],     '그다음',   'luego',      ['然后', 'ranhou'],      'depois',    'lalu',      'sau đó',    'dann',      'puis',      'poi',       'sonra',     'потом',     'ثم',        'फिर',       'แล้วก็'],
+  ['before',     ['之前', ['ㄓ ','ㄑㄧㄢˊ']],       ['以前', 'いぜん'],           '이전',     'antes',      ['之前', 'zhiqian'],     'antes',     'sebelum',   'trước khi', 'vor',       'avant',     'prima',     'önce',      'до',        'قبل',       'पहले',      'ก่อน'],
+  ['after',      ['之後', ['ㄓ ','ㄏㄡˋ']],         ['以後', 'いご'],             '이후',     'después',    ['之后', 'zhihou'],      'depois',    'sesudah',   'sau khi',   'nach',      'après',     'dopo',      'sonra',     'после',     'بعد',       'बाद',       'หลัง'],
+  ['during',     ['期間', ['ㄑㄧˊ','ㄐㄧㄢ ']],     ['間', 'あいだ'],             '동안',     'durante',    ['期间', 'qijian'],      'durante',   'selama',    'trong lúc', 'während',   'pendant',   'durante',   'sırasında', 'во время',  'أثناء',     'दौरान',     'ระหว่าง'],
+  ['until',      ['直到', ['ㄓˊ','ㄉㄠˋ']],         ['まで', 'まで'],             '까지',     'hasta',      ['直到', 'zhidao'],      'até',       'sampai',    'cho đến',   'bis',       'jusque',    'fino',      'kadar',     'до',        'حتى',       'तक',        'จนถึง'],
+  ['with',       ['一起', ['ㄧˋ','ㄑㄧˇ']],         ['一緒', 'いっしょ'],         '함께',     'con',        ['一起', 'yiqi'],        'com',       'dengan',    'cùng',      'mit',       'avec',      'con',       'ile',       'вместе',    'مع',        'साथ',       'ด้วยกัน'],
+  ['without',    ['沒有', ['ㄇㄟˊ','ㄧㄡˇ']],       ['無し', 'なし'],             '없이',     'sin',        ['没有', 'meiyou'],      'sem',       'tanpa',     'không có',  'ohne',      'sans',      'senza',     'siz',       'без',       'بدون',      'बिना',      'ไม่มี'],
+  ['about',      ['關於', ['ㄍㄨㄢ ','ㄩˊ']],       ['約', 'やく'],               '약',       'sobre',      ['关于', 'guanyu'],      'sobre',     'tentang',   'về',        'über',      'environ',   'circa',     'hakkında',  'около',     'حول',       'लगभग',      'ประมาณ'],
+  ['from',       ['從', ['ㄘㄨㄥˊ']],               ['から', 'から'],             '부터',     'desde',      ['从', 'cong'],          'de',        'dari',      'từ',        'von',       'depuis',    'da',        'den',       'из',        'من',        'से',        'จาก'],
+  ['to',         ['往', ['ㄨㄤˇ']],                 ['へ', 'へ'],                 '까지',     'hacia',      ['往', 'wang'],          'para',      'ke',        'đến',       'nach',      'vers',      'verso',     'doğru',     'к',         'إلى',       'को',        'ไปยัง'],
+  ['for',        ['為了', ['ㄨㄟˋ','ㄌㄜ˙']],       ['ため', 'ため'],             '위해',     'para',       ['为了', 'weile'],       'para',      'untuk',     'cho',       'für',       'pour',      'per',       'için',      'для',       'لأجل',      'केलिए',     'สำหรับ'],
+  ['this',       ['這個', ['ㄓㄜˋ','ㄍㄜ˙']],       ['これ', 'これ'],             '이것',     'este',       ['这个', 'zhege'],       'este',      'ini',       'cái này',   'dies',      'ceci',      'questo',    'bu',        'это',       'هذا',       'यह',        'อันนี้'],
+  ['that',       ['那個', ['ㄋㄚˋ','ㄍㄜ˙']],       ['あれ', 'あれ'],             '저것',     'ese',        ['那个', 'nage'],        'aquele',    'itu',       'cái kia',   'jenes',     'cela',      'quello',    'şu',        'то',        'ذلك',       'वह',        'อันนั้น'],
+  ['all',        ['全部', ['ㄑㄩㄢˊ','ㄅㄨˋ']],     ['全部', 'ぜんぶ'],           '모두',     'todo',       ['全部', 'quanbu'],      'tudo',      'semua',     'tất cả',    'alle',      'tout',      'tutto',     'hepsi',     'все',       'الكل',      'सभी',       'ทั้งหมด'],
+  ['some',       ['一些', ['ㄧˋ','ㄒㄧㄝ ']],       ['少し', 'すこし'],           '일부',     'alguno',     ['一些', 'yixie'],       'algum',     'beberapa',  'một vài',   'einige',    'quelques',  'alcuni',    'bazı',      'несколько', 'بعض',       'कुछ',       'บางส่วน'],
+  ['many',       ['很多', ['ㄏㄣˇ','ㄉㄨㄛ ']],     ['多い', 'おおい'],           '많다',     'mucho',      ['很多', 'henduo'],      'muito',     'banyak',    'nhiều',     'viel',      'beaucoup',  'molto',     'çok',       'много',     'كثير',      'बहुत',      'มาก'],
+  ['few',        ['很少', ['ㄏㄣˇ','ㄕㄠˇ']],       ['少ない', 'すくない'],       '적다',     'poco',       ['很少', 'henshao'],     'pouco',     'sedikit',   'ít',        'wenig',     'peu',       'poco',      'az',        'мало',      'قليل',      'कम',        'น้อย'],
+  ['more',       ['更多', ['ㄍㄥˋ','ㄉㄨㄛ ']],     ['もっと', 'もっと'],         '더',       'más',        ['更多', 'gengduo'],     'mais',      'lebih',     'thêm',      'mehr',      'plus',      'più',       'daha',      'больше',    'أكثر',      'अधिक',      'มากขึ้น'],
+  ['less',       ['更少', ['ㄍㄥˋ','ㄕㄠˇ']],       ['より少', 'よりすく'],       '덜',       'menos',      ['更少', 'gengshao'],    'menos',     'kurang',    'ít hơn',    'weniger',   'moins',     'meno',      'dahaaz',    'меньше',    'أقل',       'कमतर',      'น้อยลง'],
+  ['very',       ['非常', ['ㄈㄟ ','ㄔㄤˊ']],       ['とても', 'とても'],         '매우',     'muy',        ['非常', 'feichang'],    'muito',     'sangat',    'rất',       'sehr',      'très',      'molto',     'çok',       'очень',     'جدا',       'अत्यंत',    'มาก'],
+  ['too',        ['太', ['ㄊㄞˋ']],                 ['過ぎ', 'すぎ'],             '너무',     'demasiado',  ['太', 'tai'],           'demais',    'terlalu',   'quá',       'zusehr',    'trop',      'troppo',    'fazla',     'слишком',   'جدا',       'ज्यादा',    'เกินไป'],
+  ['enough',     ['足夠', ['ㄗㄨˊ','ㄍㄡˋ']],       ['十分', 'じゅうぶん'],       '충분',     'suficiente', ['足够', 'zugou'],       'suficiente','cukup',     'đủ',        'genug',     'assez',     'abbastanza','yeter',     'хватит',    'كافي',      'पर्याप्त',  'พอแล้ว'],
+  ['only',       ['只有', ['ㄓˇ','ㄧㄡˇ']],         ['だけ', 'だけ'],             '오직',     'solo',       ['只有', 'zhiyou'],      'apenas',    'hanya',     'chỉ',       'nur',       'seulement', 'solo',      'sadece',    'только',    'فقط',       'केवल',      'เท่านั้น'],
+  ['also',       ['也', ['ㄧㄝˇ']],                 ['また', 'また'],             '또한',     'también',    ['也', 'ye'],            'também',    'juga',      'cũng',      'auch',      'aussi',     'anche',     'ayrıca',    'тоже',      'أيضا',      'भी',        'ด้วย'],
+  ['again',      ['再一次', ['ㄗㄞˋ','ㄧˊ','ㄘˋ']], ['再び', 'ふたたび'],         '다시',     'otravez',    ['再一次', 'zaiyici'],   'novamente', 'lagi',      'lần nữa',   'wieder',    'encore',    'ancora',    'tekrar',    'снова',     'مجددا',     'फिरसे',     'อีกครั้ง'],
+  ['always',     ['總是', ['ㄗㄨㄥˇ','ㄕˋ']],       ['いつも', 'いつも'],         '항상',     'siempre',    ['总是', 'zongshi'],     'sempre',    'selalu',    'luôn luôn', 'immer',     'toujours',  'sempre',    'her',       'всегда',    'دائما',     'हमेशा',     'เสมอ'],
+  ['often',      ['經常', ['ㄐㄧㄥ ','ㄔㄤˊ']],     ['よく', 'よく'],             '자주',     'menudo',     ['经常', 'jingchang'],   'frequente', 'sering',    'thường',    'oft',       'souvent',   'spesso',    'sık',       'часто',     'غالبا',     'अक्सर',      'บ่อยๆ'],
+  ['sometimes',  ['有時候', ['ㄧㄡˇ','ㄕˊ','ㄏㄡˋ']], ['時々', 'ときどき'],       '가끔',     'aveces',     ['有时候', 'youshihou'], 'àsvezes',   'kadang',    'thỉnh thoảng','manchmal', 'parfois',   'talvolta',  'bazen',     'иногда',    'أحيانا',    'कभी',       'บางครั้ง'],
+  ['never',      ['從不', ['ㄘㄨㄥˊ','ㄅㄨˋ']],     ['決して', 'けっして'],       '절대',     'nunca',      ['从不', 'congbu'],      'nunca',     'tidakpernah','không bao giờ','nie',     'jamais',    'mai',       'asla',      'никогда',   'أبدا',      'कभीनहीं',   'ไม่เคย'],
+  ['already',    ['已經', ['ㄧˇ','ㄐㄧㄥ ']],       ['もう', 'もう'],             '이미',     'ya',         ['已经', 'yijing'],      'já',        'sudah',     'đã',        'schon',     'déjà',      'già',       'zaten',     'уже',       'بالفعل',    'पहलेही',    'แล้ว'],
+  ['still',      ['還在', ['ㄏㄞˊ','ㄗㄞˋ']],       ['まだ', 'まだ'],             '아직',     'todavía',    ['还在', 'haizai'],      'ainda',     'masih',     'vẫn còn',   'noch',      'encore',    'ancora',    'hala',      'еще',       'مازال',     'अभीभी',     'ยังคง'],
+  ['maybe',      ['可能', ['ㄎㄜˇ','ㄋㄥˊ']],       ['かも', 'かも'],             '어쩌면',   'talvez',     ['可能', 'keneng'],      'talvez',    'barangkali','có thể',    'eventuell', 'possible',  'magari',    'olabilir',  'возможно',  'ممكن',      'संभव',      'บางที'],
+  ['true',       ['真的', ['ㄓㄣ ','ㄉㄜ˙']],       ['本当', 'ほんとう'],         '진짜',     'verdad',     ['真的', 'zhende'],      'verdade',   'benar',     'thật',      'wahr',      'vrai',      'vero',      'doğru',     'правда',    'صحيح',      'सच',        'จริง'],
+  ['false',      ['錯的', ['ㄘㄨㄛˋ','ㄉㄜ˙']],     ['間違い', 'まちがい'],       '틀리다',   'falso',      ['错的', 'cuode'],       'falso',     'salah',     'sai',       'falsch',    'faux',      'falso',     'yanlış',    'ложь',      'خطأ',       'गलत',       'ผิด'],
+  ['same',       ['一樣', ['ㄧˊ','ㄧㄤˋ']],         ['同じ', 'おなじ'],           '같다',     'mismo',      ['一样', 'yiyang'],      'mesmo',     'sama',      'giống',     'gleich',    'même',      'stesso',    'aynı',      'одинаково', 'نفس',       'समान',      'เหมือนกัน'],
+  ['different',  ['不同', ['ㄅㄨˋ','ㄊㄨㄥˊ']],     ['違う', 'ちがう'],           '다르다',   'diferente',  ['不同', 'butong'],      'diferente', 'beda',      'khác',      'anders',    'différent', 'diverso',   'farklı',    'другой',    'مختلف',     'अलग',       'แตกต่าง'],
+  ['important',  ['重要', ['ㄓㄨㄥˋ','ㄧㄠˋ']],     ['大切', 'たいせつ'],         '중요하다', 'importante', ['重要', 'zhongyao'],    'importante','penting',   'quan trọng','wichtig',   'important', 'importante','önemli',    'важно',     'مهم',       'महत्वपूर्ण', 'สำคัญ'],
+  ['special',    ['特別', ['ㄊㄜˋ','ㄅㄧㄝˊ']],     ['特別', 'とくべつ'],         '특별하다', 'especial',   ['特别', 'tebie'],       'especial',  'khusus',    'đặc biệt',  'besonders', 'spécial',   'speciale',  'özel',      'особенный', 'خاص',       'विशेष',     'พิเศษ'],
+  ['problem',    ['問題', ['ㄨㄣˋ','ㄊㄧˊ']],       ['問題', 'もんだい'],         '문제',     'problema',   ['问题', 'wenti'],       'problema',  'masalah',   'vấn đề',    'problem',   'problème',  'problema',  'sorun',     'проблема',  'مشكلة',     'समस्या',    'ปัญหา'],
+  ['solution',   ['方法', ['ㄈㄤ ','ㄈㄚˇ']],       ['方法', 'ほうほう'],         '방법',     'solución',   ['方法', 'fangfa'],      'solução',   'solusi',    'giải pháp', 'lösung',    'solution',  'soluzione', 'çözüm',     'решение',   'حل',        'समाधान',    'วิธีแก้'],
+  ['welcome',    ['歡迎', ['ㄏㄨㄢ ','ㄧㄥˊ']],     ['歓迎', 'かんげい'],         '환영',     'bienvenido', ['欢迎', 'huanying'],    'bemvindo',  'selamat',   'chào mừng', 'willkommen','bienvenue', 'benvenuto', 'hoşgeldin', 'добро',     'أهلا',      'स्वागत',    'ยินดีต้อนรับ']
+];
+
+
 /* === js/core_world_vocab.js === */
 /**
  * ============================================================
@@ -53004,6 +53672,7 @@ function stripUntypableHomeworkContent(data, romajiStyle = 'hepburn') {
  */
 
 const WORLD_CORE_DECK_ID = 'world_core_100';
+const WORLD_CORE_TOTAL_COUNT = 600;
 
 // 欄位順序：[en, [zhTW, [zhuyin...]], [ja, kana], ko, es, [zhCN, pinyin], pt, id, vi, de, fr, it, tr, ru, ar, hi, th]
 const WORLD_CORE_100_RAW = [
@@ -53141,24 +53810,36 @@ function _buildWorldCoreGlossMap(row) {
   return map;
 }
 
+function getWorldCoreRawAll() {
+  return [
+    ...WORLD_CORE_100_RAW,
+    ...(typeof WORLD_CORE_LV2_RAW !== 'undefined' ? WORLD_CORE_LV2_RAW : []),
+    ...(typeof WORLD_CORE_LV3_RAW !== 'undefined' ? WORLD_CORE_LV3_RAW : []),
+    ...(typeof WORLD_CORE_LV4_RAW !== 'undefined' ? WORLD_CORE_LV4_RAW : []),
+    ...(typeof WORLD_CORE_LV5_RAW !== 'undefined' ? WORLD_CORE_LV5_RAW : []),
+    ...(typeof WORLD_CORE_LV6_RAW !== 'undefined' ? WORLD_CORE_LV6_RAW : [])
+  ];
+}
+
 function getWorldCoreCategory(index0) {
-  if (index0 < 18) return 'greet';
-  if (index0 < 40) return 'verb';
-  if (index0 < 56) return 'food';
-  if (index0 < 74) return 'place';
-  if (index0 < 88) return 'time';
-  return 'state';
+  if (index0 < 100) return 'lv1';
+  if (index0 < 200) return 'lv2';
+  if (index0 < 300) return 'lv3';
+  if (index0 < 400) return 'lv4';
+  if (index0 < 500) return 'lv5';
+  return 'lv6';
 }
 
 /**
- * 依據目標練習鍵盤產出 100% 鍵盤可打的「全球生活核心 100 詞」詞庫
+ * 依據目標練習鍵盤產出 100% 鍵盤可打的「CEFR A1 全球生活核心 600 詞」詞庫
  */
 function buildWorldCorePoolForLayout(layoutId, jaStyle) {
   const out = [];
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layoutId) : null;
+  const allRows = getWorldCoreRawAll();
 
-  for (let i = 0; i < WORLD_CORE_100_RAW.length; i++) {
-    const row = WORLD_CORE_100_RAW[i];
+  for (let i = 0; i < allRows.length; i++) {
+    const row = allRows[i];
     const rank = i + 1;
     const cat = getWorldCoreCategory(i);
     const freq = 1000 - i * 8;
@@ -59218,7 +59899,7 @@ function detectInitialLocaleOptions() {
 
 function loadProfilesStore() {
   try {
-    const raw = localStorage.getItem('offline:typingStudio:v020:' + PROFILES_STORAGE_KEY);
+    const raw = localStorage.getItem('offline:typingStudio:v021:' + PROFILES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object' && parsed.profiles && typeof parsed.profiles === 'object' && Object.keys(parsed.profiles).length > 0) {
@@ -59243,7 +59924,7 @@ function loadProfilesStore() {
 
     // 自動無痛遷移舊版單人進度至第一個帳號
     let migratedData = structuredClone(defaultSavedData);
-    const legacyRaw = localStorage.getItem('offline:typingStudio:v020:' + LEGACY_STORAGE_KEY);
+    const legacyRaw = localStorage.getItem('offline:typingStudio:v021:' + LEGACY_STORAGE_KEY);
     if (legacyRaw) {
       try {
         migratedData = normalizeUserData(JSON.parse(legacyRaw));
@@ -59302,6 +59983,7 @@ const state = {
   wordFreqMode: 'zipf',
   wordBands: null,
   worldCoreCat: 'all',
+  worldCoreUnmasteredOnly: false,
   recentWords: [],
   prevWordLines: [],
   prevWordLinesLayout: null,
@@ -59362,7 +60044,7 @@ function persistData() {
     profilesStore.schemaVersion = DATA_SCHEMA_VERSION;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
-    localStorage.setItem('offline:typingStudio:v020:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
+    localStorage.setItem('offline:typingStudio:v021:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
@@ -59782,7 +60464,13 @@ function getActiveWordSourcePool() {
     }
     const fullCore = _worldCorePoolCache[cacheKey];
     const cat = state.worldCoreCat || 'all';
-    return cat === 'all' ? fullCore : fullCore.filter(it => it.cat === cat);
+    const byCat = cat === 'all' ? fullCore : fullCore.filter(it => it.cat === cat);
+    if (state.worldCoreUnmasteredOnly) {
+      const masteredMap = (saved.worldCoreMastered && saved.worldCoreMastered[layout]) || {};
+      const unmastered = byCat.filter(it => !masteredMap[it.word]);
+      if (unmastered.length > 0) return unmastered;
+    }
+    return byCat;
   }
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
   return gPack
@@ -60996,18 +61684,21 @@ function updateUI() {
     document.getElementById('word-pool-count').textContent =
       `${t('poolCountPrefix')}${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} ${t('poolCountUnit')}`;
 
-    // 🌍 全球生活核心 100 詞「出國生存護照」進度條與分類列
+    // 🌍 CEFR A1 全球生活核心 600 詞「出國生存護照」進度條與 6 階分類列
     const isWorldCore = typeof WORLD_CORE_DECK_ID !== 'undefined' && getActiveDeckIdForLayout(layout) === WORLD_CORE_DECK_ID;
     const wcBar = document.getElementById('world-core-bar');
     if (wcBar) {
       wcBar.classList.toggle('hidden', !isWorldCore);
       if (isWorldCore) {
+        const totalCore = typeof WORLD_CORE_TOTAL_COUNT !== 'undefined' ? WORLD_CORE_TOTAL_COUNT : 600;
         const masteredMap = (saved.worldCoreMastered && saved.worldCoreMastered[layout]) || {};
-        const masteredCount = Math.min(100, Object.keys(masteredMap).length);
+        const masteredCount = Math.min(totalCore, Object.keys(masteredMap).length);
         const pill = document.getElementById('world-core-progress-pill');
-        if (pill) pill.textContent = `🌍 ${masteredCount} / 100`;
+        if (pill) pill.textContent = `🌍 ${masteredCount} / ${totalCore}`;
         const catSel = document.getElementById('world-core-cat-select');
         if (catSel) catSel.value = state.worldCoreCat || 'all';
+        const unmCb = document.getElementById('toggle-wc-unmastered');
+        if (unmCb) unmCb.checked = !!state.worldCoreUnmasteredOnly;
       }
     }
     // 🎯 弱鍵強化快切鈕同步狀態
@@ -65166,7 +65857,7 @@ function startHomeworkAssignment(hw) {
 
 function getSavedStudentLabel() {
   try {
-    const v = localStorage.getItem('offline:typingStudio:v020:' + 'typing_studio_student_label');
+    const v = localStorage.getItem('offline:typingStudio:v021:' + 'typing_studio_student_label');
     if (v && v.trim()) return v.trim();
   } catch (_) {}
   const prof = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
@@ -65175,7 +65866,7 @@ function getSavedStudentLabel() {
 
 function saveStudentLabel(val) {
   try {
-    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v020:' + 'typing_studio_student_label', val.trim().slice(0, 32));
+    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v021:' + 'typing_studio_student_label', val.trim().slice(0, 32));
   } catch (_) {}
 }
 
@@ -66098,9 +66789,9 @@ function initTeacherAndShareStudio() {
       const confirmMsg = (typeof t === 'function' && t('errResetConfirm')) || 'Reset all saved local settings and profiles and reload?';
       if (!window.confirm(confirmMsg)) return;
       try {
-        localStorage.removeItem('offline:typingStudio:v020:' + PROFILES_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v020:' + LEGACY_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v020:' + 'typing_studio_student_label');
+        localStorage.removeItem('offline:typingStudio:v021:' + PROFILES_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v021:' + LEGACY_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v021:' + 'typing_studio_student_label');
       } catch { /* ignore storage errors */ }
       location.reload();
     });
@@ -67046,33 +67737,40 @@ function initPhase3Features() {
     e.target.blur();
   });
 
-  // 5. 🌍 全球生活核心 100 詞主題篩選與曬生存護照
+  // 5. 🌍 CEFR A1 全球生活核心 600 詞 6 階篩選、只練未掌握與曬生存護照
   document.getElementById('world-core-cat-select')?.addEventListener('change', (e) => {
     state.worldCoreCat = e.target.value || 'all';
     state.recentWords = [];
     if (state.tab === 'words') generateWordsDrill();
     e.target.blur();
   });
+  document.getElementById('toggle-wc-unmastered')?.addEventListener('change', (e) => {
+    state.worldCoreUnmasteredOnly = !!e.target.checked;
+    state.recentWords = [];
+    if (state.tab === 'words') generateWordsDrill();
+    e.target.blur();
+  });
   document.getElementById('btn-world-core-share')?.addEventListener('click', (e) => {
     const kb = getActiveLayout();
+    const totalCore = typeof WORLD_CORE_TOTAL_COUNT !== 'undefined' ? WORLD_CORE_TOTAL_COUNT : 600;
     const masteredMap = (saved.worldCoreMastered && saved.worldCoreMastered[kb]) || {};
-    const count = Math.min(100, Object.keys(masteredMap).length);
+    const count = Math.min(totalCore, Object.keys(masteredMap).length);
     const profile = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
     const stuName = (profile && profile.name) || 'Traveler';
-    const grade = count >= 90 ? 'S+' : count >= 60 ? 'S' : count >= 30 ? 'A' : 'B';
+    const grade = count >= 500 ? 'S+' : count >= 300 ? 'S' : count >= 150 ? 'A' : 'B';
     if (typeof openShareCardStudio === 'function') {
       openShareCardStudio({
         preferredStyle: 'certificate',
         studentName: stuName,
-        hwTitle: `🌍 World Survival Passport (${count}/100)`,
+        hwTitle: `🌍 CEFR A1 Survival Passport (${count}/${totalCore})`,
         kb,
         acc: 100,
         speed: count,
         timeSec: 0,
         totalKeys: count,
         grade,
-        passed: count >= 20,
-        verifyCode: `PASSPORT-${kb.toUpperCase()}-${count}OF100`
+        passed: count >= 100,
+        verifyCode: `PASSPORT-${kb.toUpperCase()}-${count}OF${totalCore}`
       });
     }
     e.target.blur();
@@ -67332,7 +68030,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v020';
+  const APP_VERSION = 'v021';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

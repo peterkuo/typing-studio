@@ -15,7 +15,7 @@ const WORLD_CORE_100_RAW = [
   ['hello',      ['你好', ['ㄋㄧˇ','ㄏㄠˇ']],       ['こんにちは', 'こんにちは'], '안녕',     'hola',       ['你好', 'nihao'],       'olá',       'halo',      'chào',      'hallo',     'bonjour',   'ciao',      'merhaba',   'привет',    'مرحبا',     'नमस्ते',    'สวัสดี'],
   ['thanks',     ['謝謝', ['ㄒㄧㄝˋ','ㄒㄧㄝ˙']],   ['ありがとう', 'ありがとう'], '감사',     'gracias',    ['谢谢', 'xiexie'],      'obrigado',  'terima',    'cảm ơn',    'danke',     'merci',     'grazie',    'teşekkür',  'спасибо',   'شكرا',      'धन्यवाद',   'ขอบคุณ'],
   ['sorry',      ['對不起', ['ㄉㄨㄟˋ','ㄅㄨˋ','ㄑㄧˇ']], ['すみません', 'すみません'], '미안', 'perdón',     ['对不起', 'duibuqi'],   'desculpa',  'maaf',      'xin lỗi',   'entschuldigung', 'pardon', 'scusa',   'özür',      'извини',    'آسف',       'माफ़',      'ขอโทษ'],
-  ['please',     ['請問', ['ㄑㄧㄥˇ','ㄨㄣˋ']],     ['お願いします', 'おねがいします'], '제발', 'porfavor', ['请问', 'qingwen'],     'favor',     'tolong',    'làm ơn',    'bitte',     'svp',       'prego',     'lütfen',    'пожалуйста','منفضلك',    'कृपया',     'กรุณา'],
+  ['please',     ['請問', ['ㄑㄧㄥˇ','ㄨㄣˋ']],     ['お願いします', 'おねがいします'], '제발', 'favor',    ['请问', 'qingwen'],     'favor',     'tolong',    'làm ơn',    'bitte',     'merci',     'prego',     'lütfen',    'пожалуйста','منفضلك',    'कृपया',     'กรุณา'],
   ['yes',        ['是', ['ㄕˋ']],                   ['はい', 'はい'],             '네',       'sí',         ['是', 'shi'],           'sim',       'ya',        'vâng',      'ja',        'oui',       'sì',        'evet',      'да',        'نعم',       'हाँ',       'ใช่'],
   ['no',         ['不是', ['ㄅㄨˊ','ㄕˋ']],         ['いいえ', 'いいえ'],         '아니요',   'no',         ['不是', 'bushi'],       'não',       'tidak',     'không',     'nein',      'non',       'no',        'hayır',     'нет',       'لا',        'नहीं',      'ไม่'],
   ['okay',       ['好', ['ㄏㄠˇ']],                 ['大丈夫', 'だいじょうぶ'],   '좋아',     'bien',       ['好', 'hao'],           'certo',     'baik',      'được',      'gut',       'accord',    'bene',      'tamam',     'ладно',     'حسنا',      'ठीक',       'ตกลง'],
@@ -76,7 +76,7 @@ const WORLD_CORE_100_RAW = [
   // ── 4. 交通、方向與地點 (18) ──
   ['left',       ['左邊', ['ㄗㄨㄛˇ','ㄅㄧㄢ ']],   ['左', 'ひだり'],             '왼쪽',     'izquierda',  ['左边', 'zuobian'],     'esquerda',  'kiri',      'trái',      'links',     'gauche',    'sinistra',  'sol',       'налево',    'يسار',      'बाएँ',      'ซ้าย'],
   ['right',      ['右邊', ['ㄧㄡˋ','ㄅㄧㄢ ']],     ['右', 'みぎ'],               '오른쪽',   'derecha',    ['右边', 'youbian'],     'direita',   'kanan',     'phải',      'rechts',    'droite',    'destra',    'sağ',       'направо',   'يمين',      'दाएँ',      'ขวา'],
-  ['straight',   ['直走', ['ㄓˊ','ㄗㄡˇ']],         ['まっすぐ', 'まっすぐ'],     '직진',     'recto',      ['直走', 'zhizou'],      'reto',      'lurus',     'thẳng',     'geradeaus', 'toutdroit', 'dritto',    'düz',       'прямо',     'مستقيم',    'सीधे',      'ตรงไป'],
+  ['straight',   ['直走', ['ㄓˊ','ㄗㄡˇ']],         ['まっすぐ', 'まっすぐ'],     '직진',     'recto',      ['直走', 'zhizou'],      'reto',      'lurus',     'thẳng',     'geradeaus', 'droit',     'dritto',    'düz',       'прямо',     'مستقيم',    'सीधे',      'ตรงไป'],
   ['near',       ['附近', ['ㄈㄨˋ','ㄐㄧㄣˋ']],     ['近い', 'ちかい'],           '가깝다',   'cerca',      ['附近', 'fujin'],       'perto',     'dekat',     'gần',       'nah',       'proche',    'vicino',    'yakın',     'рядом',     'قريب',      'पास',       'ใกล้'],
   ['far',        ['遠', ['ㄩㄢˇ']],                 ['遠い', 'とおい'],           '멀다',     'lejos',      ['远', 'yuan'],          'longe',     'jauh',      'xa',        'weit',      'loin',      'lontano',   'uzak',      'далеко',    'بعيد',      'दूर',       'ไกล'],
   ['here',       ['這裡', ['ㄓㄜˋ','ㄌㄧˇ']],       ['ここ', 'ここ'],             '여기',     'aquí',       ['这里', 'zheli'],       'aqui',      'sini',      'đây',       'hier',      'ici',       'qui',       'burada',    'здесь',     'هنا',       'यहाँ',      'ที่นี่'],
@@ -94,7 +94,7 @@ const WORLD_CORE_100_RAW = [
   ['map',        ['地圖', ['ㄉㄧˋ','ㄊㄨˊ']],       ['地図', 'ちず'],             '지도',     'mapa',       ['地图', 'ditu'],        'mapa',      'peta',      'bản đồ',    'karte',     'carte',     'mappa',     'harita',    'карта',     'خريطة',     'नक्शा',     'แผนที่'],
 
   // ── 5. 時間、數字與購物 (14) ──
-  ['today',      ['今天', ['ㄐㄧㄣ ','ㄊㄧㄢ ']],   ['今日', 'きょう'],           '오늘',     'hoy',        ['今天', 'jintian'],     'hoje',      'hari ini',  'hôm nay',   'heute',     'aujourd',   'oggi',      'bugün',     'сегодня',   'اليوم',     'आज',        'วันนี้'],
+  ['today',      ['今天', ['ㄐㄧㄣ ','ㄊㄧㄢ ']],   ['今日', 'きょう'],           '오늘',     'hoy',        ['今天', 'jintian'],     'hoje',      'hari ini',  'hôm nay',   'heute',     'jour',      'oggi',      'bugün',     'сегодня',   'اليوم',     'आज',        'วันนี้'],
   ['tomorrow',   ['明天', ['ㄇㄧㄥˊ','ㄊㄧㄢ ']],   ['明日', 'あした'],           '내일',     'mañana',     ['明天', 'mingtian'],    'amanhã',    'besok',     'ngày mai',  'morgen',    'demain',    'domani',    'yarın',     'завтра',    'غدا',       'कल',        'พรุ่งนี้'],
   ['yesterday',  ['昨天', ['ㄗㄨㄛˊ','ㄊㄧㄢ ']],   ['昨日', 'きのう'],           '어제',     'ayer',       ['昨天', 'zuotian'],     'ontem',     'kemarin',   'hôm qua',   'gestern',   'hier',      'ieri',      'dün',       'вчера',     'أمس',       'बीताकल',    'เมื่อวาน'],
   ['now',        ['現在', ['ㄒㄧㄢˋ','ㄗㄞˋ']],     ['今', 'いま'],               '지금',     'ahora',      ['现在', 'xianzai'],     'agora',     'sekarang',  'bây giờ',   'jetzt',     'maintenant','adesso',    'şimdi',     'сейчас',    'الآن',      'अभी',       'ตอนนี้'],
@@ -105,7 +105,7 @@ const WORLD_CORE_100_RAW = [
   ['two',        ['二', ['ㄦˋ']],                   ['二', 'に'],                 '둘',       'dos',        ['二', 'er'],            'dois',      'dua',       'hai',       'zwei',      'deux',      'due',       'iki',       'два',       'اثنان',     'दो',        'สอง'],
   ['three',      ['三', ['ㄙㄢ ']],                 ['三', 'さん'],               '셋',       'tres',       ['三', 'san'],           'três',      'tiga',      'ba',        'drei',      'trois',     'tre',       'üç',        'три',       'ثلاثة',     'तीन',       'สาม'],
   ['price',      ['價格', ['ㄐㄧㄚˋ','ㄍㄜˊ']],     ['値段', 'ねだん'],           '가격',     'precio',     ['价格', 'jiage'],       'preço',     'harga',     'giá',       'preis',     'prix',      'prezzo',    'fiyat',     'цена',      'سعر',       'कीमत',      'ราคา'],
-  ['cheap',      ['便宜', ['ㄆㄧㄢˊ','ㄧˊ']],       ['安い', 'やすい'],           '싸다',     'barato',     ['便宜', 'pianyi'],      'barato',    'murah',     'rẻ',        'billig',    'pascher',   'economico', 'ucuz',      'дешево',    'رخيص',      'सस्ता',     'ถูก'],
+  ['cheap',      ['便宜', ['ㄆㄧㄢˊ','ㄧˊ']],       ['安い', 'やすい'],           '싸다',     'barato',     ['便宜', 'pianyi'],      'barato',    'murah',     'rẻ',        'billig',    'modique',   'economico', 'ucuz',      'дешево',    'رخيص',      'सस्ता',     'ถูก'],
   ['expensive',  ['貴', ['ㄍㄨㄟˋ']],               ['高い', 'たかい'],           '비싸다',   'caro',       ['贵', 'gui'],           'caro',      'mahal',     'đắt',       'teuer',     'cher',      'caro',      'pahalı',    'дорого',    'غالي',      'महँगा',     'แพง'],
   ['money',      ['錢', ['ㄑㄧㄢˊ']],               ['お金', 'おかね'],           '돈',       'dinero',     ['钱', 'qian'],          'dinheiro',  'uang',      'tiền',      'geld',      'argent',    'soldi',     'para',      'деньги',    'مال',       'पैसा',      'เงิน'],
 
@@ -145,6 +145,15 @@ function _buildWorldCoreGlossMap(row) {
   return map;
 }
 
+function getWorldCoreCategory(index0) {
+  if (index0 < 18) return 'greet';
+  if (index0 < 40) return 'verb';
+  if (index0 < 56) return 'food';
+  if (index0 < 74) return 'place';
+  if (index0 < 88) return 'time';
+  return 'state';
+}
+
 /**
  * 依據目標練習鍵盤產出 100% 鍵盤可打的「全球生活核心 100 詞」詞庫
  */
@@ -155,6 +164,7 @@ function buildWorldCorePoolForLayout(layoutId, jaStyle) {
   for (let i = 0; i < WORLD_CORE_100_RAW.length; i++) {
     const row = WORLD_CORE_100_RAW[i];
     const rank = i + 1;
+    const cat = getWorldCoreCategory(i);
     const freq = 1000 - i * 8;
     const enPivot = row[0];
     const glossMap = _buildWorldCoreGlossMap(row);
@@ -163,7 +173,7 @@ function buildWorldCorePoolForLayout(layoutId, jaStyle) {
       const [word, syls] = row[1];
       const chars = Array.from(word).map((c, idx) => ({ c, z: syls[idx] || '' }));
       if (chars.every(ch => ch.z && Array.from(ch.z).every(sym => !!ZH_TO_CODE[sym]))) {
-        out.push({ word, chars, rank, freq, en: enPivot, gloss: enPivot, glossMap });
+        out.push({ word, chars, rank, cat, freq, en: enPivot, gloss: enPivot, glossMap });
       }
       continue;
     }
@@ -171,7 +181,7 @@ function buildWorldCorePoolForLayout(layoutId, jaStyle) {
     if (layoutId === 'en_qwerty') {
       const word = row[0];
       if (Array.from(word).every(ch => !!EN_CHAR_TO_CODE[ch.toLowerCase()])) {
-        out.push({ word, rank, freq, zh: row[1][0], gloss: row[1][0], glossMap });
+        out.push({ word, rank, cat, freq, zh: row[1][0], gloss: row[1][0], glossMap });
       }
       continue;
     }
@@ -180,7 +190,7 @@ function buildWorldCorePoolForLayout(layoutId, jaStyle) {
       const [word, kana] = row[2];
       const romaji = (typeof kanaToRomaji === 'function') ? kanaToRomaji(kana, jaStyle || 'hepburn') : '';
       if (romaji && Array.from(romaji).every(ch => !!EN_CHAR_TO_CODE[ch.toLowerCase()])) {
-        out.push({ word, kana, romaji, rank, freq, gloss: enPivot, glossMap });
+        out.push({ word, kana, romaji, rank, cat, freq, gloss: enPivot, glossMap });
       }
       continue;
     }
@@ -189,7 +199,7 @@ function buildWorldCorePoolForLayout(layoutId, jaStyle) {
       const word = row[3];
       const chars = (typeof hangulWordToSpec === 'function') ? hangulWordToSpec(word) : null;
       if (chars && chars.length > 0) {
-        out.push({ word, chars, rank, freq, gloss: enPivot, glossMap });
+        out.push({ word, chars, rank, cat, freq, gloss: enPivot, glossMap });
       }
       continue;
     }
@@ -198,7 +208,7 @@ function buildWorldCorePoolForLayout(layoutId, jaStyle) {
       const word = row[4];
       const ok = Array.from(word).every(ch => typeof esCharToCode === 'function' && !!esCharToCode(ch));
       if (ok) {
-        out.push({ word, rank, freq, gloss: enPivot, glossMap });
+        out.push({ word, rank, cat, freq, gloss: enPivot, glossMap });
       }
       continue;
     }
@@ -230,7 +240,7 @@ function buildWorldCorePoolForLayout(layoutId, jaStyle) {
           codes.push(c);
         }
         if (ok && codes.length > 0) {
-          out.push({ word, typing, codes, rank, freq, gloss: enPivot, glossMap });
+          out.push({ word, typing, codes, rank, cat, freq, gloss: enPivot, glossMap });
         }
       } else {
         const word = String(raw || '').replace(/\s+/g, '');
@@ -251,7 +261,7 @@ function buildWorldCorePoolForLayout(layoutId, jaStyle) {
           if (spec.shift) hasShift = true;
         }
         if (ok && codes.length > 0) {
-          const entry = { word, codes, rank, freq, gloss: enPivot, glossMap };
+          const entry = { word, codes, rank, cat, freq, gloss: enPivot, glossMap };
           if (hasShift) entry.shifts = shifts;
           out.push(entry);
         }

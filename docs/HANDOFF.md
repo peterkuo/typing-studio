@@ -1,5 +1,19 @@
 # typing-studio 交接紀錄
 
+## v018 50 角色實測五大升級 ＋ 浮動雙手基準鍵位偏移修復（2026-12-25，本機待確認提交）
+
+- 接續 `v017`（`1560299`），依 50 位多元角色無頭瀏覽器實測與使用者截圖回報，完成本輪 `v018` 預編與完整驗證（尚未 `git` / `gh`，等使用者確認）：
+  1. **🖐️ 修復浮動雙手休息鍵位偏移（`js/keyboard.js`、`tests/hands.test.mjs`）**：修正先前僅微調數字排或上下排指法（如小手預設）就把手指拉離 `A S D F / J K L ;` 的問題；現在只要該手指仍負責標準基準鍵且未單手接管 ≥3 顆基準排鍵，休息指尖就穩停在基準鍵正中央，只有失去基準鍵或單手跨區接管時才重算可見負責鍵中心。
+  2. **🌍 「世界生活核心 100 詞」升級成「出國生存護照」（`js/core_world_vocab.js`、`js/app.js`、`src/index.template.html`）**：修正西語／法語 4 處拼字（`porfavor→favor`、`toutdroit→droit`、`aujourd→jour`、`pascher→modique`）；將 `world_core_100` 置頂於全部 6 個詞庫選單；新增 `saved.worldCoreMastered` 進度條（`🌍 X / 100`）、6 大生活主題快篩與一鍵「✨ 曬生存護照」戰報卡。
+  3. **⏱️ 打通 SEO 測速直達通道（`?timed=30/60/180` ＋ 醒目即時 WPM）**：帶 `?timed=` 參數進站時自動略過 F/J 引導並直達限時詞彙測速；`/lang/zh-tw/` 與 `/lang/en/` 新增「⏱️ 1 分鐘測打字速度 (WPM)」第二 CTA 按鈕；展開選單時亦顯示即時 `#drawer-live-wpm`（`WPM · 正確率%`）。
+  4. **🎯 智慧弱鍵快切鈕 ＋ `Tab + Enter` 高手秒重開**：詞彙實戰列新增 `#btn-quick-weak` 雙向同步 `weak`/`zipf`；加入 `Tab + Enter`（1.2 秒內連按）快速換行／重開本局（保留單按 `Tab` 聽寫偷看 1.5 秒）。
+  5. **👩‍🏫 老師作業「一鍵投影 QR Code」（`js/qr_encode.js` 內嵌 MIT `@paulmillr/qr 0.3.0`）**：出作業產生連結後即時顯示純前端 SVG QR Code 並支援下載 `.svg`（`<!-- web-only -->` 隔離，離線單檔潔淨）。
+  6. **🎛️ 設定頁視覺減壓 ＋ 18 語補譯**：將設定頁 12 款主題卡片收合進 `<details id="theme-swatches-details">`，一進設定就能看見 41 鍵迷你指法鍵盤與單手模式；`js/i18n_global_full.js` 補齊 18 語新文案。
+- **已驗證**：
+  - `node --check` 檢查全部 7 個異動 JS 檔 0 錯誤；`node build.js` 產出 `v018` `index.html`、`offline.html`（4,078,696 bytes）及 17 國 SEO 入口頁。
+  - `node --test` **35 / 35 PASS**；`node tools/verify-corpora.mjs` PASS。
+  - 無頭 Microsoft Edge（Playwright）：`?lang=en&kb=en_qwerty&timed=60` 略過引導直進 60s 測速且顯示 `#drawer-live-wpm`、`world_core_100` 置頂且 `food` 篩選 16/16、`#btn-quick-weak` 切換 `weak`、老師作業產出 QR SVG、設定頁主題預設收合、桌機與手機 `390×844` 均 0 錯誤／0 水平溢位／0 重複 DOM ID、`file://` `offline.html` 為 `v018` 且 0 外部請求與 0 QR/統計外洩。
+
 ## v016 全球生活核心 100 詞、SEO/GEO、精簡語系、智慧弱鍵與注音音節課（2026-12-25）
 
 - 使用者明確授權本波實作並直接 `git & gh` 上線，同時點名願景：「我很在意世界語的核心詞庫。希望熟練這軟體的人，能自然成為在全球很多地方，都能靠基本詞彙生活。」

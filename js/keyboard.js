@@ -810,10 +810,13 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
   const assigned = getAssignedCodesByFinger(effOverrides);
   const standard = getAssignedCodesByFinger({});
   const stdPos = { lp: kA, lr: kS, lm: kD, li: kF, ri: kJ, rm: kK, rr: kL, rp: kSemi };
+  const stdHomeCode = { lp: 'KeyA', lr: 'KeyS', lm: 'KeyD', li: 'KeyF', ri: 'KeyJ', rm: 'KeyK', rr: 'KeyL', rp: 'Semicolon' };
+  const homeRowSet = new Set(['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon']);
   const bxOffMap = { lp: 12, lr: 7, lm: -1, li: -12, ri: 12, rm: 1, rr: -7, rp: -12 };
   const byOffMap = { lp: 8, lr: 0, lm: -2, li: 5, ri: 5, rm: -2, rr: 0, rp: 8 };
 
-  // 只移動分工改變的手指。隱藏鍵無 DOM 中心，不納入計算。
+  // 只要手指仍負責自己的標準基準鍵（且非單手跨區接管多顆基準排鍵），休息指尖就穩停在基準鍵正中央（A S D F / J K L ;），
+  // 避免僅微調數字排或上下排鍵位（例如小手預設）就把手指拉離基準排；缺指或失去基準鍵時才改用可見負責鍵中心平均。
   const computeFingerRestPos = (fid) => {
     if (disabledSet.has(fid)) return null;
     const codes = assigned[fid];
@@ -821,6 +824,13 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
     const usual = standard[fid];
     if (codes.length === usual.length && codes.every((code, i) => code === usual[i])) {
       return stdPos[fid] || null;
+    }
+    const homeCode = stdHomeCode[fid];
+    if (homeCode && stdPos[fid] && codes.includes(homeCode)) {
+      const assignedHomeCount = codes.filter(c => homeRowSet.has(c)).length;
+      if (assignedHomeCount <= 2) {
+        return stdPos[fid];
+      }
     }
     const points = codes.map(getKeyCenterInWrapper).filter(Boolean);
     if (!points.length) return null;

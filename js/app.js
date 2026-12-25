@@ -576,7 +576,8 @@ const defaultSavedData = {
     customTheme: { bg: '#0f172a', card: '#162033', fg: '#ffea00', accent: '#facc15' },
     fingerOverrides: {} // { KeyC: 'li', Digit6: 'li', ... }
   },
-  customDecksByLayout: {} // { [layout]: { mode: 'replace'|'merge', rawText: string } }
+  customDecksByLayout: {}, // { [layout]: { mode: 'replace'|'merge', rawText: string } }
+  worldCoreMastered: {}    // { [layout]: { [word]: true } }（全球生活核心 100 詞掌握紀錄）
 };
 
 function normalizeUserData(parsed) {
@@ -602,6 +603,15 @@ function normalizeUserData(parsed) {
           if (v && typeof v.rawText === 'string' && v.rawText.trim()) {
             out[k] = { mode: v.mode === 'merge' ? 'merge' : 'replace', rawText: v.rawText };
           }
+        }
+      }
+      return out;
+    })(),
+    worldCoreMastered: (() => {
+      const out = {};
+      if (parsed.worldCoreMastered && typeof parsed.worldCoreMastered === 'object') {
+        for (const [k, v] of Object.entries(parsed.worldCoreMastered)) {
+          if (v && typeof v === 'object') out[k] = { ...v };
         }
       }
       return out;
@@ -966,6 +976,7 @@ const state = {
   // 詞彙實戰（預設依詞頻機率抽選；wordBands === null 代表全部）
   wordFreqMode: 'zipf',
   wordBands: null,
+  worldCoreCat: 'all',
   recentWords: [],
   prevWordLines: [],
   prevWordLinesLayout: null,
@@ -1444,7 +1455,9 @@ function getActiveWordSourcePool() {
     if (!_worldCorePoolCache[cacheKey]) {
       _worldCorePoolCache[cacheKey] = buildWorldCorePoolForLayout(layout, jaStyle);
     }
-    return _worldCorePoolCache[cacheKey];
+    const fullCore = _worldCorePoolCache[cacheKey];
+    const cat = state.worldCoreCat || 'all';
+    return cat === 'all' ? fullCore : fullCore.filter(it => it.cat === cat);
   }
   const gPack = (typeof getGlobalPackByLayout === 'function') ? getGlobalPackByLayout(layout) : null;
   return gPack
@@ -2651,14 +2664,54 @@ function updateUI() {
         const coreOpt = typeof WORLD_CORE_DECK_ID !== 'undefined'
           ? `<option value="${WORLD_CORE_DECK_ID}">${t('worldCoreDeck')}</option>`
           : '';
-        gDeckSel.innerHTML = gPack.decks.map(d => `<option value="${d.id}">${d.label}</option>`).join('') + coreOpt;
+        gDeckSel.innerHTML = coreOpt + gPack.decks.map(d => `<option value="${d.id}">${d.label}</option>`).join('');
         gDeckSel.value = curId;
       }
     }
     document.getElementById('word-pool-count').textContent =
       `${t('poolCountPrefix')}${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} ${t('poolCountUnit')}`;
+
+    // 🌍 全球生活核心 100 詞「出國生存護照」進度條與分類列
+    const isWorldCore = typeof WORLD_CORE_DECK_ID !== 'undefined' && getActiveDeckIdForLayout(layout) === WORLD_CORE_DECK_ID;
+    const wcBar = document.getElementById('world-core-bar');
+    if (wcBar) {
+      wcBar.classList.toggle('hidden', !isWorldCore);
+      if (isWorldCore) {
+        const masteredMap = (saved.worldCoreMastered && saved.worldCoreMastered[layout]) || {};
+        const masteredCount = Math.min(100, Object.keys(masteredMap).length);
+        const pill = document.getElementById('world-core-progress-pill');
+        if (pill) pill.textContent = `🌍 ${masteredCount} / 100`;
+        const catSel = document.getElementById('world-core-cat-select');
+        if (catSel) catSel.value = state.worldCoreCat || 'all';
+      }
+    }
+    // 🎯 弱鍵強化快切鈕同步狀態
+    const qWeakBtn = document.getElementById('btn-quick-weak');
+    if (qWeakBtn) {
+      const isWeakOn = state.wordFreqMode === 'weak';
+      qWeakBtn.classList.toggle('bg-amber-500', isWeakOn);
+      qWeakBtn.classList.toggle('text-slate-900', isWeakOn);
+      qWeakBtn.classList.toggle('border-amber-500', isWeakOn);
+    }
   } else {
+    document.getElementById('world-core-bar')?.classList.add('hidden');
     hudBadge.textContent = state.tab === 'reports' ? t('reportsHud') : t('optionsHud');
+  }
+
+  // ⏱️ 展開選單時也醒目顯示即時 WPM（服務印度／歐美測速與英打練習者）
+  const drawerWpmEl = document.getElementById('drawer-live-wpm');
+  if (drawerWpmEl) {
+    const isTimedOrEn = (typeof timedTest !== 'undefined' && timedTest.durationSec > 0) || layout !== 'zhuyin';
+    const showLiveWpm = (state.tab === 'words' || state.tab === 'lessons') && isTimedOrEn && (state.typedCount > 0 || (typeof timedTest !== 'undefined' && timedTest.durationSec > 0));
+    drawerWpmEl.classList.toggle('hidden', !showLiveWpm);
+    if (showLiveWpm) {
+      const curMin = state.startTime ? Math.max((Date.now() - state.startTime) / 60000, 0.01) : 0;
+      const curKpm = curMin > 0 ? Math.round(state.typedCount / curMin) : 0;
+      const curWpm = Math.round(curKpm / 5);
+      const totK = state.typedCount + state.errorCount;
+      const curAcc = totK > 0 ? Math.round((state.typedCount / totK) * 100) : 100;
+      drawerWpmEl.textContent = layout === 'zhuyin' ? `${curKpm} kpm · ${curAcc}%` : `${curWpm} WPM · ${curAcc}%`;
+    }
   }
 
   const unlockedCount = state.options.unlockAll
@@ -3937,6 +3990,15 @@ function handleKeyDown(e) {
         TypingEventBus.emit('wordComplete', { word: completedWord, combo: state.combo, now: nowMs });
       }
     }
+    if (completedWord && state.tab === 'words' && typeof WORLD_CORE_DECK_ID !== 'undefined' && getActiveDeckIdForLayout() === WORLD_CORE_DECK_ID) {
+      const curL = getActiveLayout();
+      if (!saved.worldCoreMastered || typeof saved.worldCoreMastered !== 'object') saved.worldCoreMastered = {};
+      if (!saved.worldCoreMastered[curL]) saved.worldCoreMastered[curL] = {};
+      if (!saved.worldCoreMastered[curL][completedWord]) {
+        saved.worldCoreMastered[curL][completedWord] = true;
+        persistData();
+      }
+    }
     if (typeof MpState !== 'undefined' && MpState.status === 'racing' && typeof mpReportMyProgress === 'function') {
       const minsMp = Math.max((Date.now() - (state.startTime || Date.now())) / 60000, 0.01);
       const liveSpeedMp = Math.round(state.typedCount / minsMp);
@@ -4926,23 +4988,23 @@ function populateDeckSelects() {
     : '';
   const zhDeckSel = document.getElementById('zh-deck-select');
   if (zhDeckSel && typeof ZH_DECKS_META !== 'undefined') {
-    zhDeckSel.innerHTML = ZH_DECKS_META
+    zhDeckSel.innerHTML = coreOpt + ZH_DECKS_META
       .map(d => `<option value="${d.id}">${t('zhDeck_' + d.id)}</option>`)
-      .join('') + coreOpt;
+      .join('');
     zhDeckSel.value = state.options.zhDeckId || 'tbcl_3000';
   }
   const enDeckSel = document.getElementById('en-deck-select');
   if (enDeckSel && typeof EN_DECKS_META !== 'undefined') {
-    enDeckSel.innerHTML = EN_DECKS_META
+    enDeckSel.innerHTML = coreOpt + EN_DECKS_META
       .map(d => `<option value="${d.id}">${t('enDeck_' + d.id)}</option>`)
-      .join('') + coreOpt;
+      .join('');
     enDeckSel.value = state.options.enDeckId || 'tw_junior';
   }
   const jaDeckSel = document.getElementById('ja-deck-select');
   if (jaDeckSel && typeof JA_DECKS_META !== 'undefined') {
-    jaDeckSel.innerHTML = JA_DECKS_META
+    jaDeckSel.innerHTML = coreOpt + JA_DECKS_META
       .map(d => `<option value="${d.id}">${t('jaDeck_' + d.id)}</option>`)
-      .join('') + coreOpt;
+      .join('');
     jaDeckSel.value = state.options.jaDeckId || 'ja_kana_basic';
   }
   const jaStyleSel = document.getElementById('ja-romaji-style-select');
@@ -4951,16 +5013,16 @@ function populateDeckSelects() {
   }
   const koDeckSel = document.getElementById('ko-deck-select');
   if (koDeckSel && typeof KO_DECKS_META !== 'undefined') {
-    koDeckSel.innerHTML = KO_DECKS_META
+    koDeckSel.innerHTML = coreOpt + KO_DECKS_META
       .map(d => `<option value="${d.id}">${t('koDeck_' + d.id)}</option>`)
-      .join('') + coreOpt;
+      .join('');
     koDeckSel.value = state.options.koDeckId || 'ko_basic';
   }
   const esDeckSel = document.getElementById('es-deck-select');
   if (esDeckSel && typeof ES_DECKS_META !== 'undefined') {
-    esDeckSel.innerHTML = ES_DECKS_META
+    esDeckSel.innerHTML = coreOpt + ES_DECKS_META
       .map(d => `<option value="${d.id}">${t('esDeck_' + d.id)}</option>`)
-      .join('') + coreOpt;
+      .join('');
     esDeckSel.value = state.options.esDeckId || 'es_basic';
   }
 }
@@ -5661,9 +5723,12 @@ function importProfileFile(file) {
 
 // ==================== 8. 初始化與事件綁定 ====================
 function init() {
-  const firstVisit = saved.totalKeystrokes === 0 && !state.options.onboardingDone &&
+  const _initParams = new URLSearchParams(window.location.search);
+  const _qTimedRaw = Number(_initParams.get('timed'));
+  const urlTimedSec = [30, 60, 180].includes(_qTimedRaw) ? _qTimedRaw : 0;
+  const firstVisit = !urlTimedSec && saved.totalKeystrokes === 0 && !state.options.onboardingDone &&
     !/^#(?:hw|lb)=/.test(location.hash) &&
-    !/^[A-Za-z0-9]{4,8}$/.test(new URLSearchParams(location.search).get('room')?.trim() || '');
+    !/^[A-Za-z0-9]{4,8}$/.test(_initParams.get('room')?.trim() || '');
   // 優先解析網址參數（?lang=...&kb=...），確保後續建置鍵盤 DOM 與指法介面一次就對準目標鍵盤
   try {
     const params = new URLSearchParams(window.location.search);
@@ -6583,9 +6648,12 @@ function init() {
   syncAccountUI();
   applyTheme();
   applyUiLanguage();
-  switchTab(firstVisit ? 'lessons' : preferredPractice());
+  switchTab(urlTimedSec ? 'words' : (firstVisit ? 'lessons' : preferredPractice()));
+  if (urlTimedSec && typeof setTimedTestMode === 'function') {
+    setTimedTestMode(urlTimedSec);
+  }
   initTeacherAndShareStudio();
-  state.windowDrawerOpen = !firstVisit;
+  state.windowDrawerOpen = urlTimedSec ? true : !firstVisit;
   restoreDrawer();
   if (firstVisit) openOnboarding(true);
   requestAnimationFrame(() => {
@@ -7249,6 +7317,31 @@ function initTeacherAndShareStudio() {
     document.getElementById('hw-output-url').value = _lastGeneratedHw.url;
     document.getElementById('hw-create-output')?.classList.remove('hidden');
     document.getElementById('hw-copy-status').textContent = '';
+    const qrWrap = document.getElementById('hw-qr-wrap');
+    const qrBox = document.getElementById('hw-qr-svg-box');
+    if (qrWrap && qrBox && typeof window.QrEncode === 'function') {
+      try {
+        const svgStr = window.QrEncode(_lastGeneratedHw.url, 'svg');
+        qrBox.innerHTML = svgStr.replace('<svg ', '<svg style="width:100%;height:100%;display:block;" ');
+        qrWrap.classList.remove('hidden');
+      } catch (_) {
+        qrWrap.classList.add('hidden');
+      }
+    }
+  });
+
+  document.getElementById('btn-hw-download-qr')?.addEventListener('click', () => {
+    if (!_lastGeneratedHw || typeof window.QrEncode !== 'function') return;
+    try {
+      const svgStr = window.QrEncode(_lastGeneratedHw.url, 'svg');
+      const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `typing-studio-hw-${_lastGeneratedHw.hw?.id || 'qr'}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+    } catch (_) {}
   });
 
   document.getElementById('btn-hw-preview-student')?.addEventListener('click', async () => {
@@ -8690,6 +8783,68 @@ function initPhase3Features() {
       e.target.blur();
     });
   }
+
+  // 4. 🎯 弱鍵強化快切鈕（與詞庫設定 #word-freq-mode 雙向同步）
+  document.getElementById('btn-quick-weak')?.addEventListener('click', (e) => {
+    state.wordFreqMode = state.wordFreqMode === 'weak' ? 'zipf' : 'weak';
+    const sel = document.getElementById('word-freq-mode');
+    if (sel) sel.value = state.wordFreqMode;
+    if (state.tab === 'words') generateWordsDrill();
+    else updateUI();
+    e.target.blur();
+  });
+
+  // 5. 🌍 全球生活核心 100 詞主題篩選與曬生存護照
+  document.getElementById('world-core-cat-select')?.addEventListener('change', (e) => {
+    state.worldCoreCat = e.target.value || 'all';
+    state.recentWords = [];
+    if (state.tab === 'words') generateWordsDrill();
+    e.target.blur();
+  });
+  document.getElementById('btn-world-core-share')?.addEventListener('click', (e) => {
+    const kb = getActiveLayout();
+    const masteredMap = (saved.worldCoreMastered && saved.worldCoreMastered[kb]) || {};
+    const count = Math.min(100, Object.keys(masteredMap).length);
+    const profile = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
+    const stuName = (profile && profile.name) || 'Traveler';
+    const grade = count >= 90 ? 'S+' : count >= 60 ? 'S' : count >= 30 ? 'A' : 'B';
+    if (typeof openShareCardStudio === 'function') {
+      openShareCardStudio({
+        preferredStyle: 'certificate',
+        studentName: stuName,
+        hwTitle: `🌍 World Survival Passport (${count}/100)`,
+        kb,
+        acc: 100,
+        speed: count,
+        timeSec: 0,
+        totalKeys: count,
+        grade,
+        passed: count >= 20,
+        verifyCode: `PASSPORT-${kb.toUpperCase()}-${count}OF100`
+      });
+    }
+    e.target.blur();
+  });
+
+  // 6. ⚡ Monkeytype 高手快捷鍵：Tab + Enter 快速重開本局／換新題（單按 Tab 仍保留聽寫偷看 1.5s）
+  let _lastTabPressAt = 0;
+  window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.querySelector('[role="dialog"]:not(.hidden)')) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.code === 'Tab' && !e.shiftKey) {
+      _lastTabPressAt = Date.now();
+      return;
+    }
+    if (e.code === 'Enter' && Date.now() - _lastTabPressAt < 1200) {
+      _lastTabPressAt = 0;
+      e.preventDefault();
+      if (typeof timedTest !== 'undefined' && timedTest.durationSec > 0) resetTimedTestRun();
+      if (state.tab === 'words') generateWordsDrill();
+      else if (state.tab === 'lessons') generateLessonDrill();
+    }
+  });
 }
 
 // =============================================================================
@@ -8959,7 +9114,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v017';
+  const APP_VERSION = 'v018';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

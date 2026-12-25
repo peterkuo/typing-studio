@@ -29,7 +29,11 @@ test('only reassigned fingers follow the centroid of their visible keys', () => 
   const changes = {KeyQ:'li', KeyD:'rthumb'};
   const assigned = api.getAssignedCodesByFinger(changes);
   const custom = draw(changes);
-  for (const finger of ['li','lp','lm','rthumb']) {
+  // KeyQ 僅為上排微調，lp 仍守 KeyA、li 仍守 KeyF，休息指尖保持在標準基準鍵不漂移
+  assert.deepEqual(custom.lp, standard.lp);
+  assert.deepEqual(custom.li, standard.li);
+  // lm 失去原基準鍵 KeyD、rthumb 承接非空白鍵，兩者改採可見負責鍵的中心平均
+  for (const finger of ['lm','rthumb']) {
     const points = assigned[finger].map(code=>centers[code]).filter(Boolean);
     const expected = ['x','y'].map(k=>points.reduce((s,p)=>s+p[k],0)/points.length);
     assert.ok(custom[finger].every((v,i)=>Math.abs(v-expected[i])<0.06),finger);

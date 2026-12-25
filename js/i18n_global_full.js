@@ -5366,3 +5366,109 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
+
+
+// === V018_PASSPORT_QR_WEAK_I18N ===
+(function () {
+  const v018Patch = {
+    'zh-TW': {
+      quickWeakBtn: '🎯 弱鍵強化',
+      wcCatAll: '🌍 全部 100 詞',
+      wcCatGreet: '👋 禮貌問答 (18)',
+      wcCatVerb: '⚡ 核心動詞 (22)',
+      wcCatFood: '🍜 飲食餐廳 (16)',
+      wcCatPlace: '🚆 交通地點 (18)',
+      wcCatTime: '🕒 時間購物 (14)',
+      wcCatState: '🆘 狀態緊急 (12)',
+      wcShareBtn: '✨ 曬生存護照',
+      hwQrTitle: '📷 教室投影 QR Code（全班掃碼秒開作業）',
+      hwQrHint: '免輸入長網址，學生掃描即可直接作答。',
+      hwQrDownloadBtn: '⬇ 下載 QR Code (.svg)'
+    },
+    'en': {
+      quickWeakBtn: '🎯 Weak Keys',
+      wcCatAll: '🌍 All 100 Words',
+      wcCatGreet: '👋 Greetings & Q&A (18)',
+      wcCatVerb: '⚡ Core Verbs (22)',
+      wcCatFood: '🍜 Food & Dining (16)',
+      wcCatPlace: '🚆 Travel & Places (18)',
+      wcCatTime: '🕒 Time & Shopping (14)',
+      wcCatState: '🆘 Status & Emergency (12)',
+      wcShareBtn: '✨ Share Passport',
+      hwQrTitle: '📷 Classroom QR Code (Scan to Start)',
+      hwQrHint: 'Project on screen so students scan and start immediately.',
+      hwQrDownloadBtn: '⬇ Download QR (.svg)'
+    },
+    'zh-CN': {
+      quickWeakBtn: '🎯 弱键强化', wcCatAll: '🌍 全部 100 词', wcCatGreet: '👋 礼貌问答 (18)', wcCatVerb: '⚡ 核心动词 (22)', wcCatFood: '🍜 饮食餐厅 (16)', wcCatPlace: '🚆 交通地点 (18)', wcCatTime: '🕒 时间购物 (14)', wcCatState: '🆘 状态紧急 (12)', wcShareBtn: '✨ 晒生存护照',
+      hwQrTitle: '📷 教室投影 QR Code（全班扫码即开）', hwQrHint: '免输长网址，学生扫码即可开始作答。', hwQrDownloadBtn: '⬇ 下载 QR Code (.svg)'
+    },
+    'ja': {
+      quickWeakBtn: '🎯 苦手強化', wcCatAll: '🌍 全100語', wcCatGreet: '👋 挨拶・質問 (18)', wcCatVerb: '⚡ 基本動詞 (22)', wcCatFood: '🍜 食事・店 (16)', wcCatPlace: '🚆 交通・場所 (18)', wcCatTime: '🕒 時間・買物 (14)', wcCatState: '🆘 状態・緊急 (12)', wcShareBtn: '✨ パスポート共有',
+      hwQrTitle: '📷 教室用 QR コード（スキャンで開始）', hwQrHint: '画面に投影して生徒がすぐ課題を開けます。', hwQrDownloadBtn: '⬇ QR保存 (.svg)'
+    },
+    'ko': {
+      quickWeakBtn: '🎯 취약키 강화', wcCatAll: '🌍 전체 100단어', wcCatGreet: '👋 인사·질문 (18)', wcCatVerb: '⚡ 핵심 동사 (22)', wcCatFood: '🍜 음식·식당 (16)', wcCatPlace: '🚆 교통·장소 (18)', wcCatTime: '🕒 시간·쇼핑 (14)', wcCatState: '🆘 상태·긴급 (12)', wcShareBtn: '✨ 여권 공유',
+      hwQrTitle: '📷 교실용 QR 코드 (스캔 즉시 시작)', hwQrHint: '화면에 띄워 학생들이 바로 과제를 시작합니다.', hwQrDownloadBtn: '⬇ QR 저장 (.svg)'
+    },
+    'es': {
+      quickWeakBtn: '🎯 Teclas Débiles', wcCatAll: '🌍 Las 100 palabras', wcCatGreet: '👋 Saludos (18)', wcCatVerb: '⚡ Verbos (22)', wcCatFood: '🍜 Comida (16)', wcCatPlace: '🚆 Lugares (18)', wcCatTime: '🕒 Tiempo (14)', wcCatState: '🆘 Emergencia (12)', wcShareBtn: '✨ Compartir Pasaporte',
+      hwQrTitle: '📷 Código QR para el Aula', hwQrHint: 'Proyéctalo para que los alumnos escaneen y empiecen.', hwQrDownloadBtn: '⬇ Descargar QR (.svg)'
+    },
+    'pt': {
+      quickWeakBtn: '🎯 Teclas Fracas', wcCatAll: '🌍 Todas 100', wcCatGreet: '👋 Saudações (18)', wcCatVerb: '⚡ Verbos (22)', wcCatFood: '🍜 Comida (16)', wcCatPlace: '🚆 Locais (18)', wcCatTime: '🕒 Tempo (14)', wcCatState: '🆘 Emergência (12)', wcShareBtn: '✨ Partilhar Passaporte',
+      hwQrTitle: '📷 QR Code para Sala de Aula', hwQrHint: 'Projete na tela para os alunos escanearem.', hwQrDownloadBtn: '⬇ Baixar QR (.svg)'
+    },
+    'id': {
+      quickWeakBtn: '🎯 Tombol Lemah', wcCatAll: '🌍 Semua 100', wcCatGreet: '👋 Sapaan (18)', wcCatVerb: '⚡ Kata Kerja (22)', wcCatFood: '🍜 Makanan (16)', wcCatPlace: '🚆 Tempat (18)', wcCatTime: '🕒 Waktu (14)', wcCatState: '🆘 Darurat (12)', wcShareBtn: '✨ Bagikan Paspor',
+      hwQrTitle: '📷 Kode QR Kelas', hwQrHint: 'Tampilkan di layar agar siswa langsung memindai.', hwQrDownloadBtn: '⬇ Unduh QR (.svg)'
+    },
+    'vi': {
+      quickWeakBtn: '🎯 Phím Yếu', wcCatAll: '🌍 Tất cả 100', wcCatGreet: '👋 Chào hỏi (18)', wcCatVerb: '⚡ Động từ (22)', wcCatFood: '🍜 Ẩm thực (16)', wcCatPlace: '🚆 Địa điểm (18)', wcCatTime: '🕒 Thời gian (14)', wcCatState: '🆘 Khẩn cấp (12)', wcShareBtn: '✨ Chia sẻ Hộ chiếu',
+      hwQrTitle: '📷 Mã QR Lớp Học', hwQrHint: 'Chiếu lên màn hình để học sinh quét làm bài ngay.', hwQrDownloadBtn: '⬇ Tải QR (.svg)'
+    },
+    'de': {
+      quickWeakBtn: '🎯 Schwachtasten', wcCatAll: '🌍 Alle 100', wcCatGreet: '👋 Grüße (18)', wcCatVerb: '⚡ Verben (22)', wcCatFood: '🍜 Essen (16)', wcCatPlace: '🚆 Orte (18)', wcCatTime: '🕒 Zeit (14)', wcCatState: '🆘 Notfall (12)', wcShareBtn: '✨ Reisepass teilen',
+      hwQrTitle: '📷 Klassenraum-QR-Code', hwQrHint: 'Projizieren zum sofortigen Scannen.', hwQrDownloadBtn: '⬇ QR laden (.svg)'
+    },
+    'fr': {
+      quickWeakBtn: '🎯 Touches Faibles', wcCatAll: '🌍 Les 100 mots', wcCatGreet: '👋 Salutations (18)', wcCatVerb: '⚡ Verbes (22)', wcCatFood: '🍜 Repas (16)', wcCatPlace: '🚆 Lieux (18)', wcCatTime: '🕒 Temps (14)', wcCatState: '🆘 Urgence (12)', wcShareBtn: '✨ Partager Passeport',
+      hwQrTitle: '📷 QR Code pour la Classe', hwQrHint: 'Projetez à l’écran pour démarrer aussitôt.', hwQrDownloadBtn: '⬇ Télécharger QR (.svg)'
+    },
+    'it': {
+      quickWeakBtn: '🎯 Tasti Deboli', wcCatAll: '🌍 Tutte 100', wcCatGreet: '👋 Saluti (18)', wcCatVerb: '⚡ Verbi (22)', wcCatFood: '🍜 Cibo (16)', wcCatPlace: '🚆 Luoghi (18)', wcCatTime: '🕒 Tempo (14)', wcCatState: '🆘 Emergenza (12)', wcShareBtn: '✨ Condividi Passaporto',
+      hwQrTitle: '📷 Codice QR per la Classe', hwQrHint: 'Proietta sullo schermo per iniziare subito.', hwQrDownloadBtn: '⬇ Scarica QR (.svg)'
+    },
+    'tr': {
+      quickWeakBtn: '🎯 Zayıf Tuşlar', wcCatAll: '🌍 Tümü 100', wcCatGreet: '👋 Selam (18)', wcCatVerb: '⚡ Fiiller (22)', wcCatFood: '🍜 Yemek (16)', wcCatPlace: '🚆 Yerler (18)', wcCatTime: '🕒 Zaman (14)', wcCatState: '🆘 Acil (12)', wcShareBtn: '✨ Pasaport Paylaş',
+      hwQrTitle: '📷 Sınıf QR Kodu', hwQrHint: 'Öğrencilerin tarayıp hemen başlaması için yansıtın.', hwQrDownloadBtn: '⬇ QR İndir (.svg)'
+    },
+    'ru': {
+      quickWeakBtn: '🎯 Слабые клавиши', wcCatAll: '🌍 Все 100', wcCatGreet: '👋 Приветствие (18)', wcCatVerb: '⚡ Глаголы (22)', wcCatFood: '🍜 Еда (16)', wcCatPlace: '🚆 Места (18)', wcCatTime: '🕒 Время (14)', wcCatState: '🆘 Экстренно (12)', wcShareBtn: '✨ Поделиться паспортом',
+      hwQrTitle: '📷 QR-код для класса', hwQrHint: 'Покажите на экране для мгновенного старта.', hwQrDownloadBtn: '⬇ Скачать QR (.svg)'
+    },
+    'ar': {
+      quickWeakBtn: '🎯 المفاتيح الضعيفة', wcCatAll: '🌍 الكل 100', wcCatGreet: '👋 التحية (18)', wcCatVerb: '⚡ الأفعال (22)', wcCatFood: '🍜 الطعام (16)', wcCatPlace: '🚆 الأماكن (18)', wcCatTime: '🕒 الوقت (14)', wcCatState: '🆘 الطوارئ (12)', wcShareBtn: '✨ مشاركة الجواز',
+      hwQrTitle: '📷 رمز QR للصف الدراسي', hwQrHint: 'اعرضه على الشاشة ليبدأ الطلاب فوراً.', hwQrDownloadBtn: '⬇ تنزيل QR (.svg)'
+    },
+    'hi': {
+      quickWeakBtn: '🎯 कमज़ोर कुंजी', wcCatAll: '🌍 सभी 100', wcCatGreet: '👋 अभिवादन (18)', wcCatVerb: '⚡ क्रियाएँ (22)', wcCatFood: '🍜 भोजन (16)', wcCatPlace: '🚆 स्थान (18)', wcCatTime: '🕒 समय (14)', wcCatState: '🆘 आपातकाल (12)', wcShareBtn: '✨ पासपोर्ट शेयर',
+      hwQrTitle: '📷 कक्षा QR कोड', hwQrHint: 'छात्र स्कैन करके तुरंत शुरू कर सकते हैं।', hwQrDownloadBtn: '⬇ QR डाउनलोड (.svg)'
+    },
+    'th': {
+      quickWeakBtn: '🎯 ฝึกปุ่มอ่อน', wcCatAll: '🌍 ทั้งหมด 100', wcCatGreet: '👋 ทักทาย (18)', wcCatVerb: '⚡ คำกริยา (22)', wcCatFood: '🍜 อาหาร (16)', wcCatPlace: '🚆 สถานที่ (18)', wcCatTime: '🕒 เวลา (14)', wcCatState: '🆘 ฉุกเฉิน (12)', wcShareBtn: '✨ แชร์พาสปอร์ต',
+      hwQrTitle: '📷 QR Code สำหรับห้องเรียน', hwQrHint: 'ฉายขึ้นจอให้นักเรียนสแกนเริ่มทำได้ทันที', hwQrDownloadBtn: '⬇ ดาวน์โหลด QR (.svg)'
+    },
+    'bn': {
+      quickWeakBtn: '🎯 দুর্বল কী', wcCatAll: '🌍 সব ১০০ শব্দ', wcCatGreet: '👋 অভিবাদন (18)', wcCatVerb: '⚡ ক্রিয়া (22)', wcCatFood: '🍜 খাবার (16)', wcCatPlace: '🚆 স্থান (18)', wcCatTime: '🕒 সময় (14)', wcCatState: '🆘 জরুরি (12)', wcShareBtn: '✨ পাসপোর্ট শেয়ার',
+      hwQrTitle: '📷 ক্লাসরুম QR কোড', hwQrHint: 'স্ক্রিনে দেখান যাতে শিক্ষার্থীরা স্ক্যান করে শুরু করতে পারে।', hwQrDownloadBtn: '⬇ QR ডাউনলোড (.svg)'
+    }
+  };
+  for (const [lang, obj] of Object.entries(v018Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();

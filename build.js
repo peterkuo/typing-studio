@@ -11,7 +11,7 @@ const twCss = fs.readFileSync(path.join(root, 'css/tailwind.min.css'), 'utf8');
 const customCss = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8')
   .replace(/@import\s+url\([^)]+\);\s*/g, ''); // 移除外部 Google Fonts 連線，離線零等待
 
-const jsFiles = ['js/i18n.js', 'js/i18n_bn.js', 'js/keyboard.js', 'js/corpus.js', 'js/corpus_en.js', 'js/corpus_ja.js', 'js/corpus_ko.js', 'js/corpus_es.js', 'js/corpus_global_1.js', 'js/corpus_global_2.js', 'js/corpus_global_3.js', 'js/corpus_global_4.js', 'js/i18n_global_full.js', 'js/gloss_matrix.js', 'js/teacher.js', 'js/core_world_vocab.js', 'js/share_cards.js', 'js/gamify_plugins.js', 'js/gamify_pets.js', 'js/multiplayer.js', 'js/travel_phrases.js', 'js/app.js'];
+const jsFiles = ['js/i18n.js', 'js/i18n_bn.js', 'js/keyboard.js', 'js/corpus.js', 'js/corpus_en.js', 'js/corpus_ja.js', 'js/corpus_ko.js', 'js/corpus_es.js', 'js/corpus_global_1.js', 'js/corpus_global_2.js', 'js/corpus_global_3.js', 'js/corpus_global_4.js', 'js/i18n_global_full.js', 'js/gloss_matrix.js', 'js/qr_encode.js', 'js/teacher.js', 'js/core_world_vocab.js', 'js/share_cards.js', 'js/gamify_plugins.js', 'js/gamify_pets.js', 'js/multiplayer.js', 'js/travel_phrases.js', 'js/app.js'];
 const { buildSeoAssets, pageViewScript } = require('./scripts/build_seo_pages');
 const combinedJs = jsFiles
   .map(f => `/* === ${f} === */\n` + fs.readFileSync(path.join(root, f), 'utf8'))

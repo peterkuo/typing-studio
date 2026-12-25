@@ -20,6 +20,7 @@ const SEO_PAGES = [
     h1: '免費線上中打練習、注音打字練習與英打十指盲打教學',
     cta: '▶ 立即開始注音打字練習',
     altLinks: [
+      { label: '⏱️ 1 分鐘測打字速度 (WPM)', query: '?lang=zh-TW&kb=zhuyin&timed=60' },
       { label: '🇺🇸 用繁中介面練英文打字', query: '?lang=zh-TW&kb=en_qwerty' },
       { label: '✨ 精簡雙語版（只留注音＋英文）', query: '?lang=zh-TW&kb=zhuyin&only=zh-TW,en' }
     ],
@@ -44,7 +45,10 @@ const SEO_PAGES = [
     desc: 'Learn touch typing and take a free WPM typing speed test with zero ads and no sign-up. 9 progressive QWERTY lessons, floating hands finger guide, smart weak-key adaptive drills, CEFR A1 World Core 100 vocabulary, and 17 world keyboards in one offline HTML file.',
     h1: 'Free Touch Typing Practice & WPM Speed Test — 100% Offline',
     cta: '▶ Start English Typing Practice',
-    altLinks: [{ label: '🇹🇼 Practice Taiwan Zhuyin (Bopomofo)', query: '?lang=en&kb=zhuyin' }],
+    altLinks: [
+      { label: '⏱️ 1-Min WPM Speed Test', query: '?lang=en&kb=en_qwerty&timed=60' },
+      { label: '🇹🇼 Practice Taiwan Zhuyin (Bopomofo)', query: '?lang=en&kb=zhuyin' }
+    ],
     bullets: [
       '9 progressive home-row to full-keyboard lessons with real-time floating hands and finger guides',
       'Smart weak-key adaptive drills (Keybr-style), 30s / 60s / 3m WPM speed tests, and 3,000+ frequency-ranked words',

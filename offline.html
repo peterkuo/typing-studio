@@ -66730,6 +66730,7 @@ function initTeacherAndShareStudio() {
 
   // R053 全站分享按鈕（置於「？」說明彈窗頂端，零主頁干擾、零私密參數外洩）
   document.getElementById('btn-share-app')?.addEventListener('click', async (e) => {
+    const shareBtn = e.currentTarget;
     const url = OFFICIAL_SHARE_URL;
     const title = t('appTitle') || 'Typing Studio';
     const text = t('shareAppText') || 'Free, ad-free, 100% offline 17-keyboard touch typing tutor — Typing Studio';
@@ -66737,18 +66738,18 @@ function initTeacherAndShareStudio() {
       try {
         await navigator.share({ title, text, url });
         showAppToast(t('shareAppCopied') || '✅ Link shared', 1800);
-        e.currentTarget.blur();
+        shareBtn?.blur();
         return;
       } catch (err) {
         if (err && err.name === 'AbortError') {
-          e.currentTarget.blur();
+          shareBtn?.blur();
           return;
         }
       }
     }
     const ok = await copyTextSafe(url);
     showAppToast(ok ? (t('shareAppCopied') || '✅ Link copied') : (t('shareAppFail') || 'Could not copy'), 1800);
-    e.currentTarget.blur();
+    shareBtn?.blur();
   });
 
   // 全域錯誤逃生出口（未預期例外時顯示友善提示與重新載入／重設設定自救按鈕）

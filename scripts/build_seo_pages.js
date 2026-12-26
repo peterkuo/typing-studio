@@ -7,6 +7,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { buildChartsAndGuide } = require('./build_charts_and_guide');
 
 const SITE_BASE = 'https://peterkuo.github.io/typing-studio';
 const OG_IMAGE = `${SITE_BASE}/og-preview.jpg`;
@@ -22,7 +23,8 @@ const SEO_PAGES = [
     altLinks: [
       { label: '⏱️ 1 分鐘測打字速度 (WPM)', query: '?lang=zh-TW&kb=zhuyin&timed=60' },
       { label: '🇺🇸 用繁中介面練英文打字', query: '?lang=zh-TW&kb=en_qwerty' },
-      { label: '✨ 精簡雙語版（只留注音＋英文）', query: '?lang=zh-TW&kb=zhuyin&only=zh-TW,en' }
+      { label: '📖 十指盲打與注音指法教學', href: '../../guide/' },
+      { label: '🖼️ 免費 17 國可列印指法圖', href: '../../charts/' }
     ],
     bullets: [
       '台灣大千注音 41 鍵＋第 10 課音節拼合過渡，實體鍵位直讀不被輸入法選字框干擾',
@@ -47,6 +49,7 @@ const SEO_PAGES = [
     cta: '▶ Start English Typing Practice',
     altLinks: [
       { label: '⏱️ 1-Min WPM Speed Test', query: '?lang=en&kb=en_qwerty&timed=60' },
+      { label: '🖼️ Printable 17-Keyboard Finger Charts', href: '../../charts/' },
       { label: '🇹🇼 Practice Taiwan Zhuyin (Bopomofo)', query: '?lang=en&kb=zhuyin' }
     ],
     bullets: [
@@ -258,7 +261,7 @@ function buildSeoPageHtml(page) {
   const appUrl = `../../index.html?lang=${encodeURIComponent(page.uiLang)}&kb=${encodeURIComponent(page.kb)}`;
   const dirAttr = page.dir === 'rtl' ? ' dir="rtl"' : '';
   const altButtonsHtml = (page.altLinks || []).map(a =>
-    `<a class="btn-sub" href="../../index.html${escapeHtml(a.query)}">${escapeHtml(a.label)}</a>`
+    `<a class="btn-sub" href="${a.href ? escapeHtml(a.href) : `../../index.html${escapeHtml(a.query)}`}">${escapeHtml(a.label)}</a>`
   ).join('\n        ');
   const bulletsHtml = page.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('\n        ');
   const langNavHtml = SEO_PAGES.map(p => {
@@ -382,6 +385,8 @@ function buildSitemapXml() {
 
   const urls = [
     `  <url>\n    <loc>${SITE_BASE}/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>1.0</priority>\n${xhtmlLinks}\n  </url>`,
+    `  <url>\n    <loc>${SITE_BASE}/guide/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.95</priority>\n  </url>`,
+    `  <url>\n    <loc>${SITE_BASE}/charts/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.95</priority>\n  </url>`,
     ...SEO_PAGES.map(p =>
       `  <url>\n    <loc>${SITE_BASE}/lang/${p.slug}/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.9</priority>\n${xhtmlLinks}\n  </url>`
     )
@@ -408,6 +413,7 @@ function buildSeoAssets(rootDir) {
     `User-agent: *\nAllow: /\n\nSitemap: ${SITE_BASE}/sitemap.xml\n`,
     'utf8'
   );
+  buildChartsAndGuide(root, SEO_PAGES, SITE_BASE);
   console.log(`Generated ${SEO_PAGES.length} multilingual SEO landing pages + sitemap.xml + robots.txt`);
 }
 

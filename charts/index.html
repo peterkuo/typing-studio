@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>免費 17 國鍵盤十指指法圖下載與列印（注音、英文、日韓、德法西）｜Typing Studio</title>
+  <meta name="description" content="免費下載與列印 17 種世界鍵盤十指盲打指法海報（SVG 向量圖 / A4 橫式列印 PDF）：台灣大千注音 41 鍵、英文 QWERTY、日文、韓文、德法西葡俄阿印泰越，手指分色清楚、免註冊、歡迎學校電腦教室免費印製發放。">
+  <link rel="canonical" href="https://peterkuo.github.io/typing-studio/charts/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="免費 17 國鍵盤十指指法圖下載與列印｜Typing Studio">
+  <meta property="og:description" content="台灣注音、英文 QWERTY 等 17 國鍵盤高清向量指法圖，手指分色清楚，附 QR Code，免費下載與教室列印。">
+  <meta property="og:url" content="https://peterkuo.github.io/typing-studio/charts/">
+  <meta property="og:image" content="https://peterkuo.github.io/typing-studio/og-preview.jpg">
+  <link rel="icon" type="image/svg+xml" href="../icon.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"免費 17 國鍵盤十指盲打指法圖（可列印 SVG / PDF）— Typing Studio","description":"免費下載與列印 17 種世界鍵盤十指盲打指法圖，包含台灣大千注音、英文 QWERTY、日文、韓文、西班牙文、德文、法文、印地文、泰文等，附手指分色與 QR Code。","url":"https://peterkuo.github.io/typing-studio/charts/","isAccessibleForFree":true,"educationalUse":["Classroom Handout","Touch Typing Practice"],"inLanguage":["zh-TW","en"],"author":{"@type":"Organization","name":"TaiOne · Typing Studio"}}</script>
+  <style>
+    :root { --bg:#f8f7f3; --card:#ffffff; --text:#1e293b; --muted:#475569; --accent:#0284c7; --accent-h:#0369a1; --border:#e2e8f0; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0f172a; --card:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --accent-h:#0ea5e9; --border:#334155; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header { max-width: 1120px; margin: 0 auto; padding: 32px 20px 18px; }
+    .nav-top { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; font-size:14px; font-weight:700; }
+    .nav-top a { color:var(--accent); text-decoration:none; padding:6px 12px; border-radius:10px; border:1px solid var(--border); background:var(--card); }
+    .nav-top a:hover { border-color:var(--accent); }
+    h1 { margin:0 0 10px; font-size:clamp(24px, 3.6vw, 34px); line-height:1.25; }
+    .lead { margin:0; color:var(--muted); max-width:760px; font-size:15px; }
+    main { max-width: 1120px; margin: 0 auto; padding: 12px 20px 64px; display:grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+    .chart-card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:12px; box-shadow:0 6px 20px rgba(15,23,42,0.05); }
+    .card-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .card-head h2 { margin:0; font-size:17px; }
+    .tag { font-size:11px; font-family:ui-monospace, monospace; padding:2px 8px; border-radius:999px; background:rgba(2,132,199,0.12); color:var(--accent); font-weight:700; }
+    .preview-link { display:block; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#fff; }
+    .preview-link img { display:block; width:100%; height:auto; }
+    .card-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; }
+    .card-actions a, .card-actions button { flex:1 1 auto; text-align:center; padding:8px 10px; border-radius:10px; font-size:13px; font-weight:700; text-decoration:none; cursor:pointer; border:1px solid var(--border); background:transparent; color:var(--text); }
+    .card-actions .btn-go { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .card-actions .btn-go:hover { background:var(--accent-h); }
+    .card-actions .btn-dl:hover, .card-actions .btn-print:hover { border-color:var(--accent); color:var(--accent); }
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      body { background:#fff; }
+      header, .card-head, .card-actions { display:none !important; }
+      main { display:block; padding:0; max-width:none; }
+      .chart-card { border:none; box-shadow:none; padding:0; page-break-after:always; }
+      body.print-single .chart-card { display:none !important; }
+      body.print-single .chart-card.print-target { display:block !important; page-break-after:auto; }
+      .preview-link { border:none; }
+      .preview-link img { width:100%; max-height:190mm; object-fit:contain; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav-top" aria-label="Breadcrumb">
+      <a href="../">⌨️ 回到 Typing Studio 主練習台</a>
+      <a href="../guide/">📖 十指盲打與注音指法教學</a>
+      <a href="../lang/zh-tw/">🇹🇼 台灣注音打字入口</a>
+    </nav>
+    <h1>免費 17 國鍵盤十指盲打指法圖（可下載 SVG / 列印 A4 講義）</h1>
+    <p class="lead">每張指法圖皆以高解析度向量 SVG 繪製，清楚標示 8 根手指＋大拇指負責色區、F / J 定位鍵凸點，並內嵌直達練習頁的 QR Code。歡迎學校電腦教室、老師與家長免費下載印製，無需註冊、零浮水印廣告。</p>
+  </header>
+  <main>
+
+      <article class="chart-card" id="chart-zh-tw">
+        <div class="card-head">
+          <h2>🇹🇼 繁體中文 (注音)</h2>
+          <span class="tag">zhuyin</span>
+        </div>
+        <a href="./zh-tw.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open 繁體中文 (注音) SVG chart">
+          <img src="./zh-tw.svg" alt="繁體中文 (注音) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="eager">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./zh-tw.svg" download="typing-studio-zh-tw-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('zh-tw')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=zh-TW&amp;kb=zhuyin">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-en">
+        <div class="card-head">
+          <h2>🇺🇸 English (QWERTY)</h2>
+          <span class="tag">en_qwerty</span>
+        </div>
+        <a href="./en.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open English (QWERTY) SVG chart">
+          <img src="./en.svg" alt="English (QWERTY) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="eager">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./en.svg" download="typing-studio-en-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('en')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=en&amp;kb=en_qwerty">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-hi">
+        <div class="card-head">
+          <h2>🇮🇳 हिन्दी (InScript)</h2>
+          <span class="tag">hi_inscript</span>
+        </div>
+        <a href="./hi.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open हिन्दी (InScript) SVG chart">
+          <img src="./hi.svg" alt="हिन्दी (InScript) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./hi.svg" download="typing-studio-hi-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('hi')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=hi&amp;kb=hi_inscript">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-th">
+        <div class="card-head">
+          <h2>🇹🇭 ภาษาไทย (เกษมณี)</h2>
+          <span class="tag">th_kedmanee</span>
+        </div>
+        <a href="./th.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open ภาษาไทย (เกษมณี) SVG chart">
+          <img src="./th.svg" alt="ภาษาไทย (เกษมณี) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./th.svg" download="typing-studio-th-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('th')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=th&amp;kb=th_kedmanee">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-pt">
+        <div class="card-head">
+          <h2>🇧🇷 Português (Brasil)</h2>
+          <span class="tag">pt_qwerty</span>
+        </div>
+        <a href="./pt.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open Português (Brasil) SVG chart">
+          <img src="./pt.svg" alt="Português (Brasil) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./pt.svg" download="typing-studio-pt-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('pt')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=pt&amp;kb=pt_qwerty">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-es">
+        <div class="card-head">
+          <h2>🇪🇸 Español (Ñ)</h2>
+          <span class="tag">es_qwerty</span>
+        </div>
+        <a href="./es.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open Español (Ñ) SVG chart">
+          <img src="./es.svg" alt="Español (Ñ) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./es.svg" download="typing-studio-es-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('es')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=es&amp;kb=es_qwerty">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-id">
+        <div class="card-head">
+          <h2>🇮🇩 Bahasa Indonesia</h2>
+          <span class="tag">id_qwerty</span>
+        </div>
+        <a href="./id.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open Bahasa Indonesia SVG chart">
+          <img src="./id.svg" alt="Bahasa Indonesia 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./id.svg" download="typing-studio-id-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('id')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=id&amp;kb=id_qwerty">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-ja">
+        <div class="card-head">
+          <h2>🇯🇵 日本語 (ローマ字)</h2>
+          <span class="tag">ja_romaji</span>
+        </div>
+        <a href="./ja.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open 日本語 (ローマ字) SVG chart">
+          <img src="./ja.svg" alt="日本語 (ローマ字) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./ja.svg" download="typing-studio-ja-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('ja')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=ja&amp;kb=ja_romaji">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-ko">
+        <div class="card-head">
+          <h2>🇰🇷 한국어 (두벌식)</h2>
+          <span class="tag">ko_2set</span>
+        </div>
+        <a href="./ko.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open 한국어 (두벌식) SVG chart">
+          <img src="./ko.svg" alt="한국어 (두벌식) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./ko.svg" download="typing-studio-ko-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('ko')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=ko&amp;kb=ko_2set">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-zh-cn">
+        <div class="card-head">
+          <h2>🇨🇳 简体中文 (拼音)</h2>
+          <span class="tag">zh_pinyin</span>
+        </div>
+        <a href="./zh-cn.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open 简体中文 (拼音) SVG chart">
+          <img src="./zh-cn.svg" alt="简体中文 (拼音) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./zh-cn.svg" download="typing-studio-zh-cn-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('zh-cn')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=zh-CN&amp;kb=zh_pinyin">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-vi">
+        <div class="card-head">
+          <h2>🇻🇳 Tiếng Việt (Telex / VNI)</h2>
+          <span class="tag">vi_telex</span>
+        </div>
+        <a href="./vi.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open Tiếng Việt (Telex / VNI) SVG chart">
+          <img src="./vi.svg" alt="Tiếng Việt (Telex / VNI) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./vi.svg" download="typing-studio-vi-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('vi')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=vi&amp;kb=vi_telex">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-de">
+        <div class="card-head">
+          <h2>🇩🇪 Deutsch (QWERTZ)</h2>
+          <span class="tag">de_qwertz</span>
+        </div>
+        <a href="./de.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open Deutsch (QWERTZ) SVG chart">
+          <img src="./de.svg" alt="Deutsch (QWERTZ) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./de.svg" download="typing-studio-de-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('de')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=de&amp;kb=de_qwertz">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-fr">
+        <div class="card-head">
+          <h2>🇫🇷 Français (AZERTY)</h2>
+          <span class="tag">fr_azerty</span>
+        </div>
+        <a href="./fr.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open Français (AZERTY) SVG chart">
+          <img src="./fr.svg" alt="Français (AZERTY) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./fr.svg" download="typing-studio-fr-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('fr')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=fr&amp;kb=fr_azerty">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-it">
+        <div class="card-head">
+          <h2>🇮🇹 Italiano</h2>
+          <span class="tag">it_qwerty</span>
+        </div>
+        <a href="./it.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open Italiano SVG chart">
+          <img src="./it.svg" alt="Italiano 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./it.svg" download="typing-studio-it-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('it')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=it&amp;kb=it_qwerty">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-tr">
+        <div class="card-head">
+          <h2>🇹🇷 Türkçe (Q Klavye)</h2>
+          <span class="tag">tr_q</span>
+        </div>
+        <a href="./tr.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open Türkçe (Q Klavye) SVG chart">
+          <img src="./tr.svg" alt="Türkçe (Q Klavye) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./tr.svg" download="typing-studio-tr-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('tr')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=tr&amp;kb=tr_q">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-ru">
+        <div class="card-head">
+          <h2>🇷🇺 Русский (ЙЦУКЕН / ЯВЕРТЫ)</h2>
+          <span class="tag">ru_jcuken</span>
+        </div>
+        <a href="./ru.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open Русский (ЙЦУКЕН / ЯВЕРТЫ) SVG chart">
+          <img src="./ru.svg" alt="Русский (ЙЦУКЕН / ЯВЕРТЫ) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./ru.svg" download="typing-studio-ru-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('ru')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=ru&amp;kb=ru_jcuken">⌨️ 立即練習</a>
+        </div>
+      </article>
+
+      <article class="chart-card" id="chart-ar">
+        <div class="card-head">
+          <h2>🇸🇦 العربية (101)</h2>
+          <span class="tag">ar_101</span>
+        </div>
+        <a href="./ar.svg" target="_blank" rel="noopener noreferrer" class="preview-link" aria-label="Open العربية (101) SVG chart">
+          <img src="./ar.svg" alt="العربية (101) 十指盲打鍵盤指法圖 (Touch Typing Finger Chart)" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="card-actions">
+          <a class="btn-dl" href="./ar.svg" download="typing-studio-ar-fingering-chart.svg">⬇️ 下載 SVG</a>
+          <button type="button" class="btn-print" onclick="printSingleChart('ar')">🖨️ 列印 / 存 PDF</button>
+          <a class="btn-go" href="../?lang=ar&amp;kb=ar_101">⌨️ 立即練習</a>
+        </div>
+      </article>
+  </main>
+  <script>
+    function printSingleChart(slug) {
+      document.querySelectorAll('.chart-card').forEach(el => el.classList.remove('print-target'));
+      const target = document.getElementById('chart-' + slug);
+      if (target) {
+        target.classList.add('print-target');
+        document.body.classList.add('print-single');
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove('print-single');
+          target.classList.remove('print-target');
+        }, 400);
+      }
+    }
+  </script>
+</body>
+</html>

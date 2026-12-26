@@ -545,7 +545,8 @@ const defaultSavedData = {
     enLegends: true,
     showWordRank: true,
     glossLang: 'auto', // 'auto' | 'off' | any UI language id ('zh-TW', 'en', 'ja', ...)
-    visibleLangs: [], // [] = 全部 15 國顯示；非空陣列 = 僅顯示使用者勾選的語言 ID（如 ['zh-TW','en','ja']）
+    allLangsUnlocked: false, // false = 預設精簡雙語（偵測語系＋英語）；true = 解鎖全部 18 語介面與 17 國鍵盤
+    visibleLangs: [], // [] = 依 allLangsUnlocked 決定（預設精簡雙語，解鎖後全顯）；非空陣列 = 僅顯示指定語言 ID
     showZhEn: false,
     showEnZh: true,
     zhDeckId: 'tbcl_3000',
@@ -672,6 +673,7 @@ function normalizeUserData(parsed) {
       kbVariantByLayout: {
         ...((parsed.options && parsed.options.kbVariantByLayout) || {})
       },
+      allLangsUnlocked: Boolean(parsed.options && parsed.options.allLangsUnlocked),
       visibleLangs: Array.isArray(parsed.options && parsed.options.visibleLangs)
         ? [...parsed.options.visibleLangs]
         : [],
@@ -5082,13 +5084,25 @@ function getDefaultLayoutForUiLang(langId) {
 
 let urlOnlyLangs = null;
 
+function getDefaultBilingualLangs() {
+  const detected = detectInitialLocaleOptions();
+  return [...new Set([detected.uiLang || 'en', 'en'])];
+}
+
 function getVisibleLangSet() {
-  const list = Array.isArray(urlOnlyLangs) && urlOnlyLangs.length > 0
-    ? urlOnlyLangs
-    : (Array.isArray(state.options.visibleLangs) ? state.options.visibleLangs : []);
-  if (list.length === 0) return null; // null 代表顯示全部語系
+  let list = null;
+  if (Array.isArray(urlOnlyLangs) && urlOnlyLangs.length > 0) {
+    list = urlOnlyLangs;
+  } else if (Array.isArray(state.options.visibleLangs) && state.options.visibleLangs.length > 0) {
+    list = state.options.visibleLangs;
+  } else if (state.options.allLangsUnlocked === true) {
+    return null; // 已解鎖：顯示全部 18 語介面與 17 國鍵盤
+  } else {
+    // 預設精簡雙語模式：僅顯示偵測到的使用者語系 ＋ 永遠保留的英語
+    list = getDefaultBilingualLangs();
+  }
   const set = new Set(list);
-  // 永遠保留目前使用中的介面語言與練習鍵盤語言，避免把自己鎖在外面
+  // 永遠保留目前使用中的介面語言與練習鍵盤語言，避免把自己鎖在外面（也相容 ?lang=&kb= 與作業連結）
   set.add(state.options.uiLang || 'zh-TW');
   set.add(getLayoutNativeLang(getActiveLayout()));
   return set;
@@ -5148,7 +5162,13 @@ function renderVisibleLangsPicker() {
       } else {
         curSet.add(id);
       }
-      state.options.visibleLangs = curSet.size >= UI_LANGUAGES.length ? [] : [...curSet];
+      if (curSet.size >= UI_LANGUAGES.length) {
+        state.options.allLangsUnlocked = true;
+        state.options.visibleLangs = [];
+      } else {
+        state.options.allLangsUnlocked = false;
+        state.options.visibleLangs = [...curSet];
+      }
       persistData();
       applyUiLanguage();
       if (typeof buildFingerPrefsUI === 'function') buildFingerPrefsUI();
@@ -5203,25 +5223,32 @@ function renderLangKeyboardWalls() {
     });
   };
 
-  // 歡迎頁只顯示當前語言，所有語言都可從原生選單選取。
+  // 歡迎頁語言選單同樣跟隨精簡雙語／解鎖狀態，避免新手被 18 種語言嚇退。
   const select = document.getElementById('ob-language');
-  if (!select.options.length) {
-    for (const item of UI_LANGUAGES) {
+  if (select) {
+    const visList = getVisibleUiLanguages();
+    select.innerHTML = '';
+    for (const item of visList) {
       const option = new Option(item.flag + ' ' + item.label, item.id);
       option.lang = item.id;
       select.add(option);
     }
+    const autoOpt = new Option('🌐 ' + t('autoDetect'), 'auto');
+    select.add(autoOpt);
+    select.value = visList.some(u => u.id === lang) ? lang : 'auto';
+    select.setAttribute('aria-label', t('hudLangPrefix'));
   }
-  if (!select.querySelector('[value="auto"]')) select.add(new Option('', 'auto'));
-  select.querySelector('[value="auto"]').textContent = '🌐 ' + t('autoDetect');
-  select.value = lang;
-  select.setAttribute('aria-label', t('hudLangPrefix'));
   renderUiPills('pop-uilang-pills');
   renderKbPills('pop-keyboard-pills');
   const popCompactBtn = document.getElementById('btn-pop-compact-toggle');
+  const popCopyLinkBtn = document.getElementById('btn-pop-copy-compact-link');
+  const isFiltered = !!getVisibleLangSet();
   if (popCompactBtn) {
-    const isFiltered = !!getVisibleLangSet();
     popCompactBtn.textContent = isFiltered ? t('visibleLangsAllBtn') : t('visibleLangsCurrentBtn');
+  }
+  if (popCopyLinkBtn) {
+    const showCopyLink = Boolean(state.options.allLangsUnlocked || (Array.isArray(state.options.visibleLangs) && state.options.visibleLangs.length > 0) || (Array.isArray(urlOnlyLangs) && urlOnlyLangs.length > 0));
+    popCopyLinkBtn.classList.toggle('hidden', !showCopyLink);
   }
   renderVisibleLangsPicker();
 }
@@ -7799,6 +7826,7 @@ function initTeacherAndShareStudio() {
 
   document.getElementById('btn-visible-langs-all')?.addEventListener('click', (e) => {
     urlOnlyLangs = null;
+    state.options.allLangsUnlocked = true;
     state.options.visibleLangs = [];
     persistData();
     applyUiLanguage();
@@ -7806,8 +7834,8 @@ function initTeacherAndShareStudio() {
   });
   document.getElementById('btn-visible-langs-current')?.addEventListener('click', (e) => {
     urlOnlyLangs = null;
-    const keep = [...new Set([state.options.uiLang || 'zh-TW', getLayoutNativeLang(getActiveLayout())])];
-    state.options.visibleLangs = keep;
+    state.options.allLangsUnlocked = false;
+    state.options.visibleLangs = [];
     persistData();
     applyUiLanguage();
     e.target.blur();
@@ -7816,10 +7844,12 @@ function initTeacherAndShareStudio() {
     e.stopPropagation();
     if (getVisibleLangSet()) {
       urlOnlyLangs = null;
+      state.options.allLangsUnlocked = true;
       state.options.visibleLangs = [];
     } else {
       urlOnlyLangs = null;
-      state.options.visibleLangs = [...new Set([state.options.uiLang || 'zh-TW', getLayoutNativeLang(getActiveLayout())])];
+      state.options.allLangsUnlocked = false;
+      state.options.visibleLangs = [];
     }
     persistData();
     applyUiLanguage();
@@ -9192,7 +9222,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v023';
+  const APP_VERSION = 'v024';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

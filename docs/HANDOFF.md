@@ -1,5 +1,15 @@
 # typing-studio 交接紀錄
 
+## v024 預設「本機語系＋英語」精簡雙語模式 ＋ 17 國可列印鍵盤指法圖 ＋ 繁中靜態指法教學頁（2026-12-27）
+
+- 依使用者拍板（「預設只顯示偵測語系＋永遠在的英語；台灣繁中只留注音＋英文；浮層底留一行解鎖入口，設定頁可完整解封」＋「順手加做 17 國可列印鍵盤指法圖與靜態指法教學頁」）：
+  - **預設精簡雙語與進階解封（`js/app.js`、`src/index.template.html`、`js/i18n_global_full.js`）**：新增 `options.allLangsUnlocked`（預設 `false`）與 `getDefaultBilingualLangs()`。未解鎖時 `getVisibleLangSet()` 預設只開放 `[偵測語系, 'en']`（並永遠保留目前使用中語系／鍵盤，確保 `?lang=&kb=` 與作業連結不被鎖住）；台灣繁中僅顯示「繁體中文、English」與「🇹🇼 注音、🇺🇸 英文 QWERTY」（不含拼音），同步套用於頂部浮層、`#ob-language`、設定頁選單與釋義選單；未解鎖時浮層底部僅留單行「`+ 解鎖更多語言與鍵盤（共 17 國）`」（隱藏複製精簡連結），點選或於設定頁點「解鎖全部 (18)」立即解封並持久化；18 語文案補齊（`V024_COMPACT_BILINGUAL_I18N`）；版號升至 `v024`。
+  - **17 國可列印鍵盤指法圖（`scripts/build_charts_and_guide.js`、`charts/*.svg`、`charts/index.html`）**：建置時自動從 `js/keyboard.js` 與 `js/qr_encode.js` 產出 17 張 1200×630 高清向量指法海報（含 8 指＋拇指分色、F/J 凸點與直達練習頁的 QR Code），並提供單張 SVG 下載與單張 A4 橫式列印／存 PDF，零增加 `offline.html` 體積。
+  - **台灣繁中靜態指法教學頁（`guide/index.html`、`scripts/build_seo_pages.js`、`sitemap.xml`）**：零 JS 依賴之完整靜態教學頁（F/J 定位、大千注音 41 鍵四區記憶法、14 天國小練習課表、內嵌注音與英文指法圖、`HowTo`＋`FAQPage` JSON-LD），並已寫入 `sitemap.xml` 且與 `lang/zh-tw/`、`lang/en/` 互連。
+- **已驗證**：
+  - `node --check` 0 錯誤；`node build.js` 產出 `v024` `index.html`、`offline.html`（4,275,704 bytes）、17 國 SEO 入口頁、17 張 `charts/*.svg`、`charts/index.html` 與 `guide/index.html`；`node --test` **36 / 36 PASS**；`node tools/verify-corpora.mjs` PASS。
+  - 無頭 Microsoft Edge（Playwright）：`zh-TW` 預設只顯 `zhuyin,en_qwerty` 與 `auto,zh-TW,en`（`2 / 18`、隱藏複製精簡連結），點解鎖即展開 17 鍵盤／18 語且重整保留，點收合立即回雙語；`ja-JP` 預設只顯 `en_qwerty,ja_romaji`；深層連結 `?lang=zh-TW&kb=ko_2set` 自動包含 `ko_2set`；`charts/` 17 張 1200×630 SVG 與內嵌 QR Code（569 modules）及 `guide/` 2 張圖＋2 組 JSON-LD 於桌機與手機 `390×844` 均 0 錯誤／0 水平溢位；`file://` `offline.html` 為 `v024`、0 錯誤／0 外部請求。
+
 ## v023 依 REVIEW.md 完成頂部單列瘦身、設定抽屜、去 Emoji 與零遮罩原地引導（2026-12-26）
 
 - 依 `docs/REVIEW.md`（原評分 76）完成 Top 3 高槓桿修繕與 R098/R099/R100 基準對齊：

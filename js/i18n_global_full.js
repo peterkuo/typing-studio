@@ -5680,3 +5680,161 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
+
+
+// === V024_COMPACT_BILINGUAL_I18N ===
+(function () {
+  const v024Patch = {
+    'zh-TW': {
+      visibleLangsAllBtn: '+ 解鎖更多語言與鍵盤（共 17 國）',
+      visibleLangsCurrentBtn: '收合回精簡模式（本機＋英語）',
+      optVisibleLangsTitle: '🌐 顯示語言與鍵盤（預設僅本機語系＋英語）',
+      optVisibleLangsDesc: '預設只顯示你的語系與英語，減少干擾；需要練習其他外語鍵盤時，隨時可在此解鎖全部 17 國或個別勾選。',
+      optVisibleLangsAll: '解鎖全部 (18)',
+      optVisibleLangsCurrent: '精簡（本機＋英語）'
+    },
+    'en': {
+      visibleLangsAllBtn: '+ Unlock more languages & keyboards (17 total)',
+      visibleLangsCurrentBtn: 'Compact mode (Local + English)',
+      optVisibleLangsTitle: '🌐 Visible Languages & Keyboards (Local + English by default)',
+      optVisibleLangsDesc: 'Starts clutter-free with your language and English. Unlock all 17 keyboards or pick extra languages anytime.',
+      optVisibleLangsAll: 'Unlock All (18)',
+      optVisibleLangsCurrent: 'Compact (Local + EN)'
+    },
+    'zh-CN': {
+      visibleLangsAllBtn: '+ 解锁更多语言与键盘（共 17 国）',
+      visibleLangsCurrentBtn: '收合回精简模式（本机＋英语）',
+      optVisibleLangsTitle: '🌐 显示语言与键盘（默认仅本机语系＋英语）',
+      optVisibleLangsDesc: '默认只显示你的语系与英语以减少干扰；需要练习其他外语键盘时，随时可在此解锁全部 17 国或单独勾选。',
+      optVisibleLangsAll: '解锁全部 (18)',
+      optVisibleLangsCurrent: '精简（本机＋英语）'
+    },
+    'ja': {
+      visibleLangsAllBtn: '+ 他の言語・キーボードを解放（全17種）',
+      visibleLangsCurrentBtn: 'シンプル表示に戻す（日本語＋英語）',
+      optVisibleLangsTitle: '🌐 表示する言語とキーボード（初期値：自動＋英語）',
+      optVisibleLangsDesc: '最初はあなたの言語と英語だけを表示してすっきり使えます。他の外国語キーボードはいつでも解放できます。',
+      optVisibleLangsAll: 'すべて解放 (18)',
+      optVisibleLangsCurrent: 'シンプル（自動＋英語）'
+    },
+    'ko': {
+      visibleLangsAllBtn: '+ 더 많은 언어·키보드 잠금 해제 (총 17개국)',
+      visibleLangsCurrentBtn: '간편 모드로 접기 (내 언어 + 영어)',
+      optVisibleLangsTitle: '🌐 표시할 언어 및 키보드 (기본: 내 언어 + 영어)',
+      optVisibleLangsDesc: '처음에는 내 언어와 영어만 깔끔하게 표시합니다. 다른 외국어 키보드가 필요하면 언제든 해제할 수 있습니다.',
+      optVisibleLangsAll: '전체 해제 (18)',
+      optVisibleLangsCurrent: '간편 (내 언어+영어)'
+    },
+    'es': {
+      visibleLangsAllBtn: '+ Desbloquear más idiomas y teclados (17 en total)',
+      visibleLangsCurrentBtn: 'Modo compacto (tu idioma + inglés)',
+      optVisibleLangsTitle: '🌐 Idiomas y teclados visibles (tu idioma + inglés por defecto)',
+      optVisibleLangsDesc: 'Comienza sin distracciones con tu idioma e inglés. Desbloquea los 17 teclados o elige idiomas adicionales cuando quieras.',
+      optVisibleLangsAll: 'Desbloquear todos (18)',
+      optVisibleLangsCurrent: 'Compacto (Local + EN)'
+    },
+    'pt': {
+      visibleLangsAllBtn: '+ Desbloquear mais idiomas e teclados (17 no total)',
+      visibleLangsCurrentBtn: 'Modo compacto (seu idioma + inglês)',
+      optVisibleLangsTitle: '🌐 Idiomas e teclados visíveis (padrão: local + inglês)',
+      optVisibleLangsDesc: 'Comece sem distrações com seu idioma e inglês. Desbloqueie todos os 17 teclados ou escolha idiomas extras quando quiser.',
+      optVisibleLangsAll: 'Desbloquear todos (18)',
+      optVisibleLangsCurrent: 'Compacto (Local + EN)'
+    },
+    'fr': {
+      visibleLangsAllBtn: '+ Débloquer plus de langues et claviers (17 au total)',
+      visibleLangsCurrentBtn: 'Mode compact (votre langue + anglais)',
+      optVisibleLangsTitle: '🌐 Langues et claviers affichés (par défaut : local + anglais)',
+      optVisibleLangsDesc: 'Démarrez sans encombrement avec votre langue et l’anglais. Débloquez les 17 claviers à tout moment.',
+      optVisibleLangsAll: 'Tout débloquer (18)',
+      optVisibleLangsCurrent: 'Compact (Local + EN)'
+    },
+    'de': {
+      visibleLangsAllBtn: '+ Weitere Sprachen & Tastaturen freischalten (17 gesamt)',
+      visibleLangsCurrentBtn: 'Kompaktmodus (Systemsprache + Englisch)',
+      optVisibleLangsTitle: '🌐 Sichtbare Sprachen & Tastaturen (Standard: Lokal + Englisch)',
+      optVisibleLangsDesc: 'Startet übersichtlich mit deiner Sprache und Englisch. Alle 17 Tastaturen lassen sich jederzeit freischalten.',
+      optVisibleLangsAll: 'Alle freischalten (18)',
+      optVisibleLangsCurrent: 'Kompakt (Lokal + EN)'
+    },
+    'it': {
+      visibleLangsAllBtn: '+ Sblocca altre lingue e tastiere (17 in totale)',
+      visibleLangsCurrentBtn: 'Modalità compatta (tua lingua + inglese)',
+      optVisibleLangsTitle: '🌐 Lingue e tastiere visibili (predefinito: locale + inglese)',
+      optVisibleLangsDesc: 'Inizia senza distrazioni con la tua lingua e l’inglese. Sblocca tutte le 17 tastiere quando vuoi.',
+      optVisibleLangsAll: 'Sblocca tutte (18)',
+      optVisibleLangsCurrent: 'Compatta (Locale + EN)'
+    },
+    'tr': {
+      visibleLangsAllBtn: '+ Daha fazla dil ve klavye aç (toplam 17)',
+      visibleLangsCurrentBtn: 'Kompakt mod (yerel dil + İngilizce)',
+      optVisibleLangsTitle: '🌐 Görünen Diller ve Klavyeler (varsayılan: yerel + İngilizce)',
+      optVisibleLangsDesc: 'Başlangıçta yalnızca diliniz ve İngilizce görünür. Diğer 17 klavyeyi istediğiniz zaman açabilirsiniz.',
+      optVisibleLangsAll: 'Tümünü Aç (18)',
+      optVisibleLangsCurrent: 'Kompakt (Yerel + EN)'
+    },
+    'id': {
+      visibleLangsAllBtn: '+ Buka bahasa & keyboard lainnya (total 17)',
+      visibleLangsCurrentBtn: 'Mode ringkas (bahasa Anda + Inggris)',
+      optVisibleLangsTitle: '🌐 Bahasa & Keyboard Tampil (default: lokal + Inggris)',
+      optVisibleLangsDesc: 'Mulai lebih rapi hanya dengan bahasa Anda dan Inggris. Buka semua 17 keyboard kapan saja.',
+      optVisibleLangsAll: 'Buka Semua (18)',
+      optVisibleLangsCurrent: 'Ringkas (Lokal + EN)'
+    },
+    'vi': {
+      visibleLangsAllBtn: '+ Mở khóa thêm ngôn ngữ & bàn phím (17 nước)',
+      visibleLangsCurrentBtn: 'Thu gọn (ngôn ngữ máy + Tiếng Anh)',
+      optVisibleLangsTitle: '🌐 Ngôn ngữ & bàn phím hiển thị (mặc định: máy + Tiếng Anh)',
+      optVisibleLangsDesc: 'Mặc định chỉ hiển thị ngôn ngữ của bạn và Tiếng Anh cho gọn nhẹ. Có thể mở khóa đủ 17 bàn phím bất cứ lúc nào.',
+      optVisibleLangsAll: 'Mở khóa tất cả (18)',
+      optVisibleLangsCurrent: 'Gọn nhẹ (Máy + EN)'
+    },
+    'ru': {
+      visibleLangsAllBtn: '+ Открыть другие языки и раскладки (всего 17)',
+      visibleLangsCurrentBtn: 'Компактный режим (ваш язык + английский)',
+      optVisibleLangsTitle: '🌐 Видимые языки и раскладки (по умолч.: ваш + английский)',
+      optVisibleLangsDesc: 'По умолчанию показаны только ваш язык и английский. Остальные 17 раскладок можно открыть в любой момент.',
+      optVisibleLangsAll: 'Открыть все (18)',
+      optVisibleLangsCurrent: 'Компактно (Ваш + EN)'
+    },
+    'ar': {
+      visibleLangsAllBtn: '+ فتح المزيد من اللغات ولوحات المفاتيح (17 إجمالاً)',
+      visibleLangsCurrentBtn: 'الوضع المختصر (لغتك + الإنجليزية)',
+      optVisibleLangsTitle: '🌐 اللغات ولوحات المفاتيح الظاهرة (افتراضيًا: لغتك + الإنجليزية)',
+      optVisibleLangsDesc: 'يبدأ التطبيق بواجهة نظيفة تعرض لغتك والإنجليزية فقط، ويمكنك فتح جميع اللوحات الـ 17 في أي وقت.',
+      optVisibleLangsAll: 'فتح الكل (18)',
+      optVisibleLangsCurrent: 'مختصر (لغتك + EN)'
+    },
+    'hi': {
+      visibleLangsAllBtn: '+ और भाषाएँ व कीबोर्ड अनलॉक करें (कुल 17)',
+      visibleLangsCurrentBtn: 'कॉम्पैक्ट मोड (आपकी भाषा + अंग्रेज़ी)',
+      optVisibleLangsTitle: '🌐 दृश्य भाषाएँ और कीबोर्ड (डिफ़ॉल्ट: आपकी भाषा + अंग्रेज़ी)',
+      optVisibleLangsDesc: 'शुरुआत में केवल आपकी भाषा और अंग्रेज़ी दिखती है। ज़रूरत होने पर सभी 17 कीबोर्ड कभी भी अनलॉक करें।',
+      optVisibleLangsAll: 'सभी अनलॉक करें (18)',
+      optVisibleLangsCurrent: 'कॉम्पैक्ट (स्थानीय + EN)'
+    },
+    'th': {
+      visibleLangsAllBtn: '+ ปลดล็อกภาษาและแป้นพิมพ์เพิ่ม (ทั้งหมด 17 ภาษา)',
+      visibleLangsCurrentBtn: 'ย่อเป็นโหมดกระชับ (ภาษาของคุณ + อังกฤษ)',
+      optVisibleLangsTitle: '🌐 ภาษาและแป้นพิมพ์ที่แสดง (ค่าเริ่มต้น: ภาษาเครื่อง + อังกฤษ)',
+      optVisibleLangsDesc: 'เริ่มต้นแบบไม่รกตาด้วยภาษาของคุณและภาษาอังกฤษ สามารถปลดล็อกทั้ง 17 แป้นพิมพ์ได้ทุกเมื่อ',
+      optVisibleLangsAll: 'ปลดล็อกทั้งหมด (18)',
+      optVisibleLangsCurrent: 'กระชับ (เครื่อง + EN)'
+    },
+    'bn': {
+      visibleLangsAllBtn: '+ আরও ভাষা ও কিবোর্ড আনলক করুন (মোট ১৭টি)',
+      visibleLangsCurrentBtn: 'সংক্ষিপ্ত মোড (আপনার ভাষা + ইংরেজি)',
+      optVisibleLangsTitle: '🌐 দৃশ্যমান ভাষা ও কিবোর্ড (ডিফল্ট: আপনার ভাষা + ইংরেজি)',
+      optVisibleLangsDesc: 'শুরুতে কেবল আপনার ভাষা ও ইংরেজি দেখানো হয়। প্রয়োজনে যেকোনো সময় সব ১৭টি কিবোর্ড আনলক করুন।',
+      optVisibleLangsAll: 'সব আনলক করুন (18)',
+      optVisibleLangsCurrent: 'সংক্ষিপ্ত (স্থানীয় + EN)'
+    }
+  };
+  for (const [lang, obj] of Object.entries(v024Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();

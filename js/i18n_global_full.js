@@ -5648,3 +5648,35 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
+
+
+// === V023_MINIMAL_UI_I18N ===
+(function () {
+  const v023Patch = {
+    'zh-TW': { classroomMenuBtn: '教室與對戰', mistakeClearedMsg: '已清除錯字本', undoBtn: '復原' },
+    'en':    { classroomMenuBtn: 'Classroom', mistakeClearedMsg: 'Mistake notebook cleared', undoBtn: 'Undo' },
+    'zh-CN': { classroomMenuBtn: '教室与对战', mistakeClearedMsg: '已清除错字本', undoBtn: '撤销' },
+    'ja':    { classroomMenuBtn: '教室・対戦', mistakeClearedMsg: 'ミス帳をクリアしました', undoBtn: '元に戻す' },
+    'ko':    { classroomMenuBtn: '교실·대전', mistakeClearedMsg: '오답 노트를 비웠습니다', undoBtn: '실행 취소' },
+    'es':    { classroomMenuBtn: 'Aula y Duelo', mistakeClearedMsg: 'Cuaderno de errores borrado', undoBtn: 'Deshacer' },
+    'pt':    { classroomMenuBtn: 'Sala e Duelo', mistakeClearedMsg: 'Caderno de erros limpo', undoBtn: 'Desfazer' },
+    'id':    { classroomMenuBtn: 'Kelas & Balap', mistakeClearedMsg: 'Catatan kesalahan dibersihkan', undoBtn: 'Urungkan' },
+    'vi':    { classroomMenuBtn: 'Lớp & Đua', mistakeClearedMsg: 'Đã xóa sổ từ sai', undoBtn: 'Hoàn tác' },
+    'de':    { classroomMenuBtn: 'Klasse & Duell', mistakeClearedMsg: 'Fehlerheft geleert', undoBtn: 'Rückgängig' },
+    'fr':    { classroomMenuBtn: 'Classe & Duel', mistakeClearedMsg: 'Carnet d’erreurs effacé', undoBtn: 'Annuler' },
+    'it':    { classroomMenuBtn: 'Classe & Sfida', mistakeClearedMsg: 'Quaderno errori svuotato', undoBtn: 'Annulla' },
+    'tr':    { classroomMenuBtn: 'Sınıf & Yarış', mistakeClearedMsg: 'Hata defteri temizlendi', undoBtn: 'Geri Al' },
+    'ru':    { classroomMenuBtn: 'Класс и гонка', mistakeClearedMsg: 'Тетрадь ошибок очищена', undoBtn: 'Отменить' },
+    'ar':    { classroomMenuBtn: 'الفصل والسباق', mistakeClearedMsg: 'تم مسح دفتر الأخطاء', undoBtn: 'تراجع' },
+    'hi':    { classroomMenuBtn: 'कक्षा व रेस', mistakeClearedMsg: 'त्रुटि पुस्तिका साफ़ की गई', undoBtn: 'पूर्ववत करें' },
+    'th':    { classroomMenuBtn: 'ห้องเรียน', mistakeClearedMsg: 'ล้างสมุดคำผิดแล้ว', undoBtn: 'เลิกทำ' },
+    'bn':    { classroomMenuBtn: 'শ্রেণিকক্ষ', mistakeClearedMsg: 'ভুলের খাতা মুছে ফেলা হয়েছে', undoBtn: 'পূর্বাবস্থায়' }
+  };
+  for (const [lang, obj] of Object.entries(v023Patch)) {
+    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
+      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
+      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
+    }
+    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
+  }
+})();

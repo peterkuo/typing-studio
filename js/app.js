@@ -2678,7 +2678,7 @@ function updateUI() {
     document.getElementById('word-pool-count').textContent =
       `${t('poolCountPrefix')}${filteredLen.toLocaleString()} / ${totalLen.toLocaleString()} ${t('poolCountUnit')}`;
 
-    // 🌍 CEFR A1 全球生活核心 600 詞「出國生存護照」進度條與 6 階分類列
+    // CEFR A1 全球生活核心 600 詞「出國生存護照」進度條與 6 階分類列
     const isWorldCore = typeof WORLD_CORE_DECK_ID !== 'undefined' && getActiveDeckIdForLayout(layout) === WORLD_CORE_DECK_ID;
     const wcBar = document.getElementById('world-core-bar');
     if (wcBar) {
@@ -2688,20 +2688,12 @@ function updateUI() {
         const masteredMap = (saved.worldCoreMastered && saved.worldCoreMastered[layout]) || {};
         const masteredCount = Math.min(totalCore, Object.keys(masteredMap).length);
         const pill = document.getElementById('world-core-progress-pill');
-        if (pill) pill.textContent = `🌍 ${masteredCount} / ${totalCore}`;
+        if (pill) pill.textContent = `${masteredCount} / ${totalCore}`;
         const catSel = document.getElementById('world-core-cat-select');
         if (catSel) catSel.value = state.worldCoreCat || 'all';
         const unmCb = document.getElementById('toggle-wc-unmastered');
         if (unmCb) unmCb.checked = !!state.worldCoreUnmasteredOnly;
       }
-    }
-    // 🎯 弱鍵強化快切鈕同步狀態
-    const qWeakBtn = document.getElementById('btn-quick-weak');
-    if (qWeakBtn) {
-      const isWeakOn = state.wordFreqMode === 'weak';
-      qWeakBtn.classList.toggle('bg-amber-500', isWeakOn);
-      qWeakBtn.classList.toggle('text-slate-900', isWeakOn);
-      qWeakBtn.classList.toggle('border-amber-500', isWeakOn);
     }
   } else {
     document.getElementById('world-core-bar')?.classList.add('hidden');
@@ -2723,12 +2715,6 @@ function updateUI() {
       drawerWpmEl.textContent = layout === 'zhuyin' ? `${curKpm} kpm · ${curAcc}%` : `${curWpm} WPM · ${curAcc}%`;
     }
   }
-
-  const unlockedCount = state.options.unlockAll
-    ? 41
-    : getUnlockedKeysForLesson(Math.max(getUnlockedLessonForActiveLayout(), state.currentLesson), layout).length;
-  const dUnlEl = document.getElementById('drawer-unlocked');
-  if (dUnlEl) dUnlEl.textContent = unlockedCount;
 
   const lesson = lessonsList.find(l => l.id === state.currentLesson) || lessonsList[0];
   document.getElementById('lesson-select').value = String(state.currentLesson);
@@ -3415,6 +3401,18 @@ function updateOnboardingUI() {
     statusEl.classList.toggle('text-sky-600', !bothDone);
     statusEl.classList.toggle('dark:text-sky-400', !bothDone);
   }
+
+  // 零遮罩原地引導：直接讓主虛擬鍵盤的 F 與 J 鍵帽脈動高亮，視覺直指實體鍵位
+  const kbF = document.getElementById('key-KeyF');
+  const kbJ = document.getElementById('key-KeyJ');
+  if (kbF) {
+    kbF.classList.toggle('ob-home-pulse', onboardingState.active && !onboardingState.fDone);
+    kbF.classList.toggle('ob-home-done', onboardingState.active && onboardingState.fDone);
+  }
+  if (kbJ) {
+    kbJ.classList.toggle('ob-home-pulse', onboardingState.active && !onboardingState.jDone);
+    kbJ.classList.toggle('ob-home-done', onboardingState.active && onboardingState.jDone);
+  }
 }
 
 function openOnboarding(firstVisit = false) {
@@ -3430,7 +3428,6 @@ function openOnboarding(firstVisit = false) {
   onboardingState.jDone = false;
   modal.classList.remove('hidden');
   updateOnboardingUI();
-  document.getElementById('ob-title')?.focus({ preventScroll: true });
 }
 
 function closeOnboarding(markDone = true) {
@@ -3441,11 +3438,15 @@ function closeOnboarding(markDone = true) {
   }
   onboardingState.active = false;
   if (modal) modal.classList.add('hidden');
+  document.getElementById('key-KeyF')?.classList.remove('ob-home-pulse', 'ob-home-done');
+  document.getElementById('key-KeyJ')?.classList.remove('ob-home-pulse', 'ob-home-done');
   if (onboardingState.firstVisit) {
     onboardingState.firstVisit = false;
     rememberPractice('words');
     setDrawerOpen(false);
-    switchTab('words', introWordsForLayout(getActiveLayout()));
+    if (state.tab !== 'words' || !state.wordItems.length) {
+      switchTab('words', introWordsForLayout(getActiveLayout()));
+    }
   }
   if (markDone && !state.options.onboardingDone) {
     state.options.onboardingDone = true;
@@ -4240,15 +4241,37 @@ function showBanner(msg) {
 }
 
 let _toastTimer = null;
-function showAppToast(msg, durationMs = 1800) {
+let _toastActionHandler = null;
+function hideAppToast() {
+  const toastEl = document.getElementById('app-toast');
+  if (!toastEl) return;
+  toastEl.classList.remove('is-visible', 'has-action');
+  _toastActionHandler = null;
+  try { if (toastEl.matches(':popover-open')) toastEl.hidePopover(); } catch {}
+}
+function showAppToast(msg, durationMs = 1800, actionOpt = null) {
   const toastEl = document.getElementById('app-toast');
   if (!toastEl || !msg) return;
-  toastEl.textContent = String(msg);
+  const msgEl = document.getElementById('app-toast-msg');
+  const actEl = document.getElementById('app-toast-action');
+  if (msgEl) msgEl.textContent = String(msg);
+  else toastEl.textContent = String(msg);
+  if (actEl) {
+    if (actionOpt && actionOpt.label && typeof actionOpt.onClick === 'function') {
+      actEl.textContent = String(actionOpt.label);
+      actEl.classList.remove('hidden');
+      toastEl.classList.add('has-action');
+      _toastActionHandler = actionOpt.onClick;
+    } else {
+      actEl.classList.add('hidden');
+      toastEl.classList.remove('has-action');
+      _toastActionHandler = null;
+    }
+  }
+  try { if (!toastEl.matches(':popover-open')) toastEl.showPopover(); } catch {}
   toastEl.classList.add('is-visible');
   clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(() => {
-    toastEl.classList.remove('is-visible');
-  }, durationMs);
+  _toastTimer = setTimeout(hideAppToast, durationMs);
 }
 
 async function copyTextSafe(text) {
@@ -4305,7 +4328,8 @@ function syncRow1QuickActions() {
   // 僅在選單收合（第 3 列隱藏）時於第 1 列顯示捷徑，展開時立刻隱藏避免與第 3 列重複
   if (btnNew) btnNew.classList.toggle('hidden', !(isCollapsed && isPractice));
   if (btnExitFs) {
-    btnExitFs.textContent = t(isFs ? 'fullscreenExit' : 'fullscreenEnter');
+    const fsTxt = t(isFs ? 'fullscreenExit' : 'fullscreenEnter');
+    btnExitFs.textContent = typeof stripUiEmoji === 'function' ? stripUiEmoji(fsTxt) : fsTxt;
     btnExitFs.classList.toggle('hidden', !(isCollapsed && (isFs || isPractice)));
   }
 }
@@ -4494,9 +4518,6 @@ function applyTheme() {
     htmlEl.classList.add(`theme-${currentId}`);
   }
 
-  const sel = document.getElementById('drawer-theme-select');
-  if (sel) sel.value = currentId;
-
   document.querySelectorAll('.theme-swatch-btn').forEach(btn => {
     const active = btn.dataset.themeId === currentId;
     btn.classList.toggle('border-sky-500', active);
@@ -4521,8 +4542,11 @@ function toggleFullscreen() {
 function syncFullscreenButton() {
   const isFs = !!document.fullscreenElement;
   document.body.classList.toggle('is-fullscreen', isFs);
-  const btn = document.getElementById('btn-fullscreen');
-  if (btn) btn.textContent = isFs ? t('fullscreenExit') : t('fullscreenEnter');
+  const label = document.getElementById('btn-fullscreen-label') || document.getElementById('btn-fullscreen');
+  if (label) {
+    const txt = isFs ? t('fullscreenExit') : t('fullscreenEnter');
+    label.textContent = typeof stripUiEmoji === 'function' ? stripUiEmoji(txt) : txt;
+  }
   restoreDrawer();
   syncRow1QuickActions();
   const relayout = () => {
@@ -4566,26 +4590,34 @@ function switchTab(tabName, firstLine = null, resume = false) {
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
     const active = btn.dataset.tab === tabName;
+    const isIconBtn = btn.dataset.tab === 'options';
+    const base = isIconBtn
+      ? 'nav-btn px-2 py-1 rounded-lg text-xs font-bold transition-colors inline-flex items-center gap-1'
+      : 'nav-btn px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors';
     btn.className = active
-      ? 'nav-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors bg-sky-600 text-white'
-      : 'nav-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15';
+      ? `${base} bg-sky-600 text-white`
+      : `${base} opacity-75 hover:opacity-100 hover:bg-slate-400/15`;
   });
 
   const vPractice = document.getElementById('view-practice');
   const vReports = document.getElementById('view-reports');
   const vOptions = document.getElementById('view-options');
+  const optBackdrop = document.getElementById('options-backdrop');
 
   const isPractice = practiceTabs.includes(tabName);
+  const isOptions = tabName === 'options';
   if (isPractice) {
     state.lastPracticeTab = tabName;
     pausedPractice = null;
     if (vPractice.classList.contains('hidden')) restoreDrawer();
   }
-  vPractice.classList.toggle('hidden', !isPractice);
+  // 設定已改為右側滑出抽屜：開啟設定時保留主練習台可見，不把練習畫面藏起來
+  vPractice.classList.toggle('hidden', tabName === 'reports');
   vReports.classList.toggle('hidden', tabName !== 'reports');
   vReports.classList.toggle('flex', tabName === 'reports');
-  vOptions.classList.toggle('hidden', tabName !== 'options');
-  vOptions.classList.toggle('flex', tabName === 'options');
+  vOptions.classList.toggle('hidden', !isOptions);
+  vOptions.classList.toggle('flex', isOptions);
+  if (optBackdrop) optBackdrop.classList.toggle('hidden', !isOptions);
 
   if (resume) {
     syncPracticeClock();
@@ -4637,9 +4669,7 @@ function syncOptionsUI() {
   document.getElementById('toggle-sound').checked = state.options.sound;
   document.getElementById('opt-sound').checked = state.options.sound;
   const sMode = state.options.soundMode || 'zhuyin';
-  const tModeEl = document.getElementById('toggle-sound-mode');
   const oModeEl = document.getElementById('opt-sound-mode');
-  if (tModeEl) tModeEl.value = sMode;
   if (oModeEl) oModeEl.value = sMode;
 
   document.getElementById('toggle-en-legends').checked = state.options.enLegends;
@@ -4660,9 +4690,7 @@ function syncOptionsUI() {
   document.getElementById('toggle-projector').checked = state.options.projector;
   document.body.classList.toggle('projector-mode', state.options.projector);
 
-  const tGam = document.getElementById('toggle-gamification');
   const oGam = document.getElementById('opt-gamification');
-  if (tGam) tGam.checked = !!state.options.gamification;
   if (oGam) oGam.checked = !!state.options.gamification;
   renderGamifyPluginsUI();
 
@@ -5318,19 +5346,15 @@ function applyUiLanguage() {
   applyStaticI18nDOM();
   syncDynamicLanguageAndKeyboardSelects();
 
-  const kbSel1 = document.getElementById('drawer-keyboard-select');
   const kbSel2 = document.getElementById('opt-keyboard-select');
-  const uiSel1 = document.getElementById('drawer-uilang-select');
   const uiSel2 = document.getElementById('opt-uilang-select');
   const layout = getActiveLayout();
-  if (kbSel1) kbSel1.value = layout;
   if (kbSel2) kbSel2.value = layout;
   const selected = state.options.uiPreference === 'auto' &&
     !validUiCode(new URLSearchParams(location.search).get('lang')) ? 'auto' : lang;
-  for (const select of [uiSel1, uiSel2]) {
-    if (!select) continue;
-    select.querySelector('[value="auto"]').textContent = '🌐 ' + t('autoDetect') + ' · ' + UI_LANGUAGES.find(u => u.id === lang).label;
-    select.value = selected;
+  if (uiSel2) {
+    uiSel2.querySelector('[value="auto"]').textContent = '🌐 ' + t('autoDetect') + ' · ' + UI_LANGUAGES.find(u => u.id === lang).label;
+    uiSel2.value = selected;
   }
 
   const hudKbLabel = document.getElementById('hud-kb-label');
@@ -5356,8 +5380,11 @@ function applyUiLanguage() {
   if (state.tab === 'words') renderPrompt();
   applyTheme();
   syncRow1QuickActions();
-  const fullscreenButton = document.getElementById('btn-fullscreen');
-  if (fullscreenButton) fullscreenButton.textContent = t(document.fullscreenElement ? 'fullscreenExit' : 'fullscreenEnter');
+  const fsLbl = document.getElementById('btn-fullscreen-label') || document.getElementById('btn-fullscreen');
+  if (fsLbl) {
+    const txt = t(document.fullscreenElement ? 'fullscreenExit' : 'fullscreenEnter');
+    fsLbl.textContent = typeof stripUiEmoji === 'function' ? stripUiEmoji(txt) : txt;
+  }
   updateUI();
 }
 
@@ -5976,18 +6003,38 @@ function init() {
     e.target.value = '';
   });
 
-  // 主題與全螢幕
-  document.getElementById('drawer-theme-select')?.addEventListener('change', (e) => {
-    state.options.theme = e.target.value;
-    persistData();
-    applyTheme();
-    e.target.blur();
-  });
+  // 全螢幕
   document.getElementById('btn-fullscreen').addEventListener('click', (e) => {
     toggleFullscreen();
     e.target.blur();
   });
   document.addEventListener('fullscreenchange', syncFullscreenButton);
+
+  // Top Layer Toast Undo 按鈕
+  document.getElementById('app-toast-action')?.addEventListener('click', () => {
+    const fn = _toastActionHandler;
+    hideAppToast();
+    if (typeof fn === 'function') fn();
+  });
+
+  // 教室與對戰收斂浮層
+  const classroomPop = document.getElementById('classroom-popover');
+  const classroomCard = document.getElementById('classroom-popover-card');
+  const btnClassroom = document.getElementById('btn-classroom-menu');
+  btnClassroom?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    classroomPop?.classList.toggle('hidden');
+    e.currentTarget.blur();
+  });
+  classroomCard?.addEventListener('click', (e) => {
+    if (e.target.closest('button')) classroomPop?.classList.add('hidden');
+  });
+  document.addEventListener('click', (e) => {
+    if (!classroomPop || classroomPop.classList.contains('hidden')) return;
+    if (classroomCard && classroomCard.contains(e.target)) return;
+    if (btnClassroom && btnClassroom.contains(e.target)) return;
+    classroomPop.classList.add('hidden');
+  });
 
   // 分頁導覽
   document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -6006,6 +6053,9 @@ function init() {
     navigateTab(state.lastPracticeTab || 'lessons');
     e.target.blur();
   });
+  document.getElementById('options-backdrop')?.addEventListener('click', () => {
+    navigateTab(state.lastPracticeTab || 'lessons');
+  });
 
   initPanelKeys();
 
@@ -6020,22 +6070,6 @@ function init() {
     } else {
       generateLessonDrill();
     }
-  });
-
-  document.getElementById('btn-prev-lesson')?.addEventListener('click', (e) => {
-    state.weakDrillMode = false;
-    state.currentLesson = Math.max(1, state.currentLesson - 1);
-    state.currentDrill = 1;
-    e.target.blur();
-    generateLessonDrill();
-  });
-
-  document.getElementById('btn-next-lesson')?.addEventListener('click', (e) => {
-    state.weakDrillMode = false;
-    state.currentLesson = Math.min(getLessonsForLayout(getActiveLayout()).length, state.currentLesson + 1);
-    state.currentDrill = 1;
-    e.target.blur();
-    generateLessonDrill();
   });
 
   // 詞彙實戰參數
@@ -6489,7 +6523,6 @@ function init() {
   if (state.tab === 'words') renderPrompt();
     updateUI();
   };
-  bindToggle('toggle-gamification', 'gamification', onGamifyToggle);
   bindToggle('opt-gamification', 'gamification', onGamifyToggle);
 
   const gamModsPop = document.getElementById('gamify-mods-popover');
@@ -6545,17 +6578,18 @@ function init() {
   document.getElementById('ob-language').addEventListener('change', e => {
     chooseUiLanguage(e.currentTarget.value);
     switchKeyboardLayout(getDefaultLayoutForUiLang(state.options.uiLang));
-    if (onboardingState.firstVisit) setDrawerOpen(false);
-    document.getElementById('ob-title').focus({ preventScroll: true });
+    if (onboardingState.firstVisit) {
+      setDrawerOpen(false);
+      switchTab('words', introWordsForLayout(getActiveLayout()));
+    }
+    updateOnboardingUI();
+    e.currentTarget.blur();
   });
   document.getElementById('btn-skip-onboarding')?.addEventListener('click', () => closeOnboarding(true));
   document.getElementById('btn-replay-onboarding')?.addEventListener('click', (e) => {
     e.target.blur();
     switchTab('lessons');
     openOnboarding();
-  });
-  onboardingModal?.addEventListener('click', (e) => {
-    if (e.target === onboardingModal) closeOnboarding(true);
   });
   const langPopover = document.getElementById('lang-popover');
   const langPopoverCard = document.getElementById('lang-popover-card');
@@ -6663,7 +6697,13 @@ function init() {
   syncAccountUI();
   applyTheme();
   applyUiLanguage();
-  switchTab(urlTimedSec ? 'words' : (firstVisit ? 'lessons' : preferredPractice()));
+  if (urlTimedSec) {
+    switchTab('words');
+  } else if (firstVisit) {
+    switchTab('words', introWordsForLayout(getActiveLayout()));
+  } else {
+    switchTab(preferredPractice());
+  }
   if (urlTimedSec && typeof setTimedTestMode === 'function') {
     setTimedTestMode(urlTimedSec);
   }
@@ -8551,11 +8591,26 @@ function initPhase2AccessibilityAndLearning() {
     e.target.blur();
   });
   document.getElementById('btn-clear-mistakes')?.addEventListener('click', (e) => {
-    const kbSt = getLayoutStats(getActiveLayout());
+    const layout = getActiveLayout();
+    const kbSt = getLayoutStats(layout);
+    const backup = (kbSt && kbSt.mistakeWords) ? { ...kbSt.mistakeWords } : {};
+    if (Object.keys(backup).length === 0) {
+      e.target.blur();
+      return;
+    }
     if (kbSt) kbSt.mistakeWords = {};
     state.mistakeDrillWords = null;
     persistData();
-    renderDailyGoalAndMistakeBook(getActiveLayout());
+    renderDailyGoalAndMistakeBook(layout);
+    showAppToast(t('mistakeClearedMsg') || '已清除錯字本', 5000, {
+      label: t('undoBtn') || '復原',
+      onClick: () => {
+        const curSt = getLayoutStats(layout);
+        if (curSt) curSt.mistakeWords = { ...backup, ...(curSt.mistakeWords || {}) };
+        persistData();
+        renderDailyGoalAndMistakeBook(layout);
+      }
+    });
     e.target.blur();
   });
 
@@ -9137,7 +9192,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v022';
+  const APP_VERSION = 'v023';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

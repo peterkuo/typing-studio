@@ -59,3 +59,37 @@ test('R053 share & error-escape i18n keys cover all 18 UI languages and bugs are
   assert.match(app, /unhandledrejection/);
   assert.match(app, /if \(!prof \|\| typeof prof !== 'object'\) continue;/);
 });
+
+test('v023 REVIEW.md Top 3 minimal header, options drawer, inline onboarding & R098/R099 are present', () => {
+  const tpl = read('src/index.template.html');
+  assert.doesNotMatch(tpl, /id="header-row-2"/);
+  assert.doesNotMatch(tpl, /id="drawer-theme-select"/);
+  assert.doesNotMatch(tpl, /id="toggle-sound-mode"/);
+  assert.doesNotMatch(tpl, /id="toggle-gamification"/);
+  assert.doesNotMatch(tpl, /id="btn-quick-weak"/);
+  assert.match(tpl, /id="btn-classroom-menu"/);
+  assert.match(tpl, /id="classroom-popover"/);
+  assert.match(tpl, /id="options-backdrop"/);
+  assert.match(tpl, /id="view-options" class="options-drawer/);
+  assert.match(tpl, /id="onboarding-modal"[^>]*class="hidden ob-inline-bar"/);
+  assert.match(tpl, /id="app-toast"[^>]*popover="manual"/);
+  assert.match(tpl, /id="app-toast-action"/);
+
+  const files = ['js/i18n.js', 'js/i18n_bn.js', 'js/i18n_global_full.js'];
+  const code = files.map(read).join('\n;\n') + '\n;(' + function () {
+    const langs18 = ['zh-TW', 'en', 'zh-CN', 'ja', 'ko', 'es', 'pt', 'id', 'vi', 'de', 'fr', 'it', 'tr', 'ru', 'ar', 'hi', 'th', 'bn'];
+    const req = ['classroomMenuBtn', 'mistakeClearedMsg', 'undoBtn'];
+    const missing = [];
+    for (const lang of langs18) {
+      const dict = (typeof I18N !== 'undefined' && I18N[lang]) || (typeof GLOBAL_I18N_EXTRA !== 'undefined' && GLOBAL_I18N_EXTRA[lang]) || {};
+      for (const k of req) {
+        if (!dict[k]) missing.push(`${lang}.${k}`);
+      }
+    }
+    return { missing, stripped: stripUiEmoji('✈️ 實境短句'), keptFlag: stripUiEmoji('🇹🇼 注音') };
+  }.toString() + ')()';
+  const res = vm.runInNewContext(code, { console, Object, Array, String });
+  assert.equal(res.missing.length, 0, res.missing.join(', '));
+  assert.equal(res.stripped, '實境短句');
+  assert.equal(res.keptFlag, '🇹🇼 注音');
+});

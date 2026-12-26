@@ -764,9 +764,13 @@ body.is-fullscreen #app-brand-title {
   line-height: 1.2 !important;
   white-space: nowrap;
 }
-body.is-fullscreen #header-row-1 svg {
-  width: calc(var(--fs-row1-font, 1.25rem) * 1.55);
-  height: calc(var(--fs-row1-font, 1.25rem) * 1.55);
+body.is-fullscreen #header-row-1 .brand-logo-svg {
+  width: calc(var(--fs-row1-font, 1.25rem) * 1.45);
+  height: calc(var(--fs-row1-font, 1.25rem) * 1.45);
+}
+body.is-fullscreen #header-row-1 .ui-icon {
+  width: 1em;
+  height: 1em;
 }
 body.is-fullscreen main {
   max-width: 96vw !important;
@@ -1310,22 +1314,97 @@ html.theme-amber_dark .rolling-10s-fever {
 .offline-download a:hover { background: #194d3f }
 .offline-download kbd { font-size: .85em; white-space: nowrap; opacity: 0.8 }
 #downloadInfo { margin-top: .4rem; font-size: 0.875rem; opacity: 0.88 }
-/* 觸控裝置加強主工具列與浮層按鍵的最小觸控區 */
+/* 觸控裝置加強主工具列與浮層按鍵的最小觸控區 (R100) */
 @media (pointer: coarse) {
   body:not(.is-fullscreen) #header-row-1 button,
   body:not(.is-fullscreen) #header-row-1 select,
-  body:not(.is-fullscreen) #header-row-2 button {
-    min-height: 40px;
+  #classroom-popover button {
+    min-height: 44px;
   }
 }
-/* 不擠動版面的浮動 Toast（1.8 秒自動淡出） */
-.app-toast {
+/* 統一 15×15 細線條單色 SVG 圖示（取代雜亂系統 Emoji） */
+.ui-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: -2px;
+  opacity: 0.82;
+}
+/* 右側滑出式設定抽屜（不再隱藏主練習畫面，所見即所得調整主題與指法） */
+.options-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  width: min(520px, 100vw);
+  max-width: 100vw;
+  padding: 0.75rem;
+  background: var(--bg-app);
+  border-left: 1px solid var(--border-subtle);
+  box-shadow: -12px 0 36px rgba(15, 23, 42, 0.22);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+html[dir="rtl"] .options-drawer {
+  right: auto;
+  left: 0;
+  border-left: 0;
+  border-right: 1px solid var(--border-subtle);
+}
+#btn-close-options {
+  min-width: var(--tap-min, 44px);
+  min-height: var(--tap-min, 44px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* 零遮罩 F / J 原地脈動引導條（貼合題目區上方，不蓋住下方虛擬鍵盤與浮動雙手） */
+.ob-inline-bar {
   position: fixed;
   left: 50%;
-  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
+  transform: translateX(-50%);
+  z-index: 42;
+  width: min(760px, calc(100vw - 1.5rem));
+  pointer-events: none;
+}
+.ob-inline-card {
+  pointer-events: auto;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.key-cap.ob-home-pulse {
+  outline: 3px solid var(--accent, #0284c7);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent, #0284c7) 26%, transparent);
+  animation: obKeyPulse 1.3s ease-in-out infinite;
+}
+.key-cap.ob-home-done {
+  outline: 3px solid #10b981;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.28);
+  animation: none;
+}
+@keyframes obKeyPulse {
+  0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, #0284c7) 20%, transparent); }
+  50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent, #0284c7) 40%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .key-cap.ob-home-pulse { animation: none; }
+}
+/* 不擠動版面的 Top Layer Toast（R098，支援可選 R099 Undo 按鈕） */
+.app-toast {
+  position: fixed;
+  inset: auto auto max(1.25rem, env(safe-area-inset-bottom, 0px)) 50%;
+  margin: 0;
   z-index: 95;
   transform: translate(-50%, 10px);
-  padding: 0.6rem 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1.05rem;
   border-radius: 999px;
   background: var(--ink);
   color: var(--surface);
@@ -1341,9 +1420,29 @@ html.theme-amber_dark .rolling-10s-fever {
   opacity: 0;
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
+.app-toast:not(.is-visible) {
+  display: none;
+}
 .app-toast.is-visible {
+  display: inline-flex;
   opacity: 1;
   transform: translate(-50%, 0);
+}
+.app-toast.has-action {
+  pointer-events: auto;
+}
+.app-toast-action {
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--surface) 38%, transparent);
+  background: color-mix(in srgb, var(--surface) 16%, transparent);
+  color: inherit;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.app-toast-action:hover {
+  background: color-mix(in srgb, var(--surface) 28%, transparent);
 }
 /* 全域執行期錯誤逃生出口（平時隱藏，不影響正常畫面） */
 .app-error-banner {
@@ -1465,8 +1564,7 @@ body:not(.is-fullscreen) #top-drawer.drawer-open {
 
 /* 每次收合都保留練習捷徑。 */
 body.intro-practice:not(.is-fullscreen) #header-row-1 > div:last-child,
-body.intro-practice:not(.is-fullscreen) #drawer-theme-select,
-body.intro-practice:not(.is-fullscreen) #header-row-1 .nav-btn {
+body.intro-practice:not(.is-fullscreen) #header-practice-tabs {
   display: none;
 }
 body.intro-practice:not(.is-fullscreen) #btn-row1-exit-fullscreen {

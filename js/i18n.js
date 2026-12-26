@@ -2409,12 +2409,22 @@ function updateInstallName(code) {
   if (link.getAttribute('href') !== url) link.setAttribute('href', url);
 }
 
+function stripUiEmoji(text) {
+  if (!text) return '';
+  // Remove leading decorative UI emoji/symbols while preserving country flags (Regional Indicators U+1F1E6..U+1F1FF)
+  return String(text)
+    .replace(/^(?:[\u231A-\u23FF\u2600-\u27BF\u2B00-\u2BFF\u25B6\u25C0\u221E]|\uD83C[\uDC00-\uDDE5\uDF00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF])(?:\uFE0F|\u200D(?:[\u2600-\u27BF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF]))*\s*/gu, '')
+    .trim();
+}
+
 function applyStaticI18nDOM() {
   updateInstallName(document.documentElement.lang);
   document.getElementById('btn-close-options')?.setAttribute('aria-label', t('bannerDismiss'));
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
-    if (key) el.textContent = t(key);
+    if (!key) return;
+    const val = t(key);
+    el.textContent = el.dataset.stripEmoji === '1' ? stripUiEmoji(val) : val;
   });
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
     const key = el.dataset.i18nHtml;

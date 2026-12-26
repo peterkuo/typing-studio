@@ -1,5 +1,17 @@
 # typing-studio 交接紀錄
 
+## v023 依 REVIEW.md 完成頂部單列瘦身、設定抽屜、去 Emoji 與零遮罩原地引導（2026-12-26）
+
+- 依 `docs/REVIEW.md`（原評分 76）完成 Top 3 高槓桿修繕與 R098/R099/R100 基準對齊：
+  1. **頂部三列收斂為單列導覽 ＋ 精簡情境微控制條 ＋ 設定改右側滑出抽屜（Top 1）**：移除獨立 `#header-row-2`、`#drawer-theme-select`、右側裝飾地球 SVG、`#toggle-sound-mode`、`#toggle-gamification`、`#btn-gamify-mods-pop` 與重複的 `#btn-quick-weak`；將「作業／批改」與「多人對戰」合併收斂進低彩度 `#btn-classroom-menu` / `#classroom-popover`；將 `#view-options` 升級為右側滑出抽屜（`.options-drawer` + `#options-backdrop`），調整主題與指法時不再隱藏主練習台。
+  2. **主介面去 Emoji 化與色彩收斂（Top 2）**：`js/i18n.js` 新增 `stripUiEmoji()` 並於 `applyStaticI18nDOM()` 支援 `data-strip-emoji="1"`（保留國旗區域指示符，自動剝除 18 語主工具列裝飾性系統 Emoji），改配統一 15×15 細線條單色 SVG（`.ui-icon`）；收斂 `#header-row-1` 與 `#world-core-bar` 多色碰撞至單一主強調色（`--accent` / `sky-600`）＋中性灰階。
+  3. **零遮罩 F/J 原地脈動引導（Top 3）**：移除 `#onboarding-modal` 全螢幕黑底遮罩，改為貼合題目區上方的輕量半透明引導條（`.ob-inline-bar`），首訪直接呈現 3 個開場詞與浮動雙手，並於主虛擬鍵盤 `KeyF` / `KeyJ` 鍵帽加上 `.ob-home-pulse` / `.ob-home-done` 原地脈動光環，按完 F/J 或略過立即無縫開打。
+  4. **R098 / R099 / R100 補強與 18 語同步**：`#app-toast` 升級為 `popover="manual"` Top Layer 並支援可點擊 Undo 按鈕；`#btn-clear-mistakes`（清除錯字本）改為 5 秒 Undo Toast 非阻塞復原；補齊粗指標 44px 觸控熱區；`js/i18n_global_full.js` 補齊 18 語新鍵值（`classroomMenuBtn`、`mistakeClearedMsg`、`undoBtn`）；版號升至 `v023`。
+- **已驗證**：
+  - `node --check` 0 錯誤；`node build.js` 重建 `v023` `index.html`、`offline.html` 與 17 國 SEO 入口頁。
+  - `node --test` **36 / 36 PASS**（含新增 `v023` 結構與 18 語檢查）；`node tools/verify-corpora.mjs` PASS。
+  - `stability-lint typing-studio` 0 error；`stability-smoke typing-studio` **5/5 gates PASS**。
+
 ## v021 CEFR A1 全球生活核心 600 詞（6 階 × 100 詞 × 17 國，2026-12-26）
 
 - 依使用者拍板（「CEFR A1 全球生活核心 600 詞（6 階 × 100 詞，100% 原創 MIT）一次規劃」＋「實做，git gh 收尾」），將原本 100 詞擴充為 600 詞 × 17 種鍵盤 = **10,200 筆原創 MIT 平行詞條**（17×17 精準平行釋義），未修改任何受 SHA-256 鎖定的第三方語料檔：

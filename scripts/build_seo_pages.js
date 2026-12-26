@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const { buildChartsAndGuide } = require('./build_charts_and_guide');
+const { buildTaskGuides, TASK_PAGE_SLUGS } = require('./build_task_guides');
 
 const SITE_BASE = 'https://peterkuo.github.io/typing-studio';
 const OG_IMAGE = `${SITE_BASE}/og-preview.jpg`;
@@ -24,7 +25,8 @@ const SEO_PAGES = [
       { label: '⏱️ 1 分鐘測打字速度 (WPM)', query: '?lang=zh-TW&kb=zhuyin&timed=60' },
       { label: '🇺🇸 用繁中介面練英文打字', query: '?lang=zh-TW&kb=en_qwerty' },
       { label: '📖 十指盲打與注音指法教學', href: '../../guide/' },
-      { label: '🖼️ 免費 17 國可列印指法圖', href: '../../charts/' }
+      { label: '🖼️ 免費 17 國可列印指法圖', href: '../../charts/' },
+      { label: '🏫 學校與老師免帳號教室指南', href: '../../teachers/' }
     ],
     bullets: [
       '台灣大千注音 41 鍵＋第 10 課音節拼合過渡，實體鍵位直讀不被輸入法選字框干擾',
@@ -50,7 +52,10 @@ const SEO_PAGES = [
     altLinks: [
       { label: '⏱️ 1-Min WPM Speed Test', query: '?lang=en&kb=en_qwerty&timed=60' },
       { label: '🖼️ Printable 17-Keyboard Finger Charts', href: '../../charts/' },
-      { label: '🇹🇼 Practice Taiwan Zhuyin (Bopomofo)', query: '?lang=en&kb=zhuyin' }
+      { label: '🏫 Free Classroom & Teacher Guide', href: '../../teachers/' },
+      { label: '🇰🇷 Learn Korean Keyboard', href: '../../learn-korean-keyboard/' },
+      { label: '🇯🇵 Learn Japanese Keyboard', href: '../../learn-japanese-keyboard/' },
+      { label: '🇹🇼 Learn Taiwan Zhuyin Keyboard', href: '../../learn-zhuyin-keyboard/' }
     ],
     bullets: [
       '9 progressive home-row to full-keyboard lessons with real-time floating hands and finger guides',
@@ -387,6 +392,9 @@ function buildSitemapXml() {
     `  <url>\n    <loc>${SITE_BASE}/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>1.0</priority>\n${xhtmlLinks}\n  </url>`,
     `  <url>\n    <loc>${SITE_BASE}/guide/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.95</priority>\n  </url>`,
     `  <url>\n    <loc>${SITE_BASE}/charts/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.95</priority>\n  </url>`,
+    ...TASK_PAGE_SLUGS.map(slug =>
+      `  <url>\n    <loc>${SITE_BASE}/${slug}/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.95</priority>\n  </url>`
+    ),
     ...SEO_PAGES.map(p =>
       `  <url>\n    <loc>${SITE_BASE}/lang/${p.slug}/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.9</priority>\n${xhtmlLinks}\n  </url>`
     )
@@ -414,6 +422,7 @@ function buildSeoAssets(rootDir) {
     'utf8'
   );
   buildChartsAndGuide(root, SEO_PAGES, SITE_BASE);
+  buildTaskGuides(root, SITE_BASE);
   console.log(`Generated ${SEO_PAGES.length} multilingual SEO landing pages + sitemap.xml + robots.txt`);
 }
 

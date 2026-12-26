@@ -28,6 +28,13 @@ The welcome screen matches the interface and practice keyboard to your browser�
 - 🇯🇵 [日本語 (ローマ字)](https://peterkuo.github.io/typing-studio/lang/ja/) · 🇰🇷 [한국어 (두벌식 + Shift)](https://peterkuo.github.io/typing-studio/lang/ko/) · 🇪🇸 [Español (Ñ)](https://peterkuo.github.io/typing-studio/lang/es/) · 🇧🇷 [Português (Ç)](https://peterkuo.github.io/typing-studio/lang/pt/) · 🇮🇩 [Bahasa Indonesia](https://peterkuo.github.io/typing-studio/lang/id/)
 - 🇻🇳 [Tiếng Việt (Telex / VNI)](https://peterkuo.github.io/typing-studio/lang/vi/) · 🇩🇪 [Deutsch (QWERTZ / QWERTY)](https://peterkuo.github.io/typing-studio/lang/de/) · 🇫🇷 [Français (AZERTY / QWERTY)](https://peterkuo.github.io/typing-studio/lang/fr/) · 🇮🇹 [Italiano](https://peterkuo.github.io/typing-studio/lang/it/) · 🇹🇷 [Türkçe (Q)](https://peterkuo.github.io/typing-studio/lang/tr/) · 🇷🇺 [Русский (ЙЦУКЕН / ЯВЕРТЫ)](https://peterkuo.github.io/typing-studio/lang/ru/) · 🇸🇦 [العربية (101 RTL)](https://peterkuo.github.io/typing-studio/lang/ar/)
 
+### 🎓 Free Printable Charts, Classroom & Language Keyboard Guides
+
+- 🖼️ **[17 Printable Keyboard Finger Charts (SVG / A4 PDF + QR)](https://peterkuo.github.io/typing-studio/charts/)** — Free classroom handouts for all 17 world keyboards
+- 🏫 **[For Teachers & School Computer Labs](https://peterkuo.github.io/typing-studio/teachers/)** — Zero student accounts, URL assignments, 10-second batch grading & air-gapped offline HTML
+- 🇰🇷 **[Learn Korean Hangul (2-Set) Keyboard (English UI)](https://peterkuo.github.io/typing-studio/learn-korean-keyboard/)** · 🇯🇵 **[Learn Japanese Keyboard](https://peterkuo.github.io/typing-studio/learn-japanese-keyboard/)** · 🇹🇼 **[Learn Taiwan Zhuyin Keyboard](https://peterkuo.github.io/typing-studio/learn-zhuyin-keyboard/)**
+- 📖 **[繁體中文十指盲打與注音指法完整教學（14 天課表）](https://peterkuo.github.io/typing-studio/guide/)**
+
 ---
 
 The first F/J exercise starts with three words and a collapsed toolbar. When you return, the toolbar opens in your last practice mode. Dictation can reveal the first two letters of each word. For Zhuyin and Korean, the hint shows the first two input symbols. Press Tab to reveal the word for 1.5 seconds. Reassigning keys moves the affected fingertips to the center of their assigned visible keys. The pressure balloon pops in place. Enable reduced motion in your system to limit animation.

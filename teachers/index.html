@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Touch Typing Classroom Tool for Teachers (No Accounts, Offline HTML) | Typing Studio</title>
+  <meta name="description" content="Run ad-free, privacy-safe touch typing lessons in any school computer lab or world-language class. Zero student sign-ups, shareable assignment URLs, 10-second batch grading, printable SVG charts, and single-file offline HTML.">
+  <meta name="author" content="TaiOne">
+  <link rel="canonical" href="https://peterkuo.github.io/typing-studio/teachers/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Free Touch Typing Classroom Tool for Teachers (No Accounts, Offline HTML) | Typing Studio">
+  <meta property="og:description" content="Run ad-free, privacy-safe touch typing lessons in any school computer lab or world-language class. Zero student sign-ups, shareable assignment URLs, 10-second batch grading, printable SVG charts, and single-file offline HTML.">
+  <meta property="og:url" content="https://peterkuo.github.io/typing-studio/teachers/">
+  <meta property="og:image" content="https://peterkuo.github.io/typing-studio/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Touch Typing Classroom Tool for Teachers (No Accounts, Offline HTML) | Typing Studio">
+  <meta name="twitter:description" content="Run ad-free, privacy-safe touch typing lessons in any school computer lab or world-language class. Zero student sign-ups, shareable assignment URLs, 10-second batch grading, printable SVG charts, and single-file offline HTML.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Deploy Typing Studio in a School Classroom","description":"Run ad-free, privacy-safe touch typing lessons in any school computer lab or world-language class. Zero student sign-ups, shareable assignment URLs, 10-second batch grading, printable SVG charts, and single-file offline HTML.","step":[{"@type":"HowToStep","position":1,"name":"Choose your class language & keyboard","text":"Open Typing Studio and pick any of the 17 supported keyboards (English QWERTY, Zhuyin, Japanese, Korean, German, French, Spanish, and more)."},{"@type":"HowToStep","position":2,"name":"Create a serverless assignment link","text":"Use Teacher Mode to set lesson level (Lv.1–Lv.4) or custom article text, then copy the generated URL directly into Google Classroom, Canvas, or a school portal."},{"@type":"HowToStep","position":3,"name":"Optional: Save the offline single-file HTML","text":"Press Ctrl+S (or Help → Download offline HTML) to put one portable file on a shared lab drive or USB stick for air-gapped computers."},{"@type":"HowToStep","position":4,"name":"Batch-grade the whole class in 10 seconds","text":"Students paste their tamper-evident TS1| result codes; paste all codes into Teacher Mode to grade instantly and export CSV or a class podium poster."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do students need an email address or account to use Typing Studio?","acceptedAnswer":{"@type":"Answer","text":"No. Typing Studio requires zero registration and collects zero personal student data. Teachers can assign lessons using plain URLs in Google Classroom or LMS portals."}},{"@type":"Question","name":"Does it really work with the internet unplugged?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download the single offline.html file from the Help menu (or Ctrl+S) and place it on lab computers or a USB drive. All lessons, floating hands, corpora, and teacher grading work 100% offline."}},{"@type":"Question","name":"Can I print and distribute the keyboard finger charts to my students?","acceptedAnswer":{"@type":"Answer","text":"Yes! All 17 SVG keyboard charts on /charts/ are free to download, print as A4 handouts, or embed in teacher resource pages."}},{"@type":"Question","name":"Can I assign my own custom vocabulary or reading passage?","acceptedAnswer":{"@type":"Answer","text":"Yes. Teacher Mode supports custom Lv.4 full-article typing as well as custom wordlists across all 17 supported keyboards."}}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#136957; --accent-soft:#ecfdf5; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+    main { max-width:900px; margin:0 auto; padding:24px 18px 64px; }
+    nav.crumb { display:flex; flex-wrap:wrap; gap:10px; font-size:14px; margin-bottom:18px; }
+    nav.crumb a { color:var(--accent); text-decoration:none; font-weight:600; }
+    nav.crumb a:hover { text-decoration:underline; }
+    article { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px 26px; box-shadow:0 8px 24px rgba(15,23,42,.04); }
+    .badge { display:inline-block; background:var(--accent-soft); color:var(--accent); border:1px solid #a7f3d0; border-radius:999px; padding:3px 12px; font-size:12.5px; font-weight:700; margin-bottom:10px; }
+    h1 { margin:0 0 12px; font-size:clamp(24px,4vw,34px); line-height:1.25; letter-spacing:-.02em; }
+    .lead { margin:0 0 20px; color:var(--muted); font-size:16.5px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 24px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:11px 18px; border-radius:12px; font-weight:700; font-size:15px; text-decoration:none; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:#0f5344; }
+    .btn-ghost { background:#f1f5f9; color:var(--ink); border:1px solid var(--line); }
+    .btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
+    h2 { margin:28px 0 10px; font-size:21px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+    p { margin:0 0 12px; }
+    ul,ol { margin:0 0 14px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    figure { margin:18px 0 22px; background:#f8fafc; border:1px solid var(--line); border-radius:14px; padding:12px; }
+    figure img { width:100%; height:auto; display:block; border-radius:8px; }
+    figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; font-size:13.5px; color:var(--muted); }
+    figcaption a { color:var(--accent); font-weight:700; text-decoration:none; }
+    table { width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:14.5px; }
+    th,td { border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    details { border:1px solid var(--line); border-radius:12px; padding:12px 15px; margin-bottom:10px; background:#fafcfb; }
+    summary { font-weight:700; cursor:pointer; }
+    details p { margin:8px 0 0; color:var(--muted); }
+    code { background:#f1f5f9; padding:2px 6px; border-radius:6px; font-size:.9em; }
+    footer.cross { margin-top:26px; padding-top:18px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); display:flex; flex-wrap:wrap; gap:12px; }
+    footer.cross a { color:var(--accent); text-decoration:none; font-weight:600; }
+    @media(max-width:600px){ article { padding:20px 16px; } }
+</style>
+</head>
+<body>
+  <main>
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../">← Typing Studio</a>
+      <span>/</span>
+      <a href="../charts/">17 Printable Charts</a>
+      <span>/</span>
+      <a href="../teachers/">For Teachers</a>
+      <span>/</span>
+      <a href="../guide/">繁中注音指南</a>
+    </nav>
+    <article>
+      <span class="badge">100% Free · Zero Student Accounts · Offline Classroom Ready</span>
+      <h1>Free Touch Typing Classroom for Teachers &amp; School Labs</h1>
+      <p class="lead">Typing Studio is built for K–12 computer labs and world-language classrooms: zero ads, zero student accounts, zero PII collection, shareable URL assignments, and a single offline HTML file that works even when school Wi-Fi is down.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../?lang=en">▶ Launch Typing Studio</a>
+        <a class="btn btn-ghost" href="../charts/">🖼️ Download 17 Printable Charts</a>
+      </div>
+      
+      <h2>Why Schools &amp; Teachers Choose Typing Studio</h2>
+      <table>
+        <thead><tr><th>Classroom Requirement</th><th>How Typing Studio Solves It</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Student Privacy (FERPA / COPPA friendly)</strong></td><td>No accounts, no logins, no cloud database, and zero ad networks. Practice stays 100% inside the student's browser.</td></tr>
+          <tr><td><strong>Air-Gapped / Low-Bandwidth Labs</strong></td><td>Downloads as one self-contained <code>offline.html</code> file containing all 17 keyboards, 62,800+ words, and Teacher Mode.</td></tr>
+          <tr><td><strong>Serverless Assignments &amp; Grading</strong></td><td>Share one URL in Google Classroom; students return compact <code>TS1|...</code> result codes you can batch-grade and export to Excel CSV in 10 seconds.</td></tr>
+          <tr><td><strong>Accessibility &amp; Inclusion</strong></td><td>WCAG 1.4.1 AAA colorblind-safe mode, 12 high-contrast themes, and adaptive one-handed / missing-finger key reassignment.</td></tr>
+          <tr><td><strong>World Language Classes</strong></td><td>Students can keep instructions in English while practicing Korean, Japanese, Spanish, French, German, Russian, Arabic, or Taiwanese Zhuyin.</td></tr>
+        </tbody>
+      </table>
+      <h2>Free Classroom Handouts (Printable A4 Finger Charts)</h2>
+      <p>Print color-coded 10-finger keyboard posters for computer lab walls or student desks—every chart is free under MIT license and includes a QR code linking straight to that keyboard's practice mode.</p>
+      <figure>
+        <img src="../charts/en.svg" alt="English QWERTY 10-finger touch typing poster for classrooms" width="1200" height="630">
+        <figcaption>
+          <span>English QWERTY classroom finger chart (17 languages available)</span>
+          <a href="../charts/">Browse all 17 printable charts →</a>
+        </figcaption>
+      </figure>
+    
+      <h2>Frequently Asked Questions</h2>
+      <details open><summary>Do students need an email address or account to use Typing Studio?</summary><p>No. Typing Studio requires zero registration and collects zero personal student data. Teachers can assign lessons using plain URLs in Google Classroom or LMS portals.</p></details>
+      <details><summary>Does it really work with the internet unplugged?</summary><p>Yes. Download the single offline.html file from the Help menu (or Ctrl+S) and place it on lab computers or a USB drive. All lessons, floating hands, corpora, and teacher grading work 100% offline.</p></details>
+      <details><summary>Can I print and distribute the keyboard finger charts to my students?</summary><p>Yes! All 17 SVG keyboard charts on /charts/ are free to download, print as A4 handouts, or embed in teacher resource pages.</p></details>
+      <details><summary>Can I assign my own custom vocabulary or reading passage?</summary><p>Yes. Teacher Mode supports custom Lv.4 full-article typing as well as custom wordlists across all 17 supported keyboards.</p></details>
+      <footer class="cross">
+        <span>More free resources by TaiOne:</span>
+        <a href="../charts/">17 Printable Keyboard Charts</a>
+        <a href="../teachers/">Classroom &amp; Teacher Guide</a>
+        <a href="../learn-korean-keyboard/">Learn Korean Keyboard</a>
+        <a href="../learn-japanese-keyboard/">Learn Japanese Keyboard</a>
+        <a href="../learn-zhuyin-keyboard/">Learn Zhuyin Keyboard</a>
+        <a href="../guide/">繁中注音指法教學</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

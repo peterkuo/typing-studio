@@ -1,5 +1,10 @@
 # typing-studio 交接紀錄
 
+## v027 底線修繕：R105 全域 `[hidden]` 與移除錯誤橫幅原生 `confirm()`（2026-12-27）
+
+- `css/style.css` 補齊全域 `[hidden] { display: none !important; }`（R105/R143）及 `.app-error-actions button.is-armed`。
+- `js/app.js` 將 `#btn-err-reset` 的 `window.confirm()` 改為兩段式原地確認（首按提示 `errResetConfirm` 並反紅倒數 5 秒，再按執行重設與重載，R099/R143）；`APP_VERSION` 升至 `v027`，不動 `sw.js` 與既有測試。
+
 ## v024 預設「本機語系＋英語」精簡雙語模式 ＋ 17 國可列印鍵盤指法圖 ＋ 繁中靜態指法教學頁（2026-12-27）
 
 - 依使用者拍板（「預設只顯示偵測語系＋永遠在的英語；台灣繁中只留注音＋英文；浮層底留一行解鎖入口，設定頁可完整解封」＋「順手加做 17 國可列印鍵盤指法圖與靜態指法教學頁」）：

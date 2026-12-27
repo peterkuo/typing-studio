@@ -33,6 +33,8 @@
   --tip-dot-fill: rgba(71, 85, 105, 0.58);
 }
 
+[hidden] { display: none !important; }
+
 /* 2. 護眼豆沙綠 (Botanical Matcha Sage — 明顯護眼綠，零刺眼) */
 html.theme-sage {
   --bg-page: #d5e6da;
@@ -1483,6 +1485,11 @@ html[dir="rtl"] .options-drawer {
 .app-error-actions button.is-primary {
   background: #0369a1;
   border-color: #0369a1;
+  color: #ffffff;
+}
+.app-error-actions button.is-armed {
+  background: #dc2626;
+  border-color: #dc2626;
   color: #ffffff;
 }
 

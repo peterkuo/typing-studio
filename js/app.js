@@ -7928,9 +7928,23 @@ function initTeacherAndShareStudio() {
     reloadBtn.addEventListener('click', () => {
       location.reload();
     });
+    let resetArmed = false;
+    let resetArmTimer = null;
     resetBtn.addEventListener('click', () => {
       const confirmMsg = (typeof t === 'function' && t('errResetConfirm')) || 'Reset all saved local settings and profiles and reload?';
-      if (!window.confirm(confirmMsg)) return;
+      if (!resetArmed) {
+        resetArmed = true;
+        resetBtn.classList.add('is-armed');
+        textEl.textContent = confirmMsg;
+        clearTimeout(resetArmTimer);
+        resetArmTimer = setTimeout(() => {
+          resetArmed = false;
+          resetBtn.classList.remove('is-armed');
+          textEl.textContent = (typeof t === 'function' && t('errTitle')) || 'Something unexpected happened. Your practice data is kept safe.';
+        }, 5000);
+        return;
+      }
+      clearTimeout(resetArmTimer);
       try {
         localStorage.removeItem(PROFILES_STORAGE_KEY);
         localStorage.removeItem(LEGACY_STORAGE_KEY);
@@ -9222,7 +9236,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v026';
+  const APP_VERSION = 'v027';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

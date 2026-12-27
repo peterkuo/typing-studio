@@ -81,7 +81,7 @@ function renderTaskPage(siteBase, cfg) {
     }))
   };
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${esc(cfg.lang || 'en')}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -130,6 +130,11 @@ function renderTaskPage(siteBase, cfg) {
         <a href="../learn-korean-keyboard/">Learn Korean Keyboard</a>
         <a href="../learn-japanese-keyboard/">Learn Japanese Keyboard</a>
         <a href="../learn-zhuyin-keyboard/">Learn Zhuyin Keyboard</a>
+        <a href="../learn-russian-keyboard/">Learn Russian Keyboard</a>
+        <a href="../learn-arabic-keyboard/">Learn Arabic Keyboard</a>
+        <a href="../learn-thai-keyboard/">Learn Thai Keyboard</a>
+        <a href="../learn-german-keyboard/">Learn German Keyboard</a>
+        <a href="../zhuyin/">中打與注音練習</a>
         <a href="../guide/">繁中注音指法教學</a>
       </footer>
     </article>
@@ -303,6 +308,195 @@ const TASK_PAGES = [
       ['Can I practice Zhuyin on a regular US English keyboard?', 'Yes! Typing Studio maps your physical US QWERTY keys directly to the standard Taiwanese Daqian Zhuyin layout inside the browser—no OS IME setup or keycap stickers needed.'],
       ['Why learn Zhuyin typing instead of Pinyin?', 'Zhuyin trains exact Mandarin phonetic distinctions (especially for Taiwan learners and heritage speakers) and maps cleanly to 1-to-1 keystrokes with tones built in.'],
       ['Is there a printable Zhuyin keyboard chart for kids?', 'Yes, download the high-resolution SVG above or visit /charts/ to print an A4 landscape poster for free.']
+    ]
+  },
+  {
+    slug: 'zhuyin',
+    lang: 'zh-TW',
+    badge: '免費 · 無廣告 · 免註冊 · 斷網離線可用',
+    title: '中打練習、注音打字練習｜免費線上國小注音盲打入門（免註冊無廣告）| Typing Studio',
+    desc: '免費線上中打練習與注音打字練習網站！專為台灣國小學生、初學者設計，獨創浮動半透明雙手指法引導、大千注音 41 鍵漸進課程、台灣高頻詞庫、免費可列印 A4 注音指法海報與單檔離線版。',
+    h1: '免費線上中打練習與注音盲打入門（無廣告・免註冊）',
+    lead: '不用註冊、沒有彈窗廣告、連學校斷網電腦教室都能直接用！用浮動半透明雙手從零建立正確台灣大千注音 41 鍵指法，再銜接 7,505 個台灣常用詞彙與 1 分鐘中打測速。',
+    primaryHref: '../?lang=zh-TW&kb=zhuyin',
+    primaryLabel: '▶ 立即開始注音中打練習',
+    secondaryHref: '../charts/zh-tw.svg',
+    secondaryLabel: '⬇️ 免費下載 A4 注音指法海報（SVG）',
+    howToName: '如何從零學會注音十指盲打與中打練習',
+    steps: [
+      ['雙手食指定位在 F（ㄑ）與 J（ㄨ）', '先不看鍵盤，用左右食指摸到 F（ㄑ）與 J（ㄨ）鍵上的凸起橫線，雙手自然輕放基準排，大拇指輕靠空白鍵（一聲）。'],
+      ['跟著浮動半透明雙手練第 1～9 課', '每天 10 分鐘，眼睛只看螢幕上的浮動手指連線，不低頭找鍵，依序熟悉聲母、介音（ㄧㄨㄩ）、韻母與數字排聲調。'],
+      ['用注音第 10 課音節拼合銜接真實詞彙', '完成 41 鍵後進入台灣高頻詞彙與國小基礎詞庫，搭配「弱點特訓」自動加強常按錯的注音符號。'],
+      ['列印指法海報或下載離線單檔帶進教室', '可免費下載高清 A4 注音指法海報貼在書桌或電腦教室，按 Ctrl+S 就能存成單檔離線 HTML 永久保存。']
+    ],
+    bodyHtml: `
+      <h2>為什麼台灣國小老師與家長推薦 Typing Studio 練中打？</h2>
+      <ul>
+        <li><strong>真正教「正確指法」，不只是打字測速</strong>：半透明浮動雙手即時標示每顆注音該用哪一根手指，幫助小朋友戒掉一指神功。</li>
+        <li><strong>零廣告、零追蹤、免註冊</strong>：點開網址 15 秒立刻開練，完全不蒐集學生姓名、Email 或個資。</li>
+        <li><strong>電腦教室斷網照樣全速運作</strong>：支援 <code>Ctrl+S</code> 一鍵下載單一離線檔 <code>offline.html</code>，放進教室公用槽就能離線練完全部課程。</li>
+        <li><strong>老師免帳號出作業與 10 秒批次批改</strong>：透過純網址指派練習與文章打字，學生貼回成績碼即可一鍵匯出 Excel CSV。</li>
+      </ul>
+      <figure>
+        <img src="../charts/zh-tw.svg" alt="台灣大千注音 41 鍵中打練習十指指法圖" width="1200" height="630">
+        <figcaption>
+          <span>免費台灣注音鍵盤十指指法圖（附直達 QR Code，歡迎學校自由列印）</span>
+          <a href="../guide/">看完整 14 天注音盲打課表 →</a>
+        </figcaption>
+      </figure>
+    `,
+    faqs: [
+      ['這個中打練習網站真的完全免費且沒有廣告嗎？', '是的。Typing Studio 為非營利開源工具，永久免費、無任何廣告、不需註冊登入，也不追蹤學生個人資料。'],
+      ['適合國小幾年級的小朋友學注音打字？', '國小三年級以上剛接觸電腦課的學生最合適，內建漸進式 10 堂注音入門課與小手友善的 41 鍵自訂慣用手指功能。'],
+      ['可以同時練英文盲打或檢定測速嗎？', '可以！一鍵即可在注音與英文 QWERTY 之間切換，並支援 30 秒／60 秒／3 分鐘限時中打與英打測速（WPM／CPM）。']
+    ]
+  },
+  {
+    slug: 'learn-russian-keyboard',
+    badge: 'English UI × Russian ЙЦУКЕН / Phonetic · Zero Stickers',
+    title: 'Learn Russian Keyboard Typing (Cyrillic ЙЦУКЕН & Phonetic) — Free & Offline | Typing Studio',
+    desc: 'Learn to touch type the Russian Cyrillic keyboard (ЙЦУКЕН or Phonetic ЯВЕРТЫ) using an English interface—no keyboard stickers needed. Floating hands, 3,000+ Russian words, and free printable Cyrillic finger chart.',
+    h1: 'Learn Russian Keyboard Typing (ЙЦУКЕН & Phonetic) Without Stickers',
+    lead: 'Master the authentic Russian ЙЦУКЕН (JCUKEN) layout—or switch in one click to Learner Phonetic (ЯВЕРТЫ)—while keeping all menus and word glosses in English.',
+    primaryHref: '../?lang=en&kb=ru_jcuken',
+    primaryLabel: '▶ Practice Russian Keyboard (English UI)',
+    secondaryHref: '../charts/ru.svg',
+    secondaryLabel: '⬇️ Download Russian Finger Chart (SVG)',
+    howToName: 'How to Learn the Russian Cyrillic Keyboard',
+    steps: [
+      ['Choose Standard ЙЦУКЕН (Recommended) or Phonetic', 'Native Russian speakers worldwide use ЙЦУКЕН, which places the most frequent Cyrillic letters directly on the home row under your strongest fingers.'],
+      ['Use Floating Hands Instead of Keycap Stickers', 'Keep your eyes on Typing Studio’s translucent floating hands to memorize all 33 Russian letters without looking down.'],
+      ['Drill 3,000+ Frequency-Ranked Russian Words', 'Build speed on real Russian vocabulary and travel phrases with instant English glosses and native pronunciation.']
+    ],
+    bodyHtml: `
+      <h2>Why Learn Standard Russian ЙЦУКЕН Over Phonetic?</h2>
+      <ul>
+        <li><strong>Ergonomic Home Row</strong>: The highest-frequency Russian vowels and consonants (<code>Ф Ы В А П Р О Л Д Ж Э</code>) sit right under your resting fingers.</li>
+        <li><strong>Works on Every Russian Computer &amp; Phone</strong>: Once learned, you can type effortlessly on any standard Russian keyboard without custom drivers.</li>
+        <li><strong>1-Click Phonetic Toggle Included</strong>: Prefer ЯВЕРТЫ while starting out? Typing Studio lets you toggle between standard and learner phonetic layouts anytime.</li>
+      </ul>
+      <figure>
+        <img src="../charts/ru.svg" alt="Russian Cyrillic ЙЦУКЕН 10-finger touch typing chart" width="1200" height="630">
+        <figcaption>
+          <span>Russian ЙЦУКЕН 10-finger chart with color-coded finger zones</span>
+          <a href="../charts/ru.svg" download="typing-studio-ru-fingering-chart.svg">⬇️ Download Printable SVG</a>
+        </figcaption>
+      </figure>
+    `,
+    faqs: [
+      ['Do I need a Russian OS keyboard installed to practice?', 'No. Typing Studio maps physical QWERTY keystrokes directly to Russian Cyrillic inside the browser, completely offline.'],
+      ['Is Russian Phonetic (ЯВЕРТЫ) also supported?', 'Yes! You can switch between standard Russian ЙЦУКЕН and Phonetic ЯВЕРТЫ in one click inside keyboard settings.']
+    ]
+  },
+  {
+    slug: 'learn-arabic-keyboard',
+    badge: 'English UI × Arabic 101 (RTL) · 3,000+ Words',
+    title: 'Learn Arabic Keyboard Typing (Standard 101 RTL) for English Speakers — Free & Offline | Typing Studio',
+    desc: 'Learn to touch type the standard Arabic 101 right-to-left (RTL) keyboard using an English interface. Floating 10-finger hands, 3,000+ Arabic words with English glosses, and a free printable Arabic keyboard finger chart.',
+    h1: 'Learn Arabic Keyboard Typing (Standard 101 RTL) Without Stickers',
+    lead: 'Build genuine touch typing fluency on the standard Arabic 101 keyboard with full right-to-left (RTL) connected script rendering, English UI & glosses, floating hands, and zero ads.',
+    primaryHref: '../?lang=en&kb=ar_101',
+    primaryLabel: '▶ Practice Arabic Keyboard (English UI)',
+    secondaryHref: '../charts/ar.svg',
+    secondaryLabel: '⬇️ Download Arabic Finger Chart (SVG)',
+    howToName: 'How to Learn the Arabic 101 Keyboard',
+    steps: [
+      ['Start on the Arabic Home Row', 'Anchor your index fingers on ب (F) and ت (J) and practice the core home-row letters with floating translucent hands.'],
+      ['Let Connected Script Flow Naturally', 'Typing Studio handles full Arabic RTL shaping automatically while highlighting the exact next key and finger.'],
+      ['Practice 3,000+ High-Frequency Arabic Words', 'Reinforce real Arabic vocabulary and travel phrases with English translations and audio dictation mode.']
+    ],
+    bodyHtml: `
+      <h2>Designed for Arabic Learners Worldwide</h2>
+      <ul>
+        <li><strong>True Right-to-Left (RTL) Practice</strong>: Words shape naturally as you type while keeping your menus and word translations in English.</li>
+        <li><strong>Zero Keyboard Stickers Needed</strong>: Visual floating hands train muscle memory directly on any standard QWERTY laptop.</li>
+        <li><strong>100% Offline &amp; Ad-Free</strong>: Download as one portable HTML file for classrooms, travel, or distraction-free study.</li>
+      </ul>
+      <figure>
+        <img src="../charts/ar.svg" alt="Arabic 101 10-finger touch typing keyboard chart" width="1200" height="630">
+        <figcaption>
+          <span>Standard Arabic 101 10-finger chart with QR code</span>
+          <a href="../charts/ar.svg" download="typing-studio-ar-fingering-chart.svg">⬇️ Download Printable SVG</a>
+        </figcaption>
+      </figure>
+    `,
+    faqs: [
+      ['Can I practice Arabic typing on an English laptop without stickers?', 'Yes! Typing Studio maps your physical keys directly to the Arabic 101 layout and shows floating hands on screen so you never need stickers or OS keyboard switching.'],
+      ['Does it include English meanings for the Arabic words?', 'Yes, all 3,000+ Arabic words and survival phrases can display English glosses underneath as you type.']
+    ]
+  },
+  {
+    slug: 'learn-thai-keyboard',
+    badge: 'English UI × Thai Kedmanee (เกษมณี) + Shift Breakdown',
+    title: 'Learn Thai Keyboard Typing (Kedmanee) for English Speakers — Free & Offline | Typing Studio',
+    desc: 'Learn the Thai Kedmanee (เกษมณี) keyboard with live compound character keystroke breakdowns (ที่ → ท + ี + ่), opposite-pinky Shift guides, floating hands, 3,000+ Thai words, and a free printable Thai finger chart.',
+    h1: 'Learn Thai Keyboard Typing (Kedmanee) With Live Keystroke Breakdowns',
+    lead: 'Thai script stacks vowels and tone marks above and below consonants. Typing Studio breaks every Thai syllable into clear step-by-step keystrokes (e.g., ที่ → ท + ี + ่) with floating hands and Shift guidance.',
+    primaryHref: '../?lang=en&kb=th_kedmanee',
+    primaryLabel: '▶ Practice Thai Keyboard (English UI)',
+    secondaryHref: '../charts/th.svg',
+    secondaryLabel: '⬇️ Download Thai Finger Chart (SVG)',
+    howToName: 'How to Learn the Thai Kedmanee Keyboard',
+    steps: [
+      ['Follow Live Compound Keystroke Breakdowns', 'Typing Studio shows the exact typing order for base consonants, upper/lower vowels, and tone marks so you never guess the sequence.'],
+      ['Master Home Row & Shift Layers Together', 'Thai Kedmanee uses Shift extensively; floating hands highlight both the letter key and the ergonomic opposite-pinky Shift key.'],
+      ['Build Fluency With 3,000+ Real Thai Words', 'Practice high-frequency Thai vocabulary and travel phrases with English glosses and zero ads.']
+    ],
+    bodyHtml: `
+      <h2>Why Typing Studio Makes Thai Kedmanee Easier</h2>
+      <ul>
+        <li><strong>Step-by-Step Syllable Breakdown</strong>: Immediately see how stacked Thai clusters decompose into individual keystrokes (<code>ที่ → ท + ี + ่</code>).</li>
+        <li><strong>Full Shift-Layer Visual Guide</strong>: Dual fingertip indicators show exactly when to hold Left or Right Shift.</li>
+        <li><strong>Free Printable Kedmanee Chart</strong>: Download or print our color-coded Thai finger chart showing both base and Shift characters.</li>
+      </ul>
+      <figure>
+        <img src="../charts/th.svg" alt="Thai Kedmanee 10-finger touch typing keyboard chart" width="1200" height="630">
+        <figcaption>
+          <span>Thai Kedmanee (เกษมณี) 10-finger chart with Shift layer</span>
+          <a href="../charts/th.svg" download="typing-studio-th-fingering-chart.svg">⬇️ Download Printable SVG</a>
+        </figcaption>
+      </figure>
+    `,
+    faqs: [
+      ['Does Typing Studio show both base and Shift Thai characters?', 'Yes! Both the live on-screen keyboard and the printable SVG chart show base and Shift Thai Kedmanee characters with opposite-pinky Shift guides.'],
+      ['Do I need to switch my OS input method to Thai?', 'No—just open Typing Studio in any browser and start typing immediately on your regular physical keyboard.']
+    ]
+  },
+  {
+    slug: 'learn-german-keyboard',
+    badge: '10-Finger Schreiben lernen · QWERTZ / QWERTY · Kostenlos & Offline',
+    title: '10-Finger Schreiben lernen (QWERTZ) & Learn German Keyboard — Free & Offline | Typing Studio',
+    desc: 'Kostenlos 10-Finger-Schreiben lernen ohne Werbung und ohne Anmeldung (Deutsch QWERTZ mit Ä, Ö, Ü, ß) — oder als Englischsprachiger die deutsche Tastatur üben. 100 % offline mit ausdruckbarer Tastaturgrafik.',
+    h1: '10-Finger Schreiben lernen (QWERTZ) & Learn German Keyboard',
+    lead: 'Ob für Schule, Beruf oder Deutschlernende weltweit: Trainiere blindes 10-Finger-Tippen auf der deutschen QWERTZ-Tastatur (inkl. Ä, Ö, Ü, ß) — kostenlos, werbefrei, ohne Registrierung und komplett offline.',
+    primaryHref: '../?lang=de&kb=de_qwertz',
+    primaryLabel: '▶ Deutsch QWERTZ jetzt üben',
+    secondaryHref: '../charts/de.svg',
+    secondaryLabel: '⬇️ Deutsche Tastaturgrafik (SVG)',
+    howToName: '10-Finger-System auf der deutschen QWERTZ-Tastatur lernen',
+    steps: [
+      ['Grundstellung auf ASDF und JKLÖ einnehmen', 'Lege beide Zeigefinger auf die fühlbaren Markierungen bei F und J und lass die transparenten Hände auf dem Bildschirm führen.'],
+      ['Umlaute (Ä, Ö, Ü) und ß sicher mit dem rechten kleinen Finger treffen', 'Übe gezielt die rechte Tastaturseite und den Z/Y-Tausch von QWERTZ ohne auf die Tasten zu schauen.'],
+      ['3.000+ häufige deutsche Wörter & Einzeldatei für Schulen', 'Festige dein Tempo mit echten Alltagswörtern oder speichere Typing Studio per Ctrl+S als Offline-HTML für den Informatikunterricht.']
+    ],
+    bodyHtml: `
+      <h2>Ideal für Schulen, Einsteiger &amp; Deutschlernende</h2>
+      <ul>
+        <li><strong>Authentisches deutsches QWERTZ (oder 1-Klick-Wechsel auf QWERTY)</strong>: Volle Unterstützung für <code>Ä Ö Ü ß</code> und das deutsche 10-Finger-System.</li>
+        <li><strong>Kein Account, keine Werbung, DSGVO-freundlich</strong>: Alle Übungsdaten bleiben lokal im Browser; perfekt für Schulen und Kinder.</li>
+        <li><strong>Englische Oberfläche möglich</strong>: Deutschlernende können die Oberfläche auf Englisch lassen und gleichzeitig deutsche Wörter tippen (<a href="../?lang=en&kb=de_qwertz">English UI × German QWERTZ →</a>).</li>
+      </ul>
+      <figure>
+        <img src="../charts/de.svg" alt="Deutsche QWERTZ 10-Finger-System Tastaturgrafik zum Ausdrucken" width="1200" height="630">
+        <figcaption>
+          <span>Deutsche QWERTZ 10-Finger-Grafik (kostenlos als A4 ausdruckbar)</span>
+          <a href="../charts/de.svg" download="typing-studio-de-fingering-chart.svg">⬇️ Kostenlos als SVG laden</a>
+        </figcaption>
+      </figure>
+    `,
+    faqs: [
+      ['Ist Typing Studio wirklich kostenlos und ohne Anmeldung?', 'Ja. Alle Lektionen, 3.000+ deutsche Wörter, der Lehrermodus und die druckbare Tastaturgrafik sind 100 % kostenlos, werbefrei und ohne Registrierung nutzbar.'],
+      ['Funktioniert das 10-Finger-Training offline im Schul-Computerraum?', 'Ja! Mit Ctrl+S (oder Hilfe → Offline-HTML herunterladen) erhältst du eine einzelne Datei, die ganz ohne Internetverbindung läuft.']
     ]
   }
 ];

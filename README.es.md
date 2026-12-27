@@ -3,6 +3,8 @@
 > **Español** | [English](./README.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md)
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Practicar_ahora-0ea5e9?style=for-the-badge)](https://peterkuo.github.io/typing-studio/lang/es/)
+[![Printable Charts](https://img.shields.io/badge/Gratis-17_Mapas_de_Teclado_SVG-136957?style=for-the-badge)](https://peterkuo.github.io/typing-studio/charts/)
+[![For Teachers](https://img.shields.io/badge/Profesores-Aula_Offline_Sin_Cuenta-334155?style=for-the-badge)](https://peterkuo.github.io/typing-studio/teachers/)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-green?style=for-the-badge)](./LICENSE)
 
 La licencia MIT cubre el código original. Consulta las [condiciones de los datos](THIRD_PARTY_LICENSES.md), incluidas las restricciones de uso comercial de CEEC y MUSE.

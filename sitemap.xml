@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://peterkuo.github.io/typing-studio/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -26,37 +26,62 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/guide/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/charts/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/teachers/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/learn-korean-keyboard/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/learn-japanese-keyboard/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/learn-zhuyin-keyboard/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://peterkuo.github.io/typing-studio/zhuyin/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://peterkuo.github.io/typing-studio/learn-russian-keyboard/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://peterkuo.github.io/typing-studio/learn-arabic-keyboard/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://peterkuo.github.io/typing-studio/learn-thai-keyboard/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://peterkuo.github.io/typing-studio/learn-german-keyboard/</loc>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/zh-tw/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -79,7 +104,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/en/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -102,7 +127,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/hi/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -125,7 +150,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/th/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -148,7 +173,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/pt/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -171,7 +196,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/es/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -194,7 +219,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/id/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -217,7 +242,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/ja/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -240,7 +265,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/ko/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -263,7 +288,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/zh-cn/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -286,7 +311,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/vi/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -309,7 +334,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/de/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -332,7 +357,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/fr/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -355,7 +380,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/it/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -378,7 +403,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/tr/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -401,7 +426,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/ru/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>
@@ -424,7 +449,7 @@
   </url>
   <url>
     <loc>https://peterkuo.github.io/typing-studio/lang/ar/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/typing-studio/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://peterkuo.github.io/typing-studio/lang/zh-tw/"/>

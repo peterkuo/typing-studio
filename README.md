@@ -32,8 +32,8 @@ The welcome screen matches the interface and practice keyboard to your browser�
 
 - 🖼️ **[17 Printable Keyboard Finger Charts (SVG / A4 PDF + QR)](https://peterkuo.github.io/typing-studio/charts/)** — Free classroom handouts for all 17 world keyboards
 - 🏫 **[For Teachers & School Computer Labs](https://peterkuo.github.io/typing-studio/teachers/)** — Zero student accounts, URL assignments, 10-second batch grading & air-gapped offline HTML
-- 🇰🇷 **[Learn Korean Hangul (2-Set) Keyboard (English UI)](https://peterkuo.github.io/typing-studio/learn-korean-keyboard/)** · 🇯🇵 **[Learn Japanese Keyboard](https://peterkuo.github.io/typing-studio/learn-japanese-keyboard/)** · 🇹🇼 **[Learn Taiwan Zhuyin Keyboard](https://peterkuo.github.io/typing-studio/learn-zhuyin-keyboard/)**
-- 📖 **[繁體中文十指盲打與注音指法完整教學（14 天課表）](https://peterkuo.github.io/typing-studio/guide/)**
+- 🇰🇷 **[Learn Korean Hangul (2-Set) Keyboard](https://peterkuo.github.io/typing-studio/learn-korean-keyboard/)** · 🇯🇵 **[Japanese](https://peterkuo.github.io/typing-studio/learn-japanese-keyboard/)** · 🇹🇼 **[Zhuyin](https://peterkuo.github.io/typing-studio/learn-zhuyin-keyboard/)** · 🇷🇺 **[Russian](https://peterkuo.github.io/typing-studio/learn-russian-keyboard/)** · 🇸🇦 **[Arabic](https://peterkuo.github.io/typing-studio/learn-arabic-keyboard/)** · 🇹🇭 **[Thai](https://peterkuo.github.io/typing-studio/learn-thai-keyboard/)** · 🇩🇪 **[German QWERTZ](https://peterkuo.github.io/typing-studio/learn-german-keyboard/)**
+- 📖 **[繁體中文：中打與注音盲打專頁](https://peterkuo.github.io/typing-studio/zhuyin/)** · **[14 天注音指法教學](https://peterkuo.github.io/typing-studio/guide/)**
 
 ---
 

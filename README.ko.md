@@ -3,6 +3,8 @@
 > **한국어** | [English](./README.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [Español](./README.es.md)
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-지금_연습하기-0ea5e9?style=for-the-badge)](https://peterkuo.github.io/typing-studio/lang/ko/)
+[![Printable Charts](https://img.shields.io/badge/무료-17개국_운지법_차트-136957?style=for-the-badge)](https://peterkuo.github.io/typing-studio/charts/)
+[![For Teachers](https://img.shields.io/badge/학교·교사용-오프라인_교실_가이드-334155?style=for-the-badge)](https://peterkuo.github.io/typing-studio/teachers/)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-green?style=for-the-badge)](./LICENSE)
 
 MIT 라이선스는 자체 작성한 코드에 적용됩니다. CEEC와 MUSE의 상업적 이용 제한 등 [데이터 이용 조건](THIRD_PARTY_LICENSES.md)을 확인하세요.

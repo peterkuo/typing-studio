@@ -21,6 +21,11 @@
 - 🇯🇵 [日文 (羅馬字)](https://peterkuo.github.io/typing-studio/lang/ja/) · 🇰🇷 [韓文 (2-Set 含 Shift)](https://peterkuo.github.io/typing-studio/lang/ko/) · 🇪🇸 [西班牙文 (Ñ)](https://peterkuo.github.io/typing-studio/lang/es/) · 🇧🇷 [葡萄牙文 (Ç)](https://peterkuo.github.io/typing-studio/lang/pt/) · 🇮🇩 [印尼文](https://peterkuo.github.io/typing-studio/lang/id/)
 - 🇻🇳 [越南文 (Telex / VNI)](https://peterkuo.github.io/typing-studio/lang/vi/) · 🇩🇪 [德文 (QWERTZ / QWERTY)](https://peterkuo.github.io/typing-studio/lang/de/) · 🇫🇷 [法文 (AZERTY / QWERTY)](https://peterkuo.github.io/typing-studio/lang/fr/) · 🇮🇹 [義大利文](https://peterkuo.github.io/typing-studio/lang/it/) · 🇹🇷 [土耳其文 (Q)](https://peterkuo.github.io/typing-studio/lang/tr/) · 🇷🇺 [俄文 (ЙЦУКЕН / ЯВЕРТЫ)](https://peterkuo.github.io/typing-studio/lang/ru/) · 🇸🇦 [阿拉伯文 (101 RTL)](https://peterkuo.github.io/typing-studio/lang/ar/)
 
+### 🎓 免費指法海報、注音教學與教室專頁
+- 🇹🇼 **[中打練習與注音盲打專頁](/zhuyin/)**（[線上開啟](https://peterkuo.github.io/typing-studio/zhuyin/)）· 📖 **[十指盲打與注音指法 14 天課表](https://peterkuo.github.io/typing-studio/guide/)**
+- 🖼️ **[免費 17 國可列印 A4 鍵盤指法海報（SVG / PDF + QR Code）](https://peterkuo.github.io/typing-studio/charts/)**
+- 🏫 **[學校與老師免帳號電腦教室指南](https://peterkuo.github.io/typing-studio/teachers/)**
+
 ---
 
 第一次完成或略過 F/J 後，先收合選單練三個詞。下次開啟會展開選單，回到上次練習模式。聽寫可選「提示 2 字」。注音和韓文會顯示每個詞的前兩個輸入符號，例如「打字」提示「ㄉㄚ」。按 Tab 可暫看答案 1.5 秒。自訂指法後，分工改變的指尖會移到所負責可見鍵位的中心。壓力氣球只在原地爆破，開啟系統的「減少動態效果」可進一步降低動畫。

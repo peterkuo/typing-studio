@@ -3,6 +3,8 @@
 > **日本語** | [English](./README.md) | [繁體中文](./README.zh-TW.md) | [한국어](./README.ko.md) | [Español](./README.es.md)
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-今すぐ練習する-0ea5e9?style=for-the-badge)](https://peterkuo.github.io/typing-studio/lang/ja/)
+[![Printable Charts](https://img.shields.io/badge/無料-17か国語運指表SVG-136957?style=for-the-badge)](https://peterkuo.github.io/typing-studio/charts/)
+[![For Teachers](https://img.shields.io/badge/学校・教師向け-オフライン教室ガイド-334155?style=for-the-badge)](https://peterkuo.github.io/typing-studio/teachers/)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-green?style=for-the-badge)](./LICENSE)
 
 MIT ライセンスの対象は独自のプログラムコードです。CEEC と MUSE の商用利用制限など、[データの利用条件](THIRD_PARTY_LICENSES.md)をご確認ください。

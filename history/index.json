@@ -5,6 +5,11 @@
     "commit": "163eb2067395efdc22db288cf676f18a18bece09"
   },
   {
+    "version": "v026",
+    "date": "2026-12-27",
+    "commit": "6f700d987d229cad7b1506138b4a5f9179711d4b"
+  },
+  {
     "version": "v025",
     "date": "2026-12-27",
     "commit": "adc023d3fece8e400605efe749a83181bd5dd4d2"
@@ -18,6 +23,11 @@
     "version": "v023",
     "date": "2026-12-26",
     "commit": "b6639841936c4dc659bf3d3830de95e88b1f442c"
+  },
+  {
+    "version": "v022",
+    "date": "2026-12-26",
+    "commit": "8b8c2c2ab199e677a85a5b3834abea35e7128a34"
   },
   {
     "version": "v021",

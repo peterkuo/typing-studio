@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "confirmed",
   "device": "keyboard",
-  "checkedVersion": "v031",
+  "checkedVersion": "v032",
   "sources": [
     {
       "id": "practice",

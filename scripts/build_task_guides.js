@@ -88,7 +88,7 @@ function renderTaskPage(siteBase, cfg) {
   <title>${esc(cfg.title)}</title>
   <meta name="description" content="${esc(cfg.desc)}">
   <meta name="author" content="TaiOne">
-  <link rel="canonical" href="${esc(canonical)}">
+  <link rel="canonical" href="${esc(canonical)}">${cfg.slug === 'teachers' ? '\n  <link rel="icon" href="../icon.svg">' : ''}
   <meta property="og:type" content="article">
   <meta property="og:title" content="${esc(cfg.title)}">
   <meta property="og:description" content="${esc(cfg.desc)}">
@@ -108,7 +108,7 @@ function renderTaskPage(siteBase, cfg) {
       <span>/</span>
       <a href="../charts/">17 Printable Charts</a>
       <span>/</span>
-      <a href="../teachers/">For Teachers</a>
+      <a href="../teachers/">For Teachers</a>${cfg.slug === 'teachers' ? ' <a href="./zh-tw/" lang="zh-TW" hreflang="zh-Hant">繁中教師包</a>' : ''}
       <span>/</span>
       <a href="../guide/">繁中注音指南</a>
     </nav>

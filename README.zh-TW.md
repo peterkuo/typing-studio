@@ -4,6 +4,8 @@
   <a href="README.md">English</a> | <strong>繁體中文</strong> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a>
 </p>
 
+[國小注音教師包](https://peterkuo.github.io/typing-studio/teachers/zh-tw/) · 40 分鐘教案、A4 教師操作單、指法圖、14 天課表與離線備援
+
 ![多語盲打入門預覽](og-preview.jpg)
 
 > **免費線上中打練習、注音打字練習、英打盲打與限時測打字速度（WPM）——邊練十指盲打、邊背 17 國生活核心 600 詞（CEFR A1，6 階 × 100 詞）與 3,000+ 日常高頻詞！**

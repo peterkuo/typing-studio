@@ -26,7 +26,7 @@ const SEO_PAGES = [
       { label: '🇺🇸 用繁中介面練英文打字', query: '?lang=zh-TW&kb=en_qwerty' },
       { label: '📖 十指盲打與注音指法教學', href: '../../guide/' },
       { label: '🖼️ 免費 17 國可列印指法圖', href: '../../charts/' },
-      { label: '🏫 學校與老師免帳號教室指南', href: '../../teachers/' }
+      { label: '國小注音教師包（教案與可列印操作單）', href: '../../teachers/zh-tw/' }
     ],
     bullets: [
       '台灣大千注音 41 鍵＋第 10 課音節拼合過渡，實體鍵位直讀不被輸入法選字框干擾',
@@ -392,7 +392,7 @@ function buildSitemapXml() {
     `  <url>\n    <loc>${SITE_BASE}/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>1.0</priority>\n${xhtmlLinks}\n  </url>`,
     `  <url>\n    <loc>${SITE_BASE}/guide/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.95</priority>\n  </url>`,
     `  <url>\n    <loc>${SITE_BASE}/charts/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.95</priority>\n  </url>`,
-    ...TASK_PAGE_SLUGS.map(slug =>
+    ...[...TASK_PAGE_SLUGS, 'teachers/zh-tw'].map(slug =>
       `  <url>\n    <loc>${SITE_BASE}/${slug}/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.95</priority>\n  </url>`
     ),
     ...SEO_PAGES.map(p =>
@@ -423,6 +423,15 @@ function buildSeoAssets(rootDir) {
   );
   buildChartsAndGuide(root, SEO_PAGES, SITE_BASE);
   buildTaskGuides(root, SITE_BASE);
+  // Keep the downloaded lesson plan and chart usable without a network.
+  const teacherDir = path.join(root, 'teachers', 'zh-tw');
+  fs.mkdirSync(teacherDir, {recursive:true});
+  const chart = fs.readFileSync(path.join(root, 'charts', 'zh-tw.svg')).toString('base64');
+  const teacher = fs.readFileSync(path.join(__dirname, '../src/teacher-zh-tw.html'), 'utf8')
+    .replaceAll('{{SITE_BASE}}', SITE_BASE)
+    .replace('{{ICON}}', 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(__dirname, '../icon.svg'), 'base64'))
+    .replace('{{CHART}}', 'data:image/svg+xml;base64,' + chart);
+  fs.writeFileSync(path.join(teacherDir, 'index.html'), teacher);
   console.log(`Generated ${SEO_PAGES.length} multilingual SEO landing pages + sitemap.xml + robots.txt`);
 }
 

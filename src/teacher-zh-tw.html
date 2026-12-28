@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<link rel="icon" href="{{ICON}}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國小注音盲打教師包｜40 分鐘教案與 14 天課表｜多語盲打</title>
+<meta name="description" content="國小電腦課可直接使用的繁中注音教案。從 F、J 凸點學習十指定位，附一頁 A4 教師操作單、大千注音指法圖、14 天練習課表及離線練習檔。">
+<link rel="canonical" href="{{SITE_BASE}}/teachers/zh-tw/">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f38;--mint:#00675b;--line:#cddbd7;--paper:#fffefa}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.72 system-ui,"Microsoft JhengHei",sans-serif}
+main,nav,footer{width:min(1080px,92%);margin:auto}
+nav,footer,.actions,.heading{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+nav,footer,.heading{justify-content:space-between}
+nav,footer{font-size:15px;padding:14px 0}
+nav{border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-underline-offset:4px}
+nav a,footer a,.btn{min-height:44px;display:inline-flex;align-items:center;font-weight:650}
+nav a:first-child{text-decoration:none;gap:10px}
+a:focus-visible,button:focus-visible{outline:3px solid #bb5005;outline-offset:3px}
+h1,h2,p,figure,ol{margin:0}
+h1{font-size:clamp(32px,4.3vw,52px);line-height:1.25;margin:10px 0 16px;letter-spacing:.02em}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.4}
+.lead{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:4%;padding:44px 0 32px}
+.eyebrow{font-weight:750;color:var(--mint);letter-spacing:.08em;font-size:15px}
+.actions{margin-top:22px}
+.btn{cursor:pointer;text-decoration:none;justify-content:center;padding:10px 17px;border:1px solid var(--mint);border-radius:8px;background:transparent;color:var(--mint);font:inherit;font-weight:650}
+.primary,.btn:hover{background:var(--mint);color:white}
+.primary:hover{background:#004c45}
+figure img{width:100%;display:block;height:auto;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:15px;text-align:center;margin-top:8px}
+section{padding:30px 0;border-top:1px solid var(--line)}
+.prep{background:#e7f4eb;border:0;border-radius:12px;padding:20px 24px}
+.prep h2{font-size:20px;margin-bottom:6px}
+.heading{margin-bottom:12px}
+.steps,.days{list-style:none;padding:0}
+.steps li{display:grid;grid-template-columns:105px 148px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border:0}
+.duration,.days b{font-variant-numeric:tabular-nums;color:var(--mint);font-weight:750}
+.days{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(7,auto);column-gap:32px;margin-top:16px}
+.days li{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.days b{white-space:nowrap}
+.resources{background:#ecf2f5;padding:24px;border-radius:12px}
+.resources p{margin-top:14px}
+small{font-size:15px}
+.print{display:none}
+@media screen and (max-width:850px){
+.lead,.days{display:block}
+.lead{padding:24px 0}
+figure{margin-top:24px}
+.steps li{grid-template-columns:98px 1fr;gap:4px}
+.steps span{grid-column:1/-1}
+.prep,.resources{padding:18px}
+}
+@page{size:A4 portrait;margin:13mm}
+@media print{
+body{font-size:10.5pt;line-height:1.5;background:white;color:#111}
+nav,footer,.actions,figcaption,.screen,.resources{display:none}
+.print{display:block}
+main{width:auto}
+.lead{grid-template-columns:1fr 78mm;gap:5mm;padding:0 0 3mm}
+h1{font-size:21pt;margin:2mm 0}
+h2,.prep h2{font-size:14pt}
+.eyebrow{font-size:10pt}
+section{padding:3mm 0}
+.prep{padding:2mm 3mm;border:1px solid #788;border-radius:0}
+.heading,.prep h2{margin-bottom:1mm}
+.steps li{grid-template-columns:20mm 28mm 1fr;gap:2mm;padding:1.7mm 0}
+.days{column-gap:5mm;margin-top:2mm;font-size:10pt}
+.days li{gap:2mm;padding:1mm 0}
+.duration,.days b,.eyebrow{color:#163634}
+.end{border-top:1px solid #788;padding-top:2mm;font-size:10pt}
+}
+</style>
+</head>
+<body>
+<nav aria-label="教師資源">
+<a href="../../"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="1" width="28" height="20" rx="5"/><path d="M5 7h3m3 0h3m3 0h3m3 0h2M5 11h3m3 0h3m3 0h3m3 0h2M9 15h12"/></svg>多語盲打</a>
+<a href="../" lang="en" hreflang="en">English guide</a>
+</nav>
+<main>
+<header class="lead">
+<div>
+<p class="eyebrow">國小電腦課　／　教師操作單</p>
+<h1>注音盲打第一課</h1>
+<p>用 40 分鐘，讓孩子摸到 F、J 凸點，找到八個基準鍵，按完能回到原位。每人一副實體鍵盤，兩人也能輪流練習。</p>
+<div class="actions">
+<a class="btn primary" href="../../?lang=zh-TW&amp;kb=zhuyin">開始注音練習 →</a>
+<button class="btn" type="button" onclick="window.print()">列印一頁操作單</button>
+<a href="#materials">下載教材</a>
+</div>
+</div>
+<figure>
+<img src="{{CHART}}" width="1200" height="630" alt="大千注音指法圖。左手小指到食指依序放在 A S D F，右手食指到小指放在 J K L 分號，拇指放空白鍵。">
+<figcaption><a href="../../charts/zh-tw.svg">放大查看大千注音指法圖</a>　·　<a download="注音指法圖.svg" href="../../charts/zh-tw.svg">下載 SVG</a></figcaption>
+</figure>
+</header>
+<section class="prep">
+<h2>課前先試一台</h2>
+<p>用電腦開啟練習，切到英文輸入模式，確認畫面鍵盤是「注音（大千）」。若跑出選字窗，先按 Esc，切回英文輸入再試。平板請接實體鍵盤。</p>
+</section>
+<section>
+<div class="heading"><h2>40 分鐘教案</h2><span>示範 5 分鐘　·　練習 30 分鐘　·　回顧 5 分鐘</span></div>
+<ol class="steps">
+<li><b class="duration">00–05 分</b><strong>示範找凸點</strong><span>請學生看螢幕，雙手離開鍵盤再放回。左食指摸 F（ㄑ），右食指摸 J（ㄨ）。問「不用看鍵盤，怎麼知道找對了？」</span></li>
+<li><b class="duration">05–12 分</b><strong>八指歸位</strong><span>完成首次 F、J 引導。左手放 A S D F，右手放 J K L 和分號鍵，拇指輕放空白鍵。輪流抬起兩根食指，再摸回凸點三次。</span></li>
+<li><b class="duration">12–25 分</b><strong>練習基準排</strong><span>若工具列收起，點「展開」。選「課程練習」第 1 課，跟著指示打。每按一鍵就回原位。兩人共機時約 6 分鐘交換，另一人觀察回位。</span></li>
+<li><b class="duration">25–35 分</b><strong>同伴互看</strong><span>各練 5 分鐘，請同伴說出一個容易低頭的鍵。還不熟就留在第 1 課，已能連續回位且解鎖第 2 課的同學再試食指移動。</span></li>
+<li><b class="duration">35–40 分</b><strong>離堂檢核</strong><span>請每人移開雙手，閉眼摸回 F、J，睜眼後連打三個提示鍵。能回位且說出一個想再練的鍵，就完成今天的任務。</span></li>
+</ol>
+</section>
+<section>
+<div class="heading"><h2>14 天練習課表</h2><a class="screen" href="../../guide/">看完整指法教學 →</a></div>
+<p>每天 10 分鐘。先用 2 分鐘找基準鍵，練習 6 分鐘，再用 2 分鐘重打容易錯的鍵。新課尚未解鎖就複習前一課。</p>
+<ol class="days">
+<li><b>01</b>第 1 課，練八個基準鍵。</li>
+<li><b>02</b>第 2 課，食指移動後回 F、J。</li>
+<li><b>03</b>第 3 課，找上排左右兩側。</li>
+<li><b>04</b>第 4 課，練下排左側和中段。</li>
+<li><b>05</b>第 5 課，練下排右側。</li>
+<li><b>06</b>第 6 課，找數字排的 ㄅ ㄉ ㄓ ㄚ。</li>
+<li><b>07</b>第 7 課，補上 ㄞ ㄢ ㄦ。</li>
+<li><b>08</b>第 8 課，分辨 ˇ ˋ ˊ ˙ 四個調號。</li>
+<li><b>09</b>第 9 課，混合練習全鍵位。</li>
+<li><b>10</b>第 10 課，把注音拼成音節。</li>
+<li><b>11</b>選「詞彙實戰」，慢打熟悉的詞。</li>
+<li><b>12</b>看「學習報告」，挑兩個弱鍵重練。</li>
+<li><b>13</b>選「實境短句」，按完記得回位。</li>
+<li><b>14</b>再做離堂檢核，說出自己的進步。</li>
+</ol>
+</section>
+<section id="materials" class="resources">
+<h2>教材下載與斷網備援</h2>
+<div class="actions">
+<a class="btn primary" href="index.html" download="注音盲打教師包.html">下載教師包 HTML</a>
+<a class="btn" href="../../offline.html" download="offline.html">下載離線練習檔</a>
+<a class="btn" href="../../charts/zh-tw.svg" download="注音指法圖.svg">下載指法圖 SVG</a>
+</div>
+<p>上課前先存前兩個檔案。教師包內含教案、指法圖和課表，可用瀏覽器開啟，選 A4 直向列印或另存 PDF。若要貼在牆上，請另印完整指法圖。</p>
+<p>把 <code>offline.html</code> 複製到每台電腦，斷網後用瀏覽器開啟，選「繁中」與「注音」。若找不到繁中，先展開工具列，選「設定 → 自訂語言清單 → 解鎖全部」（Options → Visible Languages &amp; Keyboards → Unlock All），關閉設定，再切換語系與鍵盤。單檔可練習，不會自動更新，無多人連線對戰。網頁連結與下載需連網，若語音無法播放，改看畫面提示。</p>
+<p><small>這份教案不要求登入、填姓名或上傳成績。教師頁不設追蹤，線上練習頁只做匿名頁面計次。練習紀錄保留在該瀏覽器，共用電腦時請依校方流程分開使用者。要完全離線，請使用下載的練習檔。</small></p>
+</section>
+<p class="print end"><strong>斷網備援</strong>　課前下載教師包和 offline.html，複製到教室電腦。離線開啟練習檔，選繁中及注音。找不到繁中時，展開工具列，選「設定 → 自訂語言清單 → 解鎖全部」（Options → Visible Languages &amp; Keyboards → Unlock All）。無線上對戰或自動更新。免填姓名，以口頭檢核代替繳交成績。<br>教材與練習入口　{{SITE_BASE}}/teachers/zh-tw/</p>
+</main>
+<footer><a href="../../charts/">其他鍵盤指法圖</a><a href="../">英文教師指南</a></footer>
+<script>
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a:not([href^="#"])')) {
+    link.href = new URL(link.getAttribute('href'), '{{SITE_BASE}}/teachers/zh-tw/').href;
+  }
+}
+</script>
+</body>
+</html>

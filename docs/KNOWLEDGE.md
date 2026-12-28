@@ -3,6 +3,10 @@
 > 最後壓縮日期：2026-12-25（R2 四層升級與壓縮）
 > 本檔為 `typing-studio` 專案專屬知識（純標準 Markdown、隨專案 Git 保存，換任何 AI 皆可無痛接手；壓縮後建議 ≤ 150 行，不抄錄全域共通規範）。完整規則見 `../webapp-kit/docs/KNOWLEDGE.md`。
 
+## 教師教材 TCH-1（v032）
+
+本案維護者修改 src/teacher-zh-tw.html 後以 node build.js 重建。教材內嵌 charts/zh-tw.svg，課序跟隨注音課程。教師包與 offline.html 分開保存，英文環境先在 Options 解鎖語言。更動課序、設定名稱或鍵盤清單時重驗 A4、離線與直達。本案專用，主站可引用 /teachers/zh-tw/，未替其他專案改檔。
+
 ## ⚠️ 待裁決衝突／待確認是否過時
 
 （目前無）

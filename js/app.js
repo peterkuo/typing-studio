@@ -2452,7 +2452,8 @@ function updateKeyboardVisuals() {
   );
   unlockedSet.add('Space');
 
-  const curTargetObj = state.flatTargets[state.cursor];
+  // During the F/J exercise keep hands at rest, without the lesson's target.
+  const curTargetObj = onboardingState.active ? null : state.flatTargets[state.cursor];
   const targetCode = curTargetObj?.code;
   const needShift = !!(curTargetObj && curTargetObj.shift);
   const recShiftCode = (needShift && targetCode && typeof getRecommendedShiftCode === 'function')
@@ -3402,7 +3403,11 @@ function updateOnboardingUI() {
   const statusEl = document.getElementById('ob-status');
   if (statusEl) {
     const bothDone = onboardingState.fDone && onboardingState.jDone;
-    statusEl.textContent = bothDone ? t('obDone') : t('obWaiting');
+    const oneDone = onboardingState.fDone || onboardingState.jDone;
+    const remaining = onboardingState.fDone ? 'J' : 'F';
+    statusEl.textContent = bothDone ? t('obDone') : oneDone ? '→ ' + remaining : t('obWaiting');
+    const step = document.querySelector('#onboarding-modal [data-i18n="obStepText"]');
+    if (step) step.classList.toggle('invisible', oneDone);
     statusEl.classList.toggle('text-emerald-600', bothDone);
     statusEl.classList.toggle('dark:text-emerald-400', bothDone);
     statusEl.classList.toggle('text-sky-600', !bothDone);
@@ -3434,6 +3439,7 @@ function openOnboarding(firstVisit = false) {
   onboardingState.fDone = false;
   onboardingState.jDone = false;
   modal.classList.remove('hidden');
+  updateKeyboardVisuals();
   updateOnboardingUI();
 }
 
@@ -3444,6 +3450,7 @@ function closeOnboarding(markDone = true) {
     onboardingState.closeTimer = null;
   }
   onboardingState.active = false;
+  updateKeyboardVisuals();
   if (modal) modal.classList.add('hidden');
   getKeycap('KeyF')?.classList.remove('ob-home-pulse', 'ob-home-done');
   getKeycap('KeyJ')?.classList.remove('ob-home-pulse', 'ob-home-done');

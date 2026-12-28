@@ -1734,3 +1734,28 @@ input[size="1"]:not(.w-14) { width: 100%; }
     opacity: .92;
   }
 }
+
+/* Keep notebook actions separate even when their labels wrap. */
+#mistake-words-card > div:first-child,
+#mistake-words-card > div:first-child > div:last-child {
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 12px;
+}
+#btn-clear-mistakes, #btn-practice-mistakes, #app-toast-action {
+  min-width: 56px;
+  min-height: 56px;
+  overflow-wrap: anywhere;
+}
+#app-toast-action { flex: none; max-width: 48%; white-space: normal; }
+.app-toast.has-action { border-radius: 24px; padding: 6px 12px; }
+.app-toast.has-action #app-toast-msg { white-space: normal; overflow-wrap: anywhere; }
+#onboarding-modal [data-i18n="obStepText"].invisible,
+body:has(#onboarding-modal:not(.hidden)) #finger-instruction {
+  visibility: hidden;
+}
+/* Reserve the original localized instruction's space until both keys land. */
+.ob-status-slot { display: grid; }
+.ob-status-slot > span { grid-area: 1 / 1; }
+.ob-status-slot > [aria-hidden="true"],
+body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: hidden; }

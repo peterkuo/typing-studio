@@ -1097,7 +1097,10 @@
       <div class="flex flex-col gap-0.5 min-w-0 flex-1">
         <div class="flex items-center gap-2 flex-wrap">
           <h2 id="ob-title" tabindex="-1" data-i18n="obTitle" data-strip-emoji="1" class="text-sm sm:text-base font-black tracking-tight">歡迎來到盲打第一課（15 秒上手）</h2>
-          <span id="ob-status" role="status" data-i18n="obWaiting" class="text-xs font-bold text-sky-600 dark:text-sky-400">請按下鍵盤上的 F 與 J</span>
+          <span class="ob-status-slot text-xs font-bold">
+            <span data-i18n="obWaiting" aria-hidden="true" class="invisible"></span>
+            <span id="ob-status" role="status" data-i18n="obWaiting" class="text-xs font-bold text-sky-600 dark:text-sky-400">請按下鍵盤上的 F 與 J</span>
+          </span>
         </div>
         <p data-i18n="obStepText" class="text-xs opacity-75">用左右食指找到 F 和 J 鍵上的小凸起，再各按一下。</p>
       </div>

@@ -63,7 +63,7 @@
   <header id="top-drawer" class="drawer-open relative z-40 shrink-0 shadow-sm">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-1.5 flex flex-col gap-1.5">
 
-      <!-- 單列主導覽：品牌 + 收合 ｜ 課程・詞彙・短句 ｜ 鍵盤・語系・報告・作業・對戰・帳號・設定・? -->
+      <!-- 單列主導覽：品牌 + 收合 ｜ 課程・詞彙・短句 ｜ 報告・對戰・作業・鍵盤・語系・帳號・設定・? -->
       <div id="header-row-1" class="flex flex-wrap items-center justify-between gap-1.5">
         <!-- 左側：極簡鍵盤標誌 ＋ 原地收合／展開按鈕 ＋ 收合時捷徑 -->
         <div class="flex items-center gap-1.5 shrink-0">
@@ -87,8 +87,13 @@
           <button data-tab="phrases" data-i18n="travelBtn" data-strip-emoji="1" class="nav-btn px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">實境短句</button>
         </nav>
 
-        <!-- 右側：鍵盤・語系・報告・作業・對戰・帳號・設定・? -->
+        <!-- 右側：報告・對戰・作業・鍵盤・語系・帳號・設定・? -->
         <div class="flex items-center gap-1 text-xs sm:text-sm shrink-0 flex-wrap justify-end">
+          <button data-tab="reports" data-i18n="navReports" data-strip-emoji="1" class="nav-btn px-2.5 py-1 rounded-lg text-xs font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">學習報告</button>
+          <!-- web-only -->
+          <button id="btn-open-mp" data-i18n="navMp" aria-controls="mp-modal" type="button" data-strip-emoji="1" aria-haspopup="dialog" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">多人對戰</button>
+          <!-- /web-only -->
+          <button id="btn-open-teacher" data-i18n="navTeacher" aria-controls="teacher-modal" type="button" data-strip-emoji="1" aria-haspopup="dialog" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">作業／批改</button>
           <button id="header-kb-btn" type="button" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold hover:bg-slate-400/15 flex items-center gap-1 transition cursor-pointer">
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M8 15h8"/></svg>
             <span id="header-kb-label">🇹🇼 注音</span><span class="text-[10px] opacity-60">▾</span>
@@ -97,11 +102,6 @@
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
             <span id="header-lang-label">繁中</span><span class="text-[10px] opacity-60">▾</span>
           </button>
-          <button data-tab="reports" data-i18n="navReports" data-strip-emoji="1" class="nav-btn px-2.5 py-1 rounded-lg text-xs font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">學習報告</button>
-          <button id="btn-open-teacher" data-i18n="navTeacher" aria-controls="teacher-modal" type="button" data-strip-emoji="1" aria-haspopup="dialog" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">作業／批改</button>
-          <!-- web-only -->
-          <button id="btn-open-mp" data-i18n="navMp" aria-controls="mp-modal" type="button" data-strip-emoji="1" aria-haspopup="dialog" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">多人對戰</button>
-          <!-- /web-only -->
           <button id="btn-open-account" type="button" class="px-2 py-1 rounded-lg hover:bg-slate-400/15 text-xs font-bold opacity-80 hover:opacity-100 transition flex items-center gap-1 cursor-pointer">
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
             <span id="drawer-user-name">預設使用者</span>

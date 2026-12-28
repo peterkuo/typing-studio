@@ -101,6 +101,14 @@ test('homework and multiplayer open directly from the header, with only homework
     const html = read(file);
     const header = html.split('id="header-row-1"')[1].split('</header>')[0];
     assert.doesNotMatch(html, /btn-classroom-menu|classroom-popover/);
+    const order = ['data-tab="reports"', ...(file === 'offline.html' ? [] : ['id="btn-open-mp"']),
+      'id="btn-open-teacher"', 'id="header-kb-btn"', 'id="header-lang-btn"', 'id="btn-open-account"'];
+    let previous = -1;
+    for (const marker of order) {
+      const position = header.indexOf(marker);
+      assert.ok(position > previous, file + ' header order at ' + marker);
+      previous = position;
+    }
     for (const [id, key, panel] of [['teacher','navTeacher','teacher-modal'], ['mp','navMp','mp-modal']]) {
       const expected = file === 'offline.html' && id === 'mp' ? 0 : 1;
       assert.equal(html.split('id="btn-open-' + id + '"').length - 1, expected, file);

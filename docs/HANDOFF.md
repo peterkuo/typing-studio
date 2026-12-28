@@ -1,5 +1,11 @@
 # typing-studio 交接紀錄
 
+## v030 調整主導覽順序（2026-12-28）
+
+- UI-5 採納。依使用者指定，將 v029（07ffd4f）右側導覽改為學習報告、多人對戰、作業／批改、鍵盤、語系。沿用各按鈕原有功能及顏色，離線單檔略過多人對戰。此次僅調整排列，窄視窗可換行。
+- 繁中 QWERTY 實測畫面及 Tab 順序相符。回歸檢查見 tests/r2-upgrade.test.mjs，Chrome 畫面留本機 .git/qa029/order.png。使用者確認提交並發布同一版，保留 v029 歷史，公開目錄依 R181 排隊。
+- UI-5 獨立增量複驗六組視窗通過，原題可續打，390px 語系換行。證據 .git/qa030-independent/result.json。自動測試 49/49、穩定性 8/8，語料與 strict lint 通過。
+
 ## v029 分開導覽入口、簡化逐鍵指法與修復學習報告（2026-12-28）
 
 開工時 Git main、origin/main 與正式 Pages v028（55eb0c8）一致，工作樹乾淨。使用者確認將練習鍵盤與介面選單分開、設定置中、只留逐鍵指派，並將作業與對戰拆為獨立入口。本輪一併修復報告及引導，從原始碼重建並保留 v028 歷史。使用者試用後授權提交與發布 v029。沿用已驗收版號，發布目標為 [main](https://github.com/peterkuo/typing-studio/commits/main/) 與 [GitHub Pages](https://peterkuo.github.io/typing-studio/)，公開目錄依 R181 投遞合批更新。

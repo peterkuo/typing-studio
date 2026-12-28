@@ -1920,7 +1920,7 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
   <header id="top-drawer" class="drawer-open relative z-40 shrink-0 shadow-sm">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-1.5 flex flex-col gap-1.5">
 
-      <!-- 單列主導覽：品牌 + 收合 ｜ 課程・詞彙・短句 ｜ 鍵盤・語系・報告・作業・對戰・帳號・設定・? -->
+      <!-- 單列主導覽：品牌 + 收合 ｜ 課程・詞彙・短句 ｜ 報告・對戰・作業・鍵盤・語系・帳號・設定・? -->
       <div id="header-row-1" class="flex flex-wrap items-center justify-between gap-1.5">
         <!-- 左側：極簡鍵盤標誌 ＋ 原地收合／展開按鈕 ＋ 收合時捷徑 -->
         <div class="flex items-center gap-1.5 shrink-0">
@@ -1944,8 +1944,11 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
           <button data-tab="phrases" data-i18n="travelBtn" data-strip-emoji="1" class="nav-btn px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">實境短句</button>
         </nav>
 
-        <!-- 右側：鍵盤・語系・報告・作業・對戰・帳號・設定・? -->
+        <!-- 右側：報告・對戰・作業・鍵盤・語系・帳號・設定・? -->
         <div class="flex items-center gap-1 text-xs sm:text-sm shrink-0 flex-wrap justify-end">
+          <button data-tab="reports" data-i18n="navReports" data-strip-emoji="1" class="nav-btn px-2.5 py-1 rounded-lg text-xs font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">學習報告</button>
+
+          <button id="btn-open-teacher" data-i18n="navTeacher" aria-controls="teacher-modal" type="button" data-strip-emoji="1" aria-haspopup="dialog" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">作業／批改</button>
           <button id="header-kb-btn" type="button" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold hover:bg-slate-400/15 flex items-center gap-1 transition cursor-pointer">
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M8 15h8"/></svg>
             <span id="header-kb-label">🇹🇼 注音</span><span class="text-[10px] opacity-60">▾</span>
@@ -1954,9 +1957,6 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
             <span id="header-lang-label">繁中</span><span class="text-[10px] opacity-60">▾</span>
           </button>
-          <button data-tab="reports" data-i18n="navReports" data-strip-emoji="1" class="nav-btn px-2.5 py-1 rounded-lg text-xs font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">學習報告</button>
-          <button id="btn-open-teacher" data-i18n="navTeacher" aria-controls="teacher-modal" type="button" data-strip-emoji="1" aria-haspopup="dialog" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">作業／批改</button>
-
           <button id="btn-open-account" type="button" class="px-2 py-1 rounded-lg hover:bg-slate-400/15 text-xs font-bold opacity-80 hover:opacity-100 transition flex items-center gap-1 cursor-pointer">
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
             <span id="drawer-user-name">預設使用者</span>
@@ -60044,7 +60044,7 @@ function detectInitialLocaleOptions() {
 
 function loadProfilesStore() {
   try {
-    const raw = localStorage.getItem('offline:typingStudio:v029:' + PROFILES_STORAGE_KEY);
+    const raw = localStorage.getItem('offline:typingStudio:v030:' + PROFILES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object' && parsed.profiles && typeof parsed.profiles === 'object' && Object.keys(parsed.profiles).length > 0) {
@@ -60069,7 +60069,7 @@ function loadProfilesStore() {
 
     // 自動無痛遷移舊版單人進度至第一個帳號
     let migratedData = structuredClone(defaultSavedData);
-    const legacyRaw = localStorage.getItem('offline:typingStudio:v029:' + LEGACY_STORAGE_KEY);
+    const legacyRaw = localStorage.getItem('offline:typingStudio:v030:' + LEGACY_STORAGE_KEY);
     if (legacyRaw) {
       try {
         migratedData = normalizeUserData(JSON.parse(legacyRaw));
@@ -60189,7 +60189,7 @@ function persistData() {
     profilesStore.schemaVersion = DATA_SCHEMA_VERSION;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
-    localStorage.setItem('offline:typingStudio:v029:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
+    localStorage.setItem('offline:typingStudio:v030:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
@@ -65970,7 +65970,7 @@ function startHomeworkAssignment(hw) {
 
 function getSavedStudentLabel() {
   try {
-    const v = localStorage.getItem('offline:typingStudio:v029:' + 'typing_studio_student_label');
+    const v = localStorage.getItem('offline:typingStudio:v030:' + 'typing_studio_student_label');
     if (v && v.trim()) return v.trim();
   } catch (_) {}
   const prof = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
@@ -65979,7 +65979,7 @@ function getSavedStudentLabel() {
 
 function saveStudentLabel(val) {
   try {
-    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v029:' + 'typing_studio_student_label', val.trim().slice(0, 32));
+    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v030:' + 'typing_studio_student_label', val.trim().slice(0, 32));
   } catch (_) {}
 }
 
@@ -66928,9 +66928,9 @@ function initTeacherAndShareStudio() {
       }
       clearTimeout(resetArmTimer);
       try {
-        localStorage.removeItem('offline:typingStudio:v029:' + PROFILES_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v029:' + LEGACY_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v029:' + 'typing_studio_student_label');
+        localStorage.removeItem('offline:typingStudio:v030:' + PROFILES_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v030:' + LEGACY_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v030:' + 'typing_studio_student_label');
       } catch { /* ignore storage errors */ }
       location.reload();
     });
@@ -68045,7 +68045,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v029';
+  const APP_VERSION = 'v030';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

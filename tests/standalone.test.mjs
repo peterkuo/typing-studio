@@ -14,6 +14,7 @@ test('web embeds exactly the clean offline build, independent of runtime data', 
   assert.ok(gunzipSync(Buffer.from(encoded,'base64')).toString() === file);
   assert.ok(fixedPage(read,read('LICENSE'),{download:true}) === file);
   const version = versionOf(read('js/app.js'));
+  assert.equal(versionOf(read('version.js')),version);
   assert.equal(versionOf(file),version);
   assert.equal(versionOf(web),version);
   assert.ok(web.includes('href="./offline.html" download="typingStudio-'+version+'.html"'));

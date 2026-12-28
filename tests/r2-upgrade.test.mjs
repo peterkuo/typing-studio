@@ -60,15 +60,14 @@ test('R053 share & error-escape i18n keys cover all 18 UI languages and bugs are
   assert.match(app, /if \(!prof \|\| typeof prof !== 'object'\) continue;/);
 });
 
-test('v023 REVIEW.md Top 3 minimal header, options drawer, inline onboarding & R098/R099 are present', () => {
+test('minimal header, settings, inline onboarding and translated actions are present', () => {
   const tpl = read('src/index.template.html');
   assert.doesNotMatch(tpl, /id="header-row-2"/);
   assert.doesNotMatch(tpl, /id="drawer-theme-select"/);
   assert.doesNotMatch(tpl, /id="toggle-sound-mode"/);
   assert.doesNotMatch(tpl, /id="toggle-gamification"/);
   assert.doesNotMatch(tpl, /id="btn-quick-weak"/);
-  assert.match(tpl, /id="btn-classroom-menu"/);
-  assert.match(tpl, /id="classroom-popover"/);
+  assert.doesNotMatch(tpl, /btn-classroom-menu|classroom-popover/);
   assert.match(tpl, /id="options-backdrop"/);
   assert.match(tpl, /id="view-options" class="options-drawer/);
   assert.match(tpl, /id="onboarding-modal"[^>]*class="hidden ob-inline-bar"/);
@@ -78,12 +77,15 @@ test('v023 REVIEW.md Top 3 minimal header, options drawer, inline onboarding & R
   const files = ['js/i18n.js', 'js/i18n_bn.js', 'js/i18n_global_full.js'];
   const code = files.map(read).join('\n;\n') + '\n;(' + function () {
     const langs18 = ['zh-TW', 'en', 'zh-CN', 'ja', 'ko', 'es', 'pt', 'id', 'vi', 'de', 'fr', 'it', 'tr', 'ru', 'ar', 'hi', 'th', 'bn'];
-    const req = ['classroomMenuBtn', 'mistakeClearedMsg', 'undoBtn'];
+    const req = ['navTeacher', 'navMp', 'mistakeClearedMsg', 'undoBtn'];
     const missing = [];
     for (const lang of langs18) {
       const dict = (typeof I18N !== 'undefined' && I18N[lang]) || (typeof GLOBAL_I18N_EXTRA !== 'undefined' && GLOBAL_I18N_EXTRA[lang]) || {};
       for (const k of req) {
         if (!dict[k]) missing.push(`${lang}.${k}`);
+      }
+      for (const k of ['navTeacher', 'navMp']) {
+        if (/\p{Extended_Pictographic}/u.test(dict[k])) missing.push(`${lang}.${k} needs a plain text label`);
       }
     }
     return { missing, stripped: stripUiEmoji('✈️ 實境短句'), keptFlag: stripUiEmoji('🇹🇼 注音') };
@@ -92,4 +94,20 @@ test('v023 REVIEW.md Top 3 minimal header, options drawer, inline onboarding & R
   assert.equal(res.missing.length, 0, res.missing.join(', '));
   assert.equal(res.stripped, '實境短句');
   assert.equal(res.keptFlag, '🇹🇼 注音');
+});
+
+test('homework and multiplayer open directly from the header, with only homework offline', () => {
+  for (const file of ['src/index.template.html', 'index.html', 'offline.html']) {
+    const html = read(file);
+    const header = html.split('id="header-row-1"')[1].split('</header>')[0];
+    assert.doesNotMatch(html, /btn-classroom-menu|classroom-popover/);
+    for (const [id, key, panel] of [['teacher','navTeacher','teacher-modal'], ['mp','navMp','mp-modal']]) {
+      const expected = file === 'offline.html' && id === 'mp' ? 0 : 1;
+      assert.equal(html.split('id="btn-open-' + id + '"').length - 1, expected, file);
+      if (!expected) continue;
+      const tag = header.match(new RegExp('<button id="btn-open-' + id + '"[^>]*>'))?.[0];
+      assert.ok(tag?.includes('data-i18n="' + key + '"') && tag.includes('aria-controls="' + panel + '"'), file);
+      assert.ok(html.includes('id="' + panel + '"'));
+    }
+  }
 });

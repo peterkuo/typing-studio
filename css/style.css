@@ -508,9 +508,9 @@ html.theme-hc_dark body.shift-held .key-shift-sub,
 html.theme-amber_dark body.shift-held .key-shift-sub {
   color: #38bdf8;
 }
-/* 手機直拿友善提示條（僅 <640px 直向時自動顯示） */
+/* 轉向建議只屬於練習台，切換分頁不改變使用者的關閉選擇。 */
 @media (max-width: 639px) and (orientation: portrait) {
-  #mobile-portrait-hint:not(.dismissed) {
+  body:has(#view-practice:not(.hidden)):has(#view-options.hidden) #mobile-portrait-hint:not(.dismissed) {
     display: flex !important;
   }
 }
@@ -695,14 +695,6 @@ body.projector-mode .word-zhuyin-sub {
 }
 #share-card-body label, #share-card-body > div:last-child > div { flex-wrap: wrap; }
 #share-card-body #share-source-select { min-width: min(10rem, 100%); }
-
-/* 個人慣用指法逐鍵下拉選單：固定等寬，確保上下列與雙欄完全垂直對齊 */
-.finger-pref-select {
-  width: 12.5rem;
-  max-width: 65%;
-  flex-shrink: 0;
-  text-overflow: ellipsis;
-}
 
 /* 設計系統補齊：離線 Tailwind 缺少的寬彈窗尺寸與設定頁右側等寬按鈕對齊 */
 .max-w-3xl {
@@ -1316,11 +1308,10 @@ html.theme-amber_dark .rolling-10s-fever {
 .offline-download a:hover { background: #194d3f }
 .offline-download kbd { font-size: .85em; white-space: nowrap; opacity: 0.8 }
 #downloadInfo { margin-top: .4rem; font-size: 0.875rem; opacity: 0.88 }
-/* 觸控裝置加強主工具列與浮層按鍵的最小觸控區 (R100) */
+/* 觸控裝置加強主工具列按鍵的最小觸控區 (R100) */
 @media (pointer: coarse) {
   body:not(.is-fullscreen) #header-row-1 button,
-  body:not(.is-fullscreen) #header-row-1 select,
-  #classroom-popover button {
+  body:not(.is-fullscreen) #header-row-1 select {
     min-height: 44px;
   }
 }
@@ -1333,27 +1324,114 @@ html.theme-amber_dark .rolling-10s-fever {
   vertical-align: -2px;
   opacity: 0.82;
 }
-/* 右側滑出式設定抽屜（不再隱藏主練習畫面，所見即所得調整主題與指法） */
+/* 鍵盤和介面各自開啟，短視窗保留捲動。 */
+#lang-popover { bottom: 10px; align-items: flex-start; }
+#lang-popover-card { width: min(36rem, 100%); max-height: 100%; }
+#lang-popover-card button { min-height: 36px; }
+#lang-popover-card [data-i18n] { font-size: .875rem; }
+#header-kb-btn[aria-expanded="true"], #header-lang-btn[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* 設定在視窗中央，只有內容捲動。 */
+#options-backdrop { background: rgb(15 23 42 / 34%); z-index: 43; }
 .options-drawer {
   position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
+  margin: auto;
   z-index: 45;
-  width: min(520px, 100vw);
-  max-width: 100vw;
-  padding: 0.75rem;
-  background: var(--bg-app);
-  border-left: 1px solid var(--border-subtle);
-  box-shadow: -12px 0 36px rgba(15, 23, 42, 0.22);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  width: min(43rem, calc(100% - 24px));
+  height: fit-content;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  color: var(--text-main);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  box-shadow: 0 18px 64px rgb(15 23 42 / 24%);
+  overflow: hidden;
+  --option-edge: clamp(14px, 4vw, 24px);
+  --option-line: 1px solid color-mix(in srgb, currentColor 12%, transparent);
 }
-html[dir="rtl"] .options-drawer {
-  right: auto;
-  left: 0;
-  border-left: 0;
-  border-right: 1px solid var(--border-subtle);
+.settings-heading, .settings-toggle, .settings-action, .settings-sound, .settings-body summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.settings-heading {
+  padding: 10px var(--option-edge);
+  border-bottom: var(--option-line);
+  flex: none;
+}
+#btn-close-options { margin-inline-end: -10px; border-radius: 50%; }
+.settings-body {
+  min-height: 0;
+  overscroll-behavior: contain;
+  padding: 0 var(--option-edge) 6px;
+  font-size: .9375rem;
+  overflow-wrap: anywhere;
+  scroll-padding-block: 8px;
+}
+.settings-body > * + * { border-top: var(--option-line); }
+.settings-toggle, .settings-action, .settings-sound { padding-block: 12px; min-height: 58px; }
+.settings-toggle { cursor: pointer; }
+.settings-toggle input { flex: none; width: 20px; height: 20px; }
+.settings-toggle .text-xs, .settings-action .text-xs { margin-top: 3px; line-height: 1.5; }
+.settings-sound { flex-wrap: wrap; }
+.settings-sound label { min-width: min(12rem,100%); }
+.settings-sound > div { flex-wrap: wrap; max-width: 100%; }
+.settings-sound select { min-width: 0; max-width: 100%; min-height: 36px; }
+.settings-body details[open] { padding-bottom: 14px; }
+.settings-body summary { cursor: pointer; min-height: 54px; font-weight: 700; list-style: none; }
+.settings-body summary::-webkit-details-marker { display: none; }
+.settings-body summary > :first-child { margin-inline-end: auto; }
+.settings-body summary::after {
+  content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: rotate(45deg); margin: -4px 5px 0 0; opacity: .65; flex: none;
+}
+.settings-body details[open] > summary::after { transform: rotate(225deg); margin-top: 4px; }
+.settings-body summary:hover, #btn-close-options:hover { color: var(--accent); }
+.settings-body .opt-action-btn { min-width: 7rem; min-height: 40px; }
+.settings-body button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.settings-body #reset-confirm-box { flex-wrap: wrap; }
+#mini-kb-custom-count { font-size: .8125rem; font-weight: 500; opacity: .75; }
+.finger-editor { display: flex; flex-direction: column; gap: 10px; }
+.mini-keyboard-wrap { container-type: inline-size; }
+@container (max-width: 540px) {
+  #mini-keyboard > div { gap: 2px; }
+  #mini-keyboard > div:nth-child(2) { padding-left: 6px; }
+  #mini-keyboard > div:nth-child(3) { padding-left: 10px; }
+  #mini-keyboard button:not(#mini-key-Space) {
+    width: clamp(22px, calc((100cqw - 24px) / 13), 36px) !important;
+    min-height: 36px;
+    flex: none;
+  }
+  #mini-keyboard button .font-mono:not(.text-xs):not(.mini-key-en) { display: none; }
+}
+.finger-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#mini-kb-picker, .finger-help { font-size: .875rem; }
+.finger-help { margin-block: 12px; }
+#mini-kb-finger-btns.flex {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(108px,100%),1fr));
+  gap: 6px;
+}
+#mini-kb-finger-btns button, .finger-actions button {
+  min-height: 38px; font-size: .8125rem; justify-content: center;
+}
+#mini-kb-finger-btns button[aria-pressed="true"] { background: #0369a1; color: white; }
+#mini-kb-selected-label { overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  #lang-popover-card button, .settings-body :is(button, select):not(#mini-keyboard button) { min-height: 44px; }
+}
+@media (max-width: 540px) {
+  .settings-action { flex-wrap: wrap; gap: 6px; }
+  .settings-action > div { flex: 1 1 12rem; }
+  .settings-heading { padding-block: 4px; }
+  .settings-sound > div { flex: 1 1 100%; }
+  .settings-sound select { flex: 1; }
+  .mini-keyboard-wrap { padding: 8px 4px; }
 }
 #btn-close-options {
   min-width: var(--tap-min, 44px);

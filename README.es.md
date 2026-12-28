@@ -31,6 +31,7 @@ Hay **17 teclados y 18 idiomas de interfaz**. La interfaz en bengalí usa el tec
 - **👐 Manos Flotantes Ergonómicas y Personalización Completa de Dedos**
   - Dos manos translúcidas se alinean dinámicamente con el teclado en pantalla y dibujan curvas guía hacia cada tecla.
   - Soporte completo para **Shift izquierdo/derecho, Backspace y Enter** (con guía dual para teclas combinadas con Shift en coreano 2-Set, hindi InScript, tailandés Kedmanee, etc.) y personalización por tecla.
+  - Durante la práctica, el botón del teclado cambia la distribución y el globo cambia el idioma de la interfaz. En los ajustes, elige una tecla y luego un dedo. Los dedos y las manos sin teclas asignadas en el teclado actual se ocultan.
   - **Selector de distribución Nativa ⇄ Aprendiz**: cambia con un clic entre layouts nativos y amigables para estudiantes en ruso (ЙЦУКЕН / Fonético), vietnamita (Telex / VNI), francés (AZERTY / QWERTY), alemán (QWERTZ / QWERTY) y japonés (Romaji / Kana).
 - **🏁 Carrera Multijugador F1 en Tiempo Real (Sin Servidor Propio)**
   - Crea una sala con un **código de 6 caracteres** o enlace de invitación y compite en tiempo real con compañeros de clase o amigos de cualquier país.
@@ -44,9 +45,9 @@ Hay **17 teclados y 18 idiomas de interfaz**. La interfaz en bengalí usa el tec
 - **🎨 Estudio de 5 Tarjetas de Resultados + Compartir en Redes y 12 Temas (WCAG 1.4.1 AAA)**
   - Genera tarjetas PNG HD (16:9 y 9:16) en 5 estilos (**Carta Holo**, **Neón Cyber**, **Diploma**, **Rango Gamer**, **Tarjeta Literaria**) y compártelas en 1 clic en **IG/Stories, LINE, X, Threads, Facebook, WhatsApp, Telegram y Reddit**.
   - **12 temas bien diferenciados (4 Claros / 4 Oscuros / 4 Alto Contraste y Accesibilidad)**: el modo para daltonismo aplica **triple codificación WCAG 1.4.1 AAA (paleta Okabe-Ito × alternancia de luminosidad × símbolos geométricos y bordes)**, totalmente legible para protanopía, deuteranopía, tritanopía y acromatopsia.
-- **⏱️ Tests de Tiempo, 🎧 Dictado de Audio, 🎹 Sonidos ASMR Mecánicos y 🖐️ Modo Adaptativo**
+- **⏱️ Tests de Tiempo, 🎧 Dictado de Audio, 🎹 Sonidos ASMR Mecánicos y 🖐️ Asignación por tecla**
   - **🎧 Modo Dictado** (pista de 2 letras / 1ª letra / oculto total + `Tab` para espiar 1,5s), **✈️ Pack de Frases de Viaje y Uso Diario en 17 Idiomas** (saludos, café, direcciones), **🎹 Sonidos mecánicos ASMR** (Thocky, Azul, Máquina Vintage con timbre), **🐢 Análisis de Teclas más Lentas (ms) + Práctica en 1 clic**, **🗓️ Mapa de Calor de Rachas (12 semanas)**, **📈 Gráfica de Progreso (20 sesiones)** y **🕶️ Teclas en Blanco**.
-  - Lectura **WPM + kpm**, mazo **💻 Números y Código**, **🔥 Meta Diaria**, **📖 Cuaderno de Errores** y **modo de una mano / dedos activos / barra espaciadora con ambos pulgares**.
+  - Lectura **WPM + kpm**, mazo **💻 Números y Código**, **🔥 Meta Diaria**, **📖 Cuaderno de Errores** y **asignación de dedos por tecla y selección de pulgares para la barra espaciadora**.
 - **🏫 Modo Aula y 100% Offline (`Ctrl + S` / PWA)**
   - **Interfaz disponible en 18 idiomas, incluido el bengalí**. Creación de tareas por enlace sin servidor y corrección masiva en 10 segundos.
   - Pulsa `Ctrl + S` para guardar un **único archivo HTML (~3,9 MB)** que funciona sin Internet en cualquier aula de informática, o instálalo como **aplicación de escritorio PWA** desde Chrome/Edge.

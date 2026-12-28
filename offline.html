@@ -581,9 +581,9 @@ html.theme-hc_dark body.shift-held .key-shift-sub,
 html.theme-amber_dark body.shift-held .key-shift-sub {
   color: #38bdf8;
 }
-/* 手機直拿友善提示條（僅 <640px 直向時自動顯示） */
+/* 轉向建議只屬於練習台，切換分頁不改變使用者的關閉選擇。 */
 @media (max-width: 639px) and (orientation: portrait) {
-  #mobile-portrait-hint:not(.dismissed) {
+  body:has(#view-practice:not(.hidden)):has(#view-options.hidden) #mobile-portrait-hint:not(.dismissed) {
     display: flex !important;
   }
 }
@@ -768,14 +768,6 @@ body.projector-mode .word-zhuyin-sub {
 }
 #share-card-body label, #share-card-body > div:last-child > div { flex-wrap: wrap; }
 #share-card-body #share-source-select { min-width: min(10rem, 100%); }
-
-/* 個人慣用指法逐鍵下拉選單：固定等寬，確保上下列與雙欄完全垂直對齊 */
-.finger-pref-select {
-  width: 12.5rem;
-  max-width: 65%;
-  flex-shrink: 0;
-  text-overflow: ellipsis;
-}
 
 /* 設計系統補齊：離線 Tailwind 缺少的寬彈窗尺寸與設定頁右側等寬按鈕對齊 */
 .max-w-3xl {
@@ -1389,11 +1381,10 @@ html.theme-amber_dark .rolling-10s-fever {
 .offline-download a:hover { background: #194d3f }
 .offline-download kbd { font-size: .85em; white-space: nowrap; opacity: 0.8 }
 #downloadInfo { margin-top: .4rem; font-size: 0.875rem; opacity: 0.88 }
-/* 觸控裝置加強主工具列與浮層按鍵的最小觸控區 (R100) */
+/* 觸控裝置加強主工具列按鍵的最小觸控區 (R100) */
 @media (pointer: coarse) {
   body:not(.is-fullscreen) #header-row-1 button,
-  body:not(.is-fullscreen) #header-row-1 select,
-  #classroom-popover button {
+  body:not(.is-fullscreen) #header-row-1 select {
     min-height: 44px;
   }
 }
@@ -1406,27 +1397,114 @@ html.theme-amber_dark .rolling-10s-fever {
   vertical-align: -2px;
   opacity: 0.82;
 }
-/* 右側滑出式設定抽屜（不再隱藏主練習畫面，所見即所得調整主題與指法） */
+/* 鍵盤和介面各自開啟，短視窗保留捲動。 */
+#lang-popover { bottom: 10px; align-items: flex-start; }
+#lang-popover-card { width: min(36rem, 100%); max-height: 100%; }
+#lang-popover-card button { min-height: 36px; }
+#lang-popover-card [data-i18n] { font-size: .875rem; }
+#header-kb-btn[aria-expanded="true"], #header-lang-btn[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* 設定在視窗中央，只有內容捲動。 */
+#options-backdrop { background: rgb(15 23 42 / 34%); z-index: 43; }
 .options-drawer {
   position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
+  margin: auto;
   z-index: 45;
-  width: min(520px, 100vw);
-  max-width: 100vw;
-  padding: 0.75rem;
-  background: var(--bg-app);
-  border-left: 1px solid var(--border-subtle);
-  box-shadow: -12px 0 36px rgba(15, 23, 42, 0.22);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  width: min(43rem, calc(100% - 24px));
+  height: fit-content;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  color: var(--text-main);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  box-shadow: 0 18px 64px rgb(15 23 42 / 24%);
+  overflow: hidden;
+  --option-edge: clamp(14px, 4vw, 24px);
+  --option-line: 1px solid color-mix(in srgb, currentColor 12%, transparent);
 }
-html[dir="rtl"] .options-drawer {
-  right: auto;
-  left: 0;
-  border-left: 0;
-  border-right: 1px solid var(--border-subtle);
+.settings-heading, .settings-toggle, .settings-action, .settings-sound, .settings-body summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.settings-heading {
+  padding: 10px var(--option-edge);
+  border-bottom: var(--option-line);
+  flex: none;
+}
+#btn-close-options { margin-inline-end: -10px; border-radius: 50%; }
+.settings-body {
+  min-height: 0;
+  overscroll-behavior: contain;
+  padding: 0 var(--option-edge) 6px;
+  font-size: .9375rem;
+  overflow-wrap: anywhere;
+  scroll-padding-block: 8px;
+}
+.settings-body > * + * { border-top: var(--option-line); }
+.settings-toggle, .settings-action, .settings-sound { padding-block: 12px; min-height: 58px; }
+.settings-toggle { cursor: pointer; }
+.settings-toggle input { flex: none; width: 20px; height: 20px; }
+.settings-toggle .text-xs, .settings-action .text-xs { margin-top: 3px; line-height: 1.5; }
+.settings-sound { flex-wrap: wrap; }
+.settings-sound label { min-width: min(12rem,100%); }
+.settings-sound > div { flex-wrap: wrap; max-width: 100%; }
+.settings-sound select { min-width: 0; max-width: 100%; min-height: 36px; }
+.settings-body details[open] { padding-bottom: 14px; }
+.settings-body summary { cursor: pointer; min-height: 54px; font-weight: 700; list-style: none; }
+.settings-body summary::-webkit-details-marker { display: none; }
+.settings-body summary > :first-child { margin-inline-end: auto; }
+.settings-body summary::after {
+  content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: rotate(45deg); margin: -4px 5px 0 0; opacity: .65; flex: none;
+}
+.settings-body details[open] > summary::after { transform: rotate(225deg); margin-top: 4px; }
+.settings-body summary:hover, #btn-close-options:hover { color: var(--accent); }
+.settings-body .opt-action-btn { min-width: 7rem; min-height: 40px; }
+.settings-body button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.settings-body #reset-confirm-box { flex-wrap: wrap; }
+#mini-kb-custom-count { font-size: .8125rem; font-weight: 500; opacity: .75; }
+.finger-editor { display: flex; flex-direction: column; gap: 10px; }
+.mini-keyboard-wrap { container-type: inline-size; }
+@container (max-width: 540px) {
+  #mini-keyboard > div { gap: 2px; }
+  #mini-keyboard > div:nth-child(2) { padding-left: 6px; }
+  #mini-keyboard > div:nth-child(3) { padding-left: 10px; }
+  #mini-keyboard button:not(#mini-key-Space) {
+    width: clamp(22px, calc((100cqw - 24px) / 13), 36px) !important;
+    min-height: 36px;
+    flex: none;
+  }
+  #mini-keyboard button .font-mono:not(.text-xs):not(.mini-key-en) { display: none; }
+}
+.finger-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#mini-kb-picker, .finger-help { font-size: .875rem; }
+.finger-help { margin-block: 12px; }
+#mini-kb-finger-btns.flex {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(108px,100%),1fr));
+  gap: 6px;
+}
+#mini-kb-finger-btns button, .finger-actions button {
+  min-height: 38px; font-size: .8125rem; justify-content: center;
+}
+#mini-kb-finger-btns button[aria-pressed="true"] { background: #0369a1; color: white; }
+#mini-kb-selected-label { overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  #lang-popover-card button, .settings-body :is(button, select):not(#mini-keyboard button) { min-height: 44px; }
+}
+@media (max-width: 540px) {
+  .settings-action { flex-wrap: wrap; gap: 6px; }
+  .settings-action > div { flex: 1 1 12rem; }
+  .settings-heading { padding-block: 4px; }
+  .settings-sound > div { flex: 1 1 100%; }
+  .settings-sound select { flex: 1; }
+  .mini-keyboard-wrap { padding: 8px 4px; }
 }
 #btn-close-options {
   min-width: var(--tap-min, 44px);
@@ -1842,7 +1920,7 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
   <header id="top-drawer" class="drawer-open relative z-40 shrink-0 shadow-sm">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-1.5 flex flex-col gap-1.5">
 
-      <!-- 單列主導覽：品牌 + 收合 ｜ 課程・詞彙・短句 ｜ 鍵盤・語系・報告・教室・帳號・設定・? -->
+      <!-- 單列主導覽：品牌 + 收合 ｜ 課程・詞彙・短句 ｜ 鍵盤・語系・報告・作業・對戰・帳號・設定・? -->
       <div id="header-row-1" class="flex flex-wrap items-center justify-between gap-1.5">
         <!-- 左側：極簡鍵盤標誌 ＋ 原地收合／展開按鈕 ＋ 收合時捷徑 -->
         <div class="flex items-center gap-1.5 shrink-0">
@@ -1866,7 +1944,7 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
           <button data-tab="phrases" data-i18n="travelBtn" data-strip-emoji="1" class="nav-btn px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">實境短句</button>
         </nav>
 
-        <!-- 右側：鍵盤・語系・報告・教室與對戰・帳號・設定抽屜・? -->
+        <!-- 右側：鍵盤・語系・報告・作業・對戰・帳號・設定・? -->
         <div class="flex items-center gap-1 text-xs sm:text-sm shrink-0 flex-wrap justify-end">
           <button id="header-kb-btn" type="button" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold hover:bg-slate-400/15 flex items-center gap-1 transition cursor-pointer">
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M8 15h8"/></svg>
@@ -1877,10 +1955,8 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
             <span id="header-lang-label">繁中</span><span class="text-[10px] opacity-60">▾</span>
           </button>
           <button data-tab="reports" data-i18n="navReports" data-strip-emoji="1" class="nav-btn px-2.5 py-1 rounded-lg text-xs font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">學習報告</button>
-          <button id="btn-classroom-menu" type="button" class="px-2 py-1 rounded-lg text-xs font-bold transition-colors opacity-80 hover:opacity-100 hover:bg-slate-400/15 flex items-center gap-1 cursor-pointer">
-            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M6 10v6c0 1.7 2.7 3 6 3s6-1.3 6-3v-6"/></svg>
-            <span data-i18n="classroomMenuBtn">教室與對戰</span><span class="text-[10px] opacity-60">▾</span>
-          </button>
+          <button id="btn-open-teacher" data-i18n="navTeacher" aria-controls="teacher-modal" type="button" data-strip-emoji="1" aria-haspopup="dialog" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">作業／批改</button>
+
           <button id="btn-open-account" type="button" class="px-2 py-1 rounded-lg hover:bg-slate-400/15 text-xs font-bold opacity-80 hover:opacity-100 transition flex items-center gap-1 cursor-pointer">
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
             <span id="drawer-user-name">預設使用者</span>
@@ -2003,17 +2079,6 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
     </div>
   </header>
 
-  <!-- 教室與對戰收斂浮層（原第 2 列紫字／紅字入口整合於此，低彩度無干擾） -->
-  <div id="classroom-popover" class="hidden fixed right-4 z-50 pointer-events-none" style="top: 3.4rem;">
-    <div id="classroom-popover-card" class="surface-card pointer-events-auto rounded-xl p-2 shadow-xl border border-slate-400/30 flex flex-col gap-1 min-w-[180px] text-xs font-bold">
-      <button id="btn-open-teacher" type="button" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-400/15 flex items-center gap-2 transition cursor-pointer">
-        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
-        <span data-i18n="navTeacher" data-strip-emoji="1">作業／批改</span>
-      </button>
-
-    </div>
-  </div>
-
   <!-- 頂部極簡狀態膠囊（純點擊 ☰ 選單展開主選單，零誤觸干擾） -->
   <div id="top-hover-zone" class="fixed top-0 left-0 right-0 h-8 z-40 flex items-start justify-center pointer-events-none">
     <div id="drawer-handle" class="pointer-events-auto mt-1.5 px-3.5 py-1 rounded-full text-xs font-medium flex items-center gap-2.5 shadow-sm">
@@ -2044,17 +2109,17 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
     </div>
   </div>
 
-  <!-- 首頁極簡 ⌨️ 練習鍵盤 × 🌐 介面語言 快速切換彈出卡片（兩區清楚分離、置中平衡） -->
-  <div id="lang-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" style="top: 3.25rem;">
+  <!-- 鍵盤與介面共用浮層，一次只開啟按下的選項。 -->
+  <div id="lang-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" >
     <div id="lang-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 sm:p-5 shadow-2xl border border-sky-500/30 max-w-2xl w-full flex flex-col gap-4 max-h-[82vh] overflow-y-auto">
-      <div class="flex flex-col items-center gap-2">
+      <div id="ui-choices" hidden class="flex flex-col items-center gap-2">
         <div class="flex items-center justify-center gap-1.5 text-xs font-black text-sky-600 dark:text-sky-400">
           <span>🌐</span>
           <span data-i18n="optUiLangLabel">介面語言（UI Language）</span>
         </div>
         <div id="pop-uilang-pills" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
       </div>
-      <div class="flex flex-col items-center gap-2 pt-3 border-t border-slate-400/20">
+      <div id="keyboard-choices" hidden class="flex flex-col items-center gap-2">
         <div class="flex items-center justify-center gap-1.5 text-xs font-black text-emerald-600 dark:text-emerald-400">
           <span>⌨️</span>
           <span data-i18n="optKbLabel">練習鍵盤（Target Keyboard）</span>
@@ -2511,63 +2576,48 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
       </div>
     </section>
 
-    <!-- ==================== 設定抽屜 (Options Drawer：右側滑出，不隱藏主練習台) ==================== -->
+    <!-- 置中設定，練習台保留原題與游標。 -->
     <div id="options-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/35 backdrop-blur-[1px]"></div>
-    <section id="view-options" class="options-drawer hidden flex-col gap-4 subview-scroll">
-      <div class="surface-card rounded-2xl p-6 flex flex-col gap-5">
-        <div class="flex items-center justify-between border-b border-slate-400/20 pb-3">
-          <h2 data-i18n="optTitle" class="text-xl font-bold">練習設定 (Options)</h2>
+    <section id="view-options" class="options-drawer hidden flex-col" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="settings-heading">
+          <h2 id="settings-title" data-i18n="optTitle" class="text-xl font-bold">練習設定 (Options)</h2>
           <button type="button" id="btn-close-options" aria-label="Close" class="px-2.5 py-1 rounded-lg text-sm font-bold opacity-70 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">✕</button>
         </div>
-
-        <!-- 練習鍵盤與介面語言（彼此獨立設定） -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4 border-b border-slate-400/20">
-          <label class="flex flex-col gap-1.5 text-xs">
-            <span data-i18n="optKbLabel" class="font-bold">練習鍵盤（Target Keyboard）</span>
-            <select id="opt-keyboard-select" class="text-sm font-bold rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-              <option value="zhuyin" data-i18n="kbZhuyinFull">🇹🇼 注音打字 (大千鍵盤)</option>
-              <option value="en_qwerty" data-i18n="kbEnQwertyFull">🔤 英文打字 (QWERTY 鍵盤)</option>
-              <option value="ja_romaji" data-i18n="kbJaRomajiFull">🇯🇵 日文打字 (羅馬字輸入)</option>
-              <option value="ko_2set" data-i18n="kbKo2SetFull">🇰🇷 韓文打字 (2-Set 두벌식)</option>
-              <option value="es_qwerty" data-i18n="kbEsQwertyFull">🇪🇸 西班牙語鍵盤 (ES-QWERTY)</option>
-            </select>
-          </label>
-          <label class="flex flex-col gap-1.5 text-xs">
-            <span data-i18n="optUiLangLabel" class="font-bold">介面語言（UI Language，可與鍵盤不同）</span>
-            <select id="opt-uilang-select" class="text-sm font-bold rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-              <option value="zh-TW">🌐 繁體中文介面</option>
-              <option value="en">🌐 English Interface</option>
-              <option value="ja">🌐 日本語インターフェース</option>
-              <option value="ko">🌐 한국어 인터페이스</option>
-              <option value="es">🌐 Interfaz en Español</option>
-            </select>
-          </label>
-        </div>
-
-        <!-- 🌐 自訂常用國家／語言清單（隱藏用不到的國家，讓所有選單更清爽） -->
-        <details id="opt-visible-langs-box" class="rounded-xl border border-slate-400/25 px-3.5 py-2.5 text-xs" style="background:var(--bg-surface-alt);">
-          <summary class="font-bold cursor-pointer select-none flex items-center justify-between gap-2">
-            <span data-i18n="optVisibleLangsTitle">🌐 顯示語言與鍵盤（預設僅本機語系＋英語）</span>
-            <span id="opt-visible-langs-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-300">2 / 18</span>
-          </summary>
-          <div class="mt-2.5 flex flex-col gap-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span data-i18n="optVisibleLangsDesc" class="opacity-70">預設只顯示你的語系與英語，減少干擾；需要練習其他外語鍵盤時，隨時可在此解鎖全部 17 國或個別勾選。</span>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button id="btn-visible-langs-all" data-i18n="optVisibleLangsAll" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition">解鎖全部 (18)</button>
-                <button id="btn-visible-langs-current" data-i18n="optVisibleLangsCurrent" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-emerald-500 font-bold transition">精簡（本機＋英語）</button>
-              </div>
-            </div>
-            <div id="opt-visible-langs-grid" class="flex flex-wrap gap-1.5"></div>
+      <div class="settings-body subview-scroll">
+        <label class="settings-toggle">
+          <div>
+            <div data-i18n="optStrictTitle" class="font-bold">嚴格模式 (按錯不前進)</div>
+            <div data-i18n="optStrictDesc" class="text-xs opacity-65">開啟時必須按下正確按鍵才會前進到下一鍵。</div>
           </div>
-        </details>
+          <input type="checkbox" id="opt-strict" class="w-5 h-5 accent-sky-600 cursor-pointer">
+        </label>
 
-        <!-- 音效回饋（緊鄰練習鍵盤，方便切換鍵盤後立即確認語音與測試發聲） -->
-        <div class="flex flex-col gap-2.5 pb-4 border-b border-slate-400/20">
-          <div class="flex flex-wrap items-center justify-between gap-4">
-            <label class="flex-1 cursor-pointer" for="opt-sound">
+        <label class="settings-toggle">
+          <div>
+            <div data-i18n="optUnlockAllTitle" class="font-bold">解鎖全部課程</div>
+            <div data-i18n="optUnlockAllDesc" class="text-xs opacity-65">開啟後可直接標記全部 41 個按鍵為已解鎖狀態。</div>
+          </div>
+          <input type="checkbox" id="opt-unlock-all" class="w-5 h-5 accent-sky-600 cursor-pointer">
+        </label>
+
+        <label class="settings-toggle">
+          <div>
+            <div data-i18n="optGamifyTitle" class="font-bold">遊戲化激勵模式 (連擊 / 星等 / 等級 / 徽章)</div>
+            <div data-i18n="optGamifyDesc" class="text-xs opacity-65">開啟後提供連擊數、課程 1～3 星評分、過關彩帶、等級稱號與成就徽章；關閉則維持極簡護眼介面。</div>
+          </div>
+          <input type="checkbox" id="opt-gamification" class="w-5 h-5 accent-amber-500 cursor-pointer">
+        </label>
+
+        <!-- 可自由加掛的遊戲化外掛模組（開啟遊戲化激勵後可個別勾選） -->
+        <div id="opt-gamify-plugins-panel" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/5 p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div data-i18n="gamifyModsPanelTitle" class="text-xs font-black text-amber-700 dark:text-amber-300">🧩 可選加掛遊戲化模組（自由開關，支援 ?mods= 分享）</div>
+          </div>
+          <div id="opt-gamify-plugins-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+        <div class="settings-sound">
+            <label class="flex-1 cursor-pointer" for="opt-sound-mode">
               <div data-i18n="optSoundTitle" class="font-bold">音效回饋 (對應按鍵發音)</div>
-              <div data-i18n="optSoundDesc" class="text-xs opacity-65">可選擇朗讀對應語音、每鍵專屬琴鍵音階，或清脆敲擊音；按錯發出低沉提示音。</div>
             </label>
             <div class="flex items-center gap-2 shrink-0">
               <select id="opt-sound-mode" class="text-xs font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
@@ -2579,28 +2629,14 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
                 <option value="typewriter" data-i18n="soundTypewriter">📠 復古打字機</option>
               </select>
               <button id="btn-test-sound" data-i18n="optSoundTest" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">🔊 測試</button>
-              <input type="checkbox" id="opt-sound" class="w-5 h-5 accent-sky-600 cursor-pointer">
             </div>
-          </div>
           <div id="voice-pack-hint" class="hidden rounded-xl px-3.5 py-2.5 text-xs leading-relaxed border border-amber-500/35 bg-amber-500/10"></div>
         </div>
-
-        <!-- 介面配色選擇 (護眼與無障礙高對比主題；收合為單列不把下方小手自訂鍵盤擠出首屏) -->
-        <details id="theme-swatches-details" class="rounded-xl px-3.5 py-2.5 border border-slate-400/25 mb-2" style="background:var(--bg-surface-alt);">
-          <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div data-i18n="optThemeTitle" class="font-bold">🎨 介面護眼配色（12 款主題）</div>
-              <div data-i18n="optThemeDesc" class="text-xs opacity-65">挑選長時間練習最舒服的色彩風格，點擊展開色卡或從頂部快選切換。</div>
-            </div>
-            <span class="text-xs font-bold opacity-65">▾</span>
-          </summary>
+        <details id="theme-swatches-details">
+          <summary><span data-i18n="optThemeTitle">介面配色</span></summary>
           <div class="mt-3 flex flex-col gap-2.5">
             <div id="theme-swatches-grid" class="flex flex-col gap-3"></div>
           </div>
-        </details>
-
-        <!-- 🎨 自訂個人配色調色盤（預設收合為單列，點擊後展開；即時 WCAG 對比度檢測） -->
-        <div class="flex flex-col gap-2.5 pb-4 border-b border-slate-400/20">
           <details id="custom-theme-details" class="rounded-xl px-3.5 py-2.5 border border-slate-400/25 mt-1" style="background:var(--bg-surface-alt);">
             <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
               <span data-i18n="optCustomThemeTitle">🎨 自訂個人配色（專為視力需求與個人偏好設計）</span>
@@ -2634,117 +2670,11 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
               </div>
             </div>
           </details>
-        </div>
-
-        <label class="flex items-center justify-between gap-4 cursor-pointer">
-          <div>
-            <div data-i18n="optEnLegendsTitle" class="font-bold">顯示英文鍵位標示</div>
-            <div data-i18n="optEnLegendsDesc" class="text-xs opacity-65">取消勾選可隱藏虛擬鍵盤上的英文字母，進行純注音盲打。</div>
-          </div>
-          <input type="checkbox" id="opt-en-legends" class="w-5 h-5 accent-sky-600 cursor-pointer">
-        </label>
-
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="flex-1">
-            <div data-i18n="optGlossTitle" class="font-bold">詞彙釋義語言（17×17 跨語對照）</div>
-            <div data-i18n="optGlossDesc" class="text-xs opacity-65">自動模式：鍵盤與介面同語言時預設關閉、不同語言時自動顯示介面語言；亦可手動指定任意語言或關閉。</div>
-          </div>
-          <select id="opt-gloss-select" class="text-xs sm:text-sm font-bold rounded-xl px-3 py-1.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer shrink-0"></select>
-        </div>
-
-        <label class="flex items-center justify-between gap-4 cursor-pointer">
-          <div>
-            <div data-i18n="optHandsTitle" class="font-bold">顯示浮動手形與指法連線</div>
-            <div data-i18n="optHandsDesc" class="text-xs opacity-65">雙手半透明輪廓停駐於正確基準鍵上，並以動態虛線箭頭引導伸展方向。</div>
-          </div>
-          <input type="checkbox" id="opt-hands" class="w-5 h-5 accent-sky-600 cursor-pointer">
-        </label>
-
-        <label class="flex items-center justify-between gap-4 cursor-pointer">
-          <div>
-            <div data-i18n="optStrictTitle" class="font-bold">嚴格模式 (按錯不前進)</div>
-            <div data-i18n="optStrictDesc" class="text-xs opacity-65">開啟時必須按下正確按鍵才會前進到下一鍵。</div>
-          </div>
-          <input type="checkbox" id="opt-strict" class="w-5 h-5 accent-sky-600 cursor-pointer">
-        </label>
-
-        <label class="flex items-center justify-between gap-4 cursor-pointer">
-          <div>
-            <div data-i18n="optUnlockAllTitle" class="font-bold">解鎖全部課程</div>
-            <div data-i18n="optUnlockAllDesc" class="text-xs opacity-65">開啟後可直接標記全部 41 個按鍵為已解鎖狀態。</div>
-          </div>
-          <input type="checkbox" id="opt-unlock-all" class="w-5 h-5 accent-sky-600 cursor-pointer">
-        </label>
-
-        <label class="flex items-center justify-between gap-4 cursor-pointer">
-          <div>
-            <div data-i18n="optGamifyTitle" class="font-bold">遊戲化激勵模式 (連擊 / 星等 / 等級 / 徽章)</div>
-            <div data-i18n="optGamifyDesc" class="text-xs opacity-65">開啟後提供連擊數、課程 1～3 星評分、過關彩帶、等級稱號與成就徽章；關閉則維持極簡護眼介面。</div>
-          </div>
-          <input type="checkbox" id="opt-gamification" class="w-5 h-5 accent-amber-500 cursor-pointer">
-        </label>
-
-        <!-- 可自由加掛的遊戲化外掛模組（開啟遊戲化激勵後可個別勾選） -->
-        <div id="opt-gamify-plugins-panel" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/5 p-3.5 flex flex-col gap-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div data-i18n="gamifyModsPanelTitle" class="text-xs font-black text-amber-700 dark:text-amber-300">🧩 可選加掛遊戲化模組（自由開關，支援 ?mods= 分享）</div>
-          </div>
-          <div id="opt-gamify-plugins-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-        </div>
-
-        <!-- 個人慣用指法設定 (三層：一鍵標準 / 常見順手與大手逐鍵微調 / 迷你鍵盤任意自訂) -->
-        <div class="pt-4 border-t border-slate-400/20 flex flex-col gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div data-i18n="optFingerTitle" class="font-bold">個人慣用指法設定</div>
-              <div data-i18n="optFingerDesc" class="text-xs opacity-65">先以標準教科書為基準，再依個人習慣逐鍵微調；鍵盤分色與浮動手形連線會同步更新。</div>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              <button id="btn-preset-left-only" type="button" data-i18n="optFingerLeftOnly" class="px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition cursor-pointer">
-                🤚 純左手單手
-              </button>
-              <button id="btn-preset-right-only" type="button" data-i18n="optFingerRightOnly" class="px-2.5 py-1.5 rounded-lg border border-violet-500/40 bg-violet-500/10 hover:bg-violet-500/20 text-violet-700 dark:text-violet-300 text-xs font-bold transition cursor-pointer">
-                ✋ 純右手單手
-              </button>
-              <button id="btn-preset-standard" data-i18n="optFingerResetAll" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0 cursor-pointer">
-                ↺ 一鍵恢復標準教科書指法
-              </button>
-            </div>
-          </div>
-
-          <!-- 🖐️ 10 指可用開關（支援缺指／單手：取消勾選自動重配鍵位，並自動隱藏該手指或整隻手掌） -->
-          <div id="active-fingers-box" class="rounded-xl p-3 border border-slate-400/25 flex flex-col gap-2" style="background:var(--bg-surface-alt);">
-            <div>
-              <div data-i18n="optActiveFingersTitle" class="text-xs font-bold">🖐️ 可用手指設定（支援缺指／單手自訂）</div>
-              <div data-i18n="optActiveFingersDesc" class="text-[11px] opacity-70">點按任一手指即可停用並自動將其按鍵分配給最近可用手指；未指派到鍵位的手指與空手掌會自動隱藏。</div>
-            </div>
-            <div id="active-fingers-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-400/20 text-[11px]">
-              <span data-i18n="optSpaceThumbLbl" class="font-bold opacity-80">␣ 空白鍵 (Space) 慣用拇指：</span>
-              <div class="flex flex-wrap items-center gap-1">
-                <button type="button" data-space-thumb="thumb" data-i18n="optSpaceThumbBoth" class="space-thumb-btn px-2.5 py-1 rounded-lg border border-slate-400/30 font-bold transition cursor-pointer">👍 雙大拇指皆可</button>
-                <button type="button" data-space-thumb="lthumb" data-i18n="optSpaceThumbLeft" class="space-thumb-btn px-2.5 py-1 rounded-lg border border-slate-400/30 font-bold transition cursor-pointer">👈 只用左大拇指</button>
-                <button type="button" data-space-thumb="rthumb" data-i18n="optSpaceThumbRight" class="space-thumb-btn px-2.5 py-1 rounded-lg border border-slate-400/30 font-bold transition cursor-pointer">👉 只用右大拇指</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-col gap-2">
-            <div data-i18n="optFingerCommon" class="text-xs font-bold opacity-75">常見順手 / 小手微調（逐鍵選擇）</div>
-            <div id="finger-prefs-common" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-          </div>
-
-          <div class="flex flex-col gap-2">
-            <div data-i18n="optFingerLarge" class="text-xs font-bold opacity-75">大手慣用微調（逐鍵選擇）</div>
-            <div id="finger-prefs-large" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-          </div>
-
-          <div class="flex flex-col gap-2.5 pt-2 border-t border-slate-400/15">
-            <div class="flex items-center justify-between gap-2">
-              <div data-i18n="optFingerMiniTitle" class="text-xs font-bold opacity-75">自由自訂任意鍵位（點擊下方迷你鍵盤任一鍵）</div>
-              <span id="mini-kb-custom-count" class="text-[11px] opacity-65"></span>
-            </div>
-            <div class="rounded-xl p-3 border border-slate-400/20 overflow-x-auto" style="background:var(--bg-surface-alt);">
+        </details>
+        <details id="finger-settings">
+          <summary><span data-i18n="optFingerTitle">自訂指法</span><span id="mini-kb-custom-count"></span></summary>
+          <div class="finger-editor">
+            <div class="mini-keyboard-wrap rounded-xl p-3 border border-slate-400/20 overflow-x-auto" style="background:var(--bg-surface-alt);">
               <div id="mini-keyboard" dir="ltr" class="flex flex-col gap-1 items-start mx-auto" style="width: fit-content;"></div>
             </div>
             <div id="mini-kb-picker" class="rounded-xl p-3 border border-slate-400/25 flex flex-col gap-2 text-xs">
@@ -2754,10 +2684,30 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
               </div>
               <div id="mini-kb-finger-btns" class="hidden flex-wrap gap-1.5"></div>
             </div>
+            <div class="finger-actions">
+              <button id="btn-preset-standard" data-i18n="optFingerResetAll" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0 cursor-pointer">
+                ↺ 一鍵恢復標準教科書指法
+              </button>
+            </div>
           </div>
-        </div>
-
-        <div class="pt-4 border-t border-slate-400/20 flex items-center justify-between gap-4">
+        </details>
+        <details id="opt-visible-langs-box">
+          <summary>
+            <span data-i18n="optVisibleLangsTitle">🌐 顯示語言與鍵盤（預設僅本機語系＋英語）</span>
+            <span id="opt-visible-langs-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-300">2 / 18</span>
+          </summary>
+          <div class="mt-2.5 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-i18n="optVisibleLangsDesc" class="opacity-70">預設只顯示你的語系與英語，減少干擾；需要練習其他外語鍵盤時，隨時可在此解鎖全部 17 國或個別勾選。</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-visible-langs-all" data-i18n="optVisibleLangsAll" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition">解鎖全部 (18)</button>
+                <button id="btn-visible-langs-current" data-i18n="optVisibleLangsCurrent" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-emerald-500 font-bold transition">精簡（本機＋英語）</button>
+              </div>
+            </div>
+            <div id="opt-visible-langs-grid" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </details>
+        <div class="settings-action">
           <div>
             <div data-i18n="optReplayGuideTitle" class="font-bold">重看 15 秒 F / J 盲打新手引導</div>
             <div data-i18n="optReplayGuideDesc" class="text-xs opacity-65">隨時重新體驗基準鍵定位引導（適合給剛接觸盲打的學生練習）。</div>
@@ -2766,19 +2716,8 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
             👋 重看引導
           </button>
         </div>
-
-        <div class="pt-4 border-t border-slate-400/20 flex items-center justify-between gap-4">
-          <div>
-            <div data-i18n="optAboutTitle" class="font-bold">使用說明、隱私與開源授權 (About &amp; Guide)</div>
-            <div data-i18n="optAboutDesc" class="text-xs opacity-65">查看完整功能指南、離線使用方式、本機隱私保護與開放語料致謝。</div>
-          </div>
-          <button id="btn-opt-open-about" data-i18n="optAboutBtn" type="button" class="opt-action-btn px-4 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 font-bold text-sm transition shrink-0">
-            ℹ️ 說明／關於
-          </button>
-        </div>
-
-        <div class="pt-4 border-t border-slate-400/20 flex flex-col gap-3">
-          <div class="flex items-center justify-between gap-4">
+        <div class="settings-reset">
+          <div class="settings-action">
             <div>
               <div data-i18n="optResetTitle" class="font-bold text-rose-600">重置所有學習進度</div>
               <div data-i18n="optResetDesc" class="text-xs opacity-65">清除目前登入帳號的歷史紀錄、弱點統計與解鎖進度。</div>
@@ -4532,7 +4471,7 @@ const I18N = {
     navWords: '詞彙實戰',
     navReports: '學習報告',
     navOptions: '設定',
-    navTeacher: '👩‍🏫 作業／批改',
+    navTeacher: '作業／批改',
     navAbout: 'ℹ️ 說明',
     optAboutTitle: '使用說明、隱私與開源授權 (About & Guide)',
     optAboutDesc: '查看完整功能指南、離線使用方式、本機隱私保護與開放語料致謝。',
@@ -4757,7 +4696,7 @@ const I18N = {
     themeSubLight: '柔和淺色',
     themeSubDark: '深色護眼',
     themeSubAccess: '無障礙高對比',
-    optCustomThemeTitle: '🎨 自訂個人配色（專為視力需求與個人偏好設計）',
+    optCustomThemeTitle: '自訂配色',
     optCustomThemeDesc: '調整任一顏色立即套用並自動儲存，系統會即時計算 WCAG 閱讀對比度。',
     optColorBg: '背景色',
     optColorCard: '卡片底色',
@@ -4783,10 +4722,6 @@ const I18N = {
     timed30: '⏱️ 30 秒測驗',
     timed60: '⏱️ 1 分鐘測驗',
     timed180: '⏱️ 3 分鐘測驗',
-    optFingerLeftOnly: '🤚 純左手單手',
-    optFingerRightOnly: '✋ 純右手單手',
-    optActiveFingersTitle: '🖐️ 可用手指設定（支援缺指／單手自訂）',
-    optActiveFingersDesc: '點按任一手指即可停用並自動將其按鍵分配給最近可用手指；未指派到鍵位的手指與空手掌會自動隱藏。',
     optSpaceThumbLbl: '␣ 空白鍵 (Space) 慣用拇指：',
     optSpaceThumbBoth: '👍 雙大拇指皆可',
     optSpaceThumbLeft: '👈 只用左大拇指',
@@ -4899,7 +4834,7 @@ const I18N = {
     hwCopyLbLinkBtn: '🔗 複製英雄榜連結',
     hwCopyLbLinkDone: '✅ 已複製班級英雄榜連結！貼到 LINE／Google Classroom 全班點開即看排名。',
     classLbChallengeBtn: '🚀 我也要挑戰榜首！',
-    navMp: '🏁 多人對戰',
+    navMp: '多人對戰',
     mpTitle: '🏁 多人即時賽車對戰',
     mpSubtitle: '免安裝、零伺服器！房主開房分享房號或連結，2～20 人即時同步 3-2-1 飆速對決。',
     mpNickLbl: '你的賽車手暱稱',
@@ -4975,18 +4910,18 @@ const I18N = {
     repHistoryEmpty: '尚無練習紀錄',
 
     // 設定頁
-    optTitle: '練習設定 (Options)',
-    optKbLabel: '練習鍵盤（Target Keyboard）',
-    optUiLangLabel: '介面語言（UI Language，可與鍵盤不同）',
+    optTitle: '練習設定',
+    optKbLabel: '練習鍵盤',
+    optUiLangLabel: '介面語言',
     optVisibleLangsTitle: '🌐 自訂顯示的國家／語言（隱藏用不到的國家）',
     optVisibleLangsDesc: '勾選與你有關的國家，其餘國家會自動從鍵盤、介面與釋義選單中隱藏（隨時可再勾回）。',
     optVisibleLangsAll: '全選 (15)',
     optVisibleLangsCurrent: '只留目前使用中',
-    optThemeTitle: '介面護眼配色',
+    optThemeTitle: '介面配色',
     optThemeDesc: '挑選長時間練習最舒服的色彩風格，將自動記在目前登入帳號中。',
-    optSoundTitle: '音效回饋 (對應按鍵發音)',
+    optSoundTitle: '按鍵音效',
     optSoundDesc: '可選擇朗讀對應語音、每鍵專屬琴鍵音階，或清脆敲擊音；按錯發出低沉提示音。',
-    optSoundTest: '🔊 測試',
+    optSoundTest: '試聽',
     optVoiceMissingHtml: '<b>💡 目前瀏覽器與本機皆未偵測到 {lang} 語音</b>（自動改用敲擊音回饋）。如需母語發音：<br>・<b>首推免安裝（連網）</b>：直接改用 Windows 內建的 <b>Microsoft Edge</b> 開啟，免裝套件即支援全部 17 國雲端語音<br>・<b>Windows 10/11 本機語音</b>：按 <b>Win+I</b> 開啟設定 → 時間與語言 → 語音 → 往下滑「<b>管理語音</b>」→ 新增語音（安裝後重開瀏覽器；部分語系 Windows 未提供離線包）<br>・<b>macOS</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音',
     optVoiceTroubleshootTitle: '🛠️ 語音疑難排解：Windows 10/11 PowerShell 安裝離線語音包（可自選語言）',
     optVoiceTroubleshootDesc: '若在 Windows 10/11「設定」中找不到或無法安裝語音包，可以<b>系統管理員身分</b>開啟 PowerShell（按 <b>Win+X</b> → 終端機 (系統管理員)）貼上以下英文指令稿安裝，完成後<b>完全重開瀏覽器</b>（Chrome 可輸入 <code>chrome://restart</code>）。<br><b>✏️ 不必全裝 15 個語言</b>：只要保留 <code>$locales</code> 中你有興趣的語言行（把不需要的行刪除或在行首加上 <code>#</code> 註解）即可大幅節省下載時間。',
@@ -5005,35 +4940,35 @@ const I18N = {
     optEnZhDesc: '在英文詞彙實戰中，於單字下方顯示簡短繁體中文意思，邊練打字邊記單字。',
     optHandsTitle: '顯示浮動手形與指法連線',
     optHandsDesc: '雙手半透明輪廓停駐於正確基準鍵上，並以動態虛線箭頭引導伸展方向。',
-    optStrictTitle: '嚴格模式 (按錯不前進)',
-    optStrictDesc: '開啟時必須按下正確按鍵才會前進到下一鍵。',
+    optStrictTitle: '嚴格模式',
+    optStrictDesc: '按錯時停在原位，直到按對為止。',
     optUnlockAllTitle: '解鎖全部課程',
-    optUnlockAllDesc: '開啟後可直接標記全部 41 個按鍵為已解鎖狀態。',
-    optGamifyTitle: '遊戲化激勵模式 (連擊 / 星等 / 等級 / 徽章)',
-    optGamifyDesc: '開啟後提供連擊數、課程 1～3 星評分、過關彩帶、等級稱號與成就徽章；關閉則維持極簡護眼介面。',
-    optFingerTitle: '個人慣用指法設定',
+    optUnlockAllDesc: '不必依序過關，可直接選擇任何一課。',
+    optGamifyTitle: '遊戲化獎勵',
+    optGamifyDesc: '顯示連擊、星等、等級和徽章。',
+    optFingerTitle: '自訂指法',
     optFingerDesc: '先以標準教科書為基準，再依個人習慣逐鍵微調；鍵盤分色與浮動手形連線會同步更新。',
-    optFingerResetAll: '↺ 一鍵恢復標準教科書指法',
+    optFingerResetAll: '恢復標準指法',
     optFingerCommon: '常見順手 / 小手微調（逐鍵選擇）',
     optFingerLarge: '大手慣用微調（逐鍵選擇）',
     optFingerMiniTitle: '自由自訂任意鍵位（點擊下方迷你鍵盤任一鍵）',
-    optFingerMiniAllStd: '目前皆為標準教科書指法',
-    optFingerMiniCustomCnt: '目前已自訂 {n} 鍵',
-    optFingerMiniPrompt: '請點擊上方迷你鍵盤中的任意一個按鍵，即可指定手指',
+    optFingerMiniAllStd: '標準指法',
+    optFingerMiniCustomCnt: '已調整 {n} 鍵',
+    optFingerMiniPrompt: '先點上方的按鍵，再選擇要用哪根手指。',
     optFingerMiniResetKey: '恢復此鍵標準',
     optFingerStdTag: '（標準）',
-    optFingerCustomTag: '（已自訂）',
-    optFingerCurrent: '目前選取：',
-    optFingerAssign: '目前指法：',
-    optResetTitle: '重置所有學習進度',
+    optFingerCustomTag: '（自訂）',
+    optFingerCurrent: '按鍵 ',
+    optFingerAssign: '',
+    optResetTitle: '重置學習進度',
     optResetDesc: '清除目前登入帳號的歷史紀錄、弱點統計與解鎖進度。',
     optResetBtn: '重置進度',
     optResetConfirmText: '確定要清除目前帳號的所有學習紀錄與進度嗎？此操作無法復原。',
     optResetCancel: '取消',
     optResetConfirmBtn: '確定清除',
-    optReplayGuideTitle: '重看 15 秒 F / J 盲打新手引導',
-    optReplayGuideDesc: '隨時重新體驗基準鍵定位引導（適合給剛接觸盲打的學生練習）。',
-    optReplayGuideBtn: '👋 重看引導',
+    optReplayGuideTitle: 'F / J 定位練習',
+    optReplayGuideDesc: '用左右食指找到鍵盤上的兩個凸點。',
+    optReplayGuideBtn: '重看引導',
 
     // 15 秒 F/J 新手盲打引導
     obTitle: '👋 歡迎來到盲打第一課（15 秒上手）',
@@ -5134,7 +5069,7 @@ const I18N = {
     navWords: 'Words',
     navReports: 'Reports',
     navOptions: 'Options',
-    navTeacher: '👩‍🏫 Classroom',
+    navTeacher: 'Classroom',
     navAbout: 'ℹ️ Help',
     optAboutTitle: 'Quick Guide, Privacy & Open-Source Licenses',
     optAboutDesc: 'View feature guide, offline usage tips, local privacy promise, and open corpus credits.',
@@ -5385,10 +5320,6 @@ const I18N = {
     timed30: '⏱️ 30s Test',
     timed60: '⏱️ 60s Test',
     timed180: '⏱️ 3m Test',
-    optFingerLeftOnly: '🤚 Left-Hand Only',
-    optFingerRightOnly: '✋ Right-Hand Only',
-    optActiveFingersTitle: '🖐️ Active Fingers (Adaptive / Missing-Finger Support)',
-    optActiveFingersDesc: 'Click any finger to disable it and auto-reassign its keys to the nearest active finger. Unused fingers and empty palms are automatically hidden.',
     optSpaceThumbLbl: '␣ Spacebar Thumb:',
     optSpaceThumbBoth: '👍 Both Thumbs',
     optSpaceThumbLeft: '👈 Left Thumb Only',
@@ -5501,7 +5432,7 @@ const I18N = {
     hwCopyLbLinkBtn: '🔗 Copy Leaderboard Link',
     hwCopyLbLinkDone: '✅ Leaderboard link copied! Share it so the whole class can view the podium.',
     classLbChallengeBtn: '🚀 Challenge the Top Spot!',
-    navMp: '🏁 Multiplayer',
+    navMp: 'Multiplayer',
     mpTitle: '🏁 Live Multiplayer Typing Race',
     mpSubtitle: 'Zero setup! Host a room, share the 6-char code or link, and race 2–20 players live.',
     mpNickLbl: 'Your Racer Nickname',
@@ -5736,7 +5667,7 @@ const I18N = {
     navWords: '単語練習',
     navReports: '学習レポート',
     navOptions: '設定',
-    navTeacher: '👩‍🏫 課題・採点',
+    navTeacher: '課題・採点',
     navAbout: 'ℹ️ ヘルプ',
     optAboutTitle: '使い方・プライバシー・ライセンス',
     optAboutDesc: '機能ガイド、オフライン利用方法、プライバシー保護とオープンコーパスの謝辞を確認できます。',
@@ -5946,7 +5877,7 @@ const I18N = {
     modPetDog: 'おちゃめ柴犬',
     modPetDino: '暴走ちび恐竜',
     localLbTitle: '🏆 このPCのトップ10ランキング',
-    navMp: '🏁 対戦',
+    navMp: '対戦',
     mpTitle: '🏁 リアルタイム対戦レース',
     optGlossDesc: '自動：キーボードとUIが同じ言語なら非表示、異なる言語ならUI言語で訳を表示。任意の17言語も手動選択できます。',
     optZhEnTitle: '単語の下に英語訳を表示',
@@ -6080,7 +6011,7 @@ const I18N = {
     navWords: '낱말 연습',
     navReports: '학습 리포트',
     navOptions: '설정',
-    navTeacher: '👩‍🏫 과제·채점',
+    navTeacher: '과제·채점',
     navAbout: 'ℹ️ 도움말',
     optAboutTitle: '사용 설명서 · 개인정보 · 오픈소스 라이선스',
     optAboutDesc: '기능 안내, 오프라인 사용법, 로컬 저장 정책 및 오픈 코퍼스 출처를 확인하세요.',
@@ -6288,7 +6219,7 @@ const I18N = {
     modPetDog: '귀여운 시바견',
     modPetDino: '폭주 아기 공룡',
     localLbTitle: '🏆 이 PC TOP 10 명예의 전당',
-    navMp: '🏁 대전',
+    navMp: '대전',
     mpTitle: '🏁 실시간 멀티플레이어 타자 대전',
     optGlossDesc: '자동: 키보드와 UI 언어가 같으면 숨기고, 다르면 UI 언어로 뜻을 표시합니다. 원하는 17개 언어를 직접 고를 수도 있습니다.',
     optZhEnTitle: '단어 아래 영어 뜻 표시',
@@ -6422,7 +6353,7 @@ const I18N = {
     navWords: 'Palabras',
     navReports: 'Informes',
     navOptions: 'Ajustes',
-    navTeacher: '👩‍🏫 Clase / Tareas',
+    navTeacher: 'Clase / Tareas',
     navAbout: 'ℹ️ Ayuda',
     optAboutTitle: 'Guía rápida, privacidad y licencias',
     optAboutDesc: 'Consulta la guía de funciones, uso sin conexión, privacidad local y créditos de corpus.',
@@ -6605,7 +6536,7 @@ const I18N = {
     hwCopyLbLinkBtn: '🔗 Copy Leaderboard Link',
     hwCopyLbLinkDone: '✅ Leaderboard link copied! Share it so the whole class can view the podium.',
     classLbChallengeBtn: '🚀 Challenge the Top Spot!',
-    navMp: '🏁 Multiplayer',
+    navMp: 'Multiplayer',
     mpTitle: '🏁 Live Multiplayer Typing Race',
     mpSubtitle: 'Zero setup! Host a room, share the 6-char code or link, and race 2–20 players live.',
     mpNickLbl: 'Your Racer Nickname',
@@ -6867,6 +6798,20 @@ function t(key) {
   if (dict[key] !== undefined) return dict[key];
   if (I18N['en'] && I18N['en'][key] !== undefined) return I18N['en'][key];
   return I18N['zh-TW'][key] || key;
+}
+
+// 部分舊語言包把鍵數寫在譯文內。只在熱圖相關欄位代入實際數量。
+function heatmapText(key, total) {
+  const label = t(key);
+  if (key === 'repHeatMastered' && !label.includes('41')) {
+    return label.replace('{n}', `{n} / ${total}`);
+  }
+  if (key === 'repHeatTitle' && label.includes('41 клавиша')) {
+    const form = new Intl.PluralRules('ru').select(total);
+    const noun = {one:'клавиша', few:'клавиши', many:'клавиш'}[form];
+    return label.replace('41 клавиша', `${total} ${noun}`);
+  }
+  return label.replace('41 клавиши', `${total} клавиш`).replace('41', String(total));
 }
 
 function getFingerNameLocalized(zone) {
@@ -7203,10 +7148,6 @@ I18N.bn = {
   "timed30": "৩০ সেকেন্ড",
   "timed60": "১ মিনিট",
   "timed180": "৩ মিনিট",
-  "optFingerLeftOnly": "শুধু বাঁ হাত",
-  "optFingerRightOnly": "শুধু ডান হাত",
-  "optActiveFingersTitle": "সক্রিয় আঙুল",
-  "optActiveFingersDesc": "যেসব আঙুল ব্যবহার করেন সেগুলো বেছে নিন। অন্য কীগুলো নতুন করে ভাগ হবে।",
   "optSpaceThumbLbl": "স্পেস চাপার আঙুল",
   "optSpaceThumbBoth": "দুই বুড়ো আঙুল",
   "optSpaceThumbLeft": "বাঁ বুড়ো আঙুল",
@@ -7744,31 +7685,6 @@ const ZONE_LABELS = {
   rthumb: '右手大拇指'
 };
 
-// 常用差異鍵位分組（逐鍵快速微調，不強迫整包套用）
-const FINGER_QUICK_GROUPS = {
-  common: [
-    { code: 'KeyC',   label: 'ㄏ (C)',     choices: [{ zone: 'lm', text: '左手中指（標準）' }, { zone: 'li', text: '左手食指' }] },
-    { code: 'Digit6', label: 'ˊ (6)',     choices: [{ zone: 'ri', text: '右手食指（標準）' }, { zone: 'li', text: '左手食指' }] },
-    { code: 'KeyB',   label: 'ㄖ (B)',     choices: [{ zone: 'li', text: '左手食指（標準）' }, { zone: 'ri', text: '右手食指' }] },
-    { code: 'Space',  label: '一聲 (SPACE)', choices: [{ zone: 'thumb', text: '雙手大拇指（標準）' }, { zone: 'rthumb', text: '固定右手大拇指' }, { zone: 'lthumb', text: '固定左手大拇指' }] },
-    { code: 'KeyZ',   label: 'ㄈ (Z)',     choices: [{ zone: 'lp', text: '左手小指（標準）' }, { zone: 'lr', text: '左手無名指' }] },
-    { code: 'KeyX',   label: 'ㄌ (X)',     choices: [{ zone: 'lr', text: '左手無名指（標準）' }, { zone: 'lm', text: '左手中指' }] },
-    { code: 'Digit1', label: 'ㄅ (1)',     choices: [{ zone: 'lp', text: '左手小指（標準）' }, { zone: 'lr', text: '左手無名指' }] },
-    { code: 'Digit0', label: 'ㄢ (0)',     choices: [{ zone: 'rp', text: '右手小指（標準）' }, { zone: 'rr', text: '右手無名指' }] },
-    { code: 'Minus',  label: 'ㄦ (-)',     choices: [{ zone: 'rp', text: '右手小指（標準）' }, { zone: 'rr', text: '右手無名指' }] }
-  ],
-  largeHand: [
-    { code: 'Digit4', label: 'ˋ (4)',     choices: [{ zone: 'li', text: '左手食指（標準）' }, { zone: 'lm', text: '左手中指' }] },
-    { code: 'Digit3', label: 'ˇ (3)',     choices: [{ zone: 'lm', text: '左手中指（標準）' }, { zone: 'lr', text: '左手無名指' }] },
-    { code: 'Digit7', label: '˙ (7)',     choices: [{ zone: 'ri', text: '右手食指（標準）' }, { zone: 'rm', text: '右手中指' }] },
-    { code: 'Digit9', label: 'ㄞ (9)',     choices: [{ zone: 'rr', text: '右手無名指（標準）' }, { zone: 'rm', text: '右手中指' }] },
-    { code: 'KeyQ',   label: 'ㄆ (Q)',     choices: [{ zone: 'lp', text: '左手小指（標準）' }, { zone: 'lr', text: '左手無名指' }] },
-    { code: 'KeyP',   label: 'ㄣ (P)',     choices: [{ zone: 'rp', text: '右手小指（標準）' }, { zone: 'rr', text: '右手無名指' }] },
-    { code: 'Slash',  label: 'ㄥ (/)',     choices: [{ zone: 'rp', text: '右手小指（標準）' }, { zone: 'rr', text: '右手無名指' }] },
-    { code: 'KeyN',   label: 'ㄙ (N)',     choices: [{ zone: 'ri', text: '右手食指（標準）' }, { zone: 'li', text: '左手食指' }] }
-  ]
-};
-
 const ALL_FINGER_CHOICES = [
   'lp', 'lr', 'lm', 'li', 'lthumb', 'rthumb', 'ri', 'rm', 'rr', 'rp'
 ];
@@ -7942,49 +7858,12 @@ function isShiftEnabledLayout(layoutId = 'zhuyin') {
   return !!(pack && pack.shiftKeyOverrides && Object.keys(pack.shiftKeyOverrides).length > 0);
 }
 
-function buildOneHandOverrides(side) {
-  const ov = {};
-  const isLeft = side === 'left';
-  // 依物理欄位左→右均分給單手 4 指（小指 / 無名指 / 中指 / 食指），空白鍵給對應拇指
-  const cols = isLeft
-    ? [
-        ['Digit1','KeyQ','KeyA','KeyZ','ShiftLeft'],
-        ['Digit2','Digit3','KeyW','KeyE','KeyS','KeyD','KeyX','KeyC'],
-        ['Digit4','Digit5','Digit6','KeyR','KeyT','KeyY','KeyF','KeyG','KeyH','KeyV','KeyB','KeyN'],
-        ['Digit7','Digit8','Digit9','Digit0','Minus','Equal','KeyU','KeyI','KeyO','KeyP','BracketLeft','BracketRight','KeyJ','KeyK','KeyL','Semicolon','Quote','KeyM','Comma','Period','Slash','ShiftRight','Backspace','Enter']
-      ]
-    : [
-        ['Digit1','Digit2','Digit3','Digit4','Digit5','KeyQ','KeyW','KeyE','KeyR','KeyT','KeyA','KeyS','KeyD','KeyF','KeyG','KeyZ','KeyX','KeyC','KeyV','KeyB','ShiftLeft'],
-        ['Digit6','Digit7','KeyY','KeyU','KeyH','KeyJ','KeyN','KeyM'],
-        ['Digit8','Digit9','KeyI','KeyO','KeyK','KeyL','Comma','Period'],
-        ['Digit0','Minus','Equal','KeyP','BracketLeft','BracketRight','Semicolon','Quote','Slash','ShiftRight','Backspace','Enter']
-      ];
-  const zones = isLeft ? ['lp', 'lr', 'lm', 'li'] : ['ri', 'rm', 'rr', 'rp'];
-  cols.forEach((codes, idx) => {
-    codes.forEach(c => { ov[c] = zones[idx]; });
-  });
-  ov.Space = isLeft ? 'lthumb' : 'rthumb';
-  return ov;
-}
-
-function getOneHandMode(fingerOverrides) {
-  if (!fingerOverrides) return 'both';
-  const rSample = ['KeyJ', 'KeyK', 'KeyL'].map(c => fingerOverrides[c] || '');
-  if (rSample.every(z => z === 'lp' || z === 'lr' || z === 'lm' || z === 'li')) return 'left';
-  const lSample = ['KeyA', 'KeyS', 'KeyD'].map(c => fingerOverrides[c] || '');
-  if (lSample.every(z => z === 'rp' || z === 'rr' || z === 'rm' || z === 'ri')) return 'right';
-  return 'both';
-}
-
 function getRecommendedShiftCode(targetCode, fingerOverrides) {
-  const mode = getOneHandMode(fingerOverrides);
-  if (mode === 'left') return 'ShiftLeft';
-  if (mode === 'right') return 'ShiftRight';
-  const info = getEffectiveKeyInfo(targetCode, fingerOverrides);
-  const z = info ? info.zone : 'li';
-  // 左手鍵位 → 按右手小指 Right Shift；右手鍵位 → 按左手小指 Left Shift
-  const isLeftHand = (z === 'lp' || z === 'lr' || z === 'lm' || z === 'li' || z === 'lthumb');
-  return isLeftHand ? 'ShiftRight' : 'ShiftLeft';
+  const zone = getEffectiveKeyInfo(targetCode, fingerOverrides)?.zone || 'li';
+  const preferred = zone.startsWith('l') ? 'ShiftRight' : 'ShiftLeft';
+  const alternate = preferred === 'ShiftLeft' ? 'ShiftRight' : 'ShiftLeft';
+  // 逐鍵自訂後盡量避免同一指同時按目標鍵與 Shift。
+  return getEffectiveKeyInfo(preferred, fingerOverrides).zone === zone ? alternate : preferred;
 }
 
 function isKeyActiveInLayout(k, layoutId) {
@@ -8223,102 +8102,23 @@ function alignSpacebarToPhysicalSpan() {
   spaceEl.style.width = `${spanW}px`;
 }
 
-const ALL_10_FINGERS = ['lp', 'lr', 'lm', 'li', 'lthumb', 'rthumb', 'ri', 'rm', 'rr', 'rp'];
-function getAssignedCodesByFinger(fingerOverrides) {
-  const map = {};
-  ALL_10_FINGERS.forEach(f => { map[f] = []; });
-  const allCodes = [
-    ...KEY_ROWS.flat().map(k => k.code),
-    'ShiftLeft', 'ShiftRight', 'Backspace', 'Enter'
-  ];
-  let spaceShared = false;
-  allCodes.forEach(code => {
-    const eff = getEffectiveKeyInfo(code, fingerOverrides);
-    if (!eff) return;
-    if (eff.zone === 'thumb') {
-      spaceShared = true;
-    } else if (map[eff.zone]) {
-      map[eff.zone].push(code);
+function getAssignedCodesByFinger(codes, fingerOverrides) {
+  const map = Object.fromEntries(ALL_FINGER_CHOICES.map(id => [id, []]));
+  for (const code of codes) {
+    const zone = getEffectiveKeyInfo(code, fingerOverrides)?.zone;
+    if (zone === 'thumb') {
+      map.lthumb.push(code);
+      map.rthumb.push(code);
+    } else if (map[zone]) {
+      map[zone].push(code);
     }
-  });
-  const leftHasNonThumb = ['lp', 'lr', 'lm', 'li'].some(f => map[f].length > 0);
-  const rightHasNonThumb = ['ri', 'rm', 'rr', 'rp'].some(f => map[f].length > 0);
-  if (spaceShared) {
-    if (leftHasNonThumb || !rightHasNonThumb) map.lthumb.push('Space');
-    if (rightHasNonThumb || !leftHasNonThumb) map.rthumb.push('Space');
   }
   return map;
 }
 
-/**
- * 依停用的缺指清單，將原本屬於缺指的按鍵自動重配給實體距離最近的可用手指
- */
-function buildOverridesForActiveFingers(activeFingerIds, currentOverrides) {
-  const activeSet = new Set(activeFingerIds);
-  if (activeSet.size === 0) return currentOverrides || {};
-
-  // 預先定義各手指在鍵盤上的水平重心參考 X（0..11）
-  const fingerAnchorX = {
-    lp: 0.4, lr: 1.4, lm: 2.4, li: 3.8, lthumb: 4.3,
-    rthumb: 6.2, ri: 6.7, rm: 8.1, rr: 9.1, rp: 10.4
-  };
-  const activeNonThumb = ALL_10_FINGERS.filter(f => activeSet.has(f) && f !== 'lthumb' && f !== 'rthumb');
-  const activeList = ALL_10_FINGERS.filter(f => activeSet.has(f));
-
-  // 建立每個按鍵的大約水平位置 X
-  const codeX = { ShiftLeft: 0.0, ShiftRight: 10.6, Backspace: 11.2, Enter: 10.8, Space: 5.2 };
-  KEY_ROWS.forEach((row) => {
-    row.forEach((k, cIdx) => {
-      if (k.code !== 'Space') codeX[k.code] = cIdx + 0.4;
-    });
-  });
-
-  const pickNearest = (code, allowThumb) => {
-    const pool = (!allowThumb && activeNonThumb.length > 0) ? activeNonThumb : activeList;
-    const tx = codeX[code] !== undefined ? codeX[code] : 5;
-    let best = pool[0];
-    let bestDist = Infinity;
-    pool.forEach(f => {
-      const d = Math.abs((fingerAnchorX[f] ?? 5) - tx);
-      if (d < bestDist) { bestDist = d; best = f; }
-    });
-    return best;
-  };
-
-  const nextOv = { ...(currentOverrides || {}) };
-  const allCodes = [
-    ...KEY_ROWS.flat().map(k => k.code),
-    'ShiftLeft', 'ShiftRight', 'Backspace', 'Enter'
-  ];
-
-  allCodes.forEach(code => {
-    const eff = getEffectiveKeyInfo(code, nextOv);
-    if (!eff) return;
-    if (code === 'Space') {
-      const hasL = activeSet.has('lthumb');
-      const hasR = activeSet.has('rthumb');
-      if (hasL && hasR) {
-        delete nextOv.Space; // 雙拇指皆可用，恢復預設共用
-      } else if (hasL) {
-        nextOv.Space = 'lthumb';
-      } else if (hasR) {
-        nextOv.Space = 'rthumb';
-      } else {
-        nextOv.Space = pickNearest('Space', false);
-      }
-      return;
-    }
-    if (!activeSet.has(eff.zone)) {
-      nextOv[code] = pickNearest(code, false);
-    }
-  });
-
-  // 清除與標準相同者保持精簡
-  Object.keys(nextOv).forEach(c => {
-    const base = CODE_TO_KEY[c];
-    if (base && nextOv[c] === base.zone) delete nextOv[c];
-  });
-  return nextOv;
+function handSignature(fingerOverrides) {
+  const keyboard = document.getElementById('virtual-keyboard');
+  return JSON.stringify([keyboard?.dataset.builtLayout, fingerOverrides || {}]);
 }
 
 /**
@@ -8328,14 +8128,10 @@ function buildOverridesForActiveFingers(activeFingerIds, currentOverrides) {
  * 3. 若整隻手都沒有任何用到的手指，完全不繪製該手掌
  * 4. 若手指的按鍵已重新分配（如單手／缺指），只對分工改變的手指計算實際可見鍵位的幾何中心
  */
-function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
+function buildFloatingHandsSVG(fingerOverrides) {
   const effOverrides = (fingerOverrides !== undefined)
     ? fingerOverrides
     : ((typeof state !== 'undefined' && state.options && state.options.fingerOverrides) || {});
-  const effDisabled = Array.isArray(disabledFingers)
-    ? disabledFingers
-    : ((typeof state !== 'undefined' && state.options && Array.isArray(state.options.disabledFingers)) ? state.options.disabledFingers : []);
-  const disabledSet = new Set(effDisabled);
   alignSpacebarToPhysicalSpan();
   const svg = document.getElementById('floating-hands-svg');
   if (!svg) return;
@@ -8358,8 +8154,10 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
   const palmBotY = kSp.y + kSp.h * 0.68;
   const thumbBy = knuckleY + Math.round(kA.h * 0.56);
 
-  const assigned = getAssignedCodesByFinger(effOverrides);
-  const standard = getAssignedCodesByFinger({});
+  // 僅計算目前練習用的按鍵，排除其他配置及當前隱藏的功能鍵。
+  const codes = Array.from(document.querySelectorAll('#virtual-keyboard [data-code]:not(.hidden)'), el => el.dataset.code);
+  const assigned = getAssignedCodesByFinger(codes, effOverrides);
+  const standard = getAssignedCodesByFinger(codes, {});
   const stdPos = { lp: kA, lr: kS, lm: kD, li: kF, ri: kJ, rm: kK, rr: kL, rp: kSemi };
   const stdHomeCode = { lp: 'KeyA', lr: 'KeyS', lm: 'KeyD', li: 'KeyF', ri: 'KeyJ', rm: 'KeyK', rr: 'KeyL', rp: 'Semicolon' };
   const homeRowSet = new Set(['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon']);
@@ -8369,7 +8167,6 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
   // 只要手指仍負責自己的標準基準鍵（且非單手跨區接管多顆基準排鍵），休息指尖就穩停在基準鍵正中央（A S D F / J K L ;），
   // 避免僅微調數字排或上下排鍵位（例如小手預設）就把手指拉離基準排；缺指或失去基準鍵時才改用可見負責鍵中心平均。
   const computeFingerRestPos = (fid) => {
-    if (disabledSet.has(fid)) return null;
     const codes = assigned[fid];
     if (!codes.length) return null;
     const usual = standard[fid];
@@ -8409,12 +8206,8 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
       });
     });
 
-    const thumbAssigned = (assigned[thumbId] || []).length > 0;
-    const thumbExplicitlyDisabled = disabledSet.has(thumbId);
-    // 若整隻手完全無任何可用非拇指且大拇指也沒分配到鍵位 → 整隻手掌不畫
-    if (fingers.length === 0 && (!thumbAssigned || thumbExplicitlyDisabled)) return '';
-    // 自然手形優先：只要該手掌有畫出來，除非使用者明確停用該大拇指，否則正常畫出大拇指（就算 Space 指定給另一邊大拇指也不會變四指怪手！）
-    const showThumb = !thumbExplicitlyDisabled && (fingers.length > 0 || thumbAssigned);
+    const showThumb = assigned[thumbId].length > 0;
+    if (!fingers.length && !showThumb) return '';
 
     const xs = fingers.map(f => f.bx);
     const fallbackX = isLeft ? (kSp.x - kSp.w * 0.25) : (kSp.x + kSp.w * 0.25);
@@ -8430,10 +8223,9 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
 
     if (showThumb) {
       const tBx = isLeft ? (maxX - kA.w * 0.22) : (minX + kA.w * 0.22);
-      const tTx = isLeft
-        ? Math.max(tBx + kA.w * 0.42, kSp.x - kSp.w * 0.17)
-        : Math.min(tBx - kA.w * 0.42, kSp.x + kSp.w * 0.17);
-      // 空白鍵由一隻或兩隻拇指負責時仍保持自然分距。
+      // 手掌可能因跨區指派而變寬。空白鍵由單指負責時對準中央，雙拇指才分開。
+      const sharedSpace = assigned.lthumb.includes('Space') && assigned.rthumb.includes('Space');
+      const tTx = sharedSpace ? kSp.x + (isLeft ? -1 : 1) * kSp.w * 0.17 : kSp.x;
       const rest = assigned[thumbId].some(code => code !== 'Space') ? computeFingerRestPos(thumbId) : null;
       const thumbObj = { id: thumbId, tx: rest?.x ?? tTx, ty: rest?.y ?? (kSp.y + 1), bx: tBx, by: thumbBy, rT: fingerR * 1.04, rB: baseR * 1.08 };
       if (isLeft) fingers.push(thumbObj);
@@ -8461,7 +8253,7 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
     return `<g data-hand="${side}" opacity="0.92"><path class="palm-shape" d="${palmD}" stroke-width="1.8" stroke-linejoin="round" />${fHtml}</g>`;
   };
 
-  svg.dataset.handSig = JSON.stringify({ o: effOverrides || {}, d: effDisabled });
+  svg.dataset.handSig = handSignature(effOverrides);
   svg.innerHTML = buildHandData('left') + buildHandData('right');
 }
 
@@ -8483,10 +8275,9 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
 
   if (!showHands) return;
 
-  const effDisabled = (typeof state !== 'undefined' && state.options && Array.isArray(state.options.disabledFingers)) ? state.options.disabledFingers : [];
-  const sig = JSON.stringify({ o: fingerOverrides || {}, d: effDisabled });
+  const sig = handSignature(fingerOverrides);
   if (!handsSvg.querySelector('g[data-finger]') || handsSvg.dataset.handSig !== sig) {
-    buildFloatingHandsSVG(fingerOverrides, effDisabled);
+    buildFloatingHandsSVG(fingerOverrides);
   }
 
   const cs = getComputedStyle(document.documentElement);
@@ -35994,7 +35785,7 @@ const GLOBAL_I18N_EXTRA = {
   }
   const teacherLabels = {
     'zh-CN': {
-      navTeacher: '👩‍🏫 作业／批改', navAbout: 'ℹ️ 说明', hoverHint: '菜单', appTitle: '多语盲打入门',
+      navTeacher: '作业／批改', navAbout: 'ℹ️ 说明', hoverHint: '菜单', appTitle: '多语盲打入门',
       optAboutTitle: '使用说明、隐私与开源授权 (About & Guide)', optAboutDesc: '查看完整功能指南、离线使用方式、本机隐私保护与开放语料致谢。', optAboutBtn: 'ℹ️ 说明／关于',
       aboutModalTitle: 'ℹ️ 使用说明与关于 Typing Studio', aboutModalSub: '免费、零广告、100% 离线可用 — 全方位多语言打字练习工具。',
       aboutTabGuide: '📖 快速使用说明', aboutTabAbout: 'ℹ️ 关于、隐私与授权',
@@ -36003,7 +35794,7 @@ const GLOBAL_I18N_EXTRA = {
       guideCard2Title: '🌐 17×17×15 自由混搭与语言精简', guideCard2Body: '第 1 列“⌨️ 键盘”与“🌐 语系”完全独立，可自由混搭 17 国键盘、界面与词汇释义；也可在“设置”精简只显示常用语言。',
       gamifyModsBtn: '🧩 外挂模组', modGhostRacer: '幽灵对手赛跑',
       modPetCat: '捣蛋橘猫', modPetDog: '呆萌柴犬', modPetDino: '暴走小恐龙',
-      localLbTitle: '🏆 本机电脑 Top 10 龙虎榜', navMp: '🏁 多人对战', mpTitle: '🏁 多人实时赛车对战',
+      localLbTitle: '🏆 本机电脑 Top 10 龙虎榜', navMp: '多人对战', mpTitle: '🏁 多人实时赛车对战',
       guideCard3Title: '⌨️ 实体键位直读与输入法提醒', guideCard3Body: '直接读取物理键位；若系统输入法弹出选词框拦截，请切换回“英文／直接输入”模式即可顺畅练习。',
       guideCard4Title: '🖐️ 个人指法自定义与分键盘独立热图', guideCard4Body: '可在“设置”中微调大手／小手指法或点击 41 键迷你键盘改键，并在“学习报告”查看 17 国各自独立的 41 键热图与弱点特训。',
       guideCard5Title: '🎨 12 款护眼配色、全屏与专注收起', guideCard5Body: '提供浅色、深色护眼、高对比与色觉友善共 12 款主题；点“▲ 收起”或“⛶ 全屏”即可沉浸放大专注练习。',
@@ -36022,15 +35813,15 @@ const GLOBAL_I18N_EXTRA = {
       shareModalTitle: '🎨 分享战报与奖状工作室', shareStyleCert: '🎓 正式学园奖状', shareStyleGamer: '🔥 游戏段位战报', shareStyleLit: '📜 文青文章打卡',
       shareRatioLand: '🖥️ 横式 16:9', shareRatioStory: '📱 竖式 9:16', shareCopyImgBtn: '📋 复制图片', shareDownloadBtn: '📥 下载高清 PNG'
     },
-    'pt': { navTeacher: '👩‍🏫 Tarefas', navAbout: 'ℹ️ Ajuda', hwExitBtn: 'Sair', shareStyleCert: '🎓 Certificado', shareStyleGamer: '🔥 Rank Gamer', shareStyleLit: '📜 Cartão Literário' },
-    'id': { navTeacher: '👩‍🏫 Tugas', navAbout: 'ℹ️ Bantuan', hwExitBtn: 'Keluar', shareStyleCert: '🎓 Sertifikat', shareStyleGamer: '🔥 Peringkat', shareStyleLit: '📜 Kartu Teks' },
-    'vi': { navTeacher: '👩‍🏫 Bài tập', navAbout: 'ℹ️ Hướng dẫn', hwExitBtn: 'Thoát', shareStyleCert: '🎓 Chứng nhận', shareStyleGamer: '🔥 Xếp hạng', shareStyleLit: '📜 Thẻ bài viết' },
-    'de': { navTeacher: '👩‍🏫 Aufgaben', navAbout: 'ℹ️ Hilfe', hwExitBtn: 'Beenden', shareStyleCert: '🎓 Urkunde', shareStyleGamer: '🔥 Rang-Karte', shareStyleLit: '📜 Text-Karte' },
-    'it': { navTeacher: '👩‍🏫 Compiti', navAbout: 'ℹ️ Guida', hwExitBtn: 'Esci', shareStyleCert: '🎓 Attestato', shareStyleGamer: '🔥 Grado Gamer', shareStyleLit: '📜 Card Letteraria' },
-    'fr': { navTeacher: '👩‍🏫 Devoirs', navAbout: 'ℹ️ Aide', hwExitBtn: 'Quitter', shareStyleCert: '🎓 Certificat', shareStyleGamer: '🔥 Carte Rang', shareStyleLit: '📜 Carte Texte' },
-    'tr': { navTeacher: '👩‍🏫 Ödevler', navAbout: 'ℹ️ Yardım', hwExitBtn: 'Çıkış', shareStyleCert: '🎓 Sertifika', shareStyleGamer: '🔥 Rütbe Kartı', shareStyleLit: '📜 Metin Kartı' },
-    'ru': { navTeacher: '👩‍🏫 Задания', navAbout: 'ℹ️ Справка', hwExitBtn: 'Выход', shareStyleCert: '🎓 Сертификат', shareStyleGamer: '🔥 Ранг-карта', shareStyleLit: '📜 Карточка текста' },
-    'ar': { navTeacher: '👩‍🏫 الواجبات', navAbout: 'ℹ️ مساعدة', hwExitBtn: 'خروج', shareStyleCert: '🎓 شهادة', shareStyleGamer: '🔥 بطاقة تصنيف', shareStyleLit: '📜 بطاقة نص' }
+    'pt': { navTeacher: 'Tarefas', navAbout: 'ℹ️ Ajuda', hwExitBtn: 'Sair', shareStyleCert: '🎓 Certificado', shareStyleGamer: '🔥 Rank Gamer', shareStyleLit: '📜 Cartão Literário' },
+    'id': { navTeacher: 'Tugas', navAbout: 'ℹ️ Bantuan', hwExitBtn: 'Keluar', shareStyleCert: '🎓 Sertifikat', shareStyleGamer: '🔥 Peringkat', shareStyleLit: '📜 Kartu Teks' },
+    'vi': { navTeacher: 'Bài tập', navAbout: 'ℹ️ Hướng dẫn', hwExitBtn: 'Thoát', shareStyleCert: '🎓 Chứng nhận', shareStyleGamer: '🔥 Xếp hạng', shareStyleLit: '📜 Thẻ bài viết' },
+    'de': { navTeacher: 'Aufgaben', navAbout: 'ℹ️ Hilfe', hwExitBtn: 'Beenden', shareStyleCert: '🎓 Urkunde', shareStyleGamer: '🔥 Rang-Karte', shareStyleLit: '📜 Text-Karte' },
+    'it': { navTeacher: 'Compiti', navAbout: 'ℹ️ Guida', hwExitBtn: 'Esci', shareStyleCert: '🎓 Attestato', shareStyleGamer: '🔥 Grado Gamer', shareStyleLit: '📜 Card Letteraria' },
+    'fr': { navTeacher: 'Devoirs', navAbout: 'ℹ️ Aide', hwExitBtn: 'Quitter', shareStyleCert: '🎓 Certificat', shareStyleGamer: '🔥 Carte Rang', shareStyleLit: '📜 Carte Texte' },
+    'tr': { navTeacher: 'Ödevler', navAbout: 'ℹ️ Yardım', hwExitBtn: 'Çıkış', shareStyleCert: '🎓 Sertifika', shareStyleGamer: '🔥 Rütbe Kartı', shareStyleLit: '📜 Metin Kartı' },
+    'ru': { navTeacher: 'Задания', navAbout: 'ℹ️ Справка', hwExitBtn: 'Выход', shareStyleCert: '🎓 Сертификат', shareStyleGamer: '🔥 Ранг-карта', shareStyleLit: '📜 Карточка текста' },
+    'ar': { navTeacher: 'الواجبات', navAbout: 'ℹ️ مساعدة', hwExitBtn: 'خروج', shareStyleCert: '🎓 شهادة', shareStyleGamer: '🔥 بطاقة تصنيف', shareStyleLit: '📜 بطاقة نص' }
   };
   for (const [lang, obj] of Object.entries(teacherLabels)) {
     if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
@@ -36227,7 +36018,7 @@ const GLOBAL_I18N_EXTRA = {
       shareSpeedUnit: 'कुंजी/मि', shareCriteriaPrefix: 'मानक: ',
       gamifyModsBtn: '🧩 मॉड्स', modGhostRacer: 'घोस्ट रेसर ट्रैक',
       modPetCat: 'शरारती बिल्ली', modPetDog: 'प्यारा पिल्ला', modPetDino: 'नटखट डायनो',
-      localLbTitle: '🏆 लोकल टॉप 10 लीडरबोर्ड', navMp: '🏁 मल्टीप्लेयर', mpTitle: '🏁 लाइव मल्टीप्लेयर टाइपिंग रेस'
+      localLbTitle: '🏆 लोकल टॉप 10 लीडरबोर्ड', navMp: 'मल्टीप्लेयर', mpTitle: '🏁 लाइव मल्टीप्लेयर टाइपिंग रेस'
     },
     'th': {
       hudKbPrefix: 'แป้นพิมพ์', hudLangPrefix: 'ภาษา', headerCollapseBtn: '▲ ย่อ', headerExpandBtn: '▼ เมนู',
@@ -36247,7 +36038,7 @@ const GLOBAL_I18N_EXTRA = {
       shareSpeedUnit: 'ตัว/นาที', shareCriteriaPrefix: 'เกณฑ์: ',
       gamifyModsBtn: '🧩 ม็อดเสริม', modGhostRacer: 'สนามแข่งผีคู่แข่ง',
       modPetCat: 'แมวส้มจอมซน', modPetDog: 'น้องหมาชิบะ', modPetDino: 'ไดโนเสาร์ตัวป่วน',
-      localLbTitle: '🏆 อันดับท็อป 10 ของเครื่องนี้', navMp: '🏁 แข่งหลายคน', mpTitle: '🏁 แข่งพิมพ์ดีดเรียลไทม์หลายคน'
+      localLbTitle: '🏆 อันดับท็อป 10 ของเครื่องนี้', navMp: 'แข่งหลายคน', mpTitle: '🏁 แข่งพิมพ์ดีดเรียลไทม์หลายคน'
     }
   };
   for (const [lang, obj] of Object.entries(latestUiAndGuides)) {
@@ -37011,7 +36802,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Copiar link do placar",
     "hwCopyLbLinkDone": "✅ Link do placar copiado! Compartilhe para que toda a turma veja o pódio.",
     "classLbChallengeBtn": "🚀 Desafiar o 1º lugar!",
-    "navMp": "🏁 Multijogador",
+    "navMp": "Multijogador",
     "mpTitle": "🏁 Corrida de digitação multijogador ao vivo",
     "mpSubtitle": "Sem configuração! Crie uma sala, compartilhe o código de 6 caracteres ou o link e corra ao vivo com 2–20 jogadores.",
     "mpNickLbl": "Seu apelido de corredor",
@@ -37243,7 +37034,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Copier le lien du classement",
     "hwCopyLbLinkDone": "✅ Lien du classement copié ! Partagez-le pour que toute la classe voie le podium.",
     "classLbChallengeBtn": "🚀 Défier la 1re place !",
-    "navMp": "🏁 Multijoueur",
+    "navMp": "Multijoueur",
     "mpTitle": "🏁 Course de dactylographie multijoueur en direct",
     "mpSubtitle": "Aucune configuration ! Créez un salon, partagez le code à 6 caractères ou le lien et affrontez 2 à 20 joueurs en direct.",
     "mpNickLbl": "Votre pseudo de coureur",
@@ -37475,7 +37266,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Bestenlisten-Link kopieren",
     "hwCopyLbLinkDone": "✅ Bestenlisten-Link kopiert! Teile ihn, damit die ganze Klasse das Podest sehen kann.",
     "classLbChallengeBtn": "🚀 Platz 1 herausfordern!",
-    "navMp": "🏁 Mehrspieler",
+    "navMp": "Mehrspieler",
     "mpTitle": "🏁 Live-Mehrspieler-Tipprennen",
     "mpSubtitle": "Ohne Einrichtung! Raum erstellen, 6-stelligen Code oder Link teilen und live mit 2–20 Spielern racen.",
     "mpNickLbl": "Dein Rennfahrer-Spitzname",
@@ -37707,7 +37498,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Copia Link Classifica",
     "hwCopyLbLinkDone": "✅ Link classifica copiato! Condividilo perché tutta la classe veda il podio.",
     "classLbChallengeBtn": "🚀 Sfida il 1° Posto!",
-    "navMp": "🏁 Multigiocatore",
+    "navMp": "Multigiocatore",
     "mpTitle": "🏁 Gara di Dattilografia Multigiocatore Live",
     "mpSubtitle": "Zero configurazione! Crea una stanza, condividi il codice a 6 caratteri o il link e gareggia dal vivo da 2 a 20 giocatori.",
     "mpNickLbl": "Il tuo Nickname da Pilota",
@@ -37939,7 +37730,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Liderlik Tablosu Bağlantısını Kopyala",
     "hwCopyLbLinkDone": "✅ Liderlik tablosu bağlantısı kopyalandı! Tüm sınıfın podyumu görmesi için paylaşın.",
     "classLbChallengeBtn": "🚀 Zirveye Meydan Oku!",
-    "navMp": "🏁 Çok Oyunculu",
+    "navMp": "Çok Oyunculu",
     "mpTitle": "🏁 Canlı Çok Oyunculu Yazma Yarışı",
     "mpSubtitle": "Kurulum yok! Bir oda kurun, 6 haneli kodu veya bağlantıyı paylaşın ve 2–20 oyuncuyla canlı yarışın.",
     "mpNickLbl": "Yarışçı Takma Adın",
@@ -38171,7 +37962,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Salin Tautan Papan Peringkat",
     "hwCopyLbLinkDone": "✅ Tautan papan peringkat disalin! Bagikan agar seluruh kelas bisa melihat podium.",
     "classLbChallengeBtn": "🚀 Tantang Peringkat Teratas!",
-    "navMp": "🏁 Multipemain",
+    "navMp": "Multipemain",
     "mpTitle": "🏁 Balapan Mengetik Multipemain Langsung",
     "mpSubtitle": "Tanpa pengaturan! Buat ruang, bagikan kode 6-karakter atau tautan, dan balapan langsung 2–20 pemain.",
     "mpNickLbl": "Nama Panggilan Pembalap",
@@ -38403,7 +38194,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Sao chép liên kết Bảng xếp hạng",
     "hwCopyLbLinkDone": "✅ Đã sao chép liên kết bảng xếp hạng! Chia sẻ để cả lớp cùng xem bục vinh quang.",
     "classLbChallengeBtn": "🚀 Thách đấu Ngôi đầu!",
-    "navMp": "🏁 Đấu nhiều người",
+    "navMp": "Đấu nhiều người",
     "mpTitle": "🏁 Đua gõ phím Trực tuyến Nhiều người chơi",
     "mpSubtitle": "Không cần cài đặt! Tạo phòng, chia sẻ mã 6 ký tự hoặc liên kết và đua trực tiếp 2–20 người.",
     "mpNickLbl": "Biệt danh tay đua của bạn",
@@ -38635,7 +38426,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Копировать ссылку рейтинга",
     "hwCopyLbLinkDone": "✅ Ссылка на рейтинг скопирована! Поделитесь ею, чтобы весь класс увидел пьедестал.",
     "classLbChallengeBtn": "🚀 Бросить вызов лидеру!",
-    "navMp": "🏁 Мультиплеер",
+    "navMp": "Мультиплеер",
     "mpTitle": "🏁 Онлайн-гонки по набору текста",
     "mpSubtitle": "Без настройки! Создайте комнату, поделитесь 6-значным кодом или ссылкой и соревнуйтесь вживую (2–20 игроков).",
     "mpNickLbl": "Ваш ник гонщика",
@@ -38867,7 +38658,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 نسخ رابط لوحة الصدارة",
     "hwCopyLbLinkDone": "✅ تم نسخ رابط لوحة الصدارة! شاركه ليطّلع الفصل كله على منصة التتويج.",
     "classLbChallengeBtn": "🚀 تحدَّ المركز الأول!",
-    "navMp": "🏁 اللعب الجماعي",
+    "navMp": "اللعب الجماعي",
     "mpTitle": "🏁 سباق الطباعة الجماعي المباشر",
     "mpSubtitle": "بلا إعداد! أنشئ غرفة وشارك الرمز من 6 أحرف أو الرابط، وتسابق مع 2–20 لاعباً مباشرة.",
     "mpNickLbl": "لقبك في السباق",
@@ -38925,7 +38716,7 @@ const GLOBAL_I18N_EXTRA = {
     "kbJaRomajiFull": "🇯🇵 जापानी (Romaji इनपुट)",
     "kbKo2SetFull": "🇰🇷 कोरियाई (2-Set हंगुल)",
     "kbEsQwertyFull": "🇪🇸 स्पेनिश कीबोर्ड (ES-QWERTY)",
-    "navTeacher": "👩‍🏫 क्लासरूम",
+    "navTeacher": "क्लासरूम",
     "navAbout": "ℹ️ सहायता",
     "optAboutTitle": "त्वरित गाइड, गोपनीयता और ओपन-सोर्स लाइसेंस",
     "optAboutDesc": "सुविधा गाइड, ऑफ़लाइन उपयोग सुझाव, स्थानीय गोपनीयता वादा और ओपन कॉर्पस श्रेय देखें।",
@@ -39335,7 +39126,7 @@ const GLOBAL_I18N_EXTRA = {
     "kbJaRomajiFull": "🇯🇵 ญี่ปุ่น (พิมพ์แบบ Romaji)",
     "kbKo2SetFull": "🇰🇷 เกาหลี (ฮันกึล 2-Set)",
     "kbEsQwertyFull": "🇪🇸 แป้นพิมพ์สเปน (ES-QWERTY)",
-    "navTeacher": "👩‍🏫 ห้องเรียน",
+    "navTeacher": "ห้องเรียน",
     "navAbout": "ℹ️ ช่วยเหลือ",
     "optAboutTitle": "คู่มือฉบับย่อ ความเป็นส่วนตัว และสัญญาอนุญาตโอเพนซอร์ส",
     "optAboutDesc": "ดูคู่มือฟีเจอร์ เคล็ดลับการใช้งานออฟไลน์ คำมั่นสัญญาความเป็นส่วนตัวในเครื่อง และเครดิตคลังคำเปิด",
@@ -39779,52 +39570,23 @@ const GLOBAL_I18N_EXTRA = {
 // === PHASE_2_ACCESSIBILITY_AND_LEARNING_I18N ===
 (function () {
   const phase2Patch = {
-    'zh-CN': { optFingerLeftOnly: '🤚 纯左手单手', optFingerRightOnly: '✋ 纯右手单手', dailyGoalTitle: '🔥 今日练习目标', mistakeBookTitle: '📖 错字单词本', mistakeBookEmpty: '目前没有错字记录，继续保持！', mistakeBookCount: '已自动收录 {n} 个易错单词，可一键特训复习', mistakePracticeBtn: '📖 错字特训', mistakeClearBtn: '清除', mobilePortraitTip: '📱 建议将手机横屏触控练习，或在电脑打开体验完整十指盲打！' },
-    'ja':    { optFingerLeftOnly: '🤚 左手のみ配列', optFingerRightOnly: '✋ 右手のみ配列', dailyGoalTitle: '🔥 今日の練習目標', mistakeBookTitle: '📖 ミス単語帳', mistakeBookEmpty: 'ミスした単語はまだありません！', mistakeBookCount: '{n} 個の苦手単語を自動記録（クリックで集中復習）', mistakePracticeBtn: '📖 苦手単語を特訓', mistakeClearBtn: 'クリア', mobilePortraitTip: '📱 スマホを横向きにしてタッチ練習するか、PCで10本指練習をお楽しみください！' },
-    'ko':    { optFingerLeftOnly: '🤚 왼손 전용', optFingerRightOnly: '✋ 오른손 전용', dailyGoalTitle: '🔥 오늘의 연습 목표', mistakeBookTitle: '📖 오답 단어장', mistakeBookEmpty: '아직 틀린 단어가 없습니다!', mistakeBookCount: '자주 틀린 단어 {n}개 자동 저장됨', mistakePracticeBtn: '📖 오답 집중 연습', mistakeClearBtn: '지우기', mobilePortraitTip: '📱 가로 모드로 터치 연습하거나 PC에서 10손가락 타자를 연습해 보세요!' },
-    'es':    { optFingerLeftOnly: '🤚 Solo mano izq.', optFingerRightOnly: '✋ Solo mano der.', dailyGoalTitle: '🔥 Meta diaria', mistakeBookTitle: '📖 Cuaderno de errores', mistakeBookEmpty: '¡Sin palabras falladas todavía!', mistakeBookCount: '{n} palabras guardadas para repasar', mistakePracticeBtn: '📖 Repasar errores', mistakeClearBtn: 'Limpiar', mobilePortraitTip: '📱 Gira el móvil a horizontal o ábrelo en PC para mecanografía de 10 dedos.' },
-    'pt':    { optFingerLeftOnly: '🤚 Só mão esq.', optFingerRightOnly: '✋ Só mão dir.', dailyGoalTitle: '🔥 Meta diária', mistakeBookTitle: '📖 Caderno de erros', mistakeBookEmpty: 'Nenhuma palavra errada ainda!', mistakeBookCount: '{n} palavras salvas para revisão', mistakePracticeBtn: '📖 Revisar erros', mistakeClearBtn: 'Limpar', mobilePortraitTip: '📱 Gire o celular na horizontal ou abra no PC para digitar com 10 dedos!' },
-    'fr':    { optFingerLeftOnly: '🤚 Main gauche seule', optFingerRightOnly: '✋ Main droite seule', dailyGoalTitle: '🔥 Objectif du jour', mistakeBookTitle: '📖 Carnet d’erreurs', mistakeBookEmpty: 'Aucun mot raté pour l’instant !', mistakeBookCount: '{n} mots enregistrés pour révision', mistakePracticeBtn: '📖 Réviser erreurs', mistakeClearBtn: 'Effacer', mobilePortraitTip: '📱 Passez en mode paysage ou ouvrez sur PC pour la frappe à 10 doigts !' },
-    'de':    { optFingerLeftOnly: '🤚 Nur linke Hand', optFingerRightOnly: '✋ Nur rechte Hand', dailyGoalTitle: '🔥 Tagesziel', mistakeBookTitle: '📖 Fehler-Wortliste', mistakeBookEmpty: 'Noch keine Fehlerwörter — weiter so!', mistakeBookCount: '{n} Fehlerwörter zum gezielten Üben', mistakePracticeBtn: '📖 Fehler üben', mistakeClearBtn: 'Leeren', mobilePortraitTip: '📱 Querformat für Touch-Tippen nutzen oder am PC mit 10 Fingern üben!' },
-    'it':    { optFingerLeftOnly: '🤚 Solo mano sin.', optFingerRightOnly: '✋ Solo mano des.', dailyGoalTitle: '🔥 Obiettivo giornaliero', mistakeBookTitle: '📖 Quaderno errori', mistakeBookEmpty: 'Nessuna parola sbagliata finora!', mistakeBookCount: '{n} parole salvate per il ripasso', mistakePracticeBtn: '📖 Ripassa errori', mistakeClearBtn: 'Pulisci', mobilePortraitTip: '📱 Ruota in orizzontale o apri su PC per la dattilografia a 10 dita!' },
-    'tr':    { optFingerLeftOnly: '🤚 Sadece Sol El', optFingerRightOnly: '✋ Sadece Sağ El', dailyGoalTitle: '🔥 Günlük Hedef', mistakeBookTitle: '📖 Hata Defteri', mistakeBookEmpty: 'Henüz yanlış kelime yok — harika!', mistakeBookCount: 'Tekrar için {n} kelime kaydedildi', mistakePracticeBtn: '📖 Hataları Çalış', mistakeClearBtn: 'Temizle', mobilePortraitTip: '📱 Yatay moda çevirin veya 10 parmak pratik için bilgisayarda açın!' },
-    'id':    { optFingerLeftOnly: '🤚 Khusus Tangan Kiri', optFingerRightOnly: '✋ Khusus Tangan Kanan', dailyGoalTitle: '🔥 Target Harian', mistakeBookTitle: '📖 Buku Kata Salah', mistakeBookEmpty: 'Belum ada kata yang salah!', mistakeBookCount: '{n} kata tersimpan untuk latihan ulang', mistakePracticeBtn: '📖 Latih Kata Salah', mistakeClearBtn: 'Hapus', mobilePortraitTip: '📱 Putar ponsel ke lanskap atau buka di komputer untuk mengetik 10 jari!' },
-    'vi':    { optFingerLeftOnly: '🤚 Chỉ tay trái', optFingerRightOnly: '✋ Chỉ tay phải', dailyGoalTitle: '🔥 Mục tiêu hôm nay', mistakeBookTitle: '📖 Sổ từ hay gõ sai', mistakeBookEmpty: 'Chưa có từ gõ sai nào — rất tốt!', mistakeBookCount: 'Đã lưu {n} từ hay sai để ôn tập', mistakePracticeBtn: '📖 Ôn từ sai', mistakeClearBtn: 'Xóa', mobilePortraitTip: '📱 Xoay ngang điện thoại hoặc mở trên máy tính để luyện gõ 10 ngón!' },
-    'ru':    { optFingerLeftOnly: '🤚 Только левая рука', optFingerRightOnly: '✋ Только правая рука', dailyGoalTitle: '🔥 Цель на сегодня', mistakeBookTitle: '📖 Словарь ошибок', mistakeBookEmpty: 'Ошибок в словах пока нет!', mistakeBookCount: 'Сохранено слов для повторения: {n}', mistakePracticeBtn: '📖 Повторить ошибки', mistakeClearBtn: 'Очистить', mobilePortraitTip: '📱 Поверните телефон горизонтально или откройте на ПК для 10-пальцевой печати!' },
-    'ar':    { optFingerLeftOnly: '🤚 اليد اليسرى فقط', optFingerRightOnly: '✋ اليد اليمنى فقط', dailyGoalTitle: '🔥 هدف اليوم', mistakeBookTitle: '📖 دفتر الأخطاء', mistakeBookEmpty: 'لا توجد أخطاء بعد — أحسنت!', mistakeBookCount: 'تم حفظ {n} كلمة للمراجعة المركزة', mistakePracticeBtn: '📖 مراجعة الأخطاء', mistakeClearBtn: 'مسح', mobilePortraitTip: '📱 أدر الهاتف أفقياً أو افتح الموقع على الحاسوب للطباعة بـ 10 أصابع!' },
-    'hi':    { optFingerLeftOnly: '🤚 केवल बायाँ हाथ', optFingerRightOnly: '✋ केवल दायाँ हाथ', dailyGoalTitle: '🔥 दैनिक अभ्यास लक्ष्य', mistakeBookTitle: '📖 गलती शब्द पुस्तिका', mistakeBookEmpty: 'अभी तक कोई गलत शब्द नहीं!', mistakeBookCount: 'पुनरावृत्ति के लिए {n} शब्द सहेजे गए', mistakePracticeBtn: '📖 गलतियाँ दोहराएँ', mistakeClearBtn: 'साफ़ करें', mobilePortraitTip: '📱 फ़ोन को लैंडस्केप मोड में घुमाएँ या 10-उंगली अभ्यास के लिए कंप्यूटर पर खोलें!' },
-    'th':    { optFingerLeftOnly: '🤚 มือซ้ายข้างเดียว', optFingerRightOnly: '✋ มือขวาข้างเดียว', dailyGoalTitle: '🔥 เป้าหมายวันนี้', mistakeBookTitle: '📖 สมุดคำที่พิมพ์ผิด', mistakeBookEmpty: 'ยังไม่มีคำที่พิมพ์ผิด เยี่ยมมาก!', mistakeBookCount: 'บันทึกคำที่ผิด {n} คำสำหรับฝึกทบทวน', mistakePracticeBtn: '📖 ฝึกคำที่ผิด', mistakeClearBtn: 'ล้าง', mobilePortraitTip: '📱 แนะนำให้หมุนมือถือเป็นแนวนอน หรือเปิดบนคอมพิวเตอร์เพื่อฝึกพิมพ์สัมผัส 10 นิ้ว!' }
+    'zh-CN': { dailyGoalTitle: '🔥 今日练习目标', mistakeBookTitle: '📖 错字单词本', mistakeBookEmpty: '目前没有错字记录，继续保持！', mistakeBookCount: '已自动收录 {n} 个易错单词，可一键特训复习', mistakePracticeBtn: '📖 错字特训', mistakeClearBtn: '清除', mobilePortraitTip: '📱 建议将手机横屏触控练习，或在电脑打开体验完整十指盲打！' },
+    'ja':    { dailyGoalTitle: '🔥 今日の練習目標', mistakeBookTitle: '📖 ミス単語帳', mistakeBookEmpty: 'ミスした単語はまだありません！', mistakeBookCount: '{n} 個の苦手単語を自動記録（クリックで集中復習）', mistakePracticeBtn: '📖 苦手単語を特訓', mistakeClearBtn: 'クリア', mobilePortraitTip: '📱 スマホを横向きにしてタッチ練習するか、PCで10本指練習をお楽しみください！' },
+    'ko':    { dailyGoalTitle: '🔥 오늘의 연습 목표', mistakeBookTitle: '📖 오답 단어장', mistakeBookEmpty: '아직 틀린 단어가 없습니다!', mistakeBookCount: '자주 틀린 단어 {n}개 자동 저장됨', mistakePracticeBtn: '📖 오답 집중 연습', mistakeClearBtn: '지우기', mobilePortraitTip: '📱 가로 모드로 터치 연습하거나 PC에서 10손가락 타자를 연습해 보세요!' },
+    'es':    { dailyGoalTitle: '🔥 Meta diaria', mistakeBookTitle: '📖 Cuaderno de errores', mistakeBookEmpty: '¡Sin palabras falladas todavía!', mistakeBookCount: '{n} palabras guardadas para repasar', mistakePracticeBtn: '📖 Repasar errores', mistakeClearBtn: 'Limpiar', mobilePortraitTip: '📱 Gira el móvil a horizontal o ábrelo en PC para mecanografía de 10 dedos.' },
+    'pt':    { dailyGoalTitle: '🔥 Meta diária', mistakeBookTitle: '📖 Caderno de erros', mistakeBookEmpty: 'Nenhuma palavra errada ainda!', mistakeBookCount: '{n} palavras salvas para revisão', mistakePracticeBtn: '📖 Revisar erros', mistakeClearBtn: 'Limpar', mobilePortraitTip: '📱 Gire o celular na horizontal ou abra no PC para digitar com 10 dedos!' },
+    'fr':    { dailyGoalTitle: '🔥 Objectif du jour', mistakeBookTitle: '📖 Carnet d’erreurs', mistakeBookEmpty: 'Aucun mot raté pour l’instant !', mistakeBookCount: '{n} mots enregistrés pour révision', mistakePracticeBtn: '📖 Réviser erreurs', mistakeClearBtn: 'Effacer', mobilePortraitTip: '📱 Passez en mode paysage ou ouvrez sur PC pour la frappe à 10 doigts !' },
+    'de':    { dailyGoalTitle: '🔥 Tagesziel', mistakeBookTitle: '📖 Fehler-Wortliste', mistakeBookEmpty: 'Noch keine Fehlerwörter — weiter so!', mistakeBookCount: '{n} Fehlerwörter zum gezielten Üben', mistakePracticeBtn: '📖 Fehler üben', mistakeClearBtn: 'Leeren', mobilePortraitTip: '📱 Querformat für Touch-Tippen nutzen oder am PC mit 10 Fingern üben!' },
+    'it':    { dailyGoalTitle: '🔥 Obiettivo giornaliero', mistakeBookTitle: '📖 Quaderno errori', mistakeBookEmpty: 'Nessuna parola sbagliata finora!', mistakeBookCount: '{n} parole salvate per il ripasso', mistakePracticeBtn: '📖 Ripassa errori', mistakeClearBtn: 'Pulisci', mobilePortraitTip: '📱 Ruota in orizzontale o apri su PC per la dattilografia a 10 dita!' },
+    'tr':    { dailyGoalTitle: '🔥 Günlük Hedef', mistakeBookTitle: '📖 Hata Defteri', mistakeBookEmpty: 'Henüz yanlış kelime yok — harika!', mistakeBookCount: 'Tekrar için {n} kelime kaydedildi', mistakePracticeBtn: '📖 Hataları Çalış', mistakeClearBtn: 'Temizle', mobilePortraitTip: '📱 Yatay moda çevirin veya 10 parmak pratik için bilgisayarda açın!' },
+    'id':    { dailyGoalTitle: '🔥 Target Harian', mistakeBookTitle: '📖 Buku Kata Salah', mistakeBookEmpty: 'Belum ada kata yang salah!', mistakeBookCount: '{n} kata tersimpan untuk latihan ulang', mistakePracticeBtn: '📖 Latih Kata Salah', mistakeClearBtn: 'Hapus', mobilePortraitTip: '📱 Putar ponsel ke lanskap atau buka di komputer untuk mengetik 10 jari!' },
+    'vi':    { dailyGoalTitle: '🔥 Mục tiêu hôm nay', mistakeBookTitle: '📖 Sổ từ hay gõ sai', mistakeBookEmpty: 'Chưa có từ gõ sai nào — rất tốt!', mistakeBookCount: 'Đã lưu {n} từ hay sai để ôn tập', mistakePracticeBtn: '📖 Ôn từ sai', mistakeClearBtn: 'Xóa', mobilePortraitTip: '📱 Xoay ngang điện thoại hoặc mở trên máy tính để luyện gõ 10 ngón!' },
+    'ru':    { dailyGoalTitle: '🔥 Цель на сегодня', mistakeBookTitle: '📖 Словарь ошибок', mistakeBookEmpty: 'Ошибок в словах пока нет!', mistakeBookCount: 'Сохранено слов для повторения: {n}', mistakePracticeBtn: '📖 Повторить ошибки', mistakeClearBtn: 'Очистить', mobilePortraitTip: '📱 Поверните телефон горизонтально или откройте на ПК для 10-пальцевой печати!' },
+    'ar':    { dailyGoalTitle: '🔥 هدف اليوم', mistakeBookTitle: '📖 دفتر الأخطاء', mistakeBookEmpty: 'لا توجد أخطاء بعد — أحسنت!', mistakeBookCount: 'تم حفظ {n} كلمة للمراجعة المركزة', mistakePracticeBtn: '📖 مراجعة الأخطاء', mistakeClearBtn: 'مسح', mobilePortraitTip: '📱 أدر الهاتف أفقياً أو افتح الموقع على الحاسوب للطباعة بـ 10 أصابع!' },
+    'hi':    { dailyGoalTitle: '🔥 दैनिक अभ्यास लक्ष्य', mistakeBookTitle: '📖 गलती शब्द पुस्तिका', mistakeBookEmpty: 'अभी तक कोई गलत शब्द नहीं!', mistakeBookCount: 'पुनरावृत्ति के लिए {n} शब्द सहेजे गए', mistakePracticeBtn: '📖 गलतियाँ दोहराएँ', mistakeClearBtn: 'साफ़ करें', mobilePortraitTip: '📱 फ़ोन को लैंडस्केप मोड में घुमाएँ या 10-उंगली अभ्यास के लिए कंप्यूटर पर खोलें!' },
+    'th':    { dailyGoalTitle: '🔥 เป้าหมายวันนี้', mistakeBookTitle: '📖 สมุดคำที่พิมพ์ผิด', mistakeBookEmpty: 'ยังไม่มีคำที่พิมพ์ผิด เยี่ยมมาก!', mistakeBookCount: 'บันทึกคำที่ผิด {n} คำสำหรับฝึกทบทวน', mistakePracticeBtn: '📖 ฝึกคำที่ผิด', mistakeClearBtn: 'ล้าง', mobilePortraitTip: '📱 แนะนำให้หมุนมือถือเป็นแนวนอน หรือเปิดบนคอมพิวเตอร์เพื่อฝึกพิมพ์สัมผัส 10 นิ้ว!' }
   };
   for (const [lang, obj] of Object.entries(phase2Patch)) {
-    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
-      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
-      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
-    }
-    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
-  }
-})();
-
-
-// === ADAPTIVE_FINGERS_I18N ===
-(function () {
-  const adaptivePatch = {
-    'zh-CN': { optActiveFingersTitle: '🖐️ 可用手指设置（支持缺指／单手自定义）', optActiveFingersDesc: '点击任意手指即可停用并自动将其按键分配给最近可用手指；未指派按键的手指与空手掌会自动隐藏。' },
-    'ja':    { optActiveFingersTitle: '🖐️ 使用する指の設定（欠損指・片手対応）', optActiveFingersDesc: '指をクリックして無効化するとキーが最寄りの指へ自動再配置され、未使用の指や手のひらは自動的に非表示になります。' },
-    'ko':    { optActiveFingersTitle: '🖐️ 사용 가능한 손가락 설정 (한손·맞춤 지원)', optActiveFingersDesc: '손가락을 클릭해 비활성화하면 해당 키가 가장 가까운 손가락으로 자동 재배치되며, 미사용 손가락과 손바닥은 숨겨집니다.' },
-    'es':    { optActiveFingersTitle: '🖐️ Dedos activos (adaptable / una mano)', optActiveFingersDesc: 'Haz clic en cualquier dedo para desactivarlo y reasignar sus teclas al dedo más cercano. Los dedos y palmas sin uso se ocultan.' },
-    'pt':    { optActiveFingersTitle: '🖐️ Dedos ativos (adaptável / uma mão)', optActiveFingersDesc: 'Clique em qualquer dedo para desativá-lo e redistribuir suas teclas para o dedo mais próximo. Dedos e palmas sem uso ficam ocultos.' },
-    'fr':    { optActiveFingersTitle: '🖐️ Doigts actifs (adaptatif / une main)', optActiveFingersDesc: 'Cliquez sur un doigt pour le désactiver et réattribuer ses touches au doigt le plus proche. Les doigts et paumes inutilisés sont masqués.' },
-    'de':    { optActiveFingersTitle: '🖐️ Aktive Finger (adaptiv / einhändig)', optActiveFingersDesc: 'Klicke auf einen Finger, um ihn zu deaktivieren und seine Tasten dem nächsten Finger zuzuweisen. Ungenutzte Finger & Handflächen werden ausgeblendet.' },
-    'it':    { optActiveFingersTitle: '🖐️ Dita attive (adattivo / una mano)', optActiveFingersDesc: 'Clicca su un dito per disattivarlo e riassegnare i tasti al dito più vicino. Le dita e i palmi inutilizzati vengono nascosti.' },
-    'tr':    { optActiveFingersTitle: '🖐️ Aktif Parmaklar (uyarlanabilir / tek el)', optActiveFingersDesc: 'Bir parmağı devre dışı bırakmak ve tuşlarını en yakın parmağa aktarmak için tıklayın. Kullanılmayan parmak ve avuçlar gizlenir.' },
-    'id':    { optActiveFingersTitle: '🖐️ Jari Aktif (adaptif / satu tangan)', optActiveFingersDesc: 'Klik jari mana saja untuk menonaktifkan dan memindahkan tombolnya ke jari terdekat. Jari dan telapak tangan tak terpakai otomatis disembunyikan.' },
-    'vi':    { optActiveFingersTitle: '🖐️ Ngón tay sử dụng (hỗ trợ thiếu ngón / một tay)', optActiveFingersDesc: 'Nhấn vào ngón tay bất kỳ để tắt và tự động chuyển phím sang ngón gần nhất. Ngón tay và bàn tay không dùng sẽ tự ẩn.' },
-    'ru':    { optActiveFingersTitle: '🖐️ Активные пальцы (адаптивный / одной рукой)', optActiveFingersDesc: 'Нажмите на любой палец, чтобы отключить его и переназначить клавиши ближайшему пальцу. Неиспользуемые пальцы и ладонь скрываются.' },
-    'ar':    { optActiveFingersTitle: '🖐️ الأصابع النشطة (دعم مخصص / يد واحدة)', optActiveFingersDesc: 'انقر على أي إصبع لتعطيله وإعادة توزيع مفاتيحه لأقرب إصبع متاح. يتم إخفاء الأصابع والكف غير المستخدمة تلقائياً.' },
-    'hi':    { optActiveFingersTitle: '🖐️ सक्रिय उंगलियाँ (अनुकूलित / एक हाथ समर्थन)', optActiveFingersDesc: 'किसी भी उंगली को बंद करने और उसकी कुंजियों को निकटतम सक्रिय उंगली में सौंपने के लिए क्लिक करें। अप्रयुक्त उंगलियाँ और हथेली स्वतः छिप जाएँगी।' },
-    'th':    { optActiveFingersTitle: '🖐️ ตั้งค่านิ้วที่ใช้งานได้ (รองรับนิ้วไม่ครบ / มือเดียว)', optActiveFingersDesc: 'คลิกที่นิ้วใดก็ได้เพื่อปิดใช้งานและย้ายปุ่มไปยังนิ้วที่ใกล้ที่สุดอัตโนมัติ นิ้วและฝ่ามือที่ไม่ได้ใช้งานจะถูกซ่อนอัตโนมัติ' }
-  };
-  for (const [lang, obj] of Object.entries(adaptivePatch)) {
     if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
       if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
       else GLOBAL_I18N_EXTRA[lang] = { ...obj };
@@ -40912,24 +40674,24 @@ const GLOBAL_I18N_EXTRA = {
 // === V023_MINIMAL_UI_I18N ===
 (function () {
   const v023Patch = {
-    'zh-TW': { classroomMenuBtn: '教室與對戰', mistakeClearedMsg: '已清除錯字本', undoBtn: '復原' },
-    'en':    { classroomMenuBtn: 'Classroom', mistakeClearedMsg: 'Mistake notebook cleared', undoBtn: 'Undo' },
-    'zh-CN': { classroomMenuBtn: '教室与对战', mistakeClearedMsg: '已清除错字本', undoBtn: '撤销' },
-    'ja':    { classroomMenuBtn: '教室・対戦', mistakeClearedMsg: 'ミス帳をクリアしました', undoBtn: '元に戻す' },
-    'ko':    { classroomMenuBtn: '교실·대전', mistakeClearedMsg: '오답 노트를 비웠습니다', undoBtn: '실행 취소' },
-    'es':    { classroomMenuBtn: 'Aula y Duelo', mistakeClearedMsg: 'Cuaderno de errores borrado', undoBtn: 'Deshacer' },
-    'pt':    { classroomMenuBtn: 'Sala e Duelo', mistakeClearedMsg: 'Caderno de erros limpo', undoBtn: 'Desfazer' },
-    'id':    { classroomMenuBtn: 'Kelas & Balap', mistakeClearedMsg: 'Catatan kesalahan dibersihkan', undoBtn: 'Urungkan' },
-    'vi':    { classroomMenuBtn: 'Lớp & Đua', mistakeClearedMsg: 'Đã xóa sổ từ sai', undoBtn: 'Hoàn tác' },
-    'de':    { classroomMenuBtn: 'Klasse & Duell', mistakeClearedMsg: 'Fehlerheft geleert', undoBtn: 'Rückgängig' },
-    'fr':    { classroomMenuBtn: 'Classe & Duel', mistakeClearedMsg: 'Carnet d’erreurs effacé', undoBtn: 'Annuler' },
-    'it':    { classroomMenuBtn: 'Classe & Sfida', mistakeClearedMsg: 'Quaderno errori svuotato', undoBtn: 'Annulla' },
-    'tr':    { classroomMenuBtn: 'Sınıf & Yarış', mistakeClearedMsg: 'Hata defteri temizlendi', undoBtn: 'Geri Al' },
-    'ru':    { classroomMenuBtn: 'Класс и гонка', mistakeClearedMsg: 'Тетрадь ошибок очищена', undoBtn: 'Отменить' },
-    'ar':    { classroomMenuBtn: 'الفصل والسباق', mistakeClearedMsg: 'تم مسح دفتر الأخطاء', undoBtn: 'تراجع' },
-    'hi':    { classroomMenuBtn: 'कक्षा व रेस', mistakeClearedMsg: 'त्रुटि पुस्तिका साफ़ की गई', undoBtn: 'पूर्ववत करें' },
-    'th':    { classroomMenuBtn: 'ห้องเรียน', mistakeClearedMsg: 'ล้างสมุดคำผิดแล้ว', undoBtn: 'เลิกทำ' },
-    'bn':    { classroomMenuBtn: 'শ্রেণিকক্ষ', mistakeClearedMsg: 'ভুলের খাতা মুছে ফেলা হয়েছে', undoBtn: 'পূর্বাবস্থায়' }
+    'zh-TW': { mistakeClearedMsg: '已清除錯字本', undoBtn: '復原' },
+    'en':    { mistakeClearedMsg: 'Mistake notebook cleared', undoBtn: 'Undo' },
+    'zh-CN': { mistakeClearedMsg: '已清除错字本', undoBtn: '撤销' },
+    'ja':    { mistakeClearedMsg: 'ミス帳をクリアしました', undoBtn: '元に戻す' },
+    'ko':    { mistakeClearedMsg: '오답 노트를 비웠습니다', undoBtn: '실행 취소' },
+    'es':    { mistakeClearedMsg: 'Cuaderno de errores borrado', undoBtn: 'Deshacer' },
+    'pt':    { mistakeClearedMsg: 'Caderno de erros limpo', undoBtn: 'Desfazer' },
+    'id':    { mistakeClearedMsg: 'Catatan kesalahan dibersihkan', undoBtn: 'Urungkan' },
+    'vi':    { mistakeClearedMsg: 'Đã xóa sổ từ sai', undoBtn: 'Hoàn tác' },
+    'de':    { mistakeClearedMsg: 'Fehlerheft geleert', undoBtn: 'Rückgängig' },
+    'fr':    { mistakeClearedMsg: 'Carnet d’erreurs effacé', undoBtn: 'Annuler' },
+    'it':    { mistakeClearedMsg: 'Quaderno errori svuotato', undoBtn: 'Annulla' },
+    'tr':    { mistakeClearedMsg: 'Hata defteri temizlendi', undoBtn: 'Geri Al' },
+    'ru':    { mistakeClearedMsg: 'Тетрадь ошибок очищена', undoBtn: 'Отменить' },
+    'ar':    { mistakeClearedMsg: 'تم مسح دفتر الأخطاء', undoBtn: 'تراجع' },
+    'hi':    { mistakeClearedMsg: 'त्रुटि पुस्तिका साफ़ की गई', undoBtn: 'पूर्ववत करें' },
+    'th':    { mistakeClearedMsg: 'ล้างสมุดคำผิดแล้ว', undoBtn: 'เลิกทำ' },
+    'bn':    { mistakeClearedMsg: 'ভুলের খাতা মুছে ফেলা হয়েছে', undoBtn: 'পূর্বাবস্থায়' }
   };
   for (const [lang, obj] of Object.entries(v023Patch)) {
     if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
@@ -40947,7 +40709,7 @@ const GLOBAL_I18N_EXTRA = {
     'zh-TW': {
       visibleLangsAllBtn: '+ 解鎖更多語言與鍵盤（共 17 國）',
       visibleLangsCurrentBtn: '收合回精簡模式（本機＋英語）',
-      optVisibleLangsTitle: '🌐 顯示語言與鍵盤（預設僅本機語系＋英語）',
+      optVisibleLangsTitle: '自訂語言清單',
       optVisibleLangsDesc: '預設只顯示你的語系與英語，減少干擾；需要練習其他外語鍵盤時，隨時可在此解鎖全部 17 國或個別勾選。',
       optVisibleLangsAll: '解鎖全部 (18)',
       optVisibleLangsCurrent: '精簡（本機＋英語）'
@@ -54374,29 +54136,30 @@ function wrapCanvasText(ctx, text, maxWidth, maxLines = 8) {
   return lines;
 }
 
-function drawMiniHeatmapCanvas(ctx, { x, y, width, maxHeight = 260, keyStats, layout, dark = false }) {
+function drawMiniHeatmapCanvas(ctx, { x, y, width, maxHeight = 260, keyStats, weakKeys, layout, dark = false }) {
   if (typeof KEY_ROWS === 'undefined') return;
-  const rows = KEY_ROWS.slice(0, 4); // 前 4 排為 40 個字元鍵
+  const rows = getKeyRowsForLayout(layout);
   const gap = 6;
-  const keyW = Math.floor((width - gap * 10) / 11.4);
-  const keyH = Math.max(24, Math.min(Math.round(keyW * 0.72), Math.floor((maxHeight - gap * 3) / 4)));
-  const rowOffsets = [0, keyW * 0.35, keyW * 0.65, keyW * 1.1];
+  const offsets = [0, 0.35, 0.65, 1.1, 0];
+  const columns = Math.max(...rows.map((row, i) => row.length + offsets[i]));
+  const step = Math.floor((width + gap) / columns);
+  const keyW = step - gap;
+  const keyH = Math.min(Math.round(keyW * 0.72), Math.floor((maxHeight + gap) / rows.length) - gap);
 
   rows.forEach((row, rIdx) => {
     const rowY = y + rIdx * (keyH + gap);
-    const offsetX = x + (rowOffsets[rIdx] || 0);
+    const offsetX = x + step * offsets[rIdx];
     row.forEach((k, cIdx) => {
-      const kx = offsetX + cIdx * (keyW + gap);
-      const st = (keyStats && keyStats[k.code]) || null;
-      const total = st ? ((st.hits || 0) + (st.errs || 0)) : 0;
-      const acc = total > 0 ? Math.round(((st.hits || 0) / total) * 100) : null;
+      const w = k.wide ? 5 * step - gap : keyW;
+      const kx = k.wide ? x + (width - w) / 2 : offsetX + cIdx * step;
+      const {acc, mastered} = heatmapKeyStats(k.code, keyStats, weakKeys);
 
       let fill, stroke, fg;
       if (acc === null) {
         fill = dark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.16)';
         stroke = dark ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.38)';
         fg = dark ? '#94a3b8' : '#64748b';
-      } else if (acc >= 95) {
+      } else if (mastered) {
         fill = dark ? 'rgba(16,185,129,0.28)' : 'rgba(16,185,129,0.22)';
         stroke = '#10b981';
         fg = dark ? '#6ee7b7' : '#065f46';
@@ -54410,7 +54173,7 @@ function drawMiniHeatmapCanvas(ctx, { x, y, width, maxHeight = 260, keyStats, la
         fg = dark ? '#fda4af' : '#9f1239';
       }
 
-      drawRoundedRectPath(ctx, kx, rowY, keyW, keyH, 7);
+      drawRoundedRectPath(ctx, kx, rowY, w, keyH, 7);
       ctx.fillStyle = fill;
       ctx.fill();
       ctx.lineWidth = 1.5;
@@ -54424,7 +54187,7 @@ function drawMiniHeatmapCanvas(ctx, { x, y, width, maxHeight = 260, keyStats, la
       ctx.font = `700 ${Math.max(12, Math.round(keyH * 0.42))}px "Noto Sans TC","Segoe UI",sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(String(sym).slice(0, 2), kx + keyW / 2, rowY + keyH / 2 + 1);
+      ctx.fillText(k.wide ? 'SPACE' : String(sym), kx + w / 2, rowY + keyH / 2 + 1, w - 4);
     });
   });
 }
@@ -54571,7 +54334,7 @@ function renderCertificateCard(ctx, W, H, isStory, p, font) {
     ctx.fillText(k.value, bx + 22, by + (isStory ? 132 : 84));
   });
 
-  // 41 鍵熱圖區
+  // 鍵位熱圖區
   const heatY = isStory ? 740 : 344;
   const heatBoxH = isStory ? 540 : 284;
   drawRoundedRectPath(ctx, padX, heatY, W - padX * 2, heatBoxH, 18);
@@ -54583,14 +54346,14 @@ function renderCertificateCard(ctx, W, H, isStory, p, font) {
 
   ctx.fillStyle = '#334155';
   ctx.font = `800 ${isStory ? 28 : 17}px ${font}`;
-  ctx.fillText(p.lblHeatmap || '41-Key Mastery Heatmap', padX + 24, heatY + (isStory ? 48 : 34));
+  ctx.fillText(p.lblHeatmap || 'Key Mastery Heatmap', padX + 24, heatY + (isStory ? 48 : 34));
 
   drawMiniHeatmapCanvas(ctx, {
     x: padX + 24,
     y: heatY + (isStory ? 84 : 50),
     width: W - padX * 2 - 48,
     maxHeight: heatBoxH - (isStory ? 110 : 66),
-    keyStats: p.keyStats,
+    keyStats: p.keyStats, weakKeys: p.weakKeys,
     layout: p.layout,
     dark: false
   });
@@ -54744,7 +54507,7 @@ function renderGamerCard(ctx, W, H, isStory, p, font) {
     drawStatBar(padX + bw + 40, barY + 18, bw, p.lblSpeed || 'SPEED', `${p.speed}  ${p.timeStr ? '· ' + p.timeStr : '· 🔥' + (p.combo || 0)}`, Math.min(1, (Number(p.speed) || 0) / 220), '#0284c7', '#38bdf8');
   }
 
-  // 發光深色 41 鍵熱圖
+  // 發光深色 鍵位熱圖
   const heatY = isStory ? 720 : 284;
   const heatH = isStory ? 560 : 340;
   drawRoundedRectPath(ctx, padX, heatY, W - padX * 2, heatH, 20);
@@ -54756,14 +54519,14 @@ function renderGamerCard(ctx, W, H, isStory, p, font) {
 
   ctx.fillStyle = '#e2e8f0';
   ctx.font = `800 ${isStory ? 28 : 17}px ${font}`;
-  ctx.fillText(`🗺️ ${p.lblHeatmap || '41-KEY MASTERY RADAR'}`, padX + 24, heatY + (isStory ? 48 : 34));
+  ctx.fillText(`🗺️ ${p.lblHeatmap || 'KEY MASTERY RADAR'}`, padX + 24, heatY + (isStory ? 48 : 34));
 
   drawMiniHeatmapCanvas(ctx, {
     x: padX + 24,
     y: heatY + (isStory ? 86 : 56),
     width: W - padX * 2 - 48,
     maxHeight: heatH - (isStory ? 114 : 74),
-    keyStats: p.keyStats,
+    keyStats: p.keyStats, weakKeys: p.weakKeys,
     layout: p.layout,
     dark: true
   });
@@ -55230,12 +54993,12 @@ function renderHoloCard(ctx, W, H, isStory, p, font) {
 
     ctx.fillStyle = '#f1f5f9';
     ctx.font = `800 28px ${font}`;
-    ctx.fillText(`🗺️ ${p.lblHeatmap || '41-KEY MASTERY HEATMAP'}`, padX + 28, heatY + 52);
+    ctx.fillText(`🗺️ ${p.lblHeatmap || 'KEY MASTERY HEATMAP'}`, padX + 28, heatY + 52);
 
     drawMiniHeatmapCanvas(ctx, {
       x: padX + 26, y: heatY + 86,
       width: W - padX * 2 - 52, maxHeight: heatH - 114,
-      keyStats: p.keyStats, layout: p.layout, dark: true
+      keyStats: p.keyStats, weakKeys: p.weakKeys, layout: p.layout, dark: true
     });
 
     // 文章摘要或激勵語
@@ -55254,7 +55017,7 @@ function renderHoloCard(ctx, W, H, isStory, p, font) {
     const qLines = wrapCanvasText(ctx, qText, W - padX * 2 - 56, 4);
     qLines.forEach((ln, i) => ctx.fillText(ln, padX + 28, quoteBoxY + 68 + i * 44));
   } else {
-    // 橫式 16:9 緊湊高能佈局：左側雙圓環＋數據膠囊，右側霓虹 41 鍵熱圖
+    // 橫式 16:9 緊湊高能佈局：左側雙圓環＋數據膠囊，右側霓虹 鍵位熱圖
     const leftW = 368;
     const gaugeY = 296;
     const gr = 78;
@@ -55316,7 +55079,7 @@ function renderHoloCard(ctx, W, H, isStory, p, font) {
     ctx.fillText(p.criteriaText || '17 Languages · Offline Ready', padX + leftW / 2, 578, leftW - 20);
     ctx.textAlign = 'left';
 
-    // 右側霓虹 41 鍵熱圖大面板
+    // 右側霓虹 鍵位熱圖大面板
     const heatX = padX + leftW + 26;
     const heatW = W - heatX - padX;
     const heatY = 216;
@@ -55330,12 +55093,12 @@ function renderHoloCard(ctx, W, H, isStory, p, font) {
 
     ctx.fillStyle = '#f1f5f9';
     ctx.font = `800 17px ${font}`;
-    ctx.fillText(`🗺️ ${p.lblHeatmap || '41-KEY MASTERY HEATMAP'}`, heatX + 22, heatY + 36);
+    ctx.fillText(`🗺️ ${p.lblHeatmap || 'KEY MASTERY HEATMAP'}`, heatX + 22, heatY + 36);
 
     drawMiniHeatmapCanvas(ctx, {
       x: heatX + 20, y: heatY + 58,
       width: heatW - 40, maxHeight: heatH - 76,
-      keyStats: p.keyStats, layout: p.layout, dark: true
+      keyStats: p.keyStats, weakKeys: p.weakKeys, layout: p.layout, dark: true
     });
   }
 
@@ -55536,7 +55299,7 @@ function renderCyberCard(ctx, W, H, isStory, p, font) {
     ctx.fillText(c.unit, cx + 20, cy + (isStory ? 150 : 102));
   });
 
-  // 7. 賽博 41 鍵雷達熱圖
+  // 7. 賽博 鍵位雷達熱圖
   const heatY = isStory ? 702 : 336;
   const heatH = isStory ? 560 : 300;
   drawRoundedRectPath(ctx, padX, heatY, W - padX * 2, heatH, 18);
@@ -55548,12 +55311,12 @@ function renderCyberCard(ctx, W, H, isStory, p, font) {
 
   ctx.fillStyle = '#22d3ee';
   ctx.font = `900 ${isStory ? 26 : 16}px ui-monospace,${font}`;
-  ctx.fillText(`▶ ${p.lblHeatmap || '41-KEY NEURAL RADAR'}`, padX + 24, heatY + (isStory ? 46 : 34));
+  ctx.fillText(`▶ ${p.lblHeatmap || 'KEY NEURAL RADAR'}`, padX + 24, heatY + (isStory ? 46 : 34));
 
   drawMiniHeatmapCanvas(ctx, {
     x: padX + 24, y: heatY + (isStory ? 82 : 52),
     width: W - padX * 2 - 48, maxHeight: heatH - (isStory ? 110 : 68),
-    keyStats: p.keyStats, layout: p.layout, dark: true
+    keyStats: p.keyStats, weakKeys: p.weakKeys, layout: p.layout, dark: true
   });
 
   // 8. 底部驗證碼與網址
@@ -59968,6 +59731,8 @@ const defaultSavedData = {
 function normalizeUserData(parsed) {
   if (!parsed || typeof parsed !== 'object') return structuredClone(defaultSavedData);
   const legacyUnlocked = Math.max(1, Number(parsed.unlockedLesson) || 1);
+  // 舊版單手與停用手指的結果已存在逐鍵指派中。
+  const { disabledFingers, ...savedOptions } = parsed.options || {};
   const gRaw = parsed.gamificationData || {};
   return {
     ...structuredClone(defaultSavedData),
@@ -60044,7 +59809,7 @@ function normalizeUserData(parsed) {
     })(),
     options: {
       ...defaultSavedData.options,
-      ...(parsed.options || {}),
+      ...savedOptions,
       // Older profiles did not distinguish a manual selection from detection.
       uiPreference: validUiCode(parsed.options?.uiPreference ?? parsed.options?.uiLang) || 'auto',
       customTheme: {
@@ -60279,7 +60044,7 @@ function detectInitialLocaleOptions() {
 
 function loadProfilesStore() {
   try {
-    const raw = localStorage.getItem('offline:typingStudio:v028:' + PROFILES_STORAGE_KEY);
+    const raw = localStorage.getItem('offline:typingStudio:v029:' + PROFILES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object' && parsed.profiles && typeof parsed.profiles === 'object' && Object.keys(parsed.profiles).length > 0) {
@@ -60304,7 +60069,7 @@ function loadProfilesStore() {
 
     // 自動無痛遷移舊版單人進度至第一個帳號
     let migratedData = structuredClone(defaultSavedData);
-    const legacyRaw = localStorage.getItem('offline:typingStudio:v028:' + LEGACY_STORAGE_KEY);
+    const legacyRaw = localStorage.getItem('offline:typingStudio:v029:' + LEGACY_STORAGE_KEY);
     if (legacyRaw) {
       try {
         migratedData = normalizeUserData(JSON.parse(legacyRaw));
@@ -60424,7 +60189,7 @@ function persistData() {
     profilesStore.schemaVersion = DATA_SCHEMA_VERSION;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
-    localStorage.setItem('offline:typingStudio:v028:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
+    localStorage.setItem('offline:typingStudio:v029:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
@@ -62167,9 +61932,6 @@ function updateUI() {
   const hasSubLegend = !isLatin || layout === 'es_qwerty' || !!(activePackOv && Object.keys(activePackOv).length > 0);
   const wrapEn = document.getElementById('wrap-toggle-en-legends');
   if (wrapEn) wrapEn.classList.toggle('hidden', !hasSubLegend);
-  const optEnEl = document.getElementById('opt-en-legends');
-  const optEnLbl = optEnEl && (typeof optEnEl.closest === 'function' ? optEnEl.closest('label') : optEnEl.parentElement);
-  if (optEnLbl) optEnLbl.classList.toggle('hidden', !hasSubLegend);
   const bandPickerEl = document.getElementById('word-band-picker');
   if (bandPickerEl) {
     const { totalLen } = getWordBandMeta();
@@ -62230,6 +61992,14 @@ function updateUI() {
   updateKeyboardVisuals();
 }
 
+function heatmapKeyStats(code, stats, weaks) {
+  const hits = Number(stats?.[code]?.hits) || 0;
+  const errs = Math.max(Number(stats?.[code]?.errs) || 0, Number(weaks?.[code]) || 0);
+  const total = hits + errs;
+  const acc = total > 0 ? Math.round((hits / total) * 100) : null;
+  return {hits, errs, total, acc, mastered: hits >= 5 && acc >= 95};
+}
+
 function renderMasteryHeatmap() {
   const kbEl = document.getElementById('heatmap-keyboard');
   const masteredEl = document.getElementById('rep-heatmap-mastered');
@@ -62272,20 +62042,20 @@ function renderMasteryHeatmap() {
 
   const activeHeatRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(layout) : KEY_ROWS;
   const totalActiveKeys = activeHeatRows.flat().length;
+  for (const key of ['repHeatTitle', 'repExportDesc']) {
+    const label = document.querySelector(`#view-reports [data-i18n="${key}"]`);
+    if (label) label.textContent = heatmapText(key, totalActiveKeys);
+  }
   activeHeatRows.forEach((row, rIdx) => {
     const rEl = document.createElement('div');
     rEl.className = `flex items-center gap-1.5 ${offsets[rIdx]}`;
 
     row.forEach(k => {
-      const ks = stats[k.code] || {};
-      const hits = Number(ks.hits) || 0;
-      const errs = Math.max(Number(ks.errs) || 0, Number(weaks[k.code]) || 0);
-      const total = hits + errs;
-      const acc = total > 0 ? Math.round((hits / total) * 100) : null;
+      const {hits, errs, total, acc, mastered} = heatmapKeyStats(k.code, stats, weaks);
 
       let toneCls = 'bg-slate-400/10 border-slate-400/25 opacity-60';
       if (acc !== null) {
-        if (acc >= 95 && hits >= 5) {
+        if (mastered) {
           masteredCount++;
           toneCls = 'bg-emerald-500/25 border-emerald-500/60 text-emerald-700 dark:text-emerald-300';
         } else if (acc >= 85) {
@@ -62327,9 +62097,7 @@ function renderMasteryHeatmap() {
   });
 
   if (masteredEl) {
-    masteredEl.textContent = t('repHeatMastered')
-      .replace('{n}', String(masteredCount))
-      .replace('/ 41', `/ ${totalActiveKeys}`);
+    masteredEl.textContent = heatmapText('repHeatMastered', totalActiveKeys).replace('{n}', String(masteredCount));
   }
   if (detailEl) {
     detailEl.textContent = t('repHeatHint');
@@ -62415,14 +62183,8 @@ function exportReportCardPNG() {
   const stats = kbStats.keyStats || {};
   const weaks = kbStats.weakKeys || {};
   const activeCardRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(layout) : KEY_ROWS;
-  let masteredCount = 0;
-  activeCardRows.flat().forEach(k => {
-    const ks = stats[k.code] || {};
-    const hits = Number(ks.hits) || 0;
-    const errs = Math.max(Number(ks.errs) || 0, Number(weaks[k.code]) || 0);
-    const tot = hits + errs;
-    if (tot > 0 && Math.round((hits / tot) * 100) >= 95 && hits >= 5) masteredCount++;
-  });
+  const activeKeys = activeCardRows.flat();
+  const masteredCount = activeKeys.filter(k => heatmapKeyStats(k.code, stats, weaks).mastered).length;
 
   const now = new Date();
   const pad2 = n => String(n).padStart(2, '0');
@@ -62453,7 +62215,7 @@ function exportReportCardPNG() {
     { label: t('repTotalKeys'), val: totalKeys.toLocaleString(), color: fgMain },
     { label: t('repAvgSpeed'), val: `${avgSpeed} ${t('speedUnit')}`, color: '#0284c7' },
     { label: t('repAvgAcc'), val: avgAcc === null ? '—' : avgAcc + '%', color: '#10b981' },
-    { label: t('repHeatTitle').replace(/^🗺️\s*/, ''), val: `${masteredCount} / 41`, color: '#f59e0b' }
+    { label: heatmapText('repHeatTitle', activeKeys.length).replace(/^🗺️\s*/, ''), val: `${masteredCount} / ${activeKeys.length}`, color: '#f59e0b' }
   ];
   const kpiGap = 18;
   const kpiW = (W - 136 - kpiGap * 3) / 4;
@@ -62475,7 +62237,7 @@ function exportReportCardPNG() {
     ctx.fillText(item.val, x + 20, y + 72);
   });
 
-  // 41-Key Heatmap Container
+  // Heatmap Container
   const hmX = 68;
   const hmY = 266;
   const hmW = W - 136;
@@ -62505,7 +62267,7 @@ function exportReportCardPNG() {
     lx += ctx.measureText(lg.txt).width + 44;
   });
 
-  // Draw Active Keys (41 / 43 / 44)
+  // Draw active keys including Space
   const maxRowLen = Math.max(11, ...activeCardRows.map(r => r.length));
   const keyW = maxRowLen > 11 ? 61 : 68;
   const keyH = 52;
@@ -62522,18 +62284,14 @@ function exportReportCardPNG() {
       const w = k.wide ? 340 : keyW;
       const x = isSpaceRow ? startX : (startX + cIdx * (keyW + kGap));
 
-      const ks = stats[k.code] || {};
-      const hits = Number(ks.hits) || 0;
-      const errs = Math.max(Number(ks.errs) || 0, Number(weaks[k.code]) || 0);
-      const tot = hits + errs;
-      const acc = tot > 0 ? Math.round((hits / tot) * 100) : null;
+      const {acc, mastered} = heatmapKeyStats(k.code, stats, weaks);
 
       let fill = dark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.16)';
       let stroke = dark ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.38)';
       let txtCol = fgMuted;
 
       if (acc !== null) {
-        if (acc >= 95 && hits >= 5) {
+        if (mastered) {
           fill = dark ? 'rgba(16,185,129,0.28)' : 'rgba(16,185,129,0.22)';
           stroke = '#10b981';
           txtCol = dark ? '#6ee7b7' : '#047857';
@@ -63170,7 +62928,7 @@ function practiceOwnsKey(e) {
 }
 
 function initPanelKeys() {
-  const panels = [...document.querySelectorAll('[id$="-modal"], [id$="-popover"]')]
+  const panels = [...document.querySelectorAll('[id$="-modal"], [id$="-popover"], #view-options')]
     .filter(el => el.id !== 'onboarding-modal');
   const controls = 'button, input, textarea, select, a[href], summary, [tabindex]';
   const stack = [];
@@ -63179,7 +62937,9 @@ function initPanelKeys() {
     const button = e.target.closest(controls);
     // 點到另一個工具時先關閉上一個浮層；同一按鈕仍由原本的切換邏輯處理。
     if (activePanel?.id.endsWith('-popover') && !activePanel.contains(e.target) &&
-        button !== stack.at(-1).button) activePanel.classList.add('hidden');
+        button !== stack.at(-1).button && (!button || button.id !== activePanel.dataset.trigger)) {
+      activePanel.classList.add('hidden');
+    }
     trigger = {button, keyboard: e.detail === 0};
   }, true);
 
@@ -63251,6 +63011,10 @@ function initPanelKeys() {
 }
 
 function handleKeyDown(e) {
+  // 兩鍵已完成時，讓下一次主動按鍵直接進入練習，別讓成功提示吃掉首鍵。
+  if (onboardingState.closeTimer && !e.repeat && CODE_TO_KEY[e.code] && practiceOwnsKey(e)) {
+    closeOnboarding(true);
+  }
   // 15 秒 F/J 新手盲打引導開啟時，優先攔截 F / J 與 Esc
   const onboardingModal = document.getElementById('onboarding-modal');
   if (onboardingModal && !onboardingModal.classList.contains('hidden')) {
@@ -64009,13 +63773,17 @@ function switchTab(tabName, firstLine = null, resume = false) {
     pausedPractice = null;
     if (vPractice.classList.contains('hidden')) restoreDrawer();
   }
-  // 設定已改為右側滑出抽屜：開啟設定時保留主練習台可見，不把練習畫面藏起來
+  // 設定已改為置中顯示：開啟設定時保留主練習台可見，不把練習畫面藏起來
   vPractice.classList.toggle('hidden', tabName === 'reports');
   vReports.classList.toggle('hidden', tabName !== 'reports');
   vReports.classList.toggle('flex', tabName === 'reports');
   vOptions.classList.toggle('hidden', !isOptions);
   vOptions.classList.toggle('flex', isOptions);
   if (optBackdrop) optBackdrop.classList.toggle('hidden', !isOptions);
+  if (isOptions) {
+    vOptions.querySelector('.settings-body').scrollTop = 0;
+    document.getElementById('reset-confirm-box').classList.add('hidden');
+  }
 
   if (resume) {
     syncPracticeClock();
@@ -64065,22 +63833,17 @@ function switchTab(tabName, firstLine = null, resume = false) {
 
 function syncOptionsUI() {
   document.getElementById('toggle-sound').checked = state.options.sound;
-  document.getElementById('opt-sound').checked = state.options.sound;
   const sMode = state.options.soundMode || 'zhuyin';
   const oModeEl = document.getElementById('opt-sound-mode');
   if (oModeEl) oModeEl.value = sMode;
 
   document.getElementById('toggle-en-legends').checked = state.options.enLegends;
-  document.getElementById('opt-en-legends').checked = state.options.enLegends;
 
   const gPref = state.options.glossLang || 'auto';
   const wGloss = document.getElementById('words-gloss-select');
-  const oGloss = document.getElementById('opt-gloss-select');
   if (wGloss) wGloss.value = gPref;
-  if (oGloss) oGloss.value = gPref;
 
   document.getElementById('toggle-hands').checked = state.options.showHands;
-  document.getElementById('opt-hands').checked = state.options.showHands;
 
   document.getElementById('opt-strict').checked = state.options.strictMode;
   document.getElementById('opt-unlock-all').checked = state.options.unlockAll;
@@ -64108,29 +63871,6 @@ function setKeyFingerPreference(code, chosenZone) {
 }
 
 function syncFingerPrefsUI() {
-  if (typeof renderActiveFingersStrip === 'function') renderActiveFingersStrip();
-  const allQuick = [...FINGER_QUICK_GROUPS.common, ...FINGER_QUICK_GROUPS.largeHand];
-  allQuick.forEach(item => {
-    const sel = document.getElementById(`fp-${item.code}`);
-    if (!sel) return;
-    const eff = getEffectiveKeyInfo(item.code, state.options.fingerOverrides);
-    // 若使用者從迷你鍵盤選了非快速清單內的第 3 種手指，動態顯示該選項
-    let extraOpt = sel.querySelector('option[data-extra="1"]');
-    const inPresetChoices = item.choices.some(c => c.zone === eff.zone);
-    if (!inPresetChoices) {
-      if (!extraOpt) {
-        extraOpt = document.createElement('option');
-        extraOpt.dataset.extra = '1';
-        sel.appendChild(extraOpt);
-      }
-      extraOpt.value = eff.zone;
-      extraOpt.textContent = `${getFingerNameLocalized(eff.zone)}${t('optFingerCustomTag')}`;
-    } else if (extraOpt) {
-      extraOpt.remove();
-    }
-    sel.value = eff.zone;
-  });
-
   // 更新迷你鍵盤配色、已自訂標記與自訂數量
   const palette = getActiveKeyboardPalette();
   const customCodes = Object.keys(state.options.fingerOverrides || {});
@@ -64145,6 +63885,7 @@ function syncFingerPrefsUI() {
     ...((typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(getActiveLayout()).flat() : KEY_ROWS.flat()),
     ...((typeof FUNC_KEYS !== 'undefined') ? Object.values(FUNC_KEYS) : [])
   ];
+  if (!activeMiniKeys.some(k => k.code === state.selectedMiniKeyCode)) state.selectedMiniKeyCode = null;
   activeMiniKeys.forEach(k => {
     const btn = document.getElementById(`mini-key-${k.code}`);
     if (!btn) return;
@@ -64153,6 +63894,7 @@ function syncFingerPrefsUI() {
     const isCustom = !!state.options.fingerOverrides[k.code];
     const isSelected = state.selectedMiniKeyCode === k.code;
 
+    btn.setAttribute('aria-pressed', String(isSelected));
     btn.style.backgroundColor = st.bg;
     btn.style.borderColor = isSelected ? '#0284c7' : st.border;
     btn.style.color = st.text;
@@ -64213,8 +63955,8 @@ function renderMiniKeyPicker() {
     const cls = active
       ? 'px-2.5 py-1 rounded-lg font-bold text-white shadow-sm transition'
       : 'px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-medium transition';
-    const style = active ? `background:${acc.stroke};` : '';
-    return `<button type="button" data-pick-zone="${z}" class="${cls}" style="${style}">${getFingerNameLocalized(z)}${isStd ? t('optFingerStdTag') : ''}</button>`;
+    const style = active ? `border-color:${acc.stroke};` : '';
+    return `<button type="button" data-pick-zone="${z}" aria-pressed="${active}" class="${cls}" style="${style}">${getFingerNameLocalized(z)}${isStd ? t('optFingerStdTag') : ''}</button>`;
   }).join('');
 
   btnsEl.querySelectorAll('button[data-pick-zone]').forEach(btn => {
@@ -64228,43 +63970,18 @@ function renderMiniKeyPicker() {
 function buildFingerPrefsUI() {
   const activeLayout = getActiveLayout();
   const isLatin = isLatinLayout(activeLayout);
-  const renderQuickGroup = (containerId, items) => {
-    const el = document.getElementById(containerId);
-    if (!el) return;
-    el.innerHTML = items.map(item => {
-      const base = CODE_TO_KEY[item.code];
-      const sym = getKeyPrimarySymbol(item.code, activeLayout);
-      const lbl = item.code === 'Space'
-        ? (activeLayout === 'zhuyin' ? item.label : 'SPACE')
-        : (isLatin || sym === base.en ? sym : `${sym} (${base.en})`);
-      return `
-      <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-400/20 text-xs">
-        <span class="font-bold font-mono-zh shrink-0">${lbl}</span>
-        <select id="fp-${item.code}" data-code="${item.code}" class="finger-pref-select text-xs font-medium rounded-lg px-2 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-          ${item.choices.map(c => `<option value="${c.zone}">${getFingerNameLocalized(c.zone)}${c.zone === base.zone ? t('optFingerStdTag') : ''}</option>`).join('')}
-        </select>
-      </label>
-    `;
-    }).join('');
-
-    el.querySelectorAll('.finger-pref-select').forEach(sel => {
-      sel.addEventListener('change', (e) => {
-        setKeyFingerPreference(e.target.dataset.code, e.target.value);
-        e.target.blur();
-      });
-    });
+  const selectKey = (code) => {
+    state.selectedMiniKeyCode = code;
+    syncFingerPrefsUI();
+    document.getElementById('mini-kb-picker').scrollIntoView({block:'nearest'});
   };
-
-  renderQuickGroup('finger-prefs-common', FINGER_QUICK_GROUPS.common);
-  renderQuickGroup('finger-prefs-large', FINGER_QUICK_GROUPS.largeHand);
-
   // 建立互動迷你鍵盤（依目前鍵盤動態呈現字元鍵＋左右 Shift / Backspace / Enter 功能鍵，全部皆可自訂慣用手指）
   const miniKb = document.getElementById('mini-keyboard');
   if (miniKb) {
     const offsets = ['pl-0', 'pl-4', 'pl-6', 'pl-0', 'w-full justify-center'];
     miniKb.innerHTML = '';
     const activeMiniRows = (typeof getKeyRowsForLayout === 'function') ? getKeyRowsForLayout(activeLayout) : KEY_ROWS;
-    const makeMiniFuncBtn = (fCode, shortTop, shortSub, widthCls) => {
+    const makeMiniFuncBtn = (fCode, shortTop, shortSub) => {
       const fk = (typeof FUNC_KEYS !== 'undefined') ? FUNC_KEYS[fCode] : null;
       if (!fk) return null;
       const btn = document.createElement('button');
@@ -64274,18 +63991,14 @@ function buildFingerPrefsUI() {
       btn.className = 'relative h-8 rounded-md border flex flex-col items-center justify-center leading-none transition cursor-pointer shrink-0';
       btn.style.width = '48px';
       btn.innerHTML = `<span class="text-[10px] font-bold">${shortTop}</span><span class="font-mono opacity-75 mt-0.5" style="font-size:8px">${shortSub}</span><span class="mini-custom-dot hidden absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500"></span>`;
-      btn.addEventListener('click', (e) => {
-        state.selectedMiniKeyCode = fCode;
-        syncFingerPrefsUI();
-        e.target.blur();
-      });
+      btn.addEventListener('click', () => selectKey(fCode));
       return btn;
     };
     activeMiniRows.forEach((row, rIdx) => {
       const rEl = document.createElement('div');
       rEl.className = `flex items-center gap-1 ${offsets[rIdx]}`;
       if (rIdx === 3) {
-        const lsBtn = makeMiniFuncBtn('ShiftLeft', '⇧', 'SHIFT', 'w-12');
+        const lsBtn = makeMiniFuncBtn('ShiftLeft', '⇧', 'SHIFT');
         if (lsBtn) rEl.appendChild(lsBtn);
       }
       row.forEach(k => {
@@ -64303,27 +64016,25 @@ function buildFingerPrefsUI() {
           : showSubEn
             ? `<span class="text-xs font-bold">${sym}</span><span class="mini-key-en text-[9px] font-mono opacity-60">${k.en}</span><span class="mini-custom-dot hidden absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500"></span>`
             : `<span class="text-xs font-bold font-mono">${sym}</span><span class="mini-custom-dot hidden absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500"></span>`;
-        btn.addEventListener('click', (e) => {
-          state.selectedMiniKeyCode = k.code;
-          syncFingerPrefsUI();
-          e.target.blur();
-        });
+        btn.addEventListener('click', () => selectKey(k.code));
         rEl.appendChild(btn);
       });
       if (rIdx === 0) {
-        const bsBtn = makeMiniFuncBtn('Backspace', '⌫', 'BACK', 'w-12');
+        const bsBtn = makeMiniFuncBtn('Backspace', '⌫', 'BACK');
         if (bsBtn) rEl.appendChild(bsBtn);
       } else if (rIdx === 2) {
-        const entBtn = makeMiniFuncBtn('Enter', '↵', 'ENTER', 'w-12');
+        const entBtn = makeMiniFuncBtn('Enter', '↵', 'ENTER');
         if (entBtn) rEl.appendChild(entBtn);
       } else if (rIdx === 3) {
-        const rsBtn = makeMiniFuncBtn('ShiftRight', '⇧', 'SHIFT', 'w-12');
+        const rsBtn = makeMiniFuncBtn('ShiftRight', '⇧', 'SHIFT');
         if (rsBtn) rEl.appendChild(rsBtn);
       }
       miniKb.appendChild(rEl);
     });
   }
+}
 
+function bindFingerAndLayoutControls() {
   document.getElementById('btn-mini-reset-key')?.addEventListener('click', (e) => {
     if (state.selectedMiniKeyCode) {
       setKeyFingerPreference(state.selectedMiniKeyCode, CODE_TO_KEY[state.selectedMiniKeyCode].zone);
@@ -64333,7 +64044,6 @@ function buildFingerPrefsUI() {
 
   document.getElementById('btn-preset-standard')?.addEventListener('click', (e) => {
     state.options.fingerOverrides = {};
-    state.options.disabledFingers = [];
     persistData();
     syncFingerPrefsUI();
     updateUI();
@@ -64581,17 +64291,19 @@ function renderLangKeyboardWalls() {
     const el = document.getElementById(containerId);
     if (!el || typeof UI_LANGUAGES === 'undefined') return;
     const list = [{id:'auto', flag:'🌐', label:t('autoDetect')}, ...getVisibleUiLanguages()];
+    const preferred = state.options.uiPreference === 'auto' && !validUiCode(new URLSearchParams(location.search).get('lang')) ? 'auto' : lang;
     el.innerHTML = list.map(item => {
-      const active = item.id === lang;
+      const active = item.id === preferred;
       const sizeCls = 'px-3 py-1 text-xs gap-1';
       const flagCls = 'text-sm leading-none';
       const cls = active
         ? `inline-flex items-center ${sizeCls} rounded-full font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer`
         : `inline-flex items-center ${sizeCls} rounded-full font-bold border border-slate-400/35 hover:border-sky-500 transition cursor-pointer`;
-      return `<button type="button" lang="${item.id === 'auto' ? lang : item.id}" dir="ltr" data-ui-lang="${item.id}" class="${cls}"><span class="${flagCls}">${item.flag}</span><span>${item.label}</span></button>`;
+      return `<button type="button" lang="${item.id === 'auto' ? lang : item.id}" dir="ltr" aria-pressed="${active}" data-ui-lang="${item.id}" class="${cls}"><span class="${flagCls}">${item.flag}</span><span>${item.label}</span></button>`;
     }).join('');
     el.querySelectorAll('button[data-ui-lang]').forEach(btn => {
       btn.addEventListener('click', (e) => {
+        document.getElementById('lang-popover').classList.add('hidden');
         const nextLang = btn.dataset.uiLang;
         chooseUiLanguage(nextLang);
         persistData();
@@ -64609,10 +64321,11 @@ function renderLangKeyboardWalls() {
       const cls = active
         ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm transition cursor-pointer'
         : 'px-3 py-1 rounded-full text-xs font-bold border border-slate-400/30 hover:border-emerald-500 transition cursor-pointer';
-      return `<button type="button" data-kb-layout="${item.id}" class="${cls}">${item.flag} ${item.nativeLabel}</button>`;
+      return `<button type="button" aria-pressed="${active}" data-kb-layout="${item.id}" class="${cls}">${item.flag} ${item.nativeLabel}</button>`;
     }).join('');
     el.querySelectorAll('button[data-kb-layout]').forEach(btn => {
       btn.addEventListener('click', (e) => {
+        document.getElementById('lang-popover').classList.add('hidden');
         switchKeyboardLayout(btn.dataset.kbLayout);
         e.target.blur();
       });
@@ -64730,10 +64443,7 @@ function getWordDisplayGloss(wItem, curLayout) {
 }
 
 function syncDynamicLanguageAndKeyboardSelects() {
-  const visKbs = getVisibleKeyboardLayouts();
   const visUis = getVisibleUiLanguages();
-  const kbHtml = visKbs.map(k => `<option value="${k.id}">${k.flag} ${k.nativeLabel}</option>`).join('');
-  const uiHtml = '<option value="auto">🌐 ' + t('autoDetect') + '</option>' + visUis.map(u => `<option value="${u.id}">🌐 ${u.label}</option>`).join('');
   const curKbLang = getLayoutNativeLang(getActiveLayout());
   // 釋義語言選單自動排除「目前練習鍵盤本身的語言」，並依使用者常用國家清單過濾
   const glossHtml = [
@@ -64741,23 +64451,13 @@ function syncDynamicLanguageAndKeyboardSelects() {
     `<option value="off">${t('glossOff')}</option>`,
     ...visUis.filter(u => u.id !== 'bn' && u.id !== curKbLang).map(u => `<option value="${u.id}">${u.flag ? u.flag + ' ' : ''}${u.label}</option>`)
   ].join('');
-  ['drawer-keyboard-select', 'opt-keyboard-select'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = kbHtml;
-  });
-  ['drawer-uilang-select', 'opt-uilang-select'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = uiHtml;
-  });
   let gPref = state.options.glossLang || 'auto';
   if (gPref === curKbLang) gPref = 'auto';
-  ['words-gloss-select', 'opt-gloss-select'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.innerHTML = glossHtml;
-      el.value = gPref;
-    }
-  });
+  const gloss = document.getElementById('words-gloss-select');
+  if (gloss) {
+    gloss.innerHTML = glossHtml;
+    gloss.value = gPref;
+  }
 }
 
 function applyUiLanguage() {
@@ -64769,17 +64469,7 @@ function applyUiLanguage() {
   applyStaticI18nDOM();
   syncDynamicLanguageAndKeyboardSelects();
 
-  const kbSel2 = document.getElementById('opt-keyboard-select');
-  const uiSel2 = document.getElementById('opt-uilang-select');
   const layout = getActiveLayout();
-  if (kbSel2) kbSel2.value = layout;
-  const selected = state.options.uiPreference === 'auto' &&
-    !validUiCode(new URLSearchParams(location.search).get('lang')) ? 'auto' : lang;
-  if (uiSel2) {
-    uiSel2.querySelector('[value="auto"]').textContent = '🌐 ' + t('autoDetect') + ' · ' + UI_LANGUAGES.find(u => u.id === lang).label;
-    uiSel2.value = selected;
-  }
-
   const hudKbLabel = document.getElementById('hud-kb-label');
   const hudLangLabel = document.getElementById('hud-lang-label');
   const hdrKbLabel = document.getElementById('header-kb-label');
@@ -64788,6 +64478,10 @@ function applyUiLanguage() {
   const uiMeta = (typeof UI_LANGUAGES !== 'undefined' && UI_LANGUAGES.find(u => u.id === lang)) || { short: lang };
   if (hudKbLabel) hudKbLabel.textContent = kbMeta.short;
   if (hudLangLabel) hudLangLabel.textContent = uiMeta.short;
+  for (const id of ['header', 'hud']) {
+    document.getElementById(id + '-kb-btn')?.setAttribute('aria-label', t('optKbLabel') + ' · ' + kbMeta.short);
+    document.getElementById(id + '-lang-btn')?.setAttribute('aria-label', t('optUiLangLabel') + ' · ' + uiMeta.short);
+  }
   if (hdrKbLabel) hdrKbLabel.textContent = kbMeta.short;
   if (hdrLangLabel) hdrLangLabel.textContent = uiMeta.short;
   renderLangKeyboardWalls();
@@ -65361,32 +65055,13 @@ function init() {
   const select = document.getElementById('lesson-select');
   populateLessonSelect();
 
-  // 練習鍵盤切換 & 介面語言切換（彼此獨立）
-  const bindLayoutSelect = (id) => {
-    document.getElementById(id)?.addEventListener('change', (e) => {
-      switchKeyboardLayout(e.target.value);
-      e.target.blur();
-    });
-  };
-  bindLayoutSelect('drawer-keyboard-select');
-  bindLayoutSelect('opt-keyboard-select');
-
-  const bindUiLangSelect = (id) => {
-    document.getElementById(id)?.addEventListener('change', (e) => {
-      chooseUiLanguage(e.target.value);
-      persistData();
-      applyUiLanguage();
-      e.target.blur();
-    });
-  };
-  bindUiLangSelect('drawer-uilang-select');
-  bindUiLangSelect('opt-uilang-select');
-
   // 頂部第 1 列原地 ▲/▼ 收合／展開第 2、3 列（位置不變，自然聯想）
   const drawer = document.getElementById('top-drawer');
   const btnToggleRows = document.getElementById('btn-toggle-header-rows');
   btnToggleRows?.addEventListener('click', (e) => {
     e.stopPropagation();
+    // 先結束成功提示，避免延遲收合覆蓋手動展開。
+    if (onboardingState.closeTimer) closeOnboarding(true);
     const isOpen = drawer?.classList.contains('drawer-open');
     if (!document.fullscreenElement) state.windowDrawerOpen = !isOpen;
     setDrawerOpen(!isOpen);
@@ -65440,28 +65115,10 @@ function init() {
     if (typeof fn === 'function') fn();
   });
 
-  // 教室與對戰收斂浮層
-  const classroomPop = document.getElementById('classroom-popover');
-  const classroomCard = document.getElementById('classroom-popover-card');
-  const btnClassroom = document.getElementById('btn-classroom-menu');
-  btnClassroom?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    classroomPop?.classList.toggle('hidden');
-    e.currentTarget.blur();
-  });
-  classroomCard?.addEventListener('click', (e) => {
-    if (e.target.closest('button')) classroomPop?.classList.add('hidden');
-  });
-  document.addEventListener('click', (e) => {
-    if (!classroomPop || classroomPop.classList.contains('hidden')) return;
-    if (classroomCard && classroomCard.contains(e.target)) return;
-    if (btnClassroom && btnClassroom.contains(e.target)) return;
-    classroomPop.classList.add('hidden');
-  });
-
   // 分頁導覽
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
+      if (onboardingState.closeTimer) closeOnboarding(true);
       const targetTab = btn.dataset.tab;
       if ((targetTab === 'options' || targetTab === 'reports') && state.tab === targetTab) {
         navigateTab(state.lastPracticeTab || 'lessons');
@@ -65481,6 +65138,7 @@ function init() {
   });
 
   initPanelKeys();
+  bindFingerAndLayoutControls();
 
   // 課程切換
   select.addEventListener('change', (e) => {
@@ -65865,7 +65523,6 @@ function init() {
     if (state.options.sound) playTone(true, false, 'KeyA');
   };
   bindToggle('toggle-sound', 'sound', onSoundToggle);
-  bindToggle('opt-sound', 'sound', onSoundToggle);
 
   const bindSoundMode = (id) => {
     document.getElementById(id)?.addEventListener('change', (e) => {
@@ -65919,18 +65576,14 @@ function init() {
 
   bindAudioLifecycle();
   bindToggle('toggle-en-legends', 'enLegends', updateUI);
-  bindToggle('opt-en-legends', 'enLegends', updateUI);
-  ['words-gloss-select', 'opt-gloss-select'].forEach(id => {
-    document.getElementById(id)?.addEventListener('change', (e) => {
-      state.options.glossLang = e.target.value || 'auto';
-      persistData();
-      syncOptionsUI();
-      if (state.tab === 'words') renderPrompt();
-      e.target.blur();
-    });
+  document.getElementById('words-gloss-select')?.addEventListener('change', (e) => {
+    state.options.glossLang = e.target.value || 'auto';
+    persistData();
+    syncOptionsUI();
+    if (state.tab === 'words') renderPrompt();
+    e.target.blur();
   });
   bindToggle('toggle-hands', 'showHands', updateUI);
-  bindToggle('opt-hands', 'showHands', updateUI);
   bindToggle('opt-strict', 'strictMode');
   bindToggle('opt-unlock-all', 'unlockAll', updateUI);
   bindToggle('toggle-projector', 'projector', () => {
@@ -66009,25 +65662,35 @@ function init() {
   });
   const langPopover = document.getElementById('lang-popover');
   const langPopoverCard = document.getElementById('lang-popover-card');
-  const toggleLangPopover = (e) => {
-    e.stopPropagation();
-    if (langPopover) {
-      langPopover.classList.toggle('hidden');
-      if (!langPopover.classList.contains('hidden')) renderLangKeyboardWalls();
+  const choiceButtons = document.querySelectorAll('#header-kb-btn, #header-lang-btn, #hud-kb-btn, #hud-lang-btn');
+  const syncChoiceButtons = () => {
+    for (const button of choiceButtons) {
+      button.setAttribute('aria-expanded', String(!langPopover.classList.contains('hidden') && langPopover.dataset.trigger === button.id));
     }
   };
-  document.getElementById('hud-lang-btn')?.addEventListener('click', toggleLangPopover);
-  document.getElementById('hud-kb-btn')?.addEventListener('click', toggleLangPopover);
-  document.getElementById('header-lang-btn')?.addEventListener('click', toggleLangPopover);
-  document.getElementById('header-kb-btn')?.addEventListener('click', toggleLangPopover);
-  document.addEventListener('click', (e) => {
-    if (langPopover && !langPopover.classList.contains('hidden')) {
-      if (langPopoverCard && !langPopoverCard.contains(e.target)
-          && !e.target.closest('#hud-lang-btn') && !e.target.closest('#hud-kb-btn')
-          && !e.target.closest('#header-lang-btn') && !e.target.closest('#header-kb-btn')) {
-        langPopover.classList.add('hidden');
+  for (const button of choiceButtons) {
+    button.setAttribute('aria-controls', 'lang-popover');
+    button.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const close = langPopover.dataset.trigger === button.id && !langPopover.classList.contains('hidden');
+      const keyboard = button.id.endsWith('-kb-btn');
+      langPopover.dataset.trigger = button.id;
+      document.getElementById('ui-choices').hidden = keyboard;
+      document.getElementById('keyboard-choices').hidden = !keyboard;
+      if (!close) {
+        renderLangKeyboardWalls();
+        const bottom = button.getBoundingClientRect().bottom;
+        langPopover.style.top = Math.min(bottom + 6, innerHeight * 0.4) + 'px';
+        langPopoverCard.scrollTop = 0;
       }
-    }
+      langPopover.classList.toggle('hidden', close);
+      syncChoiceButtons();
+    });
+  }
+  syncChoiceButtons();
+  new MutationObserver(syncChoiceButtons).observe(langPopover, {attributes:true, attributeFilter:['class']});
+  document.addEventListener('click', e => {
+    if (!langPopoverCard.contains(e.target)) langPopover.classList.add('hidden');
   });
 
   // 重置進度確認
@@ -66307,7 +65970,7 @@ function startHomeworkAssignment(hw) {
 
 function getSavedStudentLabel() {
   try {
-    const v = localStorage.getItem('offline:typingStudio:v028:' + 'typing_studio_student_label');
+    const v = localStorage.getItem('offline:typingStudio:v029:' + 'typing_studio_student_label');
     if (v && v.trim()) return v.trim();
   } catch (_) {}
   const prof = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
@@ -66316,7 +65979,7 @@ function getSavedStudentLabel() {
 
 function saveStudentLabel(val) {
   try {
-    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v028:' + 'typing_studio_student_label', val.trim().slice(0, 32));
+    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v029:' + 'typing_studio_student_label', val.trim().slice(0, 32));
   } catch (_) {}
 }
 
@@ -66368,6 +66031,8 @@ function showHomeworkCompleteModal(summary) {
 
 function buildShareCardPayload(hwSummary) {
   const layout = getActiveLayout();
+  // 成績單各樣式自行繪製標題圖示。
+  const lblHeatmap = heatmapText('repHeatTitle', getKeyRowsForLayout(layout).flat().length).replace(/^🗺️?\s*/u, '');
   const kbMeta = (typeof KEYBOARD_LAYOUTS !== 'undefined' && KEYBOARD_LAYOUTS.find(k => k.id === layout)) || { flag: '', nativeLabel: layout };
   const dateStr = new Date().toLocaleDateString(state.options.uiLang || 'zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
   const gData = getGamifyData();
@@ -66403,6 +66068,7 @@ function buildShareCardPayload(hwSummary) {
       passage: hwSummary.passage || '',
       verifyCode: hwSummary.submissionCode || '',
       keyStats: getLayoutStats(layout).keyStats || {},
+      weakKeys: getLayoutStats(layout).weakKeys,
       layout,
       lblAcc: t('repColAcc'),
       lblSpeed: t('repColSpeed'),
@@ -66410,7 +66076,7 @@ function buildShareCardPayload(hwSummary) {
       lblKeys: t('repTotalKeys'),
       lblGrade: t('hwColGrade'),
       lblCombo: t('gamifyBestCombo'),
-      lblHeatmap: t('repHeatTitle')
+      lblHeatmap
     };
   }
 
@@ -66472,6 +66138,7 @@ function buildShareCardPayload(hwSummary) {
     passage: '',
     verifyCode,
     keyStats: kbStCard.keyStats || {},
+    weakKeys: kbStCard.weakKeys,
     layout,
     lblAcc: t('repColAcc'),
     lblSpeed: t('repColSpeed'),
@@ -66479,7 +66146,7 @@ function buildShareCardPayload(hwSummary) {
     lblKeys: t('repTotalKeys'),
     lblGrade: t('hwColGrade'),
     lblCombo: t('gamifyBestCombo'),
-    lblHeatmap: t('repHeatTitle')
+    lblHeatmap
   };
 }
 
@@ -67261,9 +66928,9 @@ function initTeacherAndShareStudio() {
       }
       clearTimeout(resetArmTimer);
       try {
-        localStorage.removeItem('offline:typingStudio:v028:' + PROFILES_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v028:' + LEGACY_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v028:' + 'typing_studio_student_label');
+        localStorage.removeItem('offline:typingStudio:v029:' + PROFILES_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v029:' + LEGACY_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v029:' + 'typing_studio_student_label');
       } catch { /* ignore storage errors */ }
       location.reload();
     });
@@ -67285,7 +66952,6 @@ function initTeacherAndShareStudio() {
     aboutModal.classList.remove('hidden');
   };
   document.getElementById('btn-open-about')?.addEventListener('click', (e) => { openAboutModal('guide'); e.target.blur(); });
-  document.getElementById('btn-opt-open-about')?.addEventListener('click', (e) => { openAboutModal('about'); e.target.blur(); });
   document.getElementById('btn-close-about')?.addEventListener('click', () => aboutModal?.classList.add('hidden'));
   document.getElementById('btn-close-about-footer')?.addEventListener('click', () => aboutModal?.classList.add('hidden'));
   document.querySelectorAll('.about-tab-btn').forEach(btn => {
@@ -67441,6 +67107,7 @@ function initTeacherAndShareStudio() {
     document.getElementById('view-practice')?.classList.remove('hidden');
     document.getElementById('view-reports')?.classList.add('hidden');
     document.getElementById('view-options')?.classList.add('hidden');
+    document.getElementById('options-backdrop')?.classList.add('hidden');
 
     if (raceData.mode === 'lesson' && Array.isArray(raceData.lessonCodes)) {
       state.tab = 'words';
@@ -67762,7 +67429,7 @@ function initTimedTestUI() {
 }
 
 // =============================================================================
-// ✋ 單手盲打範本、Shift 雙層即時高亮、今日目標、錯字單字本與手機直拿提示
+// Shift 雙層即時高亮、今日目標、錯字單字本與手機直拿提示
 // =============================================================================
 function renderDailyGoalAndMistakeBook(layoutId) {
   const DAILY_TARGET = 300;
@@ -67797,137 +67464,7 @@ function renderDailyGoalAndMistakeBook(layoutId) {
   }
 }
 
-function renderActiveFingersStrip() {
-  const strip = document.getElementById('active-fingers-strip');
-  if (!strip || typeof getAssignedCodesByFinger !== 'function' || typeof ALL_10_FINGERS === 'undefined') return;
-  const assigned = getAssignedCodesByFinger(state.options.fingerOverrides);
-  const disabledSet = new Set(Array.isArray(state.options.disabledFingers) ? state.options.disabledFingers : []);
-  const isFingerOn = (fid) => {
-    if (disabledSet.has(fid)) return false;
-    if (fid === 'lthumb') {
-      const lHandHasOther = ['lp', 'lr', 'lm', 'li'].some(f => !disabledSet.has(f) && (assigned[f] || []).length > 0);
-      return lHandHasOther || (assigned.lthumb || []).length > 0;
-    }
-    if (fid === 'rthumb') {
-      const rHandHasOther = ['ri', 'rm', 'rr', 'rp'].some(f => !disabledSet.has(f) && (assigned[f] || []).length > 0);
-      return rHandHasOther || (assigned.rthumb || []).length > 0;
-    }
-    return (assigned[fid] || []).length > 0;
-  };
-  const activeFingers = ALL_10_FINGERS.filter(isFingerOn);
-  const palette = (typeof getActiveKeyboardPalette === 'function') ? getActiveKeyboardPalette() : {};
-
-  strip.innerHTML = ALL_10_FINGERS.map(fid => {
-    const cnt = (assigned[fid] || []).length;
-    const isOn = isFingerOn(fid);
-    const label = (typeof getFingerName === 'function') ? getFingerName(fid) : fid;
-    const pStyle = palette[fid] || { bg: 'transparent', border: 'rgba(148,163,184,0.4)' };
-    return `
-      <button type="button" data-toggle-finger="${fid}"
-              class="px-2 py-1.5 rounded-lg border text-left text-[11px] font-bold flex items-center justify-between gap-1 transition cursor-pointer ${isOn ? '' : 'opacity-45 line-through'}"
-              style="${isOn ? `border-color:${pStyle.border}; background:${pStyle.bg}; color:${pStyle.text || 'inherit'};` : 'border-color:rgba(148,163,184,0.35);'}">
-        <span class="truncate">${isOn ? '✓' : '✕'} ${escapeHtml(label)}</span>
-        <span class="tabular-nums text-[10px] opacity-80 shrink-0">${cnt}</span>
-      </button>
-    `;
-  }).join('');
-
-  strip.querySelectorAll('button[data-toggle-finger]').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const fid = btn.dataset.toggleFinger;
-      const curSet = new Set(activeFingers);
-      const nextDisabled = new Set(disabledSet);
-      if (curSet.has(fid)) {
-        if (curSet.size <= 1) return; // 至少保留 1 根可用手指
-        curSet.delete(fid);
-        nextDisabled.add(fid);
-        state.options.disabledFingers = [...nextDisabled];
-        state.options.fingerOverrides = buildOverridesForActiveFingers([...curSet], state.options.fingerOverrides);
-      } else {
-        nextDisabled.delete(fid);
-        state.options.disabledFingers = [...nextDisabled];
-        const ov = { ...(state.options.fingerOverrides || {}) };
-        if (fid === 'lthumb' || fid === 'rthumb') {
-          const otherThumb = fid === 'lthumb' ? 'rthumb' : 'lthumb';
-          if (!nextDisabled.has(otherThumb) && (!ov.Space || ov.Space === otherThumb)) {
-            delete ov.Space; // 雙大拇指皆可用時回到預設雙拇指共用
-          } else if (!ov.Space || (ov.Space !== 'lthumb' && ov.Space !== 'rthumb')) {
-            ov.Space = fid;
-          }
-        } else {
-          Object.keys(CODE_TO_KEY).forEach(code => {
-            if (CODE_TO_KEY[code] && CODE_TO_KEY[code].zone === fid) delete ov[code];
-          });
-        }
-        state.options.fingerOverrides = ov;
-      }
-      persistData();
-      syncFingerPrefsUI();
-      updateUI();
-      e.target.blur();
-    });
-  });
-
-  // 同步 Space 3 態大拇指快捷鈕 (雙大拇指 / 只用左 / 只用右)
-  const spEff = getEffectiveKeyInfo('Space', state.options.fingerOverrides);
-  const spZone = spEff ? spEff.zone : 'thumb';
-  document.querySelectorAll('.space-thumb-btn').forEach(btn => {
-    const active = btn.dataset.spaceThumb === spZone;
-    btn.classList.toggle('bg-sky-600', active);
-    btn.classList.toggle('text-white', active);
-    btn.classList.toggle('border-sky-600', active);
-    btn.classList.toggle('border-slate-400/30', !active);
-  });
-}
-
 function initPhase2AccessibilityAndLearning() {
-  // 1. 純左手 / 純右手單手盲打範本
-  document.getElementById('btn-preset-left-only')?.addEventListener('click', (e) => {
-    if (typeof buildOneHandOverrides === 'function') {
-      state.options.fingerOverrides = buildOneHandOverrides('left');
-      state.options.disabledFingers = ['rthumb', 'ri', 'rm', 'rr', 'rp'];
-      persistData();
-      syncFingerPrefsUI();
-      updateUI();
-      showBanner(t('optFingerLeftOnly') || '🤚 Left-Hand Only Mode', true);
-    }
-    e.target.blur();
-  });
-  document.getElementById('btn-preset-right-only')?.addEventListener('click', (e) => {
-    if (typeof buildOneHandOverrides === 'function') {
-      state.options.fingerOverrides = buildOneHandOverrides('right');
-      state.options.disabledFingers = ['lp', 'lr', 'lm', 'li', 'lthumb'];
-      persistData();
-      syncFingerPrefsUI();
-      updateUI();
-      showBanner(t('optFingerRightOnly') || '✋ Right-Hand Only Mode', true);
-    }
-    e.target.blur();
-  });
-
-  // Space 3 態大拇指快捷切換（不影響未停用的另一隻大拇指正常顯示！）
-  document.querySelectorAll('.space-thumb-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const mode = btn.dataset.spaceThumb;
-      const ov = { ...(state.options.fingerOverrides || {}) };
-      const dis = new Set(Array.isArray(state.options.disabledFingers) ? state.options.disabledFingers : []);
-      if (mode === 'thumb') {
-        delete ov.Space;
-        dis.delete('lthumb');
-        dis.delete('rthumb');
-      } else {
-        ov.Space = mode;
-        dis.delete(mode);
-      }
-      state.options.fingerOverrides = ov;
-      state.options.disabledFingers = [...dis];
-      persistData();
-      syncFingerPrefsUI();
-      updateUI();
-      e.target.blur();
-    });
-  });
-
   // 2. Shift 鍵按下時即時高亮鍵帽右上角的 Shift 層字元
   window.addEventListener('keydown', (e) => {
     if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') document.body.classList.add('shift-held');
@@ -68508,7 +68045,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v028';
+  const APP_VERSION = 'v029';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

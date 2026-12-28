@@ -735,7 +735,7 @@ const GLOBAL_I18N_EXTRA = {
   }
   const teacherLabels = {
     'zh-CN': {
-      navTeacher: '👩‍🏫 作业／批改', navAbout: 'ℹ️ 说明', hoverHint: '菜单', appTitle: '多语盲打入门',
+      navTeacher: '作业／批改', navAbout: 'ℹ️ 说明', hoverHint: '菜单', appTitle: '多语盲打入门',
       optAboutTitle: '使用说明、隐私与开源授权 (About & Guide)', optAboutDesc: '查看完整功能指南、离线使用方式、本机隐私保护与开放语料致谢。', optAboutBtn: 'ℹ️ 说明／关于',
       aboutModalTitle: 'ℹ️ 使用说明与关于 Typing Studio', aboutModalSub: '免费、零广告、100% 离线可用 — 全方位多语言打字练习工具。',
       aboutTabGuide: '📖 快速使用说明', aboutTabAbout: 'ℹ️ 关于、隐私与授权',
@@ -744,7 +744,7 @@ const GLOBAL_I18N_EXTRA = {
       guideCard2Title: '🌐 17×17×15 自由混搭与语言精简', guideCard2Body: '第 1 列“⌨️ 键盘”与“🌐 语系”完全独立，可自由混搭 17 国键盘、界面与词汇释义；也可在“设置”精简只显示常用语言。',
       gamifyModsBtn: '🧩 外挂模组', modGhostRacer: '幽灵对手赛跑',
       modPetCat: '捣蛋橘猫', modPetDog: '呆萌柴犬', modPetDino: '暴走小恐龙',
-      localLbTitle: '🏆 本机电脑 Top 10 龙虎榜', navMp: '🏁 多人对战', mpTitle: '🏁 多人实时赛车对战',
+      localLbTitle: '🏆 本机电脑 Top 10 龙虎榜', navMp: '多人对战', mpTitle: '🏁 多人实时赛车对战',
       guideCard3Title: '⌨️ 实体键位直读与输入法提醒', guideCard3Body: '直接读取物理键位；若系统输入法弹出选词框拦截，请切换回“英文／直接输入”模式即可顺畅练习。',
       guideCard4Title: '🖐️ 个人指法自定义与分键盘独立热图', guideCard4Body: '可在“设置”中微调大手／小手指法或点击 41 键迷你键盘改键，并在“学习报告”查看 17 国各自独立的 41 键热图与弱点特训。',
       guideCard5Title: '🎨 12 款护眼配色、全屏与专注收起', guideCard5Body: '提供浅色、深色护眼、高对比与色觉友善共 12 款主题；点“▲ 收起”或“⛶ 全屏”即可沉浸放大专注练习。',
@@ -763,15 +763,15 @@ const GLOBAL_I18N_EXTRA = {
       shareModalTitle: '🎨 分享战报与奖状工作室', shareStyleCert: '🎓 正式学园奖状', shareStyleGamer: '🔥 游戏段位战报', shareStyleLit: '📜 文青文章打卡',
       shareRatioLand: '🖥️ 横式 16:9', shareRatioStory: '📱 竖式 9:16', shareCopyImgBtn: '📋 复制图片', shareDownloadBtn: '📥 下载高清 PNG'
     },
-    'pt': { navTeacher: '👩‍🏫 Tarefas', navAbout: 'ℹ️ Ajuda', hwExitBtn: 'Sair', shareStyleCert: '🎓 Certificado', shareStyleGamer: '🔥 Rank Gamer', shareStyleLit: '📜 Cartão Literário' },
-    'id': { navTeacher: '👩‍🏫 Tugas', navAbout: 'ℹ️ Bantuan', hwExitBtn: 'Keluar', shareStyleCert: '🎓 Sertifikat', shareStyleGamer: '🔥 Peringkat', shareStyleLit: '📜 Kartu Teks' },
-    'vi': { navTeacher: '👩‍🏫 Bài tập', navAbout: 'ℹ️ Hướng dẫn', hwExitBtn: 'Thoát', shareStyleCert: '🎓 Chứng nhận', shareStyleGamer: '🔥 Xếp hạng', shareStyleLit: '📜 Thẻ bài viết' },
-    'de': { navTeacher: '👩‍🏫 Aufgaben', navAbout: 'ℹ️ Hilfe', hwExitBtn: 'Beenden', shareStyleCert: '🎓 Urkunde', shareStyleGamer: '🔥 Rang-Karte', shareStyleLit: '📜 Text-Karte' },
-    'it': { navTeacher: '👩‍🏫 Compiti', navAbout: 'ℹ️ Guida', hwExitBtn: 'Esci', shareStyleCert: '🎓 Attestato', shareStyleGamer: '🔥 Grado Gamer', shareStyleLit: '📜 Card Letteraria' },
-    'fr': { navTeacher: '👩‍🏫 Devoirs', navAbout: 'ℹ️ Aide', hwExitBtn: 'Quitter', shareStyleCert: '🎓 Certificat', shareStyleGamer: '🔥 Carte Rang', shareStyleLit: '📜 Carte Texte' },
-    'tr': { navTeacher: '👩‍🏫 Ödevler', navAbout: 'ℹ️ Yardım', hwExitBtn: 'Çıkış', shareStyleCert: '🎓 Sertifika', shareStyleGamer: '🔥 Rütbe Kartı', shareStyleLit: '📜 Metin Kartı' },
-    'ru': { navTeacher: '👩‍🏫 Задания', navAbout: 'ℹ️ Справка', hwExitBtn: 'Выход', shareStyleCert: '🎓 Сертификат', shareStyleGamer: '🔥 Ранг-карта', shareStyleLit: '📜 Карточка текста' },
-    'ar': { navTeacher: '👩‍🏫 الواجبات', navAbout: 'ℹ️ مساعدة', hwExitBtn: 'خروج', shareStyleCert: '🎓 شهادة', shareStyleGamer: '🔥 بطاقة تصنيف', shareStyleLit: '📜 بطاقة نص' }
+    'pt': { navTeacher: 'Tarefas', navAbout: 'ℹ️ Ajuda', hwExitBtn: 'Sair', shareStyleCert: '🎓 Certificado', shareStyleGamer: '🔥 Rank Gamer', shareStyleLit: '📜 Cartão Literário' },
+    'id': { navTeacher: 'Tugas', navAbout: 'ℹ️ Bantuan', hwExitBtn: 'Keluar', shareStyleCert: '🎓 Sertifikat', shareStyleGamer: '🔥 Peringkat', shareStyleLit: '📜 Kartu Teks' },
+    'vi': { navTeacher: 'Bài tập', navAbout: 'ℹ️ Hướng dẫn', hwExitBtn: 'Thoát', shareStyleCert: '🎓 Chứng nhận', shareStyleGamer: '🔥 Xếp hạng', shareStyleLit: '📜 Thẻ bài viết' },
+    'de': { navTeacher: 'Aufgaben', navAbout: 'ℹ️ Hilfe', hwExitBtn: 'Beenden', shareStyleCert: '🎓 Urkunde', shareStyleGamer: '🔥 Rang-Karte', shareStyleLit: '📜 Text-Karte' },
+    'it': { navTeacher: 'Compiti', navAbout: 'ℹ️ Guida', hwExitBtn: 'Esci', shareStyleCert: '🎓 Attestato', shareStyleGamer: '🔥 Grado Gamer', shareStyleLit: '📜 Card Letteraria' },
+    'fr': { navTeacher: 'Devoirs', navAbout: 'ℹ️ Aide', hwExitBtn: 'Quitter', shareStyleCert: '🎓 Certificat', shareStyleGamer: '🔥 Carte Rang', shareStyleLit: '📜 Carte Texte' },
+    'tr': { navTeacher: 'Ödevler', navAbout: 'ℹ️ Yardım', hwExitBtn: 'Çıkış', shareStyleCert: '🎓 Sertifika', shareStyleGamer: '🔥 Rütbe Kartı', shareStyleLit: '📜 Metin Kartı' },
+    'ru': { navTeacher: 'Задания', navAbout: 'ℹ️ Справка', hwExitBtn: 'Выход', shareStyleCert: '🎓 Сертификат', shareStyleGamer: '🔥 Ранг-карта', shareStyleLit: '📜 Карточка текста' },
+    'ar': { navTeacher: 'الواجبات', navAbout: 'ℹ️ مساعدة', hwExitBtn: 'خروج', shareStyleCert: '🎓 شهادة', shareStyleGamer: '🔥 بطاقة تصنيف', shareStyleLit: '📜 بطاقة نص' }
   };
   for (const [lang, obj] of Object.entries(teacherLabels)) {
     if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
@@ -968,7 +968,7 @@ const GLOBAL_I18N_EXTRA = {
       shareSpeedUnit: 'कुंजी/मि', shareCriteriaPrefix: 'मानक: ',
       gamifyModsBtn: '🧩 मॉड्स', modGhostRacer: 'घोस्ट रेसर ट्रैक',
       modPetCat: 'शरारती बिल्ली', modPetDog: 'प्यारा पिल्ला', modPetDino: 'नटखट डायनो',
-      localLbTitle: '🏆 लोकल टॉप 10 लीडरबोर्ड', navMp: '🏁 मल्टीप्लेयर', mpTitle: '🏁 लाइव मल्टीप्लेयर टाइपिंग रेस'
+      localLbTitle: '🏆 लोकल टॉप 10 लीडरबोर्ड', navMp: 'मल्टीप्लेयर', mpTitle: '🏁 लाइव मल्टीप्लेयर टाइपिंग रेस'
     },
     'th': {
       hudKbPrefix: 'แป้นพิมพ์', hudLangPrefix: 'ภาษา', headerCollapseBtn: '▲ ย่อ', headerExpandBtn: '▼ เมนู',
@@ -988,7 +988,7 @@ const GLOBAL_I18N_EXTRA = {
       shareSpeedUnit: 'ตัว/นาที', shareCriteriaPrefix: 'เกณฑ์: ',
       gamifyModsBtn: '🧩 ม็อดเสริม', modGhostRacer: 'สนามแข่งผีคู่แข่ง',
       modPetCat: 'แมวส้มจอมซน', modPetDog: 'น้องหมาชิบะ', modPetDino: 'ไดโนเสาร์ตัวป่วน',
-      localLbTitle: '🏆 อันดับท็อป 10 ของเครื่องนี้', navMp: '🏁 แข่งหลายคน', mpTitle: '🏁 แข่งพิมพ์ดีดเรียลไทม์หลายคน'
+      localLbTitle: '🏆 อันดับท็อป 10 ของเครื่องนี้', navMp: 'แข่งหลายคน', mpTitle: '🏁 แข่งพิมพ์ดีดเรียลไทม์หลายคน'
     }
   };
   for (const [lang, obj] of Object.entries(latestUiAndGuides)) {
@@ -1752,7 +1752,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Copiar link do placar",
     "hwCopyLbLinkDone": "✅ Link do placar copiado! Compartilhe para que toda a turma veja o pódio.",
     "classLbChallengeBtn": "🚀 Desafiar o 1º lugar!",
-    "navMp": "🏁 Multijogador",
+    "navMp": "Multijogador",
     "mpTitle": "🏁 Corrida de digitação multijogador ao vivo",
     "mpSubtitle": "Sem configuração! Crie uma sala, compartilhe o código de 6 caracteres ou o link e corra ao vivo com 2–20 jogadores.",
     "mpNickLbl": "Seu apelido de corredor",
@@ -1984,7 +1984,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Copier le lien du classement",
     "hwCopyLbLinkDone": "✅ Lien du classement copié ! Partagez-le pour que toute la classe voie le podium.",
     "classLbChallengeBtn": "🚀 Défier la 1re place !",
-    "navMp": "🏁 Multijoueur",
+    "navMp": "Multijoueur",
     "mpTitle": "🏁 Course de dactylographie multijoueur en direct",
     "mpSubtitle": "Aucune configuration ! Créez un salon, partagez le code à 6 caractères ou le lien et affrontez 2 à 20 joueurs en direct.",
     "mpNickLbl": "Votre pseudo de coureur",
@@ -2216,7 +2216,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Bestenlisten-Link kopieren",
     "hwCopyLbLinkDone": "✅ Bestenlisten-Link kopiert! Teile ihn, damit die ganze Klasse das Podest sehen kann.",
     "classLbChallengeBtn": "🚀 Platz 1 herausfordern!",
-    "navMp": "🏁 Mehrspieler",
+    "navMp": "Mehrspieler",
     "mpTitle": "🏁 Live-Mehrspieler-Tipprennen",
     "mpSubtitle": "Ohne Einrichtung! Raum erstellen, 6-stelligen Code oder Link teilen und live mit 2–20 Spielern racen.",
     "mpNickLbl": "Dein Rennfahrer-Spitzname",
@@ -2448,7 +2448,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Copia Link Classifica",
     "hwCopyLbLinkDone": "✅ Link classifica copiato! Condividilo perché tutta la classe veda il podio.",
     "classLbChallengeBtn": "🚀 Sfida il 1° Posto!",
-    "navMp": "🏁 Multigiocatore",
+    "navMp": "Multigiocatore",
     "mpTitle": "🏁 Gara di Dattilografia Multigiocatore Live",
     "mpSubtitle": "Zero configurazione! Crea una stanza, condividi il codice a 6 caratteri o il link e gareggia dal vivo da 2 a 20 giocatori.",
     "mpNickLbl": "Il tuo Nickname da Pilota",
@@ -2680,7 +2680,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Liderlik Tablosu Bağlantısını Kopyala",
     "hwCopyLbLinkDone": "✅ Liderlik tablosu bağlantısı kopyalandı! Tüm sınıfın podyumu görmesi için paylaşın.",
     "classLbChallengeBtn": "🚀 Zirveye Meydan Oku!",
-    "navMp": "🏁 Çok Oyunculu",
+    "navMp": "Çok Oyunculu",
     "mpTitle": "🏁 Canlı Çok Oyunculu Yazma Yarışı",
     "mpSubtitle": "Kurulum yok! Bir oda kurun, 6 haneli kodu veya bağlantıyı paylaşın ve 2–20 oyuncuyla canlı yarışın.",
     "mpNickLbl": "Yarışçı Takma Adın",
@@ -2912,7 +2912,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Salin Tautan Papan Peringkat",
     "hwCopyLbLinkDone": "✅ Tautan papan peringkat disalin! Bagikan agar seluruh kelas bisa melihat podium.",
     "classLbChallengeBtn": "🚀 Tantang Peringkat Teratas!",
-    "navMp": "🏁 Multipemain",
+    "navMp": "Multipemain",
     "mpTitle": "🏁 Balapan Mengetik Multipemain Langsung",
     "mpSubtitle": "Tanpa pengaturan! Buat ruang, bagikan kode 6-karakter atau tautan, dan balapan langsung 2–20 pemain.",
     "mpNickLbl": "Nama Panggilan Pembalap",
@@ -3144,7 +3144,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Sao chép liên kết Bảng xếp hạng",
     "hwCopyLbLinkDone": "✅ Đã sao chép liên kết bảng xếp hạng! Chia sẻ để cả lớp cùng xem bục vinh quang.",
     "classLbChallengeBtn": "🚀 Thách đấu Ngôi đầu!",
-    "navMp": "🏁 Đấu nhiều người",
+    "navMp": "Đấu nhiều người",
     "mpTitle": "🏁 Đua gõ phím Trực tuyến Nhiều người chơi",
     "mpSubtitle": "Không cần cài đặt! Tạo phòng, chia sẻ mã 6 ký tự hoặc liên kết và đua trực tiếp 2–20 người.",
     "mpNickLbl": "Biệt danh tay đua của bạn",
@@ -3376,7 +3376,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 Копировать ссылку рейтинга",
     "hwCopyLbLinkDone": "✅ Ссылка на рейтинг скопирована! Поделитесь ею, чтобы весь класс увидел пьедестал.",
     "classLbChallengeBtn": "🚀 Бросить вызов лидеру!",
-    "navMp": "🏁 Мультиплеер",
+    "navMp": "Мультиплеер",
     "mpTitle": "🏁 Онлайн-гонки по набору текста",
     "mpSubtitle": "Без настройки! Создайте комнату, поделитесь 6-значным кодом или ссылкой и соревнуйтесь вживую (2–20 игроков).",
     "mpNickLbl": "Ваш ник гонщика",
@@ -3608,7 +3608,7 @@ const GLOBAL_I18N_EXTRA = {
     "hwCopyLbLinkBtn": "🔗 نسخ رابط لوحة الصدارة",
     "hwCopyLbLinkDone": "✅ تم نسخ رابط لوحة الصدارة! شاركه ليطّلع الفصل كله على منصة التتويج.",
     "classLbChallengeBtn": "🚀 تحدَّ المركز الأول!",
-    "navMp": "🏁 اللعب الجماعي",
+    "navMp": "اللعب الجماعي",
     "mpTitle": "🏁 سباق الطباعة الجماعي المباشر",
     "mpSubtitle": "بلا إعداد! أنشئ غرفة وشارك الرمز من 6 أحرف أو الرابط، وتسابق مع 2–20 لاعباً مباشرة.",
     "mpNickLbl": "لقبك في السباق",
@@ -3666,7 +3666,7 @@ const GLOBAL_I18N_EXTRA = {
     "kbJaRomajiFull": "🇯🇵 जापानी (Romaji इनपुट)",
     "kbKo2SetFull": "🇰🇷 कोरियाई (2-Set हंगुल)",
     "kbEsQwertyFull": "🇪🇸 स्पेनिश कीबोर्ड (ES-QWERTY)",
-    "navTeacher": "👩‍🏫 क्लासरूम",
+    "navTeacher": "क्लासरूम",
     "navAbout": "ℹ️ सहायता",
     "optAboutTitle": "त्वरित गाइड, गोपनीयता और ओपन-सोर्स लाइसेंस",
     "optAboutDesc": "सुविधा गाइड, ऑफ़लाइन उपयोग सुझाव, स्थानीय गोपनीयता वादा और ओपन कॉर्पस श्रेय देखें।",
@@ -4076,7 +4076,7 @@ const GLOBAL_I18N_EXTRA = {
     "kbJaRomajiFull": "🇯🇵 ญี่ปุ่น (พิมพ์แบบ Romaji)",
     "kbKo2SetFull": "🇰🇷 เกาหลี (ฮันกึล 2-Set)",
     "kbEsQwertyFull": "🇪🇸 แป้นพิมพ์สเปน (ES-QWERTY)",
-    "navTeacher": "👩‍🏫 ห้องเรียน",
+    "navTeacher": "ห้องเรียน",
     "navAbout": "ℹ️ ช่วยเหลือ",
     "optAboutTitle": "คู่มือฉบับย่อ ความเป็นส่วนตัว และสัญญาอนุญาตโอเพนซอร์ส",
     "optAboutDesc": "ดูคู่มือฟีเจอร์ เคล็ดลับการใช้งานออฟไลน์ คำมั่นสัญญาความเป็นส่วนตัวในเครื่อง และเครดิตคลังคำเปิด",
@@ -4520,52 +4520,23 @@ const GLOBAL_I18N_EXTRA = {
 // === PHASE_2_ACCESSIBILITY_AND_LEARNING_I18N ===
 (function () {
   const phase2Patch = {
-    'zh-CN': { optFingerLeftOnly: '🤚 纯左手单手', optFingerRightOnly: '✋ 纯右手单手', dailyGoalTitle: '🔥 今日练习目标', mistakeBookTitle: '📖 错字单词本', mistakeBookEmpty: '目前没有错字记录，继续保持！', mistakeBookCount: '已自动收录 {n} 个易错单词，可一键特训复习', mistakePracticeBtn: '📖 错字特训', mistakeClearBtn: '清除', mobilePortraitTip: '📱 建议将手机横屏触控练习，或在电脑打开体验完整十指盲打！' },
-    'ja':    { optFingerLeftOnly: '🤚 左手のみ配列', optFingerRightOnly: '✋ 右手のみ配列', dailyGoalTitle: '🔥 今日の練習目標', mistakeBookTitle: '📖 ミス単語帳', mistakeBookEmpty: 'ミスした単語はまだありません！', mistakeBookCount: '{n} 個の苦手単語を自動記録（クリックで集中復習）', mistakePracticeBtn: '📖 苦手単語を特訓', mistakeClearBtn: 'クリア', mobilePortraitTip: '📱 スマホを横向きにしてタッチ練習するか、PCで10本指練習をお楽しみください！' },
-    'ko':    { optFingerLeftOnly: '🤚 왼손 전용', optFingerRightOnly: '✋ 오른손 전용', dailyGoalTitle: '🔥 오늘의 연습 목표', mistakeBookTitle: '📖 오답 단어장', mistakeBookEmpty: '아직 틀린 단어가 없습니다!', mistakeBookCount: '자주 틀린 단어 {n}개 자동 저장됨', mistakePracticeBtn: '📖 오답 집중 연습', mistakeClearBtn: '지우기', mobilePortraitTip: '📱 가로 모드로 터치 연습하거나 PC에서 10손가락 타자를 연습해 보세요!' },
-    'es':    { optFingerLeftOnly: '🤚 Solo mano izq.', optFingerRightOnly: '✋ Solo mano der.', dailyGoalTitle: '🔥 Meta diaria', mistakeBookTitle: '📖 Cuaderno de errores', mistakeBookEmpty: '¡Sin palabras falladas todavía!', mistakeBookCount: '{n} palabras guardadas para repasar', mistakePracticeBtn: '📖 Repasar errores', mistakeClearBtn: 'Limpiar', mobilePortraitTip: '📱 Gira el móvil a horizontal o ábrelo en PC para mecanografía de 10 dedos.' },
-    'pt':    { optFingerLeftOnly: '🤚 Só mão esq.', optFingerRightOnly: '✋ Só mão dir.', dailyGoalTitle: '🔥 Meta diária', mistakeBookTitle: '📖 Caderno de erros', mistakeBookEmpty: 'Nenhuma palavra errada ainda!', mistakeBookCount: '{n} palavras salvas para revisão', mistakePracticeBtn: '📖 Revisar erros', mistakeClearBtn: 'Limpar', mobilePortraitTip: '📱 Gire o celular na horizontal ou abra no PC para digitar com 10 dedos!' },
-    'fr':    { optFingerLeftOnly: '🤚 Main gauche seule', optFingerRightOnly: '✋ Main droite seule', dailyGoalTitle: '🔥 Objectif du jour', mistakeBookTitle: '📖 Carnet d’erreurs', mistakeBookEmpty: 'Aucun mot raté pour l’instant !', mistakeBookCount: '{n} mots enregistrés pour révision', mistakePracticeBtn: '📖 Réviser erreurs', mistakeClearBtn: 'Effacer', mobilePortraitTip: '📱 Passez en mode paysage ou ouvrez sur PC pour la frappe à 10 doigts !' },
-    'de':    { optFingerLeftOnly: '🤚 Nur linke Hand', optFingerRightOnly: '✋ Nur rechte Hand', dailyGoalTitle: '🔥 Tagesziel', mistakeBookTitle: '📖 Fehler-Wortliste', mistakeBookEmpty: 'Noch keine Fehlerwörter — weiter so!', mistakeBookCount: '{n} Fehlerwörter zum gezielten Üben', mistakePracticeBtn: '📖 Fehler üben', mistakeClearBtn: 'Leeren', mobilePortraitTip: '📱 Querformat für Touch-Tippen nutzen oder am PC mit 10 Fingern üben!' },
-    'it':    { optFingerLeftOnly: '🤚 Solo mano sin.', optFingerRightOnly: '✋ Solo mano des.', dailyGoalTitle: '🔥 Obiettivo giornaliero', mistakeBookTitle: '📖 Quaderno errori', mistakeBookEmpty: 'Nessuna parola sbagliata finora!', mistakeBookCount: '{n} parole salvate per il ripasso', mistakePracticeBtn: '📖 Ripassa errori', mistakeClearBtn: 'Pulisci', mobilePortraitTip: '📱 Ruota in orizzontale o apri su PC per la dattilografia a 10 dita!' },
-    'tr':    { optFingerLeftOnly: '🤚 Sadece Sol El', optFingerRightOnly: '✋ Sadece Sağ El', dailyGoalTitle: '🔥 Günlük Hedef', mistakeBookTitle: '📖 Hata Defteri', mistakeBookEmpty: 'Henüz yanlış kelime yok — harika!', mistakeBookCount: 'Tekrar için {n} kelime kaydedildi', mistakePracticeBtn: '📖 Hataları Çalış', mistakeClearBtn: 'Temizle', mobilePortraitTip: '📱 Yatay moda çevirin veya 10 parmak pratik için bilgisayarda açın!' },
-    'id':    { optFingerLeftOnly: '🤚 Khusus Tangan Kiri', optFingerRightOnly: '✋ Khusus Tangan Kanan', dailyGoalTitle: '🔥 Target Harian', mistakeBookTitle: '📖 Buku Kata Salah', mistakeBookEmpty: 'Belum ada kata yang salah!', mistakeBookCount: '{n} kata tersimpan untuk latihan ulang', mistakePracticeBtn: '📖 Latih Kata Salah', mistakeClearBtn: 'Hapus', mobilePortraitTip: '📱 Putar ponsel ke lanskap atau buka di komputer untuk mengetik 10 jari!' },
-    'vi':    { optFingerLeftOnly: '🤚 Chỉ tay trái', optFingerRightOnly: '✋ Chỉ tay phải', dailyGoalTitle: '🔥 Mục tiêu hôm nay', mistakeBookTitle: '📖 Sổ từ hay gõ sai', mistakeBookEmpty: 'Chưa có từ gõ sai nào — rất tốt!', mistakeBookCount: 'Đã lưu {n} từ hay sai để ôn tập', mistakePracticeBtn: '📖 Ôn từ sai', mistakeClearBtn: 'Xóa', mobilePortraitTip: '📱 Xoay ngang điện thoại hoặc mở trên máy tính để luyện gõ 10 ngón!' },
-    'ru':    { optFingerLeftOnly: '🤚 Только левая рука', optFingerRightOnly: '✋ Только правая рука', dailyGoalTitle: '🔥 Цель на сегодня', mistakeBookTitle: '📖 Словарь ошибок', mistakeBookEmpty: 'Ошибок в словах пока нет!', mistakeBookCount: 'Сохранено слов для повторения: {n}', mistakePracticeBtn: '📖 Повторить ошибки', mistakeClearBtn: 'Очистить', mobilePortraitTip: '📱 Поверните телефон горизонтально или откройте на ПК для 10-пальцевой печати!' },
-    'ar':    { optFingerLeftOnly: '🤚 اليد اليسرى فقط', optFingerRightOnly: '✋ اليد اليمنى فقط', dailyGoalTitle: '🔥 هدف اليوم', mistakeBookTitle: '📖 دفتر الأخطاء', mistakeBookEmpty: 'لا توجد أخطاء بعد — أحسنت!', mistakeBookCount: 'تم حفظ {n} كلمة للمراجعة المركزة', mistakePracticeBtn: '📖 مراجعة الأخطاء', mistakeClearBtn: 'مسح', mobilePortraitTip: '📱 أدر الهاتف أفقياً أو افتح الموقع على الحاسوب للطباعة بـ 10 أصابع!' },
-    'hi':    { optFingerLeftOnly: '🤚 केवल बायाँ हाथ', optFingerRightOnly: '✋ केवल दायाँ हाथ', dailyGoalTitle: '🔥 दैनिक अभ्यास लक्ष्य', mistakeBookTitle: '📖 गलती शब्द पुस्तिका', mistakeBookEmpty: 'अभी तक कोई गलत शब्द नहीं!', mistakeBookCount: 'पुनरावृत्ति के लिए {n} शब्द सहेजे गए', mistakePracticeBtn: '📖 गलतियाँ दोहराएँ', mistakeClearBtn: 'साफ़ करें', mobilePortraitTip: '📱 फ़ोन को लैंडस्केप मोड में घुमाएँ या 10-उंगली अभ्यास के लिए कंप्यूटर पर खोलें!' },
-    'th':    { optFingerLeftOnly: '🤚 มือซ้ายข้างเดียว', optFingerRightOnly: '✋ มือขวาข้างเดียว', dailyGoalTitle: '🔥 เป้าหมายวันนี้', mistakeBookTitle: '📖 สมุดคำที่พิมพ์ผิด', mistakeBookEmpty: 'ยังไม่มีคำที่พิมพ์ผิด เยี่ยมมาก!', mistakeBookCount: 'บันทึกคำที่ผิด {n} คำสำหรับฝึกทบทวน', mistakePracticeBtn: '📖 ฝึกคำที่ผิด', mistakeClearBtn: 'ล้าง', mobilePortraitTip: '📱 แนะนำให้หมุนมือถือเป็นแนวนอน หรือเปิดบนคอมพิวเตอร์เพื่อฝึกพิมพ์สัมผัส 10 นิ้ว!' }
+    'zh-CN': { dailyGoalTitle: '🔥 今日练习目标', mistakeBookTitle: '📖 错字单词本', mistakeBookEmpty: '目前没有错字记录，继续保持！', mistakeBookCount: '已自动收录 {n} 个易错单词，可一键特训复习', mistakePracticeBtn: '📖 错字特训', mistakeClearBtn: '清除', mobilePortraitTip: '📱 建议将手机横屏触控练习，或在电脑打开体验完整十指盲打！' },
+    'ja':    { dailyGoalTitle: '🔥 今日の練習目標', mistakeBookTitle: '📖 ミス単語帳', mistakeBookEmpty: 'ミスした単語はまだありません！', mistakeBookCount: '{n} 個の苦手単語を自動記録（クリックで集中復習）', mistakePracticeBtn: '📖 苦手単語を特訓', mistakeClearBtn: 'クリア', mobilePortraitTip: '📱 スマホを横向きにしてタッチ練習するか、PCで10本指練習をお楽しみください！' },
+    'ko':    { dailyGoalTitle: '🔥 오늘의 연습 목표', mistakeBookTitle: '📖 오답 단어장', mistakeBookEmpty: '아직 틀린 단어가 없습니다!', mistakeBookCount: '자주 틀린 단어 {n}개 자동 저장됨', mistakePracticeBtn: '📖 오답 집중 연습', mistakeClearBtn: '지우기', mobilePortraitTip: '📱 가로 모드로 터치 연습하거나 PC에서 10손가락 타자를 연습해 보세요!' },
+    'es':    { dailyGoalTitle: '🔥 Meta diaria', mistakeBookTitle: '📖 Cuaderno de errores', mistakeBookEmpty: '¡Sin palabras falladas todavía!', mistakeBookCount: '{n} palabras guardadas para repasar', mistakePracticeBtn: '📖 Repasar errores', mistakeClearBtn: 'Limpiar', mobilePortraitTip: '📱 Gira el móvil a horizontal o ábrelo en PC para mecanografía de 10 dedos.' },
+    'pt':    { dailyGoalTitle: '🔥 Meta diária', mistakeBookTitle: '📖 Caderno de erros', mistakeBookEmpty: 'Nenhuma palavra errada ainda!', mistakeBookCount: '{n} palavras salvas para revisão', mistakePracticeBtn: '📖 Revisar erros', mistakeClearBtn: 'Limpar', mobilePortraitTip: '📱 Gire o celular na horizontal ou abra no PC para digitar com 10 dedos!' },
+    'fr':    { dailyGoalTitle: '🔥 Objectif du jour', mistakeBookTitle: '📖 Carnet d’erreurs', mistakeBookEmpty: 'Aucun mot raté pour l’instant !', mistakeBookCount: '{n} mots enregistrés pour révision', mistakePracticeBtn: '📖 Réviser erreurs', mistakeClearBtn: 'Effacer', mobilePortraitTip: '📱 Passez en mode paysage ou ouvrez sur PC pour la frappe à 10 doigts !' },
+    'de':    { dailyGoalTitle: '🔥 Tagesziel', mistakeBookTitle: '📖 Fehler-Wortliste', mistakeBookEmpty: 'Noch keine Fehlerwörter — weiter so!', mistakeBookCount: '{n} Fehlerwörter zum gezielten Üben', mistakePracticeBtn: '📖 Fehler üben', mistakeClearBtn: 'Leeren', mobilePortraitTip: '📱 Querformat für Touch-Tippen nutzen oder am PC mit 10 Fingern üben!' },
+    'it':    { dailyGoalTitle: '🔥 Obiettivo giornaliero', mistakeBookTitle: '📖 Quaderno errori', mistakeBookEmpty: 'Nessuna parola sbagliata finora!', mistakeBookCount: '{n} parole salvate per il ripasso', mistakePracticeBtn: '📖 Ripassa errori', mistakeClearBtn: 'Pulisci', mobilePortraitTip: '📱 Ruota in orizzontale o apri su PC per la dattilografia a 10 dita!' },
+    'tr':    { dailyGoalTitle: '🔥 Günlük Hedef', mistakeBookTitle: '📖 Hata Defteri', mistakeBookEmpty: 'Henüz yanlış kelime yok — harika!', mistakeBookCount: 'Tekrar için {n} kelime kaydedildi', mistakePracticeBtn: '📖 Hataları Çalış', mistakeClearBtn: 'Temizle', mobilePortraitTip: '📱 Yatay moda çevirin veya 10 parmak pratik için bilgisayarda açın!' },
+    'id':    { dailyGoalTitle: '🔥 Target Harian', mistakeBookTitle: '📖 Buku Kata Salah', mistakeBookEmpty: 'Belum ada kata yang salah!', mistakeBookCount: '{n} kata tersimpan untuk latihan ulang', mistakePracticeBtn: '📖 Latih Kata Salah', mistakeClearBtn: 'Hapus', mobilePortraitTip: '📱 Putar ponsel ke lanskap atau buka di komputer untuk mengetik 10 jari!' },
+    'vi':    { dailyGoalTitle: '🔥 Mục tiêu hôm nay', mistakeBookTitle: '📖 Sổ từ hay gõ sai', mistakeBookEmpty: 'Chưa có từ gõ sai nào — rất tốt!', mistakeBookCount: 'Đã lưu {n} từ hay sai để ôn tập', mistakePracticeBtn: '📖 Ôn từ sai', mistakeClearBtn: 'Xóa', mobilePortraitTip: '📱 Xoay ngang điện thoại hoặc mở trên máy tính để luyện gõ 10 ngón!' },
+    'ru':    { dailyGoalTitle: '🔥 Цель на сегодня', mistakeBookTitle: '📖 Словарь ошибок', mistakeBookEmpty: 'Ошибок в словах пока нет!', mistakeBookCount: 'Сохранено слов для повторения: {n}', mistakePracticeBtn: '📖 Повторить ошибки', mistakeClearBtn: 'Очистить', mobilePortraitTip: '📱 Поверните телефон горизонтально или откройте на ПК для 10-пальцевой печати!' },
+    'ar':    { dailyGoalTitle: '🔥 هدف اليوم', mistakeBookTitle: '📖 دفتر الأخطاء', mistakeBookEmpty: 'لا توجد أخطاء بعد — أحسنت!', mistakeBookCount: 'تم حفظ {n} كلمة للمراجعة المركزة', mistakePracticeBtn: '📖 مراجعة الأخطاء', mistakeClearBtn: 'مسح', mobilePortraitTip: '📱 أدر الهاتف أفقياً أو افتح الموقع على الحاسوب للطباعة بـ 10 أصابع!' },
+    'hi':    { dailyGoalTitle: '🔥 दैनिक अभ्यास लक्ष्य', mistakeBookTitle: '📖 गलती शब्द पुस्तिका', mistakeBookEmpty: 'अभी तक कोई गलत शब्द नहीं!', mistakeBookCount: 'पुनरावृत्ति के लिए {n} शब्द सहेजे गए', mistakePracticeBtn: '📖 गलतियाँ दोहराएँ', mistakeClearBtn: 'साफ़ करें', mobilePortraitTip: '📱 फ़ोन को लैंडस्केप मोड में घुमाएँ या 10-उंगली अभ्यास के लिए कंप्यूटर पर खोलें!' },
+    'th':    { dailyGoalTitle: '🔥 เป้าหมายวันนี้', mistakeBookTitle: '📖 สมุดคำที่พิมพ์ผิด', mistakeBookEmpty: 'ยังไม่มีคำที่พิมพ์ผิด เยี่ยมมาก!', mistakeBookCount: 'บันทึกคำที่ผิด {n} คำสำหรับฝึกทบทวน', mistakePracticeBtn: '📖 ฝึกคำที่ผิด', mistakeClearBtn: 'ล้าง', mobilePortraitTip: '📱 แนะนำให้หมุนมือถือเป็นแนวนอน หรือเปิดบนคอมพิวเตอร์เพื่อฝึกพิมพ์สัมผัส 10 นิ้ว!' }
   };
   for (const [lang, obj] of Object.entries(phase2Patch)) {
-    if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
-      if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
-      else GLOBAL_I18N_EXTRA[lang] = { ...obj };
-    }
-    if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
-  }
-})();
-
-
-// === ADAPTIVE_FINGERS_I18N ===
-(function () {
-  const adaptivePatch = {
-    'zh-CN': { optActiveFingersTitle: '🖐️ 可用手指设置（支持缺指／单手自定义）', optActiveFingersDesc: '点击任意手指即可停用并自动将其按键分配给最近可用手指；未指派按键的手指与空手掌会自动隐藏。' },
-    'ja':    { optActiveFingersTitle: '🖐️ 使用する指の設定（欠損指・片手対応）', optActiveFingersDesc: '指をクリックして無効化するとキーが最寄りの指へ自動再配置され、未使用の指や手のひらは自動的に非表示になります。' },
-    'ko':    { optActiveFingersTitle: '🖐️ 사용 가능한 손가락 설정 (한손·맞춤 지원)', optActiveFingersDesc: '손가락을 클릭해 비활성화하면 해당 키가 가장 가까운 손가락으로 자동 재배치되며, 미사용 손가락과 손바닥은 숨겨집니다.' },
-    'es':    { optActiveFingersTitle: '🖐️ Dedos activos (adaptable / una mano)', optActiveFingersDesc: 'Haz clic en cualquier dedo para desactivarlo y reasignar sus teclas al dedo más cercano. Los dedos y palmas sin uso se ocultan.' },
-    'pt':    { optActiveFingersTitle: '🖐️ Dedos ativos (adaptável / uma mão)', optActiveFingersDesc: 'Clique em qualquer dedo para desativá-lo e redistribuir suas teclas para o dedo mais próximo. Dedos e palmas sem uso ficam ocultos.' },
-    'fr':    { optActiveFingersTitle: '🖐️ Doigts actifs (adaptatif / une main)', optActiveFingersDesc: 'Cliquez sur un doigt pour le désactiver et réattribuer ses touches au doigt le plus proche. Les doigts et paumes inutilisés sont masqués.' },
-    'de':    { optActiveFingersTitle: '🖐️ Aktive Finger (adaptiv / einhändig)', optActiveFingersDesc: 'Klicke auf einen Finger, um ihn zu deaktivieren und seine Tasten dem nächsten Finger zuzuweisen. Ungenutzte Finger & Handflächen werden ausgeblendet.' },
-    'it':    { optActiveFingersTitle: '🖐️ Dita attive (adattivo / una mano)', optActiveFingersDesc: 'Clicca su un dito per disattivarlo e riassegnare i tasti al dito più vicino. Le dita e i palmi inutilizzati vengono nascosti.' },
-    'tr':    { optActiveFingersTitle: '🖐️ Aktif Parmaklar (uyarlanabilir / tek el)', optActiveFingersDesc: 'Bir parmağı devre dışı bırakmak ve tuşlarını en yakın parmağa aktarmak için tıklayın. Kullanılmayan parmak ve avuçlar gizlenir.' },
-    'id':    { optActiveFingersTitle: '🖐️ Jari Aktif (adaptif / satu tangan)', optActiveFingersDesc: 'Klik jari mana saja untuk menonaktifkan dan memindahkan tombolnya ke jari terdekat. Jari dan telapak tangan tak terpakai otomatis disembunyikan.' },
-    'vi':    { optActiveFingersTitle: '🖐️ Ngón tay sử dụng (hỗ trợ thiếu ngón / một tay)', optActiveFingersDesc: 'Nhấn vào ngón tay bất kỳ để tắt và tự động chuyển phím sang ngón gần nhất. Ngón tay và bàn tay không dùng sẽ tự ẩn.' },
-    'ru':    { optActiveFingersTitle: '🖐️ Активные пальцы (адаптивный / одной рукой)', optActiveFingersDesc: 'Нажмите на любой палец, чтобы отключить его и переназначить клавиши ближайшему пальцу. Неиспользуемые пальцы и ладонь скрываются.' },
-    'ar':    { optActiveFingersTitle: '🖐️ الأصابع النشطة (دعم مخصص / يد واحدة)', optActiveFingersDesc: 'انقر على أي إصبع لتعطيله وإعادة توزيع مفاتيحه لأقرب إصبع متاح. يتم إخفاء الأصابع والكف غير المستخدمة تلقائياً.' },
-    'hi':    { optActiveFingersTitle: '🖐️ सक्रिय उंगलियाँ (अनुकूलित / एक हाथ समर्थन)', optActiveFingersDesc: 'किसी भी उंगली को बंद करने और उसकी कुंजियों को निकटतम सक्रिय उंगली में सौंपने के लिए क्लिक करें। अप्रयुक्त उंगलियाँ और हथेली स्वतः छिप जाएँगी।' },
-    'th':    { optActiveFingersTitle: '🖐️ ตั้งค่านิ้วที่ใช้งานได้ (รองรับนิ้วไม่ครบ / มือเดียว)', optActiveFingersDesc: 'คลิกที่นิ้วใดก็ได้เพื่อปิดใช้งานและย้ายปุ่มไปยังนิ้วที่ใกล้ที่สุดอัตโนมัติ นิ้วและฝ่ามือที่ไม่ได้ใช้งานจะถูกซ่อนอัตโนมัติ' }
-  };
-  for (const [lang, obj] of Object.entries(adaptivePatch)) {
     if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
       if (GLOBAL_I18N_EXTRA[lang]) Object.assign(GLOBAL_I18N_EXTRA[lang], obj);
       else GLOBAL_I18N_EXTRA[lang] = { ...obj };
@@ -5653,24 +5624,24 @@ const GLOBAL_I18N_EXTRA = {
 // === V023_MINIMAL_UI_I18N ===
 (function () {
   const v023Patch = {
-    'zh-TW': { classroomMenuBtn: '教室與對戰', mistakeClearedMsg: '已清除錯字本', undoBtn: '復原' },
-    'en':    { classroomMenuBtn: 'Classroom', mistakeClearedMsg: 'Mistake notebook cleared', undoBtn: 'Undo' },
-    'zh-CN': { classroomMenuBtn: '教室与对战', mistakeClearedMsg: '已清除错字本', undoBtn: '撤销' },
-    'ja':    { classroomMenuBtn: '教室・対戦', mistakeClearedMsg: 'ミス帳をクリアしました', undoBtn: '元に戻す' },
-    'ko':    { classroomMenuBtn: '교실·대전', mistakeClearedMsg: '오답 노트를 비웠습니다', undoBtn: '실행 취소' },
-    'es':    { classroomMenuBtn: 'Aula y Duelo', mistakeClearedMsg: 'Cuaderno de errores borrado', undoBtn: 'Deshacer' },
-    'pt':    { classroomMenuBtn: 'Sala e Duelo', mistakeClearedMsg: 'Caderno de erros limpo', undoBtn: 'Desfazer' },
-    'id':    { classroomMenuBtn: 'Kelas & Balap', mistakeClearedMsg: 'Catatan kesalahan dibersihkan', undoBtn: 'Urungkan' },
-    'vi':    { classroomMenuBtn: 'Lớp & Đua', mistakeClearedMsg: 'Đã xóa sổ từ sai', undoBtn: 'Hoàn tác' },
-    'de':    { classroomMenuBtn: 'Klasse & Duell', mistakeClearedMsg: 'Fehlerheft geleert', undoBtn: 'Rückgängig' },
-    'fr':    { classroomMenuBtn: 'Classe & Duel', mistakeClearedMsg: 'Carnet d’erreurs effacé', undoBtn: 'Annuler' },
-    'it':    { classroomMenuBtn: 'Classe & Sfida', mistakeClearedMsg: 'Quaderno errori svuotato', undoBtn: 'Annulla' },
-    'tr':    { classroomMenuBtn: 'Sınıf & Yarış', mistakeClearedMsg: 'Hata defteri temizlendi', undoBtn: 'Geri Al' },
-    'ru':    { classroomMenuBtn: 'Класс и гонка', mistakeClearedMsg: 'Тетрадь ошибок очищена', undoBtn: 'Отменить' },
-    'ar':    { classroomMenuBtn: 'الفصل والسباق', mistakeClearedMsg: 'تم مسح دفتر الأخطاء', undoBtn: 'تراجع' },
-    'hi':    { classroomMenuBtn: 'कक्षा व रेस', mistakeClearedMsg: 'त्रुटि पुस्तिका साफ़ की गई', undoBtn: 'पूर्ववत करें' },
-    'th':    { classroomMenuBtn: 'ห้องเรียน', mistakeClearedMsg: 'ล้างสมุดคำผิดแล้ว', undoBtn: 'เลิกทำ' },
-    'bn':    { classroomMenuBtn: 'শ্রেণিকক্ষ', mistakeClearedMsg: 'ভুলের খাতা মুছে ফেলা হয়েছে', undoBtn: 'পূর্বাবস্থায়' }
+    'zh-TW': { mistakeClearedMsg: '已清除錯字本', undoBtn: '復原' },
+    'en':    { mistakeClearedMsg: 'Mistake notebook cleared', undoBtn: 'Undo' },
+    'zh-CN': { mistakeClearedMsg: '已清除错字本', undoBtn: '撤销' },
+    'ja':    { mistakeClearedMsg: 'ミス帳をクリアしました', undoBtn: '元に戻す' },
+    'ko':    { mistakeClearedMsg: '오답 노트를 비웠습니다', undoBtn: '실행 취소' },
+    'es':    { mistakeClearedMsg: 'Cuaderno de errores borrado', undoBtn: 'Deshacer' },
+    'pt':    { mistakeClearedMsg: 'Caderno de erros limpo', undoBtn: 'Desfazer' },
+    'id':    { mistakeClearedMsg: 'Catatan kesalahan dibersihkan', undoBtn: 'Urungkan' },
+    'vi':    { mistakeClearedMsg: 'Đã xóa sổ từ sai', undoBtn: 'Hoàn tác' },
+    'de':    { mistakeClearedMsg: 'Fehlerheft geleert', undoBtn: 'Rückgängig' },
+    'fr':    { mistakeClearedMsg: 'Carnet d’erreurs effacé', undoBtn: 'Annuler' },
+    'it':    { mistakeClearedMsg: 'Quaderno errori svuotato', undoBtn: 'Annulla' },
+    'tr':    { mistakeClearedMsg: 'Hata defteri temizlendi', undoBtn: 'Geri Al' },
+    'ru':    { mistakeClearedMsg: 'Тетрадь ошибок очищена', undoBtn: 'Отменить' },
+    'ar':    { mistakeClearedMsg: 'تم مسح دفتر الأخطاء', undoBtn: 'تراجع' },
+    'hi':    { mistakeClearedMsg: 'त्रुटि पुस्तिका साफ़ की गई', undoBtn: 'पूर्ववत करें' },
+    'th':    { mistakeClearedMsg: 'ล้างสมุดคำผิดแล้ว', undoBtn: 'เลิกทำ' },
+    'bn':    { mistakeClearedMsg: 'ভুলের খাতা মুছে ফেলা হয়েছে', undoBtn: 'পূর্বাবস্থায়' }
   };
   for (const [lang, obj] of Object.entries(v023Patch)) {
     if (typeof GLOBAL_I18N_EXTRA !== 'undefined') {
@@ -5688,7 +5659,7 @@ const GLOBAL_I18N_EXTRA = {
     'zh-TW': {
       visibleLangsAllBtn: '+ 解鎖更多語言與鍵盤（共 17 國）',
       visibleLangsCurrentBtn: '收合回精簡模式（本機＋英語）',
-      optVisibleLangsTitle: '🌐 顯示語言與鍵盤（預設僅本機語系＋英語）',
+      optVisibleLangsTitle: '自訂語言清單',
       optVisibleLangsDesc: '預設只顯示你的語系與英語，減少干擾；需要練習其他外語鍵盤時，隨時可在此解鎖全部 17 國或個別勾選。',
       optVisibleLangsAll: '解鎖全部 (18)',
       optVisibleLangsCurrent: '精簡（本機＋英語）'

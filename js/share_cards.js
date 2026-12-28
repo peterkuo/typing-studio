@@ -44,29 +44,30 @@ function wrapCanvasText(ctx, text, maxWidth, maxLines = 8) {
   return lines;
 }
 
-function drawMiniHeatmapCanvas(ctx, { x, y, width, maxHeight = 260, keyStats, layout, dark = false }) {
+function drawMiniHeatmapCanvas(ctx, { x, y, width, maxHeight = 260, keyStats, weakKeys, layout, dark = false }) {
   if (typeof KEY_ROWS === 'undefined') return;
-  const rows = KEY_ROWS.slice(0, 4); // 前 4 排為 40 個字元鍵
+  const rows = getKeyRowsForLayout(layout);
   const gap = 6;
-  const keyW = Math.floor((width - gap * 10) / 11.4);
-  const keyH = Math.max(24, Math.min(Math.round(keyW * 0.72), Math.floor((maxHeight - gap * 3) / 4)));
-  const rowOffsets = [0, keyW * 0.35, keyW * 0.65, keyW * 1.1];
+  const offsets = [0, 0.35, 0.65, 1.1, 0];
+  const columns = Math.max(...rows.map((row, i) => row.length + offsets[i]));
+  const step = Math.floor((width + gap) / columns);
+  const keyW = step - gap;
+  const keyH = Math.min(Math.round(keyW * 0.72), Math.floor((maxHeight + gap) / rows.length) - gap);
 
   rows.forEach((row, rIdx) => {
     const rowY = y + rIdx * (keyH + gap);
-    const offsetX = x + (rowOffsets[rIdx] || 0);
+    const offsetX = x + step * offsets[rIdx];
     row.forEach((k, cIdx) => {
-      const kx = offsetX + cIdx * (keyW + gap);
-      const st = (keyStats && keyStats[k.code]) || null;
-      const total = st ? ((st.hits || 0) + (st.errs || 0)) : 0;
-      const acc = total > 0 ? Math.round(((st.hits || 0) / total) * 100) : null;
+      const w = k.wide ? 5 * step - gap : keyW;
+      const kx = k.wide ? x + (width - w) / 2 : offsetX + cIdx * step;
+      const {acc, mastered} = heatmapKeyStats(k.code, keyStats, weakKeys);
 
       let fill, stroke, fg;
       if (acc === null) {
         fill = dark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.16)';
         stroke = dark ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.38)';
         fg = dark ? '#94a3b8' : '#64748b';
-      } else if (acc >= 95) {
+      } else if (mastered) {
         fill = dark ? 'rgba(16,185,129,0.28)' : 'rgba(16,185,129,0.22)';
         stroke = '#10b981';
         fg = dark ? '#6ee7b7' : '#065f46';
@@ -80,7 +81,7 @@ function drawMiniHeatmapCanvas(ctx, { x, y, width, maxHeight = 260, keyStats, la
         fg = dark ? '#fda4af' : '#9f1239';
       }
 
-      drawRoundedRectPath(ctx, kx, rowY, keyW, keyH, 7);
+      drawRoundedRectPath(ctx, kx, rowY, w, keyH, 7);
       ctx.fillStyle = fill;
       ctx.fill();
       ctx.lineWidth = 1.5;
@@ -94,7 +95,7 @@ function drawMiniHeatmapCanvas(ctx, { x, y, width, maxHeight = 260, keyStats, la
       ctx.font = `700 ${Math.max(12, Math.round(keyH * 0.42))}px "Noto Sans TC","Segoe UI",sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(String(sym).slice(0, 2), kx + keyW / 2, rowY + keyH / 2 + 1);
+      ctx.fillText(k.wide ? 'SPACE' : String(sym), kx + w / 2, rowY + keyH / 2 + 1, w - 4);
     });
   });
 }
@@ -241,7 +242,7 @@ function renderCertificateCard(ctx, W, H, isStory, p, font) {
     ctx.fillText(k.value, bx + 22, by + (isStory ? 132 : 84));
   });
 
-  // 41 鍵熱圖區
+  // 鍵位熱圖區
   const heatY = isStory ? 740 : 344;
   const heatBoxH = isStory ? 540 : 284;
   drawRoundedRectPath(ctx, padX, heatY, W - padX * 2, heatBoxH, 18);
@@ -253,14 +254,14 @@ function renderCertificateCard(ctx, W, H, isStory, p, font) {
 
   ctx.fillStyle = '#334155';
   ctx.font = `800 ${isStory ? 28 : 17}px ${font}`;
-  ctx.fillText(p.lblHeatmap || '41-Key Mastery Heatmap', padX + 24, heatY + (isStory ? 48 : 34));
+  ctx.fillText(p.lblHeatmap || 'Key Mastery Heatmap', padX + 24, heatY + (isStory ? 48 : 34));
 
   drawMiniHeatmapCanvas(ctx, {
     x: padX + 24,
     y: heatY + (isStory ? 84 : 50),
     width: W - padX * 2 - 48,
     maxHeight: heatBoxH - (isStory ? 110 : 66),
-    keyStats: p.keyStats,
+    keyStats: p.keyStats, weakKeys: p.weakKeys,
     layout: p.layout,
     dark: false
   });
@@ -414,7 +415,7 @@ function renderGamerCard(ctx, W, H, isStory, p, font) {
     drawStatBar(padX + bw + 40, barY + 18, bw, p.lblSpeed || 'SPEED', `${p.speed}  ${p.timeStr ? '· ' + p.timeStr : '· 🔥' + (p.combo || 0)}`, Math.min(1, (Number(p.speed) || 0) / 220), '#0284c7', '#38bdf8');
   }
 
-  // 發光深色 41 鍵熱圖
+  // 發光深色 鍵位熱圖
   const heatY = isStory ? 720 : 284;
   const heatH = isStory ? 560 : 340;
   drawRoundedRectPath(ctx, padX, heatY, W - padX * 2, heatH, 20);
@@ -426,14 +427,14 @@ function renderGamerCard(ctx, W, H, isStory, p, font) {
 
   ctx.fillStyle = '#e2e8f0';
   ctx.font = `800 ${isStory ? 28 : 17}px ${font}`;
-  ctx.fillText(`🗺️ ${p.lblHeatmap || '41-KEY MASTERY RADAR'}`, padX + 24, heatY + (isStory ? 48 : 34));
+  ctx.fillText(`🗺️ ${p.lblHeatmap || 'KEY MASTERY RADAR'}`, padX + 24, heatY + (isStory ? 48 : 34));
 
   drawMiniHeatmapCanvas(ctx, {
     x: padX + 24,
     y: heatY + (isStory ? 86 : 56),
     width: W - padX * 2 - 48,
     maxHeight: heatH - (isStory ? 114 : 74),
-    keyStats: p.keyStats,
+    keyStats: p.keyStats, weakKeys: p.weakKeys,
     layout: p.layout,
     dark: true
   });
@@ -900,12 +901,12 @@ function renderHoloCard(ctx, W, H, isStory, p, font) {
 
     ctx.fillStyle = '#f1f5f9';
     ctx.font = `800 28px ${font}`;
-    ctx.fillText(`🗺️ ${p.lblHeatmap || '41-KEY MASTERY HEATMAP'}`, padX + 28, heatY + 52);
+    ctx.fillText(`🗺️ ${p.lblHeatmap || 'KEY MASTERY HEATMAP'}`, padX + 28, heatY + 52);
 
     drawMiniHeatmapCanvas(ctx, {
       x: padX + 26, y: heatY + 86,
       width: W - padX * 2 - 52, maxHeight: heatH - 114,
-      keyStats: p.keyStats, layout: p.layout, dark: true
+      keyStats: p.keyStats, weakKeys: p.weakKeys, layout: p.layout, dark: true
     });
 
     // 文章摘要或激勵語
@@ -924,7 +925,7 @@ function renderHoloCard(ctx, W, H, isStory, p, font) {
     const qLines = wrapCanvasText(ctx, qText, W - padX * 2 - 56, 4);
     qLines.forEach((ln, i) => ctx.fillText(ln, padX + 28, quoteBoxY + 68 + i * 44));
   } else {
-    // 橫式 16:9 緊湊高能佈局：左側雙圓環＋數據膠囊，右側霓虹 41 鍵熱圖
+    // 橫式 16:9 緊湊高能佈局：左側雙圓環＋數據膠囊，右側霓虹 鍵位熱圖
     const leftW = 368;
     const gaugeY = 296;
     const gr = 78;
@@ -986,7 +987,7 @@ function renderHoloCard(ctx, W, H, isStory, p, font) {
     ctx.fillText(p.criteriaText || '17 Languages · Offline Ready', padX + leftW / 2, 578, leftW - 20);
     ctx.textAlign = 'left';
 
-    // 右側霓虹 41 鍵熱圖大面板
+    // 右側霓虹 鍵位熱圖大面板
     const heatX = padX + leftW + 26;
     const heatW = W - heatX - padX;
     const heatY = 216;
@@ -1000,12 +1001,12 @@ function renderHoloCard(ctx, W, H, isStory, p, font) {
 
     ctx.fillStyle = '#f1f5f9';
     ctx.font = `800 17px ${font}`;
-    ctx.fillText(`🗺️ ${p.lblHeatmap || '41-KEY MASTERY HEATMAP'}`, heatX + 22, heatY + 36);
+    ctx.fillText(`🗺️ ${p.lblHeatmap || 'KEY MASTERY HEATMAP'}`, heatX + 22, heatY + 36);
 
     drawMiniHeatmapCanvas(ctx, {
       x: heatX + 20, y: heatY + 58,
       width: heatW - 40, maxHeight: heatH - 76,
-      keyStats: p.keyStats, layout: p.layout, dark: true
+      keyStats: p.keyStats, weakKeys: p.weakKeys, layout: p.layout, dark: true
     });
   }
 
@@ -1206,7 +1207,7 @@ function renderCyberCard(ctx, W, H, isStory, p, font) {
     ctx.fillText(c.unit, cx + 20, cy + (isStory ? 150 : 102));
   });
 
-  // 7. 賽博 41 鍵雷達熱圖
+  // 7. 賽博 鍵位雷達熱圖
   const heatY = isStory ? 702 : 336;
   const heatH = isStory ? 560 : 300;
   drawRoundedRectPath(ctx, padX, heatY, W - padX * 2, heatH, 18);
@@ -1218,12 +1219,12 @@ function renderCyberCard(ctx, W, H, isStory, p, font) {
 
   ctx.fillStyle = '#22d3ee';
   ctx.font = `900 ${isStory ? 26 : 16}px ui-monospace,${font}`;
-  ctx.fillText(`▶ ${p.lblHeatmap || '41-KEY NEURAL RADAR'}`, padX + 24, heatY + (isStory ? 46 : 34));
+  ctx.fillText(`▶ ${p.lblHeatmap || 'KEY NEURAL RADAR'}`, padX + 24, heatY + (isStory ? 46 : 34));
 
   drawMiniHeatmapCanvas(ctx, {
     x: padX + 24, y: heatY + (isStory ? 82 : 52),
     width: W - padX * 2 - 48, maxHeight: heatH - (isStory ? 110 : 68),
-    keyStats: p.keyStats, layout: p.layout, dark: true
+    keyStats: p.keyStats, weakKeys: p.weakKeys, layout: p.layout, dark: true
   });
 
   // 8. 底部驗證碼與網址

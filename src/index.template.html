@@ -63,7 +63,7 @@
   <header id="top-drawer" class="drawer-open relative z-40 shrink-0 shadow-sm">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-1.5 flex flex-col gap-1.5">
 
-      <!-- 單列主導覽：品牌 + 收合 ｜ 課程・詞彙・短句 ｜ 鍵盤・語系・報告・教室・帳號・設定・? -->
+      <!-- 單列主導覽：品牌 + 收合 ｜ 課程・詞彙・短句 ｜ 鍵盤・語系・報告・作業・對戰・帳號・設定・? -->
       <div id="header-row-1" class="flex flex-wrap items-center justify-between gap-1.5">
         <!-- 左側：極簡鍵盤標誌 ＋ 原地收合／展開按鈕 ＋ 收合時捷徑 -->
         <div class="flex items-center gap-1.5 shrink-0">
@@ -87,7 +87,7 @@
           <button data-tab="phrases" data-i18n="travelBtn" data-strip-emoji="1" class="nav-btn px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">實境短句</button>
         </nav>
 
-        <!-- 右側：鍵盤・語系・報告・教室與對戰・帳號・設定抽屜・? -->
+        <!-- 右側：鍵盤・語系・報告・作業・對戰・帳號・設定・? -->
         <div class="flex items-center gap-1 text-xs sm:text-sm shrink-0 flex-wrap justify-end">
           <button id="header-kb-btn" type="button" class="px-2 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold hover:bg-slate-400/15 flex items-center gap-1 transition cursor-pointer">
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M8 15h8"/></svg>
@@ -98,10 +98,10 @@
             <span id="header-lang-label">繁中</span><span class="text-[10px] opacity-60">▾</span>
           </button>
           <button data-tab="reports" data-i18n="navReports" data-strip-emoji="1" class="nav-btn px-2.5 py-1 rounded-lg text-xs font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15">學習報告</button>
-          <button id="btn-classroom-menu" type="button" class="px-2 py-1 rounded-lg text-xs font-bold transition-colors opacity-80 hover:opacity-100 hover:bg-slate-400/15 flex items-center gap-1 cursor-pointer">
-            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M6 10v6c0 1.7 2.7 3 6 3s6-1.3 6-3v-6"/></svg>
-            <span data-i18n="classroomMenuBtn">教室與對戰</span><span class="text-[10px] opacity-60">▾</span>
-          </button>
+          <button id="btn-open-teacher" data-i18n="navTeacher" aria-controls="teacher-modal" type="button" data-strip-emoji="1" aria-haspopup="dialog" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">作業／批改</button>
+          <!-- web-only -->
+          <button id="btn-open-mp" data-i18n="navMp" aria-controls="mp-modal" type="button" data-strip-emoji="1" aria-haspopup="dialog" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-colors opacity-75 hover:opacity-100 hover:bg-slate-400/15 cursor-pointer">多人對戰</button>
+          <!-- /web-only -->
           <button id="btn-open-account" type="button" class="px-2 py-1 rounded-lg hover:bg-slate-400/15 text-xs font-bold opacity-80 hover:opacity-100 transition flex items-center gap-1 cursor-pointer">
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
             <span id="drawer-user-name">預設使用者</span>
@@ -224,22 +224,6 @@
     </div>
   </header>
 
-  <!-- 教室與對戰收斂浮層（原第 2 列紫字／紅字入口整合於此，低彩度無干擾） -->
-  <div id="classroom-popover" class="hidden fixed right-4 z-50 pointer-events-none" style="top: 3.4rem;">
-    <div id="classroom-popover-card" class="surface-card pointer-events-auto rounded-xl p-2 shadow-xl border border-slate-400/30 flex flex-col gap-1 min-w-[180px] text-xs font-bold">
-      <button id="btn-open-teacher" type="button" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-400/15 flex items-center gap-2 transition cursor-pointer">
-        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
-        <span data-i18n="navTeacher" data-strip-emoji="1">作業／批改</span>
-      </button>
-      <!-- web-only -->
-      <button id="btn-open-mp" type="button" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-400/15 flex items-center gap-2 transition cursor-pointer">
-        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-        <span data-i18n="navMp" data-strip-emoji="1">多人對戰</span>
-      </button>
-      <!-- /web-only -->
-    </div>
-  </div>
-
   <!-- 頂部極簡狀態膠囊（純點擊 ☰ 選單展開主選單，零誤觸干擾） -->
   <div id="top-hover-zone" class="fixed top-0 left-0 right-0 h-8 z-40 flex items-start justify-center pointer-events-none">
     <div id="drawer-handle" class="pointer-events-auto mt-1.5 px-3.5 py-1 rounded-full text-xs font-medium flex items-center gap-2.5 shadow-sm">
@@ -270,17 +254,17 @@
     </div>
   </div>
 
-  <!-- 首頁極簡 ⌨️ 練習鍵盤 × 🌐 介面語言 快速切換彈出卡片（兩區清楚分離、置中平衡） -->
-  <div id="lang-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" style="top: 3.25rem;">
+  <!-- 鍵盤與介面共用浮層，一次只開啟按下的選項。 -->
+  <div id="lang-popover" class="hidden fixed left-0 right-0 z-50 flex justify-center px-4 pointer-events-none" >
     <div id="lang-popover-card" class="surface-card pointer-events-auto rounded-2xl p-4 sm:p-5 shadow-2xl border border-sky-500/30 max-w-2xl w-full flex flex-col gap-4 max-h-[82vh] overflow-y-auto">
-      <div class="flex flex-col items-center gap-2">
+      <div id="ui-choices" hidden class="flex flex-col items-center gap-2">
         <div class="flex items-center justify-center gap-1.5 text-xs font-black text-sky-600 dark:text-sky-400">
           <span>🌐</span>
           <span data-i18n="optUiLangLabel">介面語言（UI Language）</span>
         </div>
         <div id="pop-uilang-pills" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
       </div>
-      <div class="flex flex-col items-center gap-2 pt-3 border-t border-slate-400/20">
+      <div id="keyboard-choices" hidden class="flex flex-col items-center gap-2">
         <div class="flex items-center justify-center gap-1.5 text-xs font-black text-emerald-600 dark:text-emerald-400">
           <span>⌨️</span>
           <span data-i18n="optKbLabel">練習鍵盤（Target Keyboard）</span>
@@ -739,63 +723,48 @@
       </div>
     </section>
 
-    <!-- ==================== 設定抽屜 (Options Drawer：右側滑出，不隱藏主練習台) ==================== -->
+    <!-- 置中設定，練習台保留原題與游標。 -->
     <div id="options-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/35 backdrop-blur-[1px]"></div>
-    <section id="view-options" class="options-drawer hidden flex-col gap-4 subview-scroll">
-      <div class="surface-card rounded-2xl p-6 flex flex-col gap-5">
-        <div class="flex items-center justify-between border-b border-slate-400/20 pb-3">
-          <h2 data-i18n="optTitle" class="text-xl font-bold">練習設定 (Options)</h2>
+    <section id="view-options" class="options-drawer hidden flex-col" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="settings-heading">
+          <h2 id="settings-title" data-i18n="optTitle" class="text-xl font-bold">練習設定 (Options)</h2>
           <button type="button" id="btn-close-options" aria-label="Close" class="px-2.5 py-1 rounded-lg text-sm font-bold opacity-70 hover:opacity-100 hover:bg-slate-400/15 transition cursor-pointer">✕</button>
         </div>
-
-        <!-- 練習鍵盤與介面語言（彼此獨立設定） -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4 border-b border-slate-400/20">
-          <label class="flex flex-col gap-1.5 text-xs">
-            <span data-i18n="optKbLabel" class="font-bold">練習鍵盤（Target Keyboard）</span>
-            <select id="opt-keyboard-select" class="text-sm font-bold rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-              <option value="zhuyin" data-i18n="kbZhuyinFull">🇹🇼 注音打字 (大千鍵盤)</option>
-              <option value="en_qwerty" data-i18n="kbEnQwertyFull">🔤 英文打字 (QWERTY 鍵盤)</option>
-              <option value="ja_romaji" data-i18n="kbJaRomajiFull">🇯🇵 日文打字 (羅馬字輸入)</option>
-              <option value="ko_2set" data-i18n="kbKo2SetFull">🇰🇷 韓文打字 (2-Set 두벌식)</option>
-              <option value="es_qwerty" data-i18n="kbEsQwertyFull">🇪🇸 西班牙語鍵盤 (ES-QWERTY)</option>
-            </select>
-          </label>
-          <label class="flex flex-col gap-1.5 text-xs">
-            <span data-i18n="optUiLangLabel" class="font-bold">介面語言（UI Language，可與鍵盤不同）</span>
-            <select id="opt-uilang-select" class="text-sm font-bold rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-              <option value="zh-TW">🌐 繁體中文介面</option>
-              <option value="en">🌐 English Interface</option>
-              <option value="ja">🌐 日本語インターフェース</option>
-              <option value="ko">🌐 한국어 인터페이스</option>
-              <option value="es">🌐 Interfaz en Español</option>
-            </select>
-          </label>
-        </div>
-
-        <!-- 🌐 自訂常用國家／語言清單（隱藏用不到的國家，讓所有選單更清爽） -->
-        <details id="opt-visible-langs-box" class="rounded-xl border border-slate-400/25 px-3.5 py-2.5 text-xs" style="background:var(--bg-surface-alt);">
-          <summary class="font-bold cursor-pointer select-none flex items-center justify-between gap-2">
-            <span data-i18n="optVisibleLangsTitle">🌐 顯示語言與鍵盤（預設僅本機語系＋英語）</span>
-            <span id="opt-visible-langs-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-300">2 / 18</span>
-          </summary>
-          <div class="mt-2.5 flex flex-col gap-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span data-i18n="optVisibleLangsDesc" class="opacity-70">預設只顯示你的語系與英語，減少干擾；需要練習其他外語鍵盤時，隨時可在此解鎖全部 17 國或個別勾選。</span>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button id="btn-visible-langs-all" data-i18n="optVisibleLangsAll" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition">解鎖全部 (18)</button>
-                <button id="btn-visible-langs-current" data-i18n="optVisibleLangsCurrent" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-emerald-500 font-bold transition">精簡（本機＋英語）</button>
-              </div>
-            </div>
-            <div id="opt-visible-langs-grid" class="flex flex-wrap gap-1.5"></div>
+      <div class="settings-body subview-scroll">
+        <label class="settings-toggle">
+          <div>
+            <div data-i18n="optStrictTitle" class="font-bold">嚴格模式 (按錯不前進)</div>
+            <div data-i18n="optStrictDesc" class="text-xs opacity-65">開啟時必須按下正確按鍵才會前進到下一鍵。</div>
           </div>
-        </details>
+          <input type="checkbox" id="opt-strict" class="w-5 h-5 accent-sky-600 cursor-pointer">
+        </label>
 
-        <!-- 音效回饋（緊鄰練習鍵盤，方便切換鍵盤後立即確認語音與測試發聲） -->
-        <div class="flex flex-col gap-2.5 pb-4 border-b border-slate-400/20">
-          <div class="flex flex-wrap items-center justify-between gap-4">
-            <label class="flex-1 cursor-pointer" for="opt-sound">
+        <label class="settings-toggle">
+          <div>
+            <div data-i18n="optUnlockAllTitle" class="font-bold">解鎖全部課程</div>
+            <div data-i18n="optUnlockAllDesc" class="text-xs opacity-65">開啟後可直接標記全部 41 個按鍵為已解鎖狀態。</div>
+          </div>
+          <input type="checkbox" id="opt-unlock-all" class="w-5 h-5 accent-sky-600 cursor-pointer">
+        </label>
+
+        <label class="settings-toggle">
+          <div>
+            <div data-i18n="optGamifyTitle" class="font-bold">遊戲化激勵模式 (連擊 / 星等 / 等級 / 徽章)</div>
+            <div data-i18n="optGamifyDesc" class="text-xs opacity-65">開啟後提供連擊數、課程 1～3 星評分、過關彩帶、等級稱號與成就徽章；關閉則維持極簡護眼介面。</div>
+          </div>
+          <input type="checkbox" id="opt-gamification" class="w-5 h-5 accent-amber-500 cursor-pointer">
+        </label>
+
+        <!-- 可自由加掛的遊戲化外掛模組（開啟遊戲化激勵後可個別勾選） -->
+        <div id="opt-gamify-plugins-panel" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/5 p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div data-i18n="gamifyModsPanelTitle" class="text-xs font-black text-amber-700 dark:text-amber-300">🧩 可選加掛遊戲化模組（自由開關，支援 ?mods= 分享）</div>
+          </div>
+          <div id="opt-gamify-plugins-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+        <div class="settings-sound">
+            <label class="flex-1 cursor-pointer" for="opt-sound-mode">
               <div data-i18n="optSoundTitle" class="font-bold">音效回饋 (對應按鍵發音)</div>
-              <div data-i18n="optSoundDesc" class="text-xs opacity-65">可選擇朗讀對應語音、每鍵專屬琴鍵音階，或清脆敲擊音；按錯發出低沉提示音。</div>
             </label>
             <div class="flex items-center gap-2 shrink-0">
               <select id="opt-sound-mode" class="text-xs font-medium rounded-lg px-2.5 py-1 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
@@ -807,28 +776,14 @@
                 <option value="typewriter" data-i18n="soundTypewriter">📠 復古打字機</option>
               </select>
               <button id="btn-test-sound" data-i18n="optSoundTest" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 text-xs font-bold transition">🔊 測試</button>
-              <input type="checkbox" id="opt-sound" class="w-5 h-5 accent-sky-600 cursor-pointer">
             </div>
-          </div>
           <div id="voice-pack-hint" class="hidden rounded-xl px-3.5 py-2.5 text-xs leading-relaxed border border-amber-500/35 bg-amber-500/10"></div>
         </div>
-
-        <!-- 介面配色選擇 (護眼與無障礙高對比主題；收合為單列不把下方小手自訂鍵盤擠出首屏) -->
-        <details id="theme-swatches-details" class="rounded-xl px-3.5 py-2.5 border border-slate-400/25 mb-2" style="background:var(--bg-surface-alt);">
-          <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div data-i18n="optThemeTitle" class="font-bold">🎨 介面護眼配色（12 款主題）</div>
-              <div data-i18n="optThemeDesc" class="text-xs opacity-65">挑選長時間練習最舒服的色彩風格，點擊展開色卡或從頂部快選切換。</div>
-            </div>
-            <span class="text-xs font-bold opacity-65">▾</span>
-          </summary>
+        <details id="theme-swatches-details">
+          <summary><span data-i18n="optThemeTitle">介面配色</span></summary>
           <div class="mt-3 flex flex-col gap-2.5">
             <div id="theme-swatches-grid" class="flex flex-col gap-3"></div>
           </div>
-        </details>
-
-        <!-- 🎨 自訂個人配色調色盤（預設收合為單列，點擊後展開；即時 WCAG 對比度檢測） -->
-        <div class="flex flex-col gap-2.5 pb-4 border-b border-slate-400/20">
           <details id="custom-theme-details" class="rounded-xl px-3.5 py-2.5 border border-slate-400/25 mt-1" style="background:var(--bg-surface-alt);">
             <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
               <span data-i18n="optCustomThemeTitle">🎨 自訂個人配色（專為視力需求與個人偏好設計）</span>
@@ -862,117 +817,11 @@
               </div>
             </div>
           </details>
-        </div>
-
-        <label class="flex items-center justify-between gap-4 cursor-pointer">
-          <div>
-            <div data-i18n="optEnLegendsTitle" class="font-bold">顯示英文鍵位標示</div>
-            <div data-i18n="optEnLegendsDesc" class="text-xs opacity-65">取消勾選可隱藏虛擬鍵盤上的英文字母，進行純注音盲打。</div>
-          </div>
-          <input type="checkbox" id="opt-en-legends" class="w-5 h-5 accent-sky-600 cursor-pointer">
-        </label>
-
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="flex-1">
-            <div data-i18n="optGlossTitle" class="font-bold">詞彙釋義語言（17×17 跨語對照）</div>
-            <div data-i18n="optGlossDesc" class="text-xs opacity-65">自動模式：鍵盤與介面同語言時預設關閉、不同語言時自動顯示介面語言；亦可手動指定任意語言或關閉。</div>
-          </div>
-          <select id="opt-gloss-select" class="text-xs sm:text-sm font-bold rounded-xl px-3 py-1.5 border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer shrink-0"></select>
-        </div>
-
-        <label class="flex items-center justify-between gap-4 cursor-pointer">
-          <div>
-            <div data-i18n="optHandsTitle" class="font-bold">顯示浮動手形與指法連線</div>
-            <div data-i18n="optHandsDesc" class="text-xs opacity-65">雙手半透明輪廓停駐於正確基準鍵上，並以動態虛線箭頭引導伸展方向。</div>
-          </div>
-          <input type="checkbox" id="opt-hands" class="w-5 h-5 accent-sky-600 cursor-pointer">
-        </label>
-
-        <label class="flex items-center justify-between gap-4 cursor-pointer">
-          <div>
-            <div data-i18n="optStrictTitle" class="font-bold">嚴格模式 (按錯不前進)</div>
-            <div data-i18n="optStrictDesc" class="text-xs opacity-65">開啟時必須按下正確按鍵才會前進到下一鍵。</div>
-          </div>
-          <input type="checkbox" id="opt-strict" class="w-5 h-5 accent-sky-600 cursor-pointer">
-        </label>
-
-        <label class="flex items-center justify-between gap-4 cursor-pointer">
-          <div>
-            <div data-i18n="optUnlockAllTitle" class="font-bold">解鎖全部課程</div>
-            <div data-i18n="optUnlockAllDesc" class="text-xs opacity-65">開啟後可直接標記全部 41 個按鍵為已解鎖狀態。</div>
-          </div>
-          <input type="checkbox" id="opt-unlock-all" class="w-5 h-5 accent-sky-600 cursor-pointer">
-        </label>
-
-        <label class="flex items-center justify-between gap-4 cursor-pointer">
-          <div>
-            <div data-i18n="optGamifyTitle" class="font-bold">遊戲化激勵模式 (連擊 / 星等 / 等級 / 徽章)</div>
-            <div data-i18n="optGamifyDesc" class="text-xs opacity-65">開啟後提供連擊數、課程 1～3 星評分、過關彩帶、等級稱號與成就徽章；關閉則維持極簡護眼介面。</div>
-          </div>
-          <input type="checkbox" id="opt-gamification" class="w-5 h-5 accent-amber-500 cursor-pointer">
-        </label>
-
-        <!-- 可自由加掛的遊戲化外掛模組（開啟遊戲化激勵後可個別勾選） -->
-        <div id="opt-gamify-plugins-panel" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/5 p-3.5 flex flex-col gap-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div data-i18n="gamifyModsPanelTitle" class="text-xs font-black text-amber-700 dark:text-amber-300">🧩 可選加掛遊戲化模組（自由開關，支援 ?mods= 分享）</div>
-          </div>
-          <div id="opt-gamify-plugins-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-        </div>
-
-        <!-- 個人慣用指法設定 (三層：一鍵標準 / 常見順手與大手逐鍵微調 / 迷你鍵盤任意自訂) -->
-        <div class="pt-4 border-t border-slate-400/20 flex flex-col gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div data-i18n="optFingerTitle" class="font-bold">個人慣用指法設定</div>
-              <div data-i18n="optFingerDesc" class="text-xs opacity-65">先以標準教科書為基準，再依個人習慣逐鍵微調；鍵盤分色與浮動手形連線會同步更新。</div>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              <button id="btn-preset-left-only" type="button" data-i18n="optFingerLeftOnly" class="px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition cursor-pointer">
-                🤚 純左手單手
-              </button>
-              <button id="btn-preset-right-only" type="button" data-i18n="optFingerRightOnly" class="px-2.5 py-1.5 rounded-lg border border-violet-500/40 bg-violet-500/10 hover:bg-violet-500/20 text-violet-700 dark:text-violet-300 text-xs font-bold transition cursor-pointer">
-                ✋ 純右手單手
-              </button>
-              <button id="btn-preset-standard" data-i18n="optFingerResetAll" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0 cursor-pointer">
-                ↺ 一鍵恢復標準教科書指法
-              </button>
-            </div>
-          </div>
-
-          <!-- 🖐️ 10 指可用開關（支援缺指／單手：取消勾選自動重配鍵位，並自動隱藏該手指或整隻手掌） -->
-          <div id="active-fingers-box" class="rounded-xl p-3 border border-slate-400/25 flex flex-col gap-2" style="background:var(--bg-surface-alt);">
-            <div>
-              <div data-i18n="optActiveFingersTitle" class="text-xs font-bold">🖐️ 可用手指設定（支援缺指／單手自訂）</div>
-              <div data-i18n="optActiveFingersDesc" class="text-[11px] opacity-70">點按任一手指即可停用並自動將其按鍵分配給最近可用手指；未指派到鍵位的手指與空手掌會自動隱藏。</div>
-            </div>
-            <div id="active-fingers-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-400/20 text-[11px]">
-              <span data-i18n="optSpaceThumbLbl" class="font-bold opacity-80">␣ 空白鍵 (Space) 慣用拇指：</span>
-              <div class="flex flex-wrap items-center gap-1">
-                <button type="button" data-space-thumb="thumb" data-i18n="optSpaceThumbBoth" class="space-thumb-btn px-2.5 py-1 rounded-lg border border-slate-400/30 font-bold transition cursor-pointer">👍 雙大拇指皆可</button>
-                <button type="button" data-space-thumb="lthumb" data-i18n="optSpaceThumbLeft" class="space-thumb-btn px-2.5 py-1 rounded-lg border border-slate-400/30 font-bold transition cursor-pointer">👈 只用左大拇指</button>
-                <button type="button" data-space-thumb="rthumb" data-i18n="optSpaceThumbRight" class="space-thumb-btn px-2.5 py-1 rounded-lg border border-slate-400/30 font-bold transition cursor-pointer">👉 只用右大拇指</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-col gap-2">
-            <div data-i18n="optFingerCommon" class="text-xs font-bold opacity-75">常見順手 / 小手微調（逐鍵選擇）</div>
-            <div id="finger-prefs-common" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-          </div>
-
-          <div class="flex flex-col gap-2">
-            <div data-i18n="optFingerLarge" class="text-xs font-bold opacity-75">大手慣用微調（逐鍵選擇）</div>
-            <div id="finger-prefs-large" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-          </div>
-
-          <div class="flex flex-col gap-2.5 pt-2 border-t border-slate-400/15">
-            <div class="flex items-center justify-between gap-2">
-              <div data-i18n="optFingerMiniTitle" class="text-xs font-bold opacity-75">自由自訂任意鍵位（點擊下方迷你鍵盤任一鍵）</div>
-              <span id="mini-kb-custom-count" class="text-[11px] opacity-65"></span>
-            </div>
-            <div class="rounded-xl p-3 border border-slate-400/20 overflow-x-auto" style="background:var(--bg-surface-alt);">
+        </details>
+        <details id="finger-settings">
+          <summary><span data-i18n="optFingerTitle">自訂指法</span><span id="mini-kb-custom-count"></span></summary>
+          <div class="finger-editor">
+            <div class="mini-keyboard-wrap rounded-xl p-3 border border-slate-400/20 overflow-x-auto" style="background:var(--bg-surface-alt);">
               <div id="mini-keyboard" dir="ltr" class="flex flex-col gap-1 items-start mx-auto" style="width: fit-content;"></div>
             </div>
             <div id="mini-kb-picker" class="rounded-xl p-3 border border-slate-400/25 flex flex-col gap-2 text-xs">
@@ -982,10 +831,30 @@
               </div>
               <div id="mini-kb-finger-btns" class="hidden flex-wrap gap-1.5"></div>
             </div>
+            <div class="finger-actions">
+              <button id="btn-preset-standard" data-i18n="optFingerResetAll" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0 cursor-pointer">
+                ↺ 一鍵恢復標準教科書指法
+              </button>
+            </div>
           </div>
-        </div>
-
-        <div class="pt-4 border-t border-slate-400/20 flex items-center justify-between gap-4">
+        </details>
+        <details id="opt-visible-langs-box">
+          <summary>
+            <span data-i18n="optVisibleLangsTitle">🌐 顯示語言與鍵盤（預設僅本機語系＋英語）</span>
+            <span id="opt-visible-langs-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-300">2 / 18</span>
+          </summary>
+          <div class="mt-2.5 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-i18n="optVisibleLangsDesc" class="opacity-70">預設只顯示你的語系與英語，減少干擾；需要練習其他外語鍵盤時，隨時可在此解鎖全部 17 國或個別勾選。</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-visible-langs-all" data-i18n="optVisibleLangsAll" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition">解鎖全部 (18)</button>
+                <button id="btn-visible-langs-current" data-i18n="optVisibleLangsCurrent" type="button" class="px-2.5 py-1 rounded-lg border border-slate-400/30 hover:border-emerald-500 font-bold transition">精簡（本機＋英語）</button>
+              </div>
+            </div>
+            <div id="opt-visible-langs-grid" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </details>
+        <div class="settings-action">
           <div>
             <div data-i18n="optReplayGuideTitle" class="font-bold">重看 15 秒 F / J 盲打新手引導</div>
             <div data-i18n="optReplayGuideDesc" class="text-xs opacity-65">隨時重新體驗基準鍵定位引導（適合給剛接觸盲打的學生練習）。</div>
@@ -994,19 +863,8 @@
             👋 重看引導
           </button>
         </div>
-
-        <div class="pt-4 border-t border-slate-400/20 flex items-center justify-between gap-4">
-          <div>
-            <div data-i18n="optAboutTitle" class="font-bold">使用說明、隱私與開源授權 (About &amp; Guide)</div>
-            <div data-i18n="optAboutDesc" class="text-xs opacity-65">查看完整功能指南、離線使用方式、本機隱私保護與開放語料致謝。</div>
-          </div>
-          <button id="btn-opt-open-about" data-i18n="optAboutBtn" type="button" class="opt-action-btn px-4 py-2 rounded-xl border border-slate-400/30 hover:border-sky-500 font-bold text-sm transition shrink-0">
-            ℹ️ 說明／關於
-          </button>
-        </div>
-
-        <div class="pt-4 border-t border-slate-400/20 flex flex-col gap-3">
-          <div class="flex items-center justify-between gap-4">
+        <div class="settings-reset">
+          <div class="settings-action">
             <div>
               <div data-i18n="optResetTitle" class="font-bold text-rose-600">重置所有學習進度</div>
               <div data-i18n="optResetDesc" class="text-xs opacity-65">清除目前登入帳號的歷史紀錄、弱點統計與解鎖進度。</div>

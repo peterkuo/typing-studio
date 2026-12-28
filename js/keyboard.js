@@ -197,31 +197,6 @@ const ZONE_LABELS = {
   rthumb: '右手大拇指'
 };
 
-// 常用差異鍵位分組（逐鍵快速微調，不強迫整包套用）
-const FINGER_QUICK_GROUPS = {
-  common: [
-    { code: 'KeyC',   label: 'ㄏ (C)',     choices: [{ zone: 'lm', text: '左手中指（標準）' }, { zone: 'li', text: '左手食指' }] },
-    { code: 'Digit6', label: 'ˊ (6)',     choices: [{ zone: 'ri', text: '右手食指（標準）' }, { zone: 'li', text: '左手食指' }] },
-    { code: 'KeyB',   label: 'ㄖ (B)',     choices: [{ zone: 'li', text: '左手食指（標準）' }, { zone: 'ri', text: '右手食指' }] },
-    { code: 'Space',  label: '一聲 (SPACE)', choices: [{ zone: 'thumb', text: '雙手大拇指（標準）' }, { zone: 'rthumb', text: '固定右手大拇指' }, { zone: 'lthumb', text: '固定左手大拇指' }] },
-    { code: 'KeyZ',   label: 'ㄈ (Z)',     choices: [{ zone: 'lp', text: '左手小指（標準）' }, { zone: 'lr', text: '左手無名指' }] },
-    { code: 'KeyX',   label: 'ㄌ (X)',     choices: [{ zone: 'lr', text: '左手無名指（標準）' }, { zone: 'lm', text: '左手中指' }] },
-    { code: 'Digit1', label: 'ㄅ (1)',     choices: [{ zone: 'lp', text: '左手小指（標準）' }, { zone: 'lr', text: '左手無名指' }] },
-    { code: 'Digit0', label: 'ㄢ (0)',     choices: [{ zone: 'rp', text: '右手小指（標準）' }, { zone: 'rr', text: '右手無名指' }] },
-    { code: 'Minus',  label: 'ㄦ (-)',     choices: [{ zone: 'rp', text: '右手小指（標準）' }, { zone: 'rr', text: '右手無名指' }] }
-  ],
-  largeHand: [
-    { code: 'Digit4', label: 'ˋ (4)',     choices: [{ zone: 'li', text: '左手食指（標準）' }, { zone: 'lm', text: '左手中指' }] },
-    { code: 'Digit3', label: 'ˇ (3)',     choices: [{ zone: 'lm', text: '左手中指（標準）' }, { zone: 'lr', text: '左手無名指' }] },
-    { code: 'Digit7', label: '˙ (7)',     choices: [{ zone: 'ri', text: '右手食指（標準）' }, { zone: 'rm', text: '右手中指' }] },
-    { code: 'Digit9', label: 'ㄞ (9)',     choices: [{ zone: 'rr', text: '右手無名指（標準）' }, { zone: 'rm', text: '右手中指' }] },
-    { code: 'KeyQ',   label: 'ㄆ (Q)',     choices: [{ zone: 'lp', text: '左手小指（標準）' }, { zone: 'lr', text: '左手無名指' }] },
-    { code: 'KeyP',   label: 'ㄣ (P)',     choices: [{ zone: 'rp', text: '右手小指（標準）' }, { zone: 'rr', text: '右手無名指' }] },
-    { code: 'Slash',  label: 'ㄥ (/)',     choices: [{ zone: 'rp', text: '右手小指（標準）' }, { zone: 'rr', text: '右手無名指' }] },
-    { code: 'KeyN',   label: 'ㄙ (N)',     choices: [{ zone: 'ri', text: '右手食指（標準）' }, { zone: 'li', text: '左手食指' }] }
-  ]
-};
-
 const ALL_FINGER_CHOICES = [
   'lp', 'lr', 'lm', 'li', 'lthumb', 'rthumb', 'ri', 'rm', 'rr', 'rp'
 ];
@@ -395,49 +370,12 @@ function isShiftEnabledLayout(layoutId = 'zhuyin') {
   return !!(pack && pack.shiftKeyOverrides && Object.keys(pack.shiftKeyOverrides).length > 0);
 }
 
-function buildOneHandOverrides(side) {
-  const ov = {};
-  const isLeft = side === 'left';
-  // 依物理欄位左→右均分給單手 4 指（小指 / 無名指 / 中指 / 食指），空白鍵給對應拇指
-  const cols = isLeft
-    ? [
-        ['Digit1','KeyQ','KeyA','KeyZ','ShiftLeft'],
-        ['Digit2','Digit3','KeyW','KeyE','KeyS','KeyD','KeyX','KeyC'],
-        ['Digit4','Digit5','Digit6','KeyR','KeyT','KeyY','KeyF','KeyG','KeyH','KeyV','KeyB','KeyN'],
-        ['Digit7','Digit8','Digit9','Digit0','Minus','Equal','KeyU','KeyI','KeyO','KeyP','BracketLeft','BracketRight','KeyJ','KeyK','KeyL','Semicolon','Quote','KeyM','Comma','Period','Slash','ShiftRight','Backspace','Enter']
-      ]
-    : [
-        ['Digit1','Digit2','Digit3','Digit4','Digit5','KeyQ','KeyW','KeyE','KeyR','KeyT','KeyA','KeyS','KeyD','KeyF','KeyG','KeyZ','KeyX','KeyC','KeyV','KeyB','ShiftLeft'],
-        ['Digit6','Digit7','KeyY','KeyU','KeyH','KeyJ','KeyN','KeyM'],
-        ['Digit8','Digit9','KeyI','KeyO','KeyK','KeyL','Comma','Period'],
-        ['Digit0','Minus','Equal','KeyP','BracketLeft','BracketRight','Semicolon','Quote','Slash','ShiftRight','Backspace','Enter']
-      ];
-  const zones = isLeft ? ['lp', 'lr', 'lm', 'li'] : ['ri', 'rm', 'rr', 'rp'];
-  cols.forEach((codes, idx) => {
-    codes.forEach(c => { ov[c] = zones[idx]; });
-  });
-  ov.Space = isLeft ? 'lthumb' : 'rthumb';
-  return ov;
-}
-
-function getOneHandMode(fingerOverrides) {
-  if (!fingerOverrides) return 'both';
-  const rSample = ['KeyJ', 'KeyK', 'KeyL'].map(c => fingerOverrides[c] || '');
-  if (rSample.every(z => z === 'lp' || z === 'lr' || z === 'lm' || z === 'li')) return 'left';
-  const lSample = ['KeyA', 'KeyS', 'KeyD'].map(c => fingerOverrides[c] || '');
-  if (lSample.every(z => z === 'rp' || z === 'rr' || z === 'rm' || z === 'ri')) return 'right';
-  return 'both';
-}
-
 function getRecommendedShiftCode(targetCode, fingerOverrides) {
-  const mode = getOneHandMode(fingerOverrides);
-  if (mode === 'left') return 'ShiftLeft';
-  if (mode === 'right') return 'ShiftRight';
-  const info = getEffectiveKeyInfo(targetCode, fingerOverrides);
-  const z = info ? info.zone : 'li';
-  // 左手鍵位 → 按右手小指 Right Shift；右手鍵位 → 按左手小指 Left Shift
-  const isLeftHand = (z === 'lp' || z === 'lr' || z === 'lm' || z === 'li' || z === 'lthumb');
-  return isLeftHand ? 'ShiftRight' : 'ShiftLeft';
+  const zone = getEffectiveKeyInfo(targetCode, fingerOverrides)?.zone || 'li';
+  const preferred = zone.startsWith('l') ? 'ShiftRight' : 'ShiftLeft';
+  const alternate = preferred === 'ShiftLeft' ? 'ShiftRight' : 'ShiftLeft';
+  // 逐鍵自訂後盡量避免同一指同時按目標鍵與 Shift。
+  return getEffectiveKeyInfo(preferred, fingerOverrides).zone === zone ? alternate : preferred;
 }
 
 function isKeyActiveInLayout(k, layoutId) {
@@ -676,102 +614,23 @@ function alignSpacebarToPhysicalSpan() {
   spaceEl.style.width = `${spanW}px`;
 }
 
-const ALL_10_FINGERS = ['lp', 'lr', 'lm', 'li', 'lthumb', 'rthumb', 'ri', 'rm', 'rr', 'rp'];
-function getAssignedCodesByFinger(fingerOverrides) {
-  const map = {};
-  ALL_10_FINGERS.forEach(f => { map[f] = []; });
-  const allCodes = [
-    ...KEY_ROWS.flat().map(k => k.code),
-    'ShiftLeft', 'ShiftRight', 'Backspace', 'Enter'
-  ];
-  let spaceShared = false;
-  allCodes.forEach(code => {
-    const eff = getEffectiveKeyInfo(code, fingerOverrides);
-    if (!eff) return;
-    if (eff.zone === 'thumb') {
-      spaceShared = true;
-    } else if (map[eff.zone]) {
-      map[eff.zone].push(code);
+function getAssignedCodesByFinger(codes, fingerOverrides) {
+  const map = Object.fromEntries(ALL_FINGER_CHOICES.map(id => [id, []]));
+  for (const code of codes) {
+    const zone = getEffectiveKeyInfo(code, fingerOverrides)?.zone;
+    if (zone === 'thumb') {
+      map.lthumb.push(code);
+      map.rthumb.push(code);
+    } else if (map[zone]) {
+      map[zone].push(code);
     }
-  });
-  const leftHasNonThumb = ['lp', 'lr', 'lm', 'li'].some(f => map[f].length > 0);
-  const rightHasNonThumb = ['ri', 'rm', 'rr', 'rp'].some(f => map[f].length > 0);
-  if (spaceShared) {
-    if (leftHasNonThumb || !rightHasNonThumb) map.lthumb.push('Space');
-    if (rightHasNonThumb || !leftHasNonThumb) map.rthumb.push('Space');
   }
   return map;
 }
 
-/**
- * 依停用的缺指清單，將原本屬於缺指的按鍵自動重配給實體距離最近的可用手指
- */
-function buildOverridesForActiveFingers(activeFingerIds, currentOverrides) {
-  const activeSet = new Set(activeFingerIds);
-  if (activeSet.size === 0) return currentOverrides || {};
-
-  // 預先定義各手指在鍵盤上的水平重心參考 X（0..11）
-  const fingerAnchorX = {
-    lp: 0.4, lr: 1.4, lm: 2.4, li: 3.8, lthumb: 4.3,
-    rthumb: 6.2, ri: 6.7, rm: 8.1, rr: 9.1, rp: 10.4
-  };
-  const activeNonThumb = ALL_10_FINGERS.filter(f => activeSet.has(f) && f !== 'lthumb' && f !== 'rthumb');
-  const activeList = ALL_10_FINGERS.filter(f => activeSet.has(f));
-
-  // 建立每個按鍵的大約水平位置 X
-  const codeX = { ShiftLeft: 0.0, ShiftRight: 10.6, Backspace: 11.2, Enter: 10.8, Space: 5.2 };
-  KEY_ROWS.forEach((row) => {
-    row.forEach((k, cIdx) => {
-      if (k.code !== 'Space') codeX[k.code] = cIdx + 0.4;
-    });
-  });
-
-  const pickNearest = (code, allowThumb) => {
-    const pool = (!allowThumb && activeNonThumb.length > 0) ? activeNonThumb : activeList;
-    const tx = codeX[code] !== undefined ? codeX[code] : 5;
-    let best = pool[0];
-    let bestDist = Infinity;
-    pool.forEach(f => {
-      const d = Math.abs((fingerAnchorX[f] ?? 5) - tx);
-      if (d < bestDist) { bestDist = d; best = f; }
-    });
-    return best;
-  };
-
-  const nextOv = { ...(currentOverrides || {}) };
-  const allCodes = [
-    ...KEY_ROWS.flat().map(k => k.code),
-    'ShiftLeft', 'ShiftRight', 'Backspace', 'Enter'
-  ];
-
-  allCodes.forEach(code => {
-    const eff = getEffectiveKeyInfo(code, nextOv);
-    if (!eff) return;
-    if (code === 'Space') {
-      const hasL = activeSet.has('lthumb');
-      const hasR = activeSet.has('rthumb');
-      if (hasL && hasR) {
-        delete nextOv.Space; // 雙拇指皆可用，恢復預設共用
-      } else if (hasL) {
-        nextOv.Space = 'lthumb';
-      } else if (hasR) {
-        nextOv.Space = 'rthumb';
-      } else {
-        nextOv.Space = pickNearest('Space', false);
-      }
-      return;
-    }
-    if (!activeSet.has(eff.zone)) {
-      nextOv[code] = pickNearest(code, false);
-    }
-  });
-
-  // 清除與標準相同者保持精簡
-  Object.keys(nextOv).forEach(c => {
-    const base = CODE_TO_KEY[c];
-    if (base && nextOv[c] === base.zone) delete nextOv[c];
-  });
-  return nextOv;
+function handSignature(fingerOverrides) {
+  const keyboard = document.getElementById('virtual-keyboard');
+  return JSON.stringify([keyboard?.dataset.builtLayout, fingerOverrides || {}]);
 }
 
 /**
@@ -781,14 +640,10 @@ function buildOverridesForActiveFingers(activeFingerIds, currentOverrides) {
  * 3. 若整隻手都沒有任何用到的手指，完全不繪製該手掌
  * 4. 若手指的按鍵已重新分配（如單手／缺指），只對分工改變的手指計算實際可見鍵位的幾何中心
  */
-function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
+function buildFloatingHandsSVG(fingerOverrides) {
   const effOverrides = (fingerOverrides !== undefined)
     ? fingerOverrides
     : ((typeof state !== 'undefined' && state.options && state.options.fingerOverrides) || {});
-  const effDisabled = Array.isArray(disabledFingers)
-    ? disabledFingers
-    : ((typeof state !== 'undefined' && state.options && Array.isArray(state.options.disabledFingers)) ? state.options.disabledFingers : []);
-  const disabledSet = new Set(effDisabled);
   alignSpacebarToPhysicalSpan();
   const svg = document.getElementById('floating-hands-svg');
   if (!svg) return;
@@ -811,8 +666,10 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
   const palmBotY = kSp.y + kSp.h * 0.68;
   const thumbBy = knuckleY + Math.round(kA.h * 0.56);
 
-  const assigned = getAssignedCodesByFinger(effOverrides);
-  const standard = getAssignedCodesByFinger({});
+  // 僅計算目前練習用的按鍵，排除其他配置及當前隱藏的功能鍵。
+  const codes = Array.from(document.querySelectorAll('#virtual-keyboard [data-code]:not(.hidden)'), el => el.dataset.code);
+  const assigned = getAssignedCodesByFinger(codes, effOverrides);
+  const standard = getAssignedCodesByFinger(codes, {});
   const stdPos = { lp: kA, lr: kS, lm: kD, li: kF, ri: kJ, rm: kK, rr: kL, rp: kSemi };
   const stdHomeCode = { lp: 'KeyA', lr: 'KeyS', lm: 'KeyD', li: 'KeyF', ri: 'KeyJ', rm: 'KeyK', rr: 'KeyL', rp: 'Semicolon' };
   const homeRowSet = new Set(['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon']);
@@ -822,7 +679,6 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
   // 只要手指仍負責自己的標準基準鍵（且非單手跨區接管多顆基準排鍵），休息指尖就穩停在基準鍵正中央（A S D F / J K L ;），
   // 避免僅微調數字排或上下排鍵位（例如小手預設）就把手指拉離基準排；缺指或失去基準鍵時才改用可見負責鍵中心平均。
   const computeFingerRestPos = (fid) => {
-    if (disabledSet.has(fid)) return null;
     const codes = assigned[fid];
     if (!codes.length) return null;
     const usual = standard[fid];
@@ -862,12 +718,8 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
       });
     });
 
-    const thumbAssigned = (assigned[thumbId] || []).length > 0;
-    const thumbExplicitlyDisabled = disabledSet.has(thumbId);
-    // 若整隻手完全無任何可用非拇指且大拇指也沒分配到鍵位 → 整隻手掌不畫
-    if (fingers.length === 0 && (!thumbAssigned || thumbExplicitlyDisabled)) return '';
-    // 自然手形優先：只要該手掌有畫出來，除非使用者明確停用該大拇指，否則正常畫出大拇指（就算 Space 指定給另一邊大拇指也不會變四指怪手！）
-    const showThumb = !thumbExplicitlyDisabled && (fingers.length > 0 || thumbAssigned);
+    const showThumb = assigned[thumbId].length > 0;
+    if (!fingers.length && !showThumb) return '';
 
     const xs = fingers.map(f => f.bx);
     const fallbackX = isLeft ? (kSp.x - kSp.w * 0.25) : (kSp.x + kSp.w * 0.25);
@@ -883,10 +735,9 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
 
     if (showThumb) {
       const tBx = isLeft ? (maxX - kA.w * 0.22) : (minX + kA.w * 0.22);
-      const tTx = isLeft
-        ? Math.max(tBx + kA.w * 0.42, kSp.x - kSp.w * 0.17)
-        : Math.min(tBx - kA.w * 0.42, kSp.x + kSp.w * 0.17);
-      // 空白鍵由一隻或兩隻拇指負責時仍保持自然分距。
+      // 手掌可能因跨區指派而變寬。空白鍵由單指負責時對準中央，雙拇指才分開。
+      const sharedSpace = assigned.lthumb.includes('Space') && assigned.rthumb.includes('Space');
+      const tTx = sharedSpace ? kSp.x + (isLeft ? -1 : 1) * kSp.w * 0.17 : kSp.x;
       const rest = assigned[thumbId].some(code => code !== 'Space') ? computeFingerRestPos(thumbId) : null;
       const thumbObj = { id: thumbId, tx: rest?.x ?? tTx, ty: rest?.y ?? (kSp.y + 1), bx: tBx, by: thumbBy, rT: fingerR * 1.04, rB: baseR * 1.08 };
       if (isLeft) fingers.push(thumbObj);
@@ -914,7 +765,7 @@ function buildFloatingHandsSVG(fingerOverrides, disabledFingers) {
     return `<g data-hand="${side}" opacity="0.92"><path class="palm-shape" d="${palmD}" stroke-width="1.8" stroke-linejoin="round" />${fHtml}</g>`;
   };
 
-  svg.dataset.handSig = JSON.stringify({ o: effOverrides || {}, d: effDisabled });
+  svg.dataset.handSig = handSignature(effOverrides);
   svg.innerHTML = buildHandData('left') + buildHandData('right');
 }
 
@@ -936,10 +787,9 @@ function updateHandAndGuideLine(targetCode, showHands, fingerOverrides, needShif
 
   if (!showHands) return;
 
-  const effDisabled = (typeof state !== 'undefined' && state.options && Array.isArray(state.options.disabledFingers)) ? state.options.disabledFingers : [];
-  const sig = JSON.stringify({ o: fingerOverrides || {}, d: effDisabled });
+  const sig = handSignature(fingerOverrides);
   if (!handsSvg.querySelector('g[data-finger]') || handsSvg.dataset.handSig !== sig) {
-    buildFloatingHandsSVG(fingerOverrides, effDisabled);
+    buildFloatingHandsSVG(fingerOverrides);
   }
 
   const cs = getComputedStyle(document.documentElement);

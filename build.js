@@ -80,6 +80,8 @@ out = out.replace('</body>', () => [
 ].join('\n'));
 fs.writeFileSync(path.join(root, 'offline.html'), offline);
 fs.writeFileSync(path.join(root, 'index.html'), out);
+// 共用驗收工具從根目錄讀取版號。單檔本身仍以 js/app.js 為來源。
+fs.writeFileSync(path.join(root, 'version.js'), `const APP_VERSION = '${version}';\n`);
 console.log('Built', version, 'index.html and offline.html', Buffer.byteLength(offline), 'offline bytes');
 
 // 同步產出 17 國多語系 SEO 入口頁 + sitemap.xml + robots.txt

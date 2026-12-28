@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "keyboard",
+  "checkedVersion": "v029",
+  "sources": [
+    {
+      "id": "practice",
+      "kind": "approved",
+      "source": "AGENTS.md",
+      "section": "一、這套軟體的精神／三、不可破壞的關鍵技術細節",
+      "scope": "實體鍵位、教學提示、語言及單檔",
+      "reason": "保留鍵位與指法的對應及離線練習",
+      "version": "v028"
+    },
+    {
+      "id": "input",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "長時間打字與實體鍵盤（R019）",
+      "scope": "桌機與行動裝置分別檢查",
+      "reason": "輸入能力與練習情境不同",
+      "version": "R019"
+    },
+    {
+      "id": "guide",
+      "kind": "approved",
+      "source": "PROJECT_MEMORY.md",
+      "section": "v012 接手摘要／介面、排版與全螢幕沉浸體驗",
+      "scope": "初訪與回訪、可捲動報告及觸控",
+      "reason": "區分練習與閱讀情境",
+      "version": "v012"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill",
+      "name": "首訪 F/J、連續輸入、修正、換行與回訪",
+      "sources": ["practice", "input", "guide"],
+      "environments": [
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["keyboard", "mouse"],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [1024, 600],
+            "sample": [1280, 800],
+            "max": [3840, 2160]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "桌機或筆電，含縮放後的有效視窗",
+          "fallback": "工具列可捲動，題目與鍵位保留",
+          "reason": "反覆輸入與課間檢視"
+        },
+        {
+          "id": "physical",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["keyboard"],
+          "hardware": ["physical-keyboard"],
+          "orientation": "any",
+          "css": {
+            "min": [1024, 600],
+            "sample": [1280, 800],
+            "max": [3840, 2160]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "實體鍵盤與輸入法",
+          "fallback": "觸控可點鍵，模擬僅驗事件邏輯",
+          "reason": "手感與 IME 組字須以實機確認"
+        },
+        {
+          "id": "portrait",
+          "level": "secondary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [360, 740],
+            "sample": [390, 844],
+            "max": [600, 1024]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "直向手持觸控",
+          "fallback": "提供轉向或電腦練習提示，保留觸控選項",
+          "reason": "確認首訪及保留操作，完整十指練習需實體鍵盤"
+        },
+        {
+          "id": "landscape",
+          "level": "secondary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [640, 360],
+            "sample": [844, 390],
+            "max": [1024, 600]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "橫向觸控",
+          "fallback": "保留觸控操作與可捲動工具列",
+          "reason": "橫向可點鍵練習及查看報告"
+        }
+      ]
+    },
+    {
+      "id": "reports",
+      "name": "從練習進入學習報告、捲動分析卡、核對熱圖與匯出、返回原題",
+      "sources": ["guide", "input", "practice"],
+      "environments": [
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["keyboard", "mouse"],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [1024, 600],
+            "sample": [1280, 800],
+            "max": [3840, 2160]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "桌機或筆電，含縮放後的有效視窗",
+          "fallback": "工具列可捲動，題目與鍵位保留",
+          "reason": "反覆輸入與課間檢視"
+        },
+        {
+          "id": "portrait",
+          "level": "secondary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [360, 740],
+            "sample": [390, 844],
+            "max": [600, 1024]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "直向手持觸控",
+          "fallback": "保留報告捲動與切換操作",
+          "reason": "直向閱讀及返回練習"
+        },
+        {
+          "id": "landscape",
+          "level": "secondary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [640, 360],
+            "sample": [844, 390],
+            "max": [1024, 600]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "橫向觸控",
+          "fallback": "保留觸控操作與可捲動工具列",
+          "reason": "橫向可點鍵練習及查看報告"
+        }
+      ]
+    },
+    {
+      "id": "offline",
+      "name": "斷網打開單檔、練習與檢視學習報告",
+      "sources": ["practice", "guide"],
+      "environments": [
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["keyboard", "mouse"],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [1024, 600],
+            "sample": [1280, 800],
+            "max": [3840, 2160]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "桌機或筆電，含縮放後的有效視窗",
+          "fallback": "使用本機 HTML 練習，不啟用連線功能",
+          "reason": "學校無網路電腦"
+        }
+      ]
+    },
+    {
+      "id": "preferences",
+      "name": "切換鍵盤與介面語言，指定手指、恢復標準、重開與續打",
+      "sources": ["guide", "input", "practice"],
+      "environments": [
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["keyboard", "mouse"],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [1024, 600],
+            "sample": [1280, 800],
+            "max": [3840, 2160]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "桌機或筆電，含縮放後的有效視窗",
+          "fallback": "可收起細節並返回練習",
+          "reason": "練習中調整選項與指法"
+        },
+        {
+          "id": "portrait",
+          "level": "secondary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [360, 740],
+            "sample": [390, 844],
+            "max": [600, 1024]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "直向手持觸控",
+          "fallback": "可收起細節並返回練習",
+          "reason": "抽查手持設定與選單"
+        },
+        {
+          "id": "landscape",
+          "level": "secondary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [640, 360],
+            "sample": [844, 390],
+            "max": [1024, 600]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "橫向觸控",
+          "fallback": "可收起細節並返回練習",
+          "reason": "抽查手持設定與選單"
+        }
+      ]
+    }
+  ]
+}

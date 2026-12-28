@@ -6,6 +6,36 @@ import {runInNewContext} from 'node:vm';
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
 const app = read('js/app.js');
 
+test('an intentional practice key can finish the F/J success delay and reach the same drill', () => {
+  const start = app.indexOf('function handleKeyDown(e)');
+  const guard = app.slice(start, app.indexOf("  if (!practiceOwnsKey(e)) return;", start));
+  for (const [timer, event, expected] of [
+    [null, {code:'Digit2'}, false],
+    [1, {code:'KeyJ', repeat:true}, false],
+    [1, {code:'Digit2', ctrlKey:true}, false],
+    [1, {code:'Digit2', isComposing:true}, true],
+    [1, {code:'KeyF'}, true]
+  ]) {
+    let hidden = false;
+    const env = {
+      onboardingState:{closeTimer:timer}, event,
+      document:{getElementById:()=>({classList:{contains:()=>hidden}})},
+      CODE_TO_KEY:{Digit2:{}, KeyJ:{}, KeyF:{}},
+      practiceOwnsKey:e=>!e.ctrlKey, handleOnboardingKey:()=>{},
+      closeOnboarding:()=>{hidden=true;}
+    };
+    assert.equal(runInNewContext(guard + 'return e.code; } handleKeyDown(event)', env),
+      expected ? event.code : undefined);
+  }
+});
+
+test('portrait suggestion follows the practice view and respects manual dismissal', () => {
+  const rule = read('css/style.css').split('}').find(s=>s.includes('#mobile-portrait-hint:not(.dismissed)'));
+  assert.match(rule, /:has\(#view-practice:not\(\.hidden\)\)/);
+  assert.match(rule, /:has\(#view-options\.hidden\)/);
+  assert.match(rule, /orientation: portrait/);
+});
+
 test('F/J suppresses the lesson target, which returns after the guide closes', () => {
   const expr = app.match(/const curTargetObj = (.*);/)[1];
   const target = {code:'Digit2'};

@@ -294,7 +294,6 @@
     if(panel.open)render();
   }
   translate();
-  document.getElementById('opt-uilang-select')?.addEventListener('change',translate);
   new MutationObserver(translate)
     .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

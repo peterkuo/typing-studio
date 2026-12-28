@@ -1678,3 +1678,59 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
   justify-content: center;
   border-radius: 0.625rem;
 }
+
+/* Keep the guide controls separate from the keyboard, even with long labels. */
+#onboarding-modal .ob-inline-card { gap: 10px; }
+#onboarding-modal .ob-inline-card > :first-child { flex: 1 1 15rem; overflow-wrap: anywhere; }
+#onboarding-modal .ob-inline-card > :last-child { min-width: 0; max-width: 100%; }
+#btn-skip-onboarding, #ob-language { min-height: 44px; min-width: 44px; }
+#btn-skip-onboarding {
+  padding: 6px 14px;
+  border: 1px solid var(--border-subtle);
+  font-size: .875rem;
+  opacity: 1;
+  overflow-wrap: anywhere;
+}
+#ob-language { flex: 1 1 7rem; width: 8rem; }
+#ob-key-f-sub, #ob-key-j-sub { font-size: 12px; opacity: .9; }
+#live-speed-hud, #stat-accuracy, #drawer-live-wpm { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#live-speed-hud { gap: 6px; }
+#live-hud-kpm, #live-hud-wpm, #live-hud-acc { display: inline-block; text-align: center; }
+#live-hud-wpm.hidden { display: none; }
+#live-hud-kpm { min-width: 4ch; }
+#live-hud-wpm { min-width: 11ch; }
+#live-hud-acc, #stat-accuracy { display: inline-block; min-width: 14ch; text-align: center; }
+#drawer-live-wpm { min-width: 26ch; text-align: center; }
+.app-toast[popover]:not(:popover-open) { display: none; }
+input[size="1"] { min-width: 0; max-width: 100%; }
+input[size="1"]:not(.w-14) { width: 100%; }
+@media (orientation: portrait) and (min-height: 760px) and (max-width: 650px) {
+  #onboarding-modal { top: calc(18rem + env(safe-area-inset-top, 0px)); }
+}
+@media (orientation: landscape), (max-height: 759px) {
+  body:has(#onboarding-modal:not(.hidden)) #live-speed-hud { visibility: hidden; }
+}
+@media (max-width: 700px) {
+  #onboarding-modal .ob-inline-card { padding: 12px; gap: 8px; }
+  #onboarding-modal .ob-inline-card > :first-child { flex-basis: 100%; }
+  #onboarding-modal .ob-inline-card > :last-child { flex: 1 1 11rem; }
+  #btn-skip-onboarding { padding-inline: 8px; }
+  #live-speed-hud { padding-inline: 6px; gap: 3px; }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  body:not(.is-fullscreen) #floating-hands-svg .fingertip-dot {
+    r: 2px;
+    stroke-width: .6px;
+    opacity: .65;
+  }
+  body:not(.is-fullscreen) #virtual-keyboard[data-built-layout^="zhuyin"] .key-cap > .key-zh {
+    font-size: clamp(11px, .61em, 20px);
+    line-height: 1;
+  }
+  body:not(.is-fullscreen) #virtual-keyboard[data-built-layout^="zhuyin"] .key-cap > .key-en {
+    font-size: .23em;
+    line-height: 1;
+    margin-top: 0;
+    opacity: .92;
+  }
+}

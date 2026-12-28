@@ -60,3 +60,5 @@
 - `2026-12-25`｜v020 詞彙控制列緊鄰與選單 key 防護：`[詞庫選擇]` 與 `[⚙️ 詞庫設定 ▾]` 緊鄰；`populateDeckSelects()` 加 `tr !== key ? tr : d.label` 防呆並補齊 `ja_daily_3000` / `ko_daily_3000` / `es_daily_3000` 名稱，不再印出原始 key。
 - `2026-12-26`｜v021 CEFR A1 全球生活核心 600 詞：新增 `js/core_world_vocab_levels.js`（Lv.2–Lv.6 共 500 概念 × 17 國），合計 600 詞 × 17 鍵盤 = 10,200 原創 MIT 詞條；護照升級 `X / 600`、6 階篩選與 `#toggle-wc-unmastered`「只練未掌握」開關；印地語 InScript 不映射 `ऑ`/`ॉ`（U+0949），新增印地語詞彙須避開該字元。
 - `2026-12-26`｜v024 預設「本機語系＋英語」精簡雙語模式 ＋ 17 國可列印指法圖與教學頁：`options.allLangsUnlocked` 預設 `false`，僅顯 `[偵測語系, 'en']`（台灣繁中只留 `zhuyin`＋`en_qwerty`），浮層底留一行解鎖 17 國、設定頁可完整解封；新增 `scripts/build_charts_and_guide.js` 建置自動產出 17 張含 QR Code 之 `charts/*.svg`、`charts/index.html`（單張 A4 列印）與 `guide/index.html`（繁中靜態指法教學＋`HowTo`/`FAQPage` Schema），並納入 `sitemap.xml`（零增 `offline.html` 體積）。
+
+- 2026-12-28｜v028｜首訪引導原本在窄螢幕將說明擠成直排，略過鍵只有 28px。改為分列並保留 F、J 的獨立觸控區。直向注音字級放大、指尖圓點縮小，保持原手形位置。首鍵前不再把零次嘗試當滿分，顯示「尚未計分」。以答對數除以答對加錯誤次數，同步呈現百分比與分數。一般換行歸零，限時跨行累加，空歷史不輸出滿分戰報。驗證注音開場先按錯 1，再按 2、8、3，應為 3/4；實驗 390px 直向注音由 10px 增至 13.17px，F/J 指尖誤差在 0.05px 內。重建步驟與跨語驗證見 HANDOFF。

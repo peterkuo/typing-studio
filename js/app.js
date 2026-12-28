@@ -1132,8 +1132,6 @@ function updateGamificationHUD() {
     }
   }
 
-  const modsBtn = document.getElementById('btn-gamify-mods-pop');
-  if (modsBtn) modsBtn.classList.toggle('hidden', !enabled);
   const modsPanel = document.getElementById('opt-gamify-plugins-panel');
   if (modsPanel) modsPanel.classList.toggle('hidden', !enabled);
   if (!enabled) {
@@ -2547,6 +2545,15 @@ function updateVoicePackHintUI() {
   }
 }
 
+// Free practice resets on a new line. A timed run counts across lines.
+function practiceAccuracy(round, timer) {
+  const timed = timer && timer.durationSec > 0 && timer.startedAt;
+  const hits = timed ? timer.totalTyped : round.typedCount;
+  const total = hits + (timed ? timer.totalErrors : round.errorCount);
+  if (!total) return null;
+  return { hits, total, percent: Math.round(hits * 100 / total) };
+}
+
 function updateUI() {
   syncVoiceReplayKeysUI();
   const layout = getActiveLayout();
@@ -2554,19 +2561,16 @@ function updateUI() {
   const lessonsList = getLessonsForLayout(layout);
 
   let kpm = 0;
-  let acc = 100;
+  const score = practiceAccuracy(state, typeof timedTest === 'undefined' ? null : timedTest);
+  const accuracyText = score ? score.percent + '% · ' + score.hits + '/' + score.total : t('awaitingScore');
   if (typeof timedTest !== 'undefined' && timedTest.durationSec > 0 && timedTest.startedAt) {
     const mins = Math.max((Date.now() - timedTest.startedAt) / 60000, 0.01);
     kpm = Math.round(timedTest.totalTyped / mins);
-    const totT = timedTest.totalTyped + timedTest.totalErrors;
-    acc = totT > 0 ? Math.round((timedTest.totalTyped / totT) * 100) : 100;
   } else {
     if (state.startTime && state.typedCount > 0) {
       const mins = Math.max(((state.practicePausedAt ?? Date.now()) - state.startTime) / 60000, 0.01);
       kpm = Math.round(state.typedCount / mins);
     }
-    const totalAttempts = state.typedCount + state.errorCount;
-    acc = totalAttempts > 0 ? Math.round((state.typedCount / totalAttempts) * 100) : 100;
   }
 
   const wpmEl = document.getElementById('stat-speed-wpm');
@@ -2592,9 +2596,14 @@ function updateUI() {
     }
   }
   document.getElementById('stat-speed').textContent = kpm;
-  document.getElementById('stat-accuracy').textContent = acc;
+  for (const output of [document.getElementById('stat-accuracy'), liveAccEl]) {
+    if (!output) continue;
+    output.textContent = accuracyText;
+    output.dir = score ? 'ltr' : 'auto';
+    output.title = t('accuracyLabel') + ' · ' + t('hitsOfAttempts');
+    output.setAttribute('aria-label', output.title + ' · ' + accuracyText);
+  }
   if (liveKpmEl) liveKpmEl.textContent = kpm;
-  if (liveAccEl) liveAccEl.textContent = acc;
 
   const hudBadge = document.getElementById('hud-mode-badge');
   const drillVal = document.getElementById('stat-drill');
@@ -2706,15 +2715,11 @@ function updateUI() {
   const drawerWpmEl = document.getElementById('drawer-live-wpm');
   if (drawerWpmEl) {
     const isTimedOrEn = (typeof timedTest !== 'undefined' && timedTest.durationSec > 0) || layout !== 'zhuyin';
-    const showLiveWpm = (state.tab === 'words' || state.tab === 'lessons') && isTimedOrEn && (state.typedCount > 0 || (typeof timedTest !== 'undefined' && timedTest.durationSec > 0));
+    const showLiveWpm = (state.tab === 'words' || state.tab === 'lessons') && isTimedOrEn && (score || (typeof timedTest !== 'undefined' && timedTest.durationSec > 0));
     drawerWpmEl.classList.toggle('hidden', !showLiveWpm);
     if (showLiveWpm) {
-      const curMin = state.startTime ? Math.max((Date.now() - state.startTime) / 60000, 0.01) : 0;
-      const curKpm = curMin > 0 ? Math.round(state.typedCount / curMin) : 0;
-      const curWpm = Math.round(curKpm / 5);
-      const totK = state.typedCount + state.errorCount;
-      const curAcc = totK > 0 ? Math.round((state.typedCount / totK) * 100) : 100;
-      drawerWpmEl.textContent = layout === 'zhuyin' ? `${curKpm} kpm · ${curAcc}%` : `${curWpm} WPM · ${curAcc}%`;
+      const speed = layout === 'zhuyin' ? kpm + ' kpm' : Math.round(kpm / 5) + ' WPM';
+      drawerWpmEl.textContent = speed + ' · ' + accuracyText;
     }
   }
 
@@ -3020,7 +3025,7 @@ function exportReportCardPNG() {
     : 0;
   const avgAcc = kbStats.history.length > 0
     ? Math.round(kbStats.history.reduce((s, h) => s + h.accuracy, 0) / kbStats.history.length)
-    : 100;
+    : null;
 
   const stats = kbStats.keyStats || {};
   const weaks = kbStats.weakKeys || {};
@@ -3062,7 +3067,7 @@ function exportReportCardPNG() {
   const kpis = [
     { label: t('repTotalKeys'), val: totalKeys.toLocaleString(), color: fgMain },
     { label: t('repAvgSpeed'), val: `${avgSpeed} ${t('speedUnit')}`, color: '#0284c7' },
-    { label: t('repAvgAcc'), val: `${avgAcc}%`, color: '#10b981' },
+    { label: t('repAvgAcc'), val: avgAcc === null ? '—' : avgAcc + '%', color: '#10b981' },
     { label: t('repHeatTitle').replace(/^🗺️\s*/, ''), val: `${masteredCount} / 41`, color: '#f59e0b' }
   ];
   const kpiGap = 18;
@@ -3287,10 +3292,10 @@ function renderReports() {
     const avgSpeed = Math.round(kbStats.history.reduce((s, h) => s + h.speed, 0) / kbStats.history.length);
     const avgAcc = Math.round(kbStats.history.reduce((s, h) => s + h.accuracy, 0) / kbStats.history.length);
     document.getElementById('rep-avg-speed').textContent = avgSpeed;
-    document.getElementById('rep-avg-acc').textContent = avgAcc;
+    document.getElementById('rep-avg-acc').textContent = avgAcc + '%';
   } else {
     document.getElementById('rep-avg-speed').textContent = '0';
-    document.getElementById('rep-avg-acc').textContent = '100';
+    document.getElementById('rep-avg-acc').textContent = '—';
   }
 
   const weakEntries = Object.entries(kbStats.weakKeys)
@@ -3405,8 +3410,8 @@ function updateOnboardingUI() {
   }
 
   // 零遮罩原地引導：直接讓主虛擬鍵盤的 F 與 J 鍵帽脈動高亮，視覺直指實體鍵位
-  const kbF = document.getElementById('key-KeyF');
-  const kbJ = document.getElementById('key-KeyJ');
+  const kbF = getKeycap('KeyF');
+  const kbJ = getKeycap('KeyJ');
   if (kbF) {
     kbF.classList.toggle('ob-home-pulse', onboardingState.active && !onboardingState.fDone);
     kbF.classList.toggle('ob-home-done', onboardingState.active && onboardingState.fDone);
@@ -3440,8 +3445,8 @@ function closeOnboarding(markDone = true) {
   }
   onboardingState.active = false;
   if (modal) modal.classList.add('hidden');
-  document.getElementById('key-KeyF')?.classList.remove('ob-home-pulse', 'ob-home-done');
-  document.getElementById('key-KeyJ')?.classList.remove('ob-home-pulse', 'ob-home-done');
+  getKeycap('KeyF')?.classList.remove('ob-home-pulse', 'ob-home-done');
+  getKeycap('KeyJ')?.classList.remove('ob-home-pulse', 'ob-home-done');
   if (onboardingState.firstVisit) {
     onboardingState.firstVisit = false;
     rememberPractice('words');
@@ -6554,12 +6559,6 @@ function init() {
 
   const gamModsPop = document.getElementById('gamify-mods-popover');
   const gamModsCard = document.getElementById('gamify-mods-popover-card');
-  document.getElementById('btn-gamify-mods-pop')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    renderGamifyPluginsUI();
-    gamModsPop?.classList.toggle('hidden');
-    e.currentTarget.blur();
-  });
   document.getElementById('btn-close-gamify-mods')?.addEventListener('click', (e) => {
     gamModsPop?.classList.add('hidden');
     e.currentTarget.blur();
@@ -6568,7 +6567,6 @@ function init() {
   document.addEventListener('click', (e) => {
     if (!gamModsPop || gamModsPop.classList.contains('hidden')) return;
     if (gamModsCard && gamModsCard.contains(e.target)) return;
-    if (e.target.closest && e.target.closest('#btn-gamify-mods-pop')) return;
     gamModsPop.classList.add('hidden');
   });
 
@@ -7138,6 +7136,10 @@ function populateShareSourceSelect() {
 }
 
 function openShareCardStudio(hwSummaryOrNull) {
+  if (!hwSummaryOrNull && !getLayoutStats().history?.length) {
+    showAppToast(t('repHistoryEmpty'));
+    return;
+  }
   _shareCardState.context = hwSummaryOrNull || null;
   _shareCardState.sourceIdx = 'all';
   _shareCardState.style = (hwSummaryOrNull && hwSummaryOrNull.preferredStyle)
@@ -7542,14 +7544,14 @@ function initTeacherAndShareStudio() {
 
   document.getElementById('btn-hw-export-lb-png')?.addEventListener('click', () => {
     if (_lastGradedResult && _lastGradedResult.rows.length && typeof exportClassLeaderboardPNG === 'function') {
-      const titleInput = document.getElementById('hw-title-input')?.value?.trim() || '班級打字英雄榜';
+      const titleInput = document.getElementById('hw-create-title')?.value?.trim() || '班級打字英雄榜';
       exportClassLeaderboardPNG(_lastGradedResult.rows, titleInput);
     }
   });
 
   document.getElementById('btn-hw-copy-lb-link')?.addEventListener('click', async (e) => {
     if (!_lastGradedResult || !_lastGradedResult.rows.length || typeof encodeClassLeaderboardHash !== 'function') return;
-    const titleInput = document.getElementById('hw-title-input')?.value?.trim() || '班級打字英雄榜';
+    const titleInput = document.getElementById('hw-create-title')?.value?.trim() || '班級打字英雄榜';
     const hash = encodeClassLeaderboardHash(_lastGradedResult.rows, titleInput);
     const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const base = isLocal ? 'https://peterkuo.github.io/typing-studio/' : `${location.origin}${location.pathname}`;
@@ -8899,15 +8901,6 @@ function initPhase3Features() {
     });
   }
 
-  // 4. 🎯 弱鍵強化快切鈕（與詞庫設定 #word-freq-mode 雙向同步）
-  document.getElementById('btn-quick-weak')?.addEventListener('click', (e) => {
-    state.wordFreqMode = state.wordFreqMode === 'weak' ? 'zipf' : 'weak';
-    const sel = document.getElementById('word-freq-mode');
-    if (sel) sel.value = state.wordFreqMode;
-    if (state.tab === 'words') generateWordsDrill();
-    else updateUI();
-    e.target.blur();
-  });
 
   // 5. 🌍 CEFR A1 全球生活核心 600 詞 6 階篩選、只練未掌握與曬生存護照
   document.getElementById('world-core-cat-select')?.addEventListener('change', (e) => {
@@ -9236,7 +9229,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v027';
+  const APP_VERSION = 'v028';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

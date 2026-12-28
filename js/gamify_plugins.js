@@ -278,7 +278,7 @@ function updateRolling10sHUD() {
   const unit = grp === 'en' ? 'keys' : '鍵';
   const prefix = grp === 'en' ? '10s' : '近10秒';
   const isFever = hits >= 22 && acc >= 95;
-  badge.textContent = `${isFever ? '🔥' : '⚡'} ${prefix}: ${hits} ${unit} · ${acc}%`;
+  badge.textContent = `${isFever ? '🔥' : '⚡'} ${prefix}: ${hits} ${unit} · ${total ? acc + '%' : '—'}`;
   badge.classList.toggle('rolling-10s-fever', isFever);
   if (displayBox) {
     displayBox.classList.toggle('fever-active', isFever && total >= 10);

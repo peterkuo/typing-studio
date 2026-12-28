@@ -23,6 +23,8 @@ Browser tabs check for a newer release each time you open or reload the page. In
 
 The welcome screen matches the interface and practice keyboard to your browser’s first preferred language. An unsupported first language falls back to English. A supported `?lang=ja` overrides your saved choice for this visit. Choose **Detect automatically** to clear a manual choice. Bengali is an interface language with English QWERTY as its initial keyboard and no Bengali vocabulary deck or glosses. Use the language menu to change both. Press **F** and **J** or skip the guide to practice three words with the on-screen hands. The next line uses your regular vocabulary deck. Expand the menu to choose a different keyboard or lesson.
 
+Accuracy starts after the first scored keystroke. For example, 75% · 3/4 means three correct keys in four attempts. A new practice line resets the count. A timed test counts across lines.
+
 - 🌐 **Auto-Detect Language**: **[https://peterkuo.github.io/typing-studio/](https://peterkuo.github.io/typing-studio/)**
 - 🇺🇸 [English (QWERTY)](https://peterkuo.github.io/typing-studio/lang/en/) · 🇹🇼 [繁體中文 (注音)](https://peterkuo.github.io/typing-studio/lang/zh-tw/) · 🇨🇳 [简体中文 (拼音)](https://peterkuo.github.io/typing-studio/lang/zh-cn/) · 🇮🇳 [हिन्दी (InScript)](https://peterkuo.github.io/typing-studio/lang/hi/) · 🇹🇭 [ภาษาไทย (Kedmanee)](https://peterkuo.github.io/typing-studio/lang/th/)
 - 🇯🇵 [日本語 (ローマ字)](https://peterkuo.github.io/typing-studio/lang/ja/) · 🇰🇷 [한국어 (두벌식 + Shift)](https://peterkuo.github.io/typing-studio/lang/ko/) · 🇪🇸 [Español (Ñ)](https://peterkuo.github.io/typing-studio/lang/es/) · 🇧🇷 [Português (Ç)](https://peterkuo.github.io/typing-studio/lang/pt/) · 🇮🇩 [Bahasa Indonesia](https://peterkuo.github.io/typing-studio/lang/id/)

@@ -627,6 +627,10 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
   }
 }
 
+function getKeycap(code) {
+  return document.getElementById('key-' + code);
+}
+
 function getKeyCenterInWrapper(code) {
   const wrapper = document.getElementById('keyboard-hands-wrapper');
   const el = document.getElementById(`key-${code}`);
@@ -656,9 +660,9 @@ function makeFingerCapsulePath(tx, ty, bx, by, rTip, rBase) {
 }
 
 function alignSpacebarToPhysicalSpan() {
-  const spaceEl = document.getElementById('key-Space');
-  const xEl = document.getElementById('key-KeyX');
-  const commaEl = document.getElementById('key-Comma');
+  const spaceEl = getKeycap('Space');
+  const xEl = getKeycap('KeyX');
+  const commaEl = getKeycap('Comma');
   if (!spaceEl || !xEl || !commaEl || !spaceEl.parentElement) return;
   const rowR = spaceEl.parentElement.getBoundingClientRect();
   const xR = xEl.getBoundingClientRect();

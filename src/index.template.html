@@ -261,7 +261,7 @@
       <span id="hud-mode-badge" class="font-semibold opacity-75 pointer-events-none">第 1 課</span>
       <span class="opacity-25">|</span>
       <span><span data-i18n="speedLabel">速度</span> <b id="stat-speed-wpm" class="hidden text-sky-600 tabular-nums"></b><b id="stat-speed" class="text-sky-600 tabular-nums">0</b> <span data-i18n="speedUnit">鍵/分</span></span>
-      <span><span data-i18n="accuracyLabel">準確率</span> <b id="stat-accuracy" class="text-emerald-600 tabular-nums">100</b>%</span>
+      <span><span data-i18n="accuracyLabel">準確率</span> <b id="stat-accuracy" class="text-emerald-600 tabular-nums">—</b></span>
       <span><span data-i18n="progressLabel">進度</span> <b id="stat-drill" class="text-amber-600 tabular-nums">1 / 5</b></span>
       <span id="hud-gamify-pill" class="hidden items-center gap-1.5 pl-2 border-l border-slate-400/30 font-bold text-amber-600">
         <span id="hud-level-text">Lv.1</span>
@@ -436,12 +436,12 @@
             <div id="live-speed-hud" class="hud-speed-pill flex items-center gap-2 px-3 py-0.5 rounded-full text-xs sm:text-sm font-black tabular-nums">
               <span>⚡ <span id="live-hud-wpm" class="hidden"></span><span id="live-hud-kpm">0</span> <span data-i18n="speedUnit" class="text-[11px] font-bold opacity-85">鍵/分</span></span>
               <span class="opacity-35">·</span>
-              <span class="hud-acc-val"><span id="live-hud-acc">100</span>%</span>
+              <span class="hud-acc-val"><span id="live-hud-acc">—</span></span>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <div id="rolling-10s-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black tabular-nums">
-              ⚡ 近10秒: 0 鍵 · 100%
+              ⚡ 近10秒: 0 鍵 · —
             </div>
             <div id="combo-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black tabular-nums">
               🔥 0 Combo
@@ -568,7 +568,7 @@
         </div>
         <div class="surface-card rounded-2xl p-5">
           <div data-i18n="repAvgAcc" class="text-xs font-bold opacity-65">歷史平均準確率</div>
-          <div class="text-3xl font-black text-emerald-600 mt-1 tabular-nums"><span id="rep-avg-acc">100</span>%</div>
+          <div class="text-3xl font-black text-emerald-600 mt-1 tabular-nums"><span id="rep-avg-acc">—</span></div>
         </div>
       </div>
 
@@ -1040,7 +1040,7 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <input id="input-new-account" data-i18n-placeholder="accPlaceholder" type="text" maxlength="20" placeholder="輸入新帳號名稱（例如：701-05 小明）"
+        <input id="input-new-account" size="1" data-i18n-placeholder="accPlaceholder" type="text" maxlength="20" placeholder="輸入新帳號名稱（例如：701-05 小明）"
                class="flex-1 text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500">
         <button id="btn-create-account" data-i18n="accCreateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0">
           ＋ 建立並登入
@@ -1156,11 +1156,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldTitle" class="font-bold">作業名稱</span>
-            <input id="hw-create-title" type="text" data-i18n-placeholder="hwTitlePh" placeholder="例如：五年級注音期中測驗" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <input id="hw-create-title" size="1" type="text" data-i18n-placeholder="hwTitlePh" placeholder="例如：五年級注音期中測驗" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
           </label>
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldTeacher" class="font-bold">老師名稱（選填）</span>
-            <input id="hw-create-teacher" type="text" data-i18n-placeholder="hwTeacherPh" placeholder="例如：王老師" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <input id="hw-create-teacher" size="1" type="text" data-i18n-placeholder="hwTeacherPh" placeholder="例如：王老師" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
           </label>
         </div>
 
@@ -1180,7 +1180,7 @@
           </label>
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldPassAcc" class="font-bold">及格準確率 (%)</span>
-            <input id="hw-create-pass-acc" type="number" min="50" max="100" value="90" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
+            <input id="hw-create-pass-acc" size="1" type="number" min="50" max="100" value="90" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
           </label>
         </div>
 
@@ -1188,15 +1188,15 @@
         <div id="hw-create-nonarticle-row" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldLesson" class="font-bold">指定課別 (Lv.1)</span>
-            <input id="hw-create-lesson" type="number" min="1" max="12" value="1" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
+            <input id="hw-create-lesson" size="1" type="number" min="1" max="12" value="1" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
           </label>
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldRounds" class="font-bold">目標回合數</span>
-            <input id="hw-create-rounds" type="number" min="1" max="15" value="3" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
+            <input id="hw-create-rounds" size="1" type="number" min="1" max="15" value="3" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
           </label>
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldPassSpeed" class="font-bold">最低速度門檻 (0=不限)</span>
-            <input id="hw-create-pass-speed" type="number" min="0" max="400" value="0" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
+            <input id="hw-create-pass-speed" size="1" type="number" min="0" max="400" value="0" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
           </label>
         </div>
 
@@ -1248,7 +1248,7 @@
         <!-- 產出結果區 -->
         <div id="hw-create-output" class="hidden rounded-xl p-3.5 border border-emerald-500/35 bg-emerald-500/10 flex flex-col gap-2.5">
           <div class="font-bold text-emerald-700 dark:text-emerald-300" data-i18n="hwGenDone">✅ 作業已產生！把連結貼到 Google Classroom / LINE 班群，學生點開即開始：</div>
-          <input id="hw-output-url" dir="ltr" type="text" readonly class="w-full rounded-lg px-3 py-1.5 border border-slate-400/30 bg-transparent font-mono text-[11px]">
+          <input id="hw-output-url" size="1" dir="ltr" type="text" readonly class="w-full rounded-lg px-3 py-1.5 border border-slate-400/30 bg-transparent font-mono text-[11px]">
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-hw-copy-url" type="button" data-i18n="hwCopyUrlBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">🔗 複製作業連結</button>
             <button id="btn-hw-copy-code" type="button" data-i18n="hwCopyCodeBtn" class="px-3 py-1.5 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition">📋 複製離線作業碼</button>
@@ -1320,7 +1320,7 @@
         </div>
         <label class="flex flex-col gap-1">
           <span data-i18n="hwStudentNameLbl" class="font-bold">學生班級・座號・姓名（會自動記住並印在獎狀與成績單上）</span>
-          <input id="hw-student-name-input" type="text" data-i18n-placeholder="hwStudentNamePh" placeholder="例如：502-08 王小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <input id="hw-student-name-input" size="1" type="text" data-i18n-placeholder="hwStudentNamePh" placeholder="例如：502-08 王小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
         </label>
         <label class="flex flex-col gap-1">
           <span data-i18n="hwJoinCodeLbl" class="font-bold">貼上老師給的「作業連結」或「離線作業碼 (TSHW...)」</span>
@@ -1348,7 +1348,7 @@
       </div>
       <label class="flex flex-col gap-1 text-xs">
         <span data-i18n="hwStudentNameLbl" class="font-bold">學生班級・座號・姓名</span>
-        <input id="hw-brief-student" type="text" data-i18n-placeholder="hwStudentNamePh" placeholder="例如：502-08 王小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500">
+        <input id="hw-brief-student" size="1" type="text" data-i18n-placeholder="hwStudentNamePh" placeholder="例如：502-08 王小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500">
       </label>
       <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-400/15">
         <button id="btn-hw-brief-cancel" type="button" data-i18n="hwExitBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 text-xs font-bold opacity-75 hover:opacity-100 transition">退出</button>
@@ -1386,13 +1386,13 @@
 
       <label class="flex flex-col gap-1 text-xs">
         <span data-i18n="hwStudentNameLbl" class="font-bold">學生班級・座號・姓名</span>
-        <input id="hw-done-student-input" type="text" class="rounded-xl px-3 py-1.5 border border-slate-400/30 bg-transparent text-sm font-bold">
+        <input id="hw-done-student-input" size="1" type="text" class="rounded-xl px-3 py-1.5 border border-slate-400/30 bg-transparent text-sm font-bold">
       </label>
 
       <div class="flex flex-col gap-1.5 text-xs">
         <span data-i18n="hwSubCodeLbl" class="font-bold">防篡改交卷驗證碼（貼到 Google Classroom / LINE 給老師批改）</span>
         <div class="flex items-center gap-2">
-          <input id="hw-done-code-output" dir="ltr" type="text" readonly class="flex-1 rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent font-mono text-[11px]">
+          <input id="hw-done-code-output" size="1" dir="ltr" type="text" readonly class="flex-1 rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent font-mono text-[11px]">
           <button id="btn-hw-copy-submission" type="button" data-i18n="hwCopySubBtn" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shrink-0 transition">📋 複製交卷碼</button>
         </div>
       </div>
@@ -1449,12 +1449,12 @@
         </label>
         <label class="flex items-center gap-1">
           <span class="opacity-70">≥</span>
-          <input id="share-pass-acc" type="number" min="50" max="100" value="90" class="w-14 rounded-lg px-1.5 py-1 border border-slate-400/30 bg-transparent font-bold text-center">
+          <input id="share-pass-acc" size="1" type="number" min="50" max="100" value="90" class="w-14 rounded-lg px-1.5 py-1 border border-slate-400/30 bg-transparent font-bold text-center">
           <span class="opacity-70">%</span>
         </label>
         <label class="flex items-center gap-1">
           <span class="opacity-70">≥</span>
-          <input id="share-pass-speed" type="number" min="0" max="300" value="40" class="w-14 rounded-lg px-1.5 py-1 border border-slate-400/30 bg-transparent font-bold text-center">
+          <input id="share-pass-speed" size="1" type="number" min="0" max="300" value="40" class="w-14 rounded-lg px-1.5 py-1 border border-slate-400/30 bg-transparent font-bold text-center">
           <span data-i18n="shareSpeedUnit" class="opacity-70">鍵/分</span>
         </label>
       </div>
@@ -1638,7 +1638,7 @@
       <div id="mp-pane-entry" class="flex flex-col gap-3">
         <label class="flex flex-col gap-1 text-xs font-bold">
           <span data-i18n="mpNickLbl">你的賽車手暱稱</span>
-          <input id="mp-nick-input" type="text" maxlength="16" placeholder="例如：502-08 小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold focus:outline-none focus:ring-2 focus:ring-rose-500">
+          <input id="mp-nick-input" size="1" type="text" maxlength="16" placeholder="例如：502-08 小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold focus:outline-none focus:ring-2 focus:ring-rose-500">
         </label>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -1681,7 +1681,7 @@
 
           <div class="rounded-xl p-3.5 border border-sky-500/30 bg-sky-500/5 flex flex-col gap-2.5">
             <div data-i18n="mpJoinTitle" class="text-sm font-black">🎮 加入朋友房間</div>
-            <input id="mp-room-input" type="text" maxlength="8" data-i18n-placeholder="mpRoomCodePh" placeholder="輸入 6 碼房號" class="rounded-lg px-3 py-1.5 border border-slate-400/30 bg-transparent text-sm font-mono font-black uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <input id="mp-room-input" size="1" type="text" maxlength="8" data-i18n-placeholder="mpRoomCodePh" placeholder="輸入 6 碼房號" class="rounded-lg px-3 py-1.5 border border-slate-400/30 bg-transparent text-sm font-mono font-black uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-sky-500">
             <button id="btn-mp-join" type="button" data-i18n="mpJoinBtn" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-black shadow-sm transition cursor-pointer">⚡ 加入房間</button>
           </div>
         </div>

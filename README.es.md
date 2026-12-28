@@ -18,6 +18,8 @@ Combina libremente **17 teclados × 18 idiomas de interfaz × matriz de traducci
 
 Al terminar u omitir la guía F/J, empiezas con tres palabras y el menú cerrado. Al volver, el menú se abre en el último modo de práctica. El dictado permite mostrar las dos primeras letras de cada palabra. En zhuyin y coreano se muestran los dos primeros símbolos de entrada. Pulsa Tab para ver la respuesta durante 1,5 segundos. Si reasignas teclas, los dedos afectados se sitúan en el centro de las teclas visibles que les corresponden. El globo estalla en su sitio y la aplicación respeta la opción del sistema para reducir el movimiento.
 
+La puntuación comienza con la primera pulsación. Por ejemplo, 75% · 3/4 indica tres aciertos en cuatro intentos. El contador se reinicia en cada línea de práctica y se acumula durante las pruebas cronometradas.
+
 Hay **17 teclados y 18 idiomas de interfaz**. La interfaz en bengalí usa el teclado QWERTY inglés. Las frases de japonés, coreano, español, alemán y francés incluyen traducciones al chino y al inglés. Aún falta la revisión de todas las combinaciones por hablantes nativos. En el sitio oficial, GoatCounter distingue las páginas de entrada de cada idioma y la página principal mediante rutas fijas. El archivo sin conexión no registra visitas.
 
 ## ✨ Características Principales

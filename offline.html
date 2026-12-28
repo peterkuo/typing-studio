@@ -1752,6 +1752,62 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
   border-radius: 0.625rem;
 }
 
+/* Keep the guide controls separate from the keyboard, even with long labels. */
+#onboarding-modal .ob-inline-card { gap: 10px; }
+#onboarding-modal .ob-inline-card > :first-child { flex: 1 1 15rem; overflow-wrap: anywhere; }
+#onboarding-modal .ob-inline-card > :last-child { min-width: 0; max-width: 100%; }
+#btn-skip-onboarding, #ob-language { min-height: 44px; min-width: 44px; }
+#btn-skip-onboarding {
+  padding: 6px 14px;
+  border: 1px solid var(--border-subtle);
+  font-size: .875rem;
+  opacity: 1;
+  overflow-wrap: anywhere;
+}
+#ob-language { flex: 1 1 7rem; width: 8rem; }
+#ob-key-f-sub, #ob-key-j-sub { font-size: 12px; opacity: .9; }
+#live-speed-hud, #stat-accuracy, #drawer-live-wpm { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#live-speed-hud { gap: 6px; }
+#live-hud-kpm, #live-hud-wpm, #live-hud-acc { display: inline-block; text-align: center; }
+#live-hud-wpm.hidden { display: none; }
+#live-hud-kpm { min-width: 4ch; }
+#live-hud-wpm { min-width: 11ch; }
+#live-hud-acc, #stat-accuracy { display: inline-block; min-width: 14ch; text-align: center; }
+#drawer-live-wpm { min-width: 26ch; text-align: center; }
+.app-toast[popover]:not(:popover-open) { display: none; }
+input[size="1"] { min-width: 0; max-width: 100%; }
+input[size="1"]:not(.w-14) { width: 100%; }
+@media (orientation: portrait) and (min-height: 760px) and (max-width: 650px) {
+  #onboarding-modal { top: calc(18rem + env(safe-area-inset-top, 0px)); }
+}
+@media (orientation: landscape), (max-height: 759px) {
+  body:has(#onboarding-modal:not(.hidden)) #live-speed-hud { visibility: hidden; }
+}
+@media (max-width: 700px) {
+  #onboarding-modal .ob-inline-card { padding: 12px; gap: 8px; }
+  #onboarding-modal .ob-inline-card > :first-child { flex-basis: 100%; }
+  #onboarding-modal .ob-inline-card > :last-child { flex: 1 1 11rem; }
+  #btn-skip-onboarding { padding-inline: 8px; }
+  #live-speed-hud { padding-inline: 6px; gap: 3px; }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  body:not(.is-fullscreen) #floating-hands-svg .fingertip-dot {
+    r: 2px;
+    stroke-width: .6px;
+    opacity: .65;
+  }
+  body:not(.is-fullscreen) #virtual-keyboard[data-built-layout^="zhuyin"] .key-cap > .key-zh {
+    font-size: clamp(11px, .61em, 20px);
+    line-height: 1;
+  }
+  body:not(.is-fullscreen) #virtual-keyboard[data-built-layout^="zhuyin"] .key-cap > .key-en {
+    font-size: .23em;
+    line-height: 1;
+    margin-top: 0;
+    opacity: .92;
+  }
+}
+
 </style>
 
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBlYTVlOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzAyODRjNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMzY5YTEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImtleUdsb3ciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMGYyZmUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFjY2VudE1pbnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMzRkMzk5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzEwYjk4MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYWNjZW50Q29yYWwiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmI3MTg1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y0M2Y1ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPCEtLSBSb3VuZGVkIEFwcCBJY29uIEJhY2tncm91bmQgLS0+CiAgPHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNDY0IiBoZWlnaHQ9IjQ2NCIgcng9IjEwOCIgZmlsbD0idXJsKCNiZykiLz4KICA8IS0tIFN1YnRsZSBpbm5lciByaW0gLS0+CiAgPHJlY3QgeD0iMzQiIHk9IjM0IiB3aWR0aD0iNDQ0IiBoZWlnaHQ9IjQ0NCIgcng9Ijk4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjE4IiBzdHJva2Utd2lkdGg9IjQiLz4KCiAgPCEtLSBLZXlib2FyZCBEZWNrIEJhc2UgLS0+CiAgPHJlY3QgeD0iNzYiIHk9IjEzOCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyNDgiIHJ4PSIzNCIgZmlsbD0iIzBjNGE2ZSIgZmlsbC1vcGFjaXR5PSIwLjQyIi8+CiAgPHJlY3QgeD0iNzYiIHk9IjEzMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyNDgiIHJ4PSIzNCIgZmlsbD0iI2Y4ZmFmYyIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjI4IiBzdHJva2Utd2lkdGg9IjMiLz4KCiAgPCEtLSBSb3cgMTogNSBLZXlzIC0tPgogIDxyZWN0IHg9IjEwNCIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgogIDxyZWN0IHg9IjE2OCIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgogIDxyZWN0IHg9IjIzMiIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgogIDxyZWN0IHg9IjI5NiIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgogIDxyZWN0IHg9IjM2MCIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgoKICA8IS0tIFJvdyAyIChIb21lIFJvdyk6IExlZnQgSW5kZXggTWludCAoRikgJiBSaWdodCBJbmRleCBDb3JhbCAoSikgLS0+CiAgPHJlY3QgeD0iMTA0IiB5PSIyMjQiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1MCIgcng9IjEyIiBmaWxsPSJ1cmwoI2tleUdsb3cpIiBmaWxsLW9wYWNpdHk9IjAuOTIiLz4KICA8cmVjdCB4PSIxNjgiIHk9IjIyNCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9InVybCgjYWNjZW50TWludCkiLz4KICA8cmVjdCB4PSIyMzIiIHk9IjIyNCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9InVybCgja2V5R2xvdykiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgogIDxyZWN0IHg9IjI5NiIgeT0iMjI0IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNhY2NlbnRDb3JhbCkiLz4KICA8cmVjdCB4PSIzNjAiIHk9IjIyNCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9InVybCgja2V5R2xvdykiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgoKICA8IS0tIFRhY3RpbGUgSG9tZSBSb3cgQnVtcHMgb24gRiAmIEogLS0+CiAgPHJlY3QgeD0iMTg0IiB5PSIyNjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0LjUiIHJ4PSIyLjI1IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHJlY3QgeD0iMzEyIiB5PSIyNjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0LjUiIHJ4PSIyLjI1IiBmaWxsPSIjZmZmZmZmIi8+CgogIDwhLS0gS2V5Y2FwIExldHRlcnMgRiAmIEogLS0+CiAgPHRleHQgeD0iMTk0IiB5PSIyNTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sICdTZWdvZSBVSScsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiPkY8L3RleHQ+CiAgPHRleHQgeD0iMzIyIiB5PSIyNTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sICdTZWdvZSBVSScsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiPko8L3RleHQ+CgogIDwhLS0gUm93IDM6IFNwYWNlYmFyIC0tPgogIDxyZWN0IHg9IjE0OCIgeT0iMjk0IiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9InVybCgja2V5R2xvdykiLz4KICA8cmVjdCB4PSIyMjAiIHk9IjMxNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjciIHJ4PSIzLjUiIGZpbGw9IiMwMjg0YzciIGZpbGwtb3BhY2l0eT0iMC4zOCIvPgoKICA8IS0tIFRvcCBTcGFya2xlIC8gR2xvYmUgQWNjZW50IC0tPgogIDxjaXJjbGUgY3g9IjExNiIgY3k9Ijk2IiByPSIxMCIgZmlsbD0iIzM0ZDM5OSIvPgogIDxjaXJjbGUgY3g9IjE0NiIgY3k9Ijk2IiByPSIxMCIgZmlsbD0iI2ZiNzE4NSIvPgogIDxjaXJjbGUgY3g9IjE3NiIgY3k9Ijk2IiByPSIxMCIgZmlsbD0iI2ZkZTA0NyIvPgogIDx0ZXh0IHg9IjM5OCIgeT0iMTA2IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCAnU2Vnb2UgVUknLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjk1Ij4xNyBMQU5HPC90ZXh0Pgo8L3N2Zz4K"></head>
@@ -1954,7 +2010,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
       <span id="hud-mode-badge" class="font-semibold opacity-75 pointer-events-none">第 1 課</span>
       <span class="opacity-25">|</span>
       <span><span data-i18n="speedLabel">速度</span> <b id="stat-speed-wpm" class="hidden text-sky-600 tabular-nums"></b><b id="stat-speed" class="text-sky-600 tabular-nums">0</b> <span data-i18n="speedUnit">鍵/分</span></span>
-      <span><span data-i18n="accuracyLabel">準確率</span> <b id="stat-accuracy" class="text-emerald-600 tabular-nums">100</b>%</span>
+      <span><span data-i18n="accuracyLabel">準確率</span> <b id="stat-accuracy" class="text-emerald-600 tabular-nums">—</b></span>
       <span><span data-i18n="progressLabel">進度</span> <b id="stat-drill" class="text-amber-600 tabular-nums">1 / 5</b></span>
       <span id="hud-gamify-pill" class="hidden items-center gap-1.5 pl-2 border-l border-slate-400/30 font-bold text-amber-600">
         <span id="hud-level-text">Lv.1</span>
@@ -2127,12 +2183,12 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
             <div id="live-speed-hud" class="hud-speed-pill flex items-center gap-2 px-3 py-0.5 rounded-full text-xs sm:text-sm font-black tabular-nums">
               <span>⚡ <span id="live-hud-wpm" class="hidden"></span><span id="live-hud-kpm">0</span> <span data-i18n="speedUnit" class="text-[11px] font-bold opacity-85">鍵/分</span></span>
               <span class="opacity-35">·</span>
-              <span class="hud-acc-val"><span id="live-hud-acc">100</span>%</span>
+              <span class="hud-acc-val"><span id="live-hud-acc">—</span></span>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <div id="rolling-10s-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black tabular-nums">
-              ⚡ 近10秒: 0 鍵 · 100%
+              ⚡ 近10秒: 0 鍵 · —
             </div>
             <div id="combo-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black tabular-nums">
               🔥 0 Combo
@@ -2259,7 +2315,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
         </div>
         <div class="surface-card rounded-2xl p-5">
           <div data-i18n="repAvgAcc" class="text-xs font-bold opacity-65">歷史平均準確率</div>
-          <div class="text-3xl font-black text-emerald-600 mt-1 tabular-nums"><span id="rep-avg-acc">100</span>%</div>
+          <div class="text-3xl font-black text-emerald-600 mt-1 tabular-nums"><span id="rep-avg-acc">—</span></div>
         </div>
       </div>
 
@@ -2731,7 +2787,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
       </div>
 
       <div class="flex items-center gap-2">
-        <input id="input-new-account" data-i18n-placeholder="accPlaceholder" type="text" maxlength="20" placeholder="輸入新帳號名稱（例如：701-05 小明）"
+        <input id="input-new-account" size="1" data-i18n-placeholder="accPlaceholder" type="text" maxlength="20" placeholder="輸入新帳號名稱（例如：701-05 小明）"
                class="flex-1 text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-400/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-sky-500">
         <button id="btn-create-account" data-i18n="accCreateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0">
           ＋ 建立並登入
@@ -2847,11 +2903,11 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldTitle" class="font-bold">作業名稱</span>
-            <input id="hw-create-title" type="text" data-i18n-placeholder="hwTitlePh" placeholder="例如：五年級注音期中測驗" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <input id="hw-create-title" size="1" type="text" data-i18n-placeholder="hwTitlePh" placeholder="例如：五年級注音期中測驗" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
           </label>
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldTeacher" class="font-bold">老師名稱（選填）</span>
-            <input id="hw-create-teacher" type="text" data-i18n-placeholder="hwTeacherPh" placeholder="例如：王老師" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <input id="hw-create-teacher" size="1" type="text" data-i18n-placeholder="hwTeacherPh" placeholder="例如：王老師" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
           </label>
         </div>
 
@@ -2871,7 +2927,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
           </label>
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldPassAcc" class="font-bold">及格準確率 (%)</span>
-            <input id="hw-create-pass-acc" type="number" min="50" max="100" value="90" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
+            <input id="hw-create-pass-acc" size="1" type="number" min="50" max="100" value="90" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
           </label>
         </div>
 
@@ -2879,15 +2935,15 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
         <div id="hw-create-nonarticle-row" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldLesson" class="font-bold">指定課別 (Lv.1)</span>
-            <input id="hw-create-lesson" type="number" min="1" max="12" value="1" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
+            <input id="hw-create-lesson" size="1" type="number" min="1" max="12" value="1" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
           </label>
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldRounds" class="font-bold">目標回合數</span>
-            <input id="hw-create-rounds" type="number" min="1" max="15" value="3" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
+            <input id="hw-create-rounds" size="1" type="number" min="1" max="15" value="3" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
           </label>
           <label class="flex flex-col gap-1">
             <span data-i18n="hwFieldPassSpeed" class="font-bold">最低速度門檻 (0=不限)</span>
-            <input id="hw-create-pass-speed" type="number" min="0" max="400" value="0" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
+            <input id="hw-create-pass-speed" size="1" type="number" min="0" max="400" value="0" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold">
           </label>
         </div>
 
@@ -2939,7 +2995,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
         <!-- 產出結果區 -->
         <div id="hw-create-output" class="hidden rounded-xl p-3.5 border border-emerald-500/35 bg-emerald-500/10 flex flex-col gap-2.5">
           <div class="font-bold text-emerald-700 dark:text-emerald-300" data-i18n="hwGenDone">✅ 作業已產生！把連結貼到 Google Classroom / LINE 班群，學生點開即開始：</div>
-          <input id="hw-output-url" dir="ltr" type="text" readonly class="w-full rounded-lg px-3 py-1.5 border border-slate-400/30 bg-transparent font-mono text-[11px]">
+          <input id="hw-output-url" size="1" dir="ltr" type="text" readonly class="w-full rounded-lg px-3 py-1.5 border border-slate-400/30 bg-transparent font-mono text-[11px]">
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-hw-copy-url" type="button" data-i18n="hwCopyUrlBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">🔗 複製作業連結</button>
             <button id="btn-hw-copy-code" type="button" data-i18n="hwCopyCodeBtn" class="px-3 py-1.5 rounded-lg border border-slate-400/30 hover:border-sky-500 font-bold transition">📋 複製離線作業碼</button>
@@ -3002,7 +3058,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
         </div>
         <label class="flex flex-col gap-1">
           <span data-i18n="hwStudentNameLbl" class="font-bold">學生班級・座號・姓名（會自動記住並印在獎狀與成績單上）</span>
-          <input id="hw-student-name-input" type="text" data-i18n-placeholder="hwStudentNamePh" placeholder="例如：502-08 王小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <input id="hw-student-name-input" size="1" type="text" data-i18n-placeholder="hwStudentNamePh" placeholder="例如：502-08 王小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
         </label>
         <label class="flex flex-col gap-1">
           <span data-i18n="hwJoinCodeLbl" class="font-bold">貼上老師給的「作業連結」或「離線作業碼 (TSHW...)」</span>
@@ -3030,7 +3086,7 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
       </div>
       <label class="flex flex-col gap-1 text-xs">
         <span data-i18n="hwStudentNameLbl" class="font-bold">學生班級・座號・姓名</span>
-        <input id="hw-brief-student" type="text" data-i18n-placeholder="hwStudentNamePh" placeholder="例如：502-08 王小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500">
+        <input id="hw-brief-student" size="1" type="text" data-i18n-placeholder="hwStudentNamePh" placeholder="例如：502-08 王小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500">
       </label>
       <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-400/15">
         <button id="btn-hw-brief-cancel" type="button" data-i18n="hwExitBtn" class="px-3.5 py-2 rounded-xl border border-slate-400/30 text-xs font-bold opacity-75 hover:opacity-100 transition">退出</button>
@@ -3068,13 +3124,13 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
 
       <label class="flex flex-col gap-1 text-xs">
         <span data-i18n="hwStudentNameLbl" class="font-bold">學生班級・座號・姓名</span>
-        <input id="hw-done-student-input" type="text" class="rounded-xl px-3 py-1.5 border border-slate-400/30 bg-transparent text-sm font-bold">
+        <input id="hw-done-student-input" size="1" type="text" class="rounded-xl px-3 py-1.5 border border-slate-400/30 bg-transparent text-sm font-bold">
       </label>
 
       <div class="flex flex-col gap-1.5 text-xs">
         <span data-i18n="hwSubCodeLbl" class="font-bold">防篡改交卷驗證碼（貼到 Google Classroom / LINE 給老師批改）</span>
         <div class="flex items-center gap-2">
-          <input id="hw-done-code-output" dir="ltr" type="text" readonly class="flex-1 rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent font-mono text-[11px]">
+          <input id="hw-done-code-output" size="1" dir="ltr" type="text" readonly class="flex-1 rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent font-mono text-[11px]">
           <button id="btn-hw-copy-submission" type="button" data-i18n="hwCopySubBtn" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shrink-0 transition">📋 複製交卷碼</button>
         </div>
       </div>
@@ -3131,12 +3187,12 @@ body.intro-practice:not(.is-fullscreen) #btn-open-about {
         </label>
         <label class="flex items-center gap-1">
           <span class="opacity-70">≥</span>
-          <input id="share-pass-acc" type="number" min="50" max="100" value="90" class="w-14 rounded-lg px-1.5 py-1 border border-slate-400/30 bg-transparent font-bold text-center">
+          <input id="share-pass-acc" size="1" type="number" min="50" max="100" value="90" class="w-14 rounded-lg px-1.5 py-1 border border-slate-400/30 bg-transparent font-bold text-center">
           <span class="opacity-70">%</span>
         </label>
         <label class="flex items-center gap-1">
           <span class="opacity-70">≥</span>
-          <input id="share-pass-speed" type="number" min="0" max="300" value="40" class="w-14 rounded-lg px-1.5 py-1 border border-slate-400/30 bg-transparent font-bold text-center">
+          <input id="share-pass-speed" size="1" type="number" min="0" max="300" value="40" class="w-14 rounded-lg px-1.5 py-1 border border-slate-400/30 bg-transparent font-bold text-center">
           <span data-i18n="shareSpeedUnit" class="opacity-70">鍵/分</span>
         </label>
       </div>
@@ -4260,7 +4316,7 @@ Creative Commons may be contacted at creativecommons.org.
       <div id="mp-pane-entry" class="flex flex-col gap-3">
         <label class="flex flex-col gap-1 text-xs font-bold">
           <span data-i18n="mpNickLbl">你的賽車手暱稱</span>
-          <input id="mp-nick-input" type="text" maxlength="16" placeholder="例如：502-08 小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold focus:outline-none focus:ring-2 focus:ring-rose-500">
+          <input id="mp-nick-input" size="1" type="text" maxlength="16" placeholder="例如：502-08 小明" class="rounded-xl px-3 py-2 border border-slate-400/30 bg-transparent text-sm font-bold focus:outline-none focus:ring-2 focus:ring-rose-500">
         </label>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -4303,7 +4359,7 @@ Creative Commons may be contacted at creativecommons.org.
 
           <div class="rounded-xl p-3.5 border border-sky-500/30 bg-sky-500/5 flex flex-col gap-2.5">
             <div data-i18n="mpJoinTitle" class="text-sm font-black">🎮 加入朋友房間</div>
-            <input id="mp-room-input" type="text" maxlength="8" data-i18n-placeholder="mpRoomCodePh" placeholder="輸入 6 碼房號" class="rounded-lg px-3 py-1.5 border border-slate-400/30 bg-transparent text-sm font-mono font-black uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <input id="mp-room-input" size="1" type="text" maxlength="8" data-i18n-placeholder="mpRoomCodePh" placeholder="輸入 6 碼房號" class="rounded-lg px-3 py-1.5 border border-slate-400/30 bg-transparent text-sm font-mono font-black uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-sky-500">
             <button id="btn-mp-join" type="button" data-i18n="mpJoinBtn" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-black shadow-sm transition cursor-pointer">⚡ 加入房間</button>
           </div>
         </div>
@@ -8090,6 +8146,10 @@ function buildKeyboardDOM(layoutId = 'zhuyin') {
   }
 }
 
+function getKeycap(code) {
+  return document.getElementById('key-' + code);
+}
+
 function getKeyCenterInWrapper(code) {
   const wrapper = document.getElementById('keyboard-hands-wrapper');
   const el = document.getElementById(`key-${code}`);
@@ -8119,9 +8179,9 @@ function makeFingerCapsulePath(tx, ty, bx, by, rTip, rBase) {
 }
 
 function alignSpacebarToPhysicalSpan() {
-  const spaceEl = document.getElementById('key-Space');
-  const xEl = document.getElementById('key-KeyX');
-  const commaEl = document.getElementById('key-Comma');
+  const spaceEl = getKeycap('Space');
+  const xEl = getKeycap('KeyX');
+  const commaEl = getKeycap('Comma');
   if (!spaceEl || !xEl || !commaEl || !spaceEl.parentElement) return;
   const rowR = spaceEl.parentElement.getBoundingClientRect();
   const xR = xEl.getBoundingClientRect();
@@ -41010,6 +41070,35 @@ const GLOBAL_I18N_EXTRA = {
   }
 })();
 
+// First keystroke and live accuracy (18 interfaces).
+(() => {
+  const labels = {
+  "zh-TW": ["尚未計分", "答對鍵數／總按鍵次數"],
+  "zh-CN": ["尚未计分", "正确键数／总按键次数"],
+  "en": ["Not scored yet", "Correct keys / attempts"],
+  "ja": ["採点前", "正解キー数／総打鍵数"],
+  "ko": ["채점 전", "맞은 키 / 전체 입력"],
+  "es": ["Sin puntuar", "Aciertos / intentos"],
+  "pt": ["Sem pontuação", "Acertos / tentativas"],
+  "id": ["Belum dinilai", "Benar / percobaan"],
+  "vi": ["Chưa tính điểm", "Phím đúng / tổng lần gõ"],
+  "de": ["Unbewertet", "Richtige Tasten / Anschläge"],
+  "fr": ["Pas de score", "Touches correctes / frappes"],
+  "it": ["In attesa", "Tasti corretti / tentativi"],
+  "tr": ["Henüz puan yok", "Doğru tuşlar / denemeler"],
+  "ru": ["Нет оценки", "Верные нажатия / все нажатия"],
+  "ar": ["لم يبدأ التقييم", "الضغطات الصحيحة / المحاولات"],
+  "hi": ["अभी अंक नहीं", "सही कुंजियाँ / कुल प्रयास"],
+  "th": ["ยังไม่คิดคะแนน", "แป้นที่ถูก / จำนวนครั้งทั้งหมด"],
+  "bn": ["এখনও স্কোর নেই", "সঠিক কী / মোট চেষ্টা"]
+};
+  for (const [lang, [awaitingScore, hitsOfAttempts]] of Object.entries(labels)) {
+    const copy = { awaitingScore, hitsOfAttempts };
+    Object.assign(GLOBAL_I18N_EXTRA[lang] ??= {}, copy);
+    if (I18N[lang]) Object.assign(I18N[lang], copy);
+  }
+})();
+
 
 /* === js/gloss_matrix.js === */
 // =============================================================================
@@ -55746,7 +55835,7 @@ function updateRolling10sHUD() {
   const unit = grp === 'en' ? 'keys' : '鍵';
   const prefix = grp === 'en' ? '10s' : '近10秒';
   const isFever = hits >= 22 && acc >= 95;
-  badge.textContent = `${isFever ? '🔥' : '⚡'} ${prefix}: ${hits} ${unit} · ${acc}%`;
+  badge.textContent = `${isFever ? '🔥' : '⚡'} ${prefix}: ${hits} ${unit} · ${total ? acc + '%' : '—'}`;
   badge.classList.toggle('rolling-10s-fever', isFever);
   if (displayBox) {
     displayBox.classList.toggle('fever-active', isFever && total >= 10);
@@ -60162,7 +60251,7 @@ function detectInitialLocaleOptions() {
 
 function loadProfilesStore() {
   try {
-    const raw = localStorage.getItem('offline:typingStudio:v027:' + PROFILES_STORAGE_KEY);
+    const raw = localStorage.getItem('offline:typingStudio:v028:' + PROFILES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object' && parsed.profiles && typeof parsed.profiles === 'object' && Object.keys(parsed.profiles).length > 0) {
@@ -60187,7 +60276,7 @@ function loadProfilesStore() {
 
     // 自動無痛遷移舊版單人進度至第一個帳號
     let migratedData = structuredClone(defaultSavedData);
-    const legacyRaw = localStorage.getItem('offline:typingStudio:v027:' + LEGACY_STORAGE_KEY);
+    const legacyRaw = localStorage.getItem('offline:typingStudio:v028:' + LEGACY_STORAGE_KEY);
     if (legacyRaw) {
       try {
         migratedData = normalizeUserData(JSON.parse(legacyRaw));
@@ -60307,7 +60396,7 @@ function persistData() {
     profilesStore.schemaVersion = DATA_SCHEMA_VERSION;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
-    localStorage.setItem('offline:typingStudio:v027:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
+    localStorage.setItem('offline:typingStudio:v028:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
@@ -60399,8 +60488,6 @@ function updateGamificationHUD() {
     }
   }
 
-  const modsBtn = document.getElementById('btn-gamify-mods-pop');
-  if (modsBtn) modsBtn.classList.toggle('hidden', !enabled);
   const modsPanel = document.getElementById('opt-gamify-plugins-panel');
   if (modsPanel) modsPanel.classList.toggle('hidden', !enabled);
   if (!enabled) {
@@ -61814,6 +61901,15 @@ function updateVoicePackHintUI() {
   }
 }
 
+// Free practice resets on a new line. A timed run counts across lines.
+function practiceAccuracy(round, timer) {
+  const timed = timer && timer.durationSec > 0 && timer.startedAt;
+  const hits = timed ? timer.totalTyped : round.typedCount;
+  const total = hits + (timed ? timer.totalErrors : round.errorCount);
+  if (!total) return null;
+  return { hits, total, percent: Math.round(hits * 100 / total) };
+}
+
 function updateUI() {
   syncVoiceReplayKeysUI();
   const layout = getActiveLayout();
@@ -61821,19 +61917,16 @@ function updateUI() {
   const lessonsList = getLessonsForLayout(layout);
 
   let kpm = 0;
-  let acc = 100;
+  const score = practiceAccuracy(state, typeof timedTest === 'undefined' ? null : timedTest);
+  const accuracyText = score ? score.percent + '% · ' + score.hits + '/' + score.total : t('awaitingScore');
   if (typeof timedTest !== 'undefined' && timedTest.durationSec > 0 && timedTest.startedAt) {
     const mins = Math.max((Date.now() - timedTest.startedAt) / 60000, 0.01);
     kpm = Math.round(timedTest.totalTyped / mins);
-    const totT = timedTest.totalTyped + timedTest.totalErrors;
-    acc = totT > 0 ? Math.round((timedTest.totalTyped / totT) * 100) : 100;
   } else {
     if (state.startTime && state.typedCount > 0) {
       const mins = Math.max(((state.practicePausedAt ?? Date.now()) - state.startTime) / 60000, 0.01);
       kpm = Math.round(state.typedCount / mins);
     }
-    const totalAttempts = state.typedCount + state.errorCount;
-    acc = totalAttempts > 0 ? Math.round((state.typedCount / totalAttempts) * 100) : 100;
   }
 
   const wpmEl = document.getElementById('stat-speed-wpm');
@@ -61859,9 +61952,14 @@ function updateUI() {
     }
   }
   document.getElementById('stat-speed').textContent = kpm;
-  document.getElementById('stat-accuracy').textContent = acc;
+  for (const output of [document.getElementById('stat-accuracy'), liveAccEl]) {
+    if (!output) continue;
+    output.textContent = accuracyText;
+    output.dir = score ? 'ltr' : 'auto';
+    output.title = t('accuracyLabel') + ' · ' + t('hitsOfAttempts');
+    output.setAttribute('aria-label', output.title + ' · ' + accuracyText);
+  }
   if (liveKpmEl) liveKpmEl.textContent = kpm;
-  if (liveAccEl) liveAccEl.textContent = acc;
 
   const hudBadge = document.getElementById('hud-mode-badge');
   const drillVal = document.getElementById('stat-drill');
@@ -61973,15 +62071,11 @@ function updateUI() {
   const drawerWpmEl = document.getElementById('drawer-live-wpm');
   if (drawerWpmEl) {
     const isTimedOrEn = (typeof timedTest !== 'undefined' && timedTest.durationSec > 0) || layout !== 'zhuyin';
-    const showLiveWpm = (state.tab === 'words' || state.tab === 'lessons') && isTimedOrEn && (state.typedCount > 0 || (typeof timedTest !== 'undefined' && timedTest.durationSec > 0));
+    const showLiveWpm = (state.tab === 'words' || state.tab === 'lessons') && isTimedOrEn && (score || (typeof timedTest !== 'undefined' && timedTest.durationSec > 0));
     drawerWpmEl.classList.toggle('hidden', !showLiveWpm);
     if (showLiveWpm) {
-      const curMin = state.startTime ? Math.max((Date.now() - state.startTime) / 60000, 0.01) : 0;
-      const curKpm = curMin > 0 ? Math.round(state.typedCount / curMin) : 0;
-      const curWpm = Math.round(curKpm / 5);
-      const totK = state.typedCount + state.errorCount;
-      const curAcc = totK > 0 ? Math.round((state.typedCount / totK) * 100) : 100;
-      drawerWpmEl.textContent = layout === 'zhuyin' ? `${curKpm} kpm · ${curAcc}%` : `${curWpm} WPM · ${curAcc}%`;
+      const speed = layout === 'zhuyin' ? kpm + ' kpm' : Math.round(kpm / 5) + ' WPM';
+      drawerWpmEl.textContent = speed + ' · ' + accuracyText;
     }
   }
 
@@ -62287,7 +62381,7 @@ function exportReportCardPNG() {
     : 0;
   const avgAcc = kbStats.history.length > 0
     ? Math.round(kbStats.history.reduce((s, h) => s + h.accuracy, 0) / kbStats.history.length)
-    : 100;
+    : null;
 
   const stats = kbStats.keyStats || {};
   const weaks = kbStats.weakKeys || {};
@@ -62329,7 +62423,7 @@ function exportReportCardPNG() {
   const kpis = [
     { label: t('repTotalKeys'), val: totalKeys.toLocaleString(), color: fgMain },
     { label: t('repAvgSpeed'), val: `${avgSpeed} ${t('speedUnit')}`, color: '#0284c7' },
-    { label: t('repAvgAcc'), val: `${avgAcc}%`, color: '#10b981' },
+    { label: t('repAvgAcc'), val: avgAcc === null ? '—' : avgAcc + '%', color: '#10b981' },
     { label: t('repHeatTitle').replace(/^🗺️\s*/, ''), val: `${masteredCount} / 41`, color: '#f59e0b' }
   ];
   const kpiGap = 18;
@@ -62554,10 +62648,10 @@ function renderReports() {
     const avgSpeed = Math.round(kbStats.history.reduce((s, h) => s + h.speed, 0) / kbStats.history.length);
     const avgAcc = Math.round(kbStats.history.reduce((s, h) => s + h.accuracy, 0) / kbStats.history.length);
     document.getElementById('rep-avg-speed').textContent = avgSpeed;
-    document.getElementById('rep-avg-acc').textContent = avgAcc;
+    document.getElementById('rep-avg-acc').textContent = avgAcc + '%';
   } else {
     document.getElementById('rep-avg-speed').textContent = '0';
-    document.getElementById('rep-avg-acc').textContent = '100';
+    document.getElementById('rep-avg-acc').textContent = '—';
   }
 
   const weakEntries = Object.entries(kbStats.weakKeys)
@@ -62672,8 +62766,8 @@ function updateOnboardingUI() {
   }
 
   // 零遮罩原地引導：直接讓主虛擬鍵盤的 F 與 J 鍵帽脈動高亮，視覺直指實體鍵位
-  const kbF = document.getElementById('key-KeyF');
-  const kbJ = document.getElementById('key-KeyJ');
+  const kbF = getKeycap('KeyF');
+  const kbJ = getKeycap('KeyJ');
   if (kbF) {
     kbF.classList.toggle('ob-home-pulse', onboardingState.active && !onboardingState.fDone);
     kbF.classList.toggle('ob-home-done', onboardingState.active && onboardingState.fDone);
@@ -62707,8 +62801,8 @@ function closeOnboarding(markDone = true) {
   }
   onboardingState.active = false;
   if (modal) modal.classList.add('hidden');
-  document.getElementById('key-KeyF')?.classList.remove('ob-home-pulse', 'ob-home-done');
-  document.getElementById('key-KeyJ')?.classList.remove('ob-home-pulse', 'ob-home-done');
+  getKeycap('KeyF')?.classList.remove('ob-home-pulse', 'ob-home-done');
+  getKeycap('KeyJ')?.classList.remove('ob-home-pulse', 'ob-home-done');
   if (onboardingState.firstVisit) {
     onboardingState.firstVisit = false;
     rememberPractice('words');
@@ -65821,12 +65915,6 @@ function init() {
 
   const gamModsPop = document.getElementById('gamify-mods-popover');
   const gamModsCard = document.getElementById('gamify-mods-popover-card');
-  document.getElementById('btn-gamify-mods-pop')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    renderGamifyPluginsUI();
-    gamModsPop?.classList.toggle('hidden');
-    e.currentTarget.blur();
-  });
   document.getElementById('btn-close-gamify-mods')?.addEventListener('click', (e) => {
     gamModsPop?.classList.add('hidden');
     e.currentTarget.blur();
@@ -65835,7 +65923,6 @@ function init() {
   document.addEventListener('click', (e) => {
     if (!gamModsPop || gamModsPop.classList.contains('hidden')) return;
     if (gamModsCard && gamModsCard.contains(e.target)) return;
-    if (e.target.closest && e.target.closest('#btn-gamify-mods-pop')) return;
     gamModsPop.classList.add('hidden');
   });
 
@@ -66185,7 +66272,7 @@ function startHomeworkAssignment(hw) {
 
 function getSavedStudentLabel() {
   try {
-    const v = localStorage.getItem('offline:typingStudio:v027:' + 'typing_studio_student_label');
+    const v = localStorage.getItem('offline:typingStudio:v028:' + 'typing_studio_student_label');
     if (v && v.trim()) return v.trim();
   } catch (_) {}
   const prof = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
@@ -66194,7 +66281,7 @@ function getSavedStudentLabel() {
 
 function saveStudentLabel(val) {
   try {
-    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v027:' + 'typing_studio_student_label', val.trim().slice(0, 32));
+    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v028:' + 'typing_studio_student_label', val.trim().slice(0, 32));
   } catch (_) {}
 }
 
@@ -66405,6 +66492,10 @@ function populateShareSourceSelect() {
 }
 
 function openShareCardStudio(hwSummaryOrNull) {
+  if (!hwSummaryOrNull && !getLayoutStats().history?.length) {
+    showAppToast(t('repHistoryEmpty'));
+    return;
+  }
   _shareCardState.context = hwSummaryOrNull || null;
   _shareCardState.sourceIdx = 'all';
   _shareCardState.style = (hwSummaryOrNull && hwSummaryOrNull.preferredStyle)
@@ -66809,14 +66900,14 @@ function initTeacherAndShareStudio() {
 
   document.getElementById('btn-hw-export-lb-png')?.addEventListener('click', () => {
     if (_lastGradedResult && _lastGradedResult.rows.length && typeof exportClassLeaderboardPNG === 'function') {
-      const titleInput = document.getElementById('hw-title-input')?.value?.trim() || '班級打字英雄榜';
+      const titleInput = document.getElementById('hw-create-title')?.value?.trim() || '班級打字英雄榜';
       exportClassLeaderboardPNG(_lastGradedResult.rows, titleInput);
     }
   });
 
   document.getElementById('btn-hw-copy-lb-link')?.addEventListener('click', async (e) => {
     if (!_lastGradedResult || !_lastGradedResult.rows.length || typeof encodeClassLeaderboardHash !== 'function') return;
-    const titleInput = document.getElementById('hw-title-input')?.value?.trim() || '班級打字英雄榜';
+    const titleInput = document.getElementById('hw-create-title')?.value?.trim() || '班級打字英雄榜';
     const hash = encodeClassLeaderboardHash(_lastGradedResult.rows, titleInput);
     const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const base = isLocal ? 'https://peterkuo.github.io/typing-studio/' : `${location.origin}${location.pathname}`;
@@ -67135,9 +67226,9 @@ function initTeacherAndShareStudio() {
       }
       clearTimeout(resetArmTimer);
       try {
-        localStorage.removeItem('offline:typingStudio:v027:' + PROFILES_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v027:' + LEGACY_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v027:' + 'typing_studio_student_label');
+        localStorage.removeItem('offline:typingStudio:v028:' + PROFILES_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v028:' + LEGACY_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v028:' + 'typing_studio_student_label');
       } catch { /* ignore storage errors */ }
       location.reload();
     });
@@ -68088,15 +68179,6 @@ function initPhase3Features() {
     });
   }
 
-  // 4. 🎯 弱鍵強化快切鈕（與詞庫設定 #word-freq-mode 雙向同步）
-  document.getElementById('btn-quick-weak')?.addEventListener('click', (e) => {
-    state.wordFreqMode = state.wordFreqMode === 'weak' ? 'zipf' : 'weak';
-    const sel = document.getElementById('word-freq-mode');
-    if (sel) sel.value = state.wordFreqMode;
-    if (state.tab === 'words') generateWordsDrill();
-    else updateUI();
-    e.target.blur();
-  });
 
   // 5. 🌍 CEFR A1 全球生活核心 600 詞 6 階篩選、只練未掌握與曬生存護照
   document.getElementById('world-core-cat-select')?.addEventListener('change', (e) => {
@@ -68391,7 +68473,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v027';
+  const APP_VERSION = 'v028';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

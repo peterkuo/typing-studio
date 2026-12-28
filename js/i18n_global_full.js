@@ -5838,3 +5838,32 @@ const GLOBAL_I18N_EXTRA = {
     if (typeof I18N !== 'undefined' && I18N[lang]) Object.assign(I18N[lang], obj);
   }
 })();
+
+// First keystroke and live accuracy (18 interfaces).
+(() => {
+  const labels = {
+  "zh-TW": ["尚未計分", "答對鍵數／總按鍵次數"],
+  "zh-CN": ["尚未计分", "正确键数／总按键次数"],
+  "en": ["Not scored yet", "Correct keys / attempts"],
+  "ja": ["採点前", "正解キー数／総打鍵数"],
+  "ko": ["채점 전", "맞은 키 / 전체 입력"],
+  "es": ["Sin puntuar", "Aciertos / intentos"],
+  "pt": ["Sem pontuação", "Acertos / tentativas"],
+  "id": ["Belum dinilai", "Benar / percobaan"],
+  "vi": ["Chưa tính điểm", "Phím đúng / tổng lần gõ"],
+  "de": ["Unbewertet", "Richtige Tasten / Anschläge"],
+  "fr": ["Pas de score", "Touches correctes / frappes"],
+  "it": ["In attesa", "Tasti corretti / tentativi"],
+  "tr": ["Henüz puan yok", "Doğru tuşlar / denemeler"],
+  "ru": ["Нет оценки", "Верные нажатия / все нажатия"],
+  "ar": ["لم يبدأ التقييم", "الضغطات الصحيحة / المحاولات"],
+  "hi": ["अभी अंक नहीं", "सही कुंजियाँ / कुल प्रयास"],
+  "th": ["ยังไม่คิดคะแนน", "แป้นที่ถูก / จำนวนครั้งทั้งหมด"],
+  "bn": ["এখনও স্কোর নেই", "সঠিক কী / মোট চেষ্টা"]
+};
+  for (const [lang, [awaitingScore, hitsOfAttempts]] of Object.entries(labels)) {
+    const copy = { awaitingScore, hitsOfAttempts };
+    Object.assign(GLOBAL_I18N_EXTRA[lang] ??= {}, copy);
+    if (I18N[lang]) Object.assign(I18N[lang], copy);
+  }
+})();

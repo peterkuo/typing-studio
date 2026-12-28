@@ -60044,7 +60044,7 @@ function detectInitialLocaleOptions() {
 
 function loadProfilesStore() {
   try {
-    const raw = localStorage.getItem('offline:typingStudio:v030:' + PROFILES_STORAGE_KEY);
+    const raw = localStorage.getItem('offline:typingStudio:v031:' + PROFILES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object' && parsed.profiles && typeof parsed.profiles === 'object' && Object.keys(parsed.profiles).length > 0) {
@@ -60069,7 +60069,7 @@ function loadProfilesStore() {
 
     // 自動無痛遷移舊版單人進度至第一個帳號
     let migratedData = structuredClone(defaultSavedData);
-    const legacyRaw = localStorage.getItem('offline:typingStudio:v030:' + LEGACY_STORAGE_KEY);
+    const legacyRaw = localStorage.getItem('offline:typingStudio:v031:' + LEGACY_STORAGE_KEY);
     if (legacyRaw) {
       try {
         migratedData = normalizeUserData(JSON.parse(legacyRaw));
@@ -60189,7 +60189,7 @@ function persistData() {
     profilesStore.schemaVersion = DATA_SCHEMA_VERSION;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
-    localStorage.setItem('offline:typingStudio:v030:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
+    localStorage.setItem('offline:typingStudio:v031:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
@@ -64210,7 +64210,10 @@ function getVisibleLangSet() {
   const set = new Set(list);
   // 永遠保留目前使用中的介面語言與練習鍵盤語言，避免把自己鎖在外面（也相容 ?lang=&kb= 與作業連結）
   set.add(state.options.uiLang || 'zh-TW');
-  set.add(getLayoutNativeLang(getActiveLayout()));
+  // 繁中也能練習拼音，不必連帶開啟簡中介面及釋義。
+  if (state.options.uiLang !== 'zh-TW' || getActiveLayout() !== 'zh_pinyin') {
+    set.add(getLayoutNativeLang(getActiveLayout()));
+  }
   return set;
 }
 
@@ -64224,8 +64227,11 @@ function getVisibleUiLanguages() {
 function getVisibleKeyboardLayouts() {
   if (typeof KEYBOARD_LAYOUTS === 'undefined') return [];
   const set = getVisibleLangSet();
-  if (!set) return KEYBOARD_LAYOUTS;
-  return KEYBOARD_LAYOUTS.filter(k => set.has(getLayoutNativeLang(k.id)));
+  const traditional = state.options.uiLang === 'zh-TW';
+  const layouts = set ? KEYBOARD_LAYOUTS.filter(k =>
+    set.has(getLayoutNativeLang(k.id)) || (traditional && k.id === 'zh_pinyin')
+  ) : KEYBOARD_LAYOUTS;
+  return traditional ? layouts.map(k => k.id === 'zh_pinyin' ? {...k, nativeLabel:'漢語拼音'} : k) : layouts;
 }
 
 function renderVisibleLangsPicker() {
@@ -65970,7 +65976,7 @@ function startHomeworkAssignment(hw) {
 
 function getSavedStudentLabel() {
   try {
-    const v = localStorage.getItem('offline:typingStudio:v030:' + 'typing_studio_student_label');
+    const v = localStorage.getItem('offline:typingStudio:v031:' + 'typing_studio_student_label');
     if (v && v.trim()) return v.trim();
   } catch (_) {}
   const prof = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
@@ -65979,7 +65985,7 @@ function getSavedStudentLabel() {
 
 function saveStudentLabel(val) {
   try {
-    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v030:' + 'typing_studio_student_label', val.trim().slice(0, 32));
+    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v031:' + 'typing_studio_student_label', val.trim().slice(0, 32));
   } catch (_) {}
 }
 
@@ -66928,9 +66934,9 @@ function initTeacherAndShareStudio() {
       }
       clearTimeout(resetArmTimer);
       try {
-        localStorage.removeItem('offline:typingStudio:v030:' + PROFILES_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v030:' + LEGACY_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v030:' + 'typing_studio_student_label');
+        localStorage.removeItem('offline:typingStudio:v031:' + PROFILES_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v031:' + LEGACY_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v031:' + 'typing_studio_student_label');
       } catch { /* ignore storage errors */ }
       location.reload();
     });
@@ -68045,7 +68051,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v030';
+  const APP_VERSION = 'v031';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

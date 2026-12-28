@@ -19,6 +19,19 @@ const api = runInNewContext(sources + '\n' + app.slice(0, app.indexOf('function 
   ({
     languages: UI_LANGUAGES.map(item => item.id),
     detect: detectInitialLocaleOptions,
+    choices(uiLang, keyboardLayout, visibleLangs, allLangsUnlocked = false) {
+      const previous = state.options;
+      state.options = {...previous, uiLang, keyboardLayout, visibleLangs, allLangsUnlocked};
+      try {
+        return {
+          keyboards: getVisibleKeyboardLayouts().map(k => k.id),
+          languages: getVisibleUiLanguages().map(l => l.id),
+          script: getActiveZhPinyinScript()
+        };
+      } finally {
+        state.options = previous;
+      }
+    },
     resolve(options, urlLanguage) {
       const opts = normalizeUserData({options}).options;
       resolveUiLanguage(opts, urlLanguage);
@@ -90,4 +103,16 @@ test('links do not replace manual preferences and detection survives persistence
   assert.equal(api.resolve(automatic)[0],'en');
   navigator.languages = ['zh-Hant-CN'];
   assert.equal(api.resolve(automatic)[0],'zh-TW');
+});
+
+test('Traditional Chinese offers Pinyin without requiring a Simplified Chinese interface', () => {
+  for (const layout of ['zhuyin', 'zh_pinyin', 'en_qwerty']) {
+    const result = api.choices('zh-TW', layout, ['zh-TW', 'en']);
+    assert.deepEqual([...result.keyboards].sort(), ['en_qwerty', 'zh_pinyin', 'zhuyin']);
+    assert.ok(!result.languages.includes('zh-CN'));
+    assert.equal(result.script, 'trad');
+  }
+  assert.ok(!api.choices('en', 'en_qwerty', ['en']).keyboards.includes('zh_pinyin'));
+  assert.equal(api.choices('zh-CN', 'zh_pinyin', ['zh-CN']).script, 'simp');
+  assert.equal(api.choices('zh-TW', 'zhuyin', [], true).keyboards.length, 17);
 });

@@ -15,6 +15,8 @@
 
 介面支援 18 語，練習鍵盤與釋義各 17 語。孟加拉文首次使用英文 QWERTY。有效網址語言只在本次優先，平常依手選、瀏覽器第一首選、英文依序決定。練習頁上方的鍵盤按鈕切換練習鍵位，地球按鈕切換介面語言。選「自動偵測」可取消手選語言。
 
+使用繁中介面時，點鍵盤按鈕就能選「漢語拼音」。預設鍵盤仍是注音。拼音練習的字形設為「自動」時會顯示繁體字。
+
 ### 👉 15 秒直接開始（17 國專屬入口頁）
 - 🌐 **自動偵測語系**：**[https://peterkuo.github.io/typing-studio/](https://peterkuo.github.io/typing-studio/)**
 - 🇹🇼 [繁體中文 (台灣注音)](https://peterkuo.github.io/typing-studio/lang/zh-tw/) · 🇺🇸 [英文 (QWERTY)](https://peterkuo.github.io/typing-studio/lang/en/) · 🇮🇳 [印地語 (InScript)](https://peterkuo.github.io/typing-studio/lang/hi/) · 🇹🇭 [泰文 (Kedmanee)](https://peterkuo.github.io/typing-studio/lang/th/) · 🇨🇳 [簡體拼音](https://peterkuo.github.io/typing-studio/lang/zh-cn/)

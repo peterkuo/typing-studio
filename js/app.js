@@ -5063,7 +5063,10 @@ function getVisibleLangSet() {
   const set = new Set(list);
   // 永遠保留目前使用中的介面語言與練習鍵盤語言，避免把自己鎖在外面（也相容 ?lang=&kb= 與作業連結）
   set.add(state.options.uiLang || 'zh-TW');
-  set.add(getLayoutNativeLang(getActiveLayout()));
+  // 繁中也能練習拼音，不必連帶開啟簡中介面及釋義。
+  if (state.options.uiLang !== 'zh-TW' || getActiveLayout() !== 'zh_pinyin') {
+    set.add(getLayoutNativeLang(getActiveLayout()));
+  }
   return set;
 }
 
@@ -5077,8 +5080,11 @@ function getVisibleUiLanguages() {
 function getVisibleKeyboardLayouts() {
   if (typeof KEYBOARD_LAYOUTS === 'undefined') return [];
   const set = getVisibleLangSet();
-  if (!set) return KEYBOARD_LAYOUTS;
-  return KEYBOARD_LAYOUTS.filter(k => set.has(getLayoutNativeLang(k.id)));
+  const traditional = state.options.uiLang === 'zh-TW';
+  const layouts = set ? KEYBOARD_LAYOUTS.filter(k =>
+    set.has(getLayoutNativeLang(k.id)) || (traditional && k.id === 'zh_pinyin')
+  ) : KEYBOARD_LAYOUTS;
+  return traditional ? layouts.map(k => k.id === 'zh_pinyin' ? {...k, nativeLabel:'漢語拼音'} : k) : layouts;
 }
 
 function renderVisibleLangsPicker() {
@@ -9010,7 +9016,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v030';
+  const APP_VERSION = 'v031';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],

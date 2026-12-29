@@ -8,7 +8,7 @@
       "id": "practice",
       "kind": "approved",
       "source": "AGENTS.md",
-      "section": "一、這套軟體的精神／三、不可破壞的關鍵技術細節",
+      "section": "三、不可破壞的關鍵技術細節",
       "scope": "實體鍵位、教學提示、語言及單檔",
       "reason": "保留鍵位與指法的對應及離線練習",
       "version": "v028"
@@ -26,29 +26,75 @@
       "id": "guide",
       "kind": "approved",
       "source": "PROJECT_MEMORY.md",
-      "section": "v012 接手摘要／介面、排版與全螢幕沉浸體驗",
+      "section": "1. 介面、排版與全螢幕沉浸體驗",
       "scope": "初訪與回訪、可捲動報告及觸控",
       "reason": "區分練習與閱讀情境",
       "version": "v012"
+    },
+    {
+      "id": "spirit",
+      "kind": "approved",
+      "source": "AGENTS.md",
+      "section": "一、這套軟體的精神（Core Philosophy）",
+      "scope": "實體鍵位、教學提示、語言及單檔",
+      "reason": "保留鍵位與指法的對應及離線練習",
+      "version": "v028"
+    },
+    {
+      "id": "intro",
+      "kind": "approved",
+      "source": "PROJECT_MEMORY.md",
+      "section": "v012 接手摘要",
+      "scope": "初訪與回訪、可捲動報告及觸控",
+      "reason": "區分練習與閱讀情境",
+      "version": "v012"
+    },
+    {
+      "id": "keep-typing-studio",
+      "kind": "approved",
+      "source": "docs/KNOWLEDGE.md",
+      "section": "🎯 第一層：願景、憲法與真人原話（神聖不可動區）",
+      "scope": "鍵位練習與教學入口",
+      "reason": "核對原決議、例外與後續取代範圍，保留已定操作。",
+      "version": "v032"
     }
   ],
   "tasks": [
     {
       "id": "drill",
       "name": "首訪 F/J、連續輸入、修正、換行與回訪",
-      "sources": ["practice", "input", "guide"],
+      "sources": [
+        "practice",
+        "input",
+        "guide",
+        "spirit",
+        "intro",
+        "keep-typing-studio"
+      ],
       "environments": [
         {
           "id": "desktop",
           "level": "primary",
           "mobile": false,
-          "inputs": ["keyboard", "mouse"],
+          "inputs": [
+            "keyboard",
+            "mouse"
+          ],
           "hardware": [],
           "orientation": "any",
           "css": {
-            "min": [1024, 600],
-            "sample": [1280, 800],
-            "max": [3840, 2160]
+            "min": [
+              1024,
+              600
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              3840,
+              2160
+            ]
           },
           "dpr": [
             1
@@ -61,13 +107,26 @@
           "id": "physical",
           "level": "primary",
           "mobile": false,
-          "inputs": ["keyboard"],
-          "hardware": ["physical-keyboard"],
+          "inputs": [
+            "keyboard"
+          ],
+          "hardware": [
+            "physical-keyboard"
+          ],
           "orientation": "any",
           "css": {
-            "min": [1024, 600],
-            "sample": [1280, 800],
-            "max": [3840, 2160]
+            "min": [
+              1024,
+              600
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              3840,
+              2160
+            ]
           },
           "dpr": [
             1
@@ -80,13 +139,24 @@
           "id": "portrait",
           "level": "secondary",
           "mobile": true,
-          "inputs": ["touch"],
+          "inputs": [
+            "touch"
+          ],
           "hardware": [],
           "orientation": "portrait",
           "css": {
-            "min": [360, 740],
-            "sample": [390, 844],
-            "max": [600, 1024]
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              600,
+              1024
+            ]
           },
           "dpr": [
             1
@@ -99,13 +169,24 @@
           "id": "landscape",
           "level": "secondary",
           "mobile": true,
-          "inputs": ["touch"],
+          "inputs": [
+            "touch"
+          ],
           "hardware": [],
           "orientation": "landscape",
           "css": {
-            "min": [640, 360],
-            "sample": [844, 390],
-            "max": [1024, 600]
+            "min": [
+              640,
+              360
+            ],
+            "sample": [
+              844,
+              390
+            ],
+            "max": [
+              1024,
+              600
+            ]
           },
           "dpr": [
             1
@@ -119,19 +200,38 @@
     {
       "id": "reports",
       "name": "從練習進入學習報告、捲動分析卡、核對熱圖與匯出、返回原題",
-      "sources": ["guide", "input", "practice"],
+      "sources": [
+        "guide",
+        "input",
+        "practice",
+        "spirit",
+        "intro",
+        "keep-typing-studio"
+      ],
       "environments": [
         {
           "id": "desktop",
           "level": "primary",
           "mobile": false,
-          "inputs": ["keyboard", "mouse"],
+          "inputs": [
+            "keyboard",
+            "mouse"
+          ],
           "hardware": [],
           "orientation": "any",
           "css": {
-            "min": [1024, 600],
-            "sample": [1280, 800],
-            "max": [3840, 2160]
+            "min": [
+              1024,
+              600
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              3840,
+              2160
+            ]
           },
           "dpr": [
             1
@@ -144,13 +244,24 @@
           "id": "portrait",
           "level": "secondary",
           "mobile": true,
-          "inputs": ["touch"],
+          "inputs": [
+            "touch"
+          ],
           "hardware": [],
           "orientation": "portrait",
           "css": {
-            "min": [360, 740],
-            "sample": [390, 844],
-            "max": [600, 1024]
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              600,
+              1024
+            ]
           },
           "dpr": [
             1
@@ -163,13 +274,24 @@
           "id": "landscape",
           "level": "secondary",
           "mobile": true,
-          "inputs": ["touch"],
+          "inputs": [
+            "touch"
+          ],
           "hardware": [],
           "orientation": "landscape",
           "css": {
-            "min": [640, 360],
-            "sample": [844, 390],
-            "max": [1024, 600]
+            "min": [
+              640,
+              360
+            ],
+            "sample": [
+              844,
+              390
+            ],
+            "max": [
+              1024,
+              600
+            ]
           },
           "dpr": [
             1
@@ -183,19 +305,37 @@
     {
       "id": "offline",
       "name": "斷網打開單檔、練習與檢視學習報告",
-      "sources": ["practice", "guide"],
+      "sources": [
+        "practice",
+        "guide",
+        "spirit",
+        "intro",
+        "keep-typing-studio"
+      ],
       "environments": [
         {
           "id": "desktop",
           "level": "primary",
           "mobile": false,
-          "inputs": ["keyboard", "mouse"],
+          "inputs": [
+            "keyboard",
+            "mouse"
+          ],
           "hardware": [],
           "orientation": "any",
           "css": {
-            "min": [1024, 600],
-            "sample": [1280, 800],
-            "max": [3840, 2160]
+            "min": [
+              1024,
+              600
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              3840,
+              2160
+            ]
           },
           "dpr": [
             1
@@ -209,19 +349,38 @@
     {
       "id": "preferences",
       "name": "切換鍵盤與介面語言，指定手指、恢復標準、重開與續打",
-      "sources": ["guide", "input", "practice"],
+      "sources": [
+        "guide",
+        "input",
+        "practice",
+        "spirit",
+        "intro",
+        "keep-typing-studio"
+      ],
       "environments": [
         {
           "id": "desktop",
           "level": "primary",
           "mobile": false,
-          "inputs": ["keyboard", "mouse"],
+          "inputs": [
+            "keyboard",
+            "mouse"
+          ],
           "hardware": [],
           "orientation": "any",
           "css": {
-            "min": [1024, 600],
-            "sample": [1280, 800],
-            "max": [3840, 2160]
+            "min": [
+              1024,
+              600
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              3840,
+              2160
+            ]
           },
           "dpr": [
             1
@@ -234,13 +393,24 @@
           "id": "portrait",
           "level": "secondary",
           "mobile": true,
-          "inputs": ["touch"],
+          "inputs": [
+            "touch"
+          ],
           "hardware": [],
           "orientation": "portrait",
           "css": {
-            "min": [360, 740],
-            "sample": [390, 844],
-            "max": [600, 1024]
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              600,
+              1024
+            ]
           },
           "dpr": [
             1
@@ -253,13 +423,24 @@
           "id": "landscape",
           "level": "secondary",
           "mobile": true,
-          "inputs": ["touch"],
+          "inputs": [
+            "touch"
+          ],
           "hardware": [],
           "orientation": "landscape",
           "css": {
-            "min": [640, 360],
-            "sample": [844, 390],
-            "max": [1024, 600]
+            "min": [
+              640,
+              360
+            ],
+            "sample": [
+              844,
+              390
+            ],
+            "max": [
+              1024,
+              600
+            ]
           },
           "dpr": [
             1

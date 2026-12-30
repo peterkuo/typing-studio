@@ -9016,7 +9016,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v032';
+  const APP_VERSION = 'v033';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],
@@ -9086,6 +9086,15 @@ window.addEventListener('DOMContentLoaded', () => {
     status.textContent = t[message] || (location.protocol === 'file:' ? t[8] : installedMode && "serviceWorker" in navigator ? t[7] : t[6]);
   }
   render();
+  /* online-only */
+  // The local preview server does not host the public directory.
+  const directory = el('moreApps');
+  if (directory && location.origin !== directory.origin) {
+    for (const link of document.querySelectorAll('.practice-resources a[href^="/webApps/"]')) {
+      link.href = new URL(link.getAttribute('href'), directory.href).href;
+    }
+  }
+  /* end-online */
   help.addEventListener('click', render);
   new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   if (location.protocol === 'file:' || !('serviceWorker' in navigator)) return;

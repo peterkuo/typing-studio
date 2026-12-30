@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free Touch Typing Classroom Tool for Teachers (No Accounts, Offline HTML) | Typing Studio</title>
-  <meta name="description" content="Run ad-free, privacy-safe touch typing lessons in any school computer lab or world-language class. Zero student sign-ups, shareable assignment URLs, 10-second batch grading, printable SVG charts, and single-file offline HTML.">
+  <title>Touch typing lessons for elementary computer classes | Typing Studio</title>
+  <meta name="description" content="Teach students to find F and J by touch, follow on-screen hand guides and return to the home row. Print keyboard charts or download offline practice for the computer lab.">
   <meta name="author" content="TaiOne">
   <link rel="canonical" href="https://peterkuo.github.io/typing-studio/teachers/">
   <link rel="icon" href="../icon.svg">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Free Touch Typing Classroom Tool for Teachers (No Accounts, Offline HTML) | Typing Studio">
-  <meta property="og:description" content="Run ad-free, privacy-safe touch typing lessons in any school computer lab or world-language class. Zero student sign-ups, shareable assignment URLs, 10-second batch grading, printable SVG charts, and single-file offline HTML.">
+  <meta property="og:title" content="Touch typing lessons for elementary computer classes | Typing Studio">
+  <meta property="og:description" content="Teach students to find F and J by touch, follow on-screen hand guides and return to the home row. Print keyboard charts or download offline practice for the computer lab.">
   <meta property="og:url" content="https://peterkuo.github.io/typing-studio/teachers/">
   <meta property="og:image" content="https://peterkuo.github.io/typing-studio/og-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Free Touch Typing Classroom Tool for Teachers (No Accounts, Offline HTML) | Typing Studio">
-  <meta name="twitter:description" content="Run ad-free, privacy-safe touch typing lessons in any school computer lab or world-language class. Zero student sign-ups, shareable assignment URLs, 10-second batch grading, printable SVG charts, and single-file offline HTML.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Deploy Typing Studio in a School Classroom","description":"Run ad-free, privacy-safe touch typing lessons in any school computer lab or world-language class. Zero student sign-ups, shareable assignment URLs, 10-second batch grading, printable SVG charts, and single-file offline HTML.","step":[{"@type":"HowToStep","position":1,"name":"Choose your class language & keyboard","text":"Open Typing Studio and pick any of the 17 supported keyboards (English QWERTY, Zhuyin, Japanese, Korean, German, French, Spanish, and more)."},{"@type":"HowToStep","position":2,"name":"Create a serverless assignment link","text":"Use Teacher Mode to set lesson level (Lv.1–Lv.4) or custom article text, then copy the generated URL directly into Google Classroom, Canvas, or a school portal."},{"@type":"HowToStep","position":3,"name":"Optional: Save the offline single-file HTML","text":"Press Ctrl+S (or Help → Download offline HTML) to put one portable file on a shared lab drive or USB stick for air-gapped computers."},{"@type":"HowToStep","position":4,"name":"Batch-grade the whole class in 10 seconds","text":"Students paste their tamper-evident TS1| result codes; paste all codes into Teacher Mode to grade instantly and export CSV or a class podium poster."}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do students need an email address or account to use Typing Studio?","acceptedAnswer":{"@type":"Answer","text":"No. Typing Studio requires zero registration and collects zero personal student data. Teachers can assign lessons using plain URLs in Google Classroom or LMS portals."}},{"@type":"Question","name":"Does it really work with the internet unplugged?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download the single offline.html file from the Help menu (or Ctrl+S) and place it on lab computers or a USB drive. All lessons, floating hands, corpora, and teacher grading work 100% offline."}},{"@type":"Question","name":"Can I print and distribute the keyboard finger charts to my students?","acceptedAnswer":{"@type":"Answer","text":"Yes! All 17 SVG keyboard charts on /charts/ are free to download, print as A4 handouts, or embed in teacher resource pages."}},{"@type":"Question","name":"Can I assign my own custom vocabulary or reading passage?","acceptedAnswer":{"@type":"Answer","text":"Yes. Teacher Mode supports custom Lv.4 full-article typing as well as custom wordlists across all 17 supported keyboards."}}]}</script>
+  <meta name="twitter:title" content="Touch typing lessons for elementary computer classes | Typing Studio">
+  <meta name="twitter:description" content="Teach students to find F and J by touch, follow on-screen hand guides and return to the home row. Print keyboard charts or download offline practice for the computer lab.">
+  <meta name="twitter:image" content="https://peterkuo.github.io/typing-studio/og-preview.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to run a typing lesson","description":"Teach students to find F and J by touch, follow on-screen hand guides and return to the home row. Print keyboard charts or download offline practice for the computer lab.","step":[{"@type":"HowToStep","position":1,"name":"Prepare the computers","text":"Use physical keyboards. If the lab has no internet, download the offline HTML file from Help in advance and copy it to each computer."},{"@type":"HowToStep","position":2,"name":"Demonstrate the first words","text":"Place the index fingers on F and J. Show how the line from the hand to the next key helps students keep their eyes on the screen."},{"@type":"HowToStep","position":3,"name":"Practice one section at a time","text":"Open the toolbar and choose Lessons. Ask students to type slowly and check accuracy before trying a timed test."},{"@type":"HowToStep","position":4,"name":"Review the results","text":"Use the learning report to choose keys for the next class. For assigned work, collect result codes and paste them into the batch grader."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do students need an online account?","acceptedAnswer":{"@type":"Answer","text":"No. Practice does not require registration. Progress is saved in the current browser, so use separate local profiles on a shared computer."}},{"@type":"Question","name":"How do I share assignments?","acceptedAnswer":{"@type":"Answer","text":"Create an assignment and send its link to the class. For offline computers, copy the assignment file along with the practice HTML. Keep identifying information out of shared links."}},{"@type":"Question","name":"Can I teach other keyboard layouts in English?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select the practice keyboard separately from the interface language. There are 17 practice keyboards and 18 interface languages."}}]}</script>
   <style>
     :root { --bg:#f8fafc; --card:#fff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#136957; --accent-soft:#ecfdf5; }
     * { box-sizing:border-box; }
@@ -68,27 +69,20 @@
       <a href="../guide/">繁中注音指南</a>
     </nav>
     <article>
-      <span class="badge">100% Free · Zero Student Accounts · Offline Classroom Ready</span>
-      <h1>Free Touch Typing Classroom for Teachers &amp; School Labs</h1>
-      <p class="lead">Typing Studio is built for K–12 computer labs and world-language classrooms: zero ads, zero student accounts, zero PII collection, shareable URL assignments, and a single offline HTML file that works even when school Wi-Fi is down.</p>
+      <span class="badge">Free classroom resources · No sign-up required</span>
+      <h1>Touch typing lessons for elementary computer classes</h1>
+      <p class="lead">Ask students to find the raised bumps on F and J without looking down. Have them follow the on-screen hands, press one key at a time and bring each finger back to the home row.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="../?lang=en">▶ Launch Typing Studio</a>
-        <a class="btn btn-ghost" href="../charts/">🖼️ Download 17 Printable Charts</a>
+        <a class="btn btn-primary" href="../?lang=en&amp;kb=en_qwerty">Start English typing practice</a>
+        <a class="btn btn-ghost" href="../charts/">Print a keyboard chart</a>
       </div>
+      <h2>How to run a typing lesson</h2>
+      <ol><li><strong>Prepare the computers</strong> — Use physical keyboards. If the lab has no internet, download the offline HTML file from Help in advance and copy it to each computer.</li><li><strong>Demonstrate the first words</strong> — Place the index fingers on F and J. Show how the line from the hand to the next key helps students keep their eyes on the screen.</li><li><strong>Practice one section at a time</strong> — Open the toolbar and choose Lessons. Ask students to type slowly and check accuracy before trying a timed test.</li><li><strong>Review the results</strong> — Use the learning report to choose keys for the next class. For assigned work, collect result codes and paste them into the batch grader.</li></ol>
       
-      <h2>Why Schools &amp; Teachers Choose Typing Studio</h2>
-      <table>
-        <thead><tr><th>Classroom Requirement</th><th>How Typing Studio Solves It</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Student Privacy (FERPA / COPPA friendly)</strong></td><td>No accounts, no logins, no cloud database, and zero ad networks. Practice stays 100% inside the student's browser.</td></tr>
-          <tr><td><strong>Air-Gapped / Low-Bandwidth Labs</strong></td><td>Downloads as one self-contained <code>offline.html</code> file containing all 17 keyboards, 62,800+ words, and Teacher Mode.</td></tr>
-          <tr><td><strong>Serverless Assignments &amp; Grading</strong></td><td>Share one URL in Google Classroom; students return compact <code>TS1|...</code> result codes you can batch-grade and export to Excel CSV in 10 seconds.</td></tr>
-          <tr><td><strong>Accessibility &amp; Inclusion</strong></td><td>WCAG 1.4.1 AAA colorblind-safe mode, 12 high-contrast themes, and adaptive one-handed / missing-finger key reassignment.</td></tr>
-          <tr><td><strong>World Language Classes</strong></td><td>Students can keep instructions in English while practicing Korean, Japanese, Spanish, French, German, Russian, Arabic, or Taiwanese Zhuyin.</td></tr>
-        </tbody>
-      </table>
-      <h2>Free Classroom Handouts (Printable A4 Finger Charts)</h2>
-      <p>Print color-coded 10-finger keyboard posters for computer lab walls or student desks—every chart is free under MIT license and includes a QR code linking straight to that keyboard's practice mode.</p>
+      <h2>Teaching Zhuyin in Taiwan?</h2>
+      <p>The <a href="./zh-tw/" hreflang="zh-Hant">Traditional Chinese teacher pack</a> includes a 40-minute lesson, a one-page A4 handout, a Daqian finger chart and a 14-day practice schedule.</p>
+      <h2>Classroom resources</h2>
+      <p><a href="../lang/en/">English QWERTY practice guide</a> · <a href="../offline.html" download="offline.html">Download offline practice</a> · <a href="https://peterkuo.github.io/webApps/about/typing-studio/">About Typing Studio</a></p>
       <figure>
         <img src="../charts/en.svg" alt="English QWERTY 10-finger touch typing poster for classrooms" width="1200" height="630">
         <figcaption>
@@ -98,10 +92,9 @@
       </figure>
     
       <h2>Frequently Asked Questions</h2>
-      <details open><summary>Do students need an email address or account to use Typing Studio?</summary><p>No. Typing Studio requires zero registration and collects zero personal student data. Teachers can assign lessons using plain URLs in Google Classroom or LMS portals.</p></details>
-      <details><summary>Does it really work with the internet unplugged?</summary><p>Yes. Download the single offline.html file from the Help menu (or Ctrl+S) and place it on lab computers or a USB drive. All lessons, floating hands, corpora, and teacher grading work 100% offline.</p></details>
-      <details><summary>Can I print and distribute the keyboard finger charts to my students?</summary><p>Yes! All 17 SVG keyboard charts on /charts/ are free to download, print as A4 handouts, or embed in teacher resource pages.</p></details>
-      <details><summary>Can I assign my own custom vocabulary or reading passage?</summary><p>Yes. Teacher Mode supports custom Lv.4 full-article typing as well as custom wordlists across all 17 supported keyboards.</p></details>
+      <details open><summary>Do students need an online account?</summary><p>No. Practice does not require registration. Progress is saved in the current browser, so use separate local profiles on a shared computer.</p></details>
+      <details><summary>How do I share assignments?</summary><p>Create an assignment and send its link to the class. For offline computers, copy the assignment file along with the practice HTML. Keep identifying information out of shared links.</p></details>
+      <details><summary>Can I teach other keyboard layouts in English?</summary><p>Yes. Select the practice keyboard separately from the interface language. There are 17 practice keyboards and 18 interface languages.</p></details>
       <footer class="cross">
         <span>More free resources by TaiOne:</span>
         <a href="../charts/">17 Printable Keyboard Charts</a>

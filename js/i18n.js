@@ -2406,6 +2406,11 @@ const homeNames = {
 function updateInstallName(code) {
   const name = homeNames[code];
   document.title = name;
+  /* online-only */
+  // The browser can describe the task while installed icons keep their short names.
+  if (code === 'en') document.title = 'Free online touch typing practice | Typing Studio';
+  if (code === 'zh-TW') document.title = '免費線上打字練習｜多語盲打';
+  /* end-online */
   for (const meta of document.querySelectorAll('meta[name="apple-mobile-web-app-title"],meta[name="application-name"]')) {
     meta.content = name;
   }

@@ -23,9 +23,8 @@
   <meta charset="UTF-8">
   <meta name="author" content="TaiOne">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Typing Studio — Free Offline Touch Typing Tutor &amp; Speed Test (17 Keyboards, No Ads)</title>
-  <meta name="description" content="Free, ad-free, 100% offline touch typing tutor and typing speed test by TaiOne. Practice 17 world keyboards with floating guided hands, CEFR A1 World Survival Core 600 vocabulary, real-frequency drills, and zero sign-up.">
-  <meta name="keywords" content="touch typing tutor, typing test, typing speed test, free typing practice, offline typing, ad-free typing, 17 keyboards, Zhuyin typing, 中打練習, 注音打字練習, Bopomofo, WPM, TaiOne">
+  <title>Free online touch typing practice | Typing Studio</title>
+  <meta name="description" content="Use the on-screen keyboard and hand guides to find each key without looking down. Practice words, take a timed typing test or download a copy for offline practice.">
 
 
 
@@ -60,7 +59,7 @@
 
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"Typing Studio","url":"https://peterkuo.github.io/typing-studio/","applicationCategory":"EducationalApplication","operatingSystem":"Any (Web Browser, Offline HTML)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"TaiOne","url":"https://peterkuo.github.io/"},"inLanguage":["en","zh-TW","zh-CN","ja","ko","es","pt","fr","de","it","ru","tr","ar","hi","bn","id","vi","th"],"featureList":"17 world keyboards, floating translucent hand guides, real-frequency vocabulary drills, 17x17 cross-language glosses, 100% offline single-file HTML, ad-free and no sign-up","description":"Free, ad-free, 100% offline touch typing tutor by TaiOne with 17 keyboards, floating guided hands, and 18 interface languages."}
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Typing Studio","url":"https://peterkuo.github.io/typing-studio/","applicationCategory":"EducationalApplication","operatingSystem":"Any (Web Browser, Offline HTML)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"TaiOne","url":"https://peterkuo.github.io/"},"inLanguage":["en","zh-TW","zh-CN","ja","ko","es","pt","fr","de","it","ru","tr","ar","hi","bn","id","vi","th"],"featureList":["17 practice keyboards","On-screen hand guides","Timed typing tests","Offline HTML practice"],"description":"Use the on-screen keyboard and hand guides to find each key without looking down. Practice words, take a timed typing test or download a copy for offline practice."}
   </script>
   <!-- PWA & App Icon (gracefully ignored on local file:// offline copies) -->
   <meta name="apple-mobile-web-app-title" content="Typing studio">
@@ -1370,6 +1369,8 @@ html.theme-amber_dark .rolling-10s-fever {
   cursor: pointer;
 }
 #btn-close-about-footer { min-height: var(--tap-min, 44px); padding-inline: 1.1rem }
+.practice-resources > div { display:flex; flex-wrap:wrap; gap:0 1rem; direction:ltr }
+.practice-resources a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:3px }
 .more-apps-row { display: flex; justify-content: flex-start }
 #moreApps { display: inline-flex; align-items: center; min-height: var(--tap-min, 44px); padding: 0.35rem 0.5rem; border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px }
 #moreApps:hover { opacity: 0.8 }
@@ -1916,6 +1917,7 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBlYTVlOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzAyODRjNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMzY5YTEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImtleUdsb3ciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMGYyZmUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFjY2VudE1pbnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMzRkMzk5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzEwYjk4MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYWNjZW50Q29yYWwiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmI3MTg1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y0M2Y1ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPCEtLSBSb3VuZGVkIEFwcCBJY29uIEJhY2tncm91bmQgLS0+CiAgPHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNDY0IiBoZWlnaHQ9IjQ2NCIgcng9IjEwOCIgZmlsbD0idXJsKCNiZykiLz4KICA8IS0tIFN1YnRsZSBpbm5lciByaW0gLS0+CiAgPHJlY3QgeD0iMzQiIHk9IjM0IiB3aWR0aD0iNDQ0IiBoZWlnaHQ9IjQ0NCIgcng9Ijk4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjE4IiBzdHJva2Utd2lkdGg9IjQiLz4KCiAgPCEtLSBLZXlib2FyZCBEZWNrIEJhc2UgLS0+CiAgPHJlY3QgeD0iNzYiIHk9IjEzOCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyNDgiIHJ4PSIzNCIgZmlsbD0iIzBjNGE2ZSIgZmlsbC1vcGFjaXR5PSIwLjQyIi8+CiAgPHJlY3QgeD0iNzYiIHk9IjEzMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyNDgiIHJ4PSIzNCIgZmlsbD0iI2Y4ZmFmYyIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjI4IiBzdHJva2Utd2lkdGg9IjMiLz4KCiAgPCEtLSBSb3cgMTogNSBLZXlzIC0tPgogIDxyZWN0IHg9IjEwNCIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgogIDxyZWN0IHg9IjE2OCIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgogIDxyZWN0IHg9IjIzMiIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgogIDxyZWN0IHg9IjI5NiIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgogIDxyZWN0IHg9IjM2MCIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNrZXlHbG93KSIvPgoKICA8IS0tIFJvdyAyIChIb21lIFJvdyk6IExlZnQgSW5kZXggTWludCAoRikgJiBSaWdodCBJbmRleCBDb3JhbCAoSikgLS0+CiAgPHJlY3QgeD0iMTA0IiB5PSIyMjQiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1MCIgcng9IjEyIiBmaWxsPSJ1cmwoI2tleUdsb3cpIiBmaWxsLW9wYWNpdHk9IjAuOTIiLz4KICA8cmVjdCB4PSIxNjgiIHk9IjIyNCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9InVybCgjYWNjZW50TWludCkiLz4KICA8cmVjdCB4PSIyMzIiIHk9IjIyNCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9InVybCgja2V5R2xvdykiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgogIDxyZWN0IHg9IjI5NiIgeT0iMjI0IiB3aWR0aD0iNTIiIGhlaWdodD0iNTAiIHJ4PSIxMiIgZmlsbD0idXJsKCNhY2NlbnRDb3JhbCkiLz4KICA8cmVjdCB4PSIzNjAiIHk9IjIyNCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9InVybCgja2V5R2xvdykiIGZpbGwtb3BhY2l0eT0iMC45MiIvPgoKICA8IS0tIFRhY3RpbGUgSG9tZSBSb3cgQnVtcHMgb24gRiAmIEogLS0+CiAgPHJlY3QgeD0iMTg0IiB5PSIyNjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0LjUiIHJ4PSIyLjI1IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHJlY3QgeD0iMzEyIiB5PSIyNjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0LjUiIHJ4PSIyLjI1IiBmaWxsPSIjZmZmZmZmIi8+CgogIDwhLS0gS2V5Y2FwIExldHRlcnMgRiAmIEogLS0+CiAgPHRleHQgeD0iMTk0IiB5PSIyNTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sICdTZWdvZSBVSScsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiPkY8L3RleHQ+CiAgPHRleHQgeD0iMzIyIiB5PSIyNTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sICdTZWdvZSBVSScsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiPko8L3RleHQ+CgogIDwhLS0gUm93IDM6IFNwYWNlYmFyIC0tPgogIDxyZWN0IHg9IjE0OCIgeT0iMjk0IiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9InVybCgja2V5R2xvdykiLz4KICA8cmVjdCB4PSIyMjAiIHk9IjMxNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjciIHJ4PSIzLjUiIGZpbGw9IiMwMjg0YzciIGZpbGwtb3BhY2l0eT0iMC4zOCIvPgoKICA8IS0tIFRvcCBTcGFya2xlIC8gR2xvYmUgQWNjZW50IC0tPgogIDxjaXJjbGUgY3g9IjExNiIgY3k9Ijk2IiByPSIxMCIgZmlsbD0iIzM0ZDM5OSIvPgogIDxjaXJjbGUgY3g9IjE0NiIgY3k9Ijk2IiByPSIxMCIgZmlsbD0iI2ZiNzE4NSIvPgogIDxjaXJjbGUgY3g9IjE3NiIgY3k9Ijk2IiByPSIxMCIgZmlsbD0iI2ZkZTA0NyIvPgogIDx0ZXh0IHg9IjM5OCIgeT0iMTA2IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCAnU2Vnb2UgVUknLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjk1Ij4xNyBMQU5HPC90ZXh0Pgo8L3N2Zz4K"></head>
 <body class="h-screen w-screen overflow-hidden flex flex-col relative">
 
+
   <!-- ==================== 頂部單列極簡導覽 ＋ 精簡情境微控制條 ==================== -->
   <header id="top-drawer" class="drawer-open relative z-40 shrink-0 shadow-sm">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-1.5 flex flex-col gap-1.5">
@@ -1931,7 +1933,7 @@ body:has(#app-toast.is-visible.has-action) #mobile-portrait-hint { visibility: h
             <rect x="21" y="10" width="5" height="4.5" rx="1.2" fill="currentColor" fill-opacity="0.5"/>
             <rect x="8.5" y="17.5" width="15" height="4" rx="1.5" fill="currentColor" fill-opacity="0.85"/>
           </svg>
-          <span id="app-brand-title" data-i18n="appTitle" class="text-sm sm:text-base font-black tracking-tight text-sky-600 dark:text-sky-400">多語盲打入門</span>
+          <h1 id="app-brand-title" data-i18n="appTitle" class="text-sm sm:text-base font-black tracking-tight text-sky-600 dark:text-sky-400">Free online touch typing practice</h1>
           <button id="btn-toggle-header-rows" data-i18n="headerCollapseBtn" type="button" class="px-2 py-1 rounded-lg hover:bg-slate-400/15 text-xs font-bold opacity-75 hover:opacity-100 transition cursor-pointer flex items-center gap-1">▲ 收合</button>
           <button id="btn-row1-new-line" data-i18n="newLineBtn" type="button" class="hidden px-2 py-1 rounded-lg hover:bg-slate-400/15 text-xs font-bold text-sky-600 dark:text-sky-400 transition active:scale-95 cursor-pointer">換一行</button>
           <button id="btn-row1-exit-fullscreen" data-i18n="fullscreenExit" data-strip-emoji="1" type="button" class="hidden px-2 py-1 rounded-lg hover:bg-slate-400/15 text-xs font-bold opacity-85 hover:opacity-100 transition cursor-pointer">退出沉浸</button>
@@ -4257,6 +4259,7 @@ Creative Commons may be contacted at creativecommons.org.
           </details>
         </div>
       </div>
+
 
       <div class="more-apps-row pt-2 border-t border-slate-400/15">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" aria-label="Explore more apps by TaiOne (opens in a new tab)">Explore more apps by TaiOne ↗</a>
@@ -6845,6 +6848,7 @@ const homeNames = {
 function updateInstallName(code) {
   const name = homeNames[code];
   document.title = name;
+
   for (const meta of document.querySelectorAll('meta[name="apple-mobile-web-app-title"],meta[name="application-name"]')) {
     meta.content = name;
   }
@@ -60044,7 +60048,7 @@ function detectInitialLocaleOptions() {
 
 function loadProfilesStore() {
   try {
-    const raw = localStorage.getItem('offline:typingStudio:v032:' + PROFILES_STORAGE_KEY);
+    const raw = localStorage.getItem('offline:typingStudio:v033:' + PROFILES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object' && parsed.profiles && typeof parsed.profiles === 'object' && Object.keys(parsed.profiles).length > 0) {
@@ -60069,7 +60073,7 @@ function loadProfilesStore() {
 
     // 自動無痛遷移舊版單人進度至第一個帳號
     let migratedData = structuredClone(defaultSavedData);
-    const legacyRaw = localStorage.getItem('offline:typingStudio:v032:' + LEGACY_STORAGE_KEY);
+    const legacyRaw = localStorage.getItem('offline:typingStudio:v033:' + LEGACY_STORAGE_KEY);
     if (legacyRaw) {
       try {
         migratedData = normalizeUserData(JSON.parse(legacyRaw));
@@ -60189,7 +60193,7 @@ function persistData() {
     profilesStore.schemaVersion = DATA_SCHEMA_VERSION;
     const prof = getActiveProfile();
     if (prof) prof.data = saved;
-    localStorage.setItem('offline:typingStudio:v032:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
+    localStorage.setItem('offline:typingStudio:v033:' + PROFILES_STORAGE_KEY, JSON.stringify(profilesStore, savedPreference));
   } catch (e) {
     console.error('Failed to save progress:', e);
   }
@@ -65976,7 +65980,7 @@ function startHomeworkAssignment(hw) {
 
 function getSavedStudentLabel() {
   try {
-    const v = localStorage.getItem('offline:typingStudio:v032:' + 'typing_studio_student_label');
+    const v = localStorage.getItem('offline:typingStudio:v033:' + 'typing_studio_student_label');
     if (v && v.trim()) return v.trim();
   } catch (_) {}
   const prof = (typeof getActiveProfile === 'function') ? getActiveProfile() : null;
@@ -65985,7 +65989,7 @@ function getSavedStudentLabel() {
 
 function saveStudentLabel(val) {
   try {
-    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v032:' + 'typing_studio_student_label', val.trim().slice(0, 32));
+    if (val && val.trim()) localStorage.setItem('offline:typingStudio:v033:' + 'typing_studio_student_label', val.trim().slice(0, 32));
   } catch (_) {}
 }
 
@@ -66934,9 +66938,9 @@ function initTeacherAndShareStudio() {
       }
       clearTimeout(resetArmTimer);
       try {
-        localStorage.removeItem('offline:typingStudio:v032:' + PROFILES_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v032:' + LEGACY_STORAGE_KEY);
-        localStorage.removeItem('offline:typingStudio:v032:' + 'typing_studio_student_label');
+        localStorage.removeItem('offline:typingStudio:v033:' + PROFILES_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v033:' + LEGACY_STORAGE_KEY);
+        localStorage.removeItem('offline:typingStudio:v033:' + 'typing_studio_student_label');
       } catch { /* ignore storage errors */ }
       location.reload();
     });
@@ -68051,7 +68055,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v032';
+  const APP_VERSION = 'v033';
   const moreAppsLabels = {
   "en": ["Explore more apps by TaiOne ↗", "Explore more apps by TaiOne (opens in a new tab)"],
   "zh-TW": ["查看 TaiOne 的其他應用程式 ↗", "查看 TaiOne 的其他應用程式（另開新分頁）"],
@@ -68121,6 +68125,7 @@ window.addEventListener('DOMContentLoaded', () => {
     status.textContent = t[8] || "";
   }
   render();
+
   help.addEventListener('click', render);
   new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
 

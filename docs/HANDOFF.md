@@ -1,5 +1,12 @@
 # typing-studio 交接紀錄
 
+## v033 免費線上練習與教師入口（2026-12-30）
+
+- 保留 v032 的 F、J、注音及英打鍵位、收合和離線行為。以 main 的 288cbc06209bf7af75c55ca5500c3e1eaf84e77f 封存 v032，來源 Pages 部署 8921772491。這次修改限搜尋、分享與教學入口。產品原則見 [KNOWLEDGE](KNOWLEDGE.md)，對外示範見 [PRODUCT-STORY](PRODUCT-STORY.md)。
+- 首頁與語言頁共用 scripts/build_seo_pages.js 語言表。首頁保留自動語言，問號提供繁中和英文指南、教師頁及產品介紹。繁中教師包由 src/teacher-zh-tw.html 產生，英文課堂指南、注音入門與指法圖由 scripts/build_task_guides.js、scripts/build_charts_and_guide.js 產生。兩種教師教材內容不同，各有正式網址，採可見互鏈。網站地圖只列現有 30 頁，不把建置日當各頁更新日。
+- 執行 node build.js、node --test、node tools/verify-corpora.mjs。tests/seo.test.mjs 核對 30 頁標題、單一 H1、正式網址、圖片與分享欄位、17 語對照及內鏈。隔離 Edge 測中英入口、F/J 後首鍵、下載、離線打字、無 JS 導覽、歷史檔及 390/1280 px 主要入口。教師包網頁與下載檔的列印輸出各一張 A4。未驗搜尋排名、外站快取刷新、手機實機或實體印表機。
+- 沿用 main 根目錄，依既有產品投遞流程交由目錄端核銷。Pages 和 Verify Web App 需各自對照同一提交。
+
 ## v032 · 鍵位練習與教學入口（定案追溯）
 
 只補定案依據與驗收索引，未變更產品。見 [知識庫第一層](KNOWLEDGE.md) 的 `keep-typing-studio` 與 [驗收範圍](../tools/test-profile.json)。相關修改先對照原例、邊界和恢復步驟。裝置能力另驗，索引不代表實機通過。

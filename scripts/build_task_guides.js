@@ -97,6 +97,7 @@ function renderTaskPage(siteBase, cfg) {
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(cfg.title)}">
   <meta name="twitter:description" content="${esc(cfg.desc)}">
+  <meta name="twitter:image" content="${esc(siteBase)}/og-preview.jpg">
   <script type="application/ld+json">${JSON.stringify(howToSchema)}</script>
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
   <style>${SHARED_CSS}</style>
@@ -120,8 +121,9 @@ function renderTaskPage(siteBase, cfg) {
         <a class="btn btn-primary" href="${esc(cfg.primaryHref)}">${esc(cfg.primaryLabel)}</a>
         ${cfg.secondaryHref ? `<a class="btn btn-ghost" href="${esc(cfg.secondaryHref)}">${esc(cfg.secondaryLabel)}</a>` : ''}
       </div>
-      ${cfg.bodyHtml}
-      <h2>Frequently Asked Questions</h2>
+      ${['teachers', 'zhuyin'].includes(cfg.slug) ? `<h2>${esc(cfg.howToName)}</h2>
+      <ol>${cfg.steps.map(([label, detail]) => `<li><strong>${esc(label)}</strong> — ${esc(detail)}</li>`).join('')}</ol>\n      ` : ''}${cfg.bodyHtml}
+      <h2>${cfg.lang === 'zh-TW' ? '常見問題' : 'Frequently Asked Questions'}</h2>
       ${cfg.faqs.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n      ')}
       <footer class="cross">
         <span>More free resources by TaiOne:</span>
@@ -147,36 +149,27 @@ function renderTaskPage(siteBase, cfg) {
 const TASK_PAGES = [
   {
     slug: 'teachers',
-    badge: '100% Free · Zero Student Accounts · Offline Classroom Ready',
-    title: 'Free Touch Typing Classroom Tool for Teachers (No Accounts, Offline HTML) | Typing Studio',
-    desc: 'Run ad-free, privacy-safe touch typing lessons in any school computer lab or world-language class. Zero student sign-ups, shareable assignment URLs, 10-second batch grading, printable SVG charts, and single-file offline HTML.',
-    h1: 'Free Touch Typing Classroom for Teachers & School Labs',
-    lead: 'Typing Studio is built for K–12 computer labs and world-language classrooms: zero ads, zero student accounts, zero PII collection, shareable URL assignments, and a single offline HTML file that works even when school Wi-Fi is down.',
-    primaryHref: '../?lang=en',
-    primaryLabel: '▶ Launch Typing Studio',
+    badge: 'Free classroom resources · No sign-up required',
+    title: 'Touch typing lessons for elementary computer classes | Typing Studio',
+    desc: 'Teach students to find F and J by touch, follow on-screen hand guides and return to the home row. Print keyboard charts or download offline practice for the computer lab.',
+    h1: 'Touch typing lessons for elementary computer classes',
+    lead: 'Ask students to find the raised bumps on F and J without looking down. Have them follow the on-screen hands, press one key at a time and bring each finger back to the home row.',
+    primaryHref: '../?lang=en&kb=en_qwerty',
+    primaryLabel: 'Start English typing practice',
     secondaryHref: '../charts/',
-    secondaryLabel: '🖼️ Download 17 Printable Charts',
-    howToName: 'How to Deploy Typing Studio in a School Classroom',
+    secondaryLabel: 'Print a keyboard chart',
+    howToName: 'How to run a typing lesson',
     steps: [
-      ['Choose your class language & keyboard', 'Open Typing Studio and pick any of the 17 supported keyboards (English QWERTY, Zhuyin, Japanese, Korean, German, French, Spanish, and more).'],
-      ['Create a serverless assignment link', 'Use Teacher Mode to set lesson level (Lv.1–Lv.4) or custom article text, then copy the generated URL directly into Google Classroom, Canvas, or a school portal.'],
-      ['Optional: Save the offline single-file HTML', 'Press Ctrl+S (or Help → Download offline HTML) to put one portable file on a shared lab drive or USB stick for air-gapped computers.'],
-      ['Batch-grade the whole class in 10 seconds', 'Students paste their tamper-evident TS1| result codes; paste all codes into Teacher Mode to grade instantly and export CSV or a class podium poster.']
+      ['Prepare the computers', 'Use physical keyboards. If the lab has no internet, download the offline HTML file from Help in advance and copy it to each computer.'],
+      ['Demonstrate the first words', 'Place the index fingers on F and J. Show how the line from the hand to the next key helps students keep their eyes on the screen.'],
+      ['Practice one section at a time', 'Open the toolbar and choose Lessons. Ask students to type slowly and check accuracy before trying a timed test.'],
+      ['Review the results', 'Use the learning report to choose keys for the next class. For assigned work, collect result codes and paste them into the batch grader.']
     ],
     bodyHtml: `
-      <h2>Why Schools &amp; Teachers Choose Typing Studio</h2>
-      <table>
-        <thead><tr><th>Classroom Requirement</th><th>How Typing Studio Solves It</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Student Privacy (FERPA / COPPA friendly)</strong></td><td>No accounts, no logins, no cloud database, and zero ad networks. Practice stays 100% inside the student's browser.</td></tr>
-          <tr><td><strong>Air-Gapped / Low-Bandwidth Labs</strong></td><td>Downloads as one self-contained <code>offline.html</code> file containing all 17 keyboards, 62,800+ words, and Teacher Mode.</td></tr>
-          <tr><td><strong>Serverless Assignments &amp; Grading</strong></td><td>Share one URL in Google Classroom; students return compact <code>TS1|...</code> result codes you can batch-grade and export to Excel CSV in 10 seconds.</td></tr>
-          <tr><td><strong>Accessibility &amp; Inclusion</strong></td><td>WCAG 1.4.1 AAA colorblind-safe mode, 12 high-contrast themes, and adaptive one-handed / missing-finger key reassignment.</td></tr>
-          <tr><td><strong>World Language Classes</strong></td><td>Students can keep instructions in English while practicing Korean, Japanese, Spanish, French, German, Russian, Arabic, or Taiwanese Zhuyin.</td></tr>
-        </tbody>
-      </table>
-      <h2>Free Classroom Handouts (Printable A4 Finger Charts)</h2>
-      <p>Print color-coded 10-finger keyboard posters for computer lab walls or student desks—every chart is free under MIT license and includes a QR code linking straight to that keyboard's practice mode.</p>
+      <h2>Teaching Zhuyin in Taiwan?</h2>
+      <p>The <a href="./zh-tw/" hreflang="zh-Hant">Traditional Chinese teacher pack</a> includes a 40-minute lesson, a one-page A4 handout, a Daqian finger chart and a 14-day practice schedule.</p>
+      <h2>Classroom resources</h2>
+      <p><a href="../lang/en/">English QWERTY practice guide</a> · <a href="../offline.html" download="offline.html">Download offline practice</a> · <a href="https://peterkuo.github.io/webApps/about/typing-studio/">About Typing Studio</a></p>
       <figure>
         <img src="../charts/en.svg" alt="English QWERTY 10-finger touch typing poster for classrooms" width="1200" height="630">
         <figcaption>
@@ -186,10 +179,9 @@ const TASK_PAGES = [
       </figure>
     `,
     faqs: [
-      ['Do students need an email address or account to use Typing Studio?', 'No. Typing Studio requires zero registration and collects zero personal student data. Teachers can assign lessons using plain URLs in Google Classroom or LMS portals.'],
-      ['Does it really work with the internet unplugged?', 'Yes. Download the single offline.html file from the Help menu (or Ctrl+S) and place it on lab computers or a USB drive. All lessons, floating hands, corpora, and teacher grading work 100% offline.'],
-      ['Can I print and distribute the keyboard finger charts to my students?', 'Yes! All 17 SVG keyboard charts on /charts/ are free to download, print as A4 handouts, or embed in teacher resource pages.'],
-      ['Can I assign my own custom vocabulary or reading passage?', 'Yes. Teacher Mode supports custom Lv.4 full-article typing as well as custom wordlists across all 17 supported keyboards.']
+      ['Do students need an online account?', 'No. Practice does not require registration. Progress is saved in the current browser, so use separate local profiles on a shared computer.'],
+      ['How do I share assignments?', 'Create an assignment and send its link to the class. For offline computers, copy the assignment file along with the practice HTML. Keep identifying information out of shared links.'],
+      ['Can I teach other keyboard layouts in English?', 'Yes. Select the practice keyboard separately from the interface language. There are 17 practice keyboards and 18 interface languages.']
     ]
   },
   {
@@ -314,10 +306,10 @@ const TASK_PAGES = [
     slug: 'zhuyin',
     lang: 'zh-TW',
     badge: '免費 · 無廣告 · 免註冊 · 斷網離線可用',
-    title: '中打練習、注音打字練習｜免費線上國小注音盲打入門（免註冊無廣告）| Typing Studio',
-    desc: '免費線上中打練習與注音打字練習網站！專為台灣國小學生、初學者設計，獨創浮動半透明雙手指法引導、大千注音 41 鍵漸進課程、台灣高頻詞庫、免費可列印 A4 注音指法海報與單檔離線版。',
-    h1: '免費線上中打練習與注音盲打入門（無廣告・免註冊）',
-    lead: '不用註冊、沒有彈窗廣告、連學校斷網電腦教室都能直接用！用浮動半透明雙手從零建立正確台灣大千注音 41 鍵指法，再銜接 7,505 個台灣常用詞彙與 1 分鐘中打測速。',
+    title: '大千注音鍵盤指法入門｜從 F、J 到聲調鍵｜多語盲打',
+    desc: '用 F（ㄑ）和 J（ㄨ）定位雙手，照著大千注音指法圖練聲母、韻母和聲調，再把音節連成常用詞。附可列印的指法圖和國小電腦課教案。',
+    h1: '大千注音鍵盤指法入門',
+    lead: '先用食指摸到 F 和 J，再抬頭看螢幕。試著打「打字」，第一個字依序按 ㄉ、ㄚ、ˇ。每按完一鍵，手指都回到基準排。',
     primaryHref: '../?lang=zh-TW&kb=zhuyin',
     primaryLabel: '▶ 立即開始注音中打練習',
     secondaryHref: '../charts/zh-tw.svg',
@@ -330,13 +322,7 @@ const TASK_PAGES = [
       ['列印指法海報或下載離線單檔帶進教室', '可免費下載高清 A4 注音指法海報貼在書桌或電腦教室，按 Ctrl+S 就能存成單檔離線 HTML 永久保存。']
     ],
     bodyHtml: `
-      <h2>為什麼台灣國小老師與家長推薦 Typing Studio 練中打？</h2>
-      <ul>
-        <li><strong>真正教「正確指法」，不只是打字測速</strong>：半透明浮動雙手即時標示每顆注音該用哪一根手指，幫助小朋友戒掉一指神功。</li>
-        <li><strong>零廣告、零追蹤、免註冊</strong>：點開網址 15 秒立刻開練，完全不蒐集學生姓名、Email 或個資。</li>
-        <li><strong>電腦教室斷網照樣全速運作</strong>：支援 <code>Ctrl+S</code> 一鍵下載單一離線檔 <code>offline.html</code>，放進教室公用槽就能離線練完全部課程。</li>
-        <li><strong>老師免帳號出作業與 10 秒批次批改</strong>：透過純網址指派練習與文章打字，學生貼回成績碼即可一鍵匯出 Excel CSV。</li>
-      </ul>
+      <p><a href="../lang/zh-tw/">看螢幕手形練注音盲打</a> · <a href="../teachers/zh-tw/">國小電腦課教案與操作單</a> · <a href="https://peterkuo.github.io/webApps/about/zh-tw/typing-studio/">關於多語盲打</a></p>
       <figure>
         <img src="../charts/zh-tw.svg" alt="台灣大千注音 41 鍵中打練習十指指法圖" width="1200" height="630">
         <figcaption>
@@ -346,9 +332,9 @@ const TASK_PAGES = [
       </figure>
     `,
     faqs: [
-      ['這個中打練習網站真的完全免費且沒有廣告嗎？', '是的。Typing Studio 為非營利開源工具，永久免費、無任何廣告、不需註冊登入，也不追蹤學生個人資料。'],
-      ['適合國小幾年級的小朋友學注音打字？', '國小三年級以上剛接觸電腦課的學生最合適，內建漸進式 10 堂注音入門課與小手友善的 41 鍵自訂慣用手指功能。'],
-      ['可以同時練英文盲打或檢定測速嗎？', '可以！一鍵即可在注音與英文 QWERTY 之間切換，並支援 30 秒／60 秒／3 分鐘限時中打與英打測速（WPM／CPM）。']
+      ['第一聲要按哪一鍵？', '第一聲用空白鍵。打完注音後，用拇指按空白鍵，再看下一個字。'],
+      ['怎麼練習常按錯的鍵？', '先回到該鍵所在的課程慢慢打，對照指法圖確認手指，再回到詞彙實戰。'],
+      ['學校斷網時怎麼練？', '先在有網路的電腦上開啟練習，從問號下載離線單檔。把 HTML 複製到教室電腦，使用瀏覽器開啟。']
     ]
   },
   {

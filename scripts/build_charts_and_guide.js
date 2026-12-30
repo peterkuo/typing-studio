@@ -262,8 +262,12 @@ function buildChartsIndexHtml(seoPages, siteBase) {
   <meta name="description" content="免費下載與列印 17 種世界鍵盤十指盲打指法海報（SVG 向量圖 / A4 橫式列印 PDF）：台灣大千注音 41 鍵、英文 QWERTY、日文、韓文、德法西葡俄阿印泰越，手指分色清楚、免註冊、歡迎學校電腦教室免費印製發放。">
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="免費 17 國鍵盤十指指法圖下載與列印｜Typing Studio">
-  <meta property="og:description" content="台灣注音、英文 QWERTY 等 17 國鍵盤高清向量指法圖，手指分色清楚，附 QR Code，免費下載與教室列印。">
+  <meta property="og:title" content="免費 17 國鍵盤十指指法圖下載與列印（注音、英文、日韓、德法西）｜Typing Studio">
+  <meta property="og:description" content="免費下載與列印 17 種世界鍵盤十指盲打指法海報（SVG 向量圖 / A4 橫式列印 PDF）：台灣大千注音 41 鍵、英文 QWERTY、日文、韓文、德法西葡俄阿印泰越，手指分色清楚、免註冊、歡迎學校電腦教室免費印製發放。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="免費 17 國鍵盤十指指法圖下載與列印（注音、英文、日韓、德法西）｜Typing Studio">
+  <meta name="twitter:description" content="免費下載與列印 17 種世界鍵盤十指盲打指法海報（SVG 向量圖 / A4 橫式列印 PDF）：台灣大千注音 41 鍵、英文 QWERTY、日文、韓文、德法西葡俄阿印泰越，手指分色清楚、免註冊、歡迎學校電腦教室免費印製發放。">
+  <meta name="twitter:image" content="${siteBase}/og-preview.jpg">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${siteBase}/og-preview.jpg">
   <link rel="icon" type="image/svg+xml" href="../icon.svg">
@@ -309,6 +313,7 @@ function buildChartsIndexHtml(seoPages, siteBase) {
 <body>
   <header>
     <nav class="nav-top" aria-label="Breadcrumb">
+      <a href="../teachers/zh-tw/">國小注音盲打教案</a>
       <a href="../">⌨️ 回到 Typing Studio 主練習台</a>
       <a href="../guide/">📖 十指盲打與注音指法教學</a>
       <a href="../lang/zh-tw/">🇹🇼 台灣注音打字入口</a>
@@ -384,8 +389,12 @@ function buildGuideHtml(siteBase) {
   <meta name="description" content="免費完整圖解十指盲打指法教學：F/J 定位鍵姿勢、台灣大千注音 41 鍵四區分指記憶法、國小生練中打常見錯誤與 14 天不看鍵盤練習課表，附免費可列印注音與英文鍵盤指法圖。">
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="正確十指盲打與注音指法教學｜國小中打練習入門指南">
-  <meta property="og:description" content="F/J 定位、大千注音四區分指記憶法、14 天練習課表與免費可列印鍵盤指法海報。">
+  <meta property="og:title" content="正確十指盲打與注音指法教學｜國小中打練習入門指南 — Typing Studio">
+  <meta property="og:description" content="免費完整圖解十指盲打指法教學：F/J 定位鍵姿勢、台灣大千注音 41 鍵四區分指記憶法、國小生練中打常見錯誤與 14 天不看鍵盤練習課表，附免費可列印注音與英文鍵盤指法圖。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="正確十指盲打與注音指法教學｜國小中打練習入門指南 — Typing Studio">
+  <meta name="twitter:description" content="免費完整圖解十指盲打指法教學：F/J 定位鍵姿勢、台灣大千注音 41 鍵四區分指記憶法、國小生練中打常見錯誤與 14 天不看鍵盤練習課表，附免費可列印注音與英文鍵盤指法圖。">
+  <meta name="twitter:image" content="${siteBase}/og-preview.jpg">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${siteBase}/og-preview.jpg">
   <link rel="icon" type="image/svg+xml" href="../icon.svg">
@@ -428,6 +437,7 @@ function buildGuideHtml(siteBase) {
 <body>
   <main>
     <nav class="nav-top" aria-label="Breadcrumb">
+      <a href="../teachers/zh-tw/">國小注音盲打教案</a>
       <a href="../">⌨️ 開啟 Typing Studio</a>
       <a href="../charts/">🖼️ 17 國可列印鍵盤指法圖</a>
       <a href="../lang/zh-tw/">🇹🇼 台灣注音入口</a>

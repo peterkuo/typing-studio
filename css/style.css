@@ -1297,6 +1297,8 @@ html.theme-amber_dark .rolling-10s-fever {
   cursor: pointer;
 }
 #btn-close-about-footer { min-height: var(--tap-min, 44px); padding-inline: 1.1rem }
+.practice-resources > div { display:flex; flex-wrap:wrap; gap:0 1rem; direction:ltr }
+.practice-resources a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:3px }
 .more-apps-row { display: flex; justify-content: flex-start }
 #moreApps { display: inline-flex; align-items: center; min-height: var(--tap-min, 44px); padding: 0.35rem 0.5rem; border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px }
 #moreApps:hover { opacity: 0.8 }

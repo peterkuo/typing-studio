@@ -12,63 +12,60 @@ const { buildTaskGuides, TASK_PAGE_SLUGS } = require('./build_task_guides');
 
 const SITE_BASE = 'https://peterkuo.github.io/typing-studio';
 const OG_IMAGE = `${SITE_BASE}/og-preview.jpg`;
-const TODAY = new Date().toISOString().slice(0, 10);
-
 const SEO_PAGES = [
   {
     slug: 'zh-tw', hreflang: 'zh-Hant', htmlLang: 'zh-TW', uiLang: 'zh-TW', kb: 'zhuyin', flag: '🇹🇼', name: '繁體中文 (注音)',
-    title: '中打練習・免費注音打字練習＆英打盲打教學｜Typing Studio（免註冊、離線可用）',
-    desc: '專為台灣國小學生與初學者設計的免費線上中打練習、中文打字練習、注音打字練習與英打盲打網站。獨創浮動雙手與手指連線指法提示、台灣常用詞頻隨機題庫、17 國生活核心 600 詞（CEFR A1）與限時測打字速度（WPM），支援 Ctrl+S 單檔離線使用，零廣告、免註冊。',
-    h1: '免費線上中打練習、注音打字練習與英打十指盲打教學',
+    title: '免費注音盲打練習｜看螢幕鍵位與手形學指法｜多語盲打',
+    desc: '摸到 F、J 鍵上的凸點，把食指放好。看螢幕上的大千注音鍵盤和手形提示，就知道下一鍵在哪裡、該用哪根手指，不用低頭找鍵。免註冊，可下載離線練習。',
+    h1: '注音盲打練習，眼睛看螢幕，雙手找對鍵',
     cta: '▶ 立即開始注音打字練習',
     altLinks: [
       { label: '⏱️ 1 分鐘測打字速度 (WPM)', query: '?lang=zh-TW&kb=zhuyin&timed=60' },
       { label: '🇺🇸 用繁中介面練英文打字', query: '?lang=zh-TW&kb=en_qwerty' },
       { label: '📖 十指盲打與注音指法教學', href: '../../guide/' },
       { label: '🖼️ 免費 17 國可列印指法圖', href: '../../charts/' },
-      { label: '國小注音教師包（教案與可列印操作單）', href: '../../teachers/zh-tw/' }
+      { label: '國小注音教師包（教案與可列印操作單）', href: '../../teachers/zh-tw/' },
+      { label: '關於多語盲打', href: 'https://peterkuo.github.io/webApps/about/zh-tw/typing-studio/' }
     ],
     bullets: [
-      '台灣大千注音 41 鍵＋第 10 課音節拼合過渡，實體鍵位直讀不被輸入法選字框干擾',
-      '浮動半透明雙手與手指連線指法提示，從第一天養成不低頭看鍵盤的盲打習慣，小手也可自訂每鍵手指',
-      '內建國教院 TBCL、108 課綱 6,000 詞台灣常用詞頻隨機題庫、17 國生活核心 600 詞（CEFR A1）（A1）與智慧弱鍵特訓',
-      '支援 30 秒／1 分鐘／3 分鐘測打字速度（WPM）、免後端老師出作業與 10 秒批次批改，Ctrl+S 單檔 100% 離線'
+      '第一次先打「打字、進步、快樂」。想分區練習，展開工具列選「課程」，從基準鍵開始。',
+      '手指連線會指向下一鍵。按完回到原位，再看下一個注音符號或聲調。',
+      '熟悉鍵位後，到「詞彙實戰」練常用詞，再用一分鐘測驗觀察速度和正確率。'
     ],
     faqTitle: '常見問題：中打練習與注音盲打指南',
     faqs: [
-      { q: '小朋友或初學者怎麼從零開始練注音盲打？', a: '開啟 Typing Studio 後先按 F 與 J 定位食指，接著依序練習第 1～9 課分區鍵位與第 10 課「注音音節拼合過渡」，全程看著螢幕上的浮動雙手與手指連線提示操作、不低頭看鍵盤，熟練後再進入「詞彙實戰」用台灣常用詞頻題庫練出速度。' },
-      { q: '為什麼在這裡練中打不會被 Windows／macOS 注音輸入法選字框干擾？', a: '本工具直接讀取實體鍵盤按鍵碼（KeyboardEvent.code），即使系統開著中文注音輸入法，也能精準辨識 41 個注音鍵位與聲調鍵，非常適合剛背鍵位的國小學生。' },
+      { q: '初學者怎麼開始注音打字練習？', a: '使用實體鍵盤，左右手食指分別放在 F 和 J。先在課程裡練熟各區鍵位，再到第 10 課把聲母、韻母和聲調拼成音節。' },
+      { q: '中打練習需要先切換注音輸入法嗎？', a: '不用。練習會辨識實體鍵位。照著螢幕上的注音符號按鍵即可，不必從輸入法的候選字挑字。' },
       { q: '學校電腦教室沒有網路，也能用來做中打練習與英打練習嗎？', a: '可以。在線頁按 Ctrl+S（macOS 按 ⌘S）或點右上角「？」→「下載離線單檔 HTML」，即可存成單一可攜檔案放進隨身碟，在完全斷網的電腦雙擊就能使用完整詞庫與指法引導。' },
-      { q: '除了注音中打練習，可以同時練英打、測打字速度或學外語單字嗎？', a: '可以。本工具支援 17 種世界鍵盤與 18 種介面自由搭配，內建 30 秒／60 秒／3 分鐘限時測速（WPM），以及專為跨國生活溝通整理的「🌍 全球生活核心 600 詞（CEFR A1）」與 17×17 跨語釋義。' },
-      { q: '覺得 17 國選單太多、怕小朋友誤觸怎麼辦？', a: '在語言選單點「只留目前語言」或直接使用 ?lang=zh-TW&kb=zhuyin&only=zh-TW,en 精簡連結，畫面就會只保留繁體中文注音與英文，乾淨不誤觸。' }
+      { q: '國小電腦課怎麼安排第一堂課？', a: '打開上方的國小注音教師包，先列印一頁操作單。教案把 40 分鐘分成五段，另附大千指法圖和 14 天練習課表。' }
     ]
   },
   {
     slug: 'en', hreflang: 'en', htmlLang: 'en', uiLang: 'en', kb: 'en_qwerty', flag: '🇺🇸', name: 'English (QWERTY)',
-    title: 'Free Touch Typing Practice & Typing Speed Test (100% Offline, No Ads) | Typing Studio',
-    desc: 'Learn touch typing and take a free WPM typing speed test with zero ads and no sign-up. 9 progressive QWERTY lessons, floating hands finger guide, smart weak-key adaptive drills, CEFR A1 World Survival Core 600 vocabulary, and 17 world keyboards in one offline HTML file.',
-    h1: 'Free Touch Typing Practice & WPM Speed Test — 100% Offline',
+    title: 'Free online touch typing practice for English QWERTY | Typing Studio',
+    desc: 'Find the bumps on F and J. Follow the on-screen hands to type your first words without looking down. Try a one-minute speed test or save the lessons for offline practice.',
+    h1: 'Free online touch typing practice for English QWERTY',
     cta: '▶ Start English Typing Practice',
     altLinks: [
-      { label: '⏱️ 1-Min WPM Speed Test', query: '?lang=en&kb=en_qwerty&timed=60' },
+      { label: '⏱️ 1-Minute Typing Speed Test', query: '?lang=en&kb=en_qwerty&timed=60' },
       { label: '🖼️ Printable 17-Keyboard Finger Charts', href: '../../charts/' },
+      { label: 'About Typing Studio', href: 'https://peterkuo.github.io/webApps/about/typing-studio/' },
       { label: '🏫 Free Classroom & Teacher Guide', href: '../../teachers/' },
       { label: '🇰🇷 Learn Korean Keyboard', href: '../../learn-korean-keyboard/' },
       { label: '🇯🇵 Learn Japanese Keyboard', href: '../../learn-japanese-keyboard/' },
       { label: '🇹🇼 Learn Taiwan Zhuyin Keyboard', href: '../../learn-zhuyin-keyboard/' }
     ],
     bullets: [
-      '9 progressive home-row to full-keyboard lessons with real-time floating hands and finger guides',
-      'Smart weak-key adaptive drills (Keybr-style), 30s / 60s / 3m WPM speed tests, and 3,000+ frequency-ranked words',
-      'CEFR A1 World Survival Core 100 vocabulary across 17 keyboards with 17×17 parallel cross-language glosses',
-      'Works 100% offline in a single HTML file (Ctrl+S) — ideal for schools, exams, and self-study with zero ads'
+      'Rest your fingers on A, S, D, F on the left and J, K, L and the semicolon key on the right. After each keystroke, return to that row.',
+      'Follow the line from the highlighted finger to the next key. Slow down when you miss a key.',
+      'Use the report to review your accuracy and practice the keys you find difficult.'
     ],
     faqTitle: 'Frequently Asked Questions',
     faqs: [
       { q: 'Is Typing Studio completely free and ad-free?', a: 'Yes. Typing Studio is 100% free, open-source, has zero ads, and requires no account or sign-up. All practice progress stays locally in your browser.' },
       { q: 'Can I use Typing Studio offline in a school computer lab?', a: 'Yes. Press Ctrl+S (or open Help ? -> Download offline HTML) to save a single self-contained HTML file that runs without internet access.' },
       { q: 'How does it help improve weak keys and WPM typing speed?', a: 'Typing Studio tracks per-key error rates and response latency (ms), offering Smart Weak-Key Adaptive word sampling alongside 30s, 60s, and 3-minute WPM speed tests.' },
-      { q: 'Can I practice foreign keyboards and essential travel vocabulary?', a: 'Yes. You can decouple 17 practice keyboards, 18 UI languages, and 17 gloss languages, and train with the built-in World Survival Core 600 (CEFR A1) deck across all 17 languages.' }
+      { q: 'Can I practice another keyboard with English instructions?', a: 'Yes. Choose a practice keyboard independently of the interface language. For example, you can practice Japanese or Korean while keeping the menus in English.' }
     ]
   },
   {
@@ -270,8 +267,8 @@ function buildSeoPageHtml(page) {
   ).join('\n        ');
   const bulletsHtml = page.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('\n        ');
   const langNavHtml = SEO_PAGES.map(p => {
-    const active = p.slug === page.slug ? ' class="active"' : '';
-    return `<a href="../${p.slug}/"${active}>${p.flag} ${escapeHtml(p.name)}</a>`;
+    const active = p.slug === page.slug ? ' class="active" aria-current="page"' : '';
+    return `<a href="../${p.slug}/" lang="${p.htmlLang}" hreflang="${p.hreflang}"${active}>${p.flag} ${escapeHtml(p.name)}</a>`;
   }).join('\n        ');
 
   const jsonLd = JSON.stringify({
@@ -314,7 +311,7 @@ function buildSeoPageHtml(page) {
   <link rel="canonical" href="${canonicalUrl}">
 ${buildHreflangLinks()}
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="TaiOne · Typing Studio">
+  <meta property="og:site_name" content="Typing Studio">
   <meta property="og:title" content="${escapeHtml(page.title)}">
   <meta property="og:description" content="${escapeHtml(page.desc)}">
   <meta property="og:url" content="${canonicalUrl}">
@@ -359,11 +356,11 @@ ${buildHreflangLinks()}
 <body>
   <main>
     <article class="card">
-      <div class="badge">${page.flag} Typing Studio · 17 Languages · 100% Offline</div>
+      <div class="badge">${page.flag} Typing Studio</div>
       <h1>${escapeHtml(page.h1)}</h1>
       <p class="desc">${escapeHtml(page.desc)}</p>
       <div class="actions">
-        <a class="btn-primary" href="${appUrl}">${escapeHtml(page.cta)}</a>
+        <a class="btn-primary" href="${escapeHtml(appUrl)}">${escapeHtml(page.cta)}</a>
         ${altButtonsHtml}
       </div>
       <ul>
@@ -389,14 +386,14 @@ function buildSitemapXml() {
   ].join('\n');
 
   const urls = [
-    `  <url>\n    <loc>${SITE_BASE}/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>1.0</priority>\n${xhtmlLinks}\n  </url>`,
-    `  <url>\n    <loc>${SITE_BASE}/guide/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.95</priority>\n  </url>`,
-    `  <url>\n    <loc>${SITE_BASE}/charts/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.95</priority>\n  </url>`,
+    `  <url>\n    <loc>${SITE_BASE}/</loc>\n    <priority>1.0</priority>\n${xhtmlLinks}\n  </url>`,
+    `  <url>\n    <loc>${SITE_BASE}/guide/</loc>\n    <priority>0.95</priority>\n  </url>`,
+    `  <url>\n    <loc>${SITE_BASE}/charts/</loc>\n    <priority>0.95</priority>\n  </url>`,
     ...[...TASK_PAGE_SLUGS, 'teachers/zh-tw'].map(slug =>
-      `  <url>\n    <loc>${SITE_BASE}/${slug}/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.95</priority>\n  </url>`
+      `  <url>\n    <loc>${SITE_BASE}/${slug}/</loc>\n    <priority>0.95</priority>\n  </url>`
     ),
     ...SEO_PAGES.map(p =>
-      `  <url>\n    <loc>${SITE_BASE}/lang/${p.slug}/</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.9</priority>\n${xhtmlLinks}\n  </url>`
+      `  <url>\n    <loc>${SITE_BASE}/lang/${p.slug}/</loc>\n    <priority>0.9</priority>\n${xhtmlLinks}\n  </url>`
     )
   ];
 
@@ -439,4 +436,4 @@ if (require.main === module) {
   buildSeoAssets();
 }
 
-module.exports = { buildSeoAssets, SEO_PAGES, pageViewScript };
+module.exports = { buildSeoAssets, SEO_PAGES, pageViewScript, buildHreflangLinks };
